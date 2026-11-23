@@ -26,18 +26,22 @@ interface Props {
     bodyStyle?: StyleProp<ViewStyle>;
     /** Let the contained card scroll without pulling a surrounding sheet. */
     inSheet?: boolean;
+    /** Name the card's deck above the toggle; the editor already shows its deck. */
+    showDeck?: boolean;
+    /** Stretch the Question/Answer toggle across the width. */
+    fillSides?: boolean;
 }
 
 /** The editor and Browse render the same card templates, including every image on each side. */
 export function CardPreviewContent({ payload, deck, side, onSideChange, bodyHeight,
-    audioPlaybackRate = 1, metaStyle, bodyStyle, inSheet = false }: Props) {
+    audioPlaybackRate = 1, metaStyle, bodyStyle, inSheet = false, showDeck = true, fillSides = false }: Props) {
     const colors = useThemeColors();
     const { l } = useI18n();
     const Body = inSheet ? SheetNoDrag : View;
     return <>
-        <Text style={metaStyle ?? [styles.meta, { color: colors.textMuted }]} numberOfLines={1}>
+        {showDeck ? <Text style={metaStyle ?? [styles.meta, { color: colors.textMuted }]} numberOfLines={1}>
             {deck?.name.replaceAll('::', ' › ') ?? '—'}
-        </Text>
+        </Text> : null}
         <SegmentedControl
             options={[
                 { value: 'question', label: l('Soru', 'Question') },
@@ -46,6 +50,7 @@ export function CardPreviewContent({ payload, deck, side, onSideChange, bodyHeig
             value={side}
             onChange={onSideChange}
             accessibilityLabel={l('Önizleme', 'Preview')}
+            fill={fillSides}
         />
         <Body style={[bodyStyle ?? [styles.body, { backgroundColor: colors.bgSecondary, borderColor: colors.border }], { height: bodyHeight }]}>
             {payload ? <CardWebView

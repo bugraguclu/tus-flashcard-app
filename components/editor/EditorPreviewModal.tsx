@@ -38,7 +38,7 @@ export function EditorPreviewModal({
         <AppDialog visible={visible} onClose={onClose} title={l('Önizleme', 'Preview')} closeButton>
             <CardPreviewContent payload={payload} deck={deck} side={side}
                 onSideChange={onSideChange} bodyHeight={bodyHeight} audioPlaybackRate={audioPlaybackRate}
-                metaStyle={styles.previewMeta} bodyStyle={styles.previewBody} />
+                showDeck={false} fillSides bodyStyle={styles.previewBody} />
         </AppDialog>
     );
 }
