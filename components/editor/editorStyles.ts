@@ -177,7 +177,6 @@ export function createEditorStyles(colors: ColorScheme, inset = 0) {
         color: colors.textSecondary,
         fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
     },
-    previewMeta: { fontSize: FontSize.xs, color: colors.textMuted },
     previewBody: {
         backgroundColor: colors.bgSecondary,
         borderRadius: Radius.inset,

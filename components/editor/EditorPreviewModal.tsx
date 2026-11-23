@@ -1,6 +1,5 @@
 import type { ComponentProps } from 'react';
 import { View } from 'react-native';
-import { Text } from '../AppText';
 import CardWebView from '../CardWebView';
 import { AppDialog } from '../ui/Dialog';
 import { SegmentedControl } from '../ui/Choice';
@@ -43,9 +42,6 @@ export function EditorPreviewModal({
 }: EditorPreviewModalProps) {
     return (
         <AppDialog visible={visible} onClose={onClose} title={l('Önizleme', 'Preview')} closeButton>
-            <Text style={styles.previewMeta} numberOfLines={1}>
-                {deck?.name.replaceAll('::', ' › ') ?? '—'}
-            </Text>
             <SegmentedControl
                 options={[
                     { value: 'question', label: l('Soru', 'Question') },
@@ -54,6 +50,7 @@ export function EditorPreviewModal({
                 value={side}
                 onChange={onSideChange}
                 accessibilityLabel={l('Önizleme', 'Preview')}
+                fill
             />
             <View style={[styles.previewBody, { height: bodyHeight }]}>
                 {payload && (
