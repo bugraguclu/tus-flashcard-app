@@ -4,7 +4,7 @@ import { FOOTER_LEGAL_IDS, page, link } from '../data/pages';
 const legalLinks = FOOTER_LEGAL_IDS.map(page).filter((p) => p.published);
 ---
 <footer class="site-footer">
-  <div class="footer-inner">
+  <div class="footer-inner site-container">
     <div class="footer-top">
       <a class="footer-brand" href="/">TusAnkiM</a>
       <nav aria-label="Diğer bağlantılar">
@@ -25,13 +25,13 @@ const legalLinks = FOOTER_LEGAL_IDS.map(page).filter((p) => p.published);
 </footer>
 <style>
   .site-footer { border-top: 1px solid #dde1e4; background: #fff; color: #596166; }
-  .footer-inner { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; padding-block: 2rem; }
+  .footer-inner { padding-block: 2rem; }
   .footer-top, .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; }
   .footer-brand { color: #24292c; font-size: 1.125rem; font-weight: 600; }
   nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
   a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; }
-  a:hover { color: #0e7469; }
+  @media (hover: hover) and (pointer: fine) { a:hover { color: #0e7469; } }
   .footer-disclaimer { font-size: .8125rem; line-height: 1.75; margin-block: 1rem; }
   .footer-bottom { border-top: 1px solid #e9ecee; padding-top: 1rem; font-size: .8125rem; }
-  @media (max-width: 600px) { .footer-inner { width: calc(100% - 2.5rem); } .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; } }
+  @media (max-width: 600px) { .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; } }
 </style>

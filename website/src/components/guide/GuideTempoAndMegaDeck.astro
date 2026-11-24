@@ -104,17 +104,17 @@ const xTicks = [1, 60, 120, 180];
         </p>
       </div>
       <a href="/calisma-plani/" class="button-primary shrink-0 self-start lg:self-auto">
-        Kendi sınav tarihinle planla →
+        Kendi sınav tarihinle planla
       </a>
     </div>
 
     <!-- 4 Candidate Stage Cards (migrated from HomePlan.astro and synced with PLANNER_PRESETS) -->
-    <ol role="list" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {presetCards.map(({ preset, sim, plannerUrl }, i) => (
-        <li class="guide-reveal rounded-2xl border border-line bg-white p-5 flex flex-col" style={`--d: ${i * 50}ms`}>
-          <p class="text-xs font-bold uppercase tracking-wider text-inkMuted">{preset.title}</p>
+    <ol role="list" class="mt-8 grid guide-cards gap-4">
+      {presetCards.map(({ preset, sim, plannerUrl }) => (
+        <li class="border-t border-line bg-white p-5 flex flex-col">
+          <p class="text-sm font-semibold text-inkMuted">{preset.title}</p>
           <h3 class="display text-lg text-ink mt-1.5">{preset.horizonLabel}</h3>
-          <p class="mt-4 flex items-baseline gap-1.5">
+          <p class="mt-4 flex flex-wrap items-baseline gap-1.5">
             <span class="display text-4xl text-teal tabular-nums">{sim.activePace}</span>
             <span class="text-sm text-inkMuted">yeni kart / gün</span>
           </p>
@@ -126,9 +126,9 @@ const xTicks = [1, 60, 120, 180];
           <p class="mt-4 text-sm text-inkMuted leading-relaxed flex-1">{preset.tip}</p>
           <div class="mt-4 pt-3 border-t border-lineLight flex flex-col gap-1">
             <a href={plannerUrl} class="inline-flex items-center min-h-[2.75rem] text-sm font-semibold text-teal hover:text-tealDark underline underline-offset-4">
-              Bu profili planlayıcıda aç →
+              Bu profili planlayıcıda aç
             </a>
-            <a href={preset.href} class="inline-flex items-center min-h-[2.75rem] text-xs font-medium text-inkMuted hover:text-teal underline underline-offset-4">
+            <a href={preset.href} class="inline-flex items-center min-h-[2.75rem] text-sm font-medium text-inkMuted hover:text-teal underline underline-offset-4">
               {preset.linkLabel}
             </a>
           </div>
@@ -177,8 +177,8 @@ const xTicks = [1, 60, 120, 180];
     </div>
 
     <!-- Moved from HomePlan.astro: Bitirilebilir deste vs Mega deste SVG chart & comparison -->
-    <div id="mega-deste-kiyasi" tabindex="-1" class="guide-subanchor mt-14 pt-12 border-t border-line grid lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-5">
+    <div id="mega-deste-kiyasi" tabindex="-1" class="guide-subanchor mt-14 pt-12 border-t border-line guide-split gap-8 items-center">
+      <div class="">
         <h3 class="display text-subsection tracking-tightest text-ink">
           Bitirilebilir deste, bitmeyen desteden önce gelir.
         </h3>
@@ -188,7 +188,7 @@ const xTicks = [1, 60, 120, 180];
         </p>
         <dl class="mt-6 space-y-4">
           <div>
-            <dt class="flex justify-between text-sm">
+            <dt class="flex flex-wrap justify-between gap-x-3 gap-y-1 text-sm">
               <span class="font-semibold text-ink">TusAnkiM · {totalCardsLabel} kart</span>
               <span class="tabular-nums font-bold text-teal">{pct(mine.memorizedPct)}</span>
             </dt>
@@ -196,11 +196,11 @@ const xTicks = [1, 60, 120, 180];
               <div class="guide-meter" role="img" aria-label={`${H}. günde ${totalCardsLabel} kartın ${pct(mine.memorizedPct)} kadarı hafızada`}>
                 <span style={`width: ${mine.memorizedPct}%`}></span>
               </div>
-              <p class="mt-1 text-xs text-inkMuted">İlk tur {mine.finishDay ?? H}. günde biter; kalan günler yalnız tekrar ve denemeye açılır.</p>
+              <p class="mt-1 text-sm text-inkMuted">İlk tur {mine.finishDay ?? H}. günde biter; kalan günler yalnız tekrar ve denemeye açılır.</p>
             </dd>
           </div>
           <div>
-            <dt class="flex justify-between text-sm">
+            <dt class="flex flex-wrap justify-between gap-x-3 gap-y-1 text-sm">
               <span class="font-semibold text-ink">Mega deste · {megaCardsLabel} kart</span>
               <span class="tabular-nums font-bold text-warm">{pct(mega.memorizedPct)}</span>
             </dt>
@@ -208,13 +208,13 @@ const xTicks = [1, 60, 120, 180];
               <div class="guide-meter guide-meter-warm" role="img" aria-label={`${H}. günde ${megaCardsLabel} kartın ${pct(mega.memorizedPct)} kadarı hafızada`}>
                 <span style={`width: ${mega.memorizedPct}%`}></span>
               </div>
-              <p class="mt-1 text-xs text-inkMuted">{H} günde ilk tur bitmez; son güne kadar yeni kart yükü sürer.</p>
+              <p class="mt-1 text-sm text-inkMuted">{H} günde ilk tur bitmez; son güne kadar yeni kart yükü sürer.</p>
             </dd>
           </div>
         </dl>
       </div>
 
-      <figure class="lg:col-span-7 rounded-2xl border border-line bg-white p-4 sm:p-6">
+      <figure class="border-t border-line bg-white p-4 sm:p-6">
         <figcaption class="flex flex-wrap items-center justify-between gap-2 text-sm">
           <span class="font-semibold text-ink">Günlük kart sayısı (yeni + tekrar · {H} gün, {P} yeni/gün)</span>
           <span class="guide-legend">
@@ -242,7 +242,7 @@ const xTicks = [1, 60, 120, 180];
           <path class="guide-chart-line" d={megaPath} stroke="#d9661a" style="--len: 900" />
           <path class="guide-chart-line" d={minePath} stroke="#0e7469" style="--len: 900" />
         </svg>
-        <p class="mt-2 text-xs text-inkMuted">
+        <p class="mt-2 text-sm text-inkMuted">
           Kaynak: TusAnkiM <span lang="en">FSRS-6</span> simülatörü (%{retention} hedef hatırlama).
           Günlük sınırları <a href="/yardim/deste-secenekleri/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">deste seçenekleri rehberinde</a>,
           kişisel eğrini <a href="/calisma-plani/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">Çalışma Planı aracında</a> görebilirsin.

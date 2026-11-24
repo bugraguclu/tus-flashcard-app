@@ -12,7 +12,7 @@ const branches = ref.bySubject
 <section id="referans-ozet" class="scroll-mt-24 py-14 sm:py-20 bg-white border-b border-line" aria-labelledby="ref-summary-heading">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-10">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-      <div class="max-w-2xl reveal">
+      <div class="max-w-2xl">
         <p class="kicker">Açık veri</p>
         <h2 id="ref-summary-heading" class="display text-section tracking-tightest text-ink mt-3">
           Çıkmış TUS referans özeti
@@ -26,12 +26,12 @@ const branches = ref.bySubject
         href="/referanslar/"
         class="inline-flex items-center min-h-[2.75rem] shrink-0 text-sm font-semibold text-teal underline underline-offset-4 hover:text-tealDark"
       >
-        1.195 soruyu incele →
+        1.195 soruyu incele
       </a>
     </div>
 
     <div
-      class="overflow-x-auto rounded-2xl border border-line bg-white"
+      class="reference-table overflow-x-auto border-y border-line bg-white"
       tabindex="0"
       role="region"
       aria-label="TUS referans özeti tablosu"
@@ -39,7 +39,7 @@ const branches = ref.bySubject
       <table class="w-full text-left border-collapse text-sm">
         <caption class="sr-only">Son 6 TUS ve 2026/2 Ağustos TUS referans dağılımı</caption>
         <thead>
-          <tr class="border-b border-line bg-surfaceSoft text-xs font-semibold text-inkMuted">
+          <tr class="border-b border-line bg-surfaceSoft text-sm font-semibold text-inkMuted">
             <th scope="col" class="py-3.5 px-5">Kapsam</th>
             <th scope="col" class="py-3.5 px-5 tabular-nums">Doğrudan</th>
             <th scope="col" class="py-3.5 px-5 tabular-nums">Dolaylı</th>
@@ -52,36 +52,36 @@ const branches = ref.bySubject
             <th scope="row" class="py-3.5 px-5 font-semibold text-ink whitespace-nowrap">
               Son 6 TUS (2024/1–2026/2 · 1.195 soru)
             </th>
-            <td class="py-3.5 px-5 text-gradeGood font-semibold">{o.dogrudan}</td>
-            <td class="py-3.5 px-5 text-warm font-semibold">{o.dolayli}</td>
-            <td class="py-3.5 px-5 text-ink font-semibold">{o.destek} / 1.195 ({pct(o.destekOran)})</td>
-            <td class="py-3.5 px-5 text-inkMuted">{num(o.konuKapsami)} / 1.195 ({pct(o.konuKapsamiOran)})</td>
+            <td data-col="Doğrudan" class="py-3.5 px-5 text-gradeGood font-semibold">{o.dogrudan}</td>
+            <td data-col="Dolaylı" class="py-3.5 px-5 text-warm font-semibold">{o.dolayli}</td>
+            <td data-col="Çözüm desteği" class="py-3.5 px-5 text-ink font-semibold">{o.destek} / 1.195 ({pct(o.destekOran)})</td>
+            <td data-col="Konu kapsamı" class="py-3.5 px-5 text-inkMuted">{num(o.konuKapsami)} / 1.195 ({pct(o.konuKapsamiOran)})</td>
           </tr>
           {exam2026_2 && (
             <tr>
               <th scope="row" class="py-3.5 px-5 font-semibold text-ink whitespace-nowrap">
                 2026/2 Ağustos (güncel katalog · 200 soru)
               </th>
-              <td class="py-3.5 px-5 text-gradeGood font-semibold">{exam2026_2.dogrudan}</td>
-              <td class="py-3.5 px-5 text-warm font-semibold">{exam2026_2.dolayli}</td>
-              <td class="py-3.5 px-5 text-ink font-semibold">{exam2026_2.destek} / 200 ({pct(exam2026_2.destekOran)})</td>
-              <td class="py-3.5 px-5 text-inkMuted">{exam2026_2.konuKapsami} / 200 ({pct(exam2026_2.konuKapsamiOran)})</td>
+              <td data-col="Doğrudan" class="py-3.5 px-5 text-gradeGood font-semibold">{exam2026_2.dogrudan}</td>
+              <td data-col="Dolaylı" class="py-3.5 px-5 text-warm font-semibold">{exam2026_2.dolayli}</td>
+              <td data-col="Çözüm desteği" class="py-3.5 px-5 text-ink font-semibold">{exam2026_2.destek} / 200 ({pct(exam2026_2.destekOran)})</td>
+              <td data-col="Konu kapsamı" class="py-3.5 px-5 text-inkMuted">{exam2026_2.konuKapsami} / 200 ({pct(exam2026_2.konuKapsamiOran)})</td>
             </tr>
           )}
           <tr>
             <th scope="row" class="py-3.5 px-5 font-semibold text-ink whitespace-nowrap">
               2026/2 Ağustos (sınav öncesi <code>{pre.commit}</code>)
             </th>
-            <td class="py-3.5 px-5 text-inkMuted" colspan="2">Sınavdan 2 gün önce ({pre.date})</td>
-            <td class="py-3.5 px-5 text-ink font-semibold">{pre.preExamEvet} / 200 ({pct((pre.preExamEvet / 200) * 100)})</td>
-            <td class="py-3.5 px-5 text-inkMuted">{pre.preExamKismen + pre.preExamHayir} soru sınav sonrası eklendi</td>
+            <td data-col="Ölçüm tarihi" class="py-3.5 px-5 text-inkMuted" colspan="2">Sınavdan 2 gün önce ({pre.date})</td>
+            <td data-col="Çözüm desteği" class="py-3.5 px-5 text-ink font-semibold">{pre.preExamEvet} / 200 ({pct((pre.preExamEvet / 200) * 100)})</td>
+            <td data-col="Konu kapsamı" class="py-3.5 px-5 text-inkMuted">{pre.preExamKismen + pre.preExamHayir} soru sınav sonrası eklendi</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <div class="mt-12 grid lg:grid-cols-12 gap-8">
-      <div class="lg:col-span-4 reveal">
+    <div class="mt-12 grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-8">
+      <div class="min-w-0">
         <h3 class="display text-subsection tracking-tightest text-ink">Ders ders çözüm desteği</h3>
         <p class="text-inkMuted mt-3 leading-relaxed text-sm">
           Her satır o dersin son 6 TUS'taki sorularını gösterir. Derse tıklayınca güçlü alanları, öncelikli boşlukları ve sınav bazlı tabloyu görürsün.
@@ -94,13 +94,13 @@ const branches = ref.bySubject
         </p>
       </div>
 
-      <ul role="list" class="lg:col-span-8 border-t border-lineLight">
+      <ul role="list" class="reference-branches min-w-0 border-t border-lineLight">
         {branches.map((b) => (
           <li>
-            <div class="branch-row">
+            <a href={`/referanslar/?ders=${encodeURIComponent(b.name)}`} class="branch-row">
               <span class="branch-name text-sm font-semibold">{b.name}</span>
               <span
-                class="segbar grow"
+                class="segbar "
                 role="img"
                 aria-label={`${b.summary.soru} sorunun ${b.summary.dogrudan} doğrudan, ${b.summary.dolayli} dolaylı, ${b.konuYalniz} yalnız konu`}
               >
@@ -109,8 +109,8 @@ const branches = ref.bySubject
                 <span class="seg-topic" style={`flex: ${b.konuYalniz} 0 0%`}></span>
                 <span class="seg-none" style={`flex: ${b.summary.yok} 0 0%`}></span>
               </span>
-              <span class="text-right text-sm font-bold tabular-nums text-ink">{pct(b.summary.destekOran)}</span>
-            </div>
+              <span class="text-right text-sm font-semibold tabular-nums text-ink">{pct(b.summary.destekOran)}</span>
+            </a>
           </li>
         ))}
       </ul>

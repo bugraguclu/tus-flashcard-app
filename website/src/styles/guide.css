@@ -2,28 +2,19 @@
  * All color tokens mirror tailwind.config.mjs (WCAG 2.2 AA verified). */
 
 .guide-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #0e7469;
+  display: block;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #596166;
 }
-.guide-kicker::before {
-  content: "";
-  inline-size: 0.375rem;
-  block-size: 0.375rem;
-  border-radius: 999px;
-  background: currentColor;
-}
-.guide-kicker-warm { color: #a3430a; }
+.guide-kicker-warm { color: #596166; }
 
 /* Keep anchor jumps (#mega-deste-kiyasi, TOC sections) and keyboard focus clear of header + sticky TOC (WCAG 2.4.11) */
 html:has(.guide-toc-bar) {
   scroll-padding-top: calc(var(--site-header-height, 4.75rem) + 4rem);
 }
+
 
 /* ── Sticky Scrollspy Table of Contents (MWG scrollspy guide) ────────────── */
 .guide-toc-bar {
@@ -32,6 +23,10 @@ html:has(.guide-toc-bar) {
   z-index: 30;
   background: #ffffff;
   border-bottom: 1px solid #dde1e4;
+}
+@media (max-height: 30em) {
+  html:has(.guide-toc-bar) { scroll-padding-top: 1rem; }
+  .guide-toc-bar { position: relative; top: auto; }
 }
 
 .guide-toc-list {
@@ -55,34 +50,47 @@ html:has(.guide-toc-bar) {
   flex-shrink: 0;
   min-block-size: 2.75rem;
   padding-inline: 0.875rem;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  font-size: 0.8125rem;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  font-size: 0.875rem;
   font-weight: 500;
   color: #596166;
   white-space: nowrap;
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  transition: color 150ms ease, border-color 150ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .guide-toc-link:hover {
     color: #0e7469;
-    background: #f3f5f6;
   }
 }
 
 /* Use :is() so older browsers without :target-current do not drop .target-current */
 .guide-toc-link:is(:target-current, .target-current) {
-  color: #0e7469;
-  background: #e4f4f1;
-  border-color: #14998a;
-  font-weight: 700;
+  color: #24292c;
+  border-color: #24292c;
+  font-weight: 600;
 }
 
 /* Zero scroll-margin-top so it never doubles html's scroll-padding-top */
 .guide-section,
 .guide-subanchor {
   scroll-margin-top: 0;
+  overflow-wrap: anywhere;
+}
+/* These minima follow the actual content width and the reader's text size. */
+.guide-section .grid > *, .guide-split > * { min-inline-size: 0; }
+.guide-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 2rem;
+}
+.guide-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--guide-card-width, 12rem)), 1fr));
+}
+.guide-reading-cards { --guide-card-width: 18rem; }
+.guide-calendar-dates {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
 }
 .guide-section:focus,
 .guide-subanchor:focus {
@@ -111,16 +119,19 @@ html:has(.guide-toc-bar) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 0.875rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #596166;
 }
 .guide-legend span {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 .guide-legend i {
   display: inline-block;
+  flex-shrink: 0;
   inline-size: 0.625rem;
   block-size: 0.625rem;
   border-radius: 0.2rem;
@@ -134,28 +145,13 @@ html:has(.guide-toc-bar) {
   vector-effect: non-scaling-stroke;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .guide-chart.is-in .guide-chart-line {
-    stroke-dasharray: var(--len, 1200);
-    animation: guide-draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  }
-  .guide-reveal.is-in {
-    animation: guide-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) backwards;
-  }
-}
-@keyframes guide-draw {
-  from { stroke-dashoffset: var(--len, 1200); }
-}
-@keyframes guide-fade-up {
-  from { opacity: 0; translate: 0 12px; }
-}
-
 /* ── Responsive Data Tables (MWG responsive-table guide) ─────────────────── */
 .guide-table-wrap {
   overflow-x: auto;
   max-inline-size: 100%;
+  min-inline-size: 0;
   container-type: inline-size;
-  border-radius: 1rem;
+  border-radius: .5rem;
   border: 1px solid #dde1e4;
   background: #ffffff;
 }
@@ -175,7 +171,7 @@ html:has(.guide-toc-bar) {
   border-bottom: 1px solid #dde1e4;
   padding: 0.75rem 0.875rem;
   text-align: left;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #596166;
   white-space: nowrap;
@@ -209,7 +205,7 @@ html:has(.guide-toc-bar) {
 }
 
 .guide-table-compact {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 .guide-table-compact thead th {
   white-space: normal;
@@ -220,7 +216,7 @@ html:has(.guide-toc-bar) {
   padding: 0.625rem 0.625rem;
 }
 
-@container (width >= 560px) {
+@container (width >= 35rem) {
   .guide-col-focus {
     min-inline-size: 16rem;
   }
@@ -228,7 +224,7 @@ html:has(.guide-toc-bar) {
 
 /* Container-adaptive stacked cards for narrow wide-table containers (zero horizontal overflow).
  * Style descendants of .guide-table-wrap (never the container itself, which cannot self-query). */
-@container (width < 560px) {
+@container (width < 35rem) {
   .guide-table:not(.guide-table-compact) {
     background: #f8f9fa;
     padding: 0.625rem;
@@ -241,6 +237,7 @@ html:has(.guide-toc-bar) {
   .guide-table:not(.guide-table-compact) th,
   .guide-table:not(.guide-table-compact) td {
     display: block;
+    white-space: normal;
   }
 
   .guide-table:not(.guide-table-compact) thead {
@@ -278,14 +275,14 @@ html:has(.guide-toc-bar) {
 
   .guide-table:not(.guide-table-compact) tbody td[data-col]::before {
     content: attr(data-col);
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     font-weight: 700;
     color: #596166;
   }
 }
 
-/* Compact 3-column tables remain tabular in desktop sidebars (~385px) and stack on narrow mobile (<340px) */
-@container (width < 340px) {
+/* Text-relative breakpoints also stack tables when the browser font size is enlarged. */
+@container (width < 21.25rem) {
   .guide-table-compact {
     background: #f8f9fa;
     padding: 0.625rem;
@@ -298,6 +295,7 @@ html:has(.guide-toc-bar) {
   .guide-table-compact th,
   .guide-table-compact td {
     display: block;
+    white-space: normal;
   }
 
   .guide-table-compact thead {
@@ -335,27 +333,9 @@ html:has(.guide-toc-bar) {
 
   .guide-table-compact tbody td[data-col]::before {
     content: attr(data-col);
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     font-weight: 700;
     color: #596166;
-  }
-}
-
-/* ── Modern Accordion progressive disclosure (MWG accordion guide) ───────── */
-.guide-faq details::details-content {
-  interpolate-size: allow-keywords;
-  overflow: clip;
-  contain: layout;
-}
-.guide-faq details:not([open])::details-content {
-  block-size: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .guide-faq details::details-content {
-    transition: block-size, content-visibility, display;
-    transition-duration: 0.25s;
-    transition-timing-function: ease-in-out;
-    transition-behavior: allow-discrete;
   }
 }
 
@@ -366,7 +346,10 @@ html:has(.guide-toc-bar) {
 
 /* ── Final CTA band ──────────────────────────────────────────────────────── */
 .guide-cta-band {
-  background:
-    radial-gradient(ellipse 60% 80% at 85% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 60%),
-    linear-gradient(135deg, #0e7469 0%, #0b5e55 100%);
+  border-top: 1px solid #dde1e4;
+  background: #f8f9fa;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .guide-help-link:hover p:first-child { color: #0e7469; text-decoration: underline; text-underline-offset: .2em; }
 }

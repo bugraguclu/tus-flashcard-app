@@ -92,7 +92,7 @@ const docSchema = {
 
     <nav aria-labelledby="related-heading" class="help-related">
       <h2 id="related-heading" tabindex="-1">İlgili rehberler</h2>
-      <ul>{related.map((item) => <li><a href={item.webPath}>{item.title}<span aria-hidden="true"> →</span></a></li>)}</ul>
+      <ul>{related.map((item) => <li><a href={item.webPath}>{item.title}</a></li>)}</ul>
       <a class="text-link" href="/yardim/">Tüm rehberler</a>
     </nav>
     <p class="help-contact">Sorunun çözülmediyse <a class="text-link" href="/destek/">destek sayfasından yazabilirsin</a>.</p>
@@ -172,15 +172,15 @@ const docSchema = {
   .help-reading .help-section-toggle { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 2.75rem; padding: .5rem .875rem; border: 1px solid #dde1e4; border-radius: .625rem; background: #f3f5f6; color: #0e7469; font-size: .875rem; font-weight: 600; list-style: none; }
   .help-section-toggle::-webkit-details-marker { display: none; }
   .help-section-picker[open] .help-section-toggle svg { rotate: 180deg; }
-  .help-section-panel { position: absolute; inset-inline: 0; top: calc(100% + .375rem); max-block-size: min(24rem, 52dvh); overflow: auto; padding: .375rem; border: 1px solid #dde1e4; border-radius: .625rem; background: #fff; box-shadow: 0 8px 24px rgba(36, 41, 44, .1); }
+  .help-section-panel { position: absolute; inset-inline: 0; top: calc(100% + .375rem); max-block-size: min(24rem, 52dvh); overflow: auto; padding: .375rem; border: 1px solid #dde1e4; border-radius: .625rem; background: #fff; box-shadow: 0 8px 24px rgba(36, 41, 44, .1); transform-origin: center top; }
   .help-section-panel a { display: flex; align-items: center; min-height: 2.75rem; padding: .5rem; border-radius: .375rem; color: #24292c; font-size: .875rem; }
-  .help-section-panel a:hover, .help-section-panel a:focus-visible { background: #e4f4f1; color: #0e7469; }
+  .help-section-panel a:focus-visible { color: #0e7469; }
+  @media (hover: hover) and (pointer: fine) { .help-section-panel a:hover { color: #0e7469; } }
   .help-section-panel a:focus-visible { outline-offset: -2px; }
   @media (prefers-reduced-motion: no-preference) {
-    .help-section-toggle svg { transition: rotate 160ms cubic-bezier(.23, 1, .32, 1); }
-    .help-section-picker[open] .help-section-panel { animation: help-sections-enter 160ms cubic-bezier(.23, 1, .32, 1) both; }
+    .help-section-picker[open] .help-section-panel { animation: help-sections-enter var(--motion-popover) var(--motion-ease-out) both; }
   }
-  @keyframes help-sections-enter { from { opacity: 0; translate: 0 -.25rem; } }
+  @keyframes help-sections-enter { from { opacity: 0; scale: .95; } }
   .help-start { margin-top: 1.5rem; }
   .help-start ol { list-style: decimal; padding-left: 1.5rem; margin-top: 1rem; line-height: 1.85; }
   .help-start li { padding-left: .35rem; margin-top: .65rem; }
@@ -201,7 +201,7 @@ const docSchema = {
   .help-related { border-top: 1px solid #dde1e4; padding-top: 2rem; margin-top: 2.75rem; }
   .help-related ul { margin-top: .75rem; margin-bottom: .75rem; }
   .help-related li a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #0e7469; min-height: 2.75rem; padding-block: .5rem; }
-  .help-related li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .help-related li a:hover { text-decoration: underline; text-underline-offset: 3px; } }
   .help-contact { font-size: .875rem; line-height: 1.8; color: #596166; margin-top: 2rem; }
   .help-screenshot { margin-top: 1.25rem; }
   .help-screenshot summary { color: #0e7469; font-weight: 400; }

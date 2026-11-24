@@ -3,23 +3,13 @@
 
 /* Shared section utilities used on /tus-calisma-rehberi/ */
 .kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #0e7469;
+  display: block;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #596166;
 }
-.kicker::before {
-  content: "";
-  inline-size: 0.375rem;
-  block-size: 0.375rem;
-  border-radius: 999px;
-  background: currentColor;
-}
-.kicker-warm { color: #a3430a; }
+.kicker-warm { color: #596166; }
 
 .meter {
   block-size: 0.5rem;
@@ -50,26 +40,6 @@
   border-radius: 0.2rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .reveal.is-in {
-    animation: planner-reveal-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) backwards;
-  }
-}
-@keyframes planner-reveal-in {
-  from { opacity: 0; translate: 0 14px; }
-}
-
-.cta-band {
-  background:
-    radial-gradient(ellipse 60% 80% at 85% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 60%),
-    linear-gradient(135deg, #0e7469 0%, #0b5e55 100%);
-  /* Cancel the footer's shared top margin so the band meets the footer. */
-  margin-block-end: -4rem;
-}
-@media (min-width: 1024px) {
-  .cta-band { margin-block-end: -5rem; }
-}
-
 /* Below-the-fold rendering deferral */
 #calisma-plani {
   content-visibility: auto;
@@ -85,50 +55,53 @@
   contain: layout style;
 }
 
+/* Size each control group by its available space, including enlarged browser text. */
+.planner-studio fieldset,
+.planner-studio .grid > *,
+.planner-options > * {
+  min-inline-size: 0;
+}
+.planner-options,
+.planner-kpis,
+.planner-settings,
+.planner-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--planner-column)), 1fr));
+}
+.planner-options { --planner-column: 5rem; }
+.planner-options-wide { --planner-column: 8rem; }
+.planner-options-courses { --planner-column: 12rem; }
+.planner-options-compact { --planner-column: 4rem; }
+.planner-kpis { --planner-column: 7rem; }
+.planner-settings { --planner-column: 8rem; }
+.planner-presets { --planner-column: 14rem; }
+.planner-studio .seg-radio-label,
+.planner-studio .course-check-label {
+  overflow-wrap: anywhere;
+}
+.planner-results { overflow-wrap: anywhere; }
+.planner-results table { overflow-wrap: normal; }
+
 /* Stage preset cards */
 .preset-card {
   position: relative;
-  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease;
+  transition: border-color 150ms ease;
 }
 .preset-card:has([data-preset-btn][aria-pressed="true"]) {
-  border-color: #0e7469;
-  background-color: #f4fbf9;
-  box-shadow: 0 0 0 1px #0e7469, 0 14px 30px -20px rgba(14, 116, 105, 0.45);
-}
-@media (hover: hover) and (pointer: fine) {
-  .preset-card:hover {
-    transform: translateY(-2px);
-    border-color: #14998a;
-  }
-}
-.preset-apply-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: 2.75rem;
-  padding: 0.5rem 0.875rem;
-  border-radius: 999px;
-  border: 1px solid #0e7469;
-  background: #ffffff;
-  color: #0e7469;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease;
+  border-color: #24292c;
+  background-color: #f8f9fa;
 }
 .preset-apply-btn[aria-pressed="true"] {
-  background: #0e7469;
+  background: #24292c;
+  border-color: #24292c;
   color: #ffffff;
 }
 @media (hover: hover) and (pointer: fine) {
-  .preset-apply-btn:hover {
-    background: #0b5e55;
-    border-color: #0b5e55;
-    color: #ffffff;
-  }
+  .preset-apply-btn:hover { border-color: #7d878d; }
+  .preset-apply-btn[aria-pressed="true"]:hover { background: #344344; }
 }
 .seg-radio-sub {
-  font-size: 0.6875rem;
+  font-size: 0.875rem;
   font-weight: 400;
   color: #596166;
 }
@@ -161,11 +134,11 @@ button[data-exam-quick][aria-pressed="true"] {
   gap: 0.375rem;
   min-block-size: 2.75rem;
   padding: 0.5rem 0.75rem;
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   border: 1px solid #dde1e4;
   background: #ffffff;
   color: #24292c;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
@@ -189,7 +162,7 @@ input[type="radio"]:focus-visible + .seg-radio-label {
   outline-offset: 2px;
 }
 
-/* Course multi-select pill checkboxes */
+/* Course multi-select checkboxes */
 .course-check-label {
   display: flex;
   align-items: center;
@@ -197,11 +170,11 @@ input[type="radio"]:focus-visible + .seg-radio-label {
   gap: 0.375rem;
   min-block-size: 2.75rem;
   padding: 0.5rem 0.625rem;
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   border: 1px solid #dde1e4;
   background: #ffffff;
   color: #24292c;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   cursor: pointer;
   transition: border-color 150ms ease, background-color 150ms ease;
 }
@@ -283,7 +256,6 @@ input[type="radio"]:focus-visible + .seg-radio-label {
   border: 2px solid #ffffff;
   border-radius: var(--slider-thumb-radius);
   background: var(--slider-thumb-color);
-  box-shadow: 0 2px 6px rgba(14, 116, 105, 0.35);
 }
 /* Firefox */
 .planner-range::-moz-range-track {
@@ -303,7 +275,6 @@ input[type="radio"]:focus-visible + .seg-radio-label {
   border: 2px solid #ffffff;
   border-radius: var(--slider-thumb-radius);
   background: var(--slider-thumb-color);
-  box-shadow: 0 2px 6px rgba(14, 116, 105, 0.35);
 }
 
 /* Native date/number inputs: >= 16px prevents iOS auto-zoom, >= 48px touch target */
@@ -379,19 +350,22 @@ input[type="radio"]:focus-visible + .seg-radio-label {
   position: relative;
   display: inline-flex;
   align-items: center;
+  max-inline-size: 100%;
 }
 .copy-tip {
   position: absolute;
   inset-block-end: calc(100% + 0.5rem);
-  inset-inline-start: 50%;
-  translate: -50% 4px;
+  inset-inline-start: 0;
+  translate: 0 4px;
   padding: 0.35rem 0.65rem;
   border-radius: 0.5rem;
   background: #24292c;
   color: #ffffff;
   font-size: 0.75rem;
   font-weight: 600;
-  white-space: nowrap;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   pointer-events: none;
   opacity: 0;
   transition: opacity 160ms ease, translate 160ms ease;
@@ -399,11 +373,11 @@ input[type="radio"]:focus-visible + .seg-radio-label {
 .copy-btn[data-copied] + .copy-tip,
 .copy-btn[data-failed] + .copy-tip {
   opacity: 1;
-  translate: -50% 0;
+  translate: 0 0;
 }
 @media (prefers-reduced-motion: reduce) {
   .copy-tip {
-    translate: -50% 0;
+    translate: 0 0;
   }
 }
 

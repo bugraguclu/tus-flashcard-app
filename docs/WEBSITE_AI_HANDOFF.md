@@ -4,6 +4,63 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 24 Kasım 2026 — Mobil, metin büyütme ve masaüstü yakınlaştırması
+
+- Üst menünün kırılma noktası artık 1168px kapsayıcı ve metin boyutuna göre
+  belirlenir; dar alanda yinelenen deneme çağrısı menüde kalır. Gerçek header
+  yüksekliği bölüm kaydırmasını belirler; kısa yatay ekranda header ve rehber
+  içindekiler alanı akışta kalır. Menü boyut değiştirirken görünür kontrole uyar.
+- İki parçalı ana sayfa, rehber ve araç düzenlerinde gereksiz 12 sütun aralıkları
+  kaldırıldı. Rehber kartları, planlayıcı seçenekleri ve puan sonuçları kullanılabilir
+  alana ve yazı boyutuna göre sütun sayısını değiştirir. Sayısal hesaplamalar korundu.
+- Ana sayfa referans tablosu dar alanda etiketli satırlar olur; tablo erişilebilirlik
+  rolleri Chromium/WebKit'te korunur. Rehber tablolarında sabit satır ve metin
+  kırpılması, filtrelerde daralan seçim alanları ve büyütülmüş kart düğmeleri düzeltildi.
+- Son kaynaklarda 33 rota × 6 genişlik (320–2560px), 33 rota × 3 genişlikte
+  %200 yazı, WebKit'te 80 görünüm ve Chromium'da gerçek %67–400 masaüstü zoom
+  ile 64 görünüm: toplam 441 kontrol, taşma/kontrol kırpılması/JS hatası yok.
+  Tüm son raporlar aynı kaynak SHA-256 özetiyle başlar ve biter.
+- Üretim build/check/verify ve kök `npm run quality` geçti (3.836 test, 5 atlanan).
+  Üretimde iki motorda menü/arama/kart/referans/puan/planlayıcı etkileşimleri,
+  14 ek odak/yeniden boyutlandırma/kısa ekran/404 kontrolü geçti. Fiziksel iPhone,
+  Safari uygulaması ve VoiceOver testi bu tur yapılmadı. Ayrıntılar ve görseller
+  `output/website-responsive-2026-11-23/README.md` altında.
+
+## 23 Kasım 2026 — İçeriği koruyan tasarım düzenlemesi
+
+- 34 statik sayfanın görünür ana içeriği, bölüm sırası, bölüm ve başlık kimlikleri
+  önceki üretim çıktısıyla karşılaştırıldı: metin veya bölüm kaybı yok. Yalnızca
+  bağlantı sonlarındaki dekoratif oklar kaldırıldı; bütün araçlar ve veriler korundu.
+- Belif Website `2c3b005` / `94659b7` ve Yemek Takibi `104fd175` / `ac6eb411`
+  tasarım kararları esas alındı: ortak koyu/beyaz butonlar, 8px köşe, akıcı ve
+  daha hafif başlıklar, beyaz/açık gri yüzeyler ve ince ayraçlar. Ticari font veya
+  marka varlığı alınmadı. Anlam taşıyan grafik ve değerlendirme renkleri korundu.
+- Ana sayfa ve çalışma rehberindeki dekoratif noktalar, kapsül eylemler,
+  gradyanlar, renkli gölgeler, yükselen kartlar ve kaydırma reveal animasyonları
+  kaldırıldı. Uygulama ekran görüntüleri sade bir zeminde gösterilir; ek fotoğraf
+  telefon çerçevesi yüklenmez. Planlayıcının form ve sonuç grupları sadeleştirildi.
+- Header, içerik ve footer aynı kapsayıcı kenarlarını kullanır. Mobil menü 960px
+  altında açılır; CSS ve menüyü kapatan media sorgusu eşleşir. Menü bağlantıları
+  ve butonlar en az 44px hedef taşır. Kenarlıksız kontroller hover sırasında yalnız
+  renk değiştirir; hover kuralları işaretçi desteğine göre uygulanır.
+- Son çağrı alanındaki negatif alt boşluk kaldırılarak footer'ın butonları
+  örtmesi düzeltildi. Ders çözüm desteği satırları artık ilgili `/referanslar/?ders=`
+  filtresini açar. Klavye odağı, arama, diyaloglar ve Reduce Motion korunur.
+- `website` build: 0 hata/uyarı/ipucu; verify: 34 HTML, 33 sitemap URL'si,
+  72 arama girdisi ve 1.195 referans kaydı başarılı. Kök `npm run quality` başarılı:
+  3.836 test geçti, 5 test atlandı; iOS hazırlık ve kaynak kayıt denetimi geçti.
+- Chromium: 33 rota × 6 genişlik (320/390/768/820/1024/1440px), taşma,
+  başlangıç kayması, header/footer çakışması ve JS hatası yok. WebKit: ana sayfa,
+  rehber, planlayıcı, referans ve puan sayfaları 320/390/820/1440px'de aynı
+  kontrollerden geçti. Menü, site araması, kart cevabı/değerlendirme/ders seçimi,
+  referans filtreleri, puan/%5 kesinti ve tablet demosu iki motorda da çalıştı.
+  Üretim önizlemesinde 10 sayfa/genişlik kontrolü ve aynı altı etkileşim başarılı;
+  planlayıcının profil/tarih/kapsam/haftalık düzen/hedef hatırlama/grafik birimi/
+  ders sıralaması kontrolleri Chromium ve WebKit'te doğrulandı. 960/961/1024px
+  header geçişi çakışmıyor; SSS hedefi 44×44px. Son üretim görselleri ve raporlar
+  `output/website-design-2026-11-23/` altında. Fiziksel iPhone / VoiceOver kontrolü
+  bu tur yapılmadı.
+
 ## 21 Kasım 2026 — Alt sayfaların okuma düzeni
 
 - Referans kayıtları ince ayraçlı satırlara dönüştü. Filtreler ayrı bir alanda;
@@ -327,3 +384,30 @@ komutu yerel dağıtım çıktısını da üretir.
 - `cd website && npm run build && npm run verify`: `astro check` **0 hata / 0 uyarı / 0 ipucu**, **31 sayfa**, tüm WCAG/MWG/CSP/bütünlük kontrolleri yeşil.
 - Canlı headless Chromium denetimi (`1440px`, `1024px`, `768px`, `375px`, `320px`): **0 JS hatası, 0 HTTP 4xx/5xx hatası, 0 yatay taşma, ilk yüklemede `scrollY === 0`, 0 WCAG AA kontrast ihlali (açılmış demo kartı dâhil), 0 mobil küçük dokunma hedefi.**
 - Kök depo `npm run quality`: `tsc --noEmit` temiz, **3.374 Vitest testi geçti**, `verify:ios` geçti.
+
+
+## 6. Web hareket sistemi (2026-11-24)
+
+- Süreler ve eğriler `lib/motion.ts` kaynağından `website/src/layouts/Layout.astro`
+  tarafından CSS değişkenlerine çevrilir; `dialog::backdrop` üzerinde de açıkça tanımlanır.
+  Referanslar: Hisse Analizi `0fb5221` / `800b587`, Yemek Takibi `1dc787d3`,
+  TusAnkiM mobil `3f7a7de1` / `7c7bad41`, Belif `d3e9e78` / `069fb8e`.
+- `website/src/styles/motion.css`: etkin düğmeler ve planlayıcı seçimleri %97 / 150 ms
+  basma geri bildirimi verir. Native select korunur; alan ve gezinme çizgisi kısa geçişlerle
+  yanıt verir. Kart cevabı, puan, sayaç ve hesaplama sonuçları animasyon beklemez.
+- `website/src/lib/dialogMotion.ts` ve `styles/dialog-motion.css`: native arama penceresi
+  %95 ölçekten 200 ms'de, yan menü sağ kenardan 260 ms'de açılır. Çıkışlar %80 sürededir;
+  native modal, perde ve odak koruması çıkış bitene kadar kalır. Escape, backdrop ve kapat
+  aynı yolu kullanır; Ctrl/Cmd+K aramanın devam eden kapanışını tersine çevirebilir.
+- `styles/disclosure-motion.css`: FAQ, yardım ve planlayıcı details içerikleri destekleyen
+  tarayıcılarda 200/160 ms açılır/kapanır. Yardım bölüm seçicisi sayfayı itmeden ölçeklenir.
+  Intrinsic-size geçişi desteklemeyen tarayıcılar native details davranışını sürdürür.
+  Reduce Motion açıkken hareket kaldırılır; hash, Find-in-Page ve JS'siz details korunur.
+- Doğrulama: Astro check 0 hata/uyarı/ipucu; üretim build + verify 34 HTML sayfası ve
+  33 sitemap URL'sinde geçti. Chrome ve yerel WebKit motorunda gerçek giriş/çıkış,
+  perdeyle kapama, odak dönüşü, kapanışı yeniden açma ve canlı Reduce Motion kontrol edildi.
+  Yardım hash'i, planlayıcı basma/seçim, native FAQ açma/kapama ve JS'siz FAQ ayrıca doğrulandı.
+  WebKit üretim çıktısında sıfır çalışma zamanı hatası verdi; geliştirme HMR modül hatası
+  üretim çıktısında tekrarlanmadı. Bu kayıt fiziksel iPhone/VoiceOver testi yerine geçmez.
+- Son kök `npm run quality`: TypeScript temiz; 3.836 test geçti, 5 test atlandı; iOS
+  yapılandırması ve kaynak kayıt doğrulaması geçti.

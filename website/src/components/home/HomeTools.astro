@@ -74,8 +74,7 @@ const tools = [
 
 <style>
   .tool-feature, .tool-card, .tool-calculator {
-    border: 1px solid #dde1e4;
-    border-radius: 1.25rem;
+    border-top: 1px solid #dde1e4;
     overflow: hidden;
     background: #fff;
   }
@@ -85,10 +84,11 @@ const tools = [
   }
 
   .tool-feature-copy, .tool-card-copy, .tool-calculator {
-    padding: clamp(1.25rem, 3vw, 2rem);
+    padding: 1.5rem 0;
   }
 
   .tool-feature-copy { align-self: center; }
+  .tool-card { padding-top: 1.5rem; }
 
   .tool-feature-stage {
     display: grid;
@@ -98,15 +98,14 @@ const tools = [
     padding: clamp(1rem, 3vw, 2rem) clamp(0.875rem, 3vw, 2rem) 0;
     max-block-size: 22.5rem;
     overflow: hidden;
-    background: linear-gradient(140deg, #e4f4f1, #f3f8f7);
+    background: #f8f9fa;
   }
 
   .tool-feature-stage :global(img), .tool-card-stage :global(img) {
     inline-size: 100%;
     block-size: auto;
-    border: 1px solid #cfdbd8;
-    border-radius: 0.85rem;
-    box-shadow: 0 0.75rem 1.5rem #16332e17;
+    border: 1px solid #dde1e4;
+    border-radius: .5rem;
   }
 
   .tool-feature-stage :global(img:first-child) { margin-block-start: 1.25rem; }
@@ -123,10 +122,10 @@ const tools = [
     block-size: clamp(16rem, 25vw, 18rem);
     overflow: hidden;
     padding: 1.25rem 1rem 0;
-    background: #edf3f6;
+    background: #f8f9fa;
   }
 
-  .tool-card:first-child .tool-card-stage { background: #eaf4f0; }
+
   .tool-card-stage :global(img) { inline-size: min(100%, 17rem); }
   .tool-card-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
 
@@ -144,15 +143,15 @@ const tools = [
     min-block-size: 2.75rem;
     margin-block-start: 0.5rem;
     color: #0e7469;
-    font-weight: 700;
+    font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
 
-  .tool-link:hover { color: #0b5e55; }
+  @media (hover: hover) and (pointer: fine) { .tool-link:hover { color: #0b5e55; } }
   .tool-calculator .tool-link { margin-block-start: 0; }
 
   @media (min-width: 768px) {
-    .tool-feature { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+    .tool-feature { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 2rem; padding-top: 1.5rem; }
   }
 </style>

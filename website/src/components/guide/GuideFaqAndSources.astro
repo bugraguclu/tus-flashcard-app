@@ -32,8 +32,8 @@ const helpfulGuides = [
 ---
 <!-- Guide FAQ Accordion (native details/summary, Expand/Collapse All) -->
 <section id="rehber-sss" tabindex="-1" class="guide-section py-14 sm:py-20 bg-surfaceSoft border-b border-line" aria-labelledby="guide-faq-heading">
-  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-    <div class="lg:col-span-4 space-y-4">
+  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-10 guide-split items-start">
+    <div class="space-y-4">
       <p class="guide-kicker">Sık Sorulanlar</p>
       <h2 id="guide-faq-heading" class="display text-section tracking-tightest text-ink">
         TUS çalışması hakkında sık sorulan sorular
@@ -52,11 +52,11 @@ const helpfulGuides = [
           <span class="label-expand">Tüm yanıtları aç</span>
           <span class="label-collapse">Tüm yanıtları kapat</span>
         </button>
-        <a href="/sss/" class="text-link">Ürün ve fiyat SSS →</a>
+        <a href="/sss/" class="text-link">Ürün ve fiyat SSS</a>
       </div>
     </div>
 
-    <div id="guide-faq-list" class="lg:col-span-8 faq guide-faq rounded-2xl border border-line bg-white px-5 sm:px-7 py-2">
+    <div id="guide-faq-list" class="faq guide-faq border-t border-line bg-white">
       {GUIDE_FAQS.map((item) => (
         <details>
           <summary><span>{item.q}</span></summary>
@@ -80,25 +80,25 @@ const helpfulGuides = [
             İlgili kullanım rehberleri ve resmî kaynaklar
           </h2>
         </div>
-        <a href="/yardim/" class="text-link">21 yardım rehberinin tümü →</a>
+        <a href="/yardim/" class="text-link">21 yardım rehberinin tümü</a>
       </div>
 
       <h3 class="sr-only">Uygulama kullanım rehberleri</h3>
-      <ul role="list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <ul role="list" class="grid guide-cards guide-reading-cards gap-4">
         {helpfulGuides.map((g) => (
           <li>
-            <a href={g.href} class="block h-full rounded-2xl border border-line bg-surfaceSoft p-5 hover:border-tealGraphic transition">
+            <a href={g.href} class="guide-help-link block h-full border-t border-line bg-white py-5">
               <p class="font-semibold text-ink">{g.title}</p>
               <p class="text-sm text-inkMuted mt-1.5 leading-relaxed">{g.text}</p>
-              <span class="mt-3 inline-flex items-center text-xs font-semibold text-teal">Rehberi aç →</span>
+              <span class="mt-3 inline-flex items-center text-sm font-semibold text-teal">Rehberi aç</span>
             </a>
           </li>
         ))}
       </ul>
     </div>
 
-    <div class="grid lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-7 rounded-2xl border border-line bg-surfaceSoft p-6 space-y-3">
+    <div class="guide-split gap-6 items-start">
+      <div class="border-t border-line bg-white p-6 space-y-3">
         <h3 class="display text-base text-ink">Doğrulanmış resmî ve akademik kaynaklar</h3>
         <ul class="space-y-1 text-sm">
           {OFFICIAL_SOURCES.map((src) => (
@@ -109,29 +109,29 @@ const helpfulGuides = [
                 rel="noopener noreferrer"
                 class="inline-flex items-center min-h-[2.75rem] py-1 font-medium text-teal underline underline-offset-2 hover:text-tealDark"
               >
-                {src.title} ↗<span class="sr-only"> (yeni sekmede açılır)</span>
+                {src.title}<span class="sr-only"> (yeni sekmede açılır)</span>
               </a>
-              <p class="text-xs text-inkMuted pb-1">{src.note}</p>
+              <p class="text-sm text-inkMuted pb-1">{src.note}</p>
             </li>
           ))}
         </ul>
       </div>
 
-      <aside class="lg:col-span-5 rounded-2xl border border-line bg-surfaceSoft p-6 space-y-4">
+      <aside class="border-t border-line bg-white p-6 space-y-4">
         <div class="space-y-2">
           <h3 class="display text-base text-ink">Kapsam notu ve editöryal şeffaflık</h3>
-          <p class="text-xs text-inkMuted leading-relaxed">
+          <p class="text-sm text-inkMuted leading-relaxed">
             Bu rehberdeki FSRS-6 süreleri, net aralıkları ve çalışma planları eğitim planlaması amaçlıdır; tıbbi tavsiye değildir
             ve resmî ÖSYM kılavuzlarının yerine geçmez. Sınav tarihleri, baraj ve %5 kesinti uygulamaları için sınava gireceğin
             dönemin güncel ÖSYM TUS Kılavuzu esas alınmalıdır.
           </p>
-          <p class="text-xs text-inkMuted leading-relaxed">
+          <p class="text-sm text-inkMuted leading-relaxed">
             Son 6 TUS referans eşleştirmeleri yapay zekâ destekli ön değerlendirmedir; bağımsız hekim editör onayı sürmektedir.
             Bir eksiklik veya düzeltme önerisi için <a href="/destek/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">Destek ve iletişim</a> sayfasından bize ulaşabilirsin.
           </p>
         </div>
 
-        <dl class="pt-4 border-t border-line text-xs text-inkMuted space-y-1.5">
+        <dl class="pt-4 border-t border-line text-sm text-inkMuted space-y-1.5">
           <div>
             <dt class="inline font-semibold text-ink">Hazırlayan: </dt>
             <dd class="inline">
@@ -157,29 +157,29 @@ const helpfulGuides = [
 </section>
 
 <!-- Final CTA band -->
-<section class="guide-cta-band text-white" aria-labelledby="guide-cta-bottom-heading">
-  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-10 py-14 sm:py-16 grid lg:grid-cols-12 gap-8 items-center">
-    <div class="lg:col-span-8">
+<section class="guide-cta-band text-ink" aria-labelledby="guide-cta-bottom-heading">
+  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-10 py-14 sm:py-16 guide-split gap-8 items-center">
+    <div class="">
       <h2 id="guide-cta-bottom-heading" class="display text-section tracking-tightest">
         Planını kurduysan bugün ilk 20 kartla başla.
       </h2>
-      <p class="mt-3 text-white/90 leading-relaxed max-w-2xl">
+      <p class="mt-3 text-inkMuted leading-relaxed max-w-2xl">
         Web uygulamasını ücretsiz aç, {num(catalog.totals.cards)} kartlık BKA TUS paketinden bir ders seç ve ilk tekrarını yap.
         Hesap açman gerekmez; kartların ve ilerlemen cihazında kalır.
       </p>
     </div>
-    <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+    <div class="flex flex-col sm:flex-row lg:flex-col gap-3">
       <a
         href={SITE.webAppUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center min-h-[3.25rem] px-7 rounded-full bg-white text-teal text-[0.9375rem] font-semibold hover:bg-tint transition"
+        class="button-primary"
       >
-        Ücretsiz Başla ↗<span class="sr-only"> (yeni sekmede açılır)</span>
+        Ücretsiz Başla<span class="sr-only"> (yeni sekmede açılır)</span>
       </a>
       <a
         href="/calisma-plani/"
-        class="inline-flex items-center justify-center min-h-[3.25rem] px-7 rounded-full border border-white/60 text-white text-[0.9375rem] font-semibold hover:bg-white/10 transition"
+        class="button-secondary"
       >
         Kişisel FSRS-6 Planlayıcı
       </a>

@@ -2,8 +2,8 @@
 import exams from '../../data/exams.json';
 ---
 <section id="tus-takvimi" tabindex="-1" class="guide-section py-12 sm:py-16 bg-white border-b border-line" aria-labelledby="calendar-heading">
-  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-8 items-start">
-    <div class="lg:col-span-4">
+  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-10 guide-split gap-8 items-start">
+    <div class="">
       <p class="guide-kicker guide-kicker-warm">TUS Ne Zaman?</p>
       <h2 id="calendar-heading" class="display text-section tracking-tightest text-ink mt-3">
         2027 TUS tarihleri ve takvim planlaması
@@ -14,18 +14,18 @@ import exams from '../../data/exams.json';
         Bu tampon dönemi, yeni bilgi yığmak yerine deneme analizine ve olgun tekrarlara ayır.
       </p>
       <a href="/calisma-plani/" class="text-link mt-2">
-        2027 sınavını seçip geri sayım planı kur →
+        2027 sınavını seçip geri sayım planı kur
       </a>
     </div>
 
-    <ul role="list" class="lg:col-span-8 grid sm:grid-cols-2 gap-4">
-      {exams.exams.map((e, i) => (
-        <li class="guide-reveal rounded-2xl border border-line bg-surfaceSoft p-5 sm:p-6 flex flex-col justify-between" style={`--d: ${i * 60}ms`}>
+    <ul role="list" class="grid guide-cards gap-4">
+      {exams.exams.map((e) => (
+        <li class="border-t border-line bg-white p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-start justify-between gap-3">
+            <div class="flex flex-wrap items-start justify-between gap-3">
               <h3 class="display text-lg text-ink">{e.name}</h3>
               <span
-                class="shrink-0 rounded-full bg-warmTint px-2.5 py-1 text-xs font-bold text-warm tabular-nums"
+                class="text-sm font-medium text-inkMuted tabular-nums"
                 data-days-left={e.examDate}
                 hidden
               ></span>
@@ -34,13 +34,13 @@ import exams from '../../data/exams.json';
               <time datetime={e.examDate}>{e.examDateLabel}</time>
             </p>
           </div>
-          <dl class="mt-5 pt-4 border-t border-line grid grid-cols-2 gap-3 text-sm">
+          <dl class="mt-5 pt-4 border-t border-line grid guide-calendar-dates gap-3 text-sm">
             <div>
-              <dt class="text-xs text-inkMuted">Başvuru</dt>
+              <dt class="text-sm text-inkMuted">Başvuru</dt>
               <dd class="font-semibold text-ink tabular-nums mt-0.5">{e.applicationLabel}</dd>
             </div>
             <div>
-              <dt class="text-xs text-inkMuted">Sonuç açıklaması</dt>
+              <dt class="text-sm text-inkMuted">Sonuç açıklaması</dt>
               <dd class="font-semibold text-ink tabular-nums mt-0.5">
                 <time datetime={e.resultDate}>{e.resultLabel}</time>
               </dd>

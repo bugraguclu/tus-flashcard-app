@@ -3,7 +3,7 @@ import { link, page } from '../data/pages';
 
 const suggestions = ['calisma-rehberi', 'puan', 'referanslar', 'yardim'].map(page);
 ---
-<dialog id="site-search" closedby="any" aria-labelledby="site-search-title">
+<dialog id="site-search" data-dialog-motion="popover" closedby="closerequest" aria-labelledby="site-search-title">
   <search class="search-panel">
     <div class="search-heading">
       <h2 id="site-search-title">Sitede ara</h2>
@@ -22,7 +22,7 @@ const suggestions = ['calisma-rehberi', 'puan', 'referanslar', 'yardim'].map(pag
     <div class="search-scroll">
       <p id="site-search-status" role="status"></p>
       <ul id="site-search-suggestions" aria-label="Önerilen sayfalar">
-        {suggestions.map((item) => <li><a href={link(item.path)}><strong>{item.title}</strong><span aria-hidden="true">›</span></a></li>)}
+        {suggestions.map((item) => <li><a href={link(item.path)}><strong>{item.title}</strong></a></li>)}
       </ul>
       <ul id="site-search-results" aria-label="Arama sonuçları" hidden></ul>
       <a id="site-search-help" class="text-link" href="/yardim/" hidden>Yardım Merkezi’ne git</a>
@@ -32,10 +32,12 @@ const suggestions = ['calisma-rehberi', 'puan', 'referanslar', 'yardim'].map(pag
 </dialog>
 
 <script>
+  import { dialogMotion } from '../lib/dialogMotion';
   import { createGuideSearch, guideSearchWords } from '../lib/guideSearch';
   import type { WebsiteSearchEntry } from '../lib/websiteSearchIndex';
 
   const dialog = document.querySelector<HTMLDialogElement>('#site-search')!;
+  const motion = dialogMotion(dialog);
   const opener = document.querySelector<HTMLButtonElement>('#site-search-open')!;
   const close = dialog.querySelector<HTMLButtonElement>('#site-search-close')!;
   const input = dialog.querySelector<HTMLInputElement>('#site-search-query')!;
@@ -115,12 +117,20 @@ const suggestions = ['calisma-rehberi', 'puan', 'referanslar', 'yardim'].map(pag
       : `${hits.length} sonuç`;
   }
 
+  function canOpen() {
+    const presented = document.querySelector('dialog[open]');
+    return !presented || (presented === dialog && dialog.dataset.dialogState === 'closing');
+  }
+
   function open(trigger?: HTMLElement) {
-    if (document.querySelector('dialog[open]')) return;
-    const active = document.activeElement;
-    returnFocus = trigger ?? (active instanceof HTMLElement && active !== document.body ? active : opener);
+    if (!canOpen()) return;
+    // Reversing an exit keeps the original return target, not the input inside the modal.
+    if (!dialog.open) {
+      const active = document.activeElement;
+      returnFocus = trigger ?? (active instanceof HTMLElement && active !== document.body ? active : opener);
+    }
     fit();
-    dialog.showModal();
+    if (!motion.open()) return;
     input.focus({ preventScroll: true });
     viewport?.addEventListener('resize', fit);
     viewport?.addEventListener('scroll', fit);
@@ -132,13 +142,13 @@ const suggestions = ['calisma-rehberi', 'puan', 'referanslar', 'yardim'].map(pag
     document.addEventListener('keydown', (event) => {
       if (event.defaultPrevented || event.isComposing || event.altKey || event.shiftKey ||
           !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k' ||
-          document.querySelector('dialog[open]')) return;
+          !canOpen()) return;
       event.preventDefault();
       if (!event.repeat) open();
     });
   }
 
-  close.addEventListener('click', () => dialog.close());
+  close.addEventListener('click', () => motion.close());
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
     viewport?.removeEventListener('resize', fit);
@@ -146,22 +156,11 @@ const suggestions = ['calisma-rehberi', 'puan', 'referanslar', 'yardim'].map(pag
     if (returnFocus) (returnFocus.getClientRects().length ? returnFocus : opener).focus({ preventScroll: true });
   });
 
-  // Emulate native light dismissal on Safari versions without closedby.
-  if (!('closedBy' in HTMLDialogElement.prototype)) {
-    let pressedOutside = false;
-    const outside = (event: PointerEvent) => {
-      const rect = dialog.getBoundingClientRect();
-      return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
-    };
-    dialog.addEventListener('pointerdown', (event) => { pressedOutside = outside(event); });
-    dialog.addEventListener('pointerup', (event) => { if (pressedOutside && outside(event)) dialog.close(); });
-  }
-
   dialog.addEventListener('click', (event) => {
     const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     returnFocus = null;
-    dialog.close();
+    motion.close();
   });
 
   input.addEventListener('input', () => {
@@ -183,7 +182,7 @@ const suggestions = ['calisma-rehberi', 'puan', 'referanslar', 'yardim'].map(pag
     if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === 'Escape') {
       event.preventDefault();
-      dialog.close();
+      motion.close();
       return;
     }
     const links = [...(suggestions.hidden ? results : suggestions).querySelectorAll<HTMLAnchorElement>('a')];
@@ -209,16 +208,16 @@ const suggestions = ['calisma-rehberi', 'puan', 'referanslar', 'yardim'].map(pag
     position: fixed; inset: calc(var(--search-top, 0px) + var(--search-gap)) 0 auto;
     margin: 0 auto; width: min(35rem, calc(100% - 1.5rem));
     max-height: calc(var(--search-height, 100dvh) - var(--search-gap) - .75rem);
-    padding: 0; border: 1px solid #dde1e4; border-radius: 1rem;
-    color: #24292c; background: #fff; box-shadow: 0 20px 56px rgb(24 44 40 / .22);
+    padding: 0; border: 1px solid #dde1e4; border-radius: .75rem;
+    color: #24292c; background: #fff; box-shadow: 0 8px 24px rgb(36 41 44 / .12);
     overflow: auto; overscroll-behavior: contain;
   }
   #site-search[open] { display: flex; }
   #site-search::backdrop { background: rgb(22 38 35 / .48); }
   .search-panel { display: flex; flex-direction: column; width: 100%; min-width: 0; padding: .75rem; }
   .search-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: .375rem; padding-left: .375rem; flex: none; }
-  .search-heading h2 { font-size: 1.125rem; font-weight: 700; letter-spacing: -.025em; }
-  .search-heading button, #site-search-clear { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .5rem; color: #596166; }
+  .search-heading h2 { font-size: 1.125rem; font-weight: 600; letter-spacing: -.025em; }
+  .search-heading button, #site-search-clear { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border-radius: .5rem; color: #596166; }
   .search-field {
     display: flex; align-items: center; gap: .625rem; flex: none;
     padding-left: .75rem; border: 1px solid #dde1e4; border-radius: .625rem; color: #0e7469;
@@ -230,39 +229,23 @@ const suggestions = ['calisma-rehberi', 'puan', 'referanslar', 'yardim'].map(pag
   #site-search-status { color: #596166; font-size: .8125rem; padding: 0 .625rem .375rem; }
   .search-scroll :global(li + li) { border-top: 1px solid #e9ecee; }
   .search-scroll :global(li a) {
-    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .125rem .5rem;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .125rem .5rem;
     min-height: 2.75rem; padding: .625rem; color: #24292c; border-radius: .5rem;
   }
-  .search-scroll :global(li a:focus-visible) { outline-offset: -3px; background: #eaf5f2; }
+  .search-scroll :global(li a:focus-visible) { outline-offset: -3px; }
   @media (hover: hover) and (pointer: fine) {
-    .search-scroll :global(li a:hover) { background: #eaf5f2; }
+    .search-scroll :global(li a:hover strong) { color: #0e7469; text-decoration: underline; text-underline-offset: .2em; }
   }
-  .search-scroll :global(a strong) { font-size: .9375rem; font-weight: 700; }
-  .search-scroll :global(a span) { color: #0e7469; font-size: .75rem; font-weight: 600; }
+  .search-scroll :global(li a > *) { min-width: 0; }
+  .search-scroll :global(a strong) { font-size: .9375rem; font-weight: 600; }
+  .search-scroll :global(a span) { color: #596166; font-size: .875rem; font-weight: 600; }
   .search-scroll :global(a small) {
     grid-column: 1 / -1; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
     color: #596166; font-size: .8125rem; line-height: 1.5;
   }
   #site-search-help, #site-search-retry { margin-inline: .625rem; }
-  @media (min-width: 801px) and (min-height: 500px) { #site-search { --search-gap: 5rem; } }
-  @media (prefers-reduced-motion: no-preference) {
-    #site-search[open] { animation: search-enter 200ms cubic-bezier(.23, 1, .32, 1); }
-    #site-search[open]::backdrop { animation: search-shade 200ms cubic-bezier(.23, 1, .32, 1); }
-    @supports (overlay: auto) and (transition-behavior: allow-discrete) {
-      #site-search, #site-search::backdrop {
-        opacity: 0;
-        transition: opacity 160ms, scale 160ms, overlay 160ms allow-discrete, display 160ms allow-discrete;
-        transition-timing-function: cubic-bezier(.23, 1, .32, 1);
-      }
-      #site-search { scale: .95; transform-origin: center top; }
-      #site-search[open], #site-search[open]::backdrop { animation: none; opacity: 1; transition-duration: 200ms; }
-      #site-search[open] { scale: 1; }
-      @starting-style {
-        #site-search[open] { opacity: 0; scale: .95; }
-        #site-search[open]::backdrop { opacity: 0; }
-      }
-    }
+  @media (max-width: 24em) {
+    .search-scroll :global(li a) { grid-template-columns: minmax(0, 1fr); }
   }
-  @keyframes search-enter { from { opacity: 0; scale: .95; } }
-  @keyframes search-shade { from { opacity: 0; } }
+  @media (min-width: 801px) and (min-height: 500px) { #site-search { --search-gap: 5rem; } }
 </style>

@@ -33,7 +33,7 @@ const retentionPct = mezunSim.input.retention;
     </p>
 
     <div class="mt-6 flex flex-wrap gap-3">
-      <a href="/calisma-plani/" class="button-primary">Kişisel FSRS-6 planını kur →</a>
+      <a href="/calisma-plani/" class="button-primary">Kişisel FSRS-6 planını kur</a>
       <a href="/puan-hesapla/" class="button-secondary">TUS puan &amp; hedef net hesapla</a>
       <a href="/kart-denemesi/" class="button-secondary">Kartları tablette dene</a>
     </div>
@@ -53,8 +53,8 @@ const retentionPct = mezunSim.input.retention;
 
 <!-- Direct-answer GEO summary block -->
 <section id="hizli-ozet" tabindex="-1" class="guide-section bg-white border-b border-line py-10 sm:py-14" aria-labelledby="tldr-heading">
-  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-8 items-start">
-    <div class="lg:col-span-5">
+  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-10 guide-split gap-8 items-start">
+    <div class="">
       <p class="guide-kicker">Hızlı Özet · Doğrudan Yanıt</p>
       <h2 id="tldr-heading" class="display text-section tracking-tightest text-ink mt-3">
         TUS nasıl çalışılır? Temel çerçeve.
@@ -67,28 +67,28 @@ const retentionPct = mezunSim.input.retention;
       </p>
     </div>
 
-    <dl class="lg:col-span-7 grid sm:grid-cols-2 gap-px rounded-2xl overflow-hidden border border-line bg-line">
+    <dl class="grid guide-cards gap-px rounded-lg overflow-hidden border border-line bg-line">
       <div class="bg-white p-5">
-        <dt class="text-xs font-bold uppercase tracking-wider text-inkMuted">Sınav yapısı, süre ve ağırlıklar</dt>
+        <dt class="text-sm font-semibold text-inkMuted">Sınav yapısı, süre ve ağırlıklar</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
           200 soru (100 Temel · 135 dk + 100 Klinik · 135 dk) · Temel Puanı <strong>%70 T + %30 K</strong> · Klinik Puanı <strong>%50 T + %50 K</strong> · 45 baraj ve %5 kesinti kuralı.
         </dd>
       </div>
       <div class="bg-white p-5">
-        <dt class="text-xs font-bold uppercase tracking-wider text-inkMuted">Önerilen çekirdek tempo</dt>
+        <dt class="text-sm font-semibold text-inkMuted">Önerilen çekirdek tempo</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
           {totalCards} kartta günde <strong>{mezunSim.activePace} yeni kart</strong> ile ilk tur <strong>{mezunSim.target.finishDay ?? mezunSim.input.days}. günde</strong> biter; {mezunSim.input.days} günde ortalama {num(mezunSim.target.avgCards)} kart (~{formatDurationTr(mezunSim.target.avgMinutes)}/gün).
         </dd>
       </div>
       <div class="bg-white p-5">
-        <dt class="text-xs font-bold uppercase tracking-wider text-inkMuted">Son 6 TUS açık referans verisi</dt>
+        <dt class="text-sm font-semibold text-inkMuted">Son 6 TUS açık referans verisi</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
           {num(refSummary.overall.soru)} soruda <strong>{refSummary.overall.destek} çözüm desteği ({pct(refSummary.overall.destekOran)})</strong>
           ({refSummary.overall.dogrudan} doğrudan + {refSummary.overall.dolayli} dolaylı) ve <strong>{num(refSummary.overall.konuKapsami)} ({pct(refSummary.overall.konuKapsamiOran)}) konu kapsamı</strong>.
         </dd>
       </div>
       <div class="bg-white p-5">
-        <dt class="text-xs font-bold uppercase tracking-wider text-inkMuted">Altın son 30 gün kuralı</dt>
+        <dt class="text-sm font-semibold text-inkMuted">Altın son 30 gün kuralı</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
           İlk turu sınavdan <strong>14–30 gün önce</strong> bitir; son haftalarda yeni kart açmayı durdurup deneme yanlışları ve olgun tekrarlara odaklan.
         </dd>

@@ -51,7 +51,7 @@ const pageSchema = {
 
       <div class="mt-3 flex flex-wrap gap-x-6 gap-y-1">
         <a href="/data/references.json" download class="text-link">Referans verilerini JSON olarak indir</a>
-        <a href="/tus-calisma-rehberi/#brans-stratejisi" class="text-link">11 branş çalışma stratejisini oku →</a>
+        <a href="/tus-calisma-rehberi/#brans-stratejisi" class="text-link">11 branş çalışma stratejisini oku</a>
       </div>
 
       <!-- KPI summary row -->
@@ -384,7 +384,7 @@ const pageSchema = {
   .ref-filters { margin-top: 1.25rem; padding: 1.5rem; background: #f8f9fa; border: 1px solid #dde1e4; border-radius: .75rem; }
   .ref-filters label { display: flex; align-items: center; min-height: 2rem; font-size: .875rem; font-weight: 500; }
   .ref-filters input[type="search"], .ref-filters select { width: 100%; min-height: 2.875rem; padding: .625rem .75rem; background-color: #fff; color: #24292c; border: 1px solid #dde1e4; border-radius: .5rem; font-size: 1rem; }
-  .ref-selects { display: grid; grid-template-columns: .8fr 1fr 1.2fr; gap: 1rem; margin-top: 1rem; }
+  .ref-selects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; margin-top: 1rem; }
   .ref-selects > div { min-width: 0; }
   .ref-filter-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; }
   .ref-pre-filter { display: flex; align-items: center; gap: .75rem; }
