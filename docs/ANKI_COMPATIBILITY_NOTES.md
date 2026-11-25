@@ -685,6 +685,8 @@ field row wears the ring after Tab, a click into a field drops it, and Tab out s
 
 **Evidence:** AnkiMobile daily review reminder, AnkiDroid-compatible 0/10/25/50/75/100/150/200/500 due-review thresholds, default-on provisional iOS authorization, no badge, notification policy/content tests. The web build shows the same reminder, with the same threshold rule and wording, through the browser Notification API — but only while the app is open in a tab, because a page cannot schedule system notifications without a push server; it asks for permission only from the Settings toggle and says so there (`lib/studyNotifications.web.ts`, `lib/studyNotifications.web.test.ts`). A reminder tap shows the deck list the app already has, closing the screens above it, rather than stacking a second one (`returnToDeckList`, `lib/backNavigation.test.ts`).
 
+**Permission regression (2026-11-25):** Provisional iOS authorization remains `limited` even when the system reports the alert interaction enabled. It is quiet Notification Center delivery, not banner/sound permission (registry `apple-notification-authorization`). An explicit permission action requests full alert authorization; the Kronometre exposes that action and Settings while delivery is quiet. Focused native permission and rendered-panel tests cover this transition (`lib/studyNotifications.native.test.ts`, `lib/stopwatchAlerts.render.test.ts`). Startup retains provisional authorization without a prompt.
+
 **Next compatibility gate:** Verify provisional and fully authorized delivery on a physical iPhone; vibration and LED/flash remain system-owned iOS settings
 
 ## Statistics and card info
@@ -813,3 +815,30 @@ the browser, open the mask editor and press Tamam without changes; the Occlusion
 unchanged. Export the deck and import it into Anki: the masks match.
 
 **Next compatibility gate:** Run the Image Occlusion iPhone smoke on a device
+
+
+## Study stopwatch (product-specific)
+
+This is an independent study tool, not an Anki capability or part of an `.apkg`. Public UI
+behavior was observed in the owner's installed TUSBuddy 11.7.0 on 2026-11-24 (registry
+`tusbuddy-stopwatch-observed-11-7`), without reading or translating its implementation.
+The start form supports free study, repeating fixed lengths and an ordered session program;
+programs and current progress survive a cold reopen. An early break keeps the current study
+block and its remaining duration. The running program can be edited and extended. New timer
+and manual recordings need five minutes; new manual entries must start within the last 24
+hours. Previously saved short/old sessions remain editable without changing measured times.
+
+The stopwatch and remembered choice start together; finishing inserts the recording and removes
+the running state in one SQLite savepoint. Failed reads/writes propagate to a recoverable error.
+Actions read the latest stored phase and are serialized across durable commits. On web,
+IndexedDB must commit before success; a failed start, finish, manual save, edit or deletion is
+rolled back for retry. Repeated Finish cannot duplicate a recording. Block reminders are re-armed
+on foreground/reopen, and enabling notifications schedules after the permission prompt resolves.
+The backup validator preserves optional program preferences; older backups retain their defaults.
+
+Evidence: `lib/stopwatchProgram.test.ts`, `lib/stopwatchStore.test.ts`,
+`lib/stopwatchWrites.test.ts`, `lib/useStopwatch.test.ts`, `lib/stopwatchForms.render.test.ts`,
+and the named web/native checks in [STOPWATCH_VERIFICATION.md](STOPWATCH_VERIFICATION.md).
+The owner explicitly waived the paired iPhone 13 test for this task on 2026-11-25; physical
+notification delivery remains unverified. These checks establish only the flows recorded there,
+not complete parity with another app.

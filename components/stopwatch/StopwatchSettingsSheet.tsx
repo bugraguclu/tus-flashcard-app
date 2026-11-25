@@ -3,13 +3,10 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { Spacing } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import {
-    MAX_BREAK_MINUTES,
-    MAX_FOCUS_MINUTES,
     MAX_GOAL_MINUTES,
     MIN_GOAL_MINUTES,
     formatGoalClock,
     localYmd,
-    stepBlockMinutes,
     stepDailyGoal,
     type StopwatchPrefs,
 } from '../../lib/stopwatch';
@@ -32,10 +29,9 @@ function dateFromYmd(ymd: string): Date {
     return new Date(year ?? 1970, (month ?? 1) - 1, day ?? 1, 12);
 }
 
-/** The Kronometre's settings: exam date, daily goal, and the study/break block lengths. */
+/** The Kronometre's settings: exam date and daily goal. Block lengths are chosen in the start form. */
 export default function StopwatchSettingsSheet({ visible, prefs, onChange, onClose }: StopwatchSettingsSheetProps) {
     const { l, localeTag } = useI18n();
-    const minuteLabel = (minutes: number) => (minutes > 0 ? l(`${minutes} dk`, `${minutes} min`) : l('Kapalı', 'Off'));
     const today = new Date();
 
     return (
@@ -80,34 +76,7 @@ export default function StopwatchSettingsSheet({ visible, prefs, onChange, onClo
                             canIncrement={prefs.dailyGoalMinutes < MAX_GOAL_MINUTES}
                         />
                     </ValueRow>
-                    <ValueRow
-                        label={l('Ders süresi', 'Study block')}
-                        summary={l('Bu süre dolunca mola vermeniz hatırlatılır.', 'You are reminded to take a break after this long.')}
-                    >
-                        <Stepper
-                            value={minuteLabel(prefs.focusMinutes)}
-                            onDecrement={() => onChange({ focusMinutes: stepBlockMinutes(prefs.focusMinutes, -1, MAX_FOCUS_MINUTES) })}
-                            onIncrement={() => onChange({ focusMinutes: stepBlockMinutes(prefs.focusMinutes, 1, MAX_FOCUS_MINUTES) })}
-                            decrementLabel={l('Ders süresini kısalt', 'Shorten the study block')}
-                            incrementLabel={l('Ders süresini uzat', 'Lengthen the study block')}
-                            canDecrement={prefs.focusMinutes > 0}
-                            canIncrement={prefs.focusMinutes < MAX_FOCUS_MINUTES}
-                        />
-                    </ValueRow>
-                    <ValueRow
-                        label={l('Mola süresi', 'Break length')}
-                        summary={l('Mola bu süreyi aşınca derse dönmeniz hatırlatılır.', 'You are reminded to get back after a break this long.')}
-                    >
-                        <Stepper
-                            value={minuteLabel(prefs.breakMinutes)}
-                            onDecrement={() => onChange({ breakMinutes: stepBlockMinutes(prefs.breakMinutes, -1, MAX_BREAK_MINUTES) })}
-                            onIncrement={() => onChange({ breakMinutes: stepBlockMinutes(prefs.breakMinutes, 1, MAX_BREAK_MINUTES) })}
-                            decrementLabel={l('Mola süresini kısalt', 'Shorten the break')}
-                            incrementLabel={l('Mola süresini uzat', 'Lengthen the break')}
-                            canDecrement={prefs.breakMinutes > 0}
-                            canIncrement={prefs.breakMinutes < MAX_BREAK_MINUTES}
-                        />
-                    </ValueRow>
+
                 </Card>
             </SheetScrollView>
         </AppSheet>

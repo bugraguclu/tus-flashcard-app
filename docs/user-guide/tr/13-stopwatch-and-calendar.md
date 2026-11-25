@@ -60,7 +60,13 @@ girmez; **Çalışma serisi**'ni ise etkiler. Bkz. [Çalışma serisi](12-statis
 3. **Tür Seçin**'e dokunup türü seçin: **1. Tekrar**–**8. Tekrar**, **Çıkmış TUS Soruları**,
    **Soru Çözümü**, **Dershane**, **Video Ders** veya **Deneme Sınavı**. Üstteki **Ara** kutusu
    listeyi süzer.
-4. **Başla**'ya dokunun; kronometre hemen başlar.
+4. Çalışma modunu seçin: **Serbest** süre sınırı koymaz. **Sabit süreli**, seçtiğiniz çalışma ve
+   mola sürelerini tekrar kullanır. **Oturumlu**, ayrı çalışma ve mola blokları oluşturur;
+   **Oturum ekle** ile uzatabilir, son oturumu kaldırabilirsiniz. Çalışma 15–150 dakika arasında 5'er dakika değişir. Molada 1, 3, 5 dakika;
+   ardından 150 dakikaya kadar 5'er dakikalık adımlar vardır.
+5. **Başla**'ya dokunun; kronometre başlar. Son seçtiğiniz mod ve süreler bir sonraki açılışta
+   korunur. Oturumlu programı çalışırken de canlı karttan düzenleyebilir ve uzatabilirsiniz.
+   Erken mola verip dönmek aynı çalışma bloğunun kalan süresinden devam eder.
 
 Sayfa en son başlattığınız ders ve türle açılır (ilk seferde **Karışık** ve **1. Tekrar**). Bir
 ders seçtiğinizde tekrar sayısı o dersin son "N. Tekrar" oturumundan devam eder.
@@ -85,7 +91,7 @@ sonlandırılan çalışmanın sürdürülemeyeceğini ve kaydedilecek çalışm
 Onaydaki **Sonlandır** oturumu kaydeder, **İptal** kronometreyi çalışır bırakır. Kaydedilen oturum
 **Bugün** altında ve Çalışma Takvimi'nde görünür, günlük hedefe ve **Çalışma serisi**'ne sayılır.
 
-Bir dakikadan kısa çalışmalar kaydedilmez: **Kısa çalışma** uyarısında **Sil** kronometreyi
+Beş dakikadan kısa çalışmalar kaydedilmez: **Kısa çalışma** uyarısında **Sil** kronometreyi
 kaydetmeden sıfırlar. Daha uzun bir oturumu kaydetmek istemiyorsanız bitirdikten sonra silin
 (bkz. [Oturumlar](#sessions)).
 
@@ -135,7 +141,7 @@ Kronometre'yi açmayı unuttuğunuz bir çalışmayı sonradan ekleyebilirsiniz:
 5. **Çalışma Ekle**'ye dokunun.
 
 Çalışma süresi, başlangıç ile bitiş arasındaki süreden toplam mola çıkarılarak hesaplanır. Oturum
-gelecekte bitemez ve 24 saatten uzun olamaz; molalar bu aralığı aşamaz ve geriye en az 1 dakika
+gelecekte bitemez, son 24 saat içinde başlamış olmalı ve 24 saatten uzun olamaz; molalar bu aralığı aşamaz ve geriye en az 5 dakika
 çalışma kalmalıdır. **Toplam Mola Süresi** girdiyseniz **Mola Sayısı** sıfır olamaz. Bir sorun varsa
 düğmenin altında yazar. Oturumun zaman aralığı başka bir Kronometre oturumuyla veya çalışan
 kronometreyle çakışıyorsa **Çalışmalar çakışıyor** uyarısı çakışan çalışmayı gösterir ve oturum
@@ -197,21 +203,21 @@ yazar. Günler takvime göre sayılır. **Kaldır** tarihi siler; sınav tarihi 
 ## Ders ve mola hatırlatmaları
 <!-- Uygulamada: Kronometre › başlıktaki zil düğmesi › Hatırlatmalar sayfası (components/stopwatch/StopwatchAlertsSheet.tsx) -->
 
-Bloğun uzunluklarını dişli düğmesindeki **Kronometre ayarları**'nda belirlersiniz:
+Blok uzunluklarını **Çalışmaya başla** formunda belirlersiniz: çalışma 15–150 dakika,
+5'er dakikalık adımlarla; mola 1, 3, 5 dakika ve ardından 150'ye kadar 5'er dakika. **Serbest** modda süre sınırı ve blok hatırlatması
+yoktur. **Oturumlu** programın canlı kartından süreleri ve sonraki oturumları değiştirebilirsiniz.
 
-- **Ders süresi:** Varsayılan 50 dk (5–180 dk). En kısanın altına inince **Kapalı** olur.
-- **Mola süresi:** Varsayılan 10 dk (5–60 dk) veya **Kapalı**.
-
-Bu uzunluklar çalışan oturumun kartındaki ilerleme çubuğunu da belirler; **Kapalı** olan için
-çubuk görünmez.
+Bu uzunluklar çalışan oturumun kartındaki ilerleme çubuğunu da belirler; **Serbest** modda blok
+çubuğu görünmez.
 
 Zil düğmesindeki **Hatırlatmalar** sayfasında **Ders ve mola hatırlatmaları** anahtarı (varsayılan
 açık) bildirimleri yönetir. Açıkken iPhone, ders bloğu bitince "Çalışma süresi doldu, mola
 zamanı!", mola bitince "Mola süreniz bitti, çalışma zamanı!" bildirimini gösterir; bildirime
 dokunmak Kronometre'yi açar.
 
-- Süre, bloğu başlattığınız veya moladan döndüğünüz andan sayılır. Ders bloğunun sonunda tek
-  bildirim gelir; çalışmayı sürdürürseniz ikincisi gelmez.
+- Erken mola, mevcut bloğun kalan çalışma süresini korur. **Oturumlu** programda sonraki
+  çalışma bloklarının bildirimleri de önceden kurulur; mola, düzenleme ve sonlandırma bekleyen
+  bildirimleri yeniler.
 - Moladan dönmezseniz mola bittikten 1, 3 ve 5 dakika sonra "Mola Süresini 1 Dakika Aştınız!"
   gibi yeniden hatırlatılırsınız. **Devam Et** bekleyen hatırlatmaları kaldırır.
 - Anahtarı açtığınızda iPhone bildirim izni ister. İzin kapalıysa sayfada bunu söyleyen bir satır

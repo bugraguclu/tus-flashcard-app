@@ -3,6 +3,9 @@ import { StyleSheet, View } from 'react-native';
 import { Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import type { StudyKind } from '../../lib/stopwatch';
+import { DEFAULT_STOPWATCH_PROGRAM, type StopwatchProgram } from '../../lib/stopwatchProgram';
+import { SheetScrollView } from '../SwipeDismissSheet';
+import StopwatchProgramEditor from './StopwatchProgramEditor';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { SelectRow } from '../ui/Rows';
@@ -12,6 +15,7 @@ import { StudyTypePicker, SubjectGridPicker } from './StudyPickers';
 import { studyTypeLabel } from './StudyTypeChips';
 
 export interface StudyChoice {
+    program?: StopwatchProgram;
     subject: string;
     kind: StudyKind;
     pass: number;
@@ -21,29 +25,36 @@ interface StudyStartSheetProps {
     visible: boolean;
     /** What the sheet offers first: the last subject and type started. */
     initial: StudyChoice;
+    initialProgram?: StopwatchProgram;
     recentSubjects: string[];
     /** The pass a new "N. Tekrar" session of the subject continues, from its latest one. */
     passOf: (subject: string) => number;
     onClose: () => void;
-    onStart: (choice: StudyChoice) => void;
+    onStart: (choice: StudyChoice) => void | Promise<void>;
 }
 
 /**
  * "Çalışmaya Başla": the course ("Ders seçin") and the type ("Tür Seçin") the stopwatch starts
  * with, chosen with the same pickers as the hand-entry form, then "Başla".
  */
-export default function StudyStartSheet({ visible, initial, recentSubjects, passOf, onClose, onStart }: StudyStartSheetProps) {
+export default function StudyStartSheet({ visible, initial, initialProgram, recentSubjects, passOf, onClose, onStart }: StudyStartSheetProps) {
     const { l } = useI18n();
     const colors = useThemeColors();
+    const startingRef = useRef(false);
+    const [starting, setStarting] = useState(false);
     const [choice, setChoice] = useState<StudyChoice>(initial);
+    const [program, setProgram] = useState(initialProgram ?? DEFAULT_STOPWATCH_PROGRAM);
+    const [startMs, setStartMs] = useState(Date.now);
     const [picker, setPicker] = useState<'subject' | 'type' | null>(null);
     // Read when the sheet opens only: the screen under it re-renders as its clock ticks.
-    const initialRef = useRef(initial);
-    initialRef.current = initial;
+    const initialRef = useRef({ initial, initialProgram });
+    initialRef.current = { initial, initialProgram };
 
     useEffect(() => {
         if (!visible) return;
-        setChoice(initialRef.current);
+        setChoice(initialRef.current.initial);
+        setProgram(initialRef.current.initialProgram ?? DEFAULT_STOPWATCH_PROGRAM);
+        setStartMs(Date.now());
         setPicker(null);
     }, [visible]);
 
@@ -75,12 +86,13 @@ export default function StudyStartSheet({ visible, initial, recentSubjects, pass
     return (
         <AppSheet
             visible={visible}
-            onClose={onClose}
+            onClose={() => { if (!startingRef.current) onClose(); }}
+            swipeEnabled={!starting}
             title={l('Çalışmaya başla', 'Start studying')}
             overlay={overlay}
             onCloseOverlay={() => setPicker(null)}
         >
-            <View style={styles.body}>
+            <SheetScrollView contentContainerStyle={styles.body} style={{ flexShrink: 1 }}>
                 <Card divided>
                     <SelectRow
                         label={l('Ders seçin', 'Subject')}
@@ -99,14 +111,26 @@ export default function StudyStartSheet({ visible, initial, recentSubjects, pass
                         accessibilityHint={l('Tür listesini açar', 'Opens the type list')}
                     />
                 </Card>
+                <StopwatchProgramEditor program={program} onChange={setProgram} startMs={startMs} />
                 <Button
                     label={l('Başla', 'Start')}
                     icon={<PlayIcon color={colors.onAccent} size={22} />}
                     // A sheet that is already closing has started once; a second tap must not start again.
-                    onPress={() => visible && onStart(choice)}
+                    onPress={async () => {
+                        if (!visible || startingRef.current) return;
+                        startingRef.current = true;
+                        setStarting(true);
+                        try {
+                            await onStart({ ...choice, program });
+                        } finally {
+                            startingRef.current = false;
+                            setStarting(false);
+                        }
+                    }}
+                    disabled={starting}
                     accessibilityLabel={l(`${choice.subject}, ${typeLabel}: kronometreyi başlat`, `Start the stopwatch: ${choice.subject}, ${typeLabel}`)}
                 />
-            </View>
+            </SheetScrollView>
         </AppSheet>
     );
 }

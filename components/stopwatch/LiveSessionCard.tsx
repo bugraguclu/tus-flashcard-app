@@ -2,6 +2,9 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
+import type { StopwatchProgram } from '../../lib/stopwatchProgram';
+import StopwatchProgramEditor from './StopwatchProgramEditor';
+import { IconButton } from '../ui/Button';
 import { blockProgress, formatStopwatchClock, type StudyKind } from '../../lib/stopwatch';
 import { formatClockHhMm, formatSessionDuration } from '../../lib/studyCalendar';
 import { BookIcon, CheckIcon } from './StopwatchIcons';
@@ -13,6 +16,9 @@ const MINUTE_MS = 60_000;
 
 /** The stopwatch that is running now, shown as today's latest entry. */
 export interface LiveSession {
+    program?: StopwatchProgram;
+    programIndex?: number;
+    blockMs?: number;
     subject: string;
     kind: StudyKind;
     pass: number;
@@ -31,6 +37,7 @@ interface LiveSessionCardProps {
     focusMinutes: number;
     breakMinutes: number;
     onEditNote: () => void;
+    onProgramChange?: (program: StopwatchProgram) => void;
 }
 
 /**
@@ -40,11 +47,11 @@ interface LiveSessionCardProps {
  * çıkarın") and how far the current study block or break has gone against its length — "%60 · 20
  * dk kaldı", "%100 · 15 dk aşıldı", "Mola aşımı: 3 dk" — with the start of its time range.
  */
-export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEditNote }: LiveSessionCardProps) {
+export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEditNote, onProgramChange }: LiveSessionCardProps) {
     const { l, locale } = useI18n();
     const colors = useThemeColors();
     const styles = timelineStyles(colors);
-    const progress = blockProgress(live.phaseMs, live.onBreak ? breakMinutes : focusMinutes);
+    const progress = blockProgress(live.blockMs ?? live.phaseMs, live.onBreak ? breakMinutes : focusMinutes);
     const type = studyTypeLabel(l, live.kind, live.pass);
     const barColor = live.onBreak ? colors.streak : colors.success;
 
@@ -69,20 +76,17 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
         <View style={styles.row}>
             <View style={styles.gutter}>
                 <View style={styles.line} />
-                <View style={styles.sideButtonSlot}>
-                    <TouchableOpacity
-                        style={styles.sideButton}
+                <View style={[styles.sideButtonSlot, local.gutterControls]}>
+                    <IconButton
                         onPress={onEditNote}
-                        hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
-                        accessibilityRole="button"
                         accessibilityLabel={live.note
                             ? l(`Çalışma notunu düzenle: ${live.note}`, `Edit the study note: ${live.note}`)
                             : l('Çalışmaya not ekle', 'Add a note to the session')}
                     >
-                        <BookIcon color={colors.success} size={16} />
-                    </TouchableOpacity>
+                        <BookIcon color={colors.success} size={20} />
+                    </IconButton>
                 </View>
-                <View style={[styles.nodeSlot, { pointerEvents: 'none' }]}>
+                <View style={[styles.nodeSlot, local.gutterControls, { pointerEvents: 'none' }]}>
                     <View style={styles.node}>
                         <CheckIcon color={colors.accent} size={18} />
                     </View>
@@ -91,7 +95,7 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
             <View style={styles.column}>
                 <View
                     style={[styles.card, local.card]}
-                    accessible
+                    accessible={live.program?.mode !== 'sessions'}
                     accessibilityLabel={live.onBreak
                         ? l(
                             `Şu an ${live.subject}, ${type}, molada. Mola süreniz ${formatStopwatchClock(live.phaseMs)}.${status ? ` ${status}.` : ''}`,
@@ -127,7 +131,7 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
                         <Text style={[local.sessionText, { color: colors.textSecondary }]}>
                             {live.onBreak ? l('Mola süreniz: ', 'Break time: ') : l('Oturum süreniz: ', 'Session time: ')}
                             {/* A break shows in the clock's colour; nothing sits behind the line. */}
-                            <Text style={[local.sessionClock, { color: live.onBreak ? colors.streak : colors.textPrimary }]}>{formatStopwatchClock(live.onBreak ? live.phaseMs : live.studyMs)}</Text>
+                            <Text style={[local.sessionClock, { color: live.onBreak ? colors.streak : colors.textPrimary }]}>{formatStopwatchClock(live.phaseMs)}</Text>
                         </Text>
                     </View>
                     <View style={[local.rule, { backgroundColor: colors.borderLight }]} />
@@ -158,6 +162,16 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
                             </View>
                         </View>
                     ) : null}
+                    {live.program?.mode === 'sessions' && onProgramChange ? (
+                        <StopwatchProgramEditor
+                            program={live.program}
+                            onChange={onProgramChange}
+                            startMs={live.startMs}
+                            allowModeChange={false}
+                            liveProgress={{ studyMs: live.studyMs, breakMs: live.breakMs }}
+                            minimumSessions={(live.programIndex ?? 0) + 1}
+                        />
+                    ) : null}
                 </View>
                 <Text style={styles.timeRange}>
                     {l('Zaman aralığı', 'Time range')} : {formatClockHhMm(live.startMs)} - . . .
@@ -168,6 +182,8 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
 }
 
 const local = StyleSheet.create({
+    // The program may grow far past the viewport; its note control stays beside the metadata.
+    gutterControls: { top: Spacing.sm, bottom: undefined, height: 96 },
     card: { flexDirection: 'column', gap: Spacing.sm },
     top: { flexDirection: 'row', gap: Spacing.md },
     sessionPill: { alignItems: 'center', paddingVertical: Spacing.xxs },

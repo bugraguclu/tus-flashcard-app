@@ -61,7 +61,11 @@ Stopwatch sessions do not appear in the Statistics charts or in the **Time** of 
    **Choose**.
 3. Tap **Type** and pick one: **Pass 1**–**Pass 8**, past TUS questions, question practice, prep
    course, video lesson or mock exam. The **Search** box above filters the list.
-4. Tap **Start**; the stopwatch starts at once.
+4. Choose **Free** for no time limit, **Fixed** to repeat chosen study/break lengths, or
+   **Sessions** for an ordered program. Study blocks range from 15 to 150 minutes, breaks start at 1, 3 or 5 minutes and then increase in five-minute steps to 150. Add a session or remove the last one.
+5. Tap **Start**. The last mode and lengths are remembered. A running Sessions program can
+   be edited or extended on its live card. An early break keeps the same block's remaining
+   study time; completed blocks are marked as active study accumulates.
 
 The sheet opens on the subject and type you last started (Karışık and **Pass 1** the first time).
 Choosing a subject continues its pass from that subject's latest "Pass N" session.
@@ -85,7 +89,7 @@ session cannot be continued, and the study and break totals that will be saved. 
 session, **Cancel** keeps the stopwatch running. The saved session appears under **Today** and in
 the Study Calendar, and counts for the daily goal and the **Study streak**.
 
-Sessions shorter than a minute are not saved: on **Short session**, **Delete** resets the stopwatch
+Sessions shorter than five minutes are not saved: on **Short session**, **Delete** resets the stopwatch
 without saving. If you do not want to keep a longer session, finish it and then delete it (see
 [Sessions](#sessions)).
 
@@ -135,7 +139,7 @@ If you forgot to start the stopwatch, add the session afterwards:
 
 The study time is the time from start to end less the total break. A session cannot end in the
 future or be longer than 24 hours; its breaks cannot be longer than that span and must leave at
-least a minute of study. With a **Total Break** entered, **Breaks** cannot be zero. Anything wrong
+least five minutes of study. With a **Total Break** entered, **Breaks** cannot be zero. Anything wrong
 is shown under the button. If the session's time overlaps another stopwatch session or the running
 stopwatch, **Sessions overlap** names the other session and the session is not added, so the same
 time is never counted twice. Overlapping card sessions is allowed. A session added by hand counts
@@ -196,24 +200,22 @@ back to **Add exam date**.
 ## Study and break reminders
 <!-- In the app: Stopwatch › bell button in the header › Reminders sheet (components/stopwatch/StopwatchAlertsSheet.tsx) -->
 
-Set the block lengths in **Stopwatch settings** (gear button):
-
-- **Study block:** 50 min by default (5–180 min). Going below the shortest turns it **Off**.
-- **Break length:** 10 min by default (5–60 min), or **Off**.
-
-These lengths also drive the progress bar on the running session's card; with one **Off**, its bar
-is not shown.
+Choose block lengths in **Start studying**: study blocks range from 15 to 150 minutes,
+breaks offer 1, 3, 5, then five-minute steps up to 150. **Free** mode has no time limit or block reminders.
+The running **Sessions** program can also be edited and extended on its live card.
 
 On the **Reminders** sheet (bell button), the **Study and break reminders** switch (on by default)
 controls notifications. While it is on, the iPhone shows "Study time is up, time for a break!" when
 a block ends and "Your break is over, time to study!" when a break ends; tapping the notification
 opens the Stopwatch.
 
-- Times run from when you started the block or came back from the break. A study block ends with
-  one notification; if you keep studying past the end, no second one follows.
+- An early break preserves the current block's remaining study time. In **Sessions** mode,
+  reminders for the later study blocks are scheduled as well; pausing, editing or finishing
+  replaces the pending reminders.
 - If you stay on a break, you are reminded again 1, 3 and 5 minutes after it ends ("Your break ran
   1 minute over!"). **Resume** removes the reminders still pending.
-- Turning the switch on asks for notification permission. If notifications are turned off for the
+- Turning the switch on asks for notification permission. If reminders are already on but
+  permission has not been requested, tap **Allow notifications**. If notifications are turned off for the
   app, the sheet says so and shows **Open Settings**.
 - Even with reminders off, the running session's card tells you when a block is over.
 

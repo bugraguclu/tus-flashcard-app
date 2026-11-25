@@ -7,8 +7,12 @@
  */
 
 import { getDB } from './db';
-import { getDbSetting, setDbSetting } from './dbSettings';
+import { getDbSetting } from './dbSettings';
+import type { StopwatchProgram } from './stopwatchProgram';
 import {
+    MIN_SESSION_MS,
+    finishStopwatch,
+    startStopwatch,
     clampBreakCount,
     clampPass,
     isValidStudySessionRecord,
@@ -20,6 +24,7 @@ import {
     withStudySessionDefaults,
     type RunningStopwatch,
     type StopwatchPrefs,
+    type StudyKind,
     type StudySessionDraft,
     type StudySessionRecord,
     type StudySessionRow,
@@ -41,8 +46,31 @@ function sessionValues(record: StudySessionRecord): unknown[] {
     ];
 }
 
+// Unlike optional metadata, the stopwatch must distinguish a failed read/write from success.
+function readSetting(key: string): string | null {
+    return getDB().getFirstSync<{ value: string }>('SELECT value FROM settings WHERE key = ?', key)?.value ?? null;
+}
+
+function writeSetting(key: string, value: string): void {
+    getDB().runSync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', key, value);
+}
+
+function transition<T>(write: () => T): T {
+    const db = getDB();
+    db.execSync('SAVEPOINT stopwatch_transition;');
+    try {
+        const result = write();
+        db.execSync('RELEASE SAVEPOINT stopwatch_transition;');
+        return result;
+    } catch (error) {
+        db.execSync('ROLLBACK TO SAVEPOINT stopwatch_transition;');
+        db.execSync('RELEASE SAVEPOINT stopwatch_transition;');
+        throw error;
+    }
+}
+
 export function loadStopwatchPrefs(): StopwatchPrefs {
-    const raw = getDbSetting(PREFS_KEY);
+    const raw = readSetting(PREFS_KEY);
     if (!raw) return normalizeStopwatchPrefs(null);
     try {
         return normalizeStopwatchPrefs(JSON.parse(raw));
@@ -54,21 +82,47 @@ export function loadStopwatchPrefs(): StopwatchPrefs {
 /** Store the preferences after normalizing them, and return what was stored. */
 export function saveStopwatchPrefs(prefs: StopwatchPrefs): StopwatchPrefs {
     const normalized = normalizeStopwatchPrefs(prefs);
-    setDbSetting(PREFS_KEY, JSON.stringify(normalized));
+    writeSetting(PREFS_KEY, JSON.stringify(normalized));
     return normalized;
 }
 
 export function loadRunningStopwatch(): RunningStopwatch | null {
-    return parseRunningStopwatch(getDbSetting(RUNNING_KEY));
+    return parseRunningStopwatch(readSetting(RUNNING_KEY));
 }
 
 /** Persist the running stopwatch, or forget it when `state` is null. */
 export function saveRunningStopwatch(state: RunningStopwatch | null): void {
     if (state) {
-        setDbSetting(RUNNING_KEY, JSON.stringify(state));
+        writeSetting(RUNNING_KEY, JSON.stringify(state));
         return;
     }
     getDB().runSync('DELETE FROM settings WHERE key = ?', RUNNING_KEY);
+}
+
+/** Start and remember the choice together; an already running session always wins. */
+export function startStoredStopwatch(subject: string, pass: number, kind: StudyKind, nowMs = Date.now(), program?: StopwatchProgram) {
+    return transition(() => {
+        const prefs = loadStopwatchPrefs();
+        const existing = loadRunningStopwatch();
+        if (existing) return { running: existing, prefs };
+        const running = startStopwatch(subject, pass, nowMs, kind, program);
+        if (!running.subject) throw new Error('Invalid study subject');
+        const nextPrefs = saveStopwatchPrefs({ ...prefs, ...(program ? { program } : {}), plan: { subject: running.subject, kind: running.kind, pass: running.pass } });
+        saveRunningStopwatch(running);
+        return { running, prefs: nextPrefs };
+    });
+}
+
+/** Save and clear as one SQLite operation. Retrying Finish cannot insert the same session twice. */
+export function finishStoredStopwatch(nowMs = Date.now()): StudySessionRecord | null {
+    return transition(() => {
+        const running = loadRunningStopwatch();
+        if (!running) return null;
+        const draft = finishStopwatch(running, nowMs);
+        const record = draft.studyMs >= MIN_SESSION_MS ? insertStudySession(draft, 'timer', nowMs) : null;
+        saveRunningStopwatch(null);
+        return record;
+    });
 }
 
 function readRecords(sql: string, ...params: unknown[]): StudySessionRecord[] {
@@ -126,6 +180,16 @@ export function updateStudySession(id: number, draft: StudySessionDraft): void {
         clean.subject, clean.kind, clean.pass, clean.startMs, clean.endMs, clean.studyMs, clean.breakMs,
         clean.breakCount, clean.note, id,
     );
+}
+
+export function readStudySession(id: number): StudySessionRecord | null {
+    return readRecords(`SELECT ${SESSION_COLUMNS} FROM study_sessions WHERE id = ?`, id)[0] ?? null;
+}
+
+/** Reinsert the exact row after a failed durable deletion, without overwriting another record. */
+export function restoreStudySessionRecord(record: StudySessionRecord): void {
+    if (!isValidStudySessionRecord(record)) throw new Error('Invalid study session');
+    getDB().runSync(`INSERT INTO study_sessions (${SESSION_COLUMNS}) VALUES (${SESSION_PLACEHOLDERS})`, ...sessionValues(record));
 }
 
 export function deleteStudySession(id: number): void {

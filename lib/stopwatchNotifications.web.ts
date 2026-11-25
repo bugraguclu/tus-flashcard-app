@@ -17,7 +17,7 @@ export type { StopwatchAlertCopy } from './stopwatch';
 export const STOPWATCH_ALERT_KIND = 'tus-stopwatch-block';
 
 export interface StopwatchAlertPermission {
-    state: 'granted' | 'denied' | 'undetermined' | 'unavailable';
+    state: 'granted' | 'limited' | 'denied' | 'undetermined' | 'unavailable';
     canAskAgain: boolean;
 }
 

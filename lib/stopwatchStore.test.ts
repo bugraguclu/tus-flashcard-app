@@ -8,6 +8,8 @@ vi.mock('./db', () => ({ getDB: () => dbHolder.db }));
 
 import {
     deleteStudySession,
+    finishStoredStopwatch,
+    startStoredStopwatch,
     fetchStudySessionsBetween,
     insertStudySession,
     latestStudyPass,
@@ -160,4 +162,79 @@ describe('preferences and the running stopwatch', () => {
         saveRunningStopwatch(null);
         expect(loadRunningStopwatch()).toBeNull();
     });
+});
+
+
+describe('stopwatch transitions are atomic and retryable', () => {
+    it('does not report a running stopwatch or preferences as saved when SQLite rejects them', () => {
+        db.execSync("CREATE TRIGGER reject_settings BEFORE INSERT ON settings BEGIN SELECT RAISE(ABORT, 'disk full'); END;");
+        expect(() => saveRunningStopwatch(startStopwatch('Anatomi', 1, T0))).toThrow('disk full');
+        expect(() => saveStopwatchPrefs(DEFAULT_STOPWATCH_PREFS)).toThrow('disk full');
+    });
+
+    it('does not mistake a read error for an idle stopwatch', () => {
+        const spy = vi.spyOn(db, 'getFirstSync').mockImplementation(() => { throw new Error('read failed'); });
+        expect(() => loadRunningStopwatch()).toThrow('read failed');
+        expect(() => loadStopwatchPrefs()).toThrow('read failed');
+        spy.mockRestore();
+    });
+
+    it('starts once and never replaces an existing session on a second tap', () => {
+        const first = startStoredStopwatch('Anatomi', 2, 'video', T0);
+        const second = startStoredStopwatch('Patoloji', 1, 'pass', T0 + MINUTE);
+        expect(first.running).toEqual(startStopwatch('Anatomi', 2, T0, 'video'));
+        expect(second).toEqual(first);
+        expect(loadRunningStopwatch()).toEqual(first.running);
+        expect(loadStopwatchPrefs().plan).toEqual({ subject: 'Anatomi', pass: 2, kind: 'video' });
+    });
+
+    it('rolls the remembered choice back if the stopwatch cannot be started', () => {
+        saveStopwatchPrefs(DEFAULT_STOPWATCH_PREFS);
+        db.execSync("CREATE TRIGGER reject_running BEFORE INSERT ON settings WHEN NEW.key = 'tus_stopwatch_running_v1' BEGIN SELECT RAISE(ABORT, 'disk full'); END;");
+        expect(() => startStoredStopwatch('Anatomi', 2, 'video', T0)).toThrow('disk full');
+        expect(loadRunningStopwatch()).toBeNull();
+        expect(loadStopwatchPrefs()).toEqual(DEFAULT_STOPWATCH_PREFS);
+    });
+
+    it('saves a finished session only once even when Finish is invoked twice', () => {
+        const state = startStopwatch('Farmakoloji', 3, T0, 'questions');
+        saveRunningStopwatch(state);
+        const saved = finishStoredStopwatch(T0 + 50 * MINUTE);
+        expect(saved).toMatchObject({ subject: 'Farmakoloji', kind: 'questions', pass: 3, studyMs: 50 * MINUTE });
+        expect(loadRunningStopwatch()).toBeNull();
+        expect(finishStoredStopwatch(T0 + 51 * MINUTE)).toBeNull();
+        expect(readStudySessionsForBackup()).toEqual([saved]);
+    });
+
+    it('keeps the running session and removes the partial save if clearing it fails', () => {
+        const state = startStopwatch('Farmakoloji', 3, T0);
+        saveRunningStopwatch(state);
+        db.execSync("CREATE TRIGGER reject_clear BEFORE DELETE ON settings WHEN OLD.key = 'tus_stopwatch_running_v1' BEGIN SELECT RAISE(ABORT, 'disk full'); END;");
+        expect(() => finishStoredStopwatch(T0 + 50 * MINUTE)).toThrow('disk full');
+        expect(loadRunningStopwatch()).toEqual(state);
+        expect(readStudySessionsForBackup()).toEqual([]);
+        db.execSync('DROP TRIGGER reject_clear;');
+        expect(finishStoredStopwatch(T0 + 51 * MINUTE)?.studyMs).toBe(51 * MINUTE);
+        expect(readStudySessionsForBackup()).toHaveLength(1);
+    });
+
+    it('keeps the stopwatch if inserting the session fails, and discards only confirmed short sessions', () => {
+        const state = startStopwatch('Patoloji', 1, T0);
+        saveRunningStopwatch(state);
+        db.execSync("CREATE TRIGGER reject_session BEFORE INSERT ON study_sessions BEGIN SELECT RAISE(ABORT, 'disk full'); END;");
+        expect(() => finishStoredStopwatch(T0 + 5 * MINUTE)).toThrow('disk full');
+        expect(loadRunningStopwatch()).toEqual(state);
+        expect(finishStoredStopwatch(T0 + 5 * MINUTE - 1)).toBeNull();
+        expect(loadRunningStopwatch()).toBeNull();
+        expect(readStudySessionsForBackup()).toEqual([]);
+    });
+});
+
+
+it('keeps the TUS Buddy five-minute timer boundary exact', () => {
+    saveRunningStopwatch(startStopwatch('Anatomi', 1, T0));
+    expect(finishStoredStopwatch(T0 + 5 * MINUTE - 1)).toBeNull();
+    saveRunningStopwatch(startStopwatch('Anatomi', 1, T0));
+    expect(finishStoredStopwatch(T0 + 5 * MINUTE)?.studyMs).toBe(5 * MINUTE);
+    expect(readStudySessionsForBackup()).toHaveLength(1);
 });

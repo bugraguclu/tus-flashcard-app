@@ -76,7 +76,7 @@ interface SessionEditorSheetProps {
     recentSubjects: string[];
     passOf: (subject: string) => number;
     onClose: () => void;
-    onSave: (draft: StudySessionDraft, recordId: number | null) => void;
+    onSave: (draft: StudySessionDraft, recordId: number | null) => void | Promise<void>;
 }
 
 type Field = 'start' | 'end';
@@ -101,6 +101,8 @@ export default function SessionEditorSheet({
 }: SessionEditorSheetProps) {
     const { l, localeTag } = useI18n();
     const colors = useThemeColors();
+    const savingRef = useRef(false);
+    const [saving, setSaving] = useState(false);
     const [subject, setSubject] = useState('');
     const [kind, setKind] = useState<StudyKind>('pass');
     const [pass, setPass] = useState(1);
@@ -139,7 +141,7 @@ export default function SessionEditorSheet({
             setSubject(choice.subject);
             setKind(choice.kind);
             setPass(choice.pass);
-            setStartMs(end - 60 * MINUTE_MS);
+            setStartMs(end);
             setEndMs(end);
             setBreakMs(0);
             setBreakCount(0);
@@ -150,15 +152,22 @@ export default function SessionEditorSheet({
     // A session saved before breaks were counted may hold break time with no count; correcting
     // only its note or its subject must not be refused for that.
     const breaksUntouched = original !== null && breakMs === original.breakMs && breakCount === original.breakCount;
-    const problem = manualSessionProblem({ startMs, endMs, breakMs, breakCount: breaksUntouched ? undefined : breakCount }, Date.now());
+    const measuredTimesUnchanged = original !== null
+        && startMs === original.startMs && endMs === original.endMs && breakMs === original.breakMs;
+    const validationProblem = manualSessionProblem({ startMs, endMs, breakMs, breakCount: breaksUntouched ? undefined : breakCount }, Date.now(), original !== null && startMs === original.startMs);
+    // A note-only edit preserves older measured recordings even when the clock or entry limits changed.
+    const problem: ManualSessionProblem | null = measuredTimesUnchanged
+        ? !breaksUntouched && breakMs >= MINUTE_MS && breakCount <= 0 ? 'breakCount' : null
+        : validationProblem;
     const problemText = (value: ManualSessionProblem) => {
         switch (value) {
+            case 'past': return l('Yalnızca son 24 saat içinde başlayan bir çalışma ekleyebilirsiniz.', 'A new session must have started within the last 24 hours.');
             case 'order': return l('Çalışma bitişi, başlangıcından sonra olmalı.', 'The session must end after it starts.');
             case 'future': return l('Çalışma gelecekte bitemez.', 'A session cannot end in the future.');
             case 'tooLong': return l('Bir çalışma 24 saatten uzun olamaz.', 'A session cannot be longer than 24 hours.');
             case 'break': return l('Mola süresi, başlangıç ile bitiş arasındaki süreyi aşamaz.', 'The breaks cannot be longer than the session.');
             case 'breakCount': return l('Mola süresi girildiği için mola sayısı sıfırdan büyük olmalıdır.', 'A break time is entered, so the number of breaks must be above zero.');
-            default: return l('Molalar düşüldükten sonra en az 1 dakika çalışma kalmalı.', 'At least a minute of study must be left after the breaks.');
+            default: return l('Molalar düşüldükten sonra en az 5 dakika çalışma kalmalı.', 'At least five minutes of study must be left after the breaks.');
         }
     };
     const error = !subject ? l('Bir ders seçin.', 'Choose a subject.') : problem ? problemText(problem) : null;
@@ -185,29 +194,30 @@ export default function SessionEditorSheet({
      * this check existed can still have their notes corrected.
      */
     const findOverlap = (): (SessionSpan & { subject: string; running: boolean }) | null => {
-        try {
-            const spans: (SessionSpan & { subject: string; running: boolean })[] = fetchStudySessionsBetween(startMs, endMs)
-                .map((session) => ({ id: session.id, startMs: session.startMs, endMs: session.endMs, subject: session.subject, running: false }));
-            const running = loadRunningStopwatch();
-            if (running) spans.push({ id: null, startMs: running.startedAtMs, endMs: Date.now(), subject: running.subject, running: true });
-            return overlappingSession({ startMs, endMs }, spans, recordId);
-        } catch (error) {
-            // The save that follows reads the same store and reports its own failure.
-            console.warn('[Stopwatch] overlap check failed:', error);
-            return null;
-        }
+        const spans: (SessionSpan & { subject: string; running: boolean })[] = fetchStudySessionsBetween(startMs, endMs)
+            .map((session) => ({ id: session.id, startMs: session.startMs, endMs: session.endMs, subject: session.subject, running: false }));
+        const running = loadRunningStopwatch();
+        if (running) spans.push({ id: null, startMs: running.startedAtMs, endMs: Date.now(), subject: running.subject, running: true });
+        return overlappingSession({ startMs, endMs }, spans, recordId);
     };
 
-    const save = () => {
+    const save = async () => {
         // A sheet that is already closing has saved once; a second tap must not add the session again.
-        if (error || !visible) return;
+        if (error || !visible || savingRef.current) return;
         const draft = draftFromManualEntry({ subject, kind, pass, startMs, endMs, breakMs, breakCount, note });
         // Untouched times keep the study time as stored, which an older session may hold as less
         // than its span less its breaks; it is never reinterpreted by an edit of its note alone.
         const timesUnchanged = original !== null
             && startMs === original.startMs && endMs === original.endMs && breakMs === original.breakMs;
         const spanUnchanged = original !== null && startMs === original.startMs && endMs === original.endMs;
-        const clash = spanUnchanged ? null : findOverlap();
+        let clash: ReturnType<typeof findOverlap>;
+        try {
+            clash = spanUnchanged ? null : findOverlap();
+        } catch (error) {
+            console.warn('[Stopwatch] overlap check failed:', error);
+            alert(l('Kaydedilemedi', 'Could not save'), l('Diğer çalışmalar kontrol edilemedi. Lütfen yeniden deneyin.', 'Other sessions could not be checked. Please try again.'));
+            return;
+        }
         if (clash) {
             alert(
                 l('Çalışmalar çakışıyor', 'Sessions overlap'),
@@ -220,7 +230,14 @@ export default function SessionEditorSheet({
             );
             return;
         }
-        onSave(timesUnchanged ? { ...draft, studyMs: original.studyMs } : draft, recordId);
+        savingRef.current = true;
+        setSaving(true);
+        try {
+            await onSave(timesUnchanged ? { ...draft, studyMs: original.studyMs } : draft, recordId);
+        } finally {
+            savingRef.current = false;
+            setSaving(false);
+        }
     };
 
     const breakMinutes = Math.floor(breakMs / MINUTE_MS);
@@ -275,7 +292,8 @@ export default function SessionEditorSheet({
     return (
         <AppSheet
             visible={visible}
-            onClose={onClose}
+            onClose={() => { if (!savingRef.current) onClose(); }}
+            swipeEnabled={!saving}
             avoidKeyboard
             overlay={overlay}
             onCloseOverlay={() => {
@@ -374,7 +392,7 @@ export default function SessionEditorSheet({
                 <Button
                     label={recordId !== null ? l('Değişiklikleri kaydet', 'Save changes') : l('Çalışma ekle', 'Add session')}
                     onPress={save}
-                    disabled={Boolean(error)}
+                    disabled={Boolean(error) || saving}
                     accessibilityLabel={recordId !== null ? l('Değişiklikleri kaydet', 'Save changes') : l('Çalışma ekle', 'Add session')}
                 />
                 {error ? <Text style={[Type.bodyStrong, styles.error, { color: colors.danger }]} accessibilityLiveRegion="polite">{error}</Text> : null}
