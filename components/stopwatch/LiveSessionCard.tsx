@@ -76,7 +76,7 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
         <View style={styles.row}>
             <View style={styles.gutter}>
                 <View style={styles.line} />
-                <View style={[styles.sideButtonSlot, local.gutterControls]}>
+                <View style={[styles.sideButtonSlot, local.gutterControls, local.noteControl]}>
                     <IconButton
                         onPress={onEditNote}
                         accessibilityLabel={live.note
@@ -139,6 +139,8 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
                         style={local.messageRow}
                         onPress={onEditNote}
                         disabled={live.onBreak}
+                        focusable={false}
+                        aria-hidden
                         accessibilityElementsHidden
                         importantForAccessibility="no-hide-descendants"
                     >
@@ -182,6 +184,8 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
 const local = StyleSheet.create({
     // The program may grow far past the viewport; its note control stays beside the metadata.
     gutterControls: { top: Spacing.sm, bottom: undefined, height: 96 },
+    // The decorative timeline node must not cover the note button's keyboard ring.
+    noteControl: { zIndex: 1 },
     card: { flexDirection: 'column', gap: Spacing.sm },
     top: { flexDirection: 'row', gap: Spacing.md },
     sessionPill: { alignItems: 'center', paddingVertical: Spacing.xxs },

@@ -144,9 +144,13 @@ export function useWebKeyboardNavigation({ ringColor, haloColor, onShortcut }: {
 // (`fieldRowProps`, lib/fieldRowFocus.ts) wears the ring on the row rather than on its input. A list
 // row whose main control is only part of it (`data-hover-row`, lib/webHover.ts) wears the ring on
 // the whole row, just inside its edge, instead of a box around the name alone.
-// A button whose visible shape is smaller than what it takes presses for (the dock's raised ＋ with
-// its caption under it) wears the ring on that shape, marked `data-focus-face`.
+// A control whose visible shape is smaller than its press area (a calendar day, a standalone
+// checkbox or the dock's raised ＋ with its caption) wears the ring on `data-focus-face`.
 const FOCUS_RING_CSS = `
+/* React Native Web's switch input covers a pill but has square corners of its own. */
+[data-switch] input[role="switch"] { border-radius: 9999px; }
+/* Its thumb has an independent focus halo; the shared keyboard ring is the sole indicator. */
+[data-switch] > div { box-shadow: none !important; }
 html:not([data-focus-ring]) :focus { outline: none !important; }
 html[data-focus-ring] :focus {
     outline: 2px solid var(--tus-focus-ring) !important;
@@ -158,8 +162,8 @@ html[data-focus-ring] [data-focus-inset]:focus {
     outline-offset: -2px !important;
     box-shadow: inset 0 0 0 4px var(--tus-focus-halo) !important;
 }
-html[data-focus-ring] :is(button, [role="button"]):focus:has([data-focus-face]) { outline: none !important; box-shadow: none !important; }
-html[data-focus-ring] :is(button, [role="button"]):focus [data-focus-face] {
+html[data-focus-ring] :is(button, [role="button"], [role="checkbox"], [role="radio"]):focus:has([data-focus-face]) { outline: none !important; box-shadow: none !important; }
+html[data-focus-ring] :is(button, [role="button"], [role="checkbox"], [role="radio"]):focus [data-focus-face] {
     outline: 2px solid var(--tus-focus-ring) !important;
     outline-offset: 2px !important;
     box-shadow: 0 0 0 2px var(--tus-focus-halo) !important;

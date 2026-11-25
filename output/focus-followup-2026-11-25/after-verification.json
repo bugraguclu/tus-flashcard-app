@@ -1,0 +1,632 @@
+[
+  {
+    "engine": "chromium",
+    "width": 1000,
+    "theme": "dark",
+    "case": "search clear hover, keyboard, 44pt target and Space clearing",
+    "hover": {
+      "target": {
+        "background": "none",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": {
+        "background": "linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06))",
+        "outline": "none",
+        "width": "3px",
+        "radius": "10px"
+      },
+      "rect": {
+        "x": 851,
+        "y": 125,
+        "width": 44,
+        "height": 42,
+        "top": 125,
+        "right": 895,
+        "bottom": 167,
+        "left": 851
+      },
+      "faceRect": {
+        "x": 863,
+        "y": 136,
+        "width": 20,
+        "height": 20,
+        "top": 136,
+        "right": 883,
+        "bottom": 156,
+        "left": 863
+      }
+    },
+    "focus": {
+      "target": {
+        "background": "none",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": {
+        "background": "none",
+        "outline": "solid",
+        "width": "2px",
+        "radius": "10px"
+      },
+      "rect": {
+        "x": 851,
+        "y": 125,
+        "width": 44,
+        "height": 42,
+        "top": 125,
+        "right": 895,
+        "bottom": 167,
+        "left": 851
+      },
+      "faceRect": {
+        "x": 863,
+        "y": 136,
+        "width": 20,
+        "height": 20,
+        "top": 136,
+        "right": 883,
+        "bottom": 156,
+        "left": 863
+      }
+    },
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "width": 1000,
+    "theme": "dark",
+    "case": "password accessory rounded feedback and show/hide preserving value",
+    "hover": {
+      "target": {
+        "background": "linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06))",
+        "outline": "none",
+        "width": "3px",
+        "radius": "9999px"
+      },
+      "face": null,
+      "rect": {
+        "x": 665,
+        "y": 259,
+        "width": 44,
+        "height": 44,
+        "top": 259,
+        "right": 709,
+        "bottom": 303,
+        "left": 665
+      }
+    },
+    "focus": {
+      "target": {
+        "background": "none",
+        "outline": "solid",
+        "width": "2px",
+        "radius": "9999px"
+      },
+      "face": null,
+      "rect": {
+        "x": 665,
+        "y": 259,
+        "width": 44,
+        "height": 44,
+        "top": 259,
+        "right": 709,
+        "bottom": 303,
+        "left": 665
+      }
+    },
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "width": 1000,
+    "theme": "dark",
+    "case": "recorder pause/resume/redo face, Space and caption click (synthetic microphone)",
+    "hover": {
+      "target": {
+        "background": "none",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": {
+        "background": "linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06))",
+        "outline": "none",
+        "width": "3px",
+        "radius": "9999px"
+      },
+      "rect": {
+        "x": 390,
+        "y": 481.5,
+        "width": 48,
+        "height": 67,
+        "top": 481.5,
+        "right": 438,
+        "bottom": 548.5,
+        "left": 390
+      },
+      "faceRect": {
+        "x": 390,
+        "y": 481.5,
+        "width": 48,
+        "height": 48,
+        "top": 481.5,
+        "right": 438,
+        "bottom": 529.5,
+        "left": 390
+      }
+    },
+    "focus": {
+      "target": {
+        "background": "none",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": {
+        "background": "none",
+        "outline": "solid",
+        "width": "2px",
+        "radius": "9999px"
+      },
+      "rect": {
+        "x": 390,
+        "y": 481.5,
+        "width": 48,
+        "height": 67,
+        "top": 481.5,
+        "right": 438,
+        "bottom": 548.5,
+        "left": 390
+      },
+      "faceRect": {
+        "x": 390,
+        "y": 481.5,
+        "width": 48,
+        "height": 48,
+        "top": 481.5,
+        "right": 438,
+        "bottom": 529.5,
+        "left": 390
+      }
+    },
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "theme": "light",
+    "case": "search clear hover, keyboard, 44pt target and Space clearing",
+    "hover": {
+      "target": {
+        "background": "none",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": {
+        "background": "linear-gradient(rgba(0, 0, 0, 0.043), rgba(0, 0, 0, 0.043))",
+        "outline": "none",
+        "width": "3px",
+        "radius": "10px"
+      },
+      "rect": {
+        "x": 281,
+        "y": 125,
+        "width": 44,
+        "height": 42,
+        "top": 125,
+        "right": 325,
+        "bottom": 167,
+        "left": 281
+      },
+      "faceRect": {
+        "x": 293,
+        "y": 136,
+        "width": 20,
+        "height": 20,
+        "top": 136,
+        "right": 313,
+        "bottom": 156,
+        "left": 293
+      }
+    },
+    "focus": {
+      "target": {
+        "background": "none",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": {
+        "background": "none",
+        "outline": "solid",
+        "width": "2px",
+        "radius": "10px"
+      },
+      "rect": {
+        "x": 281,
+        "y": 125,
+        "width": 44,
+        "height": 42,
+        "top": 125,
+        "right": 325,
+        "bottom": 167,
+        "left": 281
+      },
+      "faceRect": {
+        "x": 293,
+        "y": 136,
+        "width": 20,
+        "height": 20,
+        "top": 136,
+        "right": 313,
+        "bottom": 156,
+        "left": 293
+      }
+    },
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "theme": "light",
+    "case": "password accessory rounded feedback and show/hide preserving value",
+    "hover": {
+      "target": {
+        "background": "linear-gradient(rgba(0, 0, 0, 0.043), rgba(0, 0, 0, 0.043))",
+        "outline": "none",
+        "width": "3px",
+        "radius": "9999px"
+      },
+      "face": null,
+      "rect": {
+        "x": 321,
+        "y": 281,
+        "width": 44,
+        "height": 44,
+        "top": 281,
+        "right": 365,
+        "bottom": 325,
+        "left": 321
+      }
+    },
+    "focus": {
+      "target": {
+        "background": "none",
+        "outline": "solid",
+        "width": "2px",
+        "radius": "9999px"
+      },
+      "face": null,
+      "rect": {
+        "x": 321,
+        "y": 281,
+        "width": 44,
+        "height": 44,
+        "top": 281,
+        "right": 365,
+        "bottom": 325,
+        "left": 321
+      }
+    },
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "theme": "light",
+    "case": "recorder pause/resume/redo face, Space and caption click (synthetic microphone)",
+    "hover": {
+      "target": {
+        "background": "none",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": {
+        "background": "linear-gradient(rgba(0, 0, 0, 0.043), rgba(0, 0, 0, 0.043))",
+        "outline": "none",
+        "width": "3px",
+        "radius": "9999px"
+      },
+      "rect": {
+        "x": 85,
+        "y": 746.5,
+        "width": 48,
+        "height": 67,
+        "top": 746.5,
+        "right": 133,
+        "bottom": 813.5,
+        "left": 85
+      },
+      "faceRect": {
+        "x": 85,
+        "y": 746.5,
+        "width": 48,
+        "height": 48,
+        "top": 746.5,
+        "right": 133,
+        "bottom": 794.5,
+        "left": 85
+      }
+    },
+    "focus": {
+      "target": {
+        "background": "none",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": {
+        "background": "none",
+        "outline": "solid",
+        "width": "2px",
+        "radius": "9999px"
+      },
+      "rect": {
+        "x": 85,
+        "y": 746.5,
+        "width": 48,
+        "height": 67,
+        "top": 746.5,
+        "right": 133,
+        "bottom": 813.5,
+        "left": 85
+      },
+      "faceRect": {
+        "x": 85,
+        "y": 746.5,
+        "width": 48,
+        "height": 48,
+        "top": 746.5,
+        "right": 133,
+        "bottom": 794.5,
+        "left": 85
+      }
+    },
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "width": 1000,
+    "theme": "dark",
+    "case": "search clear hover, keyboard, 44pt target and Space clearing",
+    "hover": {
+      "target": {
+        "background": "none",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": {
+        "background": "linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06))",
+        "outline": "none",
+        "width": "3px",
+        "radius": "10px"
+      },
+      "rect": {
+        "x": 851,
+        "y": 125,
+        "width": 44,
+        "height": 42,
+        "top": 125,
+        "right": 895,
+        "bottom": 167,
+        "left": 851
+      },
+      "faceRect": {
+        "x": 863,
+        "y": 136,
+        "width": 20,
+        "height": 20,
+        "top": 136,
+        "right": 883,
+        "bottom": 156,
+        "left": 863
+      }
+    },
+    "focus": {
+      "target": {
+        "background": "none",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": {
+        "background": "none",
+        "outline": "solid",
+        "width": "2px",
+        "radius": "10px"
+      },
+      "rect": {
+        "x": 851,
+        "y": 125,
+        "width": 44,
+        "height": 42,
+        "top": 125,
+        "right": 895,
+        "bottom": 167,
+        "left": 851
+      },
+      "faceRect": {
+        "x": 863,
+        "y": 136,
+        "width": 20,
+        "height": 20,
+        "top": 136,
+        "right": 883,
+        "bottom": 156,
+        "left": 863
+      }
+    },
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "width": 1000,
+    "theme": "dark",
+    "case": "password accessory rounded feedback and show/hide preserving value",
+    "hover": {
+      "target": {
+        "background": "linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06))",
+        "outline": "none",
+        "width": "3px",
+        "radius": "9999px"
+      },
+      "face": null,
+      "rect": {
+        "x": 665,
+        "y": 259,
+        "width": 44,
+        "height": 44,
+        "top": 259,
+        "right": 709,
+        "bottom": 303,
+        "left": 665
+      }
+    },
+    "focus": {
+      "target": {
+        "background": "none",
+        "outline": "solid",
+        "width": "2px",
+        "radius": "9999px"
+      },
+      "face": null,
+      "rect": {
+        "x": 665,
+        "y": 259,
+        "width": 44,
+        "height": 44,
+        "top": 259,
+        "right": 709,
+        "bottom": 303,
+        "left": 665
+      }
+    },
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "theme": "light",
+    "case": "search clear hover, keyboard, 44pt target and Space clearing",
+    "hover": {
+      "target": {
+        "background": "none",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": {
+        "background": "linear-gradient(rgba(0, 0, 0, 0.043), rgba(0, 0, 0, 0.043))",
+        "outline": "none",
+        "width": "3px",
+        "radius": "10px"
+      },
+      "rect": {
+        "x": 281,
+        "y": 125,
+        "width": 44,
+        "height": 42,
+        "top": 125,
+        "right": 325,
+        "bottom": 167,
+        "left": 281
+      },
+      "faceRect": {
+        "x": 293,
+        "y": 136,
+        "width": 20,
+        "height": 20,
+        "top": 136,
+        "right": 313,
+        "bottom": 156,
+        "left": 293
+      }
+    },
+    "focus": {
+      "target": {
+        "background": "none",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": {
+        "background": "none",
+        "outline": "solid",
+        "width": "2px",
+        "radius": "10px"
+      },
+      "rect": {
+        "x": 281,
+        "y": 125,
+        "width": 44,
+        "height": 42,
+        "top": 125,
+        "right": 325,
+        "bottom": 167,
+        "left": 281
+      },
+      "faceRect": {
+        "x": 293,
+        "y": 136,
+        "width": 20,
+        "height": 20,
+        "top": 136,
+        "right": 313,
+        "bottom": 156,
+        "left": 293
+      }
+    },
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "theme": "light",
+    "case": "password accessory rounded feedback and show/hide preserving value",
+    "hover": {
+      "target": {
+        "background": "linear-gradient(rgba(0, 0, 0, 0.043), rgba(0, 0, 0, 0.043))",
+        "outline": "none",
+        "width": "3px",
+        "radius": "9999px"
+      },
+      "face": null,
+      "rect": {
+        "x": 321,
+        "y": 281,
+        "width": 44,
+        "height": 44,
+        "top": 281,
+        "right": 365,
+        "bottom": 325,
+        "left": 321
+      }
+    },
+    "focus": {
+      "target": {
+        "background": "none",
+        "outline": "solid",
+        "width": "2px",
+        "radius": "9999px"
+      },
+      "face": null,
+      "rect": {
+        "x": 321,
+        "y": 281,
+        "width": 44,
+        "height": 44,
+        "top": 281,
+        "right": 365,
+        "bottom": 325,
+        "left": 321
+      }
+    },
+    "pass": true
+  }
+]
