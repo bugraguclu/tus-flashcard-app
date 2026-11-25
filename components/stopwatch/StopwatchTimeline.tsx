@@ -6,6 +6,7 @@ import { useI18n } from '../../hooks/useI18n';
 import { dayNumberToYmd } from '../../lib/ankiState';
 import { studySubjectKey } from '../../lib/stopwatch';
 import type { StudySession } from '../../lib/studyCalendar';
+import type { StopwatchProgram } from '../../lib/stopwatchProgram';
 import type { StudyPlanBlock } from '../../lib/studyPlans';
 import LiveSessionCard, { type LiveSession } from './LiveSessionCard';
 import NoStudyPlanCard from './NoStudyPlanCard';
@@ -36,6 +37,7 @@ interface StopwatchTimelineProps {
     onOpenExamSettings: () => void;
     onSessionMenu: (session: StudySession) => void;
     onEditLiveNote: () => void;
+    onProgramChange?: (program: StopwatchProgram) => void;
     onOpenCalendar: () => void;
     /** Today's blocks from "Çalışma Planlama". */
     todayPlans: StudyPlanBlock[];
@@ -63,6 +65,7 @@ export default function StopwatchTimeline({
     onOpenExamSettings,
     onSessionMenu,
     onEditLiveNote,
+    onProgramChange,
     onOpenCalendar,
     todayPlans,
     planLeftMs,
@@ -136,6 +139,7 @@ export default function StopwatchTimeline({
                             focusMinutes={focusMinutes}
                             breakMinutes={breakMinutes}
                             onEditNote={onEditLiveNote}
+                            onProgramChange={onProgramChange}
                         />
                     ) : null}
 

@@ -1,4 +1,5 @@
 import { Platform } from 'react-native';
+import { MAX_PROGRAM_SESSIONS } from './stopwatchProgram';
 import * as Notifications from 'expo-notifications';
 import {
     configureStudyNotificationHandler,
@@ -25,17 +26,19 @@ export type { StopwatchAlertCopy } from './stopwatch';
  * reminds ("Mola sürenizi 3 dakika aştınız"). The web build has its own module with the same
  * exports (`stopwatchNotifications.web.ts`).
  *
- * At most four reminders are pending, each under a fixed identifier, so rescheduling is a plain
- * replace and the daily review reminders keep their share of iOS's 64 pending notifications.
+ * An ordered program may schedule its remaining study blocks ahead; a break uses at most four
+ * reminders. Fixed identifiers let pause, edit and finish cancel every earlier program reminder.
  */
 
 export const STOPWATCH_ALERT_KIND = 'tus-stopwatch-block';
 const ALERT_IDENTIFIER = `${STOPWATCH_ALERT_KIND}.current`;
 const overrunIdentifier = (minutes: number) => `${STOPWATCH_ALERT_KIND}.over${minutes}`;
-const ALL_IDENTIFIERS = [ALERT_IDENTIFIER, ...BREAK_OVERRUN_REMINDER_MINUTES.map(overrunIdentifier)];
+const blockIdentifier = (index: number) => `${STOPWATCH_ALERT_KIND}.block${index}`;
+const ALL_IDENTIFIERS = [ALERT_IDENTIFIER, ...BREAK_OVERRUN_REMINDER_MINUTES.map(overrunIdentifier), ...Array.from({ length: MAX_PROGRAM_SESSIONS }, (_, index) => blockIdentifier(index))];
 
 const identifierFor = (alert: StopwatchAlert) =>
-    alert.kind === 'breakOver' ? overrunIdentifier(alert.overMinutes) : ALERT_IDENTIFIER;
+    alert.blockIndex !== undefined ? blockIdentifier(alert.blockIndex)
+        : alert.kind === 'breakOver' ? overrunIdentifier(alert.overMinutes) : ALERT_IDENTIFIER;
 
 async function cancelPending(): Promise<void> {
     for (const identifier of ALL_IDENTIFIERS) {
@@ -44,7 +47,7 @@ async function cancelPending(): Promise<void> {
 }
 
 export interface StopwatchAlertPermission {
-    state: 'granted' | 'denied' | 'undetermined' | 'unavailable';
+    state: 'granted' | 'limited' | 'denied' | 'undetermined' | 'unavailable';
     /** False once iOS will no longer show its prompt; only the Settings app can change it then. */
     canAskAgain: boolean;
 }
@@ -58,10 +61,7 @@ function serialize<T>(operation: () => Promise<T>): Promise<T> {
 }
 
 function mapPermission(permission: StudyNotificationPermission): StopwatchAlertPermission {
-    const state = permission.state === 'granted' || permission.state === 'limited'
-        ? 'granted'
-        : permission.state;
-    return { state, canAskAgain: permission.canAskAgain };
+    return { state: permission.state, canAskAgain: permission.canAskAgain };
 }
 
 export function stopwatchAlertsSupported(): boolean {

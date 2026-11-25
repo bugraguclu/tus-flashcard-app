@@ -35,12 +35,14 @@ import {
     finishStopwatch,
     looksForgotten,
     stepDailyGoal,
+    stopwatchBlockElapsed,
     studySubjectKey,
     type RunningStopwatch,
     type StopwatchPrefs,
     type StudySessionDraft,
 } from '../lib/stopwatch';
-import { deleteStudySession, insertStudySession, updateStudySession } from '../lib/stopwatchStore';
+import { programPhasePosition, stopwatchBlockMinutes } from '../lib/stopwatchProgram';
+import { deleteStudySessionDurably, saveStudySessionDurably } from '../lib/stopwatchWrites';
 import {
     formatClockHhMm,
     formatSessionDuration,
@@ -97,8 +99,8 @@ export default function StopwatchScreen() {
     const buildAlertCopy = useCallback((state: RunningStopwatch, prefs: StopwatchPrefs) => ({
         focusTitle: l('Çalışma süresi doldu, mola zamanı', 'Study time is up, time for a break'),
         focusBody: l(
-            `${state.subject}: ${prefs.focusMinutes} dakikadır çalışıyorsunuz. Kısa bir mola verebilirsiniz.`,
-            `${state.subject}: you have studied for ${prefs.focusMinutes} minutes. Time for a short break.`,
+            `${state.subject}: Çalışma bloğunuz doldu. Kısa bir mola verebilirsiniz.`,
+            `${state.subject}: your study block is complete. Time for a short break.`,
         ),
         breakTitle: l('Mola süreniz bitti, çalışma zamanı', 'Your break is over, time to study'),
         breakBody: l(`${state.subject} çalışmanıza dönebilirsiniz.`, `You can get back to ${state.subject}.`),
@@ -183,9 +185,19 @@ export default function StopwatchScreen() {
         alert(l('Kaydedilemedi', 'Could not save'), l('Çalışma kaydedilemedi. Lütfen yeniden deneyin.', 'The session could not be saved. Please try again.'));
     };
 
-    const saveFinished = (): boolean => {
+    const attempt = async (action: () => unknown): Promise<boolean> => {
         try {
-            stopwatch.finish();
+            await action();
+            return true;
+        } catch (error) {
+            reportFailure(error);
+            return false;
+        }
+    };
+
+    const saveFinished = async (): Promise<boolean> => {
+        try {
+            await stopwatch.finish();
             invalidateCollection();
             return true;
         } catch (error) {
@@ -201,10 +213,10 @@ export default function StopwatchScreen() {
             confirm(
                 l('Kısa çalışma', 'Short session'),
                 l(
-                    'Bir dakikadan kısa çalışmalar kayıt edilmemektedir. Çalışmayı silmek istiyor musunuz?',
-                    'Sessions shorter than a minute are not saved. Delete this session?',
+                    'Beş dakikadan kısa çalışmalar kayıt edilmemektedir. Çalışmayı silmek istiyor musunuz?',
+                    'Sessions shorter than five minutes are not saved. Delete this session?',
                 ),
-                () => stopwatch.discard(),
+                () => { attempt(stopwatch.discard); },
                 { destructive: true, confirmLabel: l('Sil', 'Delete') },
             );
             return;
@@ -223,10 +235,10 @@ export default function StopwatchScreen() {
                     l('Olduğu gibi kaydet', 'Save as measured'),
                     l('Kaydetmeden sıfırla', 'Reset without saving'),
                 ],
-            ).then((choice) => {
+            ).then(async (choice) => {
                 if (choice === 0) {
                     try {
-                        const record = stopwatch.finish();
+                        const record = await stopwatch.finish();
                         invalidateCollection();
                         if (record) {
                             const { id, source: _source, ...session } = record;
@@ -236,9 +248,9 @@ export default function StopwatchScreen() {
                         reportFailure(error);
                     }
                 } else if (choice === 1) {
-                    if (saveFinished()) lightHaptic();
+                    if (await saveFinished()) lightHaptic();
                 } else if (choice === 2) {
-                    stopwatch.discard();
+                    attempt(stopwatch.discard);
                 }
             });
             return;
@@ -250,16 +262,18 @@ export default function StopwatchScreen() {
                 `'${running.subject}' çalışmanız sonlandırılacak. Çalışmayı sonlandırdıktan sonra aynı çalışmayı devam ettiremezsiniz.\n\n${formatSessionDuration(draft.studyMs, locale)} çalışma ve ${formatSessionDuration(draft.breakMs, locale)} mola kaydedilecek.`,
                 `Your '${running.subject}' session will be finished. Once it is finished, it cannot be continued.\n\n${formatSessionDuration(draft.studyMs, locale)} of study and ${formatSessionDuration(draft.breakMs, locale)} of break will be saved.`,
             ),
-            () => {
-                if (saveFinished()) lightHaptic();
+            async () => {
+                if (await saveFinished()) lightHaptic();
             },
             { confirmLabel: l('Sonlandır', 'Finish') },
         );
     };
 
-    const startSession = (choice: StudyChoice) => {
-        stopwatch.start(choice.subject, choice.pass, choice.kind);
-        lightHaptic();
+    const startSession = async (choice: StudyChoice) => {
+        if (await attempt(() => stopwatch.start(choice.subject, choice.pass, choice.kind, choice.program))) {
+            setStartOpen(false);
+            lightHaptic();
+        }
     };
 
     // A block from "Çalışma Planlama" starts the stopwatch on its subject and type; a running
@@ -277,16 +291,15 @@ export default function StopwatchScreen() {
                 `${running.subject} çalışması kaydedilip ${planned.subject} başlatılsın mı?`,
                 `Save the ${running.subject} session and start ${planned.subject}?`,
             ),
-            () => {
-                if (saveFinished()) startSession(choice);
+            async () => {
+                if (await saveFinished()) await startSession(choice);
             },
         );
     };
 
-    const handleSaveSession = (draft: StudySessionDraft, recordId: number | null) => {
+    const handleSaveSession = async (draft: StudySessionDraft, recordId: number | null) => {
         try {
-            if (recordId === null) insertStudySession(draft, 'manual');
-            else updateStudySession(recordId, draft);
+            await saveStudySessionDurably(draft, recordId);
             setEditor(null);
             invalidateCollection();
         } catch (error) {
@@ -362,9 +375,9 @@ export default function StopwatchScreen() {
                     confirm(
                         l('Oturum silinsin mi?', 'Delete this session?'),
                         l(`${session.subject} oturumu kalıcı olarak silinecek.`, `The ${session.subject} session will be deleted for good.`),
-                        () => {
+                        async () => {
                             try {
-                                deleteStudySession(initial.recordId);
+                                await deleteStudySessionDurably(initial.recordId);
                                 invalidateCollection();
                             } catch (error) {
                                 reportFailure(error);
@@ -435,10 +448,10 @@ export default function StopwatchScreen() {
                     goalMinutes={prefs.dailyGoalMinutes}
                     running={running}
                     elapsed={elapsed}
-                    onStepGoal={(direction) => stopwatch.updatePrefs({ dailyGoalMinutes: stepDailyGoal(prefs.dailyGoalMinutes, direction) })}
+                    onStepGoal={(direction) => { attempt(() => stopwatch.updatePrefs((current) => ({ dailyGoalMinutes: stepDailyGoal(current.dailyGoalMinutes, direction) }))); }}
                     onStart={openStart}
-                    onPause={() => { stopwatch.pause(); lightHaptic(); }}
-                    onResume={() => { stopwatch.resume(); lightHaptic(); }}
+                    onPause={async () => { if (await attempt(stopwatch.pause)) lightHaptic(); }}
+                    onResume={async () => { if (await attempt(stopwatch.resume)) lightHaptic(); }}
                     onFinish={handleFinish}
                 />
 
@@ -470,6 +483,9 @@ export default function StopwatchScreen() {
                         examDaysLeft={examDaysLeft(prefs.examDate, nowMs)}
                         live={running && elapsed
                             ? {
+                                program: running.program,
+                                programIndex: running.program ? programPhasePosition(running.program, 'study', elapsed.studyMs)?.index : undefined,
+                                blockMs: stopwatchBlockElapsed(running, nowMs),
                                 subject: running.subject,
                                 kind: running.kind,
                                 pass: running.pass,
@@ -481,11 +497,12 @@ export default function StopwatchScreen() {
                                 note: running.note,
                             }
                             : null}
-                        focusMinutes={prefs.focusMinutes}
-                        breakMinutes={prefs.breakMinutes}
+                        focusMinutes={running ? stopwatchBlockMinutes({ ...running, studyMs: elapsed?.studyMs, phase: 'study' }, prefs) : prefs.focusMinutes}
+                        breakMinutes={running ? stopwatchBlockMinutes({ ...running, breakMs: elapsed?.breakMs, phase: 'break' }, prefs) : prefs.breakMinutes}
                         onOpenExamSettings={() => setSettingsOpen(true)}
                         onSessionMenu={setMenuSession}
                         onEditLiveNote={() => setNoteOpen(true)}
+                        onProgramChange={(program) => { void attempt(() => stopwatch.setProgram(program)); }}
                         onOpenCalendar={openCalendar}
                         todayPlans={todayPlans}
                         planLeftMs={planLeftMs}
@@ -504,13 +521,11 @@ export default function StopwatchScreen() {
             <StudyStartSheet
                 visible={startOpen}
                 initial={lastChoice}
+                initialProgram={prefs.program}
                 recentSubjects={recentSubjects}
                 passOf={passOf}
                 onClose={() => setStartOpen(false)}
-                onStart={(choice) => {
-                    setStartOpen(false);
-                    startSession(choice);
-                }}
+                onStart={startSession}
             />
             <SessionEditorSheet
                 visible={editor !== null}
@@ -526,21 +541,20 @@ export default function StopwatchScreen() {
                 subject={running?.subject ?? ''}
                 note={running?.note ?? ''}
                 onClose={() => setNoteOpen(false)}
-                onSave={(note) => {
-                    stopwatch.setNote(note);
-                    setNoteOpen(false);
+                onSave={async (note) => {
+                    if (await attempt(() => stopwatch.setNote(note))) setNoteOpen(false);
                 }}
             />
             <StopwatchSettingsSheet
                 visible={settingsOpen}
                 prefs={prefs}
-                onChange={stopwatch.updatePrefs}
+                onChange={(patch) => { attempt(() => stopwatch.updatePrefs(patch)); }}
                 onClose={() => setSettingsOpen(false)}
             />
             <StopwatchAlertsSheet
                 visible={alertsOpen}
                 prefs={prefs}
-                onChange={stopwatch.updatePrefs}
+                onChange={(patch) => { attempt(() => stopwatch.updatePrefs(patch)); }}
                 onClose={() => setAlertsOpen(false)}
             />
             <SessionActionsMenu

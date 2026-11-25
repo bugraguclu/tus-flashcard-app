@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Linking, Platform, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState, Linking, Platform, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
@@ -31,6 +31,7 @@ interface StopwatchAlertsSheetProps {
 export default function StopwatchAlertsSheet({ visible, prefs, onChange, onClose }: StopwatchAlertsSheetProps) {
     const { l } = useI18n();
     const colors = useThemeColors();
+    const toggleId = useRef(0);
     const supported = stopwatchAlertsSupported();
     const [permission, setPermission] = useState<StopwatchAlertPermission | null>(null);
 
@@ -42,27 +43,38 @@ export default function StopwatchAlertsSheet({ visible, prefs, onChange, onClose
     }, [supported]);
 
     useEffect(() => {
-        if (visible) refresh();
+        if (!visible) return;
+        refresh();
+        const subscription = AppState.addEventListener('change', (state) => {
+            if (state === 'active') refresh();
+        });
+        return () => subscription.remove();
     }, [visible, refresh]);
 
     const toggle = async (enabled: boolean) => {
-        onChange({ alertsEnabled: enabled });
-        if (!enabled || !supported) return;
-        try {
-            setPermission(await requestStopwatchAlertPermission());
-        } catch (error) {
-            console.warn('[Stopwatch] permission request failed:', error);
+        const requestId = ++toggleId.current;
+        if (enabled && supported) {
+            try {
+                setPermission(await requestStopwatchAlertPermission());
+            } catch (error) {
+                console.warn('[Stopwatch] permission request failed:', error);
+            }
         }
+        // Reschedule after the prompt resolves; before it, permission is still undetermined.
+        if (requestId === toggleId.current) onChange({ alertsEnabled: enabled });
     };
 
     const blocked = prefs.alertsEnabled && permission?.state === 'denied';
+    const quiet = prefs.alertsEnabled && permission?.state === 'limited';
     const status = !supported
         ? l('Bu cihazda bildirim gösterilemiyor; süreler kronometre ekranında gösterilir.', 'This device cannot show notifications; the times still appear on the stopwatch screen.')
         : blocked
             ? Platform.OS === 'web'
                 ? l('Bu tarayıcıda bildirim izni kapalı. Hatırlatmalar için izni tarayıcı ayarlarından açın.', 'This browser blocks notifications from the app. Allow them in the browser settings to get the reminders.')
                 : l('Bildirim izni kapalı. Hatırlatmaları almak için izni Ayarlar\'dan açın.', 'Notifications are turned off for this app. Turn them on in Settings to get the reminders.')
-            : Platform.OS === 'web'
+            : quiet
+                ? l('Bildirimler şu anda sessiz geliyor. Sesli uyarı ve bildirim afişleri için bildirimlere izin verin veya Ayarlar’ı açın.', 'Notifications currently arrive quietly. Allow notifications or open Settings to enable sounds and banners.')
+                : Platform.OS === 'web'
                 ? l('Tarayıcıda hatırlatmalar yalnızca uygulama bir sekmede açıkken gelir.', 'In a browser, reminders arrive only while the app is open in a tab.')
                 : null;
 
@@ -73,8 +85,8 @@ export default function StopwatchAlertsSheet({ visible, prefs, onChange, onClose
                     <SwitchRow
                         title={l('Ders ve mola hatırlatmaları', 'Study and break reminders')}
                         summary={l(
-                            `Ders süresi (${prefs.focusMinutes > 0 ? `${prefs.focusMinutes} dk` : 'kapalı'}) dolunca mola, mola süresi (${prefs.breakMinutes > 0 ? `${prefs.breakMinutes} dk` : 'kapalı'}) dolunca derse dönüş bildirimi gelir; moladan dönmezseniz 1, 3 ve 5 dakika sonra yeniden hatırlatılır.`,
-                            `A notification when the study block (${prefs.focusMinutes > 0 ? `${prefs.focusMinutes} min` : 'off'}) or the break (${prefs.breakMinutes > 0 ? `${prefs.breakMinutes} min` : 'off'}) is over; if you stay on the break, again 1, 3 and 5 minutes later.`,
+                            'Seçtiğiniz çalışma süresi dolunca mola, mola süresi dolunca derse dönüş bildirimi gelir; moladan dönmezseniz 1, 3 ve 5 dakika sonra yeniden hatırlatılır. Serbest modda süre hatırlatması yoktur.',
+                            'A notification when your chosen study block or break is over; if you stay on the break, again 1, 3 and 5 minutes later. Free mode has no timed reminders.',
                         )}
                         value={prefs.alertsEnabled}
                         onValueChange={(value) => void toggle(value)}
@@ -82,7 +94,10 @@ export default function StopwatchAlertsSheet({ visible, prefs, onChange, onClose
                 </Card>
                 {status ? <Text style={[Type.body, styles.status, { color: blocked ? colors.danger : colors.textMuted }]}>{status}</Text> : null}
                 <View style={styles.footer}>
-                    {blocked && Platform.OS === 'ios' ? (
+                    {prefs.alertsEnabled && (permission?.state === 'undetermined' || (quiet && permission?.canAskAgain)) ? (
+                        <Button label={l('Bildirimlere izin ver', 'Allow notifications')} onPress={() => void toggle(true)} />
+                    ) : null}
+                    {(blocked || quiet) && Platform.OS === 'ios' ? (
                         <Button label={l('Ayarları aç', 'Open settings')} variant="secondary" onPress={() => void Linking.openSettings()} />
                     ) : null}
                 </View>

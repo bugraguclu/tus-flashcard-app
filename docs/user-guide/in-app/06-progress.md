@@ -116,13 +116,13 @@ Bilgi sayfaları README'deki genel `HelpSheet` kalıbını kullanır (`SwipeDism
 - Başlık: Kronometre
 - Özet: Kartların dışındaki çalışmanızı da ölçer ve günlük hedefinize ekler.
 - Maddeler: (1) Halkadaki Toplam Çalışma Süresi, bugün kart cevaplarına harcadığınız süre ile Kronometre oturumlarının toplamıdır. İstatistikler'deki Çalışma süresi yalnızca kart cevaplarını sayar. (2) Mola Ver ile çalışma süresi durur, mola süresi işler. Ders ve mola süreleri dolunca hatırlatılırsınız; kronometre kendiliğinden durmaz. (3) Uygulamayı kapatsanız da süre işlemeye devam eder. Bitirmeyi unuttuysanız oturumu bitirip ••• › Düzenle ile düzeltin. (4) Tür etiketi Kronometre oturumunda seçtiğiniz türü (ör. "2. Tekrar", "Soru Çözümü"), kart oturumunda o gün o dersteki kaçıncı oturum olduğunu gösterir.
-- Not: Kaydedilen her oturum o günü Çalışma serisi'ne sayar. Bir dakikadan kısa çalışmalar kaydedilmez.
+- Not: Kaydedilen her oturum o günü Çalışma serisi'ne sayar. Beş dakikadan kısa çalışmalar kaydedilmez.
 
 **EN**
 - Title: Stopwatch
 - Summary: Times the study you do away from the cards and adds it to your daily goal.
 - Points: (1) Total Study Time on the ring adds today's time on card answers and your stopwatch sessions. Study time on Statistics counts card answers only. (2) Break stops study time and starts break time. You are reminded when a block or break is over; the stopwatch never stops by itself. (3) The time keeps running even if you close the app. If you forgot to finish, finish the session and fix it with ••• › Edit. (4) The type label is the type you chose for a stopwatch session ("Pass 2", question practice...); on card sessions, "Session N" is the Nth session of that subject that day.
-- Note: Every saved session counts that day for your Study streak. Sessions shorter than a minute are not saved.
+- Note: Every saved session counts that day for your Study streak. Sessions shorter than five minutes are not saved.
 
 ### Kronometre — kısa metinler
 

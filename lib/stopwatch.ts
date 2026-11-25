@@ -8,6 +8,7 @@
  */
 
 import type { SupportedLocale } from './i18n';
+import { normalizeStopwatchProgram, programPhasePosition, stopwatchBlockMinutes, type StopwatchProgram } from './stopwatchProgram';
 
 const MINUTE_MS = 60_000;
 const DAY_MS = 86_400_000;
@@ -19,7 +20,9 @@ export const MAX_STUDY_PASS = 20;
 /** Passes the type pickers list ("1. Tekrar" to "8. Tekrar"), as TUSBuddy's do. */
 export const LISTED_STUDY_PASSES = 8;
 /** A stopwatch stopped sooner than this is discarded rather than saved as a session. */
-export const MIN_SESSION_MS = MINUTE_MS;
+export const MIN_SESSION_MS = 5 * MINUTE_MS;
+/** A newly entered session also needs five minutes of active study. */
+export const MIN_MANUAL_STUDY_MS = 5 * MINUTE_MS;
 /** Longest session one hand entry may hold, from its start to its end. */
 export const MAX_MANUAL_SESSION_MS = DAY_MS;
 /** Longest study note ("Çalışma Notu"), in UTF-16 units as the text field counts them. */
@@ -56,6 +59,10 @@ export type StopwatchPhase = 'study' | 'break';
  * locked phone or from being closed is therefore the elapsed time, with nothing to catch up on.
  */
 export interface RunningStopwatch {
+    program?: StopwatchProgram;
+    programIndex?: number;
+    programStudyOffsetMs?: number;
+    programBreakOffsetMs?: number;
     subject: string;
     kind: StudyKind;
     /** The pass through the subject this session belongs to ("N. Tekrar"). */
@@ -158,8 +165,9 @@ export function normalizeStudyNote(raw: unknown): string {
     return note;
 }
 
-export function startStopwatch(subject: string, pass: number, nowMs: number, kind: StudyKind = 'pass'): RunningStopwatch {
+export function startStopwatch(subject: string, pass: number, nowMs: number, kind: StudyKind = 'pass', program?: StopwatchProgram): RunningStopwatch {
     return {
+        ...(program ? { program: normalizeStopwatchProgram(program) ?? undefined, programIndex: 0, programStudyOffsetMs: 0, programBreakOffsetMs: 0 } : {}),
         subject: normalizeSubjectName(subject),
         kind: normalizeStudyKind(kind),
         pass: clampPass(pass),
@@ -199,15 +207,37 @@ function switchPhase(state: RunningStopwatch, next: StopwatchPhase, nowMs: numbe
     return { ...state, studyMs, breakMs, phase: next, phaseStartedAtMs: Math.max(nowMs, state.phaseStartedAtMs) };
 }
 
+/** Active time already spent in the current planned block, including study before an early break. */
+export function stopwatchBlockElapsed(state: RunningStopwatch, nowMs: number): number {
+    const elapsed = stopwatchElapsed(state, nowMs);
+    if (!state.program || state.program.mode === 'free') return elapsed.phaseMs;
+    if (state.program.mode === 'sessions') {
+        return programPhasePosition(state.program, state.phase, state.phase === 'study' ? elapsed.studyMs : elapsed.breakMs)?.elapsedMs ?? elapsed.phaseMs;
+    }
+    return Math.max(0, state.phase === 'study'
+        ? elapsed.studyMs - (state.programStudyOffsetMs ?? 0)
+        : elapsed.breakMs - (state.programBreakOffsetMs ?? 0));
+}
+
 /** Start a break ("Mola"), which counts one more. A stopwatch already on a break is returned unchanged. */
 export function pauseStopwatch(state: RunningStopwatch, nowMs: number): RunningStopwatch {
     const next = switchPhase(state, 'break', nowMs);
-    return next === state ? state : { ...next, breakCount: clampBreakCount(state.breakCount + 1) };
+    return next === state ? state : {
+        ...next,
+        ...(state.program ? { programBreakOffsetMs: next.breakMs } : {}),
+        breakCount: clampBreakCount(state.breakCount + 1),
+    };
 }
 
 /** End the break and count study time again. */
 export function resumeStopwatch(state: RunningStopwatch, nowMs: number): RunningStopwatch {
-    return switchPhase(state, 'study', nowMs);
+    const next = switchPhase(state, 'study', nowMs);
+    if (next === state || !state.program || state.program.mode === 'free') return next;
+    if (state.program.mode === 'sessions') {
+        return { ...next, programIndex: programPhasePosition(state.program, 'study', next.studyMs)?.index ?? 0 };
+    }
+    const completed = state.studyMs - (state.programStudyOffsetMs ?? 0) >= state.program.studyMinutes[0] * MINUTE_MS;
+    return completed ? { ...next, programStudyOffsetMs: state.studyMs } : next;
 }
 
 /** A study phase this long without a pause is taken for a stopwatch that was left running. */
@@ -264,7 +294,14 @@ export function parseRunningStopwatch(raw: string | null): RunningStopwatch | nu
     if (!subject) return null;
     if (value.phase !== 'study' && value.phase !== 'break') return null;
     if (![value.startedAtMs, value.studyMs, value.breakMs, value.phaseStartedAtMs].every(isFiniteNumber)) return null;
+    const program = normalizeStopwatchProgram(value.program);
     return {
+        ...(program ? {
+            program,
+            programIndex: Math.max(0, Math.min(program.studyMinutes.length - 1, Math.floor(Number(value.programIndex) || 0))),
+            programStudyOffsetMs: Math.max(0, Math.min(value.studyMs as number, Number(value.programStudyOffsetMs) || 0)),
+            programBreakOffsetMs: Math.max(0, Math.min(value.breakMs as number, Number(value.programBreakOffsetMs) || 0)),
+        } : {}),
         subject,
         kind: normalizeStudyKind(value.kind),
         pass: clampPass(value.pass),
@@ -344,7 +381,7 @@ export interface ManualSessionEntry {
  * break counted, which TUSBuddy refuses too ("Mola süresi girildiği için mola sayısı sıfırdan büyük
  * olmalıdır.").
  */
-export type ManualSessionProblem = 'order' | 'future' | 'tooLong' | 'break' | 'tooShort' | 'breakCount';
+export type ManualSessionProblem = 'order' | 'future' | 'tooLong' | 'break' | 'tooShort' | 'breakCount' | 'past';
 
 /**
  * What stops a hand entry from being saved, or null. The end may lie up to a minute past `nowMs`,
@@ -354,13 +391,15 @@ export type ManualSessionProblem = 'order' | 'future' | 'tooLong' | 'break' | 't
 export function manualSessionProblem(
     entry: Pick<ManualSessionEntry, 'startMs' | 'endMs' | 'breakMs'> & { breakCount?: number },
     nowMs: number,
+    allowPastStart = false,
 ): ManualSessionProblem | null {
     const spanMs = entry.endMs - entry.startMs;
     if (!(spanMs > 0)) return 'order';
     if (entry.endMs > nowMs + MINUTE_MS) return 'future';
     if (spanMs > MAX_MANUAL_SESSION_MS) return 'tooLong';
+    if (!allowPastStart && entry.startMs < Math.floor(nowMs / MINUTE_MS) * MINUTE_MS - DAY_MS) return 'past';
     if (!(entry.breakMs >= 0) || entry.breakMs > spanMs) return 'break';
-    if (spanMs - entry.breakMs < MIN_SESSION_MS) return 'tooShort';
+    if (spanMs - entry.breakMs < MIN_MANUAL_STUDY_MS) return 'tooShort';
     if (entry.breakCount !== undefined && entry.breakCount <= 0 && entry.breakMs >= MINUTE_MS) return 'breakCount';
     return null;
 }
@@ -416,6 +455,8 @@ export interface StudyPlan {
 }
 
 export interface StopwatchPrefs {
+    /** Last chosen stopwatch mode and block lengths; absent in older backups. */
+    program?: StopwatchProgram;
     /** Daily study target ("Günlük Hedef"). */
     dailyGoalMinutes: number;
     /** TUS date as YYYY-MM-DD, or null when the learner has not set one. */
@@ -478,7 +519,9 @@ function normalizePlan(value: unknown): StudyPlan | null {
 export function normalizeStopwatchPrefs(value: unknown): StopwatchPrefs {
     const raw = (value && typeof value === 'object' ? value : {}) as Record<string, unknown>;
     const defaults = DEFAULT_STOPWATCH_PREFS;
+    const program = normalizeStopwatchProgram(raw.program);
     return {
+        ...(program ? { program } : {}),
         dailyGoalMinutes: boundedMinutes(raw.dailyGoalMinutes, defaults.dailyGoalMinutes, MIN_GOAL_MINUTES, MAX_GOAL_MINUTES, false),
         examDate: normalizeYmd(raw.examDate),
         focusMinutes: boundedMinutes(raw.focusMinutes, defaults.focusMinutes, BLOCK_STEP_MINUTES, MAX_FOCUS_MINUTES, true),
@@ -522,6 +565,8 @@ export interface StopwatchAlert {
     atMs: number;
     /** Minutes past the break's end; 0 for the other kinds. */
     overMinutes: number;
+    /** Stable identifier of an ordered study block, for native reminders scheduled ahead. */
+    blockIndex?: number;
 }
 
 /** Minutes past a break's end at which TUSBuddy reminds the learner again, and so does TusAnkiM. */
@@ -532,11 +577,11 @@ export function nextStopwatchAlert(
     state: RunningStopwatch,
     prefs: Pick<StopwatchPrefs, 'focusMinutes' | 'breakMinutes'>,
 ): StopwatchAlert | null {
-    const minutes = state.phase === 'study' ? prefs.focusMinutes : prefs.breakMinutes;
+    const minutes = stopwatchBlockMinutes(state, prefs);
     if (!(minutes > 0)) return null;
     return {
         kind: state.phase === 'study' ? 'focus' : 'break',
-        atMs: state.phaseStartedAtMs + minutes * MINUTE_MS,
+        atMs: state.phaseStartedAtMs + minutes * MINUTE_MS - stopwatchBlockElapsed(state, state.phaseStartedAtMs),
         overMinutes: 0,
     };
 }
@@ -568,6 +613,13 @@ export function stopwatchAlerts(
     state: RunningStopwatch,
     prefs: Pick<StopwatchPrefs, 'focusMinutes' | 'breakMinutes'>,
 ): StopwatchAlert[] {
+    if (state.program?.mode === 'sessions' && state.phase === 'study') {
+        let studyMs = 0;
+        return state.program.studyMinutes.map((minutes, blockIndex) => {
+            studyMs += minutes * MINUTE_MS;
+            return { kind: 'focus' as const, atMs: state.phaseStartedAtMs + studyMs - state.studyMs, overMinutes: 0, blockIndex };
+        });
+    }
     const first = nextStopwatchAlert(state, prefs);
     if (!first) return [];
     if (first.kind !== 'break') return [first];
