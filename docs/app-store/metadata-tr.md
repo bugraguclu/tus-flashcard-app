@@ -11,13 +11,13 @@
 - İkincil kategori: boş bırakılması önerilir
 - Uygulama fiyatı: `Ücretsiz`
 - Hedef cihaz: `Yalnızca iPhone`
-- Gizlilik: `https://bugraguclu.github.io/tus-flashcard-app/privacy.html`
-- Destek: `https://bugraguclu.github.io/tus-flashcard-app/support.html`
-- Koşullar: `https://bugraguclu.github.io/tus-flashcard-app/terms.html`
+- Gizlilik: `https://tusankim.vercel.app/gizlilik/`
+- Destek: `https://tusankim.vercel.app/destek/`
+- Koşullar: `https://tusankim.vercel.app/kullanim-kosullari/`
 
-> Yayın notu: Bu üç adres 30 Ağustos 2026 kontrolünde 404 döndürmektedir. Depodaki
-> GitHub Pages iş akışı `docs/` klasörünü yayımlamaya hazırlar; depo ayarlarında Pages kaynağı
-> GitHub Actions olarak etkinleştirilip adresler HTTP 200 vermeden App Store Connect’e girilmemelidir.
+> Yayın notu: Önceki GitHub Pages adresleri 404 döndürdüğü için çalışan ürün sitesi
+> adresleri kullanılır (27 Kasım 2026, HTTP 200). Uygulama ve canlı kontrol aynı
+> `lib/legalLinks.ts` sabitlerini kullanır. Gönderimden önce `npm run verify:app-store:live` çalıştırılmalıdır.
 
 ## Promosyon metni (170 karakter sınırı)
 

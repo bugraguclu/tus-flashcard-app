@@ -1,6 +1,6 @@
-/** The public pages in `docs/`, as GitHub Pages serves them. */
-const PAGES_ROOT = 'https://bugraguclu.github.io/tus-flashcard-app';
+/** Public product pages; live check: `node scripts/verify-app-store-pages.mjs`. */
+const SITE_ROOT = 'https://tusankim.vercel.app';
 
-export const PRIVACY_URL = `${PAGES_ROOT}/privacy.html`;
-export const TERMS_URL = `${PAGES_ROOT}/terms.html`;
-export const SUPPORT_URL = `${PAGES_ROOT}/support.html`;
+export const PRIVACY_URL = `${SITE_ROOT}/gizlilik/`;
+export const TERMS_URL = `${SITE_ROOT}/kullanim-kosullari/`;
+export const SUPPORT_URL = `${SITE_ROOT}/destek/`;

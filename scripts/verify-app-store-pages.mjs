@@ -1,11 +1,14 @@
-const urls = [
-    'https://bugraguclu.github.io/tus-flashcard-app/privacy.html',
-    'https://bugraguclu.github.io/tus-flashcard-app/support.html',
-    'https://bugraguclu.github.io/tus-flashcard-app/terms.html',
+import { PRIVACY_URL, SUPPORT_URL, TERMS_URL } from '../lib/legalLinks.ts';
+import { inspectDocument } from './referenceAudit.ts';
+
+const pages = [
+    { url: PRIVACY_URL, title: 'Gizlilik Politikası' },
+    { url: SUPPORT_URL, title: 'Destek ve İletişim' },
+    { url: TERMS_URL, title: 'Kullanım Koşulları' },
 ];
 
 const failures = [];
-for (const url of urls) {
+for (const { url, title } of pages) {
     try {
         const response = await fetch(url, {
             headers: { 'user-agent': 'TusAnkiM-App-Store-readiness-check' },
@@ -13,7 +16,7 @@ for (const url of urls) {
         });
         const body = await response.text();
         if (response.status !== 200) failures.push(`${url} returned HTTP ${response.status}`);
-        else if (!body.includes('TusAnkiM')) failures.push(`${url} does not contain the expected TusAnkiM page`);
+        else if (!body.includes('TusAnkiM') || !inspectDocument(body).title.includes(title)) failures.push(`${url} does not contain the expected TusAnkiM page`);
     } catch (error) {
         failures.push(`${url} could not be fetched: ${error instanceof Error ? error.message : String(error)}`);
     }
