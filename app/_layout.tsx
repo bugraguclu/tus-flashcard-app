@@ -31,7 +31,10 @@ import {
     type ThemeMode,
     useIsDarkTheme,
     useThemeColors,
+    useThemePersonalization,
 } from '../constants/theme';
+import { AnimatedThemeCanvas } from '../components/ui/AnimatedThemeCanvas';
+import { getActiveAnimatedTheme } from '../lib/themePalettes';
 import { initWebDb, isPrimaryTab, isStorageReadError } from '../lib/db';
 import { DialogHost } from '../components/DialogHost';
 import { AppProvider, useAppSettings, useStartupStatus } from '../contexts/AppContext';
@@ -466,7 +469,7 @@ function ThemeGate({ children }: { children: React.ReactNode }) {
     }, [activeMode]);
 
     return (
-        <ThemeColorsProvider mode={activeMode}>
+        <ThemeColorsProvider mode={activeMode} personalization={settings.themePersonalization}>
             <TextScaleProvider multiplier={textMultiplier}>{children}</TextScaleProvider>
         </ThemeColorsProvider>
     );
@@ -496,6 +499,11 @@ function AppStack() {
     const router = useRouter();
     const colors = useThemeColors();
     const isDarkTheme = useIsDarkTheme();
+    const themePersonalization = useThemePersonalization();
+    const activeAnimatedTheme = useMemo(
+        () => getActiveAnimatedTheme(themePersonalization),
+        [themePersonalization],
+    );
     const { t, locale } = useI18n();
     usePageTitleLocale(locale);
     const navigationRef = useNavigationContainerRef();
@@ -758,6 +766,9 @@ function AppStack() {
                     }}
                 />
             </Stack>
+            {activeAnimatedTheme ? (
+                <AnimatedThemeCanvas theme={activeAnimatedTheme} isDark={isDarkTheme} variant="ambient" />
+            ) : null}
             <DialogHost />
         </>
     );

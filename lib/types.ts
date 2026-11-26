@@ -2,6 +2,8 @@ import type { AnkiCard, Note } from './models';
 import type { FsrsMemoryState } from './fsrs';
 import type { IntervalBalancer } from './schedulingIntervals';
 import type { TextSizeLevel } from './textScale';
+import type { ThemePersonalization, ThemeStyleKind } from './themePalettes';
+export type { ThemePersonalization, ThemeStyleKind };
 
 /**
  * Simple flashcard shape used for legacy data and seed content.
@@ -230,6 +232,8 @@ export type StudyNotificationThreshold = 0 | 10 | 25 | 50 | 75 | 100 | 150 | 200
 export interface AppSettings {
     language: AppLanguage;
     themeMode: ThemeMode;
+    /** Color palette, single-color, custom gradient hex, or animated ambient theme preference. */
+    themePersonalization?: ThemePersonalization;
     /** App-wide text size: one of the four steps of the Settings slider. Cards keep `cardZoomPercent`. */
     textSizeLevel?: TextSizeLevel;
     keyBindings: KeyBindings;

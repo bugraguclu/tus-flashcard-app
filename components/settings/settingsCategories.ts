@@ -34,6 +34,11 @@ export function settingsCategories(
             id: 'general', title: l('Genel', 'General'), summary: l('Dil • Tema • Yazı boyutu • Düzenleme', 'Language • Theme • Text size • Editing'),
             settings: [
                 l('Uygulama metinleri', 'App text'),
+                l('Tema kişiselleştirme', 'Theme personalization'),
+                l('Renk paletleri', 'Color palettes'),
+                l('Tek renk temalar', 'Solid color themes'),
+                l('Özel gradyan renk seçici', 'Custom gradient color picker'),
+                l('Animasyonlu temalar', 'Animated themes'),
                 l('Yeni kartların destesi', 'Deck for new cards'),
                 l('Pano görsellerini PNG olarak yapıştır', 'Paste clipboard images as PNG'),
                 l('Yazarak cevap alanlarını devre dışı bırak', 'Never type answers'),

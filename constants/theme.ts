@@ -1,8 +1,15 @@
-import React, { createContext, useContext } from 'react';
+import React, { createContext, useContext, useMemo } from 'react';
 import { Platform, useColorScheme, type ColorSchemeName } from 'react-native';
+import {
+    applyThemePersonalization,
+    DEFAULT_THEME_PERSONALIZATION,
+    normalizeThemePersonalization,
+    type ThemePersonalization,
+} from '../lib/themePalettes';
 
 export type ColorScheme = typeof LightColors;
 export type ThemeMode = 'system' | 'light' | 'dark';
+export type { ThemePersonalization } from '../lib/themePalettes';
 
 /** Theme selection is user-facing and applied live throughout theme-aware screens. */
 export const DARK_MODE_UI_ENABLED = true;
@@ -187,28 +194,51 @@ export const Colors = LightColors;
 
 const ThemeColorsContext = createContext<ColorScheme>(LightColors);
 const ThemeIsDarkContext = createContext<boolean>(false);
+const ThemePersonalizationContext = createContext<ThemePersonalization>(DEFAULT_THEME_PERSONALIZATION);
 
 export function resolveThemeColors(
     mode: ThemeMode,
     systemScheme: ColorSchemeName,
+    personalization?: ThemePersonalization,
 ): { colors: ColorScheme; isDark: boolean } {
     const effective = mode === 'system' ? systemScheme : mode;
     const isDark = effective === 'dark';
-    return { colors: isDark ? DarkColors : LightColors, isDark };
+    const base = isDark ? DarkColors : LightColors;
+    const colors = applyThemePersonalization(base, isDark, personalization);
+    return { colors, isDark };
 }
 
 /**
  * Wraps the app and resolves the user's `themeMode` preference ('system' | 'light' | 'dark')
- * against the OS color scheme, feeding the result to useThemeColors() below. Must sit inside
- * AppProvider (needs the persisted setting) and outside anything that calls useThemeColors().
+ * plus `themePersonalization` (curated palette, solid color, custom gradient color, or animated
+ * theme) against the OS color scheme, feeding the result to useThemeColors() below.
  */
-export function ThemeColorsProvider({ mode, children }: { mode: ThemeMode; children: React.ReactNode }) {
+export function ThemeColorsProvider({
+    mode,
+    personalization,
+    children,
+}: {
+    mode: ThemeMode;
+    personalization?: ThemePersonalization;
+    children: React.ReactNode;
+}) {
     const systemScheme = useColorScheme();
-    const { colors, isDark } = resolveThemeColors(mode, systemScheme);
+    const normalized = useMemo(
+        () => normalizeThemePersonalization(personalization),
+        [personalization],
+    );
+    const { colors, isDark } = useMemo(
+        () => resolveThemeColors(mode, systemScheme, normalized),
+        [mode, systemScheme, normalized],
+    );
     return React.createElement(
-        ThemeIsDarkContext.Provider,
-        { value: isDark },
-        React.createElement(ThemeColorsContext.Provider, { value: colors }, children),
+        ThemePersonalizationContext.Provider,
+        { value: normalized },
+        React.createElement(
+            ThemeIsDarkContext.Provider,
+            { value: isDark },
+            React.createElement(ThemeColorsContext.Provider, { value: colors }, children),
+        ),
     );
 }
 
@@ -224,6 +254,11 @@ export function useThemeColors(): ColorScheme {
  */
 export function useIsDarkTheme(): boolean {
     return useContext(ThemeIsDarkContext);
+}
+
+/** Returns the active normalized theme personalization (palette, solid, custom, animated, or default). */
+export function useThemePersonalization(): ThemePersonalization {
+    return useContext(ThemePersonalizationContext);
 }
 
 export const Spacing = {
