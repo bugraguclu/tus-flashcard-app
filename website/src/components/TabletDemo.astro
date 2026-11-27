@@ -4,6 +4,7 @@
 import demoDecks from '../data/generated/demo-decks.json';
 import IpadFrame from './demo/IpadFrame.astro';
 import DemoDeckList, { type DeckNode, type DemoDeckCard } from './demo/DemoDeckList.astro';
+import DemoControls from './demo/DemoControls.astro';
 import DemoStudyScreen from './demo/DemoStudyScreen.astro';
 
 const decks = demoDecks.decks as DeckNode[];
@@ -13,10 +14,12 @@ const cards = demoDecks.cards as DemoDeckCard[];
   <IpadFrame>
     <DemoDeckList decks={decks} cards={cards} />
     <DemoStudyScreen />
+    <DemoControls prefix="tablet-demo" />
   </IpadFrame>
   <p class="mt-3 text-sm text-inkMuted">
     <button type="button" data-demo-retry hidden class="text-link">Kartlar yüklenemedi. Yeniden yükle</button>
   </p>
+  <p class="mt-3 text-sm text-inkMuted">{cards.length} katalogdan uyarlanmış örnek · Yanıtlar saklanmaz; aralık etiketleri örnektir. Tıbbi içerik için bağımsız hekim editör onayı tamamlanmamıştır.</p>
   <p data-demo-live aria-live="polite" class="sr-only"></p>
 </div>
 

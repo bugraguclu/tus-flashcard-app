@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { breadcrumbList } from '../lib/schema';
 import { publicationDates, pageSources } from '../lib/lastmod';
+import { TUS_GUIDE_URL } from '../lib/tusScore';
 
 const origin = new URL(Astro.site!).origin;
 const crumbs = breadcrumbList(origin, [
@@ -12,7 +13,7 @@ const crumbs = breadcrumbList(origin, [
 const pageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
-  name: 'TusAnkiM TUS Puan ve Hedef Net Hesaplayıcı',
+  name: 'TusAnkiM TUS Net ve Puan Kesintisi Hesaplayıcı',
   applicationCategory: 'EducationalApplication',
   operatingSystem: 'Web',
   inLanguage: 'tr-TR',
@@ -25,7 +26,7 @@ const pageSchema = {
 ---
 <Layout
   title="TUS Puan Hesaplayıcı | TusAnkiM"
-  description="Temel ve Klinik doğru/yanlış sayılarıyla netlerini ve tahmini TUS puanını hesapla; hedef puanın için gereken yaklaşık neti gör."
+  description="Temel ve Klinik doğru/yanlış sayılarıyla TUS netlerini hesapla, bilinen puana yüzde 5 kesintiyi uygula ve resmî ÖSYM puanlama yöntemini öğren."
   schema={[crumbs, pageSchema]}
 >
   <section class="page-intro bg-surface border-b border-line py-10 sm:py-14">
@@ -41,8 +42,8 @@ const pageSchema = {
         TUS puan hesaplayıcı
       </h1>
       <p class="text-inkMuted mt-3 max-w-2xl leading-relaxed">
-        Temel (100 soru) ve Klinik (100 soru) doğru-yanlış sayılarınızdan netlerinizi ve tahmini TUS puanlarınızı anında hesaplayın;
-        veya hedeflediğiniz puana ulaşmak için kaç net gerektiğini görün.
+        Temel ve Klinik testlerinde netlerini hesapla. Bildiğin bir puana %5 kesintiyi uygula.
+        Resmî TUS puanı için dönemin aday dağılımı gerekir; yalnız netten güvenilir puan veya hedef net üretilemez.
       </p>
     </div>
   </section>
@@ -54,7 +55,7 @@ const pageSchema = {
     <div class="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-8 items-start" data-tus-score-calc>
       <!-- Left: Forward Calculator -->
       <div class="border-b border-line bg-white pb-8">
-        <div class="section-num">Tahmini puan</div>
+        <div class="section-num">Net hesabı</div>
         <h3 class="display text-subsection text-ink mt-1">Doğru ve yanlış sayılarını gir</h3>
         <p class="text-sm text-inkMuted mt-1">
           ÖSYM kuralı: 4 yanlış 1 doğruyu götürür. Her oturum 100 sorudur (Toplam 200 soru).
@@ -140,23 +141,6 @@ const pageSchema = {
           </fieldset>
         </div>
 
-        <div class="score-deduction mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surfaceSoft px-4 py-1.5">
-          <div class="score-deduction-control flex items-center gap-3">
-            <input
-              id="puan-kesinti"
-              type="checkbox"
-              aria-describedby="puan-kesinti-status"
-              class="w-5 h-5 shrink-0 accent-[#0e7469] rounded cursor-pointer"
-            />
-            <label for="puan-kesinti" class="inline-flex flex-wrap items-center min-h-[2.75rem] py-1.5 text-sm sm:text-sm font-semibold text-ink cursor-pointer select-none">
-              %5 Puan Kesintisi Uygula&nbsp;<span class="font-normal text-inkMuted">(uzmanlığa devam / istifa / başlamama)</span>
-            </label>
-          </div>
-          <span id="puan-kesinti-status" data-kesinti-status class="text-sm font-medium text-inkMuted">
-            Kesinti uygulanmıyor
-          </span>
-        </div>
-
         <button type="button" data-score-results-button hidden class="score-results-button button-secondary mt-4">
           Sonucu gör
         </button>
@@ -164,22 +148,20 @@ const pageSchema = {
         <p data-score-warn role="alert" tabindex="-1" hidden class="score-warn mt-4 rounded-lg bg-gradeAgainBg px-4 py-2.5 text-sm font-semibold text-gradeAgain"></p>
 
         <section class="mt-6" aria-labelledby="score-results-heading">
-          <h4 id="score-results-heading" tabindex="-1" class="score-results-heading display text-lg text-ink">Puan sonucu</h4>
+          <h4 id="score-results-heading" tabindex="-1" class="score-results-heading display text-lg text-ink">Net sonucu</h4>
           <div class="score-tiles mt-3 gap-3.5" aria-live="polite">
             <div class="rounded-lg bg-tint p-4">
-              <div class="text-sm font-semibold text-teal">Tahmini Klinik (K) Puanı</div>
-              <div class="display text-3xl text-ink mt-1 tabular-nums" data-out-k>63,1</div>
-              <div class="text-sm text-inkMuted mt-0.5" data-out-k-range>Aralık: 61,6 – 64,6</div>
+              <div class="text-sm font-semibold text-teal">Klinik net</div>
+              <div class="display text-3xl text-ink mt-1 tabular-nums" data-out-k>63,50</div>
             </div>
             <div class="rounded-lg bg-surfaceSoft border border-line p-4">
-              <div class="text-sm font-semibold text-inkMuted">Tahmini Temel (T) Puanı</div>
-              <div class="display text-3xl text-ink mt-1 tabular-nums" data-out-t>62,7</div>
-              <div class="text-sm text-inkMuted mt-0.5" data-out-t-range>Aralık: 61,2 – 64,2</div>
+              <div class="text-sm font-semibold text-inkMuted">Temel net</div>
+              <div class="display text-3xl text-ink mt-1 tabular-nums" data-out-t>60,00</div>
             </div>
             <div class="rounded-lg bg-surfaceSoft border border-line p-4">
               <div class="text-sm font-semibold text-inkMuted">Toplam Net</div>
               <div class="display text-3xl text-teal mt-1 tabular-nums" data-out-totnet>123,50</div>
-              <div class="text-sm text-inkMuted mt-0.5" data-out-baraj>K ve T 45 barajı üzerinde</div>
+              <div class="text-sm text-inkMuted mt-0.5" data-out-baraj>Net, yerleştirme puanı değildir</div>
             </div>
           </div>
         </section>
@@ -191,55 +173,33 @@ const pageSchema = {
 
         <p class="mt-5 text-sm text-inkMuted leading-relaxed border-t border-lineLight pt-4">
           <strong>Şeffaflık notu:</strong> Resmî TUS puanları her dönemin Türkiye ortalaması ve standart sapmasına göre ÖSYM tarafından hesaplanır.
-          Buradaki sonuçlar son dönem TUS dağılım katsayılarına (Temel puanı: %70 Temel + %30 Klinik; Klinik puanı: %50 Temel + %50 Klinik ağırlık) dayanan <em>yaklaşık ±1,5 puan</em> öngörüsüdür; resmî yerleştirme belgesi yerine geçmez.
+          2026/2 kılavuzunda tıp fakültesi mezunları için standart puan ağırlıkları: Temel puanı: %60 Temel + %40 Klinik; Klinik puanı: %40 Temel + %60 Klinik. Bu oranlar ham netlere doğrudan uygulanmaz.
+          <a href={TUS_GUIDE_URL + "#page=28"} target="_blank" rel="noopener noreferrer">ÖSYM kılavuzu, bölüm 4.2</a>.
         </p>
       </div>
 
-      <!-- Right: Reverse Target Net Planner -->
       <div class="score-target rounded-lg border border-line bg-surfaceSoft p-5 sm:p-6 space-y-5">
-        <div class="section-num">Hedef net</div>
-        <h3 class="display text-subsection text-ink">Hedef puanın için kaç net gerekir?</h3>
-
+        <div class="section-num">Bilinen puan üzerinden</div>
+        <h3 class="display text-subsection text-ink">%5 kesinti ve puan hedefi</h3>
+        <p class="text-sm text-inkMuted">Bu bölüm netten puan tahmin etmez. Örnek olarak 65 puan girilidir; kendi kesintisiz puanını yazabilirsin.</p>
+        <div class="score-field">
+          <label for="raw-score" class="block text-sm font-semibold text-ink">Kesintisiz puan (0–85)</label>
+          <input id="raw-score" type="number" min="0" max="85" step="0.01" value="65" inputmode="decimal" class="w-full min-h-[2.75rem] rounded-lg border border-line bg-white px-3" />
+        </div>
+        <div class="flex items-center gap-3">
+          <input id="puan-kesinti" type="checkbox" aria-describedby="puan-kesinti-status" class="w-5 h-5 shrink-0 accent-[#0e7469]" />
+          <label for="puan-kesinti" class="inline-flex items-center min-h-[2.75rem] text-sm font-semibold text-ink">%5 Puan Kesintisi Uygula</label>
+        </div>
+        <p id="puan-kesinti-status" class="text-sm text-inkMuted" aria-live="polite">Kesinti uygulanmıyor · sonuç: 65,00</p>
         <div>
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <label for="target-score" class="text-sm font-semibold text-ink">Hedef TUS Klinik Puanı</label>
-            <span class="display text-2xl text-teal tabular-nums" data-target-val>65,0</span>
-          </div>
-          <input
-            id="target-score"
-            type="range"
-            min="45"
-            max="80"
-            step="0.5"
-            value="65"
-            class="mt-1 w-full min-h-[2.75rem] py-3 accent-[#0e7469] rounded-lg cursor-pointer"
-          />
-          <div class="score-scale flex flex-wrap justify-between gap-x-3 gap-y-1 text-sm text-inkMuted tabular-nums">
-            <span>45 (Baraj)</span>
-            <span>60</span>
-            <span>70</span>
-            <span>80</span>
-          </div>
+          <label for="target-score" class="block text-sm font-semibold text-ink">Kesinti sonrası hedef puan</label>
+          <input id="target-score" type="range" min="45" max="85" step="0.5" value="65" class="mt-1 w-full min-h-[2.75rem] py-3 accent-[#0e7469]" />
+          <p class="text-sm text-inkMuted" aria-live="polite">Hedef: <strong data-target-val>65,00</strong> · gereken kesintisiz puan: <strong data-req-total>65,00</strong></p>
         </div>
-
-        <div class="score-target-summary rounded-lg border border-line bg-white p-5 space-y-3" aria-live="polite">
-          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
-            <span class="text-inkMuted">Gereken yaklaşık toplam net</span>
-            <strong class="display text-lg text-teal tabular-nums" data-req-total>~130 net</strong>
-          </div>
-          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
-            <span class="text-inkMuted">Oturum başına ortalama (Temel / Klinik)</span>
-            <strong class="font-bold text-ink tabular-nums" data-req-each>~65 / 100</strong>
-          </div>
-          <div class="pt-3 border-t border-lineLight text-sm text-inkMuted leading-relaxed" data-req-tip>Hedef net, bu sayfadaki tahmini puan modeline göre hesaplanır. Resmî sonuç, sınav döneminin ortalama ve standart sapmasına bağlıdır.</div>
-        </div>
-
-        <a
-          href="/yardim/fsrs/"
-          class="button-primary w-full"
-        >
-          Aralıklı tekrar rehberini oku
-        </a>
+        <p class="text-sm text-inkMuted">Gereken kesintisiz puan = hedef ÷ 0,95 (kesinti varsa). En yüksek kesintisiz puan 85 olduğundan %5 kesintiyle ulaşılabilecek üst sınır 80,75’tir.</p>
+        <h3 class="display text-lg text-ink">Resmî puan neden netten çıkmaz?</h3>
+        <p class="text-sm text-inkMuted">ÖSYM her testin netlerini önce ortalaması 50, standart sapması 10 olan standart puana dönüştürür. Ağırlıklandırmadan sonra aday dağılımını ve en büyük ağırlıklı puanı kullanan ikinci dönüşüm uygulanır. Bu dönem verileri olmadan bir net sayısına kesin puan veya hata aralığı verilemez.</p>
+        <a href={TUS_GUIDE_URL + '#page=28'} target="_blank" rel="noopener noreferrer" class="text-link">ÖSYM puanlama formülünü incele</a>
       </div>
     </div>
 
@@ -275,7 +235,7 @@ const pageSchema = {
   }
   .score-deduction-control { min-inline-size: 0; }
   .score-scale > span,
-  [data-out-totnet], [data-req-total], [data-req-each], [data-target-val] { white-space: nowrap; }
+  [data-out-totnet], [data-req-total], [data-target-val] { white-space: nowrap; }
 
   .score-field:focus-within label { color: #0e7469; }
 
@@ -325,147 +285,43 @@ const pageSchema = {
 
 <script>
   import { enhanceScoreKeyboard } from '../lib/scoreKeyboard';
+  import { sessionNet, scoreAfterPenalty, rawScoreForTarget } from '../lib/tusScore';
 
   document.querySelectorAll<HTMLElement>('[data-tus-score-calc]').forEach((root) => {
-    const ttD = root.querySelector<HTMLInputElement>('#tt-dogru');
-    const ttY = root.querySelector<HTMLInputElement>('#tt-yanlis');
-    const ktD = root.querySelector<HTMLInputElement>('#kt-dogru');
-    const ktY = root.querySelector<HTMLInputElement>('#kt-yanlis');
-    const kesintiEl = root.querySelector<HTMLInputElement>('#puan-kesinti');
-    const kesintiStatusEl = root.querySelector<HTMLElement>('[data-kesinti-status]');
-    const targetRange = root.querySelector<HTMLInputElement>('#target-score');
-
-    const ttBosEl = root.querySelector<HTMLElement>('[data-tt-bos]');
-    const ttNetEl = root.querySelector<HTMLElement>('[data-tt-net]');
-    const ktBosEl = root.querySelector<HTMLElement>('[data-kt-bos]');
-    const ktNetEl = root.querySelector<HTMLElement>('[data-kt-net]');
-    const warnEl = root.querySelector<HTMLElement>('[data-score-warn]');
-
-    const outK = root.querySelector<HTMLElement>('[data-out-k]');
-    const outKRange = root.querySelector<HTMLElement>('[data-out-k-range]');
-    const outT = root.querySelector<HTMLElement>('[data-out-t]');
-    const outTRange = root.querySelector<HTMLElement>('[data-out-t-range]');
-    const outTot = root.querySelector<HTMLElement>('[data-out-totnet]');
-    const outBaraj = root.querySelector<HTMLElement>('[data-out-baraj]');
-
-    const targetValEl = root.querySelector<HTMLElement>('[data-target-val]');
-    const reqTotalEl = root.querySelector<HTMLElement>('[data-req-total]');
-    const reqEachEl = root.querySelector<HTMLElement>('[data-req-each]');
-    const reqTipEl = root.querySelector<HTMLElement>('[data-req-tip]');
-
-    const fmt = (n: number, d = 1) => n.toFixed(d).replace('.', ',');
-    const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Number.isFinite(n) ? n : 0));
-
-    // Recent ÖSYM TUS standardized-score linear approximation (mean ~45 net => ~50 pts, ~0.27-0.29 pts per weighted net)
-    // T = 0.7 * Temel + 0.3 * Klinik for T-score orientation vs K = 0.5 * Temel + 0.5 * Klinik
-    function estimateScores(tNet: number, kNet: number) {
-      const kScore = clamp(28.5 + 0.28 * (tNet + kNet), 15, 86);
-      const tScore = clamp(28.5 + 0.39 * tNet + 0.17 * kNet, 15, 86);
-      return { kScore, tScore };
+    const field = (id: string) => root.querySelector<HTMLInputElement>('#' + id)!;
+    const read = (id: string) => field(id).value.trim() === '' ? NaN : Number(field(id).value);
+    const set = (selector: string, value: string) => {
+      const el = root.querySelector<HTMLElement>(selector);
+      if (el && el.textContent !== value) el.textContent = value;
+    };
+    const fmt = (n: number | null) => n === null ? '—' : n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function updateNets() {
+      const t = sessionNet(read('tt-dogru'), read('tt-yanlis'));
+      const k = sessionNet(read('kt-dogru'), read('kt-yanlis'));
+      const warning = root.querySelector<HTMLElement>('[data-score-warn]')!;
+      warning.hidden = t !== null && k !== null;
+      warning.textContent = warning.hidden ? '' : 'Her oturum için 0–100 arasında tam sayılar gir. Doğru + yanlış toplamı 100’ü aşamaz.';
+      set('[data-tt-bos]', t === null ? '—' : String(100 - read('tt-dogru') - read('tt-yanlis')));
+      set('[data-kt-bos]', k === null ? '—' : String(100 - read('kt-dogru') - read('kt-yanlis')));
+      set('[data-tt-net]', fmt(t));
+      set('[data-kt-net]', fmt(k));
+      set('[data-out-t]', fmt(t));
+      set('[data-out-k]', fmt(k));
+      set('[data-out-totnet]', fmt(t === null || k === null ? null : t + k));
     }
-
-    function updateForward() {
-      const td = clamp(Number(ttD?.value), 0, 100);
-      const ty = clamp(Number(ttY?.value), 0, 100);
-      const kd = clamp(Number(ktD?.value), 0, 100);
-      const ky = clamp(Number(ktY?.value), 0, 100);
-
-      const badT = td + ty > 100;
-      const badK = kd + ky > 100;
-      if (warnEl) {
-        if (badT || badK) {
-          warnEl.textContent = 'Doğru + yanlış toplamı bir oturumda 100 soruyu geçemez. Lütfen değerleri düzeltin.';
-          warnEl.hidden = false;
-        } else {
-          warnEl.hidden = true;
-        }
-      }
-
-      const safeTy = Math.min(ty, 100 - td);
-      const safeKy = Math.min(ky, 100 - kd);
-      const tBos = 100 - td - safeTy;
-      const kBos = 100 - kd - safeKy;
-      const tNet = Math.max(0, td - safeTy / 4);
-      const kNet = Math.max(0, kd - safeKy / 4);
-      const totNet = tNet + kNet;
-      const raw = estimateScores(tNet, kNet);
-      const hasKesinti = Boolean(kesintiEl?.checked);
-      const mult = hasKesinti ? 0.95 : 1;
-      const kScore = raw.kScore * mult;
-      const tScore = raw.tScore * mult;
-
-      if (kesintiStatusEl) {
-        if (hasKesinti) {
-          kesintiStatusEl.textContent = `%5 kesinti aktif (×0,95 · ham K: ${fmt(raw.kScore, 1)})`;
-          kesintiStatusEl.className = 'text-sm font-semibold text-warm';
-        } else {
-          kesintiStatusEl.textContent = 'Kesinti uygulanmıyor';
-          kesintiStatusEl.className = 'text-sm font-medium text-inkMuted';
-        }
-      }
-
-      const setIfChanged = (el: HTMLElement | null, val: string) => {
-        if (el && el.textContent !== val) el.textContent = val;
-      };
-
-      setIfChanged(ttBosEl, String(tBos));
-      setIfChanged(ttNetEl, fmt(tNet, 2));
-      setIfChanged(ktBosEl, String(kBos));
-      setIfChanged(ktNetEl, fmt(kNet, 2));
-      setIfChanged(outK, fmt(kScore, 1));
-      setIfChanged(outKRange, `Aralık: ${fmt(Math.max(0, kScore - 1.5), 1)} – ${fmt(Math.min(100, kScore + 1.5), 1)}`);
-      setIfChanged(outT, fmt(tScore, 1));
-      setIfChanged(outTRange, `Aralık: ${fmt(Math.max(0, tScore - 1.5), 1)} – ${fmt(Math.min(100, tScore + 1.5), 1)}`);
-      setIfChanged(outTot, fmt(totNet, 2));
-      const barajText =
-        kScore >= 45 && tScore >= 45
-          ? 'K ve T 45 barajı üzerinde'
-          : kScore >= 45
-            ? 'K 45 barajı üzerinde · T 45 altında'
-            : tScore >= 45
-              ? 'T 45 barajı üzerinde · K 45 altında'
-              : 'K ve T 45 barajı altında';
-      setIfChanged(outBaraj, barajText);
+    function updatePenalty() {
+      const penalty = field('puan-kesinti').checked;
+      const score = scoreAfterPenalty(read('raw-score'), penalty);
+      set('#puan-kesinti-status', score === null ? '0–85 arasında geçerli bir puan gir.' : `${penalty ? '%5 kesinti aktif (×0,95)' : 'Kesinti uygulanmıyor'} · sonuç: ${fmt(score)}`);
+      set('[data-target-val]', fmt(read('target-score')));
+      const raw = rawScoreForTarget(read('target-score'), penalty);
+      set('[data-req-total]', raw === null ? '85 üst sınırını aşıyor' : fmt(raw));
     }
-
-    function updateReverse() {
-      const target = clamp(Number(targetRange?.value), 45, 80);
-      const hasKesinti = Boolean(kesintiEl?.checked);
-      const reqTotal = Math.min(192, Math.max(55, Math.round((target - 28.5) / 0.28)));
-      const reqEach = Math.round(reqTotal / 2);
-
-      const setIfChanged = (el: HTMLElement | null, val: string) => {
-        if (el && el.textContent !== val) el.textContent = val;
-      };
-
-      setIfChanged(targetValEl, fmt(target, 1));
-      setIfChanged(reqTotalEl, `~${reqTotal} net`);
-      setIfChanged(reqEachEl, `~${reqEach} / 100`);
-      if (reqTipEl) {
-        const baseTip = 'Hedef net, bu sayfadaki tahmini puan modeline göre hesaplanır. Resmî sonuç, sınav döneminin ortalama ve standart sapmasına bağlıdır.';
-        if (hasKesinti) {
-          const rawNeeded = target / 0.95;
-          const reqKesintiTotal = Math.min(200, Math.max(55, Math.round((rawNeeded - 28.5) / 0.28)));
-          const kesintiNote =
-            rawNeeded > 86
-              ? ` %5 kesinti etkinken ${fmt(target, 1)} net puan için ham puan hedefi (${fmt(rawNeeded, 1)}) üst sınav bandına dayanır.`
-              : ` %5 kesinti aktifken bu hedefe ulaşmak için ham puanın ~${fmt(rawNeeded, 1)} (yaklaşık ~${reqKesintiTotal} toplam net) olması gerekir.`;
-          setIfChanged(reqTipEl, baseTip + kesintiNote);
-        } else {
-          setIfChanged(reqTipEl, baseTip);
-        }
-      }
-    }
-
-    [ttD, ttY, ktD, ktY].forEach((el) => el?.addEventListener('input', updateForward));
+    ['tt-dogru', 'tt-yanlis', 'kt-dogru', 'kt-yanlis'].forEach((id) => field(id).addEventListener('input', updateNets));
+    ['raw-score', 'target-score'].forEach((id) => field(id).addEventListener('input', updatePenalty));
+    field('puan-kesinti').addEventListener('change', updatePenalty);
     enhanceScoreKeyboard(root);
-    kesintiEl?.addEventListener('change', () => {
-      updateForward();
-      updateReverse();
-    });
-    targetRange?.addEventListener('input', updateReverse);
-
-    updateForward();
-    updateReverse();
+    updateNets();
+    updatePenalty();
   });
 </script>

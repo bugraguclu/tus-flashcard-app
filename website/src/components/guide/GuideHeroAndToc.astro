@@ -34,7 +34,7 @@ const retentionPct = mezunSim.input.retention;
 
     <div class="mt-6 flex flex-wrap gap-3">
       <a href="/calisma-plani/" class="button-primary">Kişisel FSRS-6 planını kur</a>
-      <a href="/puan-hesapla/" class="button-secondary">TUS puan &amp; hedef net hesapla</a>
+      <a href="/puan-hesapla/" class="button-secondary">Net ve puan kesintisini hesapla</a>
       <a href="/kart-denemesi/" class="button-secondary">Kartları tablette dene</a>
     </div>
   </div>
@@ -61,9 +61,8 @@ const retentionPct = mezunSim.input.retention;
       </h2>
       <p data-speakable class="mt-3 text-inkMuted leading-relaxed">
         TUS iki oturumda toplam <strong>200 soru</strong> (100 Temel + 100 Klinik) ile 11 tıp branşını aynı gün ölçer;
-        4 yanlış 1 doğruyu götürür, Klinik puanının <strong>%50’si Temel Bilimlerden</strong> gelir.
-        Kalıcı başarı için günlük tekrarını <strong>FSRS-6 (%{retentionPct} hedef hatırlama)</strong> ile 60–125 dakika bandında tutup
-        her gün konu okuma, çıkmış soru ve deneme analizi için 2–4+ saat boşluk bırakmak gerekir.
+        4 yanlış 1 doğruyu götürür; 2026/2 kılavuzunda ağırlıklı Klinik puanın <strong>%40’ı Temel testinin standart puanıdır</strong>.
+        <strong>FSRS-6 (%{retentionPct} hedef hatırlama)</strong> simülasyonlarını örnek bir planlama aracı olarak kullanabilirsin. Günlük süre ve kart sayısı kişiye göre değişir; bu rehberdeki rutin önerileri puan artışı garantisi değildir.
       </p>
     </div>
 
@@ -71,11 +70,11 @@ const retentionPct = mezunSim.input.retention;
       <div class="bg-white p-5">
         <dt class="text-sm font-semibold text-inkMuted">Sınav yapısı, süre ve ağırlıklar</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
-          200 soru (100 Temel · 135 dk + 100 Klinik · 135 dk) · Temel Puanı <strong>%70 T + %30 K</strong> · Klinik Puanı <strong>%50 T + %50 K</strong> · 45 baraj ve %5 kesinti kuralı.
+          200 soru (100 Temel · 135 dk + 100 Klinik · 135 dk) · Temel Puanı <strong>%60 T + %40 K</strong> · Klinik Puanı <strong>%40 T + %60 K</strong> · 45 baraj ve %5 kesinti kuralı.
         </dd>
       </div>
       <div class="bg-white p-5">
-        <dt class="text-sm font-semibold text-inkMuted">Önerilen çekirdek tempo</dt>
+        <dt class="text-sm font-semibold text-inkMuted">Örnek simülasyon temposu</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
           {totalCards} kartta günde <strong>{mezunSim.activePace} yeni kart</strong> ile ilk tur <strong>{mezunSim.target.finishDay ?? mezunSim.input.days}. günde</strong> biter; {mezunSim.input.days} günde ortalama {num(mezunSim.target.avgCards)} kart (~{formatDurationTr(mezunSim.target.avgMinutes)}/gün).
         </dd>
@@ -88,7 +87,7 @@ const retentionPct = mezunSim.input.retention;
         </dd>
       </div>
       <div class="bg-white p-5">
-        <dt class="text-sm font-semibold text-inkMuted">Altın son 30 gün kuralı</dt>
+        <dt class="text-sm font-semibold text-inkMuted">Örnek tekrar tamponu</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
           İlk turu sınavdan <strong>14–30 gün önce</strong> bitir; son haftalarda yeni kart açmayı durdurup deneme yanlışları ve olgun tekrarlara odaklan.
         </dd>

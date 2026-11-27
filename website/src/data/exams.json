@@ -5,10 +5,10 @@
       "id": "2027-1",
       "name": "2027-TUS 1. Dönem",
       "shortName": "Mart 2027 TUS",
-      "examDate": "2027-03-27T10:15:00+03:00",
+      "examDate": "2027-03-27",
       "examDateLabel": "27 Mart 2027",
       "applicationLabel": "2–10 Şubat 2027",
-      "resultDate": "2027-04-22T10:00:00+03:00",
+      "resultDate": "2027-04-22",
       "resultLabel": "22 Nisan 2027",
       "preferenceWindowDays": 35
     },
@@ -16,10 +16,10 @@
       "id": "2027-2",
       "name": "2027-TUS 2. Dönem",
       "shortName": "Ağustos 2027 TUS",
-      "examDate": "2027-08-22T10:15:00+03:00",
+      "examDate": "2027-08-22",
       "examDateLabel": "22 Ağustos 2027",
       "applicationLabel": "5–13 Temmuz 2027",
-      "resultDate": "2027-09-16T10:00:00+03:00",
+      "resultDate": "2027-09-16",
       "resultLabel": "16 Eylül 2027",
       "preferenceWindowDays": 35
     }

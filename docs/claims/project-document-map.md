@@ -1,0 +1,114 @@
+## Proje belgelerinin tamamına giden kaynak haritası
+
+Her belge için orijinal paragraf, satır, kaynak URL’leri ve durum envanterde tutulur. Tarihsel sayılar başka tarihe/katalog hash’ine aittir; yeni siteye otomatik güncel kanıt diye taşınmaz. Kaynak bulunmuş olması, içindeki iddiayı desteklediğinin kanıtı değildir.
+
+- [AGENTS.md](../../AGENTS.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [README.md](../../README.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [SECURITY.md](../../SECURITY.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/AGENTIC_TEST_SCENARIOS.md](../../docs/AGENTIC_TEST_SCENARIOS.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/ANKI_COMPATIBILITY.md](../../docs/ANKI_COMPATIBILITY.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/ANKI_COMPATIBILITY_NOTES.md](../../docs/ANKI_COMPATIBILITY_NOTES.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/AUDIT_FSRS_ANKI_PARITY.md](../../docs/AUDIT_FSRS_ANKI_PARITY.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/CATALOG_PUBLISH_READINESS.md](../../docs/CATALOG_PUBLISH_READINESS.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/CODE_GRAPH.md](../../docs/CODE_GRAPH.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/DECK_ADD_MENU_VERIFICATION.md](../../docs/DECK_ADD_MENU_VERIFICATION.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/DECK_NAME_DRAG_VERIFICATION.md](../../docs/DECK_NAME_DRAG_VERIFICATION.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/DESIGN_SYSTEM.md](../../docs/DESIGN_SYSTEM.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/EXPO_GO_TEST_PAYLASIMI.md](../../docs/EXPO_GO_TEST_PAYLASIMI.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/HESAP_GIRIS.md](../../docs/HESAP_GIRIS.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/IOS_RELEASE_CHECKLIST.md](../../docs/IOS_RELEASE_CHECKLIST.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/PERSISTENCE_FIXES.md](../../docs/PERSISTENCE_FIXES.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/SETTINGS_RESPONSIVENESS_VERIFICATION.md](../../docs/SETTINGS_RESPONSIVENESS_VERIFICATION.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/STATS_UI_VERIFICATION.md](../../docs/STATS_UI_VERIFICATION.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/STOPWATCH_VERIFICATION.md](../../docs/STOPWATCH_VERIFICATION.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/STUDY_CALENDAR_VERIFICATION.md](../../docs/STUDY_CALENDAR_VERIFICATION.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/TIBBI_KISALTMALAR.md](../../docs/TIBBI_KISALTMALAR.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/USER_JOURNEY_FIXES.md](../../docs/USER_JOURNEY_FIXES.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/WEBSITE_AI_HANDOFF.md](../../docs/WEBSITE_AI_HANDOFF.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/WEB_CONTROL_FEEDBACK_VERIFICATION.md](../../docs/WEB_CONTROL_FEEDBACK_VERIFICATION.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/app-store/iap-and-review.md](../../docs/app-store/iap-and-review.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/app-store/metadata-tr.md](../../docs/app-store/metadata-tr.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/catalog-corrections/README.md](../../docs/catalog-corrections/README.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/catalog-corrections/all-course-front-followup.md](../../docs/catalog-corrections/all-course-front-followup.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/catalog-corrections/gemini-followup.md](../../docs/catalog-corrections/gemini-followup.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/catalog-corrections/publish-front-followup.md](../../docs/catalog-corrections/publish-front-followup.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/index.html](../../docs/index.html) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/kartlar/README.md](../../docs/kartlar/README.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/kartlar/ankitus-karsilastirma-2026-10-22/KLINIK_KANITLAR.md](../../docs/kartlar/ankitus-karsilastirma-2026-10-22/KLINIK_KANITLAR.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/kartlar/ankitus-karsilastirma-2026-10-22/RAPOR.md](../../docs/kartlar/ankitus-karsilastirma-2026-10-22/RAPOR.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/kartlar/ankitus-karsilastirma-2026-10-22/TEMEL_KANITLAR.md](../../docs/kartlar/ankitus-karsilastirma-2026-10-22/TEMEL_KANITLAR.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/kartlar/referans-sistemi-2026-10-26/RAPOR.md](../../docs/kartlar/referans-sistemi-2026-10-26/RAPOR.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/kartlar/tus-sinav-kapsami-2026-10-22/KANITLAR.md](../../docs/kartlar/tus-sinav-kapsami-2026-10-22/KANITLAR.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/kartlar/tus-sinav-kapsami-2026-10-22/RAPOR.md](../../docs/kartlar/tus-sinav-kapsami-2026-10-22/RAPOR.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/privacy.html](../../docs/privacy.html) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/support.html](../../docs/support.html) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/terms.html](../../docs/terms.html) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/ui-layout-review/README.md](../../docs/ui-layout-review/README.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/README.md](../../docs/user-guide/README.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/01-welcome.md](../../docs/user-guide/en/01-welcome.md) — bütün paragraf/liste/tablo birimleri ayrı incelendi; [kapsam ve kanıtlar](start-help-claims.md). Metadata planları mevcut uygulama özelliği sayılmaz.
+- [docs/user-guide/en/02-key-concepts.md](../../docs/user-guide/en/02-key-concepts.md) — bütün paragraf/liste/tablo birimleri ayrı incelendi; [kapsam ve kanıtlar](start-help-claims.md). Metadata planları mevcut uygulama özelliği sayılmaz.
+- [docs/user-guide/en/03-quick-start.md](../../docs/user-guide/en/03-quick-start.md) — bütün paragraf/liste/tablo birimleri ayrı incelendi; [kapsam ve kanıtlar](start-help-claims.md). Metadata planları mevcut uygulama özelliği sayılmaz.
+- [docs/user-guide/en/04-decks.md](../../docs/user-guide/en/04-decks.md) — bütün paragraf/liste/tablo birimleri ayrı incelendi; [kapsam ve kanıtlar](decks-help-claims.md). Metadata planları mevcut uygulama özelliği sayılmaz.
+- [docs/user-guide/en/05-studying.md](../../docs/user-guide/en/05-studying.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/06-deck-options.md](../../docs/user-guide/en/06-deck-options.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/07-fsrs.md](../../docs/user-guide/en/07-fsrs.md) — bütün paragraf/liste/tablo birimleri ayrı incelendi; [kapsam ve kanıtlar](fsrs-help-claims.md). Metadata planları mevcut uygulama özelliği sayılmaz.
+- [docs/user-guide/en/08-adding-and-editing.md](../../docs/user-guide/en/08-adding-and-editing.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/09-note-types.md](../../docs/user-guide/en/09-note-types.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/10-browser-and-search.md](../../docs/user-guide/en/10-browser-and-search.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/11-filtered-decks.md](../../docs/user-guide/en/11-filtered-decks.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/12-statistics.md](../../docs/user-guide/en/12-statistics.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/13-stopwatch-and-calendar.md](../../docs/user-guide/en/13-stopwatch-and-calendar.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/14-import-export.md](../../docs/user-guide/en/14-import-export.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/15-backups-and-maintenance.md](../../docs/user-guide/en/15-backups-and-maintenance.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/16-settings.md](../../docs/user-guide/en/16-settings.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/17-tus-card-pack.md](../../docs/user-guide/en/17-tus-card-pack.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/18-shortcuts-and-automation.md](../../docs/user-guide/en/18-shortcuts-and-automation.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/19-using-with-anki.md](../../docs/user-guide/en/19-using-with-anki.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/20-faq.md](../../docs/user-guide/en/20-faq.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/en/21-glossary.md](../../docs/user-guide/en/21-glossary.md) — FSRS, Yeni, Review ve Buried satırları incelendi; bütün sözlük onaylanmadı. [FSRS](fsrs-help-corrections.jsonl), [durumlar](start-help-corrections.jsonl).
+- [docs/user-guide/in-app/00-help-center.md](../../docs/user-guide/in-app/00-help-center.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/in-app/01-decks.md](../../docs/user-guide/in-app/01-decks.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/in-app/02-studying.md](../../docs/user-guide/in-app/02-studying.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/in-app/03-deck-options.md](../../docs/user-guide/in-app/03-deck-options.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/in-app/04-editing.md](../../docs/user-guide/in-app/04-editing.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/in-app/05-browser.md](../../docs/user-guide/in-app/05-browser.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/in-app/06-progress.md](../../docs/user-guide/in-app/06-progress.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/in-app/07-import-export-backups.md](../../docs/user-guide/in-app/07-import-export-backups.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/in-app/08-settings.md](../../docs/user-guide/in-app/08-settings.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/in-app/09-tus-cards.md](../../docs/user-guide/in-app/09-tus-cards.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/01-welcome.md](../../docs/user-guide/tr/01-welcome.md) — bütün paragraf/liste/tablo birimleri ayrı incelendi; [kapsam ve kanıtlar](start-help-claims.md). Metadata planları mevcut uygulama özelliği sayılmaz.
+- [docs/user-guide/tr/02-key-concepts.md](../../docs/user-guide/tr/02-key-concepts.md) — bütün paragraf/liste/tablo birimleri ayrı incelendi; [kapsam ve kanıtlar](start-help-claims.md). Metadata planları mevcut uygulama özelliği sayılmaz.
+- [docs/user-guide/tr/03-quick-start.md](../../docs/user-guide/tr/03-quick-start.md) — bütün paragraf/liste/tablo birimleri ayrı incelendi; [kapsam ve kanıtlar](start-help-claims.md). Metadata planları mevcut uygulama özelliği sayılmaz.
+- [docs/user-guide/tr/04-decks.md](../../docs/user-guide/tr/04-decks.md) — bütün paragraf/liste/tablo birimleri ayrı incelendi; [kapsam ve kanıtlar](decks-help-claims.md). Metadata planları mevcut uygulama özelliği sayılmaz.
+- [docs/user-guide/tr/05-studying.md](../../docs/user-guide/tr/05-studying.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/06-deck-options.md](../../docs/user-guide/tr/06-deck-options.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/07-fsrs.md](../../docs/user-guide/tr/07-fsrs.md) — bütün paragraf/liste/tablo birimleri ayrı incelendi; [kapsam ve kanıtlar](fsrs-help-claims.md). Metadata planları mevcut uygulama özelliği sayılmaz.
+- [docs/user-guide/tr/08-adding-and-editing.md](../../docs/user-guide/tr/08-adding-and-editing.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/09-note-types.md](../../docs/user-guide/tr/09-note-types.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/10-browser-and-search.md](../../docs/user-guide/tr/10-browser-and-search.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/11-filtered-decks.md](../../docs/user-guide/tr/11-filtered-decks.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/12-statistics.md](../../docs/user-guide/tr/12-statistics.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/13-stopwatch-and-calendar.md](../../docs/user-guide/tr/13-stopwatch-and-calendar.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/14-import-export.md](../../docs/user-guide/tr/14-import-export.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/15-backups-and-maintenance.md](../../docs/user-guide/tr/15-backups-and-maintenance.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/16-settings.md](../../docs/user-guide/tr/16-settings.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/17-tus-card-pack.md](../../docs/user-guide/tr/17-tus-card-pack.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/18-shortcuts-and-automation.md](../../docs/user-guide/tr/18-shortcuts-and-automation.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/19-using-with-anki.md](../../docs/user-guide/tr/19-using-with-anki.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/20-faq.md](../../docs/user-guide/tr/20-faq.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [docs/user-guide/tr/21-glossary.md](../../docs/user-guide/tr/21-glossary.md) — FSRS, Yeni, Review ve Buried satırları incelendi; bütün sözlük onaylanmadı. [FSRS](fsrs-help-corrections.jsonl), [durumlar](start-help-corrections.jsonl).
+- [output/focus-before-after-2026-11-25/index.html](../../output/focus-before-after-2026-11-25/index.html) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [output/focus-followup-2026-11-25/index.html](../../output/focus-followup-2026-11-25/index.html) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [output/stopwatch-before-after-2026-11-25/source.txt](../../output/stopwatch-before-after-2026-11-25/source.txt) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [output/website-design-2026-11-24-before-after/OKU.txt](../../output/website-design-2026-11-24-before-after/OKU.txt) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [output/website-responsive-2026-11-23/README.md](../../output/website-responsive-2026-11-23/README.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [scripts/readme-screenshots/README.md](../../scripts/readme-screenshots/README.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [server/account/README.md](../../server/account/README.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [test/fixtures/anki-26.09-cards-html.txt](../../test/fixtures/anki-26.09-cards-html.txt) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [test/fixtures/anki-26.09-cards-text.txt](../../test/fixtures/anki-26.09-cards-text.txt) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [test/fixtures/anki-26.09-notes-html.txt](../../test/fixtures/anki-26.09-notes-html.txt) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [test/fixtures/anki-26.09-notes-text.txt](../../test/fixtures/anki-26.09-notes-text.txt) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [website/AGENTS.md](../../website/AGENTS.md) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [website/public/llms-full.txt](../../website/public/llms-full.txt) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [website/public/llms.txt](../../website/public/llms.txt) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.
+- [website/public/robots.txt](../../website/public/robots.txt) — envanterde; geçmiş rapor/beyanların semantik yeniden onayı verilmedi.

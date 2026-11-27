@@ -33,12 +33,12 @@
     {
       "cat": "genel",
       "q": "TusAnkiM ile TUS hazırlığında neler yapabilirim?",
-      "a": "9.575 hazır kartla tekrar yapabilir, kendi kartlarını oluşturabilir ve çalışma süreni takip edebilirsin. FSRS-6 tekrar zamanlarını yanıtlarına göre planlar; Kronometre ve Çalışma Takvimi günlük emeğini görünür kılar. TusAnkiM bağımsız bir uygulamadır; Anki veya Ankitects ile resmî bağlantısı yoktur."
+      "a": "9.575 hazır kartla tekrar yapabilir, kendi kartlarını oluşturabilir ve çalışma süreni takip edebilirsin. FSRS-6 açıldığında tekrar zamanlarını yanıtlarına göre planlar; Kronometre ve Çalışma Takvimi günlük emeğini görünür kılar. TusAnkiM bağımsız bir uygulamadır; Anki veya Ankitects ile resmî bağlantısı yoktur."
     },
     {
       "cat": "genel",
       "q": "Kartların kalitesini satın almadan nasıl görebilirim?",
-      "a": "[Ana sayfadaki gerçek kartları](/#demo-heading) incele, cevabı aç ve referans kaydına bak. Demodaki 11 kart, 2026/2 TUS öncesi katalogdan alınmıştır. Ardından [referans kayıtlarında](/referanslar/) kartlarla sınavda ölçülen bilginin ilişkisini inceleyebilirsin. Kayıtlar yapay zekâ destekli ön değerlendirmedir; bağımsız hekim editör onayı henüz tamamlanmamıştır."
+      "a": "[Ana sayfadaki kart örneklerini](/#demo-heading) incele, cevabı aç ve referans kaydına bak. Demodaki 11 kart güncel katalogdan uyarlanmıştır; ilgili bilgileri ön değerlendirmede 2026/2 TUS öncesi sürümde de var olarak işaretlenmiştir. Ardından [referans kayıtlarında](/referanslar/) kartlarla sınavda ölçülen bilginin ilişkisini inceleyebilirsin. Kayıtlar yapay zekâ destekli ön değerlendirmedir; bağımsız hekim editör onayı henüz tamamlanmamıştır."
     },
     {
       "cat": "genel",
@@ -53,12 +53,12 @@
     {
       "cat": "referanslar",
       "q": "Kartlar son TUS sınavlarında kaç soruya çözüm desteği sağlıyor?",
-      "a": "Son 6 TUS’taki (2024/1–2026/2) **1.195 sorunun 521’inde çözüm desteği** değerlendirildi: 333 doğrudan, 188 dolaylı. Ayrıca 1.108 sorunun konusu koleksiyonda yer alıyor; bu sayı çözüm desteğiyle aynı anlama gelmiyor. Sayım yöntemini ve soru bazındaki açıklamaları [Referanslar](/referanslar/) sayfasında inceleyebilirsin. Sonuçlar yapay zekâ destekli ön değerlendirmedir; bağımsız hekim editör onayı henüz tamamlanmamıştır."
+      "a": "Son 6 TUS’taki (2024/1–2026/2) **1.195 sorunun 521’inde çözüm desteği** değerlendirildi: 333 doğrudan, 188 dolaylı. Ayrıca 1.108 sorunun konusu koleksiyonda yer alıyor; bu sayı çözüm desteğiyle aynı anlama gelmiyor. Sayım yöntemini ve soru bazındaki açıklamaları [Referanslar](/referanslar/) sayfasında inceleyebilirsin. Sonuçlar 26 Ekim 2026 tarihli fbd7d94 kataloğunun yapay zekâ destekli ön değerlendirmesidir; bugünkü paket farklıdır ve tüm eşleşmeler yeniden onaylanmış değildir; bağımsız hekim editör onayı henüz tamamlanmamıştır."
     },
     {
       "cat": "referanslar",
       "q": "2026/2 TUS için sınavdan önce kartlarda ne vardı?",
-      "a": "**200 sorunun 76’sında**, çözümü destekleyen bilgi 21 Ağustos 2026 tarihli sınav öncesi katalogda da vardı. Güncel katalogda bu sayı 82. Sınav sonrasında güncellenen 6 kayıt ayrı işaretlenir. Sınav öncesi ve sonrası kayıtları [Referanslar](/referanslar/) sayfasında karşılaştırabilirsin; değerlendirme bağımsız hekim editör onayından henüz geçmemiştir."
+      "a": "**200 sorunun 76’sında**, çözümü destekleyen bilgi 21 Ağustos 2026 tarihli sınav öncesi katalogda da vardı. 26 Ekim 2026 analizinde bu sayı 82. Sınav sonrasında güncellenen 6 kayıt ayrı işaretlenir. Sınav öncesi ve sonrası kayıtları [Referanslar](/referanslar/) sayfasında karşılaştırabilirsin; değerlendirme bağımsız hekim editör onayından henüz geçmemiştir."
     },
     {
       "cat": "referanslar",
@@ -68,12 +68,12 @@
     {
       "cat": "referanslar",
       "q": "Kartlar güncelleniyor mu? Kendi notlarım ne olur?",
-      "a": "Koleksiyonun yeni sürümleri uygulamaya eklenir. Paket güncellendiğinde tekrar geçmişin ve çalışma durumun korunur; metnini değiştirdiğin notlar kendi hâlinde kalır ve o sürümdeki içerik düzeltmesini almaz. Hazır paket kartlarındaki kişisel metin değişiklikleri yedeklere ve dışa aktarılan dosyalara girmez. Ayrıntılar [TUS Kartları rehberinde](/yardim/tus-kartlari/)."
+      "a": "Uygulamaya eklenen yeni katalog paketi kurulurken kimliği eşleşen kartların çalışma durumu aktarılır. Tam paket güncellemesinde notun kimliği ve türü aynı kalmışsa kişisel alan değişikliklerin korunur; bu notlar paketin yeni alan metinlerini almaz. Hazır paket kartlarındaki kişisel metin değişiklikleri yedeklere ve dışa aktarılan dosyalara girmez. Ayrıntılar [TUS Kartları rehberinde](/yardim/tus-kartlari/)."
     },
     {
       "cat": "fsrs",
       "q": "Aralıklı tekrar günlük çalışmamı nasıl planlar?",
-      "a": "FSRS-6, verdiğin yanıtlara göre kartların tekrar zamanını belirler. Her gün zamanı gelen kartlara döner, yeni kartları kendi tempona göre eklersin. Hedef hatırlama oranını ve öğrenme adımlarını [FSRS rehberinden](/yardim/fsrs/) öğrenebilirsin."
+      "a": "Deste seçeneklerinden FSRS-6’yı açtığında, verdiğin yanıtlara göre kartların tekrar zamanı hesaplanır. Her gün zamanı gelen kartlara döner, yeni kartları kendi tempona göre eklersin. Hedef hatırlama oranını ve öğrenme adımlarını [FSRS rehberinden](/yardim/fsrs/) öğrenebilirsin."
     },
     {
       "cat": "fsrs",
@@ -98,7 +98,7 @@
     {
       "cat": "platform",
       "q": "Hangi cihazlarda çalışabilirim?",
-      "a": "TusAnkiM iPhone için geliştiriliyor. Mac, Windows, iPad ve Android tarayıcılarda web önizlemesini deneyebilirsin. Yerel Android uygulaması ve otomatik bulut eşitleme şu anda yok; her cihazdaki veriler ayrı tutulur. Cihaz değiştirmeden önce [taşıma sınırlarını](/yardim/tus-kartlari/#new-device) incele."
+      "a": "TusAnkiM iPhone için geliştiriliyor. Mac, Windows, iPad ve Android’de uyumlu bir tarayıcıyla web önizlemesini deneyebilirsin. Yerel Android sürümü sunmuyoruz; otomatik bulut eşitleme yok ve her cihazdaki veriler ayrı tutulur. Cihaz değiştirmeden önce [taşıma sınırlarını](/yardim/tus-kartlari/#new-device) incele."
     },
     {
       "cat": "platform",

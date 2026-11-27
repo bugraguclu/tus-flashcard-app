@@ -4,6 +4,124 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 28 Kasım 2026 — Ana sayfada tablet içi çalışma
+
+- Ana sayfanın `LiveCardDemo` bileşeni de ortak `IpadFrame` içinde çalışır.
+  Üstte deste/sayaç kontrolü, altta cevap/derece düğmeleri ve beşli araç çubuğu
+  kaydırılan gövdenin kardeşidir; uzun bir kart bunları aşağı sürüklemez.
+- Kart gövdesi ve deste listesi kaydırmayı kendi içinde tutar (`overscroll-contain`).
+  Deste seçimi ve beş araç native modal odak/klavye davranışını korur, ancak pencere
+  ve karartması tablet ekranının sınırları içinde çizilir. Boyut değişiminde sınırlar
+  yeniden hesaplanır; araç başlığı ve alt açıklaması sabittir, gövdesi kayar.
+- Doğrulama: website build + verify ve kök quality başarılı (3.938 test geçti).
+  Chromium/WebKit × 320/390/1440 px × ana/tablet: 12 senaryoda uzun kartın
+  kayması ve kart sonunda fare tekerleği üst/alt barı veya dış sayfayı oynatmadı;
+  pencereler tablet sınırlarını korudu. 264 kart cevap/değerlendirme kontrolü geçti.
+  Kanıtlar `output/demo-tablet-2026-11-28/`; fiziksel iPhone testi yapılmadı.
+- Yerel önizleme kullanıcının isteğiyle `http://127.0.0.1:4321/#demo-bolumu`
+  adresinde açık tutulur. Uygulama koleksiyonu veya gerçek zamanlama değiştirilmedi.
+
+## 27 Kasım 2026 — Etkileşimli demo araçları
+
+- Ana sayfa ve tablet demosu `components/demo/DemoControls.astro`,
+  `scripts/demoControls.ts` ve `styles/demo-controls.css` üzerinden aynı beş araçla
+  çalışır: Kartlarım, Kronometre, Ekle, İstatistik ve Ayarlar.
+- Çalışma başlığındaki deste/sayaç kontrolü, ekran değiştirmeden native `dialog`
+  içinde aranabilir ve açılıp kapanabilir bir deste ağacı gösterir. Seçili deste
+  işaretlidir; iptal kartın açık cevabını korur. Yeni deste aynı pencerede oluşturulur.
+  Escape, kapatma düğmesi ve perdeyle kapama mevcut `dialogMotion` davranışını kullanır;
+  odak Safari'de de pencereyi açan kontrole geri döner.
+- Kişisel örnek kartlar düz metin olarak eklenir ve hemen çalışılabilir; HTML
+  çalıştırılmaz. Kart araması, tekrar/öğrenme sayacı, değerlendirme istatistiği ve
+  geri alma aynı demo durumunu kullanır. Kronometre başka bir araç açıkken de sürer;
+  duraklat/devam/sıfırla çalışır. Yazı boyutu ve ek bilgi tercihi yalnız demoyu etkiler.
+- Veriler yalnız sayfanın belleğindedir; IndexedDB, localStorage, uygulamanın
+  koleksiyonu, kalıcı zamanlama veya gerçek FSRS hesabı kullanılmaz. Yenileme demo
+  verisini sıfırlar. Mevcut 11 ana ve 33 tablet örneğinin içerikleri korunur.
+- Son doğrulama: website build + verify başarılı; kök `npm run quality` başarılı
+  (3.938 geçti, 5 atlandı). Chromium/WebKit × 320/390/1440 px × ana/tablet demo:
+  12 yeni araç senaryosu ve 264 kart cevap/değerlendirme kontrolü başarılı.
+  Başlangıç kayması, yatay taşma veya JS hatası yok; alt çubuk hedefleri en az 44px.
+  Kanıt ve görseller `output/demo-controls-2026-11-27/` içinde.
+  Fiziksel iPhone ve VoiceOver denenmedi; commit/push/deploy yapılmadı.
+
+## 27 Kasım 2026 — İddia ve kaynak denetimi
+
+- Ana kayıt kökteki `claims.md`; bütün belge/katalog metin adayları, kaynak URL’leri,
+  1.195 referansın public izdüşümü ve 7.721 notun alan/hash kayıtları `docs/claims/`
+  altında. Bunlar tarama kayıtlarıdır; toplu tıbbi doğruluk onayı değildir.
+- ÖSYM 2026/2 başvuru kılavuzu §4.2 ve PDF sayfa 28 görsel olarak karşılaştırıldı:
+  tıp mezunlarında ağırlıklı T = %60/%40, K = %40/%60 **standart puan**.
+  Eski %70/%30–%50/%50 ifadeleri ve onları zorlayan test/kural düzeltildi.
+  Ham netten puan üreten kaynaksız doğrusal model ve ±1,5 hata aralığı kaldırıldı.
+  `/puan-hesapla/` net ve bilinen puanın %5 kesintisini hesaplar; negatif neti
+  korur, geçersiz oturumda sonuç vermez, hedefi 0,95 ile ters çevirir.
+- 2027 takvim günleri ÖSYM ile karşılaştırıldı; kılavuzda doğrulanmamış saatler
+  `exams.json` içindeki tarih değerlerinden çıkarıldı. 11 çalışma alanı, resmî
+  Tablo 1B sınıflamasıyla eş tutulmaz; çalışma önerileri başarı garantisi değildir.
+- Referans oranları **26 Ekim 2026 `fbd7d94` analizi** olarak anlatılır. Paket
+  hash’i farklıdır: 160 notun alan baytları değişmiş; 72 referans bunlara dokunur.
+  Bu fark semantik yanlışlık sayılmaz, yeniden inceleme gerektirir.
+  `ReferenceProvenance.astro` bu sürüm sınırını ana sayfa/rehber/referanslarda gösterir.
+- Tablet demosunda ön yüz/Extra çatışması veya kritik kapsam sorunu olan 11 örnek
+  çıkarıldı. `website/scripts/demo-review.mjs` sabit 33 örneği tutar; otomatik
+  yeni adayla doldurulmaz. Asıl uygulama kataloğunun metni değiştirilmedi.
+  Demo metinleri güncel paketten uyarlanır; sınav öncesi bilgi var işaretiyle birebir eski
+  metin iddiası ayrılır. Aralık etiketleri örnektir, gerçek FSRS hesabı değildir.
+- Devam incelemesinde 41 nottaki 156 tıbbi önerme 86 kaynak kaydına ayrıldı;
+  kaynak bölümü ve erişim düzeyi `docs/claims/medical-sources.jsonl` içinde.
+  BRAF örneğinin web başlığı “inhibitörlerine örnekler” olarak düzeltilir;
+  iki örnek sınıfın toplamı değildir. Katalogdaki eski başlık ayrıca açık kalır.
+  Bu başlık gerçek Farmakoloji demosunda 390 px Chromium/WebKit ile kontrol edildi;
+  cevap/Extra ve enkorafenib bilgisi korunur, taşma/JS hatası görülmedi.
+  `scripts/render-medical-claims.py --check` yazılmış kararları rapor/GUID/hash
+  ile karşılaştırır; tıbbi karar üretmez.
+- `website/scripts/demo-editorial.mjs` 24 tablet örneği için dar ve kaynaklı
+  web düzeltmelerini ortak uygular; kaynak cümle değişirse üretim durup yeniden
+  inceleme ister. S2 erişkin/tipik/değişken diye belirtilir (ana demoda da);
+  tibialis posterior “önemli bir kas” diye adlandırılır; kanıtsız trapezoid önceliği
+  kaldırılır; P2 açıklaması pulmoner empedansla genişletilir; Poiseuille `r⁴` üssü
+  ve laminer model koşulu korunur. BRAF örnekler başlığı aynı modüldedir.
+  Pirimidin yolu çok basamaklıdır; Alport’ta seçilmiş XLAS ve boyanma istisnaları,
+  vernal konjonktivitte sistemik/lokal IgE ayrımı, C. perfringens suş koşulları ve
+  ısırık profilaksisinin endikasyon sınırı da aynı modülde açık yazılır.
+  GCNIS listesi örnek olarak etiketlenir; AIH serolojik tipleri tarihsel bağlama alınır
+  (EASL 2025 erişkin alt tiplemeyi önermez). Wells’te süre/kanser aktivitesi ve
+  görüntüleme istisnaları korunur; >4 prognostik yüksek-risk etiketi değildir.
+  Bruton bulguları kesin tanı olarak sunulmaz; B hücre sayımı olduğu belirtilir.
+  Kabergolin tercih edilen medikal seçenek olarak yazılır; seçilmiş hastada cerrahi dışlanmaz.
+  EoE örneği biyopsi ölçütünü ve PPI yanıtsızlığının zorunlu olmadığını açıklar.
+  ERCP örneğinde pankreatik enjeksiyon, kesin/olası risk ve seçilmiş profilaksi kapsamı korunur.
+  Sekestrasyonda aorta dışı sistemik beslenme ve belirtisiz olgu olasılığı açık yazılır.
+  PALM-COEIN FIGO 2018 nüfus/sürüm koşuluyla gösterilir. β-hCG örneğinde eşik değişkenliği ve klinik izlem koşulları açık kalır.
+  Berry/RLN cerrahi yaralanma iddiası AHNS 2018 §2.2.1 kapsamında desteklenir.
+  Antibiyotik listesi örnektir; gentamisin/polimiksin B istisnaları açıklanır. Silikoziste fungal süperenfeksiyon akut/hızlanmış tipe bağlanır. Stauffer’da bulgular ve nefrektomi sonrası düzelme koşulludur; 2025 corrigendum tam metni okunmuş sayılmaz.
+  Ana demo JSON uç noktası editoryal düzeltme işaretini de taşır.
+  Bütün bu örnekler “katalogdan uyarlanmış” diye anlatılır; APKG değişmez.
+  Anatomi/fizyoloji değişikliğine ait tarihsel browser tekrarı Chromium/WebKit × 320/390/1440 px: altı görünümde
+  36 editoryal örnek kontrolü, 0 yatay taşma ve 0 JS hatası.
+- Tarihsel HTML: `output/` altındaki 67 dosyanın 14.456 metin adayı ayrı
+  envanterlendi; tarihsel sayfa metni güncel doğrulanmış iddia sayılmaz.
+- Yeni biyokimya/mikrobiyoloji değişiklikleriyle gerçek tablet akışında yeniden
+  Chromium/WebKit × 320/390/1440 px kontrolü: 66 örnek kontrolü, taşma/JS hatası yok;
+  `docs/claims/browser-editorial-verification.json` o ara sürümün veri hash’lerini kaydeder.
+- Son web düzeltmeleriyle Chromium/WebKit × 320/390/1440 px üzerinde bütün 11 ana ve 33 tablet kartının gerçek cevap aç/değerlendir akışları kontrol edildi: **264 kart kontrolü**, 0 yatay taşma, 0 JS hatası. 24 tablet ve 10 ana örnekte editoryal işaret var. `docs/claims/browser-demo-payload-verification.json` son veri hash’lerini kaydeder; eski browser dosyaları tarihsel ara sürümlerdir. `website/scripts/verify-demo-browser.mjs` mevcut Playwright kurulumu ile tekrar çalıştırılabilir. Bu kontrol klinik doğruluk onayı değildir.
+- Paket farklarında 66 notun normalize cevap metni/medya işaretlemesi korunmuş,
+  94 notta cevap/Extra değişmiştir. Etkilenen 72 referansın 36’sında cevap metni
+  değişmiştir. Ayrıntılar `docs/claims/catalog-note-diffs.jsonl` ve
+  `reference-note-diffs.jsonl`; `scripts/audit-catalog-claim-diffs.py --check`
+  iki gerçek paketle karşılaştırır. Bu sayımlar klinik doğruluk onayı değildir.
+- Website build/verify başarılı: 34 HTML, 33 sitemap URL’si, 72 arama girdisi,
+  11 Node + 17 planlayıcı testi. Kök quality başarılı: 3.937 test, 5 atlanan.
+  Chromium/WebKit’te 320/390/1440 px: 36 sayfa/genişlik ve 6 etkileşim senaryosu,
+  taşma veya JS hatası yok. Fiziksel iPhone/VoiceOver testi yapılmadı.
+- README’de yedi iddia kod/manifest/Apple belgeleriyle karşılaştırılıp daraltıldı. İsteğe bağlı hesap/sunucu, ad/e-posta/kullanıcı kimliği gizlilik bildirimi, sınırsız yeni kartlar ve FSRS’ye bağlı sıra sayısı açık yazılır. Dosya koruma ayarı fiziksel cihaz sonucu gibi anlatılmaz. `docs/claims/project-reviewed.jsonl` eski/yeni metinleri ve hash’leri saklar.
+- SSS/Hakkımızda dosyalarının 99 metin alanı 164 konuma bağlı iddia/beyan/öneri birimine ayrıldı; 19 kod/kanıt grubu `docs/claims/website-copy-evidence.jsonl` içinde. 93 kod/test kapsamı, 8 sürüm sayımı, 21 eski ön değerlendirme, 14 yayıncı beyanı, 24 öneri/yönlendirme ve 4 operasyonel kanıt eksikliği ayrılır. Bu sayı bütün site veya tıbbi doğruluk onayı değildir. SSS’de güncelleme kimliği/türü, FSRS açma ve uyumlu tarayıcı koşulları açık yazılır. `scripts/render-website-copy-claims.py --check` alan/hash/rapor tutarlılığını denetler; karar üretmez.
+- Son SSS/Hakkımızda tarayıcı kontrolü: iki motor × üç genişlikte 132 açılmış yanıt/schema eşleşmesi, her görünümde 15 bağlantı/fragment, arama/temizleme, dört paragraf ve dört ilke karşılaştırması geçti. Taşma/JS hatası yok; `docs/claims/browser-copy-verification.json` son kaynak/sayfa hash’lerini tutar. Önceki kart akışı testinin veri hash’leri bu içerik değişikliğiyle değişmedi; raporlar farklı kapsamlıdır.
+- Canlı Vercel yolları erişilebilir; `tusankim.com` bu ortamda DNS ile
+  çözümlenemedi. E-posta teslimi ve hekim editör onayı açık. Bu değişiklikler
+  yereldir; deploy/commit/push yapılmadı. Ayrıntılar `claims.md` içindedir.
+
 ## 24 Kasım 2026 — Mobil, metin büyütme ve masaüstü yakınlaştırması
 
 - Üst menünün kırılma noktası artık 1168px kapsayıcı ve metin boyutuna göre

@@ -8,7 +8,7 @@ app_help: help?article=concepts
 app_screens:
   - "Help center — app/help.tsx (new)"
   - "First-run introduction — help.firstRun.* (see in-app/01-decks.md)"
-verified_against: master c6108e6 (2026-10-25)
+verified_against: local d6b3cf3 (2026-11-27; content audit, docs/claims/start-help-claims.md)
 ---
 
 # Key concepts
@@ -19,31 +19,33 @@ will be familiar; the places where TusAnkiM differs are pointed out.
 <a id="spaced-repetition"></a>
 ## How spaced repetition works
 
-Trying to recall something just before you forget it makes it stick far better than rereading it
-every day. TusAnkiM estimates that moment for every card:
+General learning research supports self-testing and distributing study over time. This does not
+mean the app knows your exact forgetting moment or produces a particular TUS score improvement.
+TusAnkiM calculates review times from your answers and settings:
 
 1. You see the question on the card and try to answer it in your head.
 2. You reveal the answer with **Show Answer** and tap a button to say how well you remembered.
-3. Cards you remember well come back after longer and longer gaps (a few days, a few weeks, a few
-   months). Cards you forgot come back soon.
+3. The next interval depends on card state, your answer and settings; not every successful answer
+   necessarily lengthens it, and a forgotten card is not guaranteed to return immediately in every setup.
 
-This way most of your time goes to the cards you actually struggle with. For the best results,
-study a little every day: reviews you skip carry over to the next day and the load grows.
+Due reviews you do not complete keep waiting on later days. Choose a new-card pace that fits your
+time; studying daily is a routine suggestion, not a proven best schedule for everyone.
 
 <a id="notes-and-cards"></a>
 ## Notes, fields and cards
 
 - A **note** is the piece of information itself. You write it in **fields**; for example, the
   question in the **Front** field and the answer in the **Back** field.
-- A **card** is what you see of a note while studying. One note can produce one or more cards:
+- A **card** is a question generated from a note by a template. Fields and templates control
+  generation; these are typical examples with populated fields, and a note need not have any cards:
   - A basic note produces one card (front → back).
   - A "reversed" note produces two cards (front → back and back → front).
-  - A cloze (fill-in-the-blank) note produces one card for each cloze number.
+  - A cloze note produces one card per distinct valid cloze number; reusing a number does not
+    create a separate card.
 - Cards made from the same note are called **siblings**. When you edit a note, all of its siblings
   are updated together.
 
-Because of this, you write a piece of information once and can test it from as many directions as
-you like.
+You can write a piece of information once and test it through different cards.
 
 <a id="note-types"></a>
 ## Note type
@@ -58,7 +60,7 @@ they look. You can start with the built-in types that come with the app, or crea
 - A **deck** is a group of cards you want to study together; for example, "Pharmacology".
 - Decks can be nested. A deck whose name contains `::` is a subdeck:
   `Pharmacology::Autonomic nervous system` appears under the "Pharmacology" deck.
-- When you study a parent deck, the cards in its subdecks come too.
+- Selecting a parent deck also puts eligible subdeck cards in the study scope.
 - Every card is in exactly one deck. Sibling cards from the same note can be in different decks.
 
 See [Decks](04-decks.md).
@@ -66,8 +68,9 @@ See [Decks](04-decks.md).
 <a id="collection"></a>
 ## Collection
 
-Your **collection** is everything on your device put together: decks, notes, cards, note types,
-review history and settings. Backups and `.colpkg` exports cover the whole collection.
+Your **collection** comprises decks, notes, cards, note types and review history. Local JSON backups
+and Anki `.colpkg` packages have different scopes. A `.colpkg` does not carry all app data;
+the ready-made TUS pack, its progress and Stopwatch sessions are excluded from that export.
 
 <a id="tags-flags-marks"></a>
 ## Tags, flags and marks
@@ -85,70 +88,72 @@ review history and settings. Backups and `.colpkg` exports cover the whole colle
 
 | State | What it means |
 | --- | --- |
-| **New** | A card you have never seen. |
+| **New** | An unstudied card, or one reset into the new queue. |
 | **Learning** | A card you have just seen, repeated in short steps (for example, 1 minute, 10 minutes). |
-| **Review** | A card that has finished learning and comes due after days or weeks. |
+| **Review** | A card that has finished learning; it stays in this state even if its due date is in the future. |
 | **Relearning** | A card you forgot during review that is being studied again in short steps. |
 | **Suspended** | A card that is never shown until you turn it back on. |
-| **Buried** | A card set aside for today only; it comes back by itself the next day. |
+| **Buried** | A card set aside until the study day changes; unburying does not guarantee immediate availability if other restrictions apply. |
 
 The numbers in the deck list are split by these states: the new, learning and review cards you can
 study today.
 
 > **Two words for one in Turkish:** In English, **Review** is a card state (a card you already
-> learned that is now due) and **Again** is the answer button you tap when you could not remember.
+> learned, whether due or not) and **Again** is the answer button you tap when you could not remember.
 > In the Turkish interface both are called "Tekrar", so keep this in mind if you switch the app's
 > language or read Turkish help.
 
 <a id="answer-buttons"></a>
 ## Answer buttons
 
-After you see the answer, you tap one of four buttons. Each button shows when the card will come
-back if you choose it (for example, 10m, 3d, 1.5mo).
+By default there are four grading buttons; **Hide Hard and Easy buttons** shows only Again and Good.
+With next-review times enabled, the planned
+delay appears above each button (for example, 10m, 3d, 1.5mo).
 
 | Button | When to tap it |
 | --- | --- |
-| **Again** | You could not remember, or remembered wrongly. The card comes back soon. |
-| **Hard** | You remembered, but it was a real struggle. The interval grows a little. |
-| **Good** | You remembered correctly after some thought. This is the button you will tap most often. |
-| **Easy** | It took no effort at all. The interval grows more. |
+| **Again** | You could not remember, or remembered wrongly. |
+| **Hard** | You remembered correctly but struggled. |
+| **Good** | You remembered correctly with some thought. |
+| **Easy** | You remembered correctly without effort. |
 
-Be honest: counting a card you were unsure of as **Good** brings it back too late. **Hard** does
-not mean "I forgot"; if you forgot, tap **Again**.
+Compare your answer with the revealed answer. **Hard** means you recalled correctly with effort;
+if you forgot or answered incorrectly, choose **Again**.
 
 <a id="scheduler"></a>
 ## The scheduler: classic and FSRS
 
 The **scheduler** works out when a card comes back. The app offers two options:
 
-- **Classic scheduler:** Every card has an ease factor; the interval grows by this factor after
-  each successful review.
-- **FSRS:** Estimates from your review history how difficult each card is and how firmly it sits
-  in your memory, then picks an interval based on the recall rate you aim for.
+- **Classic scheduler:** Intervals use ease, the answer, elapsed time and settings; not every
+  successful answer simply multiplies by ease.
+- **FSRS-6:** Updates a stability/difficulty model from past answers and calculates intervals for
+  the target recall rate. Model predictions do not guarantee actual recall.
 
 You choose in the deck settings. See [Deck options](06-deck-options.md) and [FSRS](07-fsrs.md).
 
 <a id="presets"></a>
 ## Presets
 
-Daily limits, learning steps and scheduler options are not set on each deck one by one, but
-through a **preset**. All decks that use the same preset follow the same rules; if you want
-different rules for a deck, you give it a new preset. See
+Learning steps and many options are shared through a **preset**. Review limits and desired
+retention also support per-deck overrides; the FSRS on/off switch is collection-wide. To separate
+other options, assign a different preset. See
 [Deck options](06-deck-options.md#presets).
 
 <a id="study-day"></a>
 ## The study day
 
-In the app the day changes not at midnight but at the **Start of next day** hour (**04:00** by
-default). If you study at 01:00, it still counts as "today". Daily limits, the return of buried
+The study day changes at the configurable **Start of next day** hour (**04:00** by default).
+At the default setting, studying at 01:00 belongs to the previous study day. Daily limits, the return of buried
 cards and "today" in the statistics all follow this hour. You can change it under
 **Settings › Reviewing**.
 
 <a id="leeches-and-siblings"></a>
 ## Leeches and burying siblings
 
-- If you forget a card many times, the app marks it as a **Leech**. This usually means the card
-  needs to be rewritten. See [Deck options](06-deck-options.md#lapses).
+- If you forget a card many times, the app marks it as a **Leech**. The card
+  may benefit from a review of its wording; the mark does not prove the card is written wrongly.
+  The threshold and suspension action are configurable. See [Deck options](06-deck-options.md#lapses).
 - If sibling cards from the same note come one after another on the same day, one can give away
   the other's answer. So, depending on your settings, when one sibling is shown the others can be
   **buried** until the next day.
@@ -158,11 +163,11 @@ cards and "today" in the statistics all follow this hour. You can change it unde
 
 A **filtered deck** is a special deck that temporarily gathers the cards matching a search; for
 example, "cards I forgot in the last 7 days" or "cards tagged pharmacology that are flagged".
-The cards go back to their own decks when you finish studying or empty the deck.
+In TusAnkiM the home deck does not change; finishing or emptying ends the temporary membership.
 See [Filtered decks and Custom Study](11-filtered-decks.md).
 
 > **Different from Anki:** TusAnkiM has no daily limit for new cards; you can open as many new
-> cards as you want to study. The daily limit for review cards works as it does in Anki.
+> cards as you want to study. Review limits are applied; supported scope and differences are documented separately.
 > See [Deck options](06-deck-options.md#daily-limits).
 
 ## Related topics

@@ -6,7 +6,7 @@
   "letterTitle": "Neden TusAnkiM’i kurduk?",
   "letterParagraphs": [
     "TusAnkiM, TUS hazırlığında kart tekrarını ve çalışma takibini bir araya getiren bağımsız bir uygulama. Hazır koleksiyondan çalışabilir, kendi kartlarını oluşturabilir ve kişisel Anki destelerini aktarabilirsin.",
-    "Uygulamayı iPhone için geliştiriyoruz; tarayıcıda da deneyebilirsin. Kartların, çalışma geçmişin ve kronometre kayıtların cihazında saklanır. Günlük tekrarını FSRS-6 planlar; kronometre ve çalışma takvimi çalıştığın süreyi takip etmene yardımcı olur.",
+    "Uygulamayı iPhone için geliştiriyoruz; tarayıcıda da deneyebilirsin. Kartların, çalışma geçmişin ve kronometre kayıtların cihazında saklanır. Deste seçeneklerinde FSRS-6’yı açarak tekrar zamanlamasını seçebilirsin; kronometre ve çalışma takvimi çalıştığın süreyi takip etmene yardımcı olur.",
     "Kartların TUS sorularıyla ilişkisini ayrıca yayımlıyoruz. Doğrudan ve dolaylı çözüm desteğini, yalnızca konu kapsamına giren eşleşmelerden ayırıyoruz. Bu kayıtlar yapay zekâ destekli bir ön değerlendirmedir; bağımsız hekim editör onayı henüz tamamlanmamıştır.",
     "Kartları kullanmadan önce gerçek demo kartlarını inceleyebilmeni istiyoruz. Bir eksik veya hata gördüğünde kart kimliği ve açıklamanla bize ulaşabilirsin. Böylece hangi bilginin gözden geçirilmesi gerektiğini somut bir kayıt üzerinden paylaşabilirsin."
   ],
@@ -17,7 +17,7 @@
     },
     {
       "title": "Sınav öncesi ve sonrası ayrı",
-      "body": "2026/2 TUS için sınav öncesi sürümde 76/200, güncel katalogda 82/200 çözüm desteği var. Sonradan güncellenen altı kayıt ayrıca gösterilir."
+      "body": "2026/2 TUS için sınav öncesi sürümde 76/200, 26 Ekim 2026 analizinde 82/200 çözüm desteği var. Sonradan güncellenen altı kayıt ayrıca gösterilir."
     },
     {
       "title": "İncelenebilir kayıtlar",

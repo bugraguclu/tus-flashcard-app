@@ -96,6 +96,21 @@ describe('Anki 26.09.3 FSRS training', () => {
         expect(await optimizeFsrsParametersLikeAnki([], entry.params, 1)).toEqual(entry.params);
     });
 
+    it('can adopt a higher-loss result with multiple same-day relearning steps', async () => {
+        const items: FsrsTrainingItem[] = [{
+            reviews: [{ rating: 1, deltaDays: 0 }, { rating: 3, deltaDays: 1 }],
+            length: 2,
+            revlogId: 1,
+        }];
+        const current = DEFAULT_FSRS_PARAMETERS.map((value, index) => index === 0 ? 100 : value);
+        const before = fsrsLogLoss(current, items);
+        expect(await optimizeFsrsParametersLikeAnki(items, current, 1)).toEqual(current);
+        const adopted = await optimizeFsrsParametersLikeAnki(items, current, 16);
+        expect(adopted).not.toBeNull();
+        expect(adopted).not.toEqual(current);
+        expect(fsrsLogLoss(adopted!, items)).toBeGreaterThan(before);
+    });
+
     it('can be stopped at a batch boundary', async () => {
         const entry = fixture.collections[fixture.collections.length - 1];
         let calls = 0;

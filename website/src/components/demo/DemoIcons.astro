@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: 'refresh' | 'chevron-down' | 'chevron-right' | 'back' | 'undo' | 'flame' | 'check';
+  name: 'refresh' | 'chevron-down' | 'chevron-right' | 'back' | 'undo' | 'flame' | 'check' | 'cards' | 'timer' | 'add' | 'stats' | 'settings' | 'close' | 'search';
   size?: number;
   class?: string;
 }
@@ -120,5 +120,17 @@ const { name, size = 20, class: className = '' } = Astro.props;
     class={className}
   >
     <path d="M4.75 12.75 9.5 17.5 19.25 7" />
+  </svg>
+)}
+
+{['cards', 'timer', 'add', 'stats', 'settings', 'close', 'search'].includes(name) && (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class={className}>
+    {name === 'cards' && <><rect x="7" y="6" width="12" height="15" rx="2" /><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2" /></>}
+    {name === 'timer' && <><circle cx="12" cy="14" r="7.5" /><path d="M12 10v4l2.5 1.5M9 2h6m-3 0v4m6.5.5L20 5" /></>}
+    {name === 'add' && <path d="M12 5v14M5 12h14" />}
+    {name === 'stats' && <><rect x="3" y="11" width="4" height="10" rx="1" /><rect x="10" y="4" width="4" height="17" rx="1" /><rect x="17" y="8" width="4" height="13" rx="1" /></>}
+    {name === 'settings' && <><path d="m10 3-.6 2.1-1.8 1L5.5 5.7l-2 3.5L5 10.8v2.4l-1.5 1.6 2 3.5 2.1-.4 1.8 1L10 21h4l.6-2.1 1.8-1 2.1.4 2-3.5-1.5-1.6v-2.4l1.5-1.6-2-3.5-2.1.4-1.8-1L14 3Z" /><circle cx="12" cy="12" r="3" /></>}
+    {name === 'close' && <path d="m6 6 12 12M18 6 6 18" />}
+    {name === 'search' && <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" /></>}
   </svg>
 )}

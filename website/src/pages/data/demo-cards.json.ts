@@ -9,4 +9,5 @@ export const GET: APIRoute = () => new Response(JSON.stringify(demoCards.map((ca
   activeCloze: card.activeCloze,
   parts: card.parts,
   extra: card.extra,
+  ...('editorialCorrection' in card ? { editorialCorrection: card.editorialCorrection } : {}),
 }))), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });

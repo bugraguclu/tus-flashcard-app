@@ -1,0 +1,500 @@
+{
+  "startedAt": "2026-11-27T18:53:29.883Z",
+  "finishedAt": "2026-11-27T18:53:33.849Z",
+  "scope": "Local guide content/schema transfer and interaction only; no TUS effectiveness, source availability, physical iPhone or semantic truth certification.",
+  "files": {
+    "src/data/studyGuide.ts": "17cebe9af1e615c2d363bbcfc37ac4ddef31e3f94e94585348deae23ae4a18b8",
+    "src/components/guide/GuideFsrsAndWorkflow.astro": "506ffd9b9ba65594b4ae14993a64177bb741f5a1beb5992d8698560c40659ff0",
+    "src/components/guide/GuideFaqAndSources.astro": "eade5df7d481c7cd9d8ac0a4140ad4d57bdd265a91da3337ba9b24fe60f9100b",
+    "dist/tus-calisma-rehberi/index.html": "c5f058c70cc96192cd91d79b9c05924282c7e1341bda67f5f1ceda403ff1d667",
+    "dist/arama-index.json": "cfe664d40ed4fa03a301b2d595656b7ba31afee30fd9b24788a878ab6e955e77"
+  },
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "answers": [
+        {
+          "question": "TUS’a çalışmaya nereden ve kaç ay önce başlanmalı?",
+          "answerSha256": "e9fc53af778f18cd6024eaf5fbba85008f35362674f1ac9bbb16d65f814e8de8"
+        },
+        {
+          "question": "TUS için günde kaç saat ve kaç kart çalışmak sürdürülebilirdir?",
+          "answerSha256": "b60ef97db77814fb4a63d9ffdbcf6b380e80f40c7d8ef78baead5c3a85fccbb0"
+        },
+        {
+          "question": "TUS kaç soru, kaç dakika ve puanı nasıl hesaplanır? Temel Bilimler Klinik puanını nasıl etkiler?",
+          "answerSha256": "032e1b3c8fcc94276ec21b492ba84d05661f9f7b23a4c8ffe0a13bf2645f6e45"
+        },
+        {
+          "question": "TUS’ta %5 puan kesintisi kimlere uygulanır ve net hedefini nasıl değiştirir?",
+          "answerSha256": "b0b06a3674172726b0d42a5cfb64860271a270d2bdb30c8066c557a378484fd0"
+        },
+        {
+          "question": "FSRS-6 hedef hatırlama oranı TUS için %85 mi, %90 mı, %93 mü olmalı?",
+          "answerSha256": "56c533e8fec9e8a46e63444e0241c19fd688b0d932c015541f42dc68ebdc769d"
+        },
+        {
+          "question": "Tekrar kartları biriktiğinde (tekrar borcu) desteyi sıfırlamalı mıyım?",
+          "answerSha256": "290d2128099c375032ac19f1771c5d263a0d4440ef837af8ffc485ee839020f0"
+        },
+        {
+          "question": "2027 TUS tarihleri neler ve son 30 günde ne yapılmalı?",
+          "answerSha256": "fcbddf812caeef2a652525fe7a49bccabb7ef13a86d580fb68d00f3c28cfa9f6"
+        },
+        {
+          "question": "TusAnkiM hangi cihazlarda çalışır ve BKA TUS paketi dışa aktarılır mı?",
+          "answerSha256": "c5ba8f6aadf1194e16b44442e28bb160a95efb79c8d84c0e5e7f05cac61c91cc"
+        }
+      ],
+      "workflow": [
+        {
+          "name": "Sınav tarihine göre gerçekçi tempo ve tampon belirle",
+          "textSha256": "938bac853a1cb3a7fec276c937accc27bc505ed244aff7155afa37f000f8d0d7"
+        },
+        {
+          "name": "Her gün önce vadesi gelen tekrarları bitir, sonra yeni kart aç",
+          "textSha256": "29239b283c3bc2c7746cb8cc7181218fda402faa0c6a61cba1a64c23c3ceab20"
+        },
+        {
+          "name": "Konu, soru ve deneme süreni Kronometre ile aynı takvimde topla",
+          "textSha256": "5ea38e528b01501e7177a1c61745a2c4a4807a45306202ff561c779ffd3f6255"
+        },
+        {
+          "name": "Deneme yanlışlarını etiketli karta çevir ve son ayda filtrele",
+          "textSha256": "e58d3ebf395b09742af65f704e21648a32c44bf1f1f5834424fb8ca27ea624ec"
+        }
+      ],
+      "scopeChecks": [
+        "15 konu alt destesinde",
+        "tarihsel AI ön değerlendirmesidir",
+        "kişisel net artışını göstermez",
+        "FSRS-6’yı açarsan",
+        "uygulama günlük yeni kart sınırı uygulamaz",
+        "modelde hatırlama olasılığının %90’a indiği süredir",
+        "gelecekteki hatırlamayı garanti etmez",
+        "süre tek başına öğrenme sonucunu ölçmez",
+        "%85 (0,85) — Daha düşük hedef örneği"
+      ],
+      "sourceLinks": [
+        "https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf",
+        "https://www.osym.gov.tr/Sayfa/SinavTakvimi",
+        "https://www.resmigazete.gov.tr/eskiler/2022/09/20220903-2.htm",
+        "https://doi.org/10.1177/1529100612453266",
+        "https://dl.acm.org/doi/10.1145/3534678.3539081",
+        "https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm#fsrs-6",
+        "https://docs.ankiweb.net/manual/deck-options"
+      ],
+      "localAnchorCount": 9,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "expandCollapsePassed": true,
+      "searchTitle": "TUS Çalışması için 7 Başlık ve Örnek Öneriler"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "answers": [
+        {
+          "question": "TUS’a çalışmaya nereden ve kaç ay önce başlanmalı?",
+          "answerSha256": "e9fc53af778f18cd6024eaf5fbba85008f35362674f1ac9bbb16d65f814e8de8"
+        },
+        {
+          "question": "TUS için günde kaç saat ve kaç kart çalışmak sürdürülebilirdir?",
+          "answerSha256": "b60ef97db77814fb4a63d9ffdbcf6b380e80f40c7d8ef78baead5c3a85fccbb0"
+        },
+        {
+          "question": "TUS kaç soru, kaç dakika ve puanı nasıl hesaplanır? Temel Bilimler Klinik puanını nasıl etkiler?",
+          "answerSha256": "032e1b3c8fcc94276ec21b492ba84d05661f9f7b23a4c8ffe0a13bf2645f6e45"
+        },
+        {
+          "question": "TUS’ta %5 puan kesintisi kimlere uygulanır ve net hedefini nasıl değiştirir?",
+          "answerSha256": "b0b06a3674172726b0d42a5cfb64860271a270d2bdb30c8066c557a378484fd0"
+        },
+        {
+          "question": "FSRS-6 hedef hatırlama oranı TUS için %85 mi, %90 mı, %93 mü olmalı?",
+          "answerSha256": "56c533e8fec9e8a46e63444e0241c19fd688b0d932c015541f42dc68ebdc769d"
+        },
+        {
+          "question": "Tekrar kartları biriktiğinde (tekrar borcu) desteyi sıfırlamalı mıyım?",
+          "answerSha256": "290d2128099c375032ac19f1771c5d263a0d4440ef837af8ffc485ee839020f0"
+        },
+        {
+          "question": "2027 TUS tarihleri neler ve son 30 günde ne yapılmalı?",
+          "answerSha256": "fcbddf812caeef2a652525fe7a49bccabb7ef13a86d580fb68d00f3c28cfa9f6"
+        },
+        {
+          "question": "TusAnkiM hangi cihazlarda çalışır ve BKA TUS paketi dışa aktarılır mı?",
+          "answerSha256": "c5ba8f6aadf1194e16b44442e28bb160a95efb79c8d84c0e5e7f05cac61c91cc"
+        }
+      ],
+      "workflow": [
+        {
+          "name": "Sınav tarihine göre gerçekçi tempo ve tampon belirle",
+          "textSha256": "938bac853a1cb3a7fec276c937accc27bc505ed244aff7155afa37f000f8d0d7"
+        },
+        {
+          "name": "Her gün önce vadesi gelen tekrarları bitir, sonra yeni kart aç",
+          "textSha256": "29239b283c3bc2c7746cb8cc7181218fda402faa0c6a61cba1a64c23c3ceab20"
+        },
+        {
+          "name": "Konu, soru ve deneme süreni Kronometre ile aynı takvimde topla",
+          "textSha256": "5ea38e528b01501e7177a1c61745a2c4a4807a45306202ff561c779ffd3f6255"
+        },
+        {
+          "name": "Deneme yanlışlarını etiketli karta çevir ve son ayda filtrele",
+          "textSha256": "e58d3ebf395b09742af65f704e21648a32c44bf1f1f5834424fb8ca27ea624ec"
+        }
+      ],
+      "scopeChecks": [
+        "15 konu alt destesinde",
+        "tarihsel AI ön değerlendirmesidir",
+        "kişisel net artışını göstermez",
+        "FSRS-6’yı açarsan",
+        "uygulama günlük yeni kart sınırı uygulamaz",
+        "modelde hatırlama olasılığının %90’a indiği süredir",
+        "gelecekteki hatırlamayı garanti etmez",
+        "süre tek başına öğrenme sonucunu ölçmez",
+        "%85 (0,85) — Daha düşük hedef örneği"
+      ],
+      "sourceLinks": [
+        "https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf",
+        "https://www.osym.gov.tr/Sayfa/SinavTakvimi",
+        "https://www.resmigazete.gov.tr/eskiler/2022/09/20220903-2.htm",
+        "https://doi.org/10.1177/1529100612453266",
+        "https://dl.acm.org/doi/10.1145/3534678.3539081",
+        "https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm#fsrs-6",
+        "https://docs.ankiweb.net/manual/deck-options"
+      ],
+      "localAnchorCount": 9,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "expandCollapsePassed": true,
+      "searchTitle": "TUS Çalışması için 7 Başlık ve Örnek Öneriler"
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "answers": [
+        {
+          "question": "TUS’a çalışmaya nereden ve kaç ay önce başlanmalı?",
+          "answerSha256": "e9fc53af778f18cd6024eaf5fbba85008f35362674f1ac9bbb16d65f814e8de8"
+        },
+        {
+          "question": "TUS için günde kaç saat ve kaç kart çalışmak sürdürülebilirdir?",
+          "answerSha256": "b60ef97db77814fb4a63d9ffdbcf6b380e80f40c7d8ef78baead5c3a85fccbb0"
+        },
+        {
+          "question": "TUS kaç soru, kaç dakika ve puanı nasıl hesaplanır? Temel Bilimler Klinik puanını nasıl etkiler?",
+          "answerSha256": "032e1b3c8fcc94276ec21b492ba84d05661f9f7b23a4c8ffe0a13bf2645f6e45"
+        },
+        {
+          "question": "TUS’ta %5 puan kesintisi kimlere uygulanır ve net hedefini nasıl değiştirir?",
+          "answerSha256": "b0b06a3674172726b0d42a5cfb64860271a270d2bdb30c8066c557a378484fd0"
+        },
+        {
+          "question": "FSRS-6 hedef hatırlama oranı TUS için %85 mi, %90 mı, %93 mü olmalı?",
+          "answerSha256": "56c533e8fec9e8a46e63444e0241c19fd688b0d932c015541f42dc68ebdc769d"
+        },
+        {
+          "question": "Tekrar kartları biriktiğinde (tekrar borcu) desteyi sıfırlamalı mıyım?",
+          "answerSha256": "290d2128099c375032ac19f1771c5d263a0d4440ef837af8ffc485ee839020f0"
+        },
+        {
+          "question": "2027 TUS tarihleri neler ve son 30 günde ne yapılmalı?",
+          "answerSha256": "fcbddf812caeef2a652525fe7a49bccabb7ef13a86d580fb68d00f3c28cfa9f6"
+        },
+        {
+          "question": "TusAnkiM hangi cihazlarda çalışır ve BKA TUS paketi dışa aktarılır mı?",
+          "answerSha256": "c5ba8f6aadf1194e16b44442e28bb160a95efb79c8d84c0e5e7f05cac61c91cc"
+        }
+      ],
+      "workflow": [
+        {
+          "name": "Sınav tarihine göre gerçekçi tempo ve tampon belirle",
+          "textSha256": "938bac853a1cb3a7fec276c937accc27bc505ed244aff7155afa37f000f8d0d7"
+        },
+        {
+          "name": "Her gün önce vadesi gelen tekrarları bitir, sonra yeni kart aç",
+          "textSha256": "29239b283c3bc2c7746cb8cc7181218fda402faa0c6a61cba1a64c23c3ceab20"
+        },
+        {
+          "name": "Konu, soru ve deneme süreni Kronometre ile aynı takvimde topla",
+          "textSha256": "5ea38e528b01501e7177a1c61745a2c4a4807a45306202ff561c779ffd3f6255"
+        },
+        {
+          "name": "Deneme yanlışlarını etiketli karta çevir ve son ayda filtrele",
+          "textSha256": "e58d3ebf395b09742af65f704e21648a32c44bf1f1f5834424fb8ca27ea624ec"
+        }
+      ],
+      "scopeChecks": [
+        "15 konu alt destesinde",
+        "tarihsel AI ön değerlendirmesidir",
+        "kişisel net artışını göstermez",
+        "FSRS-6’yı açarsan",
+        "uygulama günlük yeni kart sınırı uygulamaz",
+        "modelde hatırlama olasılığının %90’a indiği süredir",
+        "gelecekteki hatırlamayı garanti etmez",
+        "süre tek başına öğrenme sonucunu ölçmez",
+        "%85 (0,85) — Daha düşük hedef örneği"
+      ],
+      "sourceLinks": [
+        "https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf",
+        "https://www.osym.gov.tr/Sayfa/SinavTakvimi",
+        "https://www.resmigazete.gov.tr/eskiler/2022/09/20220903-2.htm",
+        "https://doi.org/10.1177/1529100612453266",
+        "https://dl.acm.org/doi/10.1145/3534678.3539081",
+        "https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm#fsrs-6",
+        "https://docs.ankiweb.net/manual/deck-options"
+      ],
+      "localAnchorCount": 9,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "expandCollapsePassed": true,
+      "searchTitle": "TUS Çalışması için 7 Başlık ve Örnek Öneriler"
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "answers": [
+        {
+          "question": "TUS’a çalışmaya nereden ve kaç ay önce başlanmalı?",
+          "answerSha256": "e9fc53af778f18cd6024eaf5fbba85008f35362674f1ac9bbb16d65f814e8de8"
+        },
+        {
+          "question": "TUS için günde kaç saat ve kaç kart çalışmak sürdürülebilirdir?",
+          "answerSha256": "b60ef97db77814fb4a63d9ffdbcf6b380e80f40c7d8ef78baead5c3a85fccbb0"
+        },
+        {
+          "question": "TUS kaç soru, kaç dakika ve puanı nasıl hesaplanır? Temel Bilimler Klinik puanını nasıl etkiler?",
+          "answerSha256": "032e1b3c8fcc94276ec21b492ba84d05661f9f7b23a4c8ffe0a13bf2645f6e45"
+        },
+        {
+          "question": "TUS’ta %5 puan kesintisi kimlere uygulanır ve net hedefini nasıl değiştirir?",
+          "answerSha256": "b0b06a3674172726b0d42a5cfb64860271a270d2bdb30c8066c557a378484fd0"
+        },
+        {
+          "question": "FSRS-6 hedef hatırlama oranı TUS için %85 mi, %90 mı, %93 mü olmalı?",
+          "answerSha256": "56c533e8fec9e8a46e63444e0241c19fd688b0d932c015541f42dc68ebdc769d"
+        },
+        {
+          "question": "Tekrar kartları biriktiğinde (tekrar borcu) desteyi sıfırlamalı mıyım?",
+          "answerSha256": "290d2128099c375032ac19f1771c5d263a0d4440ef837af8ffc485ee839020f0"
+        },
+        {
+          "question": "2027 TUS tarihleri neler ve son 30 günde ne yapılmalı?",
+          "answerSha256": "fcbddf812caeef2a652525fe7a49bccabb7ef13a86d580fb68d00f3c28cfa9f6"
+        },
+        {
+          "question": "TusAnkiM hangi cihazlarda çalışır ve BKA TUS paketi dışa aktarılır mı?",
+          "answerSha256": "c5ba8f6aadf1194e16b44442e28bb160a95efb79c8d84c0e5e7f05cac61c91cc"
+        }
+      ],
+      "workflow": [
+        {
+          "name": "Sınav tarihine göre gerçekçi tempo ve tampon belirle",
+          "textSha256": "938bac853a1cb3a7fec276c937accc27bc505ed244aff7155afa37f000f8d0d7"
+        },
+        {
+          "name": "Her gün önce vadesi gelen tekrarları bitir, sonra yeni kart aç",
+          "textSha256": "29239b283c3bc2c7746cb8cc7181218fda402faa0c6a61cba1a64c23c3ceab20"
+        },
+        {
+          "name": "Konu, soru ve deneme süreni Kronometre ile aynı takvimde topla",
+          "textSha256": "5ea38e528b01501e7177a1c61745a2c4a4807a45306202ff561c779ffd3f6255"
+        },
+        {
+          "name": "Deneme yanlışlarını etiketli karta çevir ve son ayda filtrele",
+          "textSha256": "e58d3ebf395b09742af65f704e21648a32c44bf1f1f5834424fb8ca27ea624ec"
+        }
+      ],
+      "scopeChecks": [
+        "15 konu alt destesinde",
+        "tarihsel AI ön değerlendirmesidir",
+        "kişisel net artışını göstermez",
+        "FSRS-6’yı açarsan",
+        "uygulama günlük yeni kart sınırı uygulamaz",
+        "modelde hatırlama olasılığının %90’a indiği süredir",
+        "gelecekteki hatırlamayı garanti etmez",
+        "süre tek başına öğrenme sonucunu ölçmez",
+        "%85 (0,85) — Daha düşük hedef örneği"
+      ],
+      "sourceLinks": [
+        "https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf",
+        "https://www.osym.gov.tr/Sayfa/SinavTakvimi",
+        "https://www.resmigazete.gov.tr/eskiler/2022/09/20220903-2.htm",
+        "https://doi.org/10.1177/1529100612453266",
+        "https://dl.acm.org/doi/10.1145/3534678.3539081",
+        "https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm#fsrs-6",
+        "https://docs.ankiweb.net/manual/deck-options"
+      ],
+      "localAnchorCount": 9,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "expandCollapsePassed": true,
+      "searchTitle": "TUS Çalışması için 7 Başlık ve Örnek Öneriler"
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "answers": [
+        {
+          "question": "TUS’a çalışmaya nereden ve kaç ay önce başlanmalı?",
+          "answerSha256": "e9fc53af778f18cd6024eaf5fbba85008f35362674f1ac9bbb16d65f814e8de8"
+        },
+        {
+          "question": "TUS için günde kaç saat ve kaç kart çalışmak sürdürülebilirdir?",
+          "answerSha256": "b60ef97db77814fb4a63d9ffdbcf6b380e80f40c7d8ef78baead5c3a85fccbb0"
+        },
+        {
+          "question": "TUS kaç soru, kaç dakika ve puanı nasıl hesaplanır? Temel Bilimler Klinik puanını nasıl etkiler?",
+          "answerSha256": "032e1b3c8fcc94276ec21b492ba84d05661f9f7b23a4c8ffe0a13bf2645f6e45"
+        },
+        {
+          "question": "TUS’ta %5 puan kesintisi kimlere uygulanır ve net hedefini nasıl değiştirir?",
+          "answerSha256": "b0b06a3674172726b0d42a5cfb64860271a270d2bdb30c8066c557a378484fd0"
+        },
+        {
+          "question": "FSRS-6 hedef hatırlama oranı TUS için %85 mi, %90 mı, %93 mü olmalı?",
+          "answerSha256": "56c533e8fec9e8a46e63444e0241c19fd688b0d932c015541f42dc68ebdc769d"
+        },
+        {
+          "question": "Tekrar kartları biriktiğinde (tekrar borcu) desteyi sıfırlamalı mıyım?",
+          "answerSha256": "290d2128099c375032ac19f1771c5d263a0d4440ef837af8ffc485ee839020f0"
+        },
+        {
+          "question": "2027 TUS tarihleri neler ve son 30 günde ne yapılmalı?",
+          "answerSha256": "fcbddf812caeef2a652525fe7a49bccabb7ef13a86d580fb68d00f3c28cfa9f6"
+        },
+        {
+          "question": "TusAnkiM hangi cihazlarda çalışır ve BKA TUS paketi dışa aktarılır mı?",
+          "answerSha256": "c5ba8f6aadf1194e16b44442e28bb160a95efb79c8d84c0e5e7f05cac61c91cc"
+        }
+      ],
+      "workflow": [
+        {
+          "name": "Sınav tarihine göre gerçekçi tempo ve tampon belirle",
+          "textSha256": "938bac853a1cb3a7fec276c937accc27bc505ed244aff7155afa37f000f8d0d7"
+        },
+        {
+          "name": "Her gün önce vadesi gelen tekrarları bitir, sonra yeni kart aç",
+          "textSha256": "29239b283c3bc2c7746cb8cc7181218fda402faa0c6a61cba1a64c23c3ceab20"
+        },
+        {
+          "name": "Konu, soru ve deneme süreni Kronometre ile aynı takvimde topla",
+          "textSha256": "5ea38e528b01501e7177a1c61745a2c4a4807a45306202ff561c779ffd3f6255"
+        },
+        {
+          "name": "Deneme yanlışlarını etiketli karta çevir ve son ayda filtrele",
+          "textSha256": "e58d3ebf395b09742af65f704e21648a32c44bf1f1f5834424fb8ca27ea624ec"
+        }
+      ],
+      "scopeChecks": [
+        "15 konu alt destesinde",
+        "tarihsel AI ön değerlendirmesidir",
+        "kişisel net artışını göstermez",
+        "FSRS-6’yı açarsan",
+        "uygulama günlük yeni kart sınırı uygulamaz",
+        "modelde hatırlama olasılığının %90’a indiği süredir",
+        "gelecekteki hatırlamayı garanti etmez",
+        "süre tek başına öğrenme sonucunu ölçmez",
+        "%85 (0,85) — Daha düşük hedef örneği"
+      ],
+      "sourceLinks": [
+        "https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf",
+        "https://www.osym.gov.tr/Sayfa/SinavTakvimi",
+        "https://www.resmigazete.gov.tr/eskiler/2022/09/20220903-2.htm",
+        "https://doi.org/10.1177/1529100612453266",
+        "https://dl.acm.org/doi/10.1145/3534678.3539081",
+        "https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm#fsrs-6",
+        "https://docs.ankiweb.net/manual/deck-options"
+      ],
+      "localAnchorCount": 9,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "expandCollapsePassed": true,
+      "searchTitle": "TUS Çalışması için 7 Başlık ve Örnek Öneriler"
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "answers": [
+        {
+          "question": "TUS’a çalışmaya nereden ve kaç ay önce başlanmalı?",
+          "answerSha256": "e9fc53af778f18cd6024eaf5fbba85008f35362674f1ac9bbb16d65f814e8de8"
+        },
+        {
+          "question": "TUS için günde kaç saat ve kaç kart çalışmak sürdürülebilirdir?",
+          "answerSha256": "b60ef97db77814fb4a63d9ffdbcf6b380e80f40c7d8ef78baead5c3a85fccbb0"
+        },
+        {
+          "question": "TUS kaç soru, kaç dakika ve puanı nasıl hesaplanır? Temel Bilimler Klinik puanını nasıl etkiler?",
+          "answerSha256": "032e1b3c8fcc94276ec21b492ba84d05661f9f7b23a4c8ffe0a13bf2645f6e45"
+        },
+        {
+          "question": "TUS’ta %5 puan kesintisi kimlere uygulanır ve net hedefini nasıl değiştirir?",
+          "answerSha256": "b0b06a3674172726b0d42a5cfb64860271a270d2bdb30c8066c557a378484fd0"
+        },
+        {
+          "question": "FSRS-6 hedef hatırlama oranı TUS için %85 mi, %90 mı, %93 mü olmalı?",
+          "answerSha256": "56c533e8fec9e8a46e63444e0241c19fd688b0d932c015541f42dc68ebdc769d"
+        },
+        {
+          "question": "Tekrar kartları biriktiğinde (tekrar borcu) desteyi sıfırlamalı mıyım?",
+          "answerSha256": "290d2128099c375032ac19f1771c5d263a0d4440ef837af8ffc485ee839020f0"
+        },
+        {
+          "question": "2027 TUS tarihleri neler ve son 30 günde ne yapılmalı?",
+          "answerSha256": "fcbddf812caeef2a652525fe7a49bccabb7ef13a86d580fb68d00f3c28cfa9f6"
+        },
+        {
+          "question": "TusAnkiM hangi cihazlarda çalışır ve BKA TUS paketi dışa aktarılır mı?",
+          "answerSha256": "c5ba8f6aadf1194e16b44442e28bb160a95efb79c8d84c0e5e7f05cac61c91cc"
+        }
+      ],
+      "workflow": [
+        {
+          "name": "Sınav tarihine göre gerçekçi tempo ve tampon belirle",
+          "textSha256": "938bac853a1cb3a7fec276c937accc27bc505ed244aff7155afa37f000f8d0d7"
+        },
+        {
+          "name": "Her gün önce vadesi gelen tekrarları bitir, sonra yeni kart aç",
+          "textSha256": "29239b283c3bc2c7746cb8cc7181218fda402faa0c6a61cba1a64c23c3ceab20"
+        },
+        {
+          "name": "Konu, soru ve deneme süreni Kronometre ile aynı takvimde topla",
+          "textSha256": "5ea38e528b01501e7177a1c61745a2c4a4807a45306202ff561c779ffd3f6255"
+        },
+        {
+          "name": "Deneme yanlışlarını etiketli karta çevir ve son ayda filtrele",
+          "textSha256": "e58d3ebf395b09742af65f704e21648a32c44bf1f1f5834424fb8ca27ea624ec"
+        }
+      ],
+      "scopeChecks": [
+        "15 konu alt destesinde",
+        "tarihsel AI ön değerlendirmesidir",
+        "kişisel net artışını göstermez",
+        "FSRS-6’yı açarsan",
+        "uygulama günlük yeni kart sınırı uygulamaz",
+        "modelde hatırlama olasılığının %90’a indiği süredir",
+        "gelecekteki hatırlamayı garanti etmez",
+        "süre tek başına öğrenme sonucunu ölçmez",
+        "%85 (0,85) — Daha düşük hedef örneği"
+      ],
+      "sourceLinks": [
+        "https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf",
+        "https://www.osym.gov.tr/Sayfa/SinavTakvimi",
+        "https://www.resmigazete.gov.tr/eskiler/2022/09/20220903-2.htm",
+        "https://doi.org/10.1177/1529100612453266",
+        "https://dl.acm.org/doi/10.1145/3534678.3539081",
+        "https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm#fsrs-6",
+        "https://docs.ankiweb.net/manual/deck-options"
+      ],
+      "localAnchorCount": 9,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "expandCollapsePassed": true,
+      "searchTitle": "TUS Çalışması için 7 Başlık ve Örnek Öneriler"
+    }
+  ]
+}

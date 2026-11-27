@@ -1,4 +1,5 @@
 ---
+import ReferenceProvenance from '../components/ReferenceProvenance.astro';
 import Layout from '../layouts/Layout.astro';
 import refSummary from '../data/generated/references-summary.json';
 import { breadcrumbList } from '../lib/schema';
@@ -54,6 +55,8 @@ const pageSchema = {
         <a href="/tus-calisma-rehberi/#brans-stratejisi" class="text-link">11 branş çalışma stratejisini oku</a>
       </div>
 
+      <ReferenceProvenance />
+
       <!-- KPI summary row -->
       <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 border-t border-line pt-6">
         <div class="reference-stat">
@@ -78,7 +81,7 @@ const pageSchema = {
           <div class="text-sm text-inkMuted mt-0.5">Git <code>{refSummary.preExam2026_2.commit}</code> · {refSummary.preExam2026_2.date}</div>
         </div>
         <div class="reference-stat">
-          <div class="text-sm font-semibold text-inkMuted">2026/2 güncel katalog</div>
+          <div class="text-sm font-semibold text-inkMuted">2026/2 · 26 Ekim 2026 analizi</div>
           <div class="display text-2xl text-ink mt-1 tabular-nums">
             {refSummary.preExam2026_2.supportedCurrent} / 200 <span class="text-base text-teal">(%41,0)</span>
           </div>
@@ -127,7 +130,7 @@ const pageSchema = {
       <p id="ref-load-status" role="status">Örnek kayıtlar aşağıda. Tüm kayıtlar yükleniyor.</p>
       <button id="ref-retry" type="button" hidden class="button-secondary">Yeniden dene</button>
     </div>
-    <noscript><p class="ref-no-script">Aşağıda sınav öncesi katalogdan 24 doğrudan eşleşme var. Tüm kayıtlarda arama ve filtreleme için JavaScript gerekir.</p></noscript>
+    <noscript><p class="ref-no-script">Aşağıda, bilgisi sınav öncesi sürümde de var olarak işaretlenen 24 doğrudan eşleşmenin güncel katalog özetleri var. Tüm kayıtlarda arama ve filtreleme için JavaScript gerekir.</p></noscript>
 
     <div class="ref-results-heading"><h2>Referans kayıtları</h2><p id="ref-status" aria-live="polite">24 örnek kayıt</p></div>
     <div id="ref-list" aria-busy="false">
@@ -136,7 +139,7 @@ const pageSchema = {
           <div class="ref-row-top"><p class="ref-row-meta">{row.sinav} · {row.qid.split('-')[1]} <span>{row.ders}</span></p><span class="ref-badge ref-badge-direct">Doğrudan</span></div>
           <h3>{row.olculenBilgi}</h3>
           {row.kartOzet && <p class="ref-row-summary"><strong>Kart özeti:</strong> {row.kartOzet}</p>}
-          <div class="ref-row-footer"><p>Sınav öncesi katalogda{row.cardId && <span> · {row.cardId}</span>}</p><a href="https://www.osym.gov.tr/TR,15070/tus-cikmis-sorular.html" target="_blank" rel="noopener noreferrer">ÖSYM arşivi</a></div>
+          <div class="ref-row-footer"><p>Sınav öncesi katalogda{row.cardId && <span> · {row.cardId}</span>}</p><a href="https://www.osym.gov.tr/SinavGrubu/Index/6" target="_blank" rel="noopener noreferrer">ÖSYM arşivi</a></div>
         </article>
       ))}
     </div>
@@ -151,8 +154,8 @@ const pageSchema = {
           Sınav sonrası güncellenen 6 kayıt
         </h2>
         <p class="text-sm text-inkMuted mt-2 leading-relaxed">
-          23 Ağustos 2026 TUS'u için güncel katalogda 82 soru desteklidir; ancak sınavdan 2 gün önceki sürümde (<code>git a78ae1f</code>, 21 Ağustos 2026)
-          aşağıdaki 6 kaydın bilgisi kısmen vardı veya sonradan eklendi. Sınav öncesi çözüm desteği bu nedenle <strong>76/200 (%38,0)</strong>; güncel katalogdaki destek <strong>82/200 (%41,0)</strong>.
+          23 Ağustos 2026 TUS'u için 26 Ekim 2026 analizinde 82 soru desteklidir; ancak sınavdan 2 gün önceki sürümde (<code>git a78ae1f</code>, 21 Ağustos 2026)
+          aşağıdaki 6 kaydın bilgisi kısmen vardı veya sonradan eklendi. Sınav öncesi çözüm desteği bu nedenle <strong>76/200 (%38,0)</strong>; 26 Ekim 2026 analizindeki destek <strong>82/200 (%41,0)</strong>.
         </p>
         <ul class="mt-4 space-y-2 text-sm text-ink">
           {refSummary.preExam2026_2.postExamEdited.map((item) => (
@@ -219,7 +222,7 @@ const pageSchema = {
   if (root) {
     const pageSize = 30;
     const expectedCount = Number(root.dataset.refTotal);
-    const archiveUrl = 'https://www.osym.gov.tr/TR,15070/tus-cikmis-sorular.html';
+    const archiveUrl = 'https://www.osym.gov.tr/SinavGrubu/Index/6';
     const badges = {
       DOGRUDAN: { label: 'Doğrudan', className: 'ref-badge-direct' },
       DOLAYLI: { label: 'Dolaylı', className: 'ref-badge-indirect' },

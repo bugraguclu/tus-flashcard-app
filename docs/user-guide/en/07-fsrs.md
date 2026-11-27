@@ -6,50 +6,53 @@ order: 7
 web_path: /en/help/fsrs
 app_help: help?article=fsrs
 app_screens:
-  - "Deck Options › FSRS card — app/deck-options.tsx (FSRS card, lines 1236-1354)"
+  - "Deck Options › FSRS card — app/deck-options.tsx"
   - "FSRS setting guide (the FSRS card's ? button) — components/deck-options/deckOptionsCopy.ts"
   - "Card Info (memory values) — app/card-info.tsx"
-verified_against: master c6108e6 (2026-10-25)
+verified_against: local d6b3cf3 (2026-11-27; content audit, docs/claims/fsrs-help-claims.md)
 ---
 
 # FSRS
 
-FSRS is the second scheduler that calculates when your cards come back. It estimates from your
-review history how well you remember each card and sets the interval according to the retention you
+FSRS-6 is an alternative scheduler that calculates when your cards come back. It builds a recall
+model from your review history and sets the interval according to the desired retention you
 choose. Its settings are in the **FSRS** card on the **Deck Options** screen.
 See [Deck options](06-deck-options.md#fsrs).
 
 <a id="what-is-fsrs"></a>
 ## What is FSRS?
-<!-- In the app: Deck Options › ? button of the FSRS card (app/deck-options.tsx:1236; button components/deck-options/SettingControls.tsx:38-51); the guide's "Learn more" link → this section -->
+<!-- Intended app link: Deck Options › FSRS card's ? button → this section. The web guide is published; app_help is not evidence of an implemented in-app Help Center route. -->
 
-With the classic scheduler every card has an ease multiplier, and the interval grows by that
-multiplier after each successful review. FSRS keeps two numbers for each card instead:
+The classic scheduler uses ease, the answer and other settings to calculate intervals; it does not
+simply multiply by ease after every successful answer. FSRS-6 keeps two model values for each card:
 
-- **Stability:** the number of days until your chance of recalling the card falls to 90%. It grows
-  as you recall the card successfully.
-- **Difficulty:** how hard the card is for you (1–10). It rises on cards you often forget.
+- **Stability:** the number of days until the model's recall probability falls to 90%; it is not a
+  directly measured personal forgetting time. Answers update it.
+- **Difficulty:** the model's value for the card, from 1 to 10; answers update it.
 
-From these two numbers FSRS calculates your current chance of recalling the card
-(**Retrievability**). It schedules the next review for the day this chance falls to your **Desired
-retention**. You can see a card's values on the **Card Info** screen; see
+FSRS estimates **Retrievability** from stability and time since the last review. It selects a base
+interval for your **Desired retention**; rounding, maximum interval and day distribution can change
+the actual due date. The target does not guarantee actual recall or exam results. You can see a
+card's values on the **Card Info** screen; see
 [Card Browser and search](10-browser-and-search.md#card-info).
 
-Learning and relearning steps work the same with FSRS on; FSRS only chooses the day-scale
-intervals.
+Configured learning and relearning steps are used. With an empty steps field and parameters that
+support short-term scheduling, FSRS can also choose a within-day interval; an empty field does not
+guarantee a short interval.
 
 <a id="turn-on-fsrs"></a>
 ## Turning FSRS on and off
 
-1. Open the **Deck Options** screen of any deck.
+1. Open **Deck Options** for a normal deck; filtered decks have different settings.
 2. In the **FSRS** card, turn on **Use the FSRS scheduler**.
 3. Tap **Save**.
 
 The switch applies to **the whole collection**: turning it on in one deck turns it on for every
 deck. Desired retention and the parameters belong to the preset; each preset uses its own values.
 
-When you save, each card's memory state is calculated from its review history. The cards' due dates
-do not change; the new values are used from your next answer on. To recalculate the existing due
+When you save, eligible non-new cards' memory states are calculated from their review history.
+With **Reschedule cards on change** off, existing due dates do not change; the new values are used
+from your next answer on. To recalculate the existing due
 dates as well, see [Rescheduling cards](#reschedule).
 
 With FSRS on, **Graduating interval**, **Easy interval**, **Minimum interval** and the ease
@@ -71,41 +74,44 @@ sort order** is a retrievability order, it becomes **Relative overdueness** when
 **Desired retention** (default **0.90**) is your target chance of still remembering a card when it
 comes back. You can enter a value from 0.70 to 0.99.
 
-- A **higher value** brings cards back more often: you forget less, but your daily reviews rise
-  quickly. The app shows advice above 0.95.
-- A **lower value** means fewer reviews, and noticeably more forgetting. Advice appears below 0.80.
+- A **higher value** targets more frequent reviews and less forgetting in the model; actual results
+  and workload changes vary. The app shows advice above 0.95.
+- A **lower value** targets fewer reviews and more forgetting in the model. Advice appears below 0.80.
 
 There are two tabs above the field: **Preset** is the preset's shared value; **This deck** gives
 this deck a value of its own. If **This deck** is empty, the preset's value applies. This field has
 no **Today only** tab.
 
-When you change the value and save, the target stored on the affected decks' cards is updated. New
-intervals are calculated with this target from the next answer on.
+When you change the value and save, the relevant deck or preset uses this target. With rescheduling
+off, new intervals are calculated with it from the next answer on.
 
-**Example:** If you are thinking of raising a deck's target from 0.90 to 0.95 shortly before the
-exam, expect your daily reviews to rise noticeably. You can try it on a single deck first with the
-**This deck** tab.
+**Example:** Before raising a deck's target from 0.90 to 0.95, you can compare the workload in the
+simulator. The **This deck** tab applies it to just one deck; actual workload and recall vary.
 
 <a id="optimize"></a>
 ## Optimizing the parameters
-<!-- In the app: Deck Options › FSRS › "Optimize parameters" button (app/deck-options.tsx:1304-1321) and the "FSRS parameters" field (app/deck-options.tsx:1323-1332) -->
+<!-- Code counterpart: app/deck-options.tsx handleOptimizeFsrs and the FSRS parameters field. -->
 
-FSRS describes how memory works with a list of 21 **parameters**. At first it uses default values
-tuned on many learners. **Optimize parameters** recalculates these numbers from your own review
+FSRS-6 models recall with a list of 21 **parameters**. At first it uses default values
+shipped with the app. **Optimize parameters** recalculates these numbers from your own review
 history.
 
 1. In the **FSRS** card, tap **Optimize parameters**. While it runs, the button shows the progress
    (**Optimizing… 40% (stop)**). Tap the button again to stop.
 2. The result appears in a dialog:
-   - **Parameters updated:** the new parameters predict your history better than the old ones. The
-     dialog shows the old and new prediction error (log loss); smaller is better.
-   - **Parameters already optimal:** the current parameters are better; nothing was changed.
+   - **Parameters updated:** new parameters were computed. The dialog shows old and new prediction
+     error (log loss) on the same history; a lower value means a better fit to that data. A special
+     adoption rule with multiple same-day relearning steps means the error does not always decrease.
+     This value does not measure future success.
+   - **Parameters unchanged:** the result matches the current parameters to four decimal places;
+     nothing changed. This does not prove they are the best among all possible parameters.
    - **No reviews to train on:** the cards in this preset have no reviews that can be used yet.
 3. Tap **Save** to apply the result. If you leave without saving, the new parameters are not used.
 
 Optimizing uses the history of the unsuspended cards in every deck that uses this preset. With very
-little history the result stays close to the default parameters; run it again as your reviews add
-up. The date of the last optimization is shown under the **FSRS parameters** field, and a month
+little data it may use defaults or initial stability estimates, or keep your current parameters.
+You can try again as your reviews add up. The date of the last optimization is shown under the
+**FSRS parameters** field, and a month
 later the app suggests optimizing again.
 
 You can paste 17, 19 or 21 numbers from elsewhere into the **FSRS parameters** field, separated by
@@ -130,7 +136,7 @@ setting or card.
 The **Reschedule cards on change** switch makes your next **Save** recalculate the existing due
 dates too. It starts off every time the screen opens and applies only to that save.
 
-- **While off**, new settings affect only your future answers.
+- **While off**, existing due dates are preserved; new intervals are used on future answers.
 - **While on**, saving recalculates the due dates of review cards in the decks whose parameters or
   desired retention (and, when it is on, Easy Days) change in this save. The new due date counts
   from the card's last review and is spread evenly across days; Easy Days are respected.
@@ -144,18 +150,19 @@ change that affects many cards.
 <a id="memory-state"></a>
 ## How the memory state is calculated
 
-- When you turn FSRS on, or change the parameters or the target and save, the cards' memory states
-  are recalculated from the review history. While you study they are updated after each answer.
+- When you turn FSRS on, or change the parameters or target and save, eligible non-new cards in the
+  affected scope have their memory states recalculated from history. Answers update them as you study.
 - A new card's memory state starts with your first answer.
-- For older cards with incomplete history (for example cards imported without their history), the
-  state is estimated from their interval and ease factor. **Historical retention** (default 0.90;
+- For older cards with incomplete history and a stored interval, memory state can be estimated
+  from interval and ease when needed. **Historical retention** (default 0.90;
   0.50–1.00) is the assumption of how much you remembered in the past for this estimate.
 - **Ignore reviews before** (YYYY-MM-DD, empty by default): reviews before this date are not taken
   into account. This helps, for example, when you started studying the cards from scratch after a
-  long break. A date after today is changed to today; leave the field empty to use the whole
-  history.
-- Changing these two fields on their own does not recalculate the cards right away; optimizing
-  uses them at once, and the cards are affected at the next recalculation.
+  long break. A date after today is changed to today; an empty field applies no date cutoff.
+  Other history eligibility rules still apply.
+- Changing these two fields on their own does not recalculate the cards right away. Optimization
+  uses the date cutoff immediately; **Historical retention** is not an optimization data input,
+  and is used to estimate memory states from incomplete history.
 - When you move a card to another deck with FSRS on, its memory state is recalculated with the
   target deck's settings.
 
@@ -164,9 +171,11 @@ change that affects many cards.
 
 Both schedulers study your cards with spaced repetition; which one you choose is up to you.
 
-- FSRS is handy if you want to manage your workload with a single number (**Desired retention**).
+- **Desired retention** adjusts the model's review/forgetting tradeoff; other settings and study
+  habits also affect the result.
 - As your review history grows, optimizing tunes the parameters to you. If you are just starting,
-  you can begin with the default parameters and optimize after a few weeks.
+  you can begin with the defaults. Look at usable review history rather than weeks elapsed when
+  deciding to try again; a few weeks alone do not guarantee enough data.
 - If you are happy with the classic scheduler, you do not have to switch. You can try FSRS and turn
   it off again; your due dates stay where they are.
 - The switch affects the whole collection; you cannot study one deck with FSRS and another with the

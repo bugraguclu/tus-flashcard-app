@@ -100,14 +100,14 @@
       "topic": "2026/2 TUS · T005",
       "sinav": "2026/2",
       "qid": "2026/2-T005",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "Spinal subaraknoid aralığın alt sınırı (S2)",
       "cardId": "BKA-317207",
       "activeCloze": 1,
       "parts": [
         {
           "type": "text",
-          "value": "Dura mater ve arachnoid mater spinalis'in sonlandığı vertebra seviyesi:\n\n"
+          "value": "Erişkinde dura mater ve arachnoid mater spinalis'in tipik sonlanma seviyesi:\n\n"
         },
         {
           "type": "cloze",
@@ -116,10 +116,11 @@
         },
         {
           "type": "text",
-          "value": " vertebra seviyesinde sonlanır"
+          "value": " vertebra düzeyi (bireysel değişkenlik vardır)"
         }
       ],
-      "extra": "",
+      "extra": "Erişkin MR çalışmalarında sonlanma seviyesi değişkendir; S2 tipik düzeydir.",
+      "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -151,7 +152,8 @@
           "answer": "coracoclaviculare"
         }
       ],
-      "extra": "Özellikle trapezoid parça etkilenebilir.",
+      "extra": "Yaralanmanın kapsamı mekanizma ve şiddete bağlıdır; her AC yaralanmasında korakoklaviküler bağ tamamen kopmaz.",
+      "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -175,7 +177,7 @@
       "parts": [
         {
           "type": "text",
-          "value": "Longitudinal ayak arkını destekleyen en önemli kas → "
+          "value": "Medial longitudinal ayak arkını destekleyen önemli bir kas → "
         },
         {
           "type": "cloze",
@@ -184,6 +186,7 @@
         }
       ],
       "extra": "",
+      "editorialCorrection": true,
       "initialBucket": "learning",
       "intervals": {
         "again": "10 dk",
@@ -232,7 +235,7 @@
       "topic": "2026/2 TUS · T016",
       "sinav": "2026/2",
       "qid": "2026/2-T016",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "Büllöz pemfigoidde etkilenen bağlantı birimi (hemidesmozom)",
       "cardId": "BKA-173708",
       "activeCloze": 1,
@@ -268,7 +271,7 @@
       "topic": "2026/2 TUS · T025",
       "sinav": "2026/2",
       "qid": "2026/2-T025",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "S2'nin fizyolojik çiftleşme mekanizması",
       "cardId": "BKA-551042",
       "activeCloze": 1,
@@ -287,7 +290,8 @@
           "value": " kapanması gecikir"
         }
       ],
-      "extra": "Sağ kalbe venöz dönüşün artmasıyla pulmoner kapak geç kapanır; S2 çiftleşir.",
+      "extra": "Normal fizyolojide inspiryumda pulmoner vasküler empedans ve venöz dönüşteki değişiklikler sağ ventrikül ejeksiyonunu uzatır; P2 gecikir ve fizyolojik S2 çiftleşmesi genişler.",
+      "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -316,56 +320,12 @@
         {
           "type": "cloze",
           "index": 1,
-          "answer": "(8 · viskozite (η) · damar uzunluğu (L)) / (π · r4)"
+          "answer": "(8 · viskozite (η) · damar uzunluğu (L)) / (π · r⁴)"
         }
       ],
-      "extra": "R vasküler direnci, η kan viskozitesini, L damar uzunluğunu, r damar yarıçapını temsil eder.",
+      "extra": "R vasküler direnci, η kan viskozitesini, L damar uzunluğunu, r damar yarıçapını temsil eder. İdeal model: sabit yarıçaplı bir boruda laminer akım. Gerçek damar ağının bütün davranışını tek başına açıklamaz.",
+      "editorialCorrection": true,
       "initialBucket": "learning",
-      "intervals": {
-        "again": "10 dk",
-        "hard": "1 gün",
-        "good": "3 gün",
-        "easy": "8 gün"
-      }
-    },
-    {
-      "id": "deck-fhe-2026-1-t019",
-      "deckId": "fhe",
-      "course": "FHE",
-      "ders": "Fizyoloji-Histoloji-Embriyoloji",
-      "topic": "2026/1 TUS · T019",
-      "sinav": "2026/1",
-      "qid": "2026/1-T019",
-      "verifiedLabel": "2026/1 TUS · Doğrudan",
-      "olculenBilgi": "Sirozda miyofibroblasta dönüşüp fibrozis yapan hücre (İto)",
-      "cardId": "BKA-477330",
-      "activeCloze": 1,
-      "parts": [
-        {
-          "type": "text",
-          "value": "Karaciğerde İto hücrelerini (hepatik stellat hücreler) uyararak aktive eden sitokinler:\n\n"
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "TNF-alfa"
-        },
-        {
-          "type": "text",
-          "value": "\n\nIL-"
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "17"
-        },
-        {
-          "type": "text",
-          "value": "\n\nTGF-beta\n\nPDGF\n\nReaktif oksijen ürünleri"
-        }
-      ],
-      "extra": "Uyarılmış İto hücreleri miyofibroblastlara dönüşerek kollajen sentezler ve hepatik fibrozise yol açar.",
-      "initialBucket": "review",
       "intervals": {
         "again": "10 dk",
         "hard": "1 gün",
@@ -381,7 +341,7 @@
       "topic": "2026/2 TUS · T033",
       "sinav": "2026/2",
       "qid": "2026/2-T033",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "Urasil yıkım ürünü amino asit",
       "cardId": "BKA-912037",
       "activeCloze": 1,
@@ -405,7 +365,8 @@
           "answer": "Beta-aminoizobütirat"
         }
       ],
-      "extra": "",
+      "extra": "Çok basamaklı yıkım yolunun ürün özeti; tek bir enzim reaksiyonu değildir. Sitozinli nükleotitler sitidin/üridin yolu üzerinden urasil yıkımına katılır.",
+      "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -422,14 +383,14 @@
       "topic": "2026/2 TUS · T041",
       "sinav": "2026/2",
       "qid": "2026/2-T041",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "Kollajen hastalıkları ve tutulan kollajen tipi",
       "cardId": "BKA-919272",
       "activeCloze": 1,
       "parts": [
         {
           "type": "text",
-          "value": "Cilt biyopsisiyle tanı konabilen nefrit → "
+          "value": "Seçilmiş X’e bağlı olgularda cilt biyopsisiyle tanısı desteklenebilen nefrit → "
         },
         {
           "type": "cloze",
@@ -447,70 +408,12 @@
         },
         {
           "type": "text",
-          "value": " boyanması yok"
+          "value": " boyanması kaybolabilir"
         }
       ],
-      "extra": "Bulgu X'e bağlı (COL4A5) formda görülür; kadın taşıyıcılarda mozaik boyanma olur, otozomal formlarda cilt biyopsisi normaldir.",
+      "extra": "Bazı X’e bağlı olgularda cilt alfa-5 boyanması normal kalır; kadınlarda kesintili/mozaik boyanma görülebilir. Otozomal formlarda cilt alfa-5 boyanması normaldir. Genetik test mümkün değil ve böbrek biyopsisi kontrendikeyse cilt incelemesi düşünülebilir.",
+      "editorialCorrection": true,
       "initialBucket": "new",
-      "intervals": {
-        "again": "10 dk",
-        "hard": "1 gün",
-        "good": "3 gün",
-        "easy": "8 gün"
-      }
-    },
-    {
-      "id": "deck-biyokimya-2025-2-t040",
-      "deckId": "biyokimya",
-      "course": "Biyokimya",
-      "ders": "Biyokimya",
-      "topic": "2025/2 TUS · T040",
-      "sinav": "2025/2",
-      "qid": "2025/2-T040",
-      "verifiedLabel": "2025/2 TUS · Doğrudan",
-      "olculenBilgi": "Endokrin tümör - tümör belirteci eşleşmeleri",
-      "cardId": "BKA-680362",
-      "activeCloze": 1,
-      "parts": [
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "AFP"
-        },
-        {
-          "type": "text",
-          "value": " > 400 ng/mL + BT'de "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "hipervasküler"
-        },
-        {
-          "type": "text",
-          "value": " kitle → doğrudan HCC tanısı (biyopsiye gerek yok)\n\n"
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "Kalsitonin"
-        },
-        {
-          "type": "text",
-          "value": " > 200 pg/mL + tiroit "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "nodülü"
-        },
-        {
-          "type": "text",
-          "value": " → doğrudan medüller tiroit kanseri tanısı"
-        }
-      ],
-      "extra": "Güncel AASLD ve EASL ölçütlerinde sirotik hastada HCC tanısı AFP'den bağımsız olarak dinamik BT/MR'de arteriyel fazda kontrastlanma ve geç fazda yıkanma (washout) bulgusuyla konur.",
-      "initialBucket": "learning",
       "intervals": {
         "again": "10 dk",
         "hard": "1 gün",
@@ -542,12 +445,12 @@
         },
         {
           "type": "text",
-          "value": " hipersensitivite reaksiyonu özellikleri taşır ama hastaların yaklaşık yarısında öncesinde duyarlanma "
+          "value": " hipersensitivite özellikleri taşıyabilir; sistemik alerji testleri bazı hastalarda duyarlanmayı "
         },
         {
           "type": "cloze",
           "index": 1,
-          "answer": "gösterilemez"
+          "answer": "göstermeyebilir"
         },
         {
           "type": "text",
@@ -563,8 +466,9 @@
           "value": ")"
         }
       ],
-      "extra": "IgE aracılı (tip 1) reaksiyona Th2 lenfosit aracılı (tip 4) inflamasyon eşlik eder; hastaların yaklaşık yarısında deri prik testi ve spesifik IgE negatiftir.",
-      "initialBucket": "review",
+      "extra": "IgE ilişkili ve T-hücresel inflamasyon yolları birlikte rol oynar. Negatif sistemik testler gözde lokal IgE üretimini dışlamaz; duyarlanma oranları çalışmaya ve test yöntemine göre değişir.",
+      "editorialCorrection": true,
+      "initialBucket": "learning",
       "intervals": {
         "again": "10 dk",
         "hard": "1 gün",
@@ -580,7 +484,7 @@
       "topic": "2026/2 TUS · T050",
       "sinav": "2026/2",
       "qid": "2026/2-T050",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "Kanlı agarda çift zonlu hemoliz yapan Clostridium",
       "cardId": "BKA-319660",
       "activeCloze": 1,
@@ -613,7 +517,8 @@
           "answer": "CAMP pozitifliği"
         }
       ],
-      "extra": "",
+      "extra": "Tipik laboratuvar özellikleridir; suş ve test koşullarına göre değişebilir. Bu özelliklerden biri tek başına kesin tür tanısı sağlamaz.",
+      "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -630,7 +535,7 @@
       "topic": "2026/2 TUS · T056",
       "sinav": "2026/2",
       "qid": "2026/2-T056",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "Tek iplikli (+) RNA, ikozahedral, zarfsız aile: Caliciviridae",
       "cardId": "BKA-097210",
       "activeCloze": 1,
@@ -700,74 +605,6 @@
       }
     },
     {
-      "id": "deck-mikrobiyoloji-2025-2-t056",
-      "deckId": "mikrobiyoloji",
-      "course": "Mikrobiyoloji",
-      "ders": "Mikrobiyoloji",
-      "topic": "2025/2 TUS · T056",
-      "sinav": "2025/2",
-      "qid": "2025/2-T056",
-      "verifiedLabel": "2025/2 TUS · Doğrudan",
-      "olculenBilgi": "SARS-CoV-2'ye etkili antiviral: remdesivir",
-      "cardId": "BKA-383853",
-      "activeCloze": 1,
-      "parts": [
-        {
-          "type": "text",
-          "value": "Antiviraller\n\nKondilom tedavisinde "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "TLR7"
-        },
-        {
-          "type": "text",
-          "value": " agonisti immünomodülatör: "
-        },
-        {
-          "type": "cloze",
-          "index": 2,
-          "answer": "imikimod"
-        },
-        {
-          "type": "text",
-          "value": "\n\nCOVID-19 tedavisinde RNA bağımlı RNA polimeraz inhibitörü: "
-        },
-        {
-          "type": "cloze",
-          "index": 3,
-          "answer": "remdesivir"
-        },
-        {
-          "type": "text",
-          "value": "\n\nİnfluenza ve COVID-19 tedavisinde RNA bağımlı RNA polimeraz inhibitörü: "
-        },
-        {
-          "type": "cloze",
-          "index": 3,
-          "answer": "favipiravir"
-        },
-        {
-          "type": "text",
-          "value": "\n\nEnterovirüs ve rinovirüs solunum yolu enfeksiyonlarında viral kapside bağlanan ajan: "
-        },
-        {
-          "type": "cloze",
-          "index": 2,
-          "answer": "plekonaril"
-        }
-      ],
-      "extra": "Plekonaril onay almamış deneysel bir ilaçtır. Favipiravir FDA ve EMA onayı almamıştır; COVID-19'da randomize çalışmalarda hastaneye yatışı ve ölümü azaltmamıştır.",
-      "initialBucket": "learning",
-      "intervals": {
-        "again": "10 dk",
-        "hard": "1 gün",
-        "good": "3 gün",
-        "easy": "8 gün"
-      }
-    },
-    {
       "id": "deck-mikrobiyoloji-2024-2-t054",
       "deckId": "mikrobiyoloji",
       "course": "Mikrobiyoloji",
@@ -782,7 +619,7 @@
       "parts": [
         {
           "type": "text",
-          "value": "İnsan ve hayvan ısırıklarında (Eikenella, Pasteurella) ampirik ilk seçenek antibiyotik profilaksisi ve tedavisi:\n\n"
+          "value": "Antibiyotik endikasyonu olan, penisilin alerjisi bulunmayan erişkinde insan ve geleneksel evcil hayvan ısırıkları için ilk seçenek oral antibiyotik:\n\n"
         },
         {
           "type": "cloze",
@@ -790,8 +627,9 @@
           "answer": "Amoksisilin-klavulanat"
         }
       ],
-      "extra": "İnsan ısırığında Eikenella corrodens, kedi ve köpek ısırığında Pasteurella multocida etkenleri hedeflenir.",
-      "initialBucket": "review",
+      "extra": "İnsan ısırığında Eikenella corrodens, kedi ve köpek ısırığında Pasteurella multocida etkenleri hedeflenir. Her ısırıkta profilaksi gerekmez; yara özellikleri ve hastanın durumu değerlendirilir. Ağır enfeksiyon, yaş ve alerji tedavi seçimini değiştirebilir.",
+      "editorialCorrection": true,
+      "initialBucket": "learning",
       "intervals": {
         "again": "10 dk",
         "hard": "1 gün",
@@ -807,14 +645,14 @@
       "topic": "2026/2 TUS · T067",
       "sinav": "2026/2",
       "qid": "2026/2-T067",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "Germ hücreli testis tümörleri: prepubertal tipte GCNIS yokluğu",
       "cardId": "BKA-032901",
       "activeCloze": 1,
       "parts": [
         {
           "type": "text",
-          "value": "Germ hücreli neoplazi in situ (GCNIS) zemininden gelişmeyen testis tümörleri (3):\n\n"
+          "value": "Germ hücreli neoplazi in situ (GCNIS) ile ilişkili olmayan testis tümörlerine örnekler:\n\n"
         },
         {
           "type": "cloze",
@@ -840,7 +678,8 @@
           "answer": "teratom"
         }
       ],
-      "extra": "",
+      "extra": "Üç örnek, grubun tamamı değildir. WHO sınıflamasında prepubertal tip testiküler nöroendokrin tümör ve mikst teratom/yolk sac tümörü de bu gruptadır.",
+      "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -864,7 +703,7 @@
       "parts": [
         {
           "type": "text",
-          "value": "Pulmoner emboli Wells skorlaması\n\nPredispozan ("
+          "value": "Pulmoner emboli için iki düzeyli Wells skorlaması\n\nPredispozan ("
         },
         {
           "type": "cloze",
@@ -882,7 +721,7 @@
         },
         {
           "type": "text",
-          "value": " öyküsü 1,5 / "
+          "value": " (son 4 haftada cerrahi veya 3 günden uzun immobilizasyon) 1,5 / "
         },
         {
           "type": "cloze",
@@ -891,7 +730,7 @@
         },
         {
           "type": "text",
-          "value": " varlığı 1)\n\nSemptom ("
+          "value": " (tedavi altında, son 6 ayda tedavi edilmiş veya palyatif) 1)\n\nSemptom ("
         },
         {
           "type": "cloze",
@@ -930,7 +769,8 @@
           "value": " 3)"
         }
       ],
-      "extra": "> 4 → PE olası (yüksek risk) → doğrudan BT anjiyografi; ≤ 4 → D-dimer",
+      "extra": "> 4: PE olası; uygunsa gecikmeden BT pulmoner anjiyografi. ≤ 4: PE olası değil; D-dimer ile değerlendirme. Kontrast alerjisi, ağır böbrek yetmezliği veya ışınlanma riski alternatif görüntüleme gerektirebilir. Bu, iki düzeyli klinik olasılık sınıflamasıdır.",
+      "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -954,12 +794,12 @@
       "parts": [
         {
           "type": "text",
-          "value": "Otoimmün hepatit tipleri ve karakteristik otoantikorlar:\n\nTip 1 → "
+          "value": "Otoimmün hepatitin tarihsel serolojik tipleri ve ilişkili otoantikorlar:\n\nTip 1 → "
         },
         {
           "type": "cloze",
           "index": 1,
-          "answer": "ANA ve ASMA"
+          "answer": "ANA ve/veya ASMA"
         },
         {
           "type": "text",
@@ -975,7 +815,8 @@
           "value": " (+)"
         }
       ],
-      "extra": "Tip 1 erişkinde (ANA, ASMA), tip 2 çocuklarda (anti-LKM-1) daha sıktır.",
+      "extra": "Tarihsel tip 2 daha çok genç yaşlarda görülür; yaş veya tek antikor tanıyı tek başına belirlemez. EASL 2025, erişkinde antikor profiline göre alt tiplemeyi önermemektedir.",
+      "editorialCorrection": true,
       "initialBucket": "learning",
       "intervals": {
         "again": "10 dk",
@@ -992,7 +833,7 @@
       "topic": "2026/2 TUS · T079",
       "sinav": "2026/2",
       "qid": "2026/2-T079",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "Paraneoplastik hiperkalsemi yapan tümör",
       "cardId": "BKA-175223",
       "activeCloze": 1,
@@ -1033,14 +874,14 @@
       "topic": "2026/2 TUS · T094",
       "sinav": "2026/2",
       "qid": "2026/2-T094",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "Anaerob etkinliği olmayan antibiyotik (aztreonam)",
       "cardId": "BKA-706413",
       "activeCloze": 1,
       "parts": [
         {
           "type": "text",
-          "value": "Esas olarak Gram negatif aerob basillere etkili antibiyotikler (3) → "
+          "value": "Gram negatif aerob basillere etkili ilaç ve sınıflarına örnekler → "
         },
         {
           "type": "cloze",
@@ -1048,39 +889,8 @@
           "answer": "aztreonam, polimiksin, aminoglikozidler"
         }
       ],
-      "extra": "",
-      "initialBucket": "new",
-      "intervals": {
-        "again": "10 dk",
-        "hard": "1 gün",
-        "good": "3 gün",
-        "easy": "8 gün"
-      }
-    },
-    {
-      "id": "deck-farmakoloji-2026-2-t091",
-      "deckId": "farmakoloji",
-      "course": "Farmakoloji",
-      "ders": "Farmakoloji",
-      "topic": "2026/2 TUS · T091",
-      "sinav": "2026/2",
-      "qid": "2026/2-T091",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
-      "olculenBilgi": "Gutlu hipertansifte kaçınılacak antihipertansif grup",
-      "cardId": "BKA-051160",
-      "activeCloze": 1,
-      "parts": [
-        {
-          "type": "text",
-          "value": "Gut'ta ürik asidi artırdığı için önerilmeyen ilaçlar (4) → "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "aspirin, siklosporin, tiyazidler, niasin"
-        }
-      ],
-      "extra": "Kardiyovasküler korunma için kullanılan düşük doz aspirin gut nedeniyle kesilmez.",
+      "extra": "Liste bütün seçenekleri kapsamaz; etki mikroorganizma ve duyarlılığa bağlıdır. Aminoglikozidlerin spektrumu Gram negatiflerle sınırlı değildir; örneğin gentamisin bazı stafilokoklara da etkilidir. Polimiksin B için Proteus grubu gibi dirençli etkenler vardır.",
+      "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -1097,7 +907,7 @@
       "topic": "2026/2 TUS · T090",
       "sinav": "2026/2",
       "qid": "2026/2-T090",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "TNF-α inhibitörü olmayan biyolojik ajan (IL-17 blokörü)",
       "cardId": "BKA-815433",
       "activeCloze": 1,
@@ -1140,7 +950,7 @@
         }
       ],
       "extra": "Brodalumab IL-17 reseptörünü (IL-17RA), bimekizumab hem IL-17A'yı hem IL-17F'yi bloke eder.",
-      "initialBucket": "learning",
+      "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
         "hard": "1 gün",
@@ -1163,7 +973,7 @@
       "parts": [
         {
           "type": "text",
-          "value": "Mutant BRAF inhibitörleri (2) → "
+          "value": "Mutant BRAF inhibitörlerine örnekler → "
         },
         {
           "type": "cloze",
@@ -1172,7 +982,8 @@
         }
       ],
       "extra": "Melanom; 2018'de onaylanan üçüncü BRAF inhibitörü: enkorafenib",
-      "initialBucket": "review",
+      "editorialCorrection": true,
+      "initialBucket": "learning",
       "intervals": {
         "again": "10 dk",
         "hard": "1 gün",
@@ -1188,7 +999,7 @@
       "topic": "2026/2 TUS · K004",
       "sinav": "2026/2",
       "qid": "2026/2-K004",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "Silikozda artmış tüberküloz riski",
       "cardId": "BKA-745353",
       "activeCloze": 1,
@@ -1200,88 +1011,16 @@
         {
           "type": "cloze",
           "index": 1,
-          "answer": "tüberküloz, mantar"
+          "answer": "tüberküloz"
         },
         {
           "type": "text",
-          "value": " enfeksiyonlarının sıklığı artar"
+          "value": " riski artar"
         }
       ],
-      "extra": "",
+      "extra": "Silika maruziyeti ve silikozis tüberküloz riskini artırır. OSHA, özellikle akut ve hızlanmış silikoziste fungal süperenfeksiyon riskini de belirtir; bütün mantar enfeksiyonları için tek bir sıklık artışı oranı verilmez.",
+      "editorialCorrection": true,
       "initialBucket": "new",
-      "intervals": {
-        "again": "10 dk",
-        "hard": "1 gün",
-        "good": "3 gün",
-        "easy": "8 gün"
-      }
-    },
-    {
-      "id": "deck-dahiliye-2026-1-k017",
-      "deckId": "dahiliye",
-      "course": "Dahiliye",
-      "ders": "Dahiliye",
-      "topic": "2026/1 TUS · K017",
-      "sinav": "2026/1",
-      "qid": "2026/1-K017",
-      "verifiedLabel": "2026/1 TUS · Doğrudan",
-      "olculenBilgi": "Anti-Ro/SSA ve anti-La/SSB ile ilişkili hastalık",
-      "cardId": "BKA-341804",
-      "activeCloze": 1,
-      "parts": [
-        {
-          "type": "text",
-          "value": "Fetal parvovirüs B19 enfeksiyonunun kardiyak etkileri → "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "miyokardite bağlı konjenital kalp bloğu ve hidrops"
-        }
-      ],
-      "extra": "Otoimmün konjenital kalp bloğu ise maternal anti-Ro/SSA ve anti-La/SSB antikorlarına bağlıdır (maternal SLE, Sjögren sendromu).",
-      "initialBucket": "new",
-      "intervals": {
-        "again": "10 dk",
-        "hard": "1 gün",
-        "good": "3 gün",
-        "easy": "8 gün"
-      }
-    },
-    {
-      "id": "deck-dahiliye-2026-1-k007",
-      "deckId": "dahiliye",
-      "course": "Dahiliye",
-      "ders": "Dahiliye",
-      "topic": "2026/1 TUS · K007",
-      "sinav": "2026/1",
-      "qid": "2026/1-K007",
-      "verifiedLabel": "2026/1 TUS · Doğrudan",
-      "olculenBilgi": "Sağ kalp kapak tutulumlu karsinoid kalp hastalığı tanısı",
-      "cardId": "BKA-711079",
-      "activeCloze": 1,
-      "parts": [
-        {
-          "type": "text",
-          "value": "Karsinoid sendrom\n\nEn sık kalp tutulumu:\n\nGenel cerrahi kaynaklarına göre: "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "pulmoner darlık"
-        },
-        {
-          "type": "text",
-          "value": "\n\nDahiliye kaynaklarına göre: "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "triküspit yetmezliği"
-        }
-      ],
-      "extra": "Ekokardiyografik serilerde karsinoid kalp hastalığının en sık lezyonu triküspit yetmezliğidir; pulmoner kapak darlığı ve yetmezliği de sık eşlik eder.",
-      "initialBucket": "learning",
       "intervals": {
         "again": "10 dk",
         "hard": "1 gün",
@@ -1313,7 +1052,7 @@
         }
       ],
       "extra": "Arteritik anterior iskemik optik nöropati:Temporal arterit, SLE Nonarteritik: HT ve DM",
-      "initialBucket": "review",
+      "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
         "hard": "1 gün",
@@ -1329,7 +1068,7 @@
       "topic": "2026/2 TUS · K037",
       "sinav": "2026/2",
       "qid": "2026/2-K037",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "CD19+ B hücre yokluğu ile giden humoral immün yetmezlik",
       "cardId": "BKA-859586",
       "activeCloze": 2,
@@ -1341,11 +1080,11 @@
         {
           "type": "cloze",
           "index": 1,
-          "answer": "X'e bağlı infantil agamaglobulinemi"
+          "answer": "X'e bağlı agamaglobulinemi"
         },
         {
           "type": "text",
-          "value": ") → tanı koydurucu bulguları → tonsiller "
+          "value": ") → şüphe uyandıran tipik bulguları → tonsiller "
         },
         {
           "type": "cloze",
@@ -1354,16 +1093,16 @@
         },
         {
           "type": "text",
-          "value": " / LAP ve splenomegali "
+          "value": " / Lenfoid doku "
         },
         {
           "type": "cloze",
           "index": 2,
-          "answer": "yok"
+          "answer": "azalmış"
         },
         {
           "type": "text",
-          "value": " / CD19-20 "
+          "value": " / CD19+ / CD20+ B hücre sayısı "
         },
         {
           "type": "cloze",
@@ -1371,149 +1110,9 @@
           "answer": "azalmış"
         }
       ],
-      "extra": "",
+      "extra": "Bu bulgular tek başına kesin tanı koydurmaz. İmmünoglobulinler, B hücreleri ve uygun moleküler inceleme birlikte değerlendirilir; BTK varyantı tanıyı destekler. Mutlak LAP/splenomegali yokluğu tanı koşulu değildir.",
+      "editorialCorrection": true,
       "initialBucket": "new",
-      "intervals": {
-        "again": "10 dk",
-        "hard": "1 gün",
-        "good": "3 gün",
-        "easy": "8 gün"
-      }
-    },
-    {
-      "id": "deck-pediatri-2026-2-k036",
-      "deckId": "pediatri",
-      "course": "Pediatri",
-      "ders": "Pediatri",
-      "topic": "2026/2 TUS · K036",
-      "sinav": "2026/2",
-      "qid": "2026/2-K036",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
-      "olculenBilgi": "Anne sütünün kesin kontrendike olduğu metabolik hastalık",
-      "cardId": "BKA-960615",
-      "activeCloze": 1,
-      "parts": [
-        {
-          "type": "text",
-          "value": "Anne sütünün kontrendike olduğu durumlar\n\nEn kesin → "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "galaktozemi"
-        },
-        {
-          "type": "text",
-          "value": "\n\nCMV enfeksiyonu (klasik bilgi): prematürelerde "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "kontrendike"
-        },
-        {
-          "type": "text",
-          "value": " / termlerde "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "verilir"
-        }
-      ],
-      "extra": "AAP'ye göre CMV pozitif annenin sütü prematürede de kesin kontrendike değildir; çok düşük doğum ağırlıklı bebekte sütün dondurulması veya pastörizasyonu bulaş riskini azaltır.",
-      "initialBucket": "new",
-      "intervals": {
-        "again": "10 dk",
-        "hard": "1 gün",
-        "good": "3 gün",
-        "easy": "8 gün"
-      }
-    },
-    {
-      "id": "deck-pediatri-2026-2-k057",
-      "deckId": "pediatri",
-      "course": "Pediatri",
-      "ders": "Pediatri",
-      "topic": "2026/2 TUS · K057",
-      "sinav": "2026/2",
-      "qid": "2026/2-K057",
-      "verifiedLabel": "2026/2 TUS · Doğrudan",
-      "olculenBilgi": "Multipl café-au-lait lekesi yapan sendromlar",
-      "cardId": "BKA-124347",
-      "activeCloze": 1,
-      "parts": [
-        {
-          "type": "text",
-          "value": "Yenidoğanda café au lait lekeleriyle giden başlıca sendromlar (3) → "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "NF1, Fanconi anemisi, McCune-Albright sendromu"
-        }
-      ],
-      "extra": "Diğer nedenler: Legius sendromu, tüberoz skleroz, Bloom sendromu, Russell-Silver sendromu.",
-      "initialBucket": "learning",
-      "intervals": {
-        "again": "10 dk",
-        "hard": "1 gün",
-        "good": "3 gün",
-        "easy": "8 gün"
-      }
-    },
-    {
-      "id": "deck-pediatri-2026-2-k043",
-      "deckId": "pediatri",
-      "course": "Pediatri",
-      "ders": "Pediatri",
-      "topic": "2026/2 TUS · K043",
-      "sinav": "2026/2",
-      "qid": "2026/2-K043",
-      "verifiedLabel": "2026/2 TUS · Doğrudan",
-      "olculenBilgi": "İmmünsüprese süt çocuğunda suçiçeği temas sonrası profilaksi",
-      "cardId": "BKA-414234",
-      "activeCloze": 1,
-      "parts": [
-        {
-          "type": "text",
-          "value": "VZV temas:\n\nAşılanmamış > 12 ay: "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "3–5"
-        },
-        {
-          "type": "text",
-          "value": " gün içinde "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "aşı"
-        },
-        {
-          "type": "text",
-          "value": "\n\n< 12 ay: "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "96"
-        },
-        {
-          "type": "text",
-          "value": " saat içinde "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "VZIG"
-        }
-      ],
-      "extra": "Güncel öneride VZIG temastan sonra 10 gün içinde verilebilir ve yalnız yüksek riskli gruplara (immün yetmezlik, gebe, annesi doğum çevresinde su çiçeği geçiren yenidoğan, hastanede yatan prematüre) önerilir.",
-      "initialBucket": "review",
       "intervals": {
         "again": "10 dk",
         "hard": "1 gün",
@@ -1529,14 +1128,14 @@
       "topic": "2026/2 TUS · K075",
       "sinav": "2026/2",
       "qid": "2026/2-K075",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "Halkalı (ringed) özofagus → eozinofilik özofajit",
       "cardId": "BKA-395749",
       "activeCloze": 1,
       "parts": [
         {
           "type": "text",
-          "value": "PPI tedavisine yanıtsız belirtiler + baryumlu grafide halkalı görünüm (kedi kuyruğunu andıran yuvarlak çizgiler):\n\n"
+          "value": "Özofagus belirtileri ve baryumlu grafide halkalı görünüm varsa düşünülebilecek hastalık:\n\n"
         },
         {
           "type": "cloze",
@@ -1544,7 +1143,8 @@
           "answer": "Eozinofilik özofajit"
         }
       ],
-      "extra": "",
+      "extra": "Halkalanma tek başına tanı koydurmaz. Tanı; özofagus işlev bozukluğu belirtileri, biyopside en az 15 eozinofil/büyük büyütme alanı ve diğer nedenlerin değerlendirilmesine dayanır. PPI tedavisine yanıtsızlık tanı şartı değildir.",
+      "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -1561,14 +1161,14 @@
       "topic": "2026/2 TUS · K080",
       "sinav": "2026/2",
       "qid": "2026/2-K080",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "ERCP sonrası pankreatit risk faktörleri",
       "cardId": "BKA-414754",
       "activeCloze": 1,
       "parts": [
         {
           "type": "text",
-          "value": "ERCP sonrası pankreatitin risk faktörleri:\n\n"
+          "value": "ERCP sonrası pankreatit risk faktörlerine örnekler (ESGE 2020):\n\n"
         },
         {
           "type": "cloze",
@@ -1586,65 +1186,21 @@
         },
         {
           "type": "text",
-          "value": " cinsiyet\n\nFazla kontrast verilmesi\n\n"
+          "value": " cinsiyet\n\nPankreatik kanala kontrast enjeksiyonu\n\n"
         },
         {
           "type": "cloze",
           "index": 1,
-          "answer": "Normal"
+          "answer": "Genişlememiş"
         },
         {
           "type": "text",
-          "value": " safra yolları"
+          "value": " ekstrahepatik safra kanalı"
         }
       ],
-      "extra": "Riski azaltmak için: Rektal indometazin Geçici pankreatik stent",
+      "extra": "Kadın cinsiyet ve pankreatik enjeksiyon kesin; genç yaş ve genişlememiş ekstrahepatik safra kanalı olası risk faktörleri olarak sınıflanır. Kontrendikasyon yoksa rektal indometazin veya diklofenak; seçilmiş yüksek riskli hastada profilaktik pankreatik stent önerilir.",
+      "editorialCorrection": true,
       "initialBucket": "new",
-      "intervals": {
-        "again": "10 dk",
-        "hard": "1 gün",
-        "good": "3 gün",
-        "easy": "8 gün"
-      }
-    },
-    {
-      "id": "deck-genel-cerrahi-2026-1-k065",
-      "deckId": "genel-cerrahi",
-      "course": "Genel Cerrahi",
-      "ders": "Genel Cerrahi",
-      "topic": "2026/1 TUS · K065",
-      "sinav": "2026/1",
-      "qid": "2026/1-K065",
-      "verifiedLabel": "2026/1 TUS · Doğrudan",
-      "olculenBilgi": "Yanık merkezine sevk endikasyonları",
-      "cardId": "BKA-776742",
-      "activeCloze": 1,
-      "parts": [
-        {
-          "type": "text",
-          "value": "Yanıklı hastanın yanık merkezine sevk endikasyonları\n\n> %"
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "10"
-        },
-        {
-          "type": "text",
-          "value": " 2. derece yanık\n\nHerhangi bir 3. derece yanık\n\n"
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "Yüz, el, ayak, genital bölge, perine ve büyük eklem"
-        },
-        {
-          "type": "text",
-          "value": " yanıkları (6), genişliğine bakmadan"
-        }
-      ],
-      "extra": "Elektrik, kimyasal ve inhalasyon yanıkları da sevk gerektirir.",
-      "initialBucket": "learning",
       "intervals": {
         "again": "10 dk",
         "hard": "1 gün",
@@ -1680,7 +1236,7 @@
         }
       ],
       "extra": "Rekürren laringeal sinir en çok Berry ligamanı seviyesinde yaralanır.",
-      "initialBucket": "review",
+      "initialBucket": "learning",
       "intervals": {
         "again": "10 dk",
         "hard": "1 gün",
@@ -1696,14 +1252,14 @@
       "topic": "2026/2 TUS · K083",
       "sinav": "2026/2",
       "qid": "2026/2-K083",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "Aortadan beslenen sol alt lob lezyonu: bronkopulmoner sekestrasyon",
       "cardId": "BKA-937273",
       "activeCloze": 1,
       "parts": [
         {
           "type": "text",
-          "value": "Pulmoner sekestrasyon özellikleri:\n\nHava yolundan "
+          "value": "Pulmoner sekestrasyon özellikleri:\n\nNormal trakeobronşiyal ağaçtan "
         },
         {
           "type": "cloze",
@@ -1712,7 +1268,7 @@
         },
         {
           "type": "text",
-          "value": "\n\nDoğrudan "
+          "value": "\n\nSistemik arterden, sıklıkla "
         },
         {
           "type": "cloze",
@@ -1730,10 +1286,11 @@
         },
         {
           "type": "text",
-          "value": " akciğer enfeksiyonlarına yol açar"
+          "value": " akciğer enfeksiyonlarına yol açabilir"
         }
       ],
-      "extra": "",
+      "extra": "Besleyici damar aorta dışında başka sistemik arterlerden de çıkabilir. Tekrarlayan enfeksiyon özellikle intralobar tipte görülür; olgular belirtisiz de olabilir. Klinik bulgular tek başına tanı koydurmaz.",
+      "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -1829,7 +1386,8 @@
           "value": " sendromu → RCC'de karaciğer metastazı olmadan karaciğer fonksiyon bozukluğu gelişmesi"
         }
       ],
-      "extra": "Paraneoplastik bir sendromdur (ALP yüksekliği, PT uzaması, hepatosplenomegali); nefrektomi sonrası düzelir.",
+      "extra": "Paraneoplastik bir sendromdur; ALP yüksekliği, PT uzaması ve hepatosplenomegali görülebilir. Tümör çıkarıldıktan sonra karaciğer bulguları düzelebilir; kalıcı veya tekrarlayan bozukluk ayrıca değerlendirilir.",
+      "editorialCorrection": true,
       "initialBucket": "review",
       "intervals": {
         "again": "10 dk",
@@ -1846,7 +1404,7 @@
       "topic": "2026/2 TUS · K095",
       "sinav": "2026/2",
       "qid": "2026/2-K095",
-      "verifiedLabel": "2026/2 TUS · a78ae1f Doğrudan",
+      "verifiedLabel": "2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)",
       "olculenBilgi": "Ektopik gebelik şüphesinde ilk istenecek kan tetkiki",
       "cardId": "BKA-047662",
       "activeCloze": 1,
@@ -1865,7 +1423,8 @@
           "value": " mIU/mL iken transvajinal USG'de intrauterin kese görülmüyorsa → ektopik gebelik düşünülür"
         }
       ],
-      "extra": "Connolly ve ark. (2013) çalışmasında 3510 mIU/mL, canlı intrauterin gebelikte kesenin transvajinal USG'de görülmesi için %99 olasılık eşiğidir; %100 kesinlik sınırı değildir. Bu düzeyin üzerinde kese görülmemesi tek başına gebeliğin canlılığını veya yerini kesinleştirmez; klinik değerlendirme, seri β-hCG ve tekrar USG gerekir. Klasik diskriminatuar zon 1500–2000 mIU/mL olarak anılır.",
+      "extra": "Connolly ve ark. (2013) çalışmasında 3510 mIU/mL, canlı intrauterin gebelikte kesenin transvajinal USG'de görülmesi için %99 olasılık eşiğidir; %100 kesinlik sınırı değildir. Bu düzeyin üzerinde kese görülmemesi tek başına gebeliğin canlılığını veya yerini kesinleştirmez; klinik değerlendirme, seri β-hCG ve tekrar USG gerekir. Eşik çalışmaya ve uygulama koşullarına göre değişebilir. İzlem klinik duruma göre planlanır; kötüleşen belirtiler acil değerlendirme gerektirir.",
+      "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -1889,7 +1448,7 @@
       "parts": [
         {
           "type": "text",
-          "value": "Anormal uterin kanamanın (AUK) "
+          "value": "Üreme çağında gebelikle ilişkili olmayan anormal uterin kanama: "
         },
         {
           "type": "cloze",
@@ -1898,7 +1457,7 @@
         },
         {
           "type": "text",
-          "value": " sınıflaması\n\nP "
+          "value": " (FIGO 2018)\n\nP "
         },
         {
           "type": "cloze",
@@ -1961,7 +1520,7 @@
         },
         {
           "type": "text",
-          "value": " (anovulasyon)\nE "
+          "value": "\nE "
         },
         {
           "type": "cloze",
@@ -1982,7 +1541,8 @@
           "value": "\nN Başka şekilde sınıflandırılmamış (eski: henüz sınıflandırılmamış)"
         }
       ],
-      "extra": "",
+      "extra": "Birden fazla kategori birlikte bulunabilir; bu liste tek başına neden tanısı koydurmaz. N kategorisi 2018 revizyonunda “başka şekilde sınıflandırılmamış” olarak adlandırılır.",
+      "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -2006,7 +1566,7 @@
       "parts": [
         {
           "type": "text",
-          "value": "Prolaktinomaya bağlı hiperprolaktinemide ilk tercih tedavi → "
+          "value": "Prolaktinomaya bağlı hiperprolaktinemide tercih edilen medikal tedavi → "
         },
         {
           "type": "cloze",
@@ -2014,89 +1574,9 @@
           "answer": "medikal (kabergolin)"
         }
       ],
-      "extra": "",
+      "extra": "Tedavi tümörün özellikleri ve kişinin durumuna göre seçilir. Seçilmiş mikroprolaktinoma ve sınırlı makroprolaktinomada deneyimli merkezde cerrahi de ilk seçenek olarak görüşülebilir.",
+      "editorialCorrection": true,
       "initialBucket": "learning",
-      "intervals": {
-        "again": "10 dk",
-        "hard": "1 gün",
-        "good": "3 gün",
-        "easy": "8 gün"
-      }
-    },
-    {
-      "id": "deck-kadin-dogum-2025-2-k093",
-      "deckId": "kadin-dogum",
-      "course": "Kadın Doğum",
-      "ders": "Kadın Doğum",
-      "topic": "2025/2 TUS · K093",
-      "sinav": "2025/2",
-      "qid": "2025/2-K093",
-      "verifiedLabel": "2025/2 TUS · Doğrudan",
-      "olculenBilgi": "Riskli taramada 18. haftada kesin tanı yöntemi",
-      "cardId": "BKA-200280",
-      "activeCloze": 1,
-      "parts": [
-        {
-          "type": "text",
-          "value": "2. trimester tarama testleri → 15–21. haftada "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "AFP"
-        },
-        {
-          "type": "text",
-          "value": ", "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "E3"
-        },
-        {
-          "type": "text",
-          "value": ", "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "hCG"
-        },
-        {
-          "type": "text",
-          "value": " (üçlü test) + "
-        },
-        {
-          "type": "cloze",
-          "index": 1,
-          "answer": "inhibin A"
-        },
-        {
-          "type": "text",
-          "value": " (dörtlü test) → risk yüksekse → "
-        },
-        {
-          "type": "cloze",
-          "index": 2,
-          "answer": "amniyosentez"
-        },
-        {
-          "type": "text",
-          "value": " ("
-        },
-        {
-          "type": "cloze",
-          "index": 2,
-          "answer": "15"
-        },
-        {
-          "type": "text",
-          "value": ". haftadan sonra) yapılır"
-        }
-      ],
-      "extra": "",
-      "initialBucket": "review",
       "intervals": {
         "again": "10 dk",
         "hard": "1 gün",

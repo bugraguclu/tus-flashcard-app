@@ -1,4 +1,5 @@
 ---
+import ReferenceProvenance from '../ReferenceProvenance.astro';
 import catalog from '../../data/generated/catalog.json';
 import refSummary from '../../data/generated/references-summary.json';
 import { BRANCH_STUDY_NOTES } from '../../data/studyGuide';
@@ -27,38 +28,38 @@ const branchRows = BRANCH_STUDY_NOTES.map((note) => {
 
 const destekPct = (ders: string) => pct(refBySubject.get(ders)!.destekOran);
 
-const scoreBenchmarks = [
-  { target: '55,0 puan', noPenaltyNet: '~95 net (~47–48 / oturum)', penaltyRaw: '~57,9 ham puan', penaltyNet: '~105 net' },
-  { target: '60,0 puan', noPenaltyNet: '~113 net (~56–57 / oturum)', penaltyRaw: '~63,2 ham puan', penaltyNet: '~124 net' },
-  { target: '65,0 puan', noPenaltyNet: '~130 net (~65 / oturum)', penaltyRaw: '~68,4 ham puan', penaltyNet: '~143 net' },
-  { target: '70,0 puan', noPenaltyNet: '~148 net (~74 / oturum)', penaltyRaw: '~73,7 ham puan', penaltyNet: '~161 net' },
-  { target: '75,0 puan', noPenaltyNet: '~166 net (~83 / oturum)', penaltyRaw: '~78,9 ham puan', penaltyNet: '~180 net' },
-];
+const scoreBenchmarks = [55, 60, 65, 70, 75].map((target) => ({
+  target: target.toFixed(1).replace('.', ',') + ' puan',
+  noPenaltyNet: target.toFixed(2).replace('.', ',') + ' puan',
+  penaltyRaw: (target / 0.95).toFixed(2).replace('.', ',') + ' puan',
+}));
 ---
 <section id="brans-stratejisi" tabindex="-1" class="guide-section py-14 sm:py-20 bg-surfaceSoft border-b border-line" aria-labelledby="branches-heading">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-10 space-y-8">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
       <div class="max-w-3xl">
-        <p class="guide-kicker">TUS Kaç Soru? · 11 ÖSYM Branşı</p>
+        <p class="guide-kicker">TUS Kaç Soru? · 11 Çalışma Alanı</p>
         <h2 id="branches-heading" class="display text-section tracking-tightest text-ink mt-3">
-          11 TUS branşında soru dağılımı, kart hacmi ve çalışma odağı
+          11 çalışma alanında arşiv dağılımı, kart hacmi ve çalışma odağı
         </h2>
         <p class="text-inkMuted mt-3 leading-relaxed">
-          TUS iki oturumda <strong>100 Temel Bilimler (6 ders) + 100 Klinik Bilimler (5 ders)</strong> olmak üzere toplam 200 sorudan oluşur.
-          Aşağıdaki tablo her dersin sınav soru aralığını, BKA TUS çekirdek kart sayısını, son 6 TUS’taki (2024/1–2026/2 · {num(refSummary.overall.soru)} soru)
+          TUS iki oturumda <strong>100 Temel Bilimler + 100 Klinik Bilimler</strong> olmak üzere toplam 200 sorudan oluşur.
+          ÖSYM Tablo 1B’de Klinik testi Dahiliye grubu 35, Pediatri 25, Cerrahi grubu 30 ve Kadın Doğum 10 soru olarak yaklaşık tanımlar. Aşağıdaki tablo projenin 2026/2 arşivindeki 11 çalışma alanı sınıflamasını, BKA TUS çekirdek kart sayısını, son 6 TUS’taki (2024/1–2026/2 · {num(refSummary.overall.soru)} soru)
           çözüm desteğini ve ders bazlı çalışma odağını tek yerde gösterir.
         </p>
       </div>
       <a href="/referanslar/" class="text-link shrink-0">{num(refSummary.overall.soru)} soruyu tek tek incele</a>
     </div>
 
+    <ReferenceProvenance />
+
     <div class="guide-table-wrap" tabindex="0" role="region" aria-labelledby="branches-heading">
       <table class="guide-table">
-        <caption class="sr-only">11 ÖSYM TUS branşında oturum soru sayısı, BKA kart hacmi, son 6 TUS çözüm desteği, konu kapsamı ve çalışma stratejisi</caption>
+        <caption class="sr-only">11 çalışma alanında oturum soru sayısı, BKA kart hacmi, son 6 TUS çözüm desteği, konu kapsamı ve çalışma stratejisi</caption>
         <thead>
           <tr>
             <th scope="col">Branş (Grup)</th>
-            <th scope="col">Sınav Sorusu</th>
+            <th scope="col">2026/2 Arşiv Kaydı</th>
             <th scope="col">BKA Kart / Alt Deste</th>
             <th scope="col">Çözüm Desteği (Son 6 TUS)</th>
             <th scope="col">Konu Kapsamı</th>
@@ -74,7 +75,7 @@ const scoreBenchmarks = [
                 </a>
                 <span class="block text-sm font-normal text-inkMuted mt-0.5">{b.group} · {b.priorityTag}</span>
               </th>
-              <td data-col="Sınav Sorusu" class="tabular-nums whitespace-nowrap">{b.examQuestionsLabel}</td>
+              <td data-col="2026/2 Arşiv Kaydı" class="tabular-nums whitespace-nowrap">{b.examQuestionsLabel}</td>
               <td data-col="BKA Kart / Alt Deste" class="tabular-nums whitespace-nowrap">
                 {num(b.cards)} kart · {b.subdecks} alt deste
               </td>
@@ -96,20 +97,20 @@ const scoreBenchmarks = [
         <p class="text-sm text-inkMuted leading-relaxed">
           Son 6 TUS referans dağılımında <strong>Farmakoloji ({destekPct('Farmakoloji')})</strong>, <strong>Biyokimya ({destekPct('Biyokimya')})</strong>,
           <strong>Mikrobiyoloji ({destekPct('Mikrobiyoloji')})</strong> ve <strong>Pediatri ({destekPct('Pediatri')})</strong> çekirdek kartlarla en yüksek doğrudan/dolaylı çözüm
-          desteğini verir; bu dersleri erken tura almak net tabanını hızlı sağlamlaştırır.
+          desteğini verir; bu oranlar aday puan artışını ölçmez. Bu derslerin sırasını kendi eksiklerine göre belirleyebilirsin.
           <strong>Anatomi ({destekPct('Anatomi')})</strong>, <strong>Küçük Stajlar ({destekPct('Küçük Stajlar')})</strong> ve <strong>Genel Cerrahi ({destekPct('Genel Cerrahi')})</strong> ise
-          kart tekrarına ek olarak görsel atlas, klinik algoritma ve çıkmış vaka soruları gerektirir.
+          için görsel atlas, klinik algoritma ve vaka sorularını ek kaynak olarak değerlendirebilirsin.
         </p>
       </div>
       <div class="text-sm text-inkMuted leading-relaxed space-y-2 ">
         <p>
-          <strong class="text-ink">Şeffaflık notu:</strong> Katalog 12 ders içerir (11 ÖSYM branşı + {karmaCourse ? `${num(karmaCourse.cards)} kartlık karma Deneme ve Soru` : 'karma Deneme ve Soru'});
-          referans oranları 11 resmî TUS branşı üzerinden, <code>{refSummary.katalogCommit}</code> sürümünde yapay zekâ destekli ön değerlendirmeyle
+          <strong class="text-ink">Şeffaflık notu:</strong> Katalog 12 ders içerir (11 çalışma alanı + {karmaCourse ? `${num(karmaCourse.cards)} kartlık karma Deneme ve Soru` : 'karma Deneme ve Soru'});
+          referans oranları 11 çalışma alanı üzerinden, <code>{refSummary.katalogCommit}</code> sürümünde yapay zekâ destekli ön değerlendirmeyle
           hesaplanmıştır. Bağımsız hekim editör kontrolü sürmektedir.
         </p>
         <p>
           <strong>2026/2 TUS ayrımı:</strong> Sınavdan 2 gün önceki sürümde (<code>{refSummary.preExam2026_2.commit}</code>)
-          <strong>{refSummary.preExam2026_2.preExamEvet}/200</strong>, güncel katalogda <strong>{refSummary.preExam2026_2.supportedCurrent}/200</strong> çözüm desteği ve
+          <strong>{refSummary.preExam2026_2.preExamEvet}/200</strong>, 26 Ekim 2026 analizinde <strong>{refSummary.preExam2026_2.supportedCurrent}/200</strong> çözüm desteği ve
           <strong>{refSummary.preExam2026_2.topicCoverage}/200</strong> konu kapsamı bulunur.
         </p>
       </div>
@@ -135,40 +136,39 @@ const scoreBenchmarks = [
         <dl class="grid guide-cards gap-4">
           <div class="border-t border-line bg-white p-5">
             <dt class="text-sm font-semibold text-teal">Klinik Tıp Puanı (K)</dt>
-            <dd class="display text-2xl text-ink mt-1.5">%50 Temel + %50 Klinik</dd>
+            <dd class="display text-2xl text-ink mt-1.5">%40 Temel + %60 Klinik</dd>
             <dd class="text-sm text-inkMuted mt-1.5 leading-relaxed">
-              Dahiliye, Pediatri, Cerrahi, Dermatoloji, Radyoloji gibi tüm klinik uzmanlıklar için Temel Bilimler puanın tam yarısıdır.
+              Tıp fakültesi mezunları için ağırlıklı K puanında Temel testinin standart puanı %40, Klinik testinin standart puanı %60 ağırlık taşır. Kontenjanın puan türü ilgili dönem tablosundan kontrol edilir.
             </dd>
           </div>
           <div class="border-t border-line bg-white p-5">
             <dt class="text-sm font-semibold text-teal">Temel Tıp Puanı (T)</dt>
-            <dd class="display text-2xl text-ink mt-1.5">%70 Temel + %30 Klinik</dd>
+            <dd class="display text-2xl text-ink mt-1.5">%60 Temel + %40 Klinik</dd>
             <dd class="text-sm text-inkMuted mt-1.5 leading-relaxed">
-              Tıbbi Biyokimya, Mikrobiyoloji, Patoloji, Farmakoloji, Anatomi ve Fizyoloji hedeflerinde Temel netleri ana ağırlığı taşır.
+              Tıp fakültesi mezunları için ağırlıklı T puanında Temel standart puanı %60, Klinik standart puanı %40’tır. Tıp dışı meslek mensupları için ayrı kural vardır; kontenjan tablosunu kontrol et.
             </dd>
           </div>
         </dl>
 
         <ul class="space-y-2 text-sm text-inkMuted leading-relaxed list-disc pl-5">
           <li><strong class="text-ink">45,000 puan barajı:</strong> Tercih yapabilmek için ilgili puan türünde (T veya K) en az 45 puan almak gerekir.</li>
-          <li><strong class="text-ink">Yabancı dil şartı (erken hallet):</strong> Son 5 yıl içinde geçerli YDS, e-YDS veya TIPDİL sınavlarından en az <strong>50 puan</strong> (veya ÖSYM eşdeğerliği) aranır; geçerliliği dolan veya sona bırakılan dil puanı yüksek TUS puanıyla yerleşmeyi engelleyebilir.</li>
-          <li><strong class="text-ink">%5 puan kesintisi (× 0,95):</strong> Uzmanlık eğitimine devam ederken sınava girenler, istifa edenler veya yerleşip süresi içinde başlamayanlar için takip eden ilk sınavda mesleki bilgi puanından %5 düşülür.</li>
+          <li><strong class="text-ink">Yabancı dil şartı (erken hallet):</strong> İngilizce, Fransızca veya Almancada kabul edilen YDS/e-YDS, YÖKDİL, TIPDİL veya eşdeğer sonuçla en az <strong>50 puan</strong> gerekir. Beş yıllık geçerlilik ilgili TUS başvurusunun ilk gününe göre değerlendirilir; belge ve kimlik eşleşmesi koşulları kılavuzdadır.</li>
+          <li><strong class="text-ink">%5 puan kesintisi (× 0,95):</strong> Eğitime devam ederken girilen sınavda; istifa veya yerleşip başlamama sonrasında ise takip eden ilk ÖSYM sınavında uygulanır. Bu, adayın yeniden başvurduğu ilk sınav anlamına gelmez (kılavuz 1.5).</li>
         </ul>
       </div>
 
       <div class="border-t border-line bg-white p-5 sm:p-6 space-y-4">
-        <h3 class="display text-lg text-ink">%5 kesinti hedef neti nasıl değiştirir?</h3>
+        <h3 class="display text-lg text-ink">%5 kesinti hedef puanı nasıl değiştirir?</h3>
         <p class="text-sm text-inkMuted leading-relaxed">
-          Aşağıdaki satırlar son dönem dağılımlarına dayanan yaklaşık ±1,5 puanlık planlama rehberidir; resmî yerleştirme belgesi yerine geçmez.
-          Kendi doğru/yanlışlarınla anlık denemek için hesaplayıcıyı açabilirsin.
+          Aşağıdaki tablo yalnız hedef ÷ 0,95 hesabıdır. Hedef puanı nete çevirmek için dönemin aday dağılımı gerekir; bu veriler olmadan güvenilir hedef net verilemez.
         </p>
-        <div class="guide-table-wrap" tabindex="0" role="region" aria-label="Hedef TUS Klinik puanına göre kesintisiz ve %5 kesintili yaklaşık net tablosu">
+        <div class="guide-table-wrap" tabindex="0" role="region" aria-label="Hedef sonuç puanı için gereken kesintisiz puan tablosu">
           <table class="guide-table guide-table-compact">
-            <caption class="sr-only">Hedef TUS Klinik puanı için kesintisiz ve %5 kesintili yaklaşık toplam net karşılaştırması</caption>
+            <caption class="sr-only">Hedef TUS Klinik puanı için kesintisiz ve %5 kesintili kesintisiz puan karşılaştırması</caption>
             <thead>
               <tr>
-                <th scope="col">Hedef K Puanı</th>
-                <th scope="col">Kesintisiz Net</th>
+                <th scope="col">Hedef Sonuç Puanı</th>
+                <th scope="col">Kesintisiz Puan</th>
                 <th scope="col">%5 Kesintiyle Gereken</th>
               </tr>
             </thead>
@@ -176,15 +176,15 @@ const scoreBenchmarks = [
               {scoreBenchmarks.map((row) => (
                 <tr>
                   <th scope="row">{row.target}</th>
-                  <td data-col="Kesintisiz Net">{row.noPenaltyNet}</td>
-                  <td data-col="%5 Kesintiyle Gereken">{row.penaltyRaw} ({row.penaltyNet})</td>
+                  <td data-col="Kesintisiz Puan">{row.noPenaltyNet}</td>
+                  <td data-col="%5 Kesintiyle Gereken">{row.penaltyRaw}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <a href="/puan-hesapla/" class="button-primary w-full">
-          TUS Puan &amp; Hedef Net Hesaplayıcıyı Aç
+          TUS Net ve Kesinti Hesaplayıcıyı Aç
         </a>
       </div>
     </div>

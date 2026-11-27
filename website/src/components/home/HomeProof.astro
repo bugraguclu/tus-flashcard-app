@@ -1,4 +1,5 @@
 ---
+import ReferenceProvenance from '../ReferenceProvenance.astro';
 import catalog from '../../data/generated/catalog.json';
 import ref from '../../data/generated/references-summary.json';
 import { num, pct, share } from '../../lib/format';
@@ -10,7 +11,7 @@ const konuYalniz = o.konuKapsami - o.destek;
 ---
 <section id="ekosistem" class="scroll-mt-24 bg-white border-b border-line" aria-labelledby="proof-heading">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-10 py-10 sm:py-14">
-    <h2 id="proof-heading" class="sr-only">TusAnkiM doğrulanmış rakamlarla</h2>
+    <h2 id="proof-heading" class="sr-only">TusAnkiM katalog ve ön değerlendirme sayılarıyla</h2>
 
     <dl class="kpi-grid">
       <div class="kpi">
@@ -64,7 +65,7 @@ const konuYalniz = o.konuKapsami - o.destek;
       <div class="kpi">
         <dt>2026/2 sınav öncesi kanıt</dt>
         <dd class="kpi-value">{pre.preExamEvet}/200</dd>
-        <dd class="kpi-note">Sınavdan 2 gün önceki sürüm <code>{pre.commit}</code> · güncel {pre.supportedCurrent}/200 · {pre.topicCoverage}/200 konu</dd>
+        <dd class="kpi-note">Sınavdan 2 gün önceki sürüm <code>{pre.commit}</code> · analizde {pre.supportedCurrent}/200 · {pre.topicCoverage}/200 konu</dd>
         <dd class="mt-auto pt-1">
           <div class="meter" role="img" aria-label={`Sınav öncesi sürümde 200 sorunun ${pre.preExamEvet} tanesine çözüm desteği`}>
             <span style={`width: ${share(pre.preExamEvet, 200)}`}></span>
@@ -72,6 +73,8 @@ const konuYalniz = o.konuKapsami - o.destek;
         </dd>
       </div>
     </dl>
+
+    <ReferenceProvenance />
 
     <p class="mt-4 text-xs text-inkMuted leading-relaxed max-w-3xl">
       Kaynak: son 6 TUS (2024/1–2026/2) ve <code>{ref.katalogCommit}</code> kataloğu. Sınıflandırma yapay zekâ destekli ön değerlendirmedir; bağımsız hekim editör kontrolü sürmektedir.
@@ -88,7 +91,7 @@ const konuYalniz = o.konuKapsami - o.destek;
       <p data-speakable class="mt-4 text-inkMuted leading-relaxed">
         TusAnkiM, TUS'a (Tıpta Uzmanlık Sınavı) hazırlanan hekim ve tıp öğrencileri için Türkçe aralıklı tekrar uygulamasıdır.
         {num(t.cards)} kartlık hazır BKA TUS paketini <span lang="en">FSRS-6</span> algoritmasıyla zamanlar; kartlar, tekrar geçmişi ve yedekler cihazda kalır.
-        Kart kalitesini son 6 TUS'un {num(o.soru)} sorusuyla açık veriyle ölçer.
+        Son 6 TUS için {num(o.soru)} soru-kart eşleşmesini ön değerlendirme olarak yayımlar.
       </p>
     </div>
     <dl class="product-facts min-w-0 grid sm:grid-cols-2 gap-x-8">
@@ -98,7 +101,7 @@ const konuYalniz = o.konuKapsami - o.destek;
       </div>
       <div class="py-4 border-t border-lineLight">
         <dt class="text-sm font-semibold text-ink">Nerede çalışır</dt>
-        <dd class="mt-1.5 text-sm text-ink leading-relaxed">iPhone için geliştiriliyor; bugün web tarayıcıda (Mac, Windows, iPad, Android) ücretsiz beta olarak çalışır, çevrimdışı da açılır.</dd>
+        <dd class="mt-1.5 text-sm text-ink leading-relaxed">iPhone için geliştiriliyor; bugün web tarayıcıda (Mac, Windows, iPad, Android) ücretsiz beta olarak denenebilir. Çevrimdışı erişim için önce çevrimiçi yükleme ve katalog kurulumu gerekir; tarayıcı önbelleği ve depolama kullanılabilir olmalıdır.</dd>
       </div>
       <div class="py-4 border-t border-lineLight">
         <dt class="text-sm font-semibold text-ink">İçerik</dt>

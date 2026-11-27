@@ -98,7 +98,7 @@ const xTicks = [1, 60, 120, 180];
           Sınava kaç gün var? Temponu ona göre seç.
         </h2>
         <p class="text-inkMuted mt-3 leading-relaxed">
-          Aşağıdaki sayılar tahmin değil: {num(catalog.totals.cards)} kartın tamamı için TusAnkiM’in gerçek
+          Aşağıdaki sayılar varsayılan parametrelerle üretilmiş simülasyon tahminleridir: {num(catalog.totals.cards)} kartın tamamı için TusAnkiM’in
           <span lang="en">FSRS-6</span> simülatöründen (%{retention} hedef hatırlama) gelir. Her profil hazırlığı iki faza böler:
           <strong>1. Faz (Yeni + Tekrar)</strong> ve sınav öncesi <strong>2. Faz (Yalnız Tekrar + Deneme Tamponu)</strong>.
         </p>
@@ -135,6 +135,8 @@ const xTicks = [1, 60, 120, 180];
         </li>
       ))}
     </ol>
+
+    <p class="text-sm text-inkMuted">Tüm süre ve hatırlama değerleri varsayılan parametrelerle simülasyon tahminidir; bireysel sonuç ölçümü değildir. 27.341 kart, projenin tarihsel karşılaştırma snapshot’ındaki hacimdir; güncel bir rakip ürünün hacmi veya üstünlük kanıtı değildir.</p>
 
     <!-- Horizon comparison table (synced directly with PLANNER_PRESETS / runPlanner) -->
     <div class="mt-12 space-y-4">
@@ -244,7 +246,7 @@ const xTicks = [1, 60, 120, 180];
         </svg>
         <p class="mt-2 text-sm text-inkMuted">
           Kaynak: TusAnkiM <span lang="en">FSRS-6</span> simülatörü (%{retention} hedef hatırlama).
-          Günlük sınırları <a href="/yardim/deste-secenekleri/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">deste seçenekleri rehberinde</a>,
+          Tekrar sınırlarını ve sınırsız yeni kart politikasını <a href="/yardim/deste-secenekleri/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">deste seçenekleri rehberinde</a>,
           kişisel eğrini <a href="/calisma-plani/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">Çalışma Planı aracında</a> görebilirsin.
         </p>
       </figure>

@@ -1,0 +1,884 @@
+{
+  "startedAt": "2026-11-27T11:47:31.966Z",
+  "finishedAt": "2026-11-27T11:48:16.921Z",
+  "scope": "22 expanded FAQ answers and matching schema, internal answer links/fragments, filter/clear, four About paragraphs and four pillars. Chromium/WebKit at three widths. Content transfer only; clinical/legal truth, email delivery and physical devices not certified.",
+  "scriptSha256": "04bfb14a6bfe4fc2dfb1db9225325c3b8fa445f81572310343126d77bc27be42",
+  "sourceSha256": {
+    "src/data/faqs.json": "f1b5c4b0fa370e32f29a67f10c7af0dc9bd7593cdfa06611534dfb5c2728750c",
+    "src/data/founder.json": "31334d557e2111bf645645a15c5e708b3ef2c7f3fb42c51df09b3a092e1727ff",
+    "dist/sss/index.html": "80fbf7f2afaa1215a316feae547151740219c85512553ffd54f656db4b675d78",
+    "dist/kurucu/index.html": "8052dfa3e86e6819ad9141a488ef440ee0009f13f99726f299762baad926ddee"
+  },
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "faqChecks": [
+        {
+          "question": "TusAnkiM ile TUS hazırlığında neler yapabilirim?",
+          "renderedAnswerSha256": "499c1adb1c048048395eacb5a39857e51a00fd21beb7e775915153e39e9b8bf0",
+          "schemaAnswerSha256": "499c1adb1c048048395eacb5a39857e51a00fd21beb7e775915153e39e9b8bf0",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartların kalitesini satın almadan nasıl görebilirim?",
+          "renderedAnswerSha256": "95f134a3f15c4b9981d1484a5bca179a763eca26c5bd3bc92c0bb7a4732e7bff",
+          "schemaAnswerSha256": "95f134a3f15c4b9981d1484a5bca179a763eca26c5bd3bc92c0bb7a4732e7bff",
+          "overflowPx": 0
+        },
+        {
+          "question": "İnternet olmadan çalışabilir miyim? Verilerim nerede tutulur?",
+          "renderedAnswerSha256": "0984a8dd3efa4ea46301245f09c473d26f3efec1c724e0e6442c0026ce6caa41",
+          "schemaAnswerSha256": "0984a8dd3efa4ea46301245f09c473d26f3efec1c724e0e6442c0026ce6caa41",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kurulum veya kart içeriğiyle ilgili destek nasıl alırım?",
+          "renderedAnswerSha256": "d27583cf62df0dd01d5d7d3dc76eae8a1fae4ab01aabd24251ef8aa210297d10",
+          "schemaAnswerSha256": "d27583cf62df0dd01d5d7d3dc76eae8a1fae4ab01aabd24251ef8aa210297d10",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlar son TUS sınavlarında kaç soruya çözüm desteği sağlıyor?",
+          "renderedAnswerSha256": "52637fc4987db7a0f6488479c059300af460fccaf71f214df07f36b76406185e",
+          "schemaAnswerSha256": "52637fc4987db7a0f6488479c059300af460fccaf71f214df07f36b76406185e",
+          "overflowPx": 0
+        },
+        {
+          "question": "2026/2 TUS için sınavdan önce kartlarda ne vardı?",
+          "renderedAnswerSha256": "7e1acce704687c4134eea43ab3288e355343779744b7a871b32bc49ff556baa4",
+          "schemaAnswerSha256": "7e1acce704687c4134eea43ab3288e355343779744b7a871b32bc49ff556baa4",
+          "overflowPx": 0
+        },
+        {
+          "question": "Referans kayıtlarında neleri inceleyebilirim?",
+          "renderedAnswerSha256": "82c0f0b7101b0ff5ab77451cd129bcbe90251576b9986c4d00d24e1e8daf9110",
+          "schemaAnswerSha256": "82c0f0b7101b0ff5ab77451cd129bcbe90251576b9986c4d00d24e1e8daf9110",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlar güncelleniyor mu? Kendi notlarım ne olur?",
+          "renderedAnswerSha256": "5a78ed7bd5ba300da7806774bb7f9359952c6e2b6020cbdc2f70fb4b3c0fba90",
+          "schemaAnswerSha256": "5a78ed7bd5ba300da7806774bb7f9359952c6e2b6020cbdc2f70fb4b3c0fba90",
+          "overflowPx": 0
+        },
+        {
+          "question": "Aralıklı tekrar günlük çalışmamı nasıl planlar?",
+          "renderedAnswerSha256": "e5bbd884fb2110475277e65454ccd778d972568e16cf8000e555755ab424152c",
+          "schemaAnswerSha256": "e5bbd884fb2110475277e65454ccd778d972568e16cf8000e555755ab424152c",
+          "overflowPx": 0
+        },
+        {
+          "question": "Hazır koleksiyonda kaç kart var?",
+          "renderedAnswerSha256": "e4cc9e63136437f03b89dddbbf60499a0bddadaa431f5cb9bbc48de9d473bd52",
+          "schemaAnswerSha256": "e4cc9e63136437f03b89dddbbf60499a0bddadaa431f5cb9bbc48de9d473bd52",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kronometre ve Çalışma Planlama ne işe yarar?",
+          "renderedAnswerSha256": "ea983f77be4d4fa9267be063a6b194f0ea50f70a093888ae3f34a393daccb2b1",
+          "schemaAnswerSha256": "ea983f77be4d4fa9267be063a6b194f0ea50f70a093888ae3f34a393daccb2b1",
+          "overflowPx": 0
+        },
+        {
+          "question": "Ücretsiz nasıl deneyebilirim?",
+          "renderedAnswerSha256": "130ad8c535569a4ed1f5adb037a1c18ea40e215887abd2a90a4471838c806503",
+          "schemaAnswerSha256": "130ad8c535569a4ed1f5adb037a1c18ea40e215887abd2a90a4471838c806503",
+          "overflowPx": 0
+        },
+        {
+          "question": "Lansmana özel ₺50/ay ve günde 200 ücretsiz kart başladı mı?",
+          "renderedAnswerSha256": "807557adefde90d62e4b8cbce3119c3b343b2fc56c968cd26cd02f0192d22f92",
+          "schemaAnswerSha256": "807557adefde90d62e4b8cbce3119c3b343b2fc56c968cd26cd02f0192d22f92",
+          "overflowPx": 0
+        },
+        {
+          "question": "Hangi cihazlarda çalışabilirim?",
+          "renderedAnswerSha256": "3101601a3ef90785ce64c8585126543186cfa3fa0c275b7654d053a8b5ba0520",
+          "schemaAnswerSha256": "3101601a3ef90785ce64c8585126543186cfa3fa0c275b7654d053a8b5ba0520",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kendi Anki destelerimi getirebilir miyim?",
+          "renderedAnswerSha256": "5163516a4ede3bace9654cac8013041dace9d2dfa4641f6e05704b43267f5b27",
+          "schemaAnswerSha256": "5163516a4ede3bace9654cac8013041dace9d2dfa4641f6e05704b43267f5b27",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartların arkasındaki ekibi ve hazırlama yaklaşımını nereden tanıyabilirim?",
+          "renderedAnswerSha256": "054607580841ea3f517cbb66b5bbf581de2cfffff2da103a05acc3a39e86b6bc",
+          "schemaAnswerSha256": "054607580841ea3f517cbb66b5bbf581de2cfffff2da103a05acc3a39e86b6bc",
+          "overflowPx": 0
+        },
+        {
+          "question": "Günde kaç kart çalışmalıyım?",
+          "renderedAnswerSha256": "eb2e0b242771a14bb659b4a17587abd4ffe5983473686843e810ec1bb384d72c",
+          "schemaAnswerSha256": "eb2e0b242771a14bb659b4a17587abd4ffe5983473686843e810ec1bb384d72c",
+          "overflowPx": 0
+        },
+        {
+          "question": "İlerlememi ve zorlandığım noktaları nasıl takip ederim?",
+          "renderedAnswerSha256": "24c629c25c4f80b6f10e6c53007b724024c4913c058dff5ad7051616abc4a8a0",
+          "schemaAnswerSha256": "24c629c25c4f80b6f10e6c53007b724024c4913c058dff5ad7051616abc4a8a0",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlara görsel ve kendi notlarımı ekleyebilir miyim?",
+          "renderedAnswerSha256": "562ce1dec8b00c190f073213478870639fb140215eb7d0dfaaeb9e1d5fac07e9",
+          "schemaAnswerSha256": "562ce1dec8b00c190f073213478870639fb140215eb7d0dfaaeb9e1d5fac07e9",
+          "overflowPx": 0
+        },
+        {
+          "question": "FSRS ile klasik SM-2 zamanlaması arasındaki fark ne?",
+          "renderedAnswerSha256": "4f61965de513ed566701fa407127b05e8bff303e9afc0f002a2c4bd41a49bd94",
+          "schemaAnswerSha256": "4f61965de513ed566701fa407127b05e8bff303e9afc0f002a2c4bd41a49bd94",
+          "overflowPx": 0
+        },
+        {
+          "question": "Tek seferlik satın alma mı, aylık abonelik mi?",
+          "renderedAnswerSha256": "581dbdad2731ec3b95557d02dfae5a268fcc16955ac0ddcb349c805e490e4a93",
+          "schemaAnswerSha256": "581dbdad2731ec3b95557d02dfae5a268fcc16955ac0ddcb349c805e490e4a93",
+          "overflowPx": 0
+        },
+        {
+          "question": "Fakülte topluluğu veya sosyal medya hesabı için iş birliği yapabilir miyiz?",
+          "renderedAnswerSha256": "830bca811e6f04a1154f8f035f08eca92ea825e726eb8b3529134eb1571fbc85",
+          "schemaAnswerSha256": "830bca811e6f04a1154f8f035f08eca92ea825e726eb8b3529134eb1571fbc85",
+          "overflowPx": 0
+        }
+      ],
+      "internalAnswerLinks": 15,
+      "brokenLinks": [],
+      "filterAndClearPassed": true,
+      "aboutParagraphs": 4,
+      "aboutPillars": 4,
+      "aboutOverflowPx": 0,
+      "pageErrors": []
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "faqChecks": [
+        {
+          "question": "TusAnkiM ile TUS hazırlığında neler yapabilirim?",
+          "renderedAnswerSha256": "499c1adb1c048048395eacb5a39857e51a00fd21beb7e775915153e39e9b8bf0",
+          "schemaAnswerSha256": "499c1adb1c048048395eacb5a39857e51a00fd21beb7e775915153e39e9b8bf0",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartların kalitesini satın almadan nasıl görebilirim?",
+          "renderedAnswerSha256": "95f134a3f15c4b9981d1484a5bca179a763eca26c5bd3bc92c0bb7a4732e7bff",
+          "schemaAnswerSha256": "95f134a3f15c4b9981d1484a5bca179a763eca26c5bd3bc92c0bb7a4732e7bff",
+          "overflowPx": 0
+        },
+        {
+          "question": "İnternet olmadan çalışabilir miyim? Verilerim nerede tutulur?",
+          "renderedAnswerSha256": "0984a8dd3efa4ea46301245f09c473d26f3efec1c724e0e6442c0026ce6caa41",
+          "schemaAnswerSha256": "0984a8dd3efa4ea46301245f09c473d26f3efec1c724e0e6442c0026ce6caa41",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kurulum veya kart içeriğiyle ilgili destek nasıl alırım?",
+          "renderedAnswerSha256": "d27583cf62df0dd01d5d7d3dc76eae8a1fae4ab01aabd24251ef8aa210297d10",
+          "schemaAnswerSha256": "d27583cf62df0dd01d5d7d3dc76eae8a1fae4ab01aabd24251ef8aa210297d10",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlar son TUS sınavlarında kaç soruya çözüm desteği sağlıyor?",
+          "renderedAnswerSha256": "52637fc4987db7a0f6488479c059300af460fccaf71f214df07f36b76406185e",
+          "schemaAnswerSha256": "52637fc4987db7a0f6488479c059300af460fccaf71f214df07f36b76406185e",
+          "overflowPx": 0
+        },
+        {
+          "question": "2026/2 TUS için sınavdan önce kartlarda ne vardı?",
+          "renderedAnswerSha256": "7e1acce704687c4134eea43ab3288e355343779744b7a871b32bc49ff556baa4",
+          "schemaAnswerSha256": "7e1acce704687c4134eea43ab3288e355343779744b7a871b32bc49ff556baa4",
+          "overflowPx": 0
+        },
+        {
+          "question": "Referans kayıtlarında neleri inceleyebilirim?",
+          "renderedAnswerSha256": "82c0f0b7101b0ff5ab77451cd129bcbe90251576b9986c4d00d24e1e8daf9110",
+          "schemaAnswerSha256": "82c0f0b7101b0ff5ab77451cd129bcbe90251576b9986c4d00d24e1e8daf9110",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlar güncelleniyor mu? Kendi notlarım ne olur?",
+          "renderedAnswerSha256": "5a78ed7bd5ba300da7806774bb7f9359952c6e2b6020cbdc2f70fb4b3c0fba90",
+          "schemaAnswerSha256": "5a78ed7bd5ba300da7806774bb7f9359952c6e2b6020cbdc2f70fb4b3c0fba90",
+          "overflowPx": 0
+        },
+        {
+          "question": "Aralıklı tekrar günlük çalışmamı nasıl planlar?",
+          "renderedAnswerSha256": "e5bbd884fb2110475277e65454ccd778d972568e16cf8000e555755ab424152c",
+          "schemaAnswerSha256": "e5bbd884fb2110475277e65454ccd778d972568e16cf8000e555755ab424152c",
+          "overflowPx": 0
+        },
+        {
+          "question": "Hazır koleksiyonda kaç kart var?",
+          "renderedAnswerSha256": "e4cc9e63136437f03b89dddbbf60499a0bddadaa431f5cb9bbc48de9d473bd52",
+          "schemaAnswerSha256": "e4cc9e63136437f03b89dddbbf60499a0bddadaa431f5cb9bbc48de9d473bd52",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kronometre ve Çalışma Planlama ne işe yarar?",
+          "renderedAnswerSha256": "ea983f77be4d4fa9267be063a6b194f0ea50f70a093888ae3f34a393daccb2b1",
+          "schemaAnswerSha256": "ea983f77be4d4fa9267be063a6b194f0ea50f70a093888ae3f34a393daccb2b1",
+          "overflowPx": 0
+        },
+        {
+          "question": "Ücretsiz nasıl deneyebilirim?",
+          "renderedAnswerSha256": "130ad8c535569a4ed1f5adb037a1c18ea40e215887abd2a90a4471838c806503",
+          "schemaAnswerSha256": "130ad8c535569a4ed1f5adb037a1c18ea40e215887abd2a90a4471838c806503",
+          "overflowPx": 0
+        },
+        {
+          "question": "Lansmana özel ₺50/ay ve günde 200 ücretsiz kart başladı mı?",
+          "renderedAnswerSha256": "807557adefde90d62e4b8cbce3119c3b343b2fc56c968cd26cd02f0192d22f92",
+          "schemaAnswerSha256": "807557adefde90d62e4b8cbce3119c3b343b2fc56c968cd26cd02f0192d22f92",
+          "overflowPx": 0
+        },
+        {
+          "question": "Hangi cihazlarda çalışabilirim?",
+          "renderedAnswerSha256": "3101601a3ef90785ce64c8585126543186cfa3fa0c275b7654d053a8b5ba0520",
+          "schemaAnswerSha256": "3101601a3ef90785ce64c8585126543186cfa3fa0c275b7654d053a8b5ba0520",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kendi Anki destelerimi getirebilir miyim?",
+          "renderedAnswerSha256": "5163516a4ede3bace9654cac8013041dace9d2dfa4641f6e05704b43267f5b27",
+          "schemaAnswerSha256": "5163516a4ede3bace9654cac8013041dace9d2dfa4641f6e05704b43267f5b27",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartların arkasındaki ekibi ve hazırlama yaklaşımını nereden tanıyabilirim?",
+          "renderedAnswerSha256": "054607580841ea3f517cbb66b5bbf581de2cfffff2da103a05acc3a39e86b6bc",
+          "schemaAnswerSha256": "054607580841ea3f517cbb66b5bbf581de2cfffff2da103a05acc3a39e86b6bc",
+          "overflowPx": 0
+        },
+        {
+          "question": "Günde kaç kart çalışmalıyım?",
+          "renderedAnswerSha256": "eb2e0b242771a14bb659b4a17587abd4ffe5983473686843e810ec1bb384d72c",
+          "schemaAnswerSha256": "eb2e0b242771a14bb659b4a17587abd4ffe5983473686843e810ec1bb384d72c",
+          "overflowPx": 0
+        },
+        {
+          "question": "İlerlememi ve zorlandığım noktaları nasıl takip ederim?",
+          "renderedAnswerSha256": "24c629c25c4f80b6f10e6c53007b724024c4913c058dff5ad7051616abc4a8a0",
+          "schemaAnswerSha256": "24c629c25c4f80b6f10e6c53007b724024c4913c058dff5ad7051616abc4a8a0",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlara görsel ve kendi notlarımı ekleyebilir miyim?",
+          "renderedAnswerSha256": "562ce1dec8b00c190f073213478870639fb140215eb7d0dfaaeb9e1d5fac07e9",
+          "schemaAnswerSha256": "562ce1dec8b00c190f073213478870639fb140215eb7d0dfaaeb9e1d5fac07e9",
+          "overflowPx": 0
+        },
+        {
+          "question": "FSRS ile klasik SM-2 zamanlaması arasındaki fark ne?",
+          "renderedAnswerSha256": "4f61965de513ed566701fa407127b05e8bff303e9afc0f002a2c4bd41a49bd94",
+          "schemaAnswerSha256": "4f61965de513ed566701fa407127b05e8bff303e9afc0f002a2c4bd41a49bd94",
+          "overflowPx": 0
+        },
+        {
+          "question": "Tek seferlik satın alma mı, aylık abonelik mi?",
+          "renderedAnswerSha256": "581dbdad2731ec3b95557d02dfae5a268fcc16955ac0ddcb349c805e490e4a93",
+          "schemaAnswerSha256": "581dbdad2731ec3b95557d02dfae5a268fcc16955ac0ddcb349c805e490e4a93",
+          "overflowPx": 0
+        },
+        {
+          "question": "Fakülte topluluğu veya sosyal medya hesabı için iş birliği yapabilir miyiz?",
+          "renderedAnswerSha256": "830bca811e6f04a1154f8f035f08eca92ea825e726eb8b3529134eb1571fbc85",
+          "schemaAnswerSha256": "830bca811e6f04a1154f8f035f08eca92ea825e726eb8b3529134eb1571fbc85",
+          "overflowPx": 0
+        }
+      ],
+      "internalAnswerLinks": 15,
+      "brokenLinks": [],
+      "filterAndClearPassed": true,
+      "aboutParagraphs": 4,
+      "aboutPillars": 4,
+      "aboutOverflowPx": 0,
+      "pageErrors": []
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "faqChecks": [
+        {
+          "question": "TusAnkiM ile TUS hazırlığında neler yapabilirim?",
+          "renderedAnswerSha256": "499c1adb1c048048395eacb5a39857e51a00fd21beb7e775915153e39e9b8bf0",
+          "schemaAnswerSha256": "499c1adb1c048048395eacb5a39857e51a00fd21beb7e775915153e39e9b8bf0",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartların kalitesini satın almadan nasıl görebilirim?",
+          "renderedAnswerSha256": "95f134a3f15c4b9981d1484a5bca179a763eca26c5bd3bc92c0bb7a4732e7bff",
+          "schemaAnswerSha256": "95f134a3f15c4b9981d1484a5bca179a763eca26c5bd3bc92c0bb7a4732e7bff",
+          "overflowPx": 0
+        },
+        {
+          "question": "İnternet olmadan çalışabilir miyim? Verilerim nerede tutulur?",
+          "renderedAnswerSha256": "0984a8dd3efa4ea46301245f09c473d26f3efec1c724e0e6442c0026ce6caa41",
+          "schemaAnswerSha256": "0984a8dd3efa4ea46301245f09c473d26f3efec1c724e0e6442c0026ce6caa41",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kurulum veya kart içeriğiyle ilgili destek nasıl alırım?",
+          "renderedAnswerSha256": "d27583cf62df0dd01d5d7d3dc76eae8a1fae4ab01aabd24251ef8aa210297d10",
+          "schemaAnswerSha256": "d27583cf62df0dd01d5d7d3dc76eae8a1fae4ab01aabd24251ef8aa210297d10",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlar son TUS sınavlarında kaç soruya çözüm desteği sağlıyor?",
+          "renderedAnswerSha256": "52637fc4987db7a0f6488479c059300af460fccaf71f214df07f36b76406185e",
+          "schemaAnswerSha256": "52637fc4987db7a0f6488479c059300af460fccaf71f214df07f36b76406185e",
+          "overflowPx": 0
+        },
+        {
+          "question": "2026/2 TUS için sınavdan önce kartlarda ne vardı?",
+          "renderedAnswerSha256": "7e1acce704687c4134eea43ab3288e355343779744b7a871b32bc49ff556baa4",
+          "schemaAnswerSha256": "7e1acce704687c4134eea43ab3288e355343779744b7a871b32bc49ff556baa4",
+          "overflowPx": 0
+        },
+        {
+          "question": "Referans kayıtlarında neleri inceleyebilirim?",
+          "renderedAnswerSha256": "82c0f0b7101b0ff5ab77451cd129bcbe90251576b9986c4d00d24e1e8daf9110",
+          "schemaAnswerSha256": "82c0f0b7101b0ff5ab77451cd129bcbe90251576b9986c4d00d24e1e8daf9110",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlar güncelleniyor mu? Kendi notlarım ne olur?",
+          "renderedAnswerSha256": "5a78ed7bd5ba300da7806774bb7f9359952c6e2b6020cbdc2f70fb4b3c0fba90",
+          "schemaAnswerSha256": "5a78ed7bd5ba300da7806774bb7f9359952c6e2b6020cbdc2f70fb4b3c0fba90",
+          "overflowPx": 0
+        },
+        {
+          "question": "Aralıklı tekrar günlük çalışmamı nasıl planlar?",
+          "renderedAnswerSha256": "e5bbd884fb2110475277e65454ccd778d972568e16cf8000e555755ab424152c",
+          "schemaAnswerSha256": "e5bbd884fb2110475277e65454ccd778d972568e16cf8000e555755ab424152c",
+          "overflowPx": 0
+        },
+        {
+          "question": "Hazır koleksiyonda kaç kart var?",
+          "renderedAnswerSha256": "e4cc9e63136437f03b89dddbbf60499a0bddadaa431f5cb9bbc48de9d473bd52",
+          "schemaAnswerSha256": "e4cc9e63136437f03b89dddbbf60499a0bddadaa431f5cb9bbc48de9d473bd52",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kronometre ve Çalışma Planlama ne işe yarar?",
+          "renderedAnswerSha256": "ea983f77be4d4fa9267be063a6b194f0ea50f70a093888ae3f34a393daccb2b1",
+          "schemaAnswerSha256": "ea983f77be4d4fa9267be063a6b194f0ea50f70a093888ae3f34a393daccb2b1",
+          "overflowPx": 0
+        },
+        {
+          "question": "Ücretsiz nasıl deneyebilirim?",
+          "renderedAnswerSha256": "130ad8c535569a4ed1f5adb037a1c18ea40e215887abd2a90a4471838c806503",
+          "schemaAnswerSha256": "130ad8c535569a4ed1f5adb037a1c18ea40e215887abd2a90a4471838c806503",
+          "overflowPx": 0
+        },
+        {
+          "question": "Lansmana özel ₺50/ay ve günde 200 ücretsiz kart başladı mı?",
+          "renderedAnswerSha256": "807557adefde90d62e4b8cbce3119c3b343b2fc56c968cd26cd02f0192d22f92",
+          "schemaAnswerSha256": "807557adefde90d62e4b8cbce3119c3b343b2fc56c968cd26cd02f0192d22f92",
+          "overflowPx": 0
+        },
+        {
+          "question": "Hangi cihazlarda çalışabilirim?",
+          "renderedAnswerSha256": "3101601a3ef90785ce64c8585126543186cfa3fa0c275b7654d053a8b5ba0520",
+          "schemaAnswerSha256": "3101601a3ef90785ce64c8585126543186cfa3fa0c275b7654d053a8b5ba0520",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kendi Anki destelerimi getirebilir miyim?",
+          "renderedAnswerSha256": "5163516a4ede3bace9654cac8013041dace9d2dfa4641f6e05704b43267f5b27",
+          "schemaAnswerSha256": "5163516a4ede3bace9654cac8013041dace9d2dfa4641f6e05704b43267f5b27",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartların arkasındaki ekibi ve hazırlama yaklaşımını nereden tanıyabilirim?",
+          "renderedAnswerSha256": "054607580841ea3f517cbb66b5bbf581de2cfffff2da103a05acc3a39e86b6bc",
+          "schemaAnswerSha256": "054607580841ea3f517cbb66b5bbf581de2cfffff2da103a05acc3a39e86b6bc",
+          "overflowPx": 0
+        },
+        {
+          "question": "Günde kaç kart çalışmalıyım?",
+          "renderedAnswerSha256": "eb2e0b242771a14bb659b4a17587abd4ffe5983473686843e810ec1bb384d72c",
+          "schemaAnswerSha256": "eb2e0b242771a14bb659b4a17587abd4ffe5983473686843e810ec1bb384d72c",
+          "overflowPx": 0
+        },
+        {
+          "question": "İlerlememi ve zorlandığım noktaları nasıl takip ederim?",
+          "renderedAnswerSha256": "24c629c25c4f80b6f10e6c53007b724024c4913c058dff5ad7051616abc4a8a0",
+          "schemaAnswerSha256": "24c629c25c4f80b6f10e6c53007b724024c4913c058dff5ad7051616abc4a8a0",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlara görsel ve kendi notlarımı ekleyebilir miyim?",
+          "renderedAnswerSha256": "562ce1dec8b00c190f073213478870639fb140215eb7d0dfaaeb9e1d5fac07e9",
+          "schemaAnswerSha256": "562ce1dec8b00c190f073213478870639fb140215eb7d0dfaaeb9e1d5fac07e9",
+          "overflowPx": 0
+        },
+        {
+          "question": "FSRS ile klasik SM-2 zamanlaması arasındaki fark ne?",
+          "renderedAnswerSha256": "4f61965de513ed566701fa407127b05e8bff303e9afc0f002a2c4bd41a49bd94",
+          "schemaAnswerSha256": "4f61965de513ed566701fa407127b05e8bff303e9afc0f002a2c4bd41a49bd94",
+          "overflowPx": 0
+        },
+        {
+          "question": "Tek seferlik satın alma mı, aylık abonelik mi?",
+          "renderedAnswerSha256": "581dbdad2731ec3b95557d02dfae5a268fcc16955ac0ddcb349c805e490e4a93",
+          "schemaAnswerSha256": "581dbdad2731ec3b95557d02dfae5a268fcc16955ac0ddcb349c805e490e4a93",
+          "overflowPx": 0
+        },
+        {
+          "question": "Fakülte topluluğu veya sosyal medya hesabı için iş birliği yapabilir miyiz?",
+          "renderedAnswerSha256": "830bca811e6f04a1154f8f035f08eca92ea825e726eb8b3529134eb1571fbc85",
+          "schemaAnswerSha256": "830bca811e6f04a1154f8f035f08eca92ea825e726eb8b3529134eb1571fbc85",
+          "overflowPx": 0
+        }
+      ],
+      "internalAnswerLinks": 15,
+      "brokenLinks": [],
+      "filterAndClearPassed": true,
+      "aboutParagraphs": 4,
+      "aboutPillars": 4,
+      "aboutOverflowPx": 0,
+      "pageErrors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "faqChecks": [
+        {
+          "question": "TusAnkiM ile TUS hazırlığında neler yapabilirim?",
+          "renderedAnswerSha256": "499c1adb1c048048395eacb5a39857e51a00fd21beb7e775915153e39e9b8bf0",
+          "schemaAnswerSha256": "499c1adb1c048048395eacb5a39857e51a00fd21beb7e775915153e39e9b8bf0",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartların kalitesini satın almadan nasıl görebilirim?",
+          "renderedAnswerSha256": "95f134a3f15c4b9981d1484a5bca179a763eca26c5bd3bc92c0bb7a4732e7bff",
+          "schemaAnswerSha256": "95f134a3f15c4b9981d1484a5bca179a763eca26c5bd3bc92c0bb7a4732e7bff",
+          "overflowPx": 0
+        },
+        {
+          "question": "İnternet olmadan çalışabilir miyim? Verilerim nerede tutulur?",
+          "renderedAnswerSha256": "0984a8dd3efa4ea46301245f09c473d26f3efec1c724e0e6442c0026ce6caa41",
+          "schemaAnswerSha256": "0984a8dd3efa4ea46301245f09c473d26f3efec1c724e0e6442c0026ce6caa41",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kurulum veya kart içeriğiyle ilgili destek nasıl alırım?",
+          "renderedAnswerSha256": "d27583cf62df0dd01d5d7d3dc76eae8a1fae4ab01aabd24251ef8aa210297d10",
+          "schemaAnswerSha256": "d27583cf62df0dd01d5d7d3dc76eae8a1fae4ab01aabd24251ef8aa210297d10",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlar son TUS sınavlarında kaç soruya çözüm desteği sağlıyor?",
+          "renderedAnswerSha256": "52637fc4987db7a0f6488479c059300af460fccaf71f214df07f36b76406185e",
+          "schemaAnswerSha256": "52637fc4987db7a0f6488479c059300af460fccaf71f214df07f36b76406185e",
+          "overflowPx": 0
+        },
+        {
+          "question": "2026/2 TUS için sınavdan önce kartlarda ne vardı?",
+          "renderedAnswerSha256": "7e1acce704687c4134eea43ab3288e355343779744b7a871b32bc49ff556baa4",
+          "schemaAnswerSha256": "7e1acce704687c4134eea43ab3288e355343779744b7a871b32bc49ff556baa4",
+          "overflowPx": 0
+        },
+        {
+          "question": "Referans kayıtlarında neleri inceleyebilirim?",
+          "renderedAnswerSha256": "82c0f0b7101b0ff5ab77451cd129bcbe90251576b9986c4d00d24e1e8daf9110",
+          "schemaAnswerSha256": "82c0f0b7101b0ff5ab77451cd129bcbe90251576b9986c4d00d24e1e8daf9110",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlar güncelleniyor mu? Kendi notlarım ne olur?",
+          "renderedAnswerSha256": "5a78ed7bd5ba300da7806774bb7f9359952c6e2b6020cbdc2f70fb4b3c0fba90",
+          "schemaAnswerSha256": "5a78ed7bd5ba300da7806774bb7f9359952c6e2b6020cbdc2f70fb4b3c0fba90",
+          "overflowPx": 0
+        },
+        {
+          "question": "Aralıklı tekrar günlük çalışmamı nasıl planlar?",
+          "renderedAnswerSha256": "e5bbd884fb2110475277e65454ccd778d972568e16cf8000e555755ab424152c",
+          "schemaAnswerSha256": "e5bbd884fb2110475277e65454ccd778d972568e16cf8000e555755ab424152c",
+          "overflowPx": 0
+        },
+        {
+          "question": "Hazır koleksiyonda kaç kart var?",
+          "renderedAnswerSha256": "e4cc9e63136437f03b89dddbbf60499a0bddadaa431f5cb9bbc48de9d473bd52",
+          "schemaAnswerSha256": "e4cc9e63136437f03b89dddbbf60499a0bddadaa431f5cb9bbc48de9d473bd52",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kronometre ve Çalışma Planlama ne işe yarar?",
+          "renderedAnswerSha256": "ea983f77be4d4fa9267be063a6b194f0ea50f70a093888ae3f34a393daccb2b1",
+          "schemaAnswerSha256": "ea983f77be4d4fa9267be063a6b194f0ea50f70a093888ae3f34a393daccb2b1",
+          "overflowPx": 0
+        },
+        {
+          "question": "Ücretsiz nasıl deneyebilirim?",
+          "renderedAnswerSha256": "130ad8c535569a4ed1f5adb037a1c18ea40e215887abd2a90a4471838c806503",
+          "schemaAnswerSha256": "130ad8c535569a4ed1f5adb037a1c18ea40e215887abd2a90a4471838c806503",
+          "overflowPx": 0
+        },
+        {
+          "question": "Lansmana özel ₺50/ay ve günde 200 ücretsiz kart başladı mı?",
+          "renderedAnswerSha256": "807557adefde90d62e4b8cbce3119c3b343b2fc56c968cd26cd02f0192d22f92",
+          "schemaAnswerSha256": "807557adefde90d62e4b8cbce3119c3b343b2fc56c968cd26cd02f0192d22f92",
+          "overflowPx": 0
+        },
+        {
+          "question": "Hangi cihazlarda çalışabilirim?",
+          "renderedAnswerSha256": "3101601a3ef90785ce64c8585126543186cfa3fa0c275b7654d053a8b5ba0520",
+          "schemaAnswerSha256": "3101601a3ef90785ce64c8585126543186cfa3fa0c275b7654d053a8b5ba0520",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kendi Anki destelerimi getirebilir miyim?",
+          "renderedAnswerSha256": "5163516a4ede3bace9654cac8013041dace9d2dfa4641f6e05704b43267f5b27",
+          "schemaAnswerSha256": "5163516a4ede3bace9654cac8013041dace9d2dfa4641f6e05704b43267f5b27",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartların arkasındaki ekibi ve hazırlama yaklaşımını nereden tanıyabilirim?",
+          "renderedAnswerSha256": "054607580841ea3f517cbb66b5bbf581de2cfffff2da103a05acc3a39e86b6bc",
+          "schemaAnswerSha256": "054607580841ea3f517cbb66b5bbf581de2cfffff2da103a05acc3a39e86b6bc",
+          "overflowPx": 0
+        },
+        {
+          "question": "Günde kaç kart çalışmalıyım?",
+          "renderedAnswerSha256": "eb2e0b242771a14bb659b4a17587abd4ffe5983473686843e810ec1bb384d72c",
+          "schemaAnswerSha256": "eb2e0b242771a14bb659b4a17587abd4ffe5983473686843e810ec1bb384d72c",
+          "overflowPx": 0
+        },
+        {
+          "question": "İlerlememi ve zorlandığım noktaları nasıl takip ederim?",
+          "renderedAnswerSha256": "24c629c25c4f80b6f10e6c53007b724024c4913c058dff5ad7051616abc4a8a0",
+          "schemaAnswerSha256": "24c629c25c4f80b6f10e6c53007b724024c4913c058dff5ad7051616abc4a8a0",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlara görsel ve kendi notlarımı ekleyebilir miyim?",
+          "renderedAnswerSha256": "562ce1dec8b00c190f073213478870639fb140215eb7d0dfaaeb9e1d5fac07e9",
+          "schemaAnswerSha256": "562ce1dec8b00c190f073213478870639fb140215eb7d0dfaaeb9e1d5fac07e9",
+          "overflowPx": 0
+        },
+        {
+          "question": "FSRS ile klasik SM-2 zamanlaması arasındaki fark ne?",
+          "renderedAnswerSha256": "4f61965de513ed566701fa407127b05e8bff303e9afc0f002a2c4bd41a49bd94",
+          "schemaAnswerSha256": "4f61965de513ed566701fa407127b05e8bff303e9afc0f002a2c4bd41a49bd94",
+          "overflowPx": 0
+        },
+        {
+          "question": "Tek seferlik satın alma mı, aylık abonelik mi?",
+          "renderedAnswerSha256": "581dbdad2731ec3b95557d02dfae5a268fcc16955ac0ddcb349c805e490e4a93",
+          "schemaAnswerSha256": "581dbdad2731ec3b95557d02dfae5a268fcc16955ac0ddcb349c805e490e4a93",
+          "overflowPx": 0
+        },
+        {
+          "question": "Fakülte topluluğu veya sosyal medya hesabı için iş birliği yapabilir miyiz?",
+          "renderedAnswerSha256": "830bca811e6f04a1154f8f035f08eca92ea825e726eb8b3529134eb1571fbc85",
+          "schemaAnswerSha256": "830bca811e6f04a1154f8f035f08eca92ea825e726eb8b3529134eb1571fbc85",
+          "overflowPx": 0
+        }
+      ],
+      "internalAnswerLinks": 15,
+      "brokenLinks": [],
+      "filterAndClearPassed": true,
+      "aboutParagraphs": 4,
+      "aboutPillars": 4,
+      "aboutOverflowPx": 0,
+      "pageErrors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "faqChecks": [
+        {
+          "question": "TusAnkiM ile TUS hazırlığında neler yapabilirim?",
+          "renderedAnswerSha256": "499c1adb1c048048395eacb5a39857e51a00fd21beb7e775915153e39e9b8bf0",
+          "schemaAnswerSha256": "499c1adb1c048048395eacb5a39857e51a00fd21beb7e775915153e39e9b8bf0",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartların kalitesini satın almadan nasıl görebilirim?",
+          "renderedAnswerSha256": "95f134a3f15c4b9981d1484a5bca179a763eca26c5bd3bc92c0bb7a4732e7bff",
+          "schemaAnswerSha256": "95f134a3f15c4b9981d1484a5bca179a763eca26c5bd3bc92c0bb7a4732e7bff",
+          "overflowPx": 0
+        },
+        {
+          "question": "İnternet olmadan çalışabilir miyim? Verilerim nerede tutulur?",
+          "renderedAnswerSha256": "0984a8dd3efa4ea46301245f09c473d26f3efec1c724e0e6442c0026ce6caa41",
+          "schemaAnswerSha256": "0984a8dd3efa4ea46301245f09c473d26f3efec1c724e0e6442c0026ce6caa41",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kurulum veya kart içeriğiyle ilgili destek nasıl alırım?",
+          "renderedAnswerSha256": "d27583cf62df0dd01d5d7d3dc76eae8a1fae4ab01aabd24251ef8aa210297d10",
+          "schemaAnswerSha256": "d27583cf62df0dd01d5d7d3dc76eae8a1fae4ab01aabd24251ef8aa210297d10",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlar son TUS sınavlarında kaç soruya çözüm desteği sağlıyor?",
+          "renderedAnswerSha256": "52637fc4987db7a0f6488479c059300af460fccaf71f214df07f36b76406185e",
+          "schemaAnswerSha256": "52637fc4987db7a0f6488479c059300af460fccaf71f214df07f36b76406185e",
+          "overflowPx": 0
+        },
+        {
+          "question": "2026/2 TUS için sınavdan önce kartlarda ne vardı?",
+          "renderedAnswerSha256": "7e1acce704687c4134eea43ab3288e355343779744b7a871b32bc49ff556baa4",
+          "schemaAnswerSha256": "7e1acce704687c4134eea43ab3288e355343779744b7a871b32bc49ff556baa4",
+          "overflowPx": 0
+        },
+        {
+          "question": "Referans kayıtlarında neleri inceleyebilirim?",
+          "renderedAnswerSha256": "82c0f0b7101b0ff5ab77451cd129bcbe90251576b9986c4d00d24e1e8daf9110",
+          "schemaAnswerSha256": "82c0f0b7101b0ff5ab77451cd129bcbe90251576b9986c4d00d24e1e8daf9110",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlar güncelleniyor mu? Kendi notlarım ne olur?",
+          "renderedAnswerSha256": "5a78ed7bd5ba300da7806774bb7f9359952c6e2b6020cbdc2f70fb4b3c0fba90",
+          "schemaAnswerSha256": "5a78ed7bd5ba300da7806774bb7f9359952c6e2b6020cbdc2f70fb4b3c0fba90",
+          "overflowPx": 0
+        },
+        {
+          "question": "Aralıklı tekrar günlük çalışmamı nasıl planlar?",
+          "renderedAnswerSha256": "e5bbd884fb2110475277e65454ccd778d972568e16cf8000e555755ab424152c",
+          "schemaAnswerSha256": "e5bbd884fb2110475277e65454ccd778d972568e16cf8000e555755ab424152c",
+          "overflowPx": 0
+        },
+        {
+          "question": "Hazır koleksiyonda kaç kart var?",
+          "renderedAnswerSha256": "e4cc9e63136437f03b89dddbbf60499a0bddadaa431f5cb9bbc48de9d473bd52",
+          "schemaAnswerSha256": "e4cc9e63136437f03b89dddbbf60499a0bddadaa431f5cb9bbc48de9d473bd52",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kronometre ve Çalışma Planlama ne işe yarar?",
+          "renderedAnswerSha256": "ea983f77be4d4fa9267be063a6b194f0ea50f70a093888ae3f34a393daccb2b1",
+          "schemaAnswerSha256": "ea983f77be4d4fa9267be063a6b194f0ea50f70a093888ae3f34a393daccb2b1",
+          "overflowPx": 0
+        },
+        {
+          "question": "Ücretsiz nasıl deneyebilirim?",
+          "renderedAnswerSha256": "130ad8c535569a4ed1f5adb037a1c18ea40e215887abd2a90a4471838c806503",
+          "schemaAnswerSha256": "130ad8c535569a4ed1f5adb037a1c18ea40e215887abd2a90a4471838c806503",
+          "overflowPx": 0
+        },
+        {
+          "question": "Lansmana özel ₺50/ay ve günde 200 ücretsiz kart başladı mı?",
+          "renderedAnswerSha256": "807557adefde90d62e4b8cbce3119c3b343b2fc56c968cd26cd02f0192d22f92",
+          "schemaAnswerSha256": "807557adefde90d62e4b8cbce3119c3b343b2fc56c968cd26cd02f0192d22f92",
+          "overflowPx": 0
+        },
+        {
+          "question": "Hangi cihazlarda çalışabilirim?",
+          "renderedAnswerSha256": "3101601a3ef90785ce64c8585126543186cfa3fa0c275b7654d053a8b5ba0520",
+          "schemaAnswerSha256": "3101601a3ef90785ce64c8585126543186cfa3fa0c275b7654d053a8b5ba0520",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kendi Anki destelerimi getirebilir miyim?",
+          "renderedAnswerSha256": "5163516a4ede3bace9654cac8013041dace9d2dfa4641f6e05704b43267f5b27",
+          "schemaAnswerSha256": "5163516a4ede3bace9654cac8013041dace9d2dfa4641f6e05704b43267f5b27",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartların arkasındaki ekibi ve hazırlama yaklaşımını nereden tanıyabilirim?",
+          "renderedAnswerSha256": "054607580841ea3f517cbb66b5bbf581de2cfffff2da103a05acc3a39e86b6bc",
+          "schemaAnswerSha256": "054607580841ea3f517cbb66b5bbf581de2cfffff2da103a05acc3a39e86b6bc",
+          "overflowPx": 0
+        },
+        {
+          "question": "Günde kaç kart çalışmalıyım?",
+          "renderedAnswerSha256": "eb2e0b242771a14bb659b4a17587abd4ffe5983473686843e810ec1bb384d72c",
+          "schemaAnswerSha256": "eb2e0b242771a14bb659b4a17587abd4ffe5983473686843e810ec1bb384d72c",
+          "overflowPx": 0
+        },
+        {
+          "question": "İlerlememi ve zorlandığım noktaları nasıl takip ederim?",
+          "renderedAnswerSha256": "24c629c25c4f80b6f10e6c53007b724024c4913c058dff5ad7051616abc4a8a0",
+          "schemaAnswerSha256": "24c629c25c4f80b6f10e6c53007b724024c4913c058dff5ad7051616abc4a8a0",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlara görsel ve kendi notlarımı ekleyebilir miyim?",
+          "renderedAnswerSha256": "562ce1dec8b00c190f073213478870639fb140215eb7d0dfaaeb9e1d5fac07e9",
+          "schemaAnswerSha256": "562ce1dec8b00c190f073213478870639fb140215eb7d0dfaaeb9e1d5fac07e9",
+          "overflowPx": 0
+        },
+        {
+          "question": "FSRS ile klasik SM-2 zamanlaması arasındaki fark ne?",
+          "renderedAnswerSha256": "4f61965de513ed566701fa407127b05e8bff303e9afc0f002a2c4bd41a49bd94",
+          "schemaAnswerSha256": "4f61965de513ed566701fa407127b05e8bff303e9afc0f002a2c4bd41a49bd94",
+          "overflowPx": 0
+        },
+        {
+          "question": "Tek seferlik satın alma mı, aylık abonelik mi?",
+          "renderedAnswerSha256": "581dbdad2731ec3b95557d02dfae5a268fcc16955ac0ddcb349c805e490e4a93",
+          "schemaAnswerSha256": "581dbdad2731ec3b95557d02dfae5a268fcc16955ac0ddcb349c805e490e4a93",
+          "overflowPx": 0
+        },
+        {
+          "question": "Fakülte topluluğu veya sosyal medya hesabı için iş birliği yapabilir miyiz?",
+          "renderedAnswerSha256": "830bca811e6f04a1154f8f035f08eca92ea825e726eb8b3529134eb1571fbc85",
+          "schemaAnswerSha256": "830bca811e6f04a1154f8f035f08eca92ea825e726eb8b3529134eb1571fbc85",
+          "overflowPx": 0
+        }
+      ],
+      "internalAnswerLinks": 15,
+      "brokenLinks": [],
+      "filterAndClearPassed": true,
+      "aboutParagraphs": 4,
+      "aboutPillars": 4,
+      "aboutOverflowPx": 0,
+      "pageErrors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "faqChecks": [
+        {
+          "question": "TusAnkiM ile TUS hazırlığında neler yapabilirim?",
+          "renderedAnswerSha256": "499c1adb1c048048395eacb5a39857e51a00fd21beb7e775915153e39e9b8bf0",
+          "schemaAnswerSha256": "499c1adb1c048048395eacb5a39857e51a00fd21beb7e775915153e39e9b8bf0",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartların kalitesini satın almadan nasıl görebilirim?",
+          "renderedAnswerSha256": "95f134a3f15c4b9981d1484a5bca179a763eca26c5bd3bc92c0bb7a4732e7bff",
+          "schemaAnswerSha256": "95f134a3f15c4b9981d1484a5bca179a763eca26c5bd3bc92c0bb7a4732e7bff",
+          "overflowPx": 0
+        },
+        {
+          "question": "İnternet olmadan çalışabilir miyim? Verilerim nerede tutulur?",
+          "renderedAnswerSha256": "0984a8dd3efa4ea46301245f09c473d26f3efec1c724e0e6442c0026ce6caa41",
+          "schemaAnswerSha256": "0984a8dd3efa4ea46301245f09c473d26f3efec1c724e0e6442c0026ce6caa41",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kurulum veya kart içeriğiyle ilgili destek nasıl alırım?",
+          "renderedAnswerSha256": "d27583cf62df0dd01d5d7d3dc76eae8a1fae4ab01aabd24251ef8aa210297d10",
+          "schemaAnswerSha256": "d27583cf62df0dd01d5d7d3dc76eae8a1fae4ab01aabd24251ef8aa210297d10",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlar son TUS sınavlarında kaç soruya çözüm desteği sağlıyor?",
+          "renderedAnswerSha256": "52637fc4987db7a0f6488479c059300af460fccaf71f214df07f36b76406185e",
+          "schemaAnswerSha256": "52637fc4987db7a0f6488479c059300af460fccaf71f214df07f36b76406185e",
+          "overflowPx": 0
+        },
+        {
+          "question": "2026/2 TUS için sınavdan önce kartlarda ne vardı?",
+          "renderedAnswerSha256": "7e1acce704687c4134eea43ab3288e355343779744b7a871b32bc49ff556baa4",
+          "schemaAnswerSha256": "7e1acce704687c4134eea43ab3288e355343779744b7a871b32bc49ff556baa4",
+          "overflowPx": 0
+        },
+        {
+          "question": "Referans kayıtlarında neleri inceleyebilirim?",
+          "renderedAnswerSha256": "82c0f0b7101b0ff5ab77451cd129bcbe90251576b9986c4d00d24e1e8daf9110",
+          "schemaAnswerSha256": "82c0f0b7101b0ff5ab77451cd129bcbe90251576b9986c4d00d24e1e8daf9110",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlar güncelleniyor mu? Kendi notlarım ne olur?",
+          "renderedAnswerSha256": "5a78ed7bd5ba300da7806774bb7f9359952c6e2b6020cbdc2f70fb4b3c0fba90",
+          "schemaAnswerSha256": "5a78ed7bd5ba300da7806774bb7f9359952c6e2b6020cbdc2f70fb4b3c0fba90",
+          "overflowPx": 0
+        },
+        {
+          "question": "Aralıklı tekrar günlük çalışmamı nasıl planlar?",
+          "renderedAnswerSha256": "e5bbd884fb2110475277e65454ccd778d972568e16cf8000e555755ab424152c",
+          "schemaAnswerSha256": "e5bbd884fb2110475277e65454ccd778d972568e16cf8000e555755ab424152c",
+          "overflowPx": 0
+        },
+        {
+          "question": "Hazır koleksiyonda kaç kart var?",
+          "renderedAnswerSha256": "e4cc9e63136437f03b89dddbbf60499a0bddadaa431f5cb9bbc48de9d473bd52",
+          "schemaAnswerSha256": "e4cc9e63136437f03b89dddbbf60499a0bddadaa431f5cb9bbc48de9d473bd52",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kronometre ve Çalışma Planlama ne işe yarar?",
+          "renderedAnswerSha256": "ea983f77be4d4fa9267be063a6b194f0ea50f70a093888ae3f34a393daccb2b1",
+          "schemaAnswerSha256": "ea983f77be4d4fa9267be063a6b194f0ea50f70a093888ae3f34a393daccb2b1",
+          "overflowPx": 0
+        },
+        {
+          "question": "Ücretsiz nasıl deneyebilirim?",
+          "renderedAnswerSha256": "130ad8c535569a4ed1f5adb037a1c18ea40e215887abd2a90a4471838c806503",
+          "schemaAnswerSha256": "130ad8c535569a4ed1f5adb037a1c18ea40e215887abd2a90a4471838c806503",
+          "overflowPx": 0
+        },
+        {
+          "question": "Lansmana özel ₺50/ay ve günde 200 ücretsiz kart başladı mı?",
+          "renderedAnswerSha256": "807557adefde90d62e4b8cbce3119c3b343b2fc56c968cd26cd02f0192d22f92",
+          "schemaAnswerSha256": "807557adefde90d62e4b8cbce3119c3b343b2fc56c968cd26cd02f0192d22f92",
+          "overflowPx": 0
+        },
+        {
+          "question": "Hangi cihazlarda çalışabilirim?",
+          "renderedAnswerSha256": "3101601a3ef90785ce64c8585126543186cfa3fa0c275b7654d053a8b5ba0520",
+          "schemaAnswerSha256": "3101601a3ef90785ce64c8585126543186cfa3fa0c275b7654d053a8b5ba0520",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kendi Anki destelerimi getirebilir miyim?",
+          "renderedAnswerSha256": "5163516a4ede3bace9654cac8013041dace9d2dfa4641f6e05704b43267f5b27",
+          "schemaAnswerSha256": "5163516a4ede3bace9654cac8013041dace9d2dfa4641f6e05704b43267f5b27",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartların arkasındaki ekibi ve hazırlama yaklaşımını nereden tanıyabilirim?",
+          "renderedAnswerSha256": "054607580841ea3f517cbb66b5bbf581de2cfffff2da103a05acc3a39e86b6bc",
+          "schemaAnswerSha256": "054607580841ea3f517cbb66b5bbf581de2cfffff2da103a05acc3a39e86b6bc",
+          "overflowPx": 0
+        },
+        {
+          "question": "Günde kaç kart çalışmalıyım?",
+          "renderedAnswerSha256": "eb2e0b242771a14bb659b4a17587abd4ffe5983473686843e810ec1bb384d72c",
+          "schemaAnswerSha256": "eb2e0b242771a14bb659b4a17587abd4ffe5983473686843e810ec1bb384d72c",
+          "overflowPx": 0
+        },
+        {
+          "question": "İlerlememi ve zorlandığım noktaları nasıl takip ederim?",
+          "renderedAnswerSha256": "24c629c25c4f80b6f10e6c53007b724024c4913c058dff5ad7051616abc4a8a0",
+          "schemaAnswerSha256": "24c629c25c4f80b6f10e6c53007b724024c4913c058dff5ad7051616abc4a8a0",
+          "overflowPx": 0
+        },
+        {
+          "question": "Kartlara görsel ve kendi notlarımı ekleyebilir miyim?",
+          "renderedAnswerSha256": "562ce1dec8b00c190f073213478870639fb140215eb7d0dfaaeb9e1d5fac07e9",
+          "schemaAnswerSha256": "562ce1dec8b00c190f073213478870639fb140215eb7d0dfaaeb9e1d5fac07e9",
+          "overflowPx": 0
+        },
+        {
+          "question": "FSRS ile klasik SM-2 zamanlaması arasındaki fark ne?",
+          "renderedAnswerSha256": "4f61965de513ed566701fa407127b05e8bff303e9afc0f002a2c4bd41a49bd94",
+          "schemaAnswerSha256": "4f61965de513ed566701fa407127b05e8bff303e9afc0f002a2c4bd41a49bd94",
+          "overflowPx": 0
+        },
+        {
+          "question": "Tek seferlik satın alma mı, aylık abonelik mi?",
+          "renderedAnswerSha256": "581dbdad2731ec3b95557d02dfae5a268fcc16955ac0ddcb349c805e490e4a93",
+          "schemaAnswerSha256": "581dbdad2731ec3b95557d02dfae5a268fcc16955ac0ddcb349c805e490e4a93",
+          "overflowPx": 0
+        },
+        {
+          "question": "Fakülte topluluğu veya sosyal medya hesabı için iş birliği yapabilir miyiz?",
+          "renderedAnswerSha256": "830bca811e6f04a1154f8f035f08eca92ea825e726eb8b3529134eb1571fbc85",
+          "schemaAnswerSha256": "830bca811e6f04a1154f8f035f08eca92ea825e726eb8b3529134eb1571fbc85",
+          "overflowPx": 0
+        }
+      ],
+      "internalAnswerLinks": 15,
+      "brokenLinks": [],
+      "filterAndClearPassed": true,
+      "aboutParagraphs": 4,
+      "aboutPillars": 4,
+      "aboutOverflowPx": 0,
+      "pageErrors": []
+    }
+  ]
+}

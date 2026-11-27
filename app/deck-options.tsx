@@ -626,8 +626,8 @@ export default function DeckOptionsScreen() {
             }
             if (result.alreadyOptimal) {
                 alert(
-                    l('Parametreler zaten uygun', 'Parameters already optimal'),
-                    l('Mevcut parametreler bu geçmişi en iyi açıklıyor; değişiklik yapılmadı.', 'Your parameters are already optimal; nothing was changed.'),
+                    l('Parametreler değişmedi', 'Parameters unchanged'),
+                    l('Sonuç mevcut parametrelerle dört ondalıkta aynı; değişiklik yapılmadı.', 'The result matches the current parameters to four decimal places; nothing was changed.'),
                 );
                 return;
             }
@@ -1305,8 +1305,8 @@ export default function DeckOptionsScreen() {
                     <SwitchRow
                         title={l('FSRS zamanlayıcısını kullan', 'Use the FSRS scheduler')}
                         summary={l(
-                            'FSRS her kart için hafıza gücünü (stability) ve zorluğunu izler; aralıkları kolaylık çarpanı yerine bu iki sayıdan hesaplar. Anahtar tüm koleksiyon için geçerlidir; aşağıdaki değerler bu ayar grubuna aittir. FSRS’i açıp kaydettiğinizde kartların hafıza durumu tekrar geçmişinden hesaplanır; kapatıp kaydederseniz silinir.',
-                            'FSRS tracks each card’s memory strength and difficulty, and derives intervals from those instead of an ease multiplier. The switch is collection-wide; the values below belong to this preset. When you switch FSRS on and save, the cards’ memory states are calculated from the review history; switching it off and saving removes them.',
+                            'FSRS, kartın kararlılığını ve zorluğunu modeller. Anahtar tüm koleksiyon için geçerlidir; hedef ve parametreler ayar grubuna aittir. Açıp kaydetmek uygun kartların hafıza durumunu geçmişten hesaplar; kapatıp kaydetmek FSRS hafıza durumlarını siler.',
+                            'FSRS models card stability and difficulty. The switch is collection-wide; target and parameters belong to the preset. Switching on and saving computes eligible cards’ memory states from history; switching off and saving clears FSRS memory states.',
                         )}
                         value={form.fsrsEnabled}
                         onValueChange={(value) => {

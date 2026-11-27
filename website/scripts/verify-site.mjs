@@ -217,7 +217,8 @@ check(!/Cloze-AnKingMaster|<img|<script|"reaId"/i.test(refRaw), 'dist/data/refer
 
 // 8. Round 2 regression checks (ARIA, TUS regulation accuracy, contrast, keyboard, tap targets)
 const indexHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
-check(indexHtml.includes('for="demo-subject"') && indexHtml.includes('id="demo-subject"'), 'index.html: demo subject picker needs an associated label');
+check(indexHtml.includes('data-demo-scope') && indexHtml.includes('aria-label="Deste seç"'), 'index.html: demo deck picker needs an accessible trigger');
+for (const tool of ['cards', 'timer', 'add', 'stats', 'settings']) check(indexHtml.includes(`data-demo-tool="${tool}"`), `index.html: missing demo tool ${tool}`);
 // Home keeps the working demo and separates pre-exam/current reference evidence.
 check(indexHtml.includes('1.195') && indexHtml.includes('1.108'), 'index.html: missing reference totals');
 check(indexHtml.includes('76/200') && indexHtml.includes('82/200') && indexHtml.includes('a78ae1f'), 'index.html: missing pre-exam/current reference distinction');
@@ -311,9 +312,20 @@ check(puanHtml.includes('%5 Puan Kesintisi Kuralı'), 'puan-hesapla: missing %5 
 check(!puanHtml.includes('%2 Puan Kesintisi'), 'puan-hesapla: stale %2 Puan Kesintisi found');
 check(puanHtml.includes('id="puan-kesinti"'), 'puan-hesapla: missing interactive #puan-kesinti checkbox');
 check(puanHtml.includes('data-score-warn role="alert"'), 'puan-hesapla: validation warning must carry role="alert"');
-check(puanHtml.includes('Temel puanı: %70 Temel + %30 Klinik; Klinik puanı: %50 Temel + %50 Klinik'), 'puan-hesapla: missing accurate weight footnote');
+check(puanHtml.includes('Temel puanı: %60 Temel + %40 Klinik; Klinik puanı: %40 Temel + %60 Klinik'), 'puan-hesapla: missing accurate weight footnote');
+
+check(!puanHtml.includes('±1,5') && !puanHtml.includes('data-out-k-range'), 'puan-hesapla: unvalidated score interval returned');
+check(!guideVisible.includes('%70 Temel') && !guideVisible.includes('%50 Temel'), 'guide: obsolete standard-score weights returned');
+check(!puanHtml.includes('data-req-each'), 'puan-hesapla: unsupported target-net prediction returned');
 
 const refHtml = fs.readFileSync(path.join(DIST, 'referanslar/index.html'), 'utf8');
+const referenceSummary = JSON.parse(fs.readFileSync(path.join(WEBSITE_ROOT, 'src/data/generated/references-summary.json'), 'utf8'));
+if (catalogData.catalogShaShort !== referenceSummary.katalogShaShort) {
+  for (const [name, html] of [['home', indexHtml], ['guide', guideHtml], ['references', refHtml]]) {
+    check(html.includes('Dağıtılan paketin içerik özeti bu analizden farklıdır.'), `${name}: missing reference/catalog version boundary`);
+  }
+}
+
 check(refHtml.includes('for="ref-pre"'), 'referanslar: checkbox label must explicitly associate via for="ref-pre"');
 
 verifySearchOutput({ dist: DIST, htmlFiles, check });

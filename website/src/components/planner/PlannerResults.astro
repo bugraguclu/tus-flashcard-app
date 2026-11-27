@@ -65,7 +65,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
         <span class="text-sm font-semibold text-inkMuted">yeni</span>
       </dd>
       <dd class="text-sm text-inkMuted mt-1.5 leading-snug tabular-nums" data-kpi-finish>
-        İlk tur {initial.target.finishDay ?? initial.input.days}. günde biter
+        {initial.target.finishDay !== null ? `İlk tur ${initial.target.finishDay}. günde biter` : 'Bu sürede ilk tur bitmez'}
       </dd>
     </div>
     <div class="border-t border-line bg-white pt-4">
@@ -93,7 +93,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
       </dd>
     </div>
     <div class="border-t border-line bg-white pt-4">
-      <dt class="text-sm font-semibold text-inkMuted">Sınav günü hafızada</dt>
+      <dt class="text-sm font-semibold text-inkMuted">Modelde son gün hatırlanan</dt>
       <dd class="mt-1 flex flex-wrap items-baseline gap-1">
         <span class="display text-2xl sm:text-[1.75rem] text-teal tabular-nums leading-none" data-kpi-pct>
           {formatTrPct(initial.target.memorizedPct)}
@@ -255,7 +255,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
     </svg>
 
     <p data-chart-smooth-note hidden class="text-sm text-inkMuted -mt-1">
-      Not: Mola günlü planlarda eğri 7 günlük hareketli ortalamayı, gün inceleyici ise o günün gerçek yükünü gösterir.
+      Not: Mola günlü planlarda eğri 7 günlük hareketli ortalamayı, gün inceleyici ise o günün simülasyon yükünü gösterir.
     </p>
 
     <!-- Day Inspector & Keyboard Scrubber -->
@@ -416,7 +416,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
           </table>
         </div>
         <p class="text-sm text-inkMuted leading-relaxed">
-          Çözüm desteği yüzdeleri son 6 TUS’un (2024/1–2026/2) 11 ÖSYM branşındaki doğrudan + dolaylı kart oranlarıdır;
+          Çözüm desteği yüzdeleri son 6 TUS’un (2024/1–2026/2) 11 çalışma alanındaki doğrudan + dolaylı kart oranlarıdır;
           Deneme ve Soru karma pekiştirme destesidir.
         </p>
       </div>

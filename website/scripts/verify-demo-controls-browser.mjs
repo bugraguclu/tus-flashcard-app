@@ -1,0 +1,145 @@
+// User journeys through the built browser sandbox; no app collection is opened or written.
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+const playwright = await import(process.env.PLAYWRIGHT_MODULE_PATH ? pathToFileURL(process.env.PLAYWRIGHT_MODULE_PATH).href : 'playwright');
+const origin = process.env.DEMO_ORIGIN ?? 'http://127.0.0.1:4321';
+const output = process.env.DEMO_OUTPUT_DIR ?? path.resolve(fileURLToPath(new URL('../../output/demo-controls-2026-11-27/', import.meta.url)));
+await fs.mkdir(output, { recursive: true });
+const results = [];
+for (const engine of ['chromium', 'webkit']) {
+  const browser = await playwright[engine].launch({ headless: true });
+  try {
+    for (const width of [320, 390, 1440]) {
+      for (const mode of ['home', 'tablet']) {
+        console.log(`${engine} ${width}px ${mode}`);
+        const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
+        const errors = []; page.on('pageerror', (error) => errors.push(error.message));
+        await page.goto(origin + (mode === 'home' ? '/' : '/kart-denemesi/'));
+        const root = page.locator(mode === 'home' ? '[data-live-demo]' : '[data-demo-simulator]');
+        await root.locator('[data-demo-tool=cards]:not(:disabled)').waitFor();
+        assert.equal(await page.evaluate(() => scrollY), 0, 'Boot scrolled the page');
+        if (mode === 'tablet') await root.locator('[data-demo-study=tus-deneme]').click();
+        if (engine === 'chromium' && [390, 1440].includes(width)) await root.screenshot({ path: path.join(output, `${mode}-initial-${width}.png`) });
+        const card = root.locator(mode === 'home' ? '[data-demo-body]' : '[data-demo-card-body]');
+        await root.locator('[data-demo-reveal]').click();
+        const answer = await card.textContent();
+        await root.locator('[data-demo-scope]').click();
+        const dialog = root.locator('[data-demo-dialog]');
+        assert.equal(await dialog.locator('h2').textContent(), 'Deste seç');
+        const screenBox = await root.locator('.demo-viewport').boundingBox();
+        const dialogBox = await dialog.boundingBox();
+        assert(dialogBox.x >= screenBox.x && dialogBox.y >= screenBox.y && dialogBox.x + dialogBox.width <= screenBox.x + screenBox.width + 1 && dialogBox.y + dialogBox.height <= screenBox.y + screenBox.height + 1, 'Tool escaped the tablet screen');
+        const dialogHeader = await dialog.locator('.demo-dialog-header').boundingBox();
+        await dialog.locator('.demo-dialog-body').evaluate((node) => { node.scrollTop = node.scrollHeight; });
+        assert.equal((await dialog.locator('.demo-dialog-header').boundingBox()).y, dialogHeader.y, 'Tool header scrolled with content');
+        await dialog.locator('.demo-dialog-body').evaluate((node) => { node.scrollTop = 0; });
+        await dialog.getByRole('searchbox', { name: 'Deste ara' }).fill('ZZZ-bulunmayan');
+        assert(await dialog.getByText('Eşleşen deste bulunamadı.').isVisible());
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({ state: 'hidden' });
+        assert.equal(await card.textContent(), answer, 'Dismiss lost revealed card');
+        await page.waitForFunction(() => document.querySelector('[data-demo-scope]') === document.activeElement, undefined, { timeout: 3000 });
+        await root.locator('[data-demo-scope]').click();
+        await dialog.getByRole('searchbox', { name: 'Deste ara' }).fill('Farmakoloji');
+        await dialog.locator('.demo-picker-option').first().click();
+        await dialog.waitFor({ state: 'hidden' });
+        assert((await root.locator('[data-demo-deck-title]').textContent()).includes('Farmakoloji'));
+        await root.locator('[data-demo-reveal]').click();
+        await root.locator('[data-demo-grade=good]').click();
+        await root.locator('[data-demo-tool=stats]').click();
+        assert.equal(await dialog.locator('.demo-stats-summary strong').textContent(), '1');
+        assert.equal(await dialog.locator('[data-grade=good] strong').textContent(), '1');
+        await page.keyboard.press('Escape'); await dialog.waitFor({ state: 'hidden' });
+        await root.locator(mode === 'home' ? '[data-home-undo]' : '[data-demo-undo]').click();
+        await root.locator('[data-demo-tool=stats]').click();
+        assert.equal(await dialog.locator('.demo-stats-summary strong').textContent(), '0');
+        await page.keyboard.press('Escape'); await dialog.waitFor({ state: 'hidden' });
+        await root.locator('[data-demo-reveal]').click();
+        await root.locator('[data-demo-grade=again]').click();
+        if (mode === 'home') assert.equal(await root.locator('[data-demo-learn-count]').textContent(), '1');
+        await root.locator(mode === 'home' ? '[data-home-undo]' : '[data-demo-undo]').click();
+        if (mode === 'home') assert.equal(await root.locator('[data-demo-learn-count]').textContent(), '0');
+        await root.locator('[data-demo-tool=timer]').click();
+        await dialog.getByRole('button', { name: 'Başlat', exact: true }).click();
+        await page.keyboard.press('Escape'); await dialog.waitFor({ state: 'hidden' });
+        // Other work while the stopwatch keeps running.
+        await root.locator('[data-demo-scope]').click();
+        await dialog.getByRole('button', { name: 'Yeni deste', exact: true }).click();
+        await dialog.getByLabel('Deste adı').fill('Deneme notlarım');
+        await dialog.getByRole('button', { name: 'Deste oluştur', exact: true }).click();
+        await dialog.getByLabel('Ön yüz').fill('Kendi sorum <b>metin olarak</b>');
+        await dialog.getByLabel('Arka yüz').fill('Kendi cevabım');
+        await dialog.getByRole('button', { name: 'Kaydet ve dene' }).click();
+        await dialog.waitFor({ state: 'hidden' });
+        assert((await card.textContent()).includes('<b>metin olarak</b>'), 'Typed content became HTML');
+        assert.equal(await card.locator('b').count(), 0);
+        assert(!(await card.textContent()).includes('Kendi cevabım'), 'Answer leaked before reveal');
+        await root.locator('[data-demo-reveal]').click();
+        assert((await card.textContent()).includes('Kendi cevabım'));
+        await root.locator('[data-demo-tool=cards]').click();
+        await dialog.getByRole('searchbox', { name: 'Kartlarda ara' }).fill('Kendi sorum');
+        assert.equal(await dialog.locator('.demo-card-option').count(), 1);
+        await dialog.locator('.demo-card-option').click(); await dialog.waitFor({ state: 'hidden' });
+        assert(!(await card.textContent()).includes('Kendi cevabım'), 'Card browser did not return to front');
+        await root.locator('[data-demo-tool=settings]').click();
+        await dialog.getByRole('slider', { name: 'Kart yazı boyutu' }).fill('140');
+        await dialog.getByLabel('Cevap açılınca ek bilgiyi göster').uncheck();
+        await page.keyboard.press('Escape'); await dialog.waitFor({ state: 'hidden' });
+        assert.equal(await root.evaluate((node) => node.style.getPropertyValue('--demo-card-scale')), '1.4');
+        await root.locator('[data-demo-reveal]').click();
+        assert((await card.textContent()).includes('Kendi cevabım'), 'Extra preference hid personal answer');
+        await root.locator('[data-demo-tool=timer]').click();
+        assert(await dialog.getByRole('button', { name: 'Duraklat', exact: true }).isVisible(), 'Timer stopped across windows');
+        await page.waitForFunction(() => document.querySelector('.demo-dialog[open] .demo-timer')?.textContent !== '00:00:00', undefined, { timeout: 5000 });
+        assert.notEqual(await dialog.locator('.demo-timer').textContent(), '00:00:00', 'Timer did not advance');
+        await dialog.getByRole('button', { name: 'Duraklat', exact: true }).click();
+        const paused = await dialog.locator('.demo-timer').textContent();
+        assert(await dialog.getByRole('button', { name: 'Devam et', exact: true }).isVisible());
+        await dialog.getByRole('button', { name: 'Sıfırla', exact: true }).click();
+        assert.equal(await dialog.locator('.demo-timer').textContent(), '00:00:00');
+        await page.keyboard.press('Escape'); await dialog.waitFor({ state: 'hidden' });
+        await root.locator('[data-demo-tool=add]').click();
+        await dialog.getByLabel('Ön yüz').fill('İkinci sorum\n' + 'Uzun kart metni; içerik tabletin içinde kayar.\n'.repeat(30)); await dialog.getByLabel('Arka yüz').fill('İkinci cevabım');
+        await dialog.getByRole('button', { name: 'Kaydet ve dene' }).click(); await dialog.waitFor({ state: 'hidden' });
+        assert((await card.textContent()).includes('İkinci sorum'));
+        const scroller = root.locator(mode === 'home' ? '[data-demo-scroll]' : '[data-demo-screen=study] > .overflow-y-auto');
+        const dockBefore = await root.locator('.demo-dock').boundingBox();
+        const scopeBefore = await root.locator('[data-demo-scope]').boundingBox();
+        const pageScrollBefore = await page.evaluate(() => scrollY);
+        const scrolled = await scroller.evaluate((node) => { node.scrollTop = node.scrollHeight; return node.scrollTop; });
+        assert(scrolled > 100, 'Long card did not scroll inside the tablet');
+        const dockAfter = await root.locator('.demo-dock').boundingBox();
+        assert.equal(dockAfter.y, dockBefore.y, 'Dock moved while card scrolled');
+        assert.equal((await root.locator('[data-demo-scope]').boundingBox()).y, scopeBefore.y, 'Toolbar moved while card scrolled');
+        assert.equal(await page.evaluate(() => scrollY), pageScrollBefore, 'Card scroll moved the page');
+        await scroller.hover();
+        await page.mouse.wheel(0, 600);
+        await page.waitForTimeout(200);
+        assert.equal(await page.evaluate(() => scrollY), pageScrollBefore, 'Wheel at card end escaped into the page');
+        assert.equal((await root.locator('.demo-dock').boundingBox()).y, dockBefore.y, 'Wheel moved the dock');
+        await scroller.evaluate((node) => { node.scrollTop = 0; });
+        const targets = await root.locator('.demo-dock-item').evaluateAll((nodes) => nodes.map((node) => ({ width: node.getBoundingClientRect().width, height: node.getBoundingClientRect().height })));
+        assert(targets.every((target) => target.width >= 43.9 && target.height >= 44), `Small dock target: ${JSON.stringify(targets)}`);
+        const overflow = await page.evaluate(() => Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) - innerWidth);
+        assert(overflow <= 1, `${overflow}px page overflow`);
+        if (engine === 'chromium' && [390, 1440].includes(width)) {
+          await root.screenshot({ path: path.join(output, `${mode}-${width}.png`) });
+          await root.locator('[data-demo-scope]').click();
+          await dialog.screenshot({ path: path.join(output, `${mode}-picker-${width}.png`) });
+        }
+        assert.deepEqual(errors, []);
+        // Reload proves this sandbox doesn't persist personal data.
+        await page.reload(); await root.locator('[data-demo-tool=cards]:not(:disabled)').waitFor();
+        await root.locator('[data-demo-tool=cards]').click();
+        await dialog.getByRole('searchbox', { name: 'Kartlarda ara' }).fill('İkinci sorum');
+        assert.equal(await dialog.locator('.demo-card-option').count(), 0);
+        results.push({ engine, width, mode, paused, overflow, dockTargets: targets, pageErrors: errors });
+        await page.close();
+      }
+    }
+  } finally { await browser.close(); }
+}
+await fs.writeFile(path.join(output, 'verification.json'), JSON.stringify({ scope: 'Built website sandbox only. No physical iPhone or VoiceOver verification.', results }, null, 2) + '\n');
+console.log(`${results.length} browser journeys passed; ${output}`);
