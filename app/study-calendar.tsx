@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     Animated,
+    FlatList,
     SectionList,
     StyleSheet,
     TouchableOpacity,
@@ -20,13 +21,14 @@ import { AnalyticsIcon, CalendarIcon, StopwatchIcon } from '../components/stopwa
 import PlannedStudyCard from '../components/stopwatch/PlannedStudyCard';
 import StudySessionCard from '../components/stopwatch/StudySessionCard';
 import StudyToolsMenu from '../components/stopwatch/StudyToolsMenu';
+import StudyCalendarRangePicker from '../components/stopwatch/StudyCalendarRangePicker';
 import { studyTypeLabel } from '../components/stopwatch/StudyTypeChips';
 import { timelineStyles } from '../components/stopwatch/timelineStyles';
-import { IconButton } from '../components/ui/Button';
+import { Button, IconButton } from '../components/ui/Button';
 import { FAB_SIZE, Fab } from '../components/ui/Fab';
 import { SegmentedControl } from '../components/ui/Choice';
 import { EmptyState, LoadingState } from '../components/ui/Feedback';
-import { BackIcon, ForwardIcon } from '../components/ui/icons';
+import { BackIcon, ChevronDownIcon, ForwardIcon } from '../components/ui/icons';
 import {
     FontSize,
     Spacing,
@@ -57,8 +59,9 @@ import {
     type StudyCalendarAggregate,
     type StudySession,
 } from '../lib/studyCalendar';
+import { buildStudyRangeCells, studyTimelineDayNumbers, type StudyCalendarRange } from '../lib/studyCalendarView';
 
-type ViewMode = 'month' | 'week';
+type ViewMode = 'month' | 'week' | 'range';
 
 interface AnchorDate {
     year: number;
@@ -79,7 +82,7 @@ function anchorFromDayNumber(dayNumber: number): AnchorDate {
     return { year: year ?? 1970, month: (month ?? 1) - 1, day: day ?? 1 };
 }
 
-function shiftAnchor(anchor: AnchorDate, mode: ViewMode, direction: 1 | -1): AnchorDate {
+function shiftAnchor(anchor: AnchorDate, mode: 'month' | 'week', direction: 1 | -1): AnchorDate {
     if (mode === 'month') {
         const shifted = new Date(anchor.year, anchor.month + direction, 1);
         // Keep the day inside the new month so October 31 -> November does not roll to December.
@@ -98,9 +101,10 @@ export default function StudyCalendarScreen() {
     const colors = useThemeColors();
     const windowWidth = useWindowDimensions().width;
     const isCompact = windowWidth < 430;
+    const stackedToolbar = windowWidth < 620;
     // A wide window centres the month and the timeline in one readable column.
     const inset = centeredInset(windowWidth);
-    const styles = useMemo(() => createStyles(colors, isCompact, inset), [colors, isCompact, inset]);
+    const styles = useMemo(() => createStyles(colors, stackedToolbar, inset), [colors, stackedToolbar, inset]);
     const router = useRouter();
     const navigation = useNavigation();
     const insets = useSafeAreaInsets();
@@ -122,7 +126,9 @@ export default function StudyCalendarScreen() {
         // The study day, not the wall clock: before the rollover on the 1st, today is still the
         // last day of the previous month, and that is the page holding tonight's study.
         : anchorFromDayNumber(todayDayNumber)));
-    const [selectedDayNumber, setSelectedDayNumber] = useState(() => (requestedDayNumber >= 0 ? requestedDayNumber : todayDayNumber));
+    const [selectedDayNumber, setSelectedDayNumber] = useState<number | null>(() => (requestedDayNumber >= 0 ? requestedDayNumber : null));
+    const [customRange, setCustomRange] = useState<StudyCalendarRange | null>(null);
+    const [rangePickerOpen, setRangePickerOpen] = useState(false);
 
     // Statistics may bring the learner back here with another day; the views after that are local.
     const appliedDayParam = useRef(dayParam);
@@ -133,6 +139,7 @@ export default function StudyCalendarScreen() {
         setSelectedDayNumber(requestedDayNumber);
         setAnchor(anchorFromDayNumber(requestedDayNumber));
         setMode('week');
+        setCustomRange(null);
     }, [dayParam, requestedDayNumber]);
     const [menuSession, setMenuSession] = useState<StudySession | null>(null);
     const [editing, setEditing] = useState<SessionEditorInitial | null>(null);
@@ -146,10 +153,12 @@ export default function StudyCalendarScreen() {
     }, [getSchedulingRevision]));
 
     const cells = useMemo<CalendarCell[]>(
-        () => (mode === 'month'
-            ? buildMonthGrid(anchor.year, anchor.month, rolloverHour)
-            : buildWeekGrid(anchor.year, anchor.month, anchor.day, rolloverHour)),
-        [mode, anchor, rolloverHour],
+        () => (mode === 'range' && customRange
+            ? buildStudyRangeCells(customRange)
+            : mode === 'month'
+                ? buildMonthGrid(anchor.year, anchor.month, rolloverHour)
+                : buildWeekGrid(anchor.year, anchor.month, anchor.day, rolloverHour)),
+        [mode, anchor, rolloverHour, customRange],
     );
 
     // Only the visible range is queried and aggregated; paging the month bar loads the next one.
@@ -188,12 +197,18 @@ export default function StudyCalendarScreen() {
     const aggregate = snapshot?.aggregate ?? EMPTY_AGGREGATE;
     const studiedDays: ReadonlySet<string> = snapshot?.studiedDays ?? EMPTY_STUDIED_DAYS;
 
-    // The grid always queries whole weeks, so a month view also loads its neighbours' edge days.
-    // Those cells are dimmed and carry no total, and their sessions stay out of the timeline.
+    // Keep the whole period's totals on the grid while filtering sessions and plans together.
     const visibleDayNumbers = useMemo(
-        () => new Set(cells.filter((cell) => cell.inRange).map((cell) => cell.dayNumber)),
-        [cells],
+        () => studyTimelineDayNumbers(cells, selectedDayNumber),
+        [cells, selectedDayNumber],
     );
+    const pickerRange = useMemo<StudyCalendarRange>(() => {
+        const inRange = cells.filter((cell) => cell.inRange);
+        return {
+            startDayNumber: inRange[0]?.dayNumber ?? todayDayNumber,
+            endDayNumber: inRange[inRange.length - 1]?.dayNumber ?? todayDayNumber,
+        };
+    }, [cells, todayDayNumber]);
 
     // Days with sessions, and the visible days a plan falls on, each with its plans after the
     // sessions — as TUSBuddy's calendar lists them.
@@ -223,6 +238,10 @@ export default function StudyCalendarScreen() {
         });
     }, [aggregate.days, visibleDayNumbers, plans, localeTag]);
 
+    useEffect(() => {
+        listRef.current?.getScrollResponder()?.scrollTo({ y: 0, animated: false });
+    }, [cells, selectedDayNumber]);
+
     const weekdayLabels = useMemo(() => studyWeekdayLabels(l), [l]);
     const todayColumn = cells.some((cell) => cell.dayNumber === todayDayNumber) ? mondayIndex(todayDayNumber) : -1;
 
@@ -235,44 +254,50 @@ export default function StudyCalendarScreen() {
         const first = cells[0];
         const last = cells[cells.length - 1];
         if (!first || !last) return '';
+        if (first.dayNumber === last.dayNumber) {
+            return new Date(`${dayNumberToYmd(first.dayNumber)}T12:00:00`)
+                .toLocaleDateString(localeTag, { day: 'numeric', month: 'short', year: 'numeric' });
+        }
         return formatWeekRange(first.dayNumber, last.dayNumber, localeTag);
     }, [mode, anchor, cells, localeTag]);
 
-    const scrollToDay = useCallback((dayNumber: number) => {
-        const sectionIndex = sections.findIndex((section) => section.dayNumber === dayNumber);
-        if (sectionIndex < 0) return;
-        try {
-            listRef.current?.scrollToLocation({
-                sectionIndex,
-                itemIndex: 0,
-                viewPosition: 0,
-                animated: true,
-            });
-        } catch {
-            // A section that is not laid out yet cannot be scrolled to; the list still shows it.
-        }
-    }, [sections]);
-
     const handleSelectDay = useCallback((cell: CalendarCell) => {
-        setSelectedDayNumber(cell.dayNumber);
+        setSelectedDayNumber((current) => current === cell.dayNumber ? null : cell.dayNumber);
         if (!cell.inRange) {
-            // Tapping a neighbouring month's day pages the grid onto that month, as iOS does.
             setAnchor({ year: cell.year, month: cell.month, day: cell.day });
-            return;
         }
-        scrollToDay(cell.dayNumber);
-    }, [scrollToDay]);
+    }, []);
 
     const handleStep = useCallback((direction: 1 | -1) => {
-        setAnchor((current) => shiftAnchor(current, mode, direction));
-    }, [mode]);
+        setSelectedDayNumber(null);
+        if (mode === 'range' && customRange) {
+            const offset = direction * (customRange.endDayNumber - customRange.startDayNumber + 1);
+            setCustomRange({ startDayNumber: customRange.startDayNumber + offset, endDayNumber: customRange.endDayNumber + offset });
+            setAnchor(anchorFromDayNumber(customRange.startDayNumber + offset));
+        } else {
+            setAnchor((current) => shiftAnchor(current, mode === 'month' ? 'month' : 'week', direction));
+        }
+    }, [mode, customRange]);
 
     const handleSwitchMode = useCallback((next: ViewMode) => {
+        if (next === 'range') {
+            setRangePickerOpen(true);
+            return;
+        }
         if (mode === next) return;
-        // Keep the user's place: switching views re-anchors on the selected day.
-        setAnchor(anchorFromDayNumber(selectedDayNumber));
+        // With no selected day, keep the period being viewed rather than jumping back to today.
+        if (selectedDayNumber !== null) setAnchor(anchorFromDayNumber(selectedDayNumber));
+        setCustomRange(null);
         setMode(next);
     }, [mode, selectedDayNumber]);
+
+    const handleApplyRange = useCallback((range: StudyCalendarRange) => {
+        setCustomRange(range);
+        setAnchor(anchorFromDayNumber(range.startDayNumber));
+        setSelectedDayNumber(null);
+        setMode('range');
+        setRangePickerOpen(false);
+    }, []);
 
     const handleShowDetails = useCallback((session: StudySession) => {
         const dayLabel = new Date(`${dayNumberToYmd(session.dayNumber)}T12:00:00`)
@@ -369,6 +394,7 @@ export default function StudyCalendarScreen() {
                     setSelectedDayNumber(session.dayNumber);
                     setAnchor(anchorFromDayNumber(session.dayNumber));
                     setMode('week');
+                    setCustomRange(null);
                 },
             },
         );
@@ -426,13 +452,53 @@ export default function StudyCalendarScreen() {
         );
     }, [colors]);
 
+    const renderCalendarDay = (cell: CalendarCell, strip = false) => {
+        const dateLabel = new Date(`${dayNumberToYmd(cell.dayNumber)}T12:00:00`)
+            .toLocaleDateString(localeTag, { day: 'numeric', month: 'long', year: 'numeric' });
+        const selected = cell.dayNumber === selectedDayNumber;
+        const isToday = cell.dayNumber === todayDayNumber;
+        const studied = studiedDays.has(dayNumberToYmd(cell.dayNumber, rolloverHour));
+        const totalLabel = cell.inRange
+            ? formatDayTotalHhMm(aggregate.totalsByDay.get(cell.dayNumber) ?? 0)
+            : '';
+        return (
+            <TouchableOpacity
+                key={cell.dayNumber}
+                style={strip ? styles.stripCell : styles.cell}
+                onPress={() => handleSelectDay(cell)}
+                accessibilityRole="button"
+                accessibilityState={{ selected }}
+                aria-selected={selected}
+                accessibilityHint={selected ? l('Tüm aralığı göstermek için tekrar dokunun.', 'Tap again to show the whole period.') : undefined}
+                accessibilityLabel={totalLabel
+                    ? l(`${dateLabel}: ${totalLabel} çalışma`, `${dateLabel}: ${totalLabel} studied`)
+                    : `${dateLabel}, ${studied ? l('çalışıldı', 'studied') : l('çalışılmadı', 'not studied')}`}
+            >
+                {strip ? <Text style={styles.weekdayLabel}>{weekdayLabels[mondayIndex(cell.dayNumber)]}</Text> : null}
+                <StudyDayBox
+                    dateOfMonth={cell.day}
+                    studied={studied}
+                    isToday={isToday}
+                    dimmed={!cell.inRange || cell.dayNumber > todayDayNumber}
+                    selected={selected}
+                    isCompact={isCompact}
+                />
+                <Text style={styles.dayTotal} numberOfLines={1}>{totalLabel}</Text>
+            </TouchableOpacity>
+        );
+    };
+
     const emptyMessage = loading
         ? l('Yükleniyor…', 'Loading…')
         : error
             ? l('Çalışma geçmişi yüklenemedi.', 'Study history could not be loaded.')
-            : mode === 'month'
-                ? l('Bu ayda kayıtlı çalışma yok.', 'No study recorded this month.')
-                : l('Bu haftada kayıtlı çalışma yok.', 'No study recorded this week.');
+            : selectedDayNumber !== null
+                ? l('Bu günde kayıtlı çalışma yok.', 'No study recorded on this day.')
+                : mode === 'range'
+                    ? l('Bu aralıkta kayıtlı çalışma yok.', 'No study recorded in this range.')
+                    : mode === 'month'
+                        ? l('Bu ayda kayıtlı çalışma yok.', 'No study recorded this month.')
+                        : l('Bu haftada kayıtlı çalışma yok.', 'No study recorded this week.');
 
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
@@ -451,75 +517,73 @@ export default function StudyCalendarScreen() {
             />
 
             <View style={styles.monthBar}>
-                <IconButton
-                    onPress={() => handleStep(-1)}
-                    accessibilityLabel={mode === 'month'
-                        ? l('Önceki ay', 'Previous month')
-                        : l('Önceki hafta', 'Previous week')}
-                >
-                    <BackIcon color={colors.textSecondary} size={20} />
-                </IconButton>
-                <Text style={styles.rangeTitle} numberOfLines={1}>{rangeTitle}</Text>
-                <IconButton
-                    onPress={() => handleStep(1)}
-                    accessibilityLabel={mode === 'month'
-                        ? l('Sonraki ay', 'Next month')
-                        : l('Sonraki hafta', 'Next week')}
-                >
-                    <ForwardIcon color={colors.textSecondary} size={20} />
-                </IconButton>
+                <View style={styles.dateNavigation}>
+                    <IconButton
+                        onPress={() => handleStep(-1)}
+                        accessibilityLabel={mode === 'month'
+                            ? l('Önceki ay', 'Previous month')
+                            : mode === 'week' ? l('Önceki hafta', 'Previous week') : l('Önceki aralık', 'Previous range')}
+                    >
+                        <BackIcon color={colors.textSecondary} size={20} />
+                    </IconButton>
+                    <Button
+                        label={rangeTitle}
+                        variant="plain"
+                        tone="muted"
+                        size="compact"
+                        numberOfLines={1}
+                        style={styles.rangeTitle}
+                        trailingIcon={<ChevronDownIcon color={colors.textSecondary} size={14} />}
+                        accessibilityLabel={l('Tarih aralığı seç', 'Choose date range')}
+                        accessibilityHint={rangeTitle}
+                        onPress={() => setRangePickerOpen(true)}
+                    />
+                    <IconButton
+                        onPress={() => handleStep(1)}
+                        accessibilityLabel={mode === 'month'
+                            ? l('Sonraki ay', 'Next month')
+                            : mode === 'week' ? l('Sonraki hafta', 'Next week') : l('Sonraki aralık', 'Next range')}
+                    >
+                        <ForwardIcon color={colors.textSecondary} size={20} />
+                    </IconButton>
+                </View>
                 <SegmentedControl
                     options={[
                         { value: 'week', label: l('Haftalık', 'Weekly') },
                         { value: 'month', label: l('Aylık', 'Monthly') },
+                        { value: 'range', label: l('Aralık', 'Range') },
                     ]}
                     value={mode}
                     onChange={handleSwitchMode}
                     accessibilityLabel={l('Görünüm', 'View')}
+                    fill={stackedToolbar}
                     style={styles.modeSwitch}
                 />
             </View>
 
-            <View style={styles.weekdayRow}>
+            {mode !== 'range' ? <View style={styles.weekdayRow}>
                 {weekdayLabels.map((label, index) => (
                     <Text key={label} style={[styles.weekdayLabel, index === todayColumn && styles.weekdayLabelToday]}>
                         {label}
                     </Text>
                 ))}
-            </View>
+            </View> : null}
 
-            <View style={styles.grid}>
-                {cells.map((cell) => {
-                    const selected = cell.dayNumber === selectedDayNumber;
-                    const isToday = cell.dayNumber === todayDayNumber;
-                    const studied = studiedDays.has(dayNumberToYmd(cell.dayNumber, rolloverHour));
-                    const totalLabel = cell.inRange
-                        ? formatDayTotalHhMm(aggregate.totalsByDay.get(cell.dayNumber) ?? 0)
-                        : '';
-                    return (
-                        <TouchableOpacity
-                            key={cell.dayNumber}
-                            style={styles.cell}
-                            onPress={() => handleSelectDay(cell)}
-                            accessibilityRole="button"
-                            accessibilityState={{ selected }}
-                            accessibilityLabel={totalLabel
-                                ? l(`${cell.day}: ${totalLabel} çalışma`, `${cell.day}: ${totalLabel} studied`)
-                                : `${cell.day}, ${studied ? l('çalışıldı', 'studied') : l('çalışılmadı', 'not studied')}`}
-                        >
-                            <StudyDayBox
-                                dateOfMonth={cell.day}
-                                studied={studied}
-                                isToday={isToday}
-                                dimmed={!cell.inRange || cell.dayNumber > todayDayNumber}
-                                selected={selected}
-                                isCompact={isCompact}
-                            />
-                            <Text style={styles.dayTotal} numberOfLines={1}>{totalLabel}</Text>
-                        </TouchableOpacity>
-                    );
-                })}
-            </View>
+            {mode === 'range' ? (
+                <FlatList
+                    key={`${pickerRange.startDayNumber}-${pickerRange.endDayNumber}`}
+                    horizontal
+                    data={cells}
+                    keyExtractor={(cell) => String(cell.dayNumber)}
+                    renderItem={({ item }) => renderCalendarDay(item, true)}
+                    style={styles.rangeStrip}
+                    contentContainerStyle={styles.rangeStripContent}
+                    showsHorizontalScrollIndicator={false}
+                    initialNumToRender={14}
+                />
+            ) : <View style={styles.grid}>
+                {cells.map((cell) => renderCalendarDay(cell))}
+            </View>}
 
             <View style={styles.timelineFrame}>
             <Animated.SectionList
@@ -569,6 +633,14 @@ export default function StudyCalendarScreen() {
 
             <StudyToolsMenu bottom={insets.bottom + Spacing.lg + FAB_SIZE + Spacing.md} />
 
+            <StudyCalendarRangePicker
+                visible={rangePickerOpen}
+                range={pickerRange}
+                todayDayNumber={todayDayNumber}
+                onApply={handleApplyRange}
+                onClose={() => setRangePickerOpen(false)}
+            />
+
             <SessionActionsMenu
                 visible={menuSession !== null}
                 title={menuSession?.subject ?? ''}
@@ -600,12 +672,12 @@ const NEW_SESSION_CHOICE: StudyChoice = { subject: 'Karışık', kind: 'pass', p
 /** Tail padding that keeps the last card out from under the floating stopwatch and tools buttons. */
 const STOPWATCH_BUTTON_CLEARANCE = 2 * FAB_SIZE + Spacing.md + 2 * Spacing.lg;
 
-function createStyles(colors: ColorScheme, isCompact: boolean, inset: number) {
+function createStyles(colors: ColorScheme, stackedToolbar: boolean, inset: number) {
     return StyleSheet.create({
         container: { flex: 1, backgroundColor: colors.bgSecondary },
 
         monthBar: {
-            flexDirection: 'row',
+            flexDirection: stackedToolbar ? 'column' : 'row',
             alignItems: 'center',
             // The arrows are full 44-point icon buttons; their icons line up with the 16-point gutter.
             paddingLeft: Spacing.xs + inset,
@@ -613,8 +685,12 @@ function createStyles(colors: ColorScheme, isCompact: boolean, inset: number) {
             paddingTop: Spacing.sm,
             paddingBottom: Spacing.xs,
         },
-        rangeTitle: { flexShrink: 1, fontSize: isCompact ? FontSize.sm : FontSize.lg, fontWeight: '600', color: colors.textSecondary },
-        modeSwitch: { marginLeft: 'auto' },
+        dateNavigation: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
+        rangeTitle: { flexShrink: 1 },
+        modeSwitch: { marginLeft: stackedToolbar ? 0 : 'auto', width: stackedToolbar ? '100%' : undefined },
+        rangeStrip: { flexGrow: 0, flexShrink: 0 },
+        rangeStripContent: { paddingHorizontal: Spacing.sm + inset },
+        stripCell: { width: 56, alignItems: 'center', paddingVertical: Spacing.xs, gap: Spacing.xs },
 
         weekdayRow: { flexDirection: 'row', paddingHorizontal: Spacing.sm + inset, paddingBottom: Spacing.xs },
         weekdayLabel: {
