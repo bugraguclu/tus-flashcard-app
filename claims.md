@@ -311,6 +311,8 @@ Her önerme, karar, kapsam ve kaynak bağlantısı [ayrı tıbbi raporda](docs/c
 
 ## Referans hesabının sınavlara dağılımı
 
+Ana sayfa pazarlama özeti yıl belirtmeden **“%96’ya varan konu kapsamı”** der. Bu, altı sınav içindeki en yüksek tek sınav sonucudur: 2026/2 için 192/200. Genel ortalama (%92,7), çözüm desteği (%43,6) veya öğrenci başarısı değildir. Başlık ve açıklamada AI destekli ön değerlendirme olduğu belirtilir; ayrıntılı referans sayfası dönemleri, analiz sürümünü ve 76/200 sınav öncesi–82/200 analiz ayrımını korur.
+
 Her satır kaynak JSON’dan yeniden sayılan tarihsel analizdir. ÖSYM’nin bütün soru metinlerinin bu tur yeniden okunduğu veya hekim tarafından eşleştirildiği iddia edilmez.
 
 - **2026/2:** 200 kayıt; 51 doğrudan + 31 dolaylı = 82 destek; konu kapsamı 192. [Kaynak](website/src/data/generated/references-summary.json).

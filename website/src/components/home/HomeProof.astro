@@ -6,7 +6,9 @@ import { num, pct, share } from '../../lib/format';
 
 const t = catalog.totals;
 const o = ref.overall;
-const pre = ref.preExam2026_2;
+const bestTopicExam = ref.byExam.reduce((best, exam) =>
+  exam.konuKapsami / exam.soru > best.konuKapsami / best.soru ? exam : best,
+);
 const konuYalniz = o.konuKapsami - o.destek;
 ---
 <section id="ekosistem" class="scroll-mt-24 bg-white border-b border-line" aria-labelledby="proof-heading">
@@ -52,32 +54,30 @@ const konuYalniz = o.konuKapsami - o.destek;
       </div>
 
       <div class="kpi">
-        <dt>Konu kapsamı</dt>
-        <dd class="kpi-value">{pct(o.konuKapsamiOran)}</dd>
-        <dd class="kpi-note">{num(o.konuKapsami)} / {num(o.soru)} sorunun konusu destede var (çözüm desteğinden ayrı sayılır)</dd>
+        <dt>Konu kapsamı · en yüksek sınav</dt>
+        <dd class="kpi-value">{pct(bestTopicExam.konuKapsamiOran)}</dd>
+        <dd class="kpi-note">{bestTopicExam.soru} sorunun {bestTopicExam.konuKapsami}'sinin konusuyla ilgili kart var. İncelenen sınavlardaki en yüksek oran; çözüm desteğinden ayrı sayılır.</dd>
         <dd class="mt-auto pt-1">
-          <div class="meter" role="img" aria-label={`Konu kapsamı ${pct(o.konuKapsamiOran)}`}>
-            <span style={`width: ${share(o.konuKapsami, o.soru)}`}></span>
+          <div class="meter" role="img" aria-label={`Tek sınavda en yüksek konu kapsamı ${pct(bestTopicExam.konuKapsamiOran)}`}>
+            <span style={`width: ${share(bestTopicExam.konuKapsami, bestTopicExam.soru)}`}></span>
           </div>
         </dd>
       </div>
 
       <div class="kpi">
-        <dt>2026/2 sınav öncesi kanıt</dt>
-        <dd class="kpi-value">{pre.preExamEvet}/200</dd>
-        <dd class="kpi-note">Sınavdan 2 gün önceki sürüm <code>{pre.commit}</code> · analizde {pre.supportedCurrent}/200 · {pre.topicCoverage}/200 konu</dd>
+        <dt>AI destekli analiz</dt>
+        <dd class="kpi-value">6 TUS</dd>
+        <dd class="kpi-note">{num(o.soru)} soru incelendi. Doğrudan, dolaylı ve yalnız konu eşleşmeleri ayrı gösterilir.</dd>
         <dd class="mt-auto pt-1">
-          <div class="meter" role="img" aria-label={`Sınav öncesi sürümde 200 sorunun ${pre.preExamEvet} tanesine çözüm desteği`}>
-            <span style={`width: ${share(pre.preExamEvet, 200)}`}></span>
-          </div>
+          <a href="/referanslar/" class="text-sm font-semibold text-teal underline underline-offset-2 hover:text-tealDark">Analizin ayrıntıları</a>
         </dd>
       </div>
     </dl>
 
-    <ReferenceProvenance />
+    <ReferenceProvenance showAnalysisDate={false} />
 
     <p class="mt-4 text-xs text-inkMuted leading-relaxed max-w-3xl">
-      Kaynak: son 6 TUS (2024/1–2026/2) ve <code>{ref.katalogCommit}</code> kataloğu. Sınıflandırma yapay zekâ destekli ön değerlendirmedir; bağımsız hekim editör kontrolü sürmektedir.
+      Kaynak: incelenen 6 TUS'un soru-kart eşleşmeleri. AI destekli analiz bir ön değerlendirmedir; bağımsız hekim editör kontrolü sürmektedir.
       <a href="/referanslar/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">Yöntemi ve 1.195 kaydı incele</a>
     </p>
   </div>

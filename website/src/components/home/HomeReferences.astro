@@ -4,23 +4,24 @@ import ref from '../../data/generated/references-summary.json';
 import { num, pct } from '../../lib/format';
 
 const o = ref.overall;
-const pre = ref.preExam2026_2;
-const exam2026_2 = ref.byExam.find((e) => e.sinav === '2026/2');
+const bestTopicExam = ref.byExam.reduce((best, exam) =>
+  exam.konuKapsami / exam.soru > best.konuKapsami / best.soru ? exam : best,
+);
 const branches = ref.bySubject
   .map((s) => ({ name: s.ders, summary: s, konuYalniz: s.konuKapsami - s.destek }))
-  .sort((a, b) => b.summary.destekOran - a.summary.destekOran);
+  .sort((a, b) => b.summary.konuKapsamiOran - a.summary.konuKapsamiOran);
 ---
 <section id="referans-ozet" class="scroll-mt-24 py-14 sm:py-20 bg-white border-b border-line" aria-labelledby="ref-summary-heading">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-10">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
       <div class="max-w-2xl">
-        <p class="kicker">Açık veri</p>
+        <p class="kicker">AI destekli analiz</p>
         <h2 id="ref-summary-heading" class="display text-section tracking-tightest text-ink mt-3">
-          Çıkmış TUS referans özeti
+          Çıkmış TUS sorularında {pct(bestTopicExam.konuKapsamiOran)}'ya varan konu kapsamı
         </h2>
         <p class="text-inkMuted mt-3 leading-relaxed">
-          Soruyu doğrudan çözdüren kartları, tek köprü isteyen dolaylı kartlardan ve yalnızca konu kapsamından ayrı tutuyoruz.
-          Eksik kaldığımız dersleri de aynı tabloda gösteriyoruz.
+          İncelenen sınavlar arasında en yüksek kapsamın görüldüğü sınavda, {bestTopicExam.soru} sorunun {bestTopicExam.konuKapsami}'sinin konusuyla ilgili kart var.
+          Bu, tek sınavın sonucudur; tüm sınavların ortalaması veya soruyu çözme oranı değildir.
         </p>
       </div>
       <a
@@ -31,7 +32,7 @@ const branches = ref.bySubject
       </a>
     </div>
 
-    <ReferenceProvenance />
+    <ReferenceProvenance showAnalysisDate={false} />
 
     <div
       class="reference-table overflow-x-auto border-y border-line bg-white"
@@ -40,7 +41,7 @@ const branches = ref.bySubject
       aria-label="TUS referans özeti tablosu"
     >
       <table class="w-full text-left border-collapse text-sm">
-        <caption class="sr-only">Son 6 TUS ve 2026/2 Ağustos TUS referans dağılımı</caption>
+        <caption class="sr-only">İncelenen 6 TUS'un toplamı ve konu kapsamı en yüksek tek sınav</caption>
         <thead>
           <tr class="border-b border-line bg-surfaceSoft text-sm font-semibold text-inkMuted">
             <th scope="col" class="py-3.5 px-5">Kapsam</th>
@@ -53,31 +54,21 @@ const branches = ref.bySubject
         <tbody class="divide-y divide-lineLight tabular-nums">
           <tr>
             <th scope="row" class="py-3.5 px-5 font-semibold text-ink whitespace-nowrap">
-              Son 6 TUS (2024/1–2026/2 · 1.195 soru)
+              İncelenen 6 TUS ({num(o.soru)} soru)
             </th>
             <td data-col="Doğrudan" class="py-3.5 px-5 text-gradeGood font-semibold">{o.dogrudan}</td>
             <td data-col="Dolaylı" class="py-3.5 px-5 text-warm font-semibold">{o.dolayli}</td>
             <td data-col="Çözüm desteği" class="py-3.5 px-5 text-ink font-semibold">{o.destek} / 1.195 ({pct(o.destekOran)})</td>
             <td data-col="Konu kapsamı" class="py-3.5 px-5 text-inkMuted">{num(o.konuKapsami)} / 1.195 ({pct(o.konuKapsamiOran)})</td>
           </tr>
-          {exam2026_2 && (
-            <tr>
-              <th scope="row" class="py-3.5 px-5 font-semibold text-ink whitespace-nowrap">
-                2026/2 Ağustos (26 Ekim 2026 analizi · 200 soru)
-              </th>
-              <td data-col="Doğrudan" class="py-3.5 px-5 text-gradeGood font-semibold">{exam2026_2.dogrudan}</td>
-              <td data-col="Dolaylı" class="py-3.5 px-5 text-warm font-semibold">{exam2026_2.dolayli}</td>
-              <td data-col="Çözüm desteği" class="py-3.5 px-5 text-ink font-semibold">{exam2026_2.destek} / 200 ({pct(exam2026_2.destekOran)})</td>
-              <td data-col="Konu kapsamı" class="py-3.5 px-5 text-inkMuted">{exam2026_2.konuKapsami} / 200 ({pct(exam2026_2.konuKapsamiOran)})</td>
-            </tr>
-          )}
           <tr>
             <th scope="row" class="py-3.5 px-5 font-semibold text-ink whitespace-nowrap">
-              2026/2 Ağustos (sınav öncesi <code>{pre.commit}</code>)
+              En yüksek konu kapsamı (tek sınav · {bestTopicExam.soru} soru)
             </th>
-            <td data-col="Ölçüm tarihi" class="py-3.5 px-5 text-inkMuted" colspan="2">Sınavdan 2 gün önce ({pre.date})</td>
-            <td data-col="Çözüm desteği" class="py-3.5 px-5 text-ink font-semibold">{pre.preExamEvet} / 200 ({pct((pre.preExamEvet / 200) * 100)})</td>
-            <td data-col="Konu kapsamı" class="py-3.5 px-5 text-inkMuted">{pre.preExamKismen + pre.preExamHayir} soru sınav sonrası eklendi</td>
+            <td data-col="Doğrudan" class="py-3.5 px-5 text-gradeGood font-semibold">{bestTopicExam.dogrudan}</td>
+            <td data-col="Dolaylı" class="py-3.5 px-5 text-warm font-semibold">{bestTopicExam.dolayli}</td>
+            <td data-col="Çözüm desteği" class="py-3.5 px-5 text-ink font-semibold">{bestTopicExam.destek} / {bestTopicExam.soru} ({pct(bestTopicExam.destekOran)})</td>
+            <td data-col="Konu kapsamı" class="py-3.5 px-5 text-inkMuted">{bestTopicExam.konuKapsami} / {bestTopicExam.soru} ({pct(bestTopicExam.konuKapsamiOran)})</td>
           </tr>
         </tbody>
       </table>
@@ -85,9 +76,9 @@ const branches = ref.bySubject
 
     <div class="mt-12 grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-8">
       <div class="min-w-0">
-        <h3 class="display text-subsection tracking-tightest text-ink">Ders ders çözüm desteği</h3>
+        <h3 class="display text-subsection tracking-tightest text-ink">Ders ders konu kapsamı</h3>
         <p class="text-inkMuted mt-3 leading-relaxed text-sm">
-          Her satır o dersin son 6 TUS'taki sorularını gösterir. Derse tıklayınca güçlü alanları, öncelikli boşlukları ve sınav bazlı tabloyu görürsün.
+          Her satır o dersin incelenen 6 TUS'taki sorularını gösterir. Yüzde, konusuyla ilgili kart bulunan soruların oranıdır. Derse tıklayarak ayrıntıları inceleyebilirsin.
         </p>
         <p class="legend mt-5">
           <span><i class="seg-direct"></i>Doğrudan</span>
@@ -112,7 +103,7 @@ const branches = ref.bySubject
                 <span class="seg-topic" style={`flex: ${b.konuYalniz} 0 0%`}></span>
                 <span class="seg-none" style={`flex: ${b.summary.yok} 0 0%`}></span>
               </span>
-              <span class="text-right text-sm font-semibold tabular-nums text-ink">{pct(b.summary.destekOran)}</span>
+              <span class="text-right text-sm font-semibold tabular-nums text-ink">{pct(b.summary.konuKapsamiOran)}</span>
             </a>
           </li>
         ))}
@@ -120,10 +111,11 @@ const branches = ref.bySubject
     </div>
 
     <p class="mt-6 text-xs text-inkMuted leading-relaxed max-w-3xl">
-      Sınıflandırma 26 Ekim 2026 kataloğu (<code>{ref.katalogCommit}</code>) üzerinde yapay zekâ destekli ön değerlendirme ile hazırlanmıştır;
+      AI destekli analiz, soru konuları ile kart içeriklerinin eşleştirildiği bir ön değerlendirmedir;
       bağımsız hekim editör kontrolü sürmektedir. Katalog 12 ders (FHE dâhil 11 branş + karma Deneme ve Soru) içerir; çıkmış soru referansları ise
-      11 çalışma alanı üzerinden raporlanır. 26 Ekim 2026 analizinde 2026/2 için {pre.supportedCurrent}/200 çözüm desteği vardır.
+      11 çalışma alanı üzerinden raporlanır.
       Yalnız konu ilişkili kartlar çözüm desteğine katılmaz; ÖSYM soru metni yayımlanmaz.
+      <a href="/referanslar/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">Sınav bazlı sonuçlar, analiz sürümü ve sınav öncesi kanıtlar</a>
     </p>
   </div>
 </section>

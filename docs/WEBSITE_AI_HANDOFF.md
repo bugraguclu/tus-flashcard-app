@@ -4,6 +4,23 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 28 Kasım 2026 — Konu kapsamı pazarlama özeti
+
+- `HomeReferences` başlığı “Çıkmış TUS sorularında %96’ya varan konu kapsamı”,
+  üst açıklaması “AI destekli analiz” olarak düzenlendi. Oran, veri kaynağındaki
+  altı sınavın en yüksek konu kapsamından hesaplanır: 192/200 (%96; 2026/2).
+- Ana sayfa pazarlama metninde yıl gösterilmez. Tek sınavın en yüksek sonucu
+  olduğu açık yazılır; toplamın %92,7 konu kapsamı ve %43,6 çözüm desteği ayrı
+  kalır. Ders yüzdeleri konu kapsamını gösterir ve buna göre sıralanır.
+- `HomeProof` aynı en yüksek oranı kullanır. `ReferenceProvenance` yalnız ana
+  sayfada tarih göstermeden katalog sürümü sınırını ve onay durumunu açıklar.
+  `/referanslar/` dönemleri, analiz tarihini ve 76/200 sınav öncesi–82/200 analiz
+  ayrımını korur. Ham referans verisi ve eşleştirme kararları değişmedi.
+- Website build + verify geçti (34 HTML sayfası, 1.195 referans kaydı);
+  kök `npm run quality` geçti (3.938 test başarılı, 5 atlanan).
+  Görsel tarayıcı kontrolü, aracın çalışma alanındaki sembolik bağlantı nedeniyle
+  başlatılamaması yüzünden yapılamadı. Commit/push/deploy yapılmadı.
+
 ## 28 Kasım 2026 — Ana sayfada tablet içi çalışma
 
 - Ana sayfanın `LiveCardDemo` bileşeni de ortak `IpadFrame` içinde çalışır.
