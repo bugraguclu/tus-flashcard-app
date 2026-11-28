@@ -4,6 +4,18 @@
   "product": "TusAnkiM",
   "sources": [
     {
+      "id": "tusbuddy-stopwatch-observed-11-7",
+      "priority": 3,
+      "platform": "product-specific stopwatch behavior, observed in the installed macOS app",
+      "url": "https://apps.apple.com/tr/app/tusbuddy/id1547209630",
+      "license": "Proprietary; public UI behavior reference only, independently implemented",
+      "useFor": [
+        "TUSBuddy 11.7.0, observed 2026-11-24 and 2026-11-25: Serbest, Sabit Süreli and Oturumlu start modes; study minimum 15 min, break choices 1, 3, 5 min followed by 5-min increments, 150-min maximum",
+        "five-minute minimum for saved timer/manual sessions; new manual sessions start within the last 24 hours",
+        "early breaks resume the same planned study block and its remaining time; editing durations and adding sessions while running; named verification in docs/STOPWATCH_VERIFICATION.md"
+      ]
+    },
+    {
       "id": "ios-import-file-picker-types",
       "priority": 3,
       "platform": "iPhone document picker",
@@ -624,7 +636,7 @@
       "priority": 1,
       "platform": "iOS local notifications",
       "url": "https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications",
-      "useFor": ["notification permission", "provisional authorization", "system-owned delivery controls"]
+      "useFor": ["notification permission", "provisional authorization", "explicit upgrade from quiet delivery to banners and sound", "system-owned delivery controls"]
     },
     {
       "id": "apple-local-notification-scheduling",

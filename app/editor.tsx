@@ -143,8 +143,8 @@ function currentDeckForNewNote(activeDeckName: string | null) {
 
 // The preview dialog picks its card body height before the card renders, so the sheet never
 // resizes once the WebView reports its intrinsic height. Everything else in the dialog — title
-// with its close button, deck line, side toggle and padding — is fixed, and fits in this much.
-const PREVIEW_CHROME_HEIGHT = 180;
+// with its close button, side toggle and padding — is fixed, and fits in this much.
+const PREVIEW_CHROME_HEIGHT = 152;
 const PREVIEW_BODY_MIN_HEIGHT = 180;
 const PREVIEW_BODY_MAX_HEIGHT = 380;
 

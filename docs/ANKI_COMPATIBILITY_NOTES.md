@@ -658,6 +658,22 @@ enabled. The physical-device pass remains owner-deferred.
 
 **Evidence:** The web build answers Anki desktop's main-window letters ([manual](https://docs.ankiweb.net/studying.html)): D decks, A add, B browse, T statistics; K opens the Kronometre, Ctrl/Cmd+, Settings, `/` the screen's search field and `?` a list of every shortcut (also in the deck list's ••• menu on web). Letters act only outside text fields and open dialogs, and the study screen's own keys come first (`appShortcutFor`, `lib/webKeyboardNavigation.test.ts`). The Add screen puts the caret in the first field and saves with Ctrl/Cmd+Enter, as Anki's Add window does, from inside a field's frame or anywhere else on the page. Focus follows the WAI-ARIA Authoring Practices patterns (registry `w3c-aria-apg`): a visible two-tone ring shown only while the keyboard moves focus; dialogs, sheets and menus take focus as they open (a menu on its first item, a form on its first field), keep Tab inside without stopping on the dimmed backdrop, close on Escape and hand focus back to the control that opened them; Up/Down/Home/End move through menu items and Left/Right/Home/End through a segmented control, which is one Tab stop; Space ticks switches and checkboxes and chooses tabs and menu items; Up/Down step a number field (`hooks/useWebKeyboardNavigation.ts`). A deck moves one place among its siblings with Up/Down on its focused drag handle, and with the Move up/Move down actions in VoiceOver on iPhone (`deckStep`, `lib/deckKeyboardReorder.test.ts`). An automated pass over 17 web screens (2026-11-19) found no control without a name and no focusable element hidden from assistive technology; a read of the accessibility tree that screen readers get, on the deck list, study screen, card browser, menus and dialogs, then named every dialog and menu after its title, marked the deck being studied (`aria-current`), named the card frame, gave the sidebar's courses, topics and tiles button roles, and made a card browser row's question area a button with its expanded state (the move handle's VoiceOver actions: `lib/deckDragHandle.render.test.ts`).
 
+**Control feedback refinement (2026-11-25):** Hover tint and keyboard rings follow the visible
+face when the press area is larger: `components/ui/focusFace.ts` marks `StudyDayBox`, floating
+buttons and standalone `Checkbox` boxes. Passive boxes inside `CheckRow` stay unmarked so the
+row keeps its feedback. Chips round the outer corners of their separate body/remove targets;
+`AppSwitch` rounds its web input and suppresses React Native Web's extra thumb focus halo, so
+one shared keyboard ring identifies the switch. Press areas, tab stops and choice behaviour
+stay the same. [Web control feedback verification](WEB_CONTROL_FEEDBACK_VERIFICATION.md)
+records the before/after views and browser checks; registry `w3c-aria-apg` remains the source.
+The follow-up audit also aligns SearchField's clear circle and the recorder's pause/resume/redo
+circle with their feedback, and uses the shared round IconButton for password show/hide. The
+field values, password AutoFill settings, recording lifecycle and full press targets are retained.
+The running stopwatch's message row now matches its native hidden-accessibility contract on web:
+it stays clickable but leaves Tab order and the accessibility tree, retaining the named note
+button as the single accessible action. That button's focus ring is painted above the decorative
+timeline node so the node cannot hide its right edge.
+
 **Next compatibility gate:** A listening pass with VoiceOver on macOS Safari of the same flows.
 
 **Control feedback refinement (2026-11-25):** Hover tint and keyboard rings follow the visible
@@ -684,6 +700,8 @@ field row wears the ring after Tab, a click into a field drops it, and Tab out s
 **Status:** Implemented
 
 **Evidence:** AnkiMobile daily review reminder, AnkiDroid-compatible 0/10/25/50/75/100/150/200/500 due-review thresholds, default-on provisional iOS authorization, no badge, notification policy/content tests. The web build shows the same reminder, with the same threshold rule and wording, through the browser Notification API — but only while the app is open in a tab, because a page cannot schedule system notifications without a push server; it asks for permission only from the Settings toggle and says so there (`lib/studyNotifications.web.ts`, `lib/studyNotifications.web.test.ts`). A reminder tap shows the deck list the app already has, closing the screens above it, rather than stacking a second one (`returnToDeckList`, `lib/backNavigation.test.ts`).
+
+**Permission regression (2026-11-25):** Provisional iOS authorization remains `limited` even when the system reports the alert interaction enabled. It is quiet Notification Center delivery, not banner/sound permission (registry `apple-notification-authorization`). An explicit permission action requests full alert authorization; the Kronometre exposes that action and Settings while delivery is quiet. Focused native permission and rendered-panel tests cover this transition (`lib/studyNotifications.native.test.ts`, `lib/stopwatchAlerts.render.test.ts`). Startup retains provisional authorization without a prompt.
 
 **Next compatibility gate:** Verify provisional and fully authorized delivery on a physical iPhone; vibration and LED/flash remain system-owned iOS settings
 
@@ -813,3 +831,30 @@ the browser, open the mask editor and press Tamam without changes; the Occlusion
 unchanged. Export the deck and import it into Anki: the masks match.
 
 **Next compatibility gate:** Run the Image Occlusion iPhone smoke on a device
+
+
+## Study stopwatch (product-specific)
+
+This is an independent study tool, not an Anki capability or part of an `.apkg`. Public UI
+behavior was observed in the owner's installed TUSBuddy 11.7.0 on 2026-11-24 (registry
+`tusbuddy-stopwatch-observed-11-7`), without reading or translating its implementation.
+The start form supports free study, repeating fixed lengths and an ordered session program;
+programs and current progress survive a cold reopen. An early break keeps the current study
+block and its remaining duration. The running program can be edited and extended. New timer
+and manual recordings need five minutes; new manual entries must start within the last 24
+hours. Previously saved short/old sessions remain editable without changing measured times.
+
+The stopwatch and remembered choice start together; finishing inserts the recording and removes
+the running state in one SQLite savepoint. Failed reads/writes propagate to a recoverable error.
+Actions read the latest stored phase and are serialized across durable commits. On web,
+IndexedDB must commit before success; a failed start, finish, manual save, edit or deletion is
+rolled back for retry. Repeated Finish cannot duplicate a recording. Block reminders are re-armed
+on foreground/reopen, and enabling notifications schedules after the permission prompt resolves.
+The backup validator preserves optional program preferences; older backups retain their defaults.
+
+Evidence: `lib/stopwatchProgram.test.ts`, `lib/stopwatchStore.test.ts`,
+`lib/stopwatchWrites.test.ts`, `lib/useStopwatch.test.ts`, `lib/stopwatchForms.render.test.ts`,
+and the named web/native checks in [STOPWATCH_VERIFICATION.md](STOPWATCH_VERIFICATION.md).
+The owner explicitly waived the paired iPhone 13 test for this task on 2026-11-25; physical
+notification delivery remains unverified. These checks establish only the flows recorded there,
+not complete parity with another app.

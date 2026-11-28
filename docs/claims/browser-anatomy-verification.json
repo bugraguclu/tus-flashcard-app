@@ -1,0 +1,238 @@
+{
+  "reviewDate": "2026-11-27",
+  "scope": "Six edited examples in actual tablet demo, Chromium/WebKit at 320/390/1440px; no physical iPhone or full medical signoff",
+  "generatedDataSha256": {
+    "demo-cards.json": "bdf9e87330e91eb8d75e86770cfa08224014c5c545c82a8208d494fa5b6c9dbb",
+    "demo-decks.json": "514164d20d0a14560668f1ca4e4da77ae234697440a2a221f54a2b19f2a866ef"
+  },
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "checks": [
+        {
+          "id": "S2",
+          "body": "Erişkinde dura mater ve arachnoid mater spinalis'in tipik sonlanma seviyesi:\n\nS2 vertebra düzeyi (bireysel değişkenlik vardır)",
+          "extra": "Erişkin MR çalışmalarında sonlanma seviyesi değişkendir; S2 tipik düzeydir."
+        },
+        {
+          "id": "CC",
+          "body": "El üzerine düşme sonrası akromiyoklaviküler eklem çıkığında kopabilen bağ:\n\nLig. coracoclaviculare",
+          "extra": "Yaralanmanın kapsamı mekanizma ve şiddete bağlıdır; her AC yaralanmasında korakoklaviküler bağ tamamen kopmaz."
+        },
+        {
+          "id": "TP",
+          "body": "Medial longitudinal ayak arkını destekleyen önemli bir kas → m. tibialis posterior",
+          "extra": ""
+        },
+        {
+          "id": "P2",
+          "body": "Derin inspiryumda pulmoner kapağın kapanması gecikir",
+          "extra": "Normal fizyolojide inspiryumda pulmoner vasküler empedans ve venöz dönüşteki değişiklikler sağ ventrikül ejeksiyonunu uzatır; P2 gecikir ve fizyolojik S2 çiftleşmesi genişler."
+        },
+        {
+          "id": "Poiseuille",
+          "body": "Poiseuille denklemine göre vasküler direnç (R) = (8 · viskozite (η) · damar uzunluğu (L)) / (π · r⁴)",
+          "extra": "R vasküler direnci, η kan viskozitesini, L damar uzunluğunu, r damar yarıçapını temsil eder. İdeal model: sabit yarıçaplı bir boruda laminer akım. Gerçek damar ağının bütün davranışını tek başına açıklamaz."
+        },
+        {
+          "id": "BRAF",
+          "body": "Mutant BRAF inhibitörlerine örnekler → vemurafenib, dabrafenib",
+          "extra": "Melanom; 2018'de onaylanan üçüncü BRAF inhibitörü: enkorafenib"
+        }
+      ],
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "checks": [
+        {
+          "id": "S2",
+          "body": "Erişkinde dura mater ve arachnoid mater spinalis'in tipik sonlanma seviyesi:\n\nS2 vertebra düzeyi (bireysel değişkenlik vardır)",
+          "extra": "Erişkin MR çalışmalarında sonlanma seviyesi değişkendir; S2 tipik düzeydir."
+        },
+        {
+          "id": "CC",
+          "body": "El üzerine düşme sonrası akromiyoklaviküler eklem çıkığında kopabilen bağ:\n\nLig. coracoclaviculare",
+          "extra": "Yaralanmanın kapsamı mekanizma ve şiddete bağlıdır; her AC yaralanmasında korakoklaviküler bağ tamamen kopmaz."
+        },
+        {
+          "id": "TP",
+          "body": "Medial longitudinal ayak arkını destekleyen önemli bir kas → m. tibialis posterior",
+          "extra": ""
+        },
+        {
+          "id": "P2",
+          "body": "Derin inspiryumda pulmoner kapağın kapanması gecikir",
+          "extra": "Normal fizyolojide inspiryumda pulmoner vasküler empedans ve venöz dönüşteki değişiklikler sağ ventrikül ejeksiyonunu uzatır; P2 gecikir ve fizyolojik S2 çiftleşmesi genişler."
+        },
+        {
+          "id": "Poiseuille",
+          "body": "Poiseuille denklemine göre vasküler direnç (R) = (8 · viskozite (η) · damar uzunluğu (L)) / (π · r⁴)",
+          "extra": "R vasküler direnci, η kan viskozitesini, L damar uzunluğunu, r damar yarıçapını temsil eder. İdeal model: sabit yarıçaplı bir boruda laminer akım. Gerçek damar ağının bütün davranışını tek başına açıklamaz."
+        },
+        {
+          "id": "BRAF",
+          "body": "Mutant BRAF inhibitörlerine örnekler → vemurafenib, dabrafenib",
+          "extra": "Melanom; 2018'de onaylanan üçüncü BRAF inhibitörü: enkorafenib"
+        }
+      ],
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "checks": [
+        {
+          "id": "S2",
+          "body": "Erişkinde dura mater ve arachnoid mater spinalis'in tipik sonlanma seviyesi:\n\nS2 vertebra düzeyi (bireysel değişkenlik vardır)",
+          "extra": "Erişkin MR çalışmalarında sonlanma seviyesi değişkendir; S2 tipik düzeydir."
+        },
+        {
+          "id": "CC",
+          "body": "El üzerine düşme sonrası akromiyoklaviküler eklem çıkığında kopabilen bağ:\n\nLig. coracoclaviculare",
+          "extra": "Yaralanmanın kapsamı mekanizma ve şiddete bağlıdır; her AC yaralanmasında korakoklaviküler bağ tamamen kopmaz."
+        },
+        {
+          "id": "TP",
+          "body": "Medial longitudinal ayak arkını destekleyen önemli bir kas → m. tibialis posterior",
+          "extra": ""
+        },
+        {
+          "id": "P2",
+          "body": "Derin inspiryumda pulmoner kapağın kapanması gecikir",
+          "extra": "Normal fizyolojide inspiryumda pulmoner vasküler empedans ve venöz dönüşteki değişiklikler sağ ventrikül ejeksiyonunu uzatır; P2 gecikir ve fizyolojik S2 çiftleşmesi genişler."
+        },
+        {
+          "id": "Poiseuille",
+          "body": "Poiseuille denklemine göre vasküler direnç (R) = (8 · viskozite (η) · damar uzunluğu (L)) / (π · r⁴)",
+          "extra": "R vasküler direnci, η kan viskozitesini, L damar uzunluğunu, r damar yarıçapını temsil eder. İdeal model: sabit yarıçaplı bir boruda laminer akım. Gerçek damar ağının bütün davranışını tek başına açıklamaz."
+        },
+        {
+          "id": "BRAF",
+          "body": "Mutant BRAF inhibitörlerine örnekler → vemurafenib, dabrafenib",
+          "extra": "Melanom; 2018'de onaylanan üçüncü BRAF inhibitörü: enkorafenib"
+        }
+      ],
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "checks": [
+        {
+          "id": "S2",
+          "body": "Erişkinde dura mater ve arachnoid mater spinalis'in tipik sonlanma seviyesi:\n\nS2 vertebra düzeyi (bireysel değişkenlik vardır)",
+          "extra": "Erişkin MR çalışmalarında sonlanma seviyesi değişkendir; S2 tipik düzeydir."
+        },
+        {
+          "id": "CC",
+          "body": "El üzerine düşme sonrası akromiyoklaviküler eklem çıkığında kopabilen bağ:\n\nLig. coracoclaviculare",
+          "extra": "Yaralanmanın kapsamı mekanizma ve şiddete bağlıdır; her AC yaralanmasında korakoklaviküler bağ tamamen kopmaz."
+        },
+        {
+          "id": "TP",
+          "body": "Medial longitudinal ayak arkını destekleyen önemli bir kas → m. tibialis posterior",
+          "extra": ""
+        },
+        {
+          "id": "P2",
+          "body": "Derin inspiryumda pulmoner kapağın kapanması gecikir",
+          "extra": "Normal fizyolojide inspiryumda pulmoner vasküler empedans ve venöz dönüşteki değişiklikler sağ ventrikül ejeksiyonunu uzatır; P2 gecikir ve fizyolojik S2 çiftleşmesi genişler."
+        },
+        {
+          "id": "Poiseuille",
+          "body": "Poiseuille denklemine göre vasküler direnç (R) = (8 · viskozite (η) · damar uzunluğu (L)) / (π · r⁴)",
+          "extra": "R vasküler direnci, η kan viskozitesini, L damar uzunluğunu, r damar yarıçapını temsil eder. İdeal model: sabit yarıçaplı bir boruda laminer akım. Gerçek damar ağının bütün davranışını tek başına açıklamaz."
+        },
+        {
+          "id": "BRAF",
+          "body": "Mutant BRAF inhibitörlerine örnekler → vemurafenib, dabrafenib",
+          "extra": "Melanom; 2018'de onaylanan üçüncü BRAF inhibitörü: enkorafenib"
+        }
+      ],
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "width": 320,
+      "checks": [
+        {
+          "id": "S2",
+          "body": "Erişkinde dura mater ve arachnoid mater spinalis'in tipik sonlanma seviyesi:\n\nS2 vertebra düzeyi (bireysel değişkenlik vardır)",
+          "extra": "Erişkin MR çalışmalarında sonlanma seviyesi değişkendir; S2 tipik düzeydir."
+        },
+        {
+          "id": "CC",
+          "body": "El üzerine düşme sonrası akromiyoklaviküler eklem çıkığında kopabilen bağ:\n\nLig. coracoclaviculare",
+          "extra": "Yaralanmanın kapsamı mekanizma ve şiddete bağlıdır; her AC yaralanmasında korakoklaviküler bağ tamamen kopmaz."
+        },
+        {
+          "id": "TP",
+          "body": "Medial longitudinal ayak arkını destekleyen önemli bir kas → m. tibialis posterior",
+          "extra": ""
+        },
+        {
+          "id": "P2",
+          "body": "Derin inspiryumda pulmoner kapağın kapanması gecikir",
+          "extra": "Normal fizyolojide inspiryumda pulmoner vasküler empedans ve venöz dönüşteki değişiklikler sağ ventrikül ejeksiyonunu uzatır; P2 gecikir ve fizyolojik S2 çiftleşmesi genişler."
+        },
+        {
+          "id": "Poiseuille",
+          "body": "Poiseuille denklemine göre vasküler direnç (R) = (8 · viskozite (η) · damar uzunluğu (L)) / (π · r⁴)",
+          "extra": "R vasküler direnci, η kan viskozitesini, L damar uzunluğunu, r damar yarıçapını temsil eder. İdeal model: sabit yarıçaplı bir boruda laminer akım. Gerçek damar ağının bütün davranışını tek başına açıklamaz."
+        },
+        {
+          "id": "BRAF",
+          "body": "Mutant BRAF inhibitörlerine örnekler → vemurafenib, dabrafenib",
+          "extra": "Melanom; 2018'de onaylanan üçüncü BRAF inhibitörü: enkorafenib"
+        }
+      ],
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "checks": [
+        {
+          "id": "S2",
+          "body": "Erişkinde dura mater ve arachnoid mater spinalis'in tipik sonlanma seviyesi:\n\nS2 vertebra düzeyi (bireysel değişkenlik vardır)",
+          "extra": "Erişkin MR çalışmalarında sonlanma seviyesi değişkendir; S2 tipik düzeydir."
+        },
+        {
+          "id": "CC",
+          "body": "El üzerine düşme sonrası akromiyoklaviküler eklem çıkığında kopabilen bağ:\n\nLig. coracoclaviculare",
+          "extra": "Yaralanmanın kapsamı mekanizma ve şiddete bağlıdır; her AC yaralanmasında korakoklaviküler bağ tamamen kopmaz."
+        },
+        {
+          "id": "TP",
+          "body": "Medial longitudinal ayak arkını destekleyen önemli bir kas → m. tibialis posterior",
+          "extra": ""
+        },
+        {
+          "id": "P2",
+          "body": "Derin inspiryumda pulmoner kapağın kapanması gecikir",
+          "extra": "Normal fizyolojide inspiryumda pulmoner vasküler empedans ve venöz dönüşteki değişiklikler sağ ventrikül ejeksiyonunu uzatır; P2 gecikir ve fizyolojik S2 çiftleşmesi genişler."
+        },
+        {
+          "id": "Poiseuille",
+          "body": "Poiseuille denklemine göre vasküler direnç (R) = (8 · viskozite (η) · damar uzunluğu (L)) / (π · r⁴)",
+          "extra": "R vasküler direnci, η kan viskozitesini, L damar uzunluğunu, r damar yarıçapını temsil eder. İdeal model: sabit yarıçaplı bir boruda laminer akım. Gerçek damar ağının bütün davranışını tek başına açıklamaz."
+        },
+        {
+          "id": "BRAF",
+          "body": "Mutant BRAF inhibitörlerine örnekler → vemurafenib, dabrafenib",
+          "extra": "Melanom; 2018'de onaylanan üçüncü BRAF inhibitörü: enkorafenib"
+        }
+      ],
+      "overflow": false,
+      "errors": []
+    }
+  ]
+}

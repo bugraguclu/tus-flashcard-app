@@ -80,6 +80,7 @@ const tools = [
   .tool-calculator { padding-block: 1.25rem; border-block: 1px solid #dde1e4; }
 
   .tool-feature-copy { align-self: center; }
+  .tool-card { padding-top: 1.5rem; }
 
   .tool-feature-stage {
     display: grid;
@@ -135,15 +136,15 @@ const tools = [
     min-block-size: 2.75rem;
     margin-block-start: 0.5rem;
     color: #0e7469;
-    font-weight: 700;
+    font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
 
-  .tool-link:hover { color: #0b5e55; }
+  @media (hover: hover) and (pointer: fine) { .tool-link:hover { color: #0b5e55; } }
   .tool-calculator .tool-link { margin-block-start: 0; }
 
   @media (min-width: 768px) {
-    .tool-feature { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+    .tool-feature { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 2rem; padding-top: 1.5rem; }
   }
 </style>

@@ -1,0 +1,289 @@
+{
+  "date": "2026-11-27",
+  "target": "http://127.0.0.1:4327",
+  "pages": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "route": "/",
+      "scroll": 320
+    },
+    {
+      "engine": "chromium",
+      "width": 320,
+      "route": "/puan-hesapla/",
+      "scroll": 320
+    },
+    {
+      "engine": "chromium",
+      "width": 320,
+      "route": "/referanslar/",
+      "scroll": 320
+    },
+    {
+      "engine": "chromium",
+      "width": 320,
+      "route": "/tus-calisma-rehberi/",
+      "scroll": 320
+    },
+    {
+      "engine": "chromium",
+      "width": 320,
+      "route": "/calisma-plani/",
+      "scroll": 320
+    },
+    {
+      "engine": "chromium",
+      "width": 320,
+      "route": "/kart-denemesi/",
+      "scroll": 320
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "route": "/",
+      "scroll": 390
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "route": "/puan-hesapla/",
+      "scroll": 390
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "route": "/referanslar/",
+      "scroll": 390
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "route": "/tus-calisma-rehberi/",
+      "scroll": 390
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "route": "/calisma-plani/",
+      "scroll": 390
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "route": "/kart-denemesi/",
+      "scroll": 390
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "route": "/",
+      "scroll": 1440
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "route": "/puan-hesapla/",
+      "scroll": 1440
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "route": "/referanslar/",
+      "scroll": 1440
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "route": "/tus-calisma-rehberi/",
+      "scroll": 1440
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "route": "/calisma-plani/",
+      "scroll": 1440
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "route": "/kart-denemesi/",
+      "scroll": 1440
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "route": "/",
+      "scroll": 320
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "route": "/puan-hesapla/",
+      "scroll": 320
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "route": "/referanslar/",
+      "scroll": 320
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "route": "/tus-calisma-rehberi/",
+      "scroll": 320
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "route": "/calisma-plani/",
+      "scroll": 320
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "route": "/kart-denemesi/",
+      "scroll": 320
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "route": "/",
+      "scroll": 390
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "route": "/puan-hesapla/",
+      "scroll": 390
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "route": "/referanslar/",
+      "scroll": 390
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "route": "/tus-calisma-rehberi/",
+      "scroll": 390
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "route": "/calisma-plani/",
+      "scroll": 390
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "route": "/kart-denemesi/",
+      "scroll": 390
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "route": "/",
+      "scroll": 1440
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "route": "/puan-hesapla/",
+      "scroll": 1440
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "route": "/referanslar/",
+      "scroll": 1440
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "route": "/tus-calisma-rehberi/",
+      "scroll": 1440
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "route": "/calisma-plani/",
+      "scroll": 1440
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "route": "/kart-denemesi/",
+      "scroll": 1440
+    }
+  ],
+  "checks": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "net": true,
+      "negativeNet": true,
+      "invalidSession": true,
+      "penalty": true,
+      "targetInverse": true,
+      "ceiling": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "net": true,
+      "negativeNet": true,
+      "invalidSession": true,
+      "penalty": true,
+      "targetInverse": true,
+      "ceiling": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "net": true,
+      "negativeNet": true,
+      "invalidSession": true,
+      "penalty": true,
+      "targetInverse": true,
+      "ceiling": true
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "net": true,
+      "negativeNet": true,
+      "invalidSession": true,
+      "penalty": true,
+      "targetInverse": true,
+      "ceiling": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "net": true,
+      "negativeNet": true,
+      "invalidSession": true,
+      "penalty": true,
+      "targetInverse": true,
+      "ceiling": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "net": true,
+      "negativeNet": true,
+      "invalidSession": true,
+      "penalty": true,
+      "targetInverse": true,
+      "ceiling": true
+    }
+  ],
+  "errors": [],
+  "demo": {
+    "cards": 33,
+    "decks": 11
+  }
+}

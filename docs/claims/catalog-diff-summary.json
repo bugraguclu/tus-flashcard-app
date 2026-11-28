@@ -1,0 +1,16 @@
+{
+  "baselineCommit": "fbd7d94",
+  "baselinePackageSha256": "794bf7d60e3ccf6e55342583097dc89d248894f098dd064a75b6397e509e7ace",
+  "currentPackageSha256": "7030ad699f7fd19b9f97ca666321133833bf3dfb47d8c1527bbae8b0e6fa0bd3",
+  "changedNotes": 160,
+  "noteChangeClasses": {
+    "answer-text-and-media-preserved": 66,
+    "answer-or-extra-text-changed": 94
+  },
+  "affectedReferences": 72,
+  "referenceChangeClasses": {
+    "answer-text-and-media-preserved": 36,
+    "answer-or-extra-text-changed": 36
+  },
+  "warning": "Normalization narrows changes; it does not verify medical truth, hints, cloze behavior or historical classifications."
+}

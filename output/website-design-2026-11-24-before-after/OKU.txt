@@ -1,0 +1,11 @@
+TusAnkiM — bütün değişiklikler: önce / sonra
+
+index.html dosyasını tarayıcıda açın. İnternet veya sunucu gerekmez.
+
+34 sayfa × masaüstü ve mobil, 28 bölüm karşılaştırması, 4 ortak alan (üst menü, alt bilgi, arama, mobil menü).
+
+Özet JPG görselleri uzun bölümlerin üst kısmını gösterir. Galerideki bölüm görselleri ve tekil önce/sonra JPG dosyaları tam uzunluktadır.
+
+Önce: 23 Kasım tasarım çalışmasından önce saklanan üretim çıktısı.
+Sonra: tasarım çalışmasından sonraki üretim çıktısı.
+34 sayfada içerik ve bölüm kontrolü: fark yok.

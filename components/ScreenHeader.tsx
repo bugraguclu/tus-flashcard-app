@@ -21,7 +21,7 @@ interface ScreenHeaderProps {
     leading?: 'back' | 'close' | 'none';
     /** Icon buttons or a compact button on the right; without them a spacer keeps the title placed. */
     actions?: React.ReactNode;
-    /** A coloured header (the Kronometre's): its background, and the arrow and title on it. */
+    /** An explicitly coloured header: its background, and the arrow and title on it. */
     tint?: { background: string; foreground: string };
 }
 
@@ -44,9 +44,8 @@ export default function ScreenHeader({
         <View
             style={[
                 styles.header,
-                tint
-                    ? { backgroundColor: tint.background, borderBottomWidth: 0 }
-                    : { backgroundColor: colors.bgCard, borderBottomColor: colors.border },
+                // Let the page's live theme continue through its header and safe area.
+                { backgroundColor: tint?.background ?? colors.transparent },
             ]}
         >
             {leading === 'none' ? <View style={styles.spacer} /> : (
@@ -88,7 +87,6 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         paddingHorizontal: Spacing.sm,
-        borderBottomWidth: StyleSheet.hairlineWidth,
     },
     titleBlock: { flex: 1, minWidth: 0, paddingVertical: Spacing.xs },
     titleBlockCentred: { alignItems: 'center' },

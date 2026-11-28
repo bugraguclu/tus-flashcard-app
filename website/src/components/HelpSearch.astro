@@ -112,14 +112,14 @@ const { entries, guideCount } = Astro.props;
     display: grid; place-items: center; width: 2.75rem; min-height: 2.75rem;
     margin-inline-end: -.625rem; border-radius: .5rem; color: #596166;
   }
-  #help-clear:hover { color: #0e7469; }
+  @media (hover: hover) and (pointer: fine) { #help-clear:hover { color: #0e7469; } }
   #help-results { margin-top: .625rem; background: #fff; border: 1px solid #dde1e4; border-radius: .75rem; }
   #help-results :global(li + li) { border-top: 1px solid #e9ecee; }
   #help-results :global(a) {
     display: grid; align-content: center; min-height: 2.75rem; gap: .125rem; padding: .7rem 1rem;
     border-radius: .5rem; color: #1d332e;
   }
-  #help-results :global(a:hover) { background: #f1f7f5; }
+  @media (hover: hover) and (pointer: fine) { #help-results :global(a:hover) { color: #0e7469; } }
   #help-results :global(a:focus-visible) { outline-offset: -3px; background: #f1f7f5; }
   #help-results :global(strong) { font-size: .9375rem; font-weight: 650; }
   #help-results :global(span) { font-size: .8125rem; line-height: 1.45; color: #596166; }

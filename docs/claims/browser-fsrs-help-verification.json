@@ -1,0 +1,1615 @@
+{
+  "startedAt": "2026-11-27T18:40:26.737Z",
+  "finishedAt": "2026-11-27T18:40:48.822Z",
+  "scope": "Local Turkish help copy transfer, links and anchors; English is a project document, not a published route. No semantic, native or learning-effect certification.",
+  "files": {
+    "docs/user-guide/tr/07-fsrs.md": "a1547f6adc677223ad7c281eb5bcc2711358ecba68072c0a2793871079b59977",
+    "website/src/data/help-intros.ts": "710a17f1822d414f9ac55f939eefefdca0227f9edd6d596ca6a39623ba48f892",
+    "website/dist/yardim/fsrs/index.html": "64635d96561ee5f0424824d9f34749d90e1ac9684d2f787dc49a622d8a695da8",
+    "website/dist/yardim/sozluk/index.html": "c70bf862e0962120077cd8630b447ce96c68e930c30f968d9f286ffbcbed57d7"
+  },
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "matched": [
+        {
+          "id": "FSRS-TR-01",
+          "textSha256": "d961e8458812b41523640a450e40b8c5793cf2899b702556c24890e02704ad79"
+        },
+        {
+          "id": "FSRS-TR-02",
+          "textSha256": "805d9d6d75fa0f6669b6fb7662ae6063ecb66ecf5e560f6bffa1d0dcce948421"
+        },
+        {
+          "id": "FSRS-TR-03",
+          "textSha256": "f09d181462b2e47e735bd50b524cd4035b755048467906fb47144fb1008d964b"
+        },
+        {
+          "id": "FSRS-TR-04",
+          "textSha256": "5825aab8e30d75751354abee46900f86b1b034cc1bb2d2d8c79317ddbdba8c17"
+        },
+        {
+          "id": "FSRS-TR-05",
+          "textSha256": "0fd34e9cccfec94358bcf85ab227912214d42b0542fcf32cf5077320c9506814"
+        },
+        {
+          "id": "FSRS-TR-06",
+          "textSha256": "3f21164f574199de524333546abd46cbad8a41b7a385b0fd4b6733f939eae503"
+        },
+        {
+          "id": "FSRS-TR-07",
+          "textSha256": "e7dacc87a81cf6a3b8d9d0686ce1b6b6adc98e44979ea6c5aac78d18b8f0ef85"
+        },
+        {
+          "id": "FSRS-TR-08",
+          "textSha256": "9660372303e83fbafcc7c803b21bd436ebd330d920ee4ed0f92fde83fd6f5d80"
+        },
+        {
+          "id": "FSRS-TR-09",
+          "textSha256": "0d662d41939fff0078470f0779017d131db0b87ecbb147f2361a60afda30f45b"
+        },
+        {
+          "id": "FSRS-TR-10",
+          "textSha256": "11ed3dbc88a5afb748971e7d1ba5a935dcad2d648c625a731fd355480ea5fb1d"
+        },
+        {
+          "id": "FSRS-TR-11",
+          "textSha256": "3959021a880f47bcbcbf1c1a316e0e922b7d674bc64e3540057a30271017975b"
+        },
+        {
+          "id": "FSRS-TR-12",
+          "textSha256": "9c7263d2303d4c2c48f6eabd9fd13630d095c9a5e9150ea3a73390bd446be49b"
+        },
+        {
+          "id": "FSRS-TR-13",
+          "textSha256": "1671c93ef3d2c656dd5ae78af205bbd960ea3ea10274101adadb296e594914ad"
+        },
+        {
+          "id": "FSRS-TR-14",
+          "textSha256": "ae43a4fdecf6fdb4af95138e974bae779b657699e11dd1ded0fbbb446a2e7bc6"
+        },
+        {
+          "id": "FSRS-TR-15",
+          "textSha256": "cbb57fe8a184bee73eb23eb92651b4bf680bd9dbe52530d9ff9a824767dd0e4e"
+        },
+        {
+          "id": "FSRS-TR-16",
+          "textSha256": "f991899b9deb80beb8dff012291f10d46295e039ecf945072dbe83e253711a6c"
+        },
+        {
+          "id": "FSRS-TR-17",
+          "textSha256": "ef76284ce18fc2d1bff9a6b89e1debe6c24d5c6868afa61c2b17908669b2f1e6"
+        },
+        {
+          "id": "FSRS-TR-18",
+          "textSha256": "a212b100f00adc163e88d35dca06f38cf43e492e645d67d005e30f298d884acd"
+        },
+        {
+          "id": "FSRS-TR-19",
+          "textSha256": "72445e44d1394519f377b15fde1e6db1a2eea57d1b180146611ba5dfa296d6fd"
+        },
+        {
+          "id": "FSRS-TR-20",
+          "textSha256": "59518398eb2ee3187f07cfbaf48c1064812c7e35435431a24cf0656176b067df"
+        },
+        {
+          "id": "FSRS-TR-21",
+          "textSha256": "5cec3d2b20230d6176043408c21cfe8c969044bdc3d563360b4add401746cae4"
+        },
+        {
+          "id": "FSRS-TR-22",
+          "textSha256": "a8e0047a2763fad2509794b3261ca0a10ab3c4a08f8d05f1b75a3513b73af078"
+        },
+        {
+          "id": "FSRS-TR-23",
+          "textSha256": "8a675c11e23a8fc4fff4dab41a6a5586f28da1947136000476d96edbf9816db8"
+        },
+        {
+          "id": "FSRS-TR-24",
+          "textSha256": "db55496144e5d52a7cb3422213ffddf6fd97214e1e7d5abd3e670528cb6fed71"
+        },
+        {
+          "id": "FSRS-TR-25",
+          "textSha256": "a80a5bfa26d83734aff928ac30c2521cdc5a07b18093e881da6dc281fa45301b"
+        },
+        {
+          "id": "FSRS-TR-26",
+          "textSha256": "23fa6d3d6a455f29cd411c61ee0e0bdbf031b22735e328b5ed0de4854ccbd951"
+        },
+        {
+          "id": "FSRS-TR-27",
+          "textSha256": "f44c06911c353dc1d8058e7defc7170ece1ff6a485ac1935f2b280d32c4f9929"
+        },
+        {
+          "id": "FSRS-TR-28",
+          "textSha256": "f4fa6bfe6186df9af0f4ef3800ea9fb63335d5c0d114a0614a51c52ca04fc5bd"
+        },
+        {
+          "id": "FSRS-TR-29",
+          "textSha256": "07c54d0c36aa3398235bb06eb761db8f6e4bcdb2b72686a185ad16a7b2f5d7e2"
+        },
+        {
+          "id": "FSRS-TR-30",
+          "textSha256": "397f7bc7e52503969ed602b28df0b230489a3f323f72405e5fcc0e3d0d5d6efa"
+        },
+        {
+          "id": "FSRS-TR-31",
+          "textSha256": "7b06d130916a48b22402038afde35b43e7e6f746140c499aca615ff1ab0e110a"
+        },
+        {
+          "id": "FSRS-TR-32",
+          "textSha256": "8ab63e1739997de9d2eb813f00f69e638220a033f46b52d31bb8bd4f337e31dd"
+        },
+        {
+          "id": "FSRS-TR-33",
+          "textSha256": "479aaae28b79e615a5c87fc41baa7b921cc41defba65ff1431ce6a0f260c71f2"
+        },
+        {
+          "id": "FSRS-TR-34",
+          "textSha256": "f49854951646908841b15266a27e427c8307d3891d50bae107e1ece4f101b1a0"
+        },
+        {
+          "id": "FSRS-TR-35",
+          "textSha256": "2b6e17f807310e2c8b8c21c0cb89b18fbf1264c7d1a0bb0747dd75e6c51dc5ce"
+        },
+        {
+          "id": "FSRS-TR-36",
+          "textSha256": "e358168ea2ebc425cb0b09c1c424357de97eed9540dd7579abcbb75f985bd141"
+        },
+        {
+          "id": "FSRS-TR-37",
+          "textSha256": "5414a8b1293db83b1a66da2ac974e3c17d0206d07491ada1bc7965f33b3ed7ec"
+        },
+        {
+          "id": "FSRS-TR-38",
+          "textSha256": "5e42eaa52260cfd3f5a2b5cfd6f3aa227dbe644d9e7674b14878f16f009bb74d"
+        },
+        {
+          "id": "FSRS-TR-39",
+          "textSha256": "33d924bb0bfe1aa5dcf3cc4403ace59357cd34f9e7c245bdf480eab7adc3d351"
+        },
+        {
+          "id": "FSRS-TR-40",
+          "textSha256": "e635782b0e393f2dfaf06213eb74bc16d6579cd11ba5e05ca997c567e216bbe8"
+        },
+        {
+          "id": "FSRS-TR-41",
+          "textSha256": "008bb03659d8910199244296f54aba0e494c70d524b8935b7eb8496d5886da3e"
+        },
+        {
+          "id": "FSRS-TR-42",
+          "textSha256": "0a1d24e431f7045aa0d926f22a7a450b6d869ebe8bf4ffb92bda61d5923a6ca4"
+        },
+        {
+          "id": "FSRS-TR-43",
+          "textSha256": "589d84ceb81ce9ec4c04e477cebc155cc20fcc12e53889ed67b1ee3bbe15f49c"
+        },
+        {
+          "id": "FSRS-TR-44",
+          "textSha256": "e890a274300a1f9ffe529d43bbebca11b8dd58c2152bd8c2cda29b4d23c4dc26"
+        },
+        {
+          "id": "FSRS-TR-45",
+          "textSha256": "5e93c61c7cbd9191357f41dd194b8d312abf80bd37508decb954191f296f1b33"
+        },
+        {
+          "id": "FSRS-TR-46",
+          "textSha256": "3572e42c17ffaad602080494ecf0ecdefb691a825ed5f5137cf4117b26040445"
+        },
+        {
+          "id": "FSRS-TR-47",
+          "textSha256": "50abf76cb0f516b834e729ce53a9f3429a5f7110519af89450f1648fe94c6ec5"
+        },
+        {
+          "id": "FSRS-TR-48",
+          "textSha256": "f2dcd1a81a4159d39e420a1e4121877e5131155261a385055302e3c43cf2acf9"
+        },
+        {
+          "id": "FSRS-TR-49",
+          "textSha256": "a99ea709c234cc0963be3a0aef32f2e4d5205629612cbc1dd5415d58fa182563"
+        },
+        {
+          "id": "FSRS-TR-50",
+          "textSha256": "34f8ad09efd77923523c215f0a8638eb0cd44216ca596b97214e873f085c08e0"
+        },
+        {
+          "id": "FSRS-TR-51",
+          "textSha256": "07f3e019599be043911551cb23df3f1e61d23cc1ff5b3b0f8cb379bc993ac13e"
+        },
+        {
+          "id": "FSRS-TR-52",
+          "textSha256": "2fd8ee9de76dc7d30396fe533297abc254541f5154d0190e386866fe4e3c4ba3"
+        },
+        {
+          "id": "FSRS-TR-53",
+          "textSha256": "c8fb4939570ff74d925c99bbb564068a6c6e0a85242d862cf15969b4ec29e07d"
+        },
+        {
+          "id": "FSRS-TR-54",
+          "textSha256": "814f746f5235f457befe1c742f48bd0d45297ea7e36fadef4405d338a3e18ba6"
+        },
+        {
+          "id": "FSRS-TR-55",
+          "textSha256": "81a82a555b3a7a4810445ba40e601a3d9e14e430a75d1f6f3df58e0733e8b009"
+        },
+        {
+          "id": "FSRS-TR-56",
+          "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+        },
+        {
+          "id": "FSRS-TR-57",
+          "textSha256": "bc4b1e2ac40804d45f6524f954e33b005bd614734acf268741a25332d1ee51d9"
+        },
+        {
+          "id": "FSRS-TR-58",
+          "textSha256": "ac04843b873026ac15c9e20a053ec2d570a42605e2d2d65bdeaaac4e20cde684"
+        },
+        {
+          "id": "FSRS-TR-59",
+          "textSha256": "cb92b69c42f0a0ddae195fe14e5d77a98ec165ee646f63cbfe667cfe272d2f24"
+        }
+      ],
+      "localLinks": [
+        "/yardim/deste-secenekleri/#fsrs",
+        "/yardim/kartlarim-ve-arama/#card-info",
+        "#reschedule",
+        "/yardim/yedekler/",
+        "/yardim/deste-secenekleri/#daily-limits",
+        "/yardim/anki-ile-kullanma/",
+        "/yardim/deste-secenekleri/",
+        "/yardim/temel-kavramlar/#scheduler",
+        "/yardim/kartlarim-ve-arama/"
+      ],
+      "anchors": [
+        "what-is-fsrs",
+        "turn-on-fsrs",
+        "desired-retention",
+        "optimize",
+        "evaluate-and-simulate",
+        "reschedule",
+        "memory-state",
+        "when-to-use",
+        "differences"
+      ],
+      "overflowPx": 0,
+      "pageErrors": [],
+      "glossaryScopePassed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "matched": [
+        {
+          "id": "FSRS-TR-01",
+          "textSha256": "d961e8458812b41523640a450e40b8c5793cf2899b702556c24890e02704ad79"
+        },
+        {
+          "id": "FSRS-TR-02",
+          "textSha256": "805d9d6d75fa0f6669b6fb7662ae6063ecb66ecf5e560f6bffa1d0dcce948421"
+        },
+        {
+          "id": "FSRS-TR-03",
+          "textSha256": "f09d181462b2e47e735bd50b524cd4035b755048467906fb47144fb1008d964b"
+        },
+        {
+          "id": "FSRS-TR-04",
+          "textSha256": "5825aab8e30d75751354abee46900f86b1b034cc1bb2d2d8c79317ddbdba8c17"
+        },
+        {
+          "id": "FSRS-TR-05",
+          "textSha256": "0fd34e9cccfec94358bcf85ab227912214d42b0542fcf32cf5077320c9506814"
+        },
+        {
+          "id": "FSRS-TR-06",
+          "textSha256": "3f21164f574199de524333546abd46cbad8a41b7a385b0fd4b6733f939eae503"
+        },
+        {
+          "id": "FSRS-TR-07",
+          "textSha256": "e7dacc87a81cf6a3b8d9d0686ce1b6b6adc98e44979ea6c5aac78d18b8f0ef85"
+        },
+        {
+          "id": "FSRS-TR-08",
+          "textSha256": "9660372303e83fbafcc7c803b21bd436ebd330d920ee4ed0f92fde83fd6f5d80"
+        },
+        {
+          "id": "FSRS-TR-09",
+          "textSha256": "0d662d41939fff0078470f0779017d131db0b87ecbb147f2361a60afda30f45b"
+        },
+        {
+          "id": "FSRS-TR-10",
+          "textSha256": "11ed3dbc88a5afb748971e7d1ba5a935dcad2d648c625a731fd355480ea5fb1d"
+        },
+        {
+          "id": "FSRS-TR-11",
+          "textSha256": "3959021a880f47bcbcbf1c1a316e0e922b7d674bc64e3540057a30271017975b"
+        },
+        {
+          "id": "FSRS-TR-12",
+          "textSha256": "9c7263d2303d4c2c48f6eabd9fd13630d095c9a5e9150ea3a73390bd446be49b"
+        },
+        {
+          "id": "FSRS-TR-13",
+          "textSha256": "1671c93ef3d2c656dd5ae78af205bbd960ea3ea10274101adadb296e594914ad"
+        },
+        {
+          "id": "FSRS-TR-14",
+          "textSha256": "ae43a4fdecf6fdb4af95138e974bae779b657699e11dd1ded0fbbb446a2e7bc6"
+        },
+        {
+          "id": "FSRS-TR-15",
+          "textSha256": "cbb57fe8a184bee73eb23eb92651b4bf680bd9dbe52530d9ff9a824767dd0e4e"
+        },
+        {
+          "id": "FSRS-TR-16",
+          "textSha256": "f991899b9deb80beb8dff012291f10d46295e039ecf945072dbe83e253711a6c"
+        },
+        {
+          "id": "FSRS-TR-17",
+          "textSha256": "ef76284ce18fc2d1bff9a6b89e1debe6c24d5c6868afa61c2b17908669b2f1e6"
+        },
+        {
+          "id": "FSRS-TR-18",
+          "textSha256": "a212b100f00adc163e88d35dca06f38cf43e492e645d67d005e30f298d884acd"
+        },
+        {
+          "id": "FSRS-TR-19",
+          "textSha256": "72445e44d1394519f377b15fde1e6db1a2eea57d1b180146611ba5dfa296d6fd"
+        },
+        {
+          "id": "FSRS-TR-20",
+          "textSha256": "59518398eb2ee3187f07cfbaf48c1064812c7e35435431a24cf0656176b067df"
+        },
+        {
+          "id": "FSRS-TR-21",
+          "textSha256": "5cec3d2b20230d6176043408c21cfe8c969044bdc3d563360b4add401746cae4"
+        },
+        {
+          "id": "FSRS-TR-22",
+          "textSha256": "a8e0047a2763fad2509794b3261ca0a10ab3c4a08f8d05f1b75a3513b73af078"
+        },
+        {
+          "id": "FSRS-TR-23",
+          "textSha256": "8a675c11e23a8fc4fff4dab41a6a5586f28da1947136000476d96edbf9816db8"
+        },
+        {
+          "id": "FSRS-TR-24",
+          "textSha256": "db55496144e5d52a7cb3422213ffddf6fd97214e1e7d5abd3e670528cb6fed71"
+        },
+        {
+          "id": "FSRS-TR-25",
+          "textSha256": "a80a5bfa26d83734aff928ac30c2521cdc5a07b18093e881da6dc281fa45301b"
+        },
+        {
+          "id": "FSRS-TR-26",
+          "textSha256": "23fa6d3d6a455f29cd411c61ee0e0bdbf031b22735e328b5ed0de4854ccbd951"
+        },
+        {
+          "id": "FSRS-TR-27",
+          "textSha256": "f44c06911c353dc1d8058e7defc7170ece1ff6a485ac1935f2b280d32c4f9929"
+        },
+        {
+          "id": "FSRS-TR-28",
+          "textSha256": "f4fa6bfe6186df9af0f4ef3800ea9fb63335d5c0d114a0614a51c52ca04fc5bd"
+        },
+        {
+          "id": "FSRS-TR-29",
+          "textSha256": "07c54d0c36aa3398235bb06eb761db8f6e4bcdb2b72686a185ad16a7b2f5d7e2"
+        },
+        {
+          "id": "FSRS-TR-30",
+          "textSha256": "397f7bc7e52503969ed602b28df0b230489a3f323f72405e5fcc0e3d0d5d6efa"
+        },
+        {
+          "id": "FSRS-TR-31",
+          "textSha256": "7b06d130916a48b22402038afde35b43e7e6f746140c499aca615ff1ab0e110a"
+        },
+        {
+          "id": "FSRS-TR-32",
+          "textSha256": "8ab63e1739997de9d2eb813f00f69e638220a033f46b52d31bb8bd4f337e31dd"
+        },
+        {
+          "id": "FSRS-TR-33",
+          "textSha256": "479aaae28b79e615a5c87fc41baa7b921cc41defba65ff1431ce6a0f260c71f2"
+        },
+        {
+          "id": "FSRS-TR-34",
+          "textSha256": "f49854951646908841b15266a27e427c8307d3891d50bae107e1ece4f101b1a0"
+        },
+        {
+          "id": "FSRS-TR-35",
+          "textSha256": "2b6e17f807310e2c8b8c21c0cb89b18fbf1264c7d1a0bb0747dd75e6c51dc5ce"
+        },
+        {
+          "id": "FSRS-TR-36",
+          "textSha256": "e358168ea2ebc425cb0b09c1c424357de97eed9540dd7579abcbb75f985bd141"
+        },
+        {
+          "id": "FSRS-TR-37",
+          "textSha256": "5414a8b1293db83b1a66da2ac974e3c17d0206d07491ada1bc7965f33b3ed7ec"
+        },
+        {
+          "id": "FSRS-TR-38",
+          "textSha256": "5e42eaa52260cfd3f5a2b5cfd6f3aa227dbe644d9e7674b14878f16f009bb74d"
+        },
+        {
+          "id": "FSRS-TR-39",
+          "textSha256": "33d924bb0bfe1aa5dcf3cc4403ace59357cd34f9e7c245bdf480eab7adc3d351"
+        },
+        {
+          "id": "FSRS-TR-40",
+          "textSha256": "e635782b0e393f2dfaf06213eb74bc16d6579cd11ba5e05ca997c567e216bbe8"
+        },
+        {
+          "id": "FSRS-TR-41",
+          "textSha256": "008bb03659d8910199244296f54aba0e494c70d524b8935b7eb8496d5886da3e"
+        },
+        {
+          "id": "FSRS-TR-42",
+          "textSha256": "0a1d24e431f7045aa0d926f22a7a450b6d869ebe8bf4ffb92bda61d5923a6ca4"
+        },
+        {
+          "id": "FSRS-TR-43",
+          "textSha256": "589d84ceb81ce9ec4c04e477cebc155cc20fcc12e53889ed67b1ee3bbe15f49c"
+        },
+        {
+          "id": "FSRS-TR-44",
+          "textSha256": "e890a274300a1f9ffe529d43bbebca11b8dd58c2152bd8c2cda29b4d23c4dc26"
+        },
+        {
+          "id": "FSRS-TR-45",
+          "textSha256": "5e93c61c7cbd9191357f41dd194b8d312abf80bd37508decb954191f296f1b33"
+        },
+        {
+          "id": "FSRS-TR-46",
+          "textSha256": "3572e42c17ffaad602080494ecf0ecdefb691a825ed5f5137cf4117b26040445"
+        },
+        {
+          "id": "FSRS-TR-47",
+          "textSha256": "50abf76cb0f516b834e729ce53a9f3429a5f7110519af89450f1648fe94c6ec5"
+        },
+        {
+          "id": "FSRS-TR-48",
+          "textSha256": "f2dcd1a81a4159d39e420a1e4121877e5131155261a385055302e3c43cf2acf9"
+        },
+        {
+          "id": "FSRS-TR-49",
+          "textSha256": "a99ea709c234cc0963be3a0aef32f2e4d5205629612cbc1dd5415d58fa182563"
+        },
+        {
+          "id": "FSRS-TR-50",
+          "textSha256": "34f8ad09efd77923523c215f0a8638eb0cd44216ca596b97214e873f085c08e0"
+        },
+        {
+          "id": "FSRS-TR-51",
+          "textSha256": "07f3e019599be043911551cb23df3f1e61d23cc1ff5b3b0f8cb379bc993ac13e"
+        },
+        {
+          "id": "FSRS-TR-52",
+          "textSha256": "2fd8ee9de76dc7d30396fe533297abc254541f5154d0190e386866fe4e3c4ba3"
+        },
+        {
+          "id": "FSRS-TR-53",
+          "textSha256": "c8fb4939570ff74d925c99bbb564068a6c6e0a85242d862cf15969b4ec29e07d"
+        },
+        {
+          "id": "FSRS-TR-54",
+          "textSha256": "814f746f5235f457befe1c742f48bd0d45297ea7e36fadef4405d338a3e18ba6"
+        },
+        {
+          "id": "FSRS-TR-55",
+          "textSha256": "81a82a555b3a7a4810445ba40e601a3d9e14e430a75d1f6f3df58e0733e8b009"
+        },
+        {
+          "id": "FSRS-TR-56",
+          "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+        },
+        {
+          "id": "FSRS-TR-57",
+          "textSha256": "bc4b1e2ac40804d45f6524f954e33b005bd614734acf268741a25332d1ee51d9"
+        },
+        {
+          "id": "FSRS-TR-58",
+          "textSha256": "ac04843b873026ac15c9e20a053ec2d570a42605e2d2d65bdeaaac4e20cde684"
+        },
+        {
+          "id": "FSRS-TR-59",
+          "textSha256": "cb92b69c42f0a0ddae195fe14e5d77a98ec165ee646f63cbfe667cfe272d2f24"
+        }
+      ],
+      "localLinks": [
+        "/yardim/deste-secenekleri/#fsrs",
+        "/yardim/kartlarim-ve-arama/#card-info",
+        "#reschedule",
+        "/yardim/yedekler/",
+        "/yardim/deste-secenekleri/#daily-limits",
+        "/yardim/anki-ile-kullanma/",
+        "/yardim/deste-secenekleri/",
+        "/yardim/temel-kavramlar/#scheduler",
+        "/yardim/kartlarim-ve-arama/"
+      ],
+      "anchors": [
+        "what-is-fsrs",
+        "turn-on-fsrs",
+        "desired-retention",
+        "optimize",
+        "evaluate-and-simulate",
+        "reschedule",
+        "memory-state",
+        "when-to-use",
+        "differences"
+      ],
+      "overflowPx": 0,
+      "pageErrors": [],
+      "glossaryScopePassed": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "matched": [
+        {
+          "id": "FSRS-TR-01",
+          "textSha256": "d961e8458812b41523640a450e40b8c5793cf2899b702556c24890e02704ad79"
+        },
+        {
+          "id": "FSRS-TR-02",
+          "textSha256": "805d9d6d75fa0f6669b6fb7662ae6063ecb66ecf5e560f6bffa1d0dcce948421"
+        },
+        {
+          "id": "FSRS-TR-03",
+          "textSha256": "f09d181462b2e47e735bd50b524cd4035b755048467906fb47144fb1008d964b"
+        },
+        {
+          "id": "FSRS-TR-04",
+          "textSha256": "5825aab8e30d75751354abee46900f86b1b034cc1bb2d2d8c79317ddbdba8c17"
+        },
+        {
+          "id": "FSRS-TR-05",
+          "textSha256": "0fd34e9cccfec94358bcf85ab227912214d42b0542fcf32cf5077320c9506814"
+        },
+        {
+          "id": "FSRS-TR-06",
+          "textSha256": "3f21164f574199de524333546abd46cbad8a41b7a385b0fd4b6733f939eae503"
+        },
+        {
+          "id": "FSRS-TR-07",
+          "textSha256": "e7dacc87a81cf6a3b8d9d0686ce1b6b6adc98e44979ea6c5aac78d18b8f0ef85"
+        },
+        {
+          "id": "FSRS-TR-08",
+          "textSha256": "9660372303e83fbafcc7c803b21bd436ebd330d920ee4ed0f92fde83fd6f5d80"
+        },
+        {
+          "id": "FSRS-TR-09",
+          "textSha256": "0d662d41939fff0078470f0779017d131db0b87ecbb147f2361a60afda30f45b"
+        },
+        {
+          "id": "FSRS-TR-10",
+          "textSha256": "11ed3dbc88a5afb748971e7d1ba5a935dcad2d648c625a731fd355480ea5fb1d"
+        },
+        {
+          "id": "FSRS-TR-11",
+          "textSha256": "3959021a880f47bcbcbf1c1a316e0e922b7d674bc64e3540057a30271017975b"
+        },
+        {
+          "id": "FSRS-TR-12",
+          "textSha256": "9c7263d2303d4c2c48f6eabd9fd13630d095c9a5e9150ea3a73390bd446be49b"
+        },
+        {
+          "id": "FSRS-TR-13",
+          "textSha256": "1671c93ef3d2c656dd5ae78af205bbd960ea3ea10274101adadb296e594914ad"
+        },
+        {
+          "id": "FSRS-TR-14",
+          "textSha256": "ae43a4fdecf6fdb4af95138e974bae779b657699e11dd1ded0fbbb446a2e7bc6"
+        },
+        {
+          "id": "FSRS-TR-15",
+          "textSha256": "cbb57fe8a184bee73eb23eb92651b4bf680bd9dbe52530d9ff9a824767dd0e4e"
+        },
+        {
+          "id": "FSRS-TR-16",
+          "textSha256": "f991899b9deb80beb8dff012291f10d46295e039ecf945072dbe83e253711a6c"
+        },
+        {
+          "id": "FSRS-TR-17",
+          "textSha256": "ef76284ce18fc2d1bff9a6b89e1debe6c24d5c6868afa61c2b17908669b2f1e6"
+        },
+        {
+          "id": "FSRS-TR-18",
+          "textSha256": "a212b100f00adc163e88d35dca06f38cf43e492e645d67d005e30f298d884acd"
+        },
+        {
+          "id": "FSRS-TR-19",
+          "textSha256": "72445e44d1394519f377b15fde1e6db1a2eea57d1b180146611ba5dfa296d6fd"
+        },
+        {
+          "id": "FSRS-TR-20",
+          "textSha256": "59518398eb2ee3187f07cfbaf48c1064812c7e35435431a24cf0656176b067df"
+        },
+        {
+          "id": "FSRS-TR-21",
+          "textSha256": "5cec3d2b20230d6176043408c21cfe8c969044bdc3d563360b4add401746cae4"
+        },
+        {
+          "id": "FSRS-TR-22",
+          "textSha256": "a8e0047a2763fad2509794b3261ca0a10ab3c4a08f8d05f1b75a3513b73af078"
+        },
+        {
+          "id": "FSRS-TR-23",
+          "textSha256": "8a675c11e23a8fc4fff4dab41a6a5586f28da1947136000476d96edbf9816db8"
+        },
+        {
+          "id": "FSRS-TR-24",
+          "textSha256": "db55496144e5d52a7cb3422213ffddf6fd97214e1e7d5abd3e670528cb6fed71"
+        },
+        {
+          "id": "FSRS-TR-25",
+          "textSha256": "a80a5bfa26d83734aff928ac30c2521cdc5a07b18093e881da6dc281fa45301b"
+        },
+        {
+          "id": "FSRS-TR-26",
+          "textSha256": "23fa6d3d6a455f29cd411c61ee0e0bdbf031b22735e328b5ed0de4854ccbd951"
+        },
+        {
+          "id": "FSRS-TR-27",
+          "textSha256": "f44c06911c353dc1d8058e7defc7170ece1ff6a485ac1935f2b280d32c4f9929"
+        },
+        {
+          "id": "FSRS-TR-28",
+          "textSha256": "f4fa6bfe6186df9af0f4ef3800ea9fb63335d5c0d114a0614a51c52ca04fc5bd"
+        },
+        {
+          "id": "FSRS-TR-29",
+          "textSha256": "07c54d0c36aa3398235bb06eb761db8f6e4bcdb2b72686a185ad16a7b2f5d7e2"
+        },
+        {
+          "id": "FSRS-TR-30",
+          "textSha256": "397f7bc7e52503969ed602b28df0b230489a3f323f72405e5fcc0e3d0d5d6efa"
+        },
+        {
+          "id": "FSRS-TR-31",
+          "textSha256": "7b06d130916a48b22402038afde35b43e7e6f746140c499aca615ff1ab0e110a"
+        },
+        {
+          "id": "FSRS-TR-32",
+          "textSha256": "8ab63e1739997de9d2eb813f00f69e638220a033f46b52d31bb8bd4f337e31dd"
+        },
+        {
+          "id": "FSRS-TR-33",
+          "textSha256": "479aaae28b79e615a5c87fc41baa7b921cc41defba65ff1431ce6a0f260c71f2"
+        },
+        {
+          "id": "FSRS-TR-34",
+          "textSha256": "f49854951646908841b15266a27e427c8307d3891d50bae107e1ece4f101b1a0"
+        },
+        {
+          "id": "FSRS-TR-35",
+          "textSha256": "2b6e17f807310e2c8b8c21c0cb89b18fbf1264c7d1a0bb0747dd75e6c51dc5ce"
+        },
+        {
+          "id": "FSRS-TR-36",
+          "textSha256": "e358168ea2ebc425cb0b09c1c424357de97eed9540dd7579abcbb75f985bd141"
+        },
+        {
+          "id": "FSRS-TR-37",
+          "textSha256": "5414a8b1293db83b1a66da2ac974e3c17d0206d07491ada1bc7965f33b3ed7ec"
+        },
+        {
+          "id": "FSRS-TR-38",
+          "textSha256": "5e42eaa52260cfd3f5a2b5cfd6f3aa227dbe644d9e7674b14878f16f009bb74d"
+        },
+        {
+          "id": "FSRS-TR-39",
+          "textSha256": "33d924bb0bfe1aa5dcf3cc4403ace59357cd34f9e7c245bdf480eab7adc3d351"
+        },
+        {
+          "id": "FSRS-TR-40",
+          "textSha256": "e635782b0e393f2dfaf06213eb74bc16d6579cd11ba5e05ca997c567e216bbe8"
+        },
+        {
+          "id": "FSRS-TR-41",
+          "textSha256": "008bb03659d8910199244296f54aba0e494c70d524b8935b7eb8496d5886da3e"
+        },
+        {
+          "id": "FSRS-TR-42",
+          "textSha256": "0a1d24e431f7045aa0d926f22a7a450b6d869ebe8bf4ffb92bda61d5923a6ca4"
+        },
+        {
+          "id": "FSRS-TR-43",
+          "textSha256": "589d84ceb81ce9ec4c04e477cebc155cc20fcc12e53889ed67b1ee3bbe15f49c"
+        },
+        {
+          "id": "FSRS-TR-44",
+          "textSha256": "e890a274300a1f9ffe529d43bbebca11b8dd58c2152bd8c2cda29b4d23c4dc26"
+        },
+        {
+          "id": "FSRS-TR-45",
+          "textSha256": "5e93c61c7cbd9191357f41dd194b8d312abf80bd37508decb954191f296f1b33"
+        },
+        {
+          "id": "FSRS-TR-46",
+          "textSha256": "3572e42c17ffaad602080494ecf0ecdefb691a825ed5f5137cf4117b26040445"
+        },
+        {
+          "id": "FSRS-TR-47",
+          "textSha256": "50abf76cb0f516b834e729ce53a9f3429a5f7110519af89450f1648fe94c6ec5"
+        },
+        {
+          "id": "FSRS-TR-48",
+          "textSha256": "f2dcd1a81a4159d39e420a1e4121877e5131155261a385055302e3c43cf2acf9"
+        },
+        {
+          "id": "FSRS-TR-49",
+          "textSha256": "a99ea709c234cc0963be3a0aef32f2e4d5205629612cbc1dd5415d58fa182563"
+        },
+        {
+          "id": "FSRS-TR-50",
+          "textSha256": "34f8ad09efd77923523c215f0a8638eb0cd44216ca596b97214e873f085c08e0"
+        },
+        {
+          "id": "FSRS-TR-51",
+          "textSha256": "07f3e019599be043911551cb23df3f1e61d23cc1ff5b3b0f8cb379bc993ac13e"
+        },
+        {
+          "id": "FSRS-TR-52",
+          "textSha256": "2fd8ee9de76dc7d30396fe533297abc254541f5154d0190e386866fe4e3c4ba3"
+        },
+        {
+          "id": "FSRS-TR-53",
+          "textSha256": "c8fb4939570ff74d925c99bbb564068a6c6e0a85242d862cf15969b4ec29e07d"
+        },
+        {
+          "id": "FSRS-TR-54",
+          "textSha256": "814f746f5235f457befe1c742f48bd0d45297ea7e36fadef4405d338a3e18ba6"
+        },
+        {
+          "id": "FSRS-TR-55",
+          "textSha256": "81a82a555b3a7a4810445ba40e601a3d9e14e430a75d1f6f3df58e0733e8b009"
+        },
+        {
+          "id": "FSRS-TR-56",
+          "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+        },
+        {
+          "id": "FSRS-TR-57",
+          "textSha256": "bc4b1e2ac40804d45f6524f954e33b005bd614734acf268741a25332d1ee51d9"
+        },
+        {
+          "id": "FSRS-TR-58",
+          "textSha256": "ac04843b873026ac15c9e20a053ec2d570a42605e2d2d65bdeaaac4e20cde684"
+        },
+        {
+          "id": "FSRS-TR-59",
+          "textSha256": "cb92b69c42f0a0ddae195fe14e5d77a98ec165ee646f63cbfe667cfe272d2f24"
+        }
+      ],
+      "localLinks": [
+        "/yardim/deste-secenekleri/#fsrs",
+        "/yardim/kartlarim-ve-arama/#card-info",
+        "#reschedule",
+        "/yardim/yedekler/",
+        "/yardim/deste-secenekleri/#daily-limits",
+        "/yardim/anki-ile-kullanma/",
+        "/yardim/deste-secenekleri/",
+        "/yardim/temel-kavramlar/#scheduler",
+        "/yardim/kartlarim-ve-arama/"
+      ],
+      "anchors": [
+        "what-is-fsrs",
+        "turn-on-fsrs",
+        "desired-retention",
+        "optimize",
+        "evaluate-and-simulate",
+        "reschedule",
+        "memory-state",
+        "when-to-use",
+        "differences"
+      ],
+      "overflowPx": 0,
+      "pageErrors": [],
+      "glossaryScopePassed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "matched": [
+        {
+          "id": "FSRS-TR-01",
+          "textSha256": "d961e8458812b41523640a450e40b8c5793cf2899b702556c24890e02704ad79"
+        },
+        {
+          "id": "FSRS-TR-02",
+          "textSha256": "805d9d6d75fa0f6669b6fb7662ae6063ecb66ecf5e560f6bffa1d0dcce948421"
+        },
+        {
+          "id": "FSRS-TR-03",
+          "textSha256": "f09d181462b2e47e735bd50b524cd4035b755048467906fb47144fb1008d964b"
+        },
+        {
+          "id": "FSRS-TR-04",
+          "textSha256": "5825aab8e30d75751354abee46900f86b1b034cc1bb2d2d8c79317ddbdba8c17"
+        },
+        {
+          "id": "FSRS-TR-05",
+          "textSha256": "0fd34e9cccfec94358bcf85ab227912214d42b0542fcf32cf5077320c9506814"
+        },
+        {
+          "id": "FSRS-TR-06",
+          "textSha256": "3f21164f574199de524333546abd46cbad8a41b7a385b0fd4b6733f939eae503"
+        },
+        {
+          "id": "FSRS-TR-07",
+          "textSha256": "e7dacc87a81cf6a3b8d9d0686ce1b6b6adc98e44979ea6c5aac78d18b8f0ef85"
+        },
+        {
+          "id": "FSRS-TR-08",
+          "textSha256": "9660372303e83fbafcc7c803b21bd436ebd330d920ee4ed0f92fde83fd6f5d80"
+        },
+        {
+          "id": "FSRS-TR-09",
+          "textSha256": "0d662d41939fff0078470f0779017d131db0b87ecbb147f2361a60afda30f45b"
+        },
+        {
+          "id": "FSRS-TR-10",
+          "textSha256": "11ed3dbc88a5afb748971e7d1ba5a935dcad2d648c625a731fd355480ea5fb1d"
+        },
+        {
+          "id": "FSRS-TR-11",
+          "textSha256": "3959021a880f47bcbcbf1c1a316e0e922b7d674bc64e3540057a30271017975b"
+        },
+        {
+          "id": "FSRS-TR-12",
+          "textSha256": "9c7263d2303d4c2c48f6eabd9fd13630d095c9a5e9150ea3a73390bd446be49b"
+        },
+        {
+          "id": "FSRS-TR-13",
+          "textSha256": "1671c93ef3d2c656dd5ae78af205bbd960ea3ea10274101adadb296e594914ad"
+        },
+        {
+          "id": "FSRS-TR-14",
+          "textSha256": "ae43a4fdecf6fdb4af95138e974bae779b657699e11dd1ded0fbbb446a2e7bc6"
+        },
+        {
+          "id": "FSRS-TR-15",
+          "textSha256": "cbb57fe8a184bee73eb23eb92651b4bf680bd9dbe52530d9ff9a824767dd0e4e"
+        },
+        {
+          "id": "FSRS-TR-16",
+          "textSha256": "f991899b9deb80beb8dff012291f10d46295e039ecf945072dbe83e253711a6c"
+        },
+        {
+          "id": "FSRS-TR-17",
+          "textSha256": "ef76284ce18fc2d1bff9a6b89e1debe6c24d5c6868afa61c2b17908669b2f1e6"
+        },
+        {
+          "id": "FSRS-TR-18",
+          "textSha256": "a212b100f00adc163e88d35dca06f38cf43e492e645d67d005e30f298d884acd"
+        },
+        {
+          "id": "FSRS-TR-19",
+          "textSha256": "72445e44d1394519f377b15fde1e6db1a2eea57d1b180146611ba5dfa296d6fd"
+        },
+        {
+          "id": "FSRS-TR-20",
+          "textSha256": "59518398eb2ee3187f07cfbaf48c1064812c7e35435431a24cf0656176b067df"
+        },
+        {
+          "id": "FSRS-TR-21",
+          "textSha256": "5cec3d2b20230d6176043408c21cfe8c969044bdc3d563360b4add401746cae4"
+        },
+        {
+          "id": "FSRS-TR-22",
+          "textSha256": "a8e0047a2763fad2509794b3261ca0a10ab3c4a08f8d05f1b75a3513b73af078"
+        },
+        {
+          "id": "FSRS-TR-23",
+          "textSha256": "8a675c11e23a8fc4fff4dab41a6a5586f28da1947136000476d96edbf9816db8"
+        },
+        {
+          "id": "FSRS-TR-24",
+          "textSha256": "db55496144e5d52a7cb3422213ffddf6fd97214e1e7d5abd3e670528cb6fed71"
+        },
+        {
+          "id": "FSRS-TR-25",
+          "textSha256": "a80a5bfa26d83734aff928ac30c2521cdc5a07b18093e881da6dc281fa45301b"
+        },
+        {
+          "id": "FSRS-TR-26",
+          "textSha256": "23fa6d3d6a455f29cd411c61ee0e0bdbf031b22735e328b5ed0de4854ccbd951"
+        },
+        {
+          "id": "FSRS-TR-27",
+          "textSha256": "f44c06911c353dc1d8058e7defc7170ece1ff6a485ac1935f2b280d32c4f9929"
+        },
+        {
+          "id": "FSRS-TR-28",
+          "textSha256": "f4fa6bfe6186df9af0f4ef3800ea9fb63335d5c0d114a0614a51c52ca04fc5bd"
+        },
+        {
+          "id": "FSRS-TR-29",
+          "textSha256": "07c54d0c36aa3398235bb06eb761db8f6e4bcdb2b72686a185ad16a7b2f5d7e2"
+        },
+        {
+          "id": "FSRS-TR-30",
+          "textSha256": "397f7bc7e52503969ed602b28df0b230489a3f323f72405e5fcc0e3d0d5d6efa"
+        },
+        {
+          "id": "FSRS-TR-31",
+          "textSha256": "7b06d130916a48b22402038afde35b43e7e6f746140c499aca615ff1ab0e110a"
+        },
+        {
+          "id": "FSRS-TR-32",
+          "textSha256": "8ab63e1739997de9d2eb813f00f69e638220a033f46b52d31bb8bd4f337e31dd"
+        },
+        {
+          "id": "FSRS-TR-33",
+          "textSha256": "479aaae28b79e615a5c87fc41baa7b921cc41defba65ff1431ce6a0f260c71f2"
+        },
+        {
+          "id": "FSRS-TR-34",
+          "textSha256": "f49854951646908841b15266a27e427c8307d3891d50bae107e1ece4f101b1a0"
+        },
+        {
+          "id": "FSRS-TR-35",
+          "textSha256": "2b6e17f807310e2c8b8c21c0cb89b18fbf1264c7d1a0bb0747dd75e6c51dc5ce"
+        },
+        {
+          "id": "FSRS-TR-36",
+          "textSha256": "e358168ea2ebc425cb0b09c1c424357de97eed9540dd7579abcbb75f985bd141"
+        },
+        {
+          "id": "FSRS-TR-37",
+          "textSha256": "5414a8b1293db83b1a66da2ac974e3c17d0206d07491ada1bc7965f33b3ed7ec"
+        },
+        {
+          "id": "FSRS-TR-38",
+          "textSha256": "5e42eaa52260cfd3f5a2b5cfd6f3aa227dbe644d9e7674b14878f16f009bb74d"
+        },
+        {
+          "id": "FSRS-TR-39",
+          "textSha256": "33d924bb0bfe1aa5dcf3cc4403ace59357cd34f9e7c245bdf480eab7adc3d351"
+        },
+        {
+          "id": "FSRS-TR-40",
+          "textSha256": "e635782b0e393f2dfaf06213eb74bc16d6579cd11ba5e05ca997c567e216bbe8"
+        },
+        {
+          "id": "FSRS-TR-41",
+          "textSha256": "008bb03659d8910199244296f54aba0e494c70d524b8935b7eb8496d5886da3e"
+        },
+        {
+          "id": "FSRS-TR-42",
+          "textSha256": "0a1d24e431f7045aa0d926f22a7a450b6d869ebe8bf4ffb92bda61d5923a6ca4"
+        },
+        {
+          "id": "FSRS-TR-43",
+          "textSha256": "589d84ceb81ce9ec4c04e477cebc155cc20fcc12e53889ed67b1ee3bbe15f49c"
+        },
+        {
+          "id": "FSRS-TR-44",
+          "textSha256": "e890a274300a1f9ffe529d43bbebca11b8dd58c2152bd8c2cda29b4d23c4dc26"
+        },
+        {
+          "id": "FSRS-TR-45",
+          "textSha256": "5e93c61c7cbd9191357f41dd194b8d312abf80bd37508decb954191f296f1b33"
+        },
+        {
+          "id": "FSRS-TR-46",
+          "textSha256": "3572e42c17ffaad602080494ecf0ecdefb691a825ed5f5137cf4117b26040445"
+        },
+        {
+          "id": "FSRS-TR-47",
+          "textSha256": "50abf76cb0f516b834e729ce53a9f3429a5f7110519af89450f1648fe94c6ec5"
+        },
+        {
+          "id": "FSRS-TR-48",
+          "textSha256": "f2dcd1a81a4159d39e420a1e4121877e5131155261a385055302e3c43cf2acf9"
+        },
+        {
+          "id": "FSRS-TR-49",
+          "textSha256": "a99ea709c234cc0963be3a0aef32f2e4d5205629612cbc1dd5415d58fa182563"
+        },
+        {
+          "id": "FSRS-TR-50",
+          "textSha256": "34f8ad09efd77923523c215f0a8638eb0cd44216ca596b97214e873f085c08e0"
+        },
+        {
+          "id": "FSRS-TR-51",
+          "textSha256": "07f3e019599be043911551cb23df3f1e61d23cc1ff5b3b0f8cb379bc993ac13e"
+        },
+        {
+          "id": "FSRS-TR-52",
+          "textSha256": "2fd8ee9de76dc7d30396fe533297abc254541f5154d0190e386866fe4e3c4ba3"
+        },
+        {
+          "id": "FSRS-TR-53",
+          "textSha256": "c8fb4939570ff74d925c99bbb564068a6c6e0a85242d862cf15969b4ec29e07d"
+        },
+        {
+          "id": "FSRS-TR-54",
+          "textSha256": "814f746f5235f457befe1c742f48bd0d45297ea7e36fadef4405d338a3e18ba6"
+        },
+        {
+          "id": "FSRS-TR-55",
+          "textSha256": "81a82a555b3a7a4810445ba40e601a3d9e14e430a75d1f6f3df58e0733e8b009"
+        },
+        {
+          "id": "FSRS-TR-56",
+          "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+        },
+        {
+          "id": "FSRS-TR-57",
+          "textSha256": "bc4b1e2ac40804d45f6524f954e33b005bd614734acf268741a25332d1ee51d9"
+        },
+        {
+          "id": "FSRS-TR-58",
+          "textSha256": "ac04843b873026ac15c9e20a053ec2d570a42605e2d2d65bdeaaac4e20cde684"
+        },
+        {
+          "id": "FSRS-TR-59",
+          "textSha256": "cb92b69c42f0a0ddae195fe14e5d77a98ec165ee646f63cbfe667cfe272d2f24"
+        }
+      ],
+      "localLinks": [
+        "/yardim/deste-secenekleri/#fsrs",
+        "/yardim/kartlarim-ve-arama/#card-info",
+        "#reschedule",
+        "/yardim/yedekler/",
+        "/yardim/deste-secenekleri/#daily-limits",
+        "/yardim/anki-ile-kullanma/",
+        "/yardim/deste-secenekleri/",
+        "/yardim/temel-kavramlar/#scheduler",
+        "/yardim/kartlarim-ve-arama/"
+      ],
+      "anchors": [
+        "what-is-fsrs",
+        "turn-on-fsrs",
+        "desired-retention",
+        "optimize",
+        "evaluate-and-simulate",
+        "reschedule",
+        "memory-state",
+        "when-to-use",
+        "differences"
+      ],
+      "overflowPx": 0,
+      "pageErrors": [],
+      "glossaryScopePassed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "matched": [
+        {
+          "id": "FSRS-TR-01",
+          "textSha256": "d961e8458812b41523640a450e40b8c5793cf2899b702556c24890e02704ad79"
+        },
+        {
+          "id": "FSRS-TR-02",
+          "textSha256": "805d9d6d75fa0f6669b6fb7662ae6063ecb66ecf5e560f6bffa1d0dcce948421"
+        },
+        {
+          "id": "FSRS-TR-03",
+          "textSha256": "f09d181462b2e47e735bd50b524cd4035b755048467906fb47144fb1008d964b"
+        },
+        {
+          "id": "FSRS-TR-04",
+          "textSha256": "5825aab8e30d75751354abee46900f86b1b034cc1bb2d2d8c79317ddbdba8c17"
+        },
+        {
+          "id": "FSRS-TR-05",
+          "textSha256": "0fd34e9cccfec94358bcf85ab227912214d42b0542fcf32cf5077320c9506814"
+        },
+        {
+          "id": "FSRS-TR-06",
+          "textSha256": "3f21164f574199de524333546abd46cbad8a41b7a385b0fd4b6733f939eae503"
+        },
+        {
+          "id": "FSRS-TR-07",
+          "textSha256": "e7dacc87a81cf6a3b8d9d0686ce1b6b6adc98e44979ea6c5aac78d18b8f0ef85"
+        },
+        {
+          "id": "FSRS-TR-08",
+          "textSha256": "9660372303e83fbafcc7c803b21bd436ebd330d920ee4ed0f92fde83fd6f5d80"
+        },
+        {
+          "id": "FSRS-TR-09",
+          "textSha256": "0d662d41939fff0078470f0779017d131db0b87ecbb147f2361a60afda30f45b"
+        },
+        {
+          "id": "FSRS-TR-10",
+          "textSha256": "11ed3dbc88a5afb748971e7d1ba5a935dcad2d648c625a731fd355480ea5fb1d"
+        },
+        {
+          "id": "FSRS-TR-11",
+          "textSha256": "3959021a880f47bcbcbf1c1a316e0e922b7d674bc64e3540057a30271017975b"
+        },
+        {
+          "id": "FSRS-TR-12",
+          "textSha256": "9c7263d2303d4c2c48f6eabd9fd13630d095c9a5e9150ea3a73390bd446be49b"
+        },
+        {
+          "id": "FSRS-TR-13",
+          "textSha256": "1671c93ef3d2c656dd5ae78af205bbd960ea3ea10274101adadb296e594914ad"
+        },
+        {
+          "id": "FSRS-TR-14",
+          "textSha256": "ae43a4fdecf6fdb4af95138e974bae779b657699e11dd1ded0fbbb446a2e7bc6"
+        },
+        {
+          "id": "FSRS-TR-15",
+          "textSha256": "cbb57fe8a184bee73eb23eb92651b4bf680bd9dbe52530d9ff9a824767dd0e4e"
+        },
+        {
+          "id": "FSRS-TR-16",
+          "textSha256": "f991899b9deb80beb8dff012291f10d46295e039ecf945072dbe83e253711a6c"
+        },
+        {
+          "id": "FSRS-TR-17",
+          "textSha256": "ef76284ce18fc2d1bff9a6b89e1debe6c24d5c6868afa61c2b17908669b2f1e6"
+        },
+        {
+          "id": "FSRS-TR-18",
+          "textSha256": "a212b100f00adc163e88d35dca06f38cf43e492e645d67d005e30f298d884acd"
+        },
+        {
+          "id": "FSRS-TR-19",
+          "textSha256": "72445e44d1394519f377b15fde1e6db1a2eea57d1b180146611ba5dfa296d6fd"
+        },
+        {
+          "id": "FSRS-TR-20",
+          "textSha256": "59518398eb2ee3187f07cfbaf48c1064812c7e35435431a24cf0656176b067df"
+        },
+        {
+          "id": "FSRS-TR-21",
+          "textSha256": "5cec3d2b20230d6176043408c21cfe8c969044bdc3d563360b4add401746cae4"
+        },
+        {
+          "id": "FSRS-TR-22",
+          "textSha256": "a8e0047a2763fad2509794b3261ca0a10ab3c4a08f8d05f1b75a3513b73af078"
+        },
+        {
+          "id": "FSRS-TR-23",
+          "textSha256": "8a675c11e23a8fc4fff4dab41a6a5586f28da1947136000476d96edbf9816db8"
+        },
+        {
+          "id": "FSRS-TR-24",
+          "textSha256": "db55496144e5d52a7cb3422213ffddf6fd97214e1e7d5abd3e670528cb6fed71"
+        },
+        {
+          "id": "FSRS-TR-25",
+          "textSha256": "a80a5bfa26d83734aff928ac30c2521cdc5a07b18093e881da6dc281fa45301b"
+        },
+        {
+          "id": "FSRS-TR-26",
+          "textSha256": "23fa6d3d6a455f29cd411c61ee0e0bdbf031b22735e328b5ed0de4854ccbd951"
+        },
+        {
+          "id": "FSRS-TR-27",
+          "textSha256": "f44c06911c353dc1d8058e7defc7170ece1ff6a485ac1935f2b280d32c4f9929"
+        },
+        {
+          "id": "FSRS-TR-28",
+          "textSha256": "f4fa6bfe6186df9af0f4ef3800ea9fb63335d5c0d114a0614a51c52ca04fc5bd"
+        },
+        {
+          "id": "FSRS-TR-29",
+          "textSha256": "07c54d0c36aa3398235bb06eb761db8f6e4bcdb2b72686a185ad16a7b2f5d7e2"
+        },
+        {
+          "id": "FSRS-TR-30",
+          "textSha256": "397f7bc7e52503969ed602b28df0b230489a3f323f72405e5fcc0e3d0d5d6efa"
+        },
+        {
+          "id": "FSRS-TR-31",
+          "textSha256": "7b06d130916a48b22402038afde35b43e7e6f746140c499aca615ff1ab0e110a"
+        },
+        {
+          "id": "FSRS-TR-32",
+          "textSha256": "8ab63e1739997de9d2eb813f00f69e638220a033f46b52d31bb8bd4f337e31dd"
+        },
+        {
+          "id": "FSRS-TR-33",
+          "textSha256": "479aaae28b79e615a5c87fc41baa7b921cc41defba65ff1431ce6a0f260c71f2"
+        },
+        {
+          "id": "FSRS-TR-34",
+          "textSha256": "f49854951646908841b15266a27e427c8307d3891d50bae107e1ece4f101b1a0"
+        },
+        {
+          "id": "FSRS-TR-35",
+          "textSha256": "2b6e17f807310e2c8b8c21c0cb89b18fbf1264c7d1a0bb0747dd75e6c51dc5ce"
+        },
+        {
+          "id": "FSRS-TR-36",
+          "textSha256": "e358168ea2ebc425cb0b09c1c424357de97eed9540dd7579abcbb75f985bd141"
+        },
+        {
+          "id": "FSRS-TR-37",
+          "textSha256": "5414a8b1293db83b1a66da2ac974e3c17d0206d07491ada1bc7965f33b3ed7ec"
+        },
+        {
+          "id": "FSRS-TR-38",
+          "textSha256": "5e42eaa52260cfd3f5a2b5cfd6f3aa227dbe644d9e7674b14878f16f009bb74d"
+        },
+        {
+          "id": "FSRS-TR-39",
+          "textSha256": "33d924bb0bfe1aa5dcf3cc4403ace59357cd34f9e7c245bdf480eab7adc3d351"
+        },
+        {
+          "id": "FSRS-TR-40",
+          "textSha256": "e635782b0e393f2dfaf06213eb74bc16d6579cd11ba5e05ca997c567e216bbe8"
+        },
+        {
+          "id": "FSRS-TR-41",
+          "textSha256": "008bb03659d8910199244296f54aba0e494c70d524b8935b7eb8496d5886da3e"
+        },
+        {
+          "id": "FSRS-TR-42",
+          "textSha256": "0a1d24e431f7045aa0d926f22a7a450b6d869ebe8bf4ffb92bda61d5923a6ca4"
+        },
+        {
+          "id": "FSRS-TR-43",
+          "textSha256": "589d84ceb81ce9ec4c04e477cebc155cc20fcc12e53889ed67b1ee3bbe15f49c"
+        },
+        {
+          "id": "FSRS-TR-44",
+          "textSha256": "e890a274300a1f9ffe529d43bbebca11b8dd58c2152bd8c2cda29b4d23c4dc26"
+        },
+        {
+          "id": "FSRS-TR-45",
+          "textSha256": "5e93c61c7cbd9191357f41dd194b8d312abf80bd37508decb954191f296f1b33"
+        },
+        {
+          "id": "FSRS-TR-46",
+          "textSha256": "3572e42c17ffaad602080494ecf0ecdefb691a825ed5f5137cf4117b26040445"
+        },
+        {
+          "id": "FSRS-TR-47",
+          "textSha256": "50abf76cb0f516b834e729ce53a9f3429a5f7110519af89450f1648fe94c6ec5"
+        },
+        {
+          "id": "FSRS-TR-48",
+          "textSha256": "f2dcd1a81a4159d39e420a1e4121877e5131155261a385055302e3c43cf2acf9"
+        },
+        {
+          "id": "FSRS-TR-49",
+          "textSha256": "a99ea709c234cc0963be3a0aef32f2e4d5205629612cbc1dd5415d58fa182563"
+        },
+        {
+          "id": "FSRS-TR-50",
+          "textSha256": "34f8ad09efd77923523c215f0a8638eb0cd44216ca596b97214e873f085c08e0"
+        },
+        {
+          "id": "FSRS-TR-51",
+          "textSha256": "07f3e019599be043911551cb23df3f1e61d23cc1ff5b3b0f8cb379bc993ac13e"
+        },
+        {
+          "id": "FSRS-TR-52",
+          "textSha256": "2fd8ee9de76dc7d30396fe533297abc254541f5154d0190e386866fe4e3c4ba3"
+        },
+        {
+          "id": "FSRS-TR-53",
+          "textSha256": "c8fb4939570ff74d925c99bbb564068a6c6e0a85242d862cf15969b4ec29e07d"
+        },
+        {
+          "id": "FSRS-TR-54",
+          "textSha256": "814f746f5235f457befe1c742f48bd0d45297ea7e36fadef4405d338a3e18ba6"
+        },
+        {
+          "id": "FSRS-TR-55",
+          "textSha256": "81a82a555b3a7a4810445ba40e601a3d9e14e430a75d1f6f3df58e0733e8b009"
+        },
+        {
+          "id": "FSRS-TR-56",
+          "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+        },
+        {
+          "id": "FSRS-TR-57",
+          "textSha256": "bc4b1e2ac40804d45f6524f954e33b005bd614734acf268741a25332d1ee51d9"
+        },
+        {
+          "id": "FSRS-TR-58",
+          "textSha256": "ac04843b873026ac15c9e20a053ec2d570a42605e2d2d65bdeaaac4e20cde684"
+        },
+        {
+          "id": "FSRS-TR-59",
+          "textSha256": "cb92b69c42f0a0ddae195fe14e5d77a98ec165ee646f63cbfe667cfe272d2f24"
+        }
+      ],
+      "localLinks": [
+        "/yardim/deste-secenekleri/#fsrs",
+        "/yardim/kartlarim-ve-arama/#card-info",
+        "#reschedule",
+        "/yardim/yedekler/",
+        "/yardim/deste-secenekleri/#daily-limits",
+        "/yardim/anki-ile-kullanma/",
+        "/yardim/deste-secenekleri/",
+        "/yardim/temel-kavramlar/#scheduler",
+        "/yardim/kartlarim-ve-arama/"
+      ],
+      "anchors": [
+        "what-is-fsrs",
+        "turn-on-fsrs",
+        "desired-retention",
+        "optimize",
+        "evaluate-and-simulate",
+        "reschedule",
+        "memory-state",
+        "when-to-use",
+        "differences"
+      ],
+      "overflowPx": 0,
+      "pageErrors": [],
+      "glossaryScopePassed": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "matched": [
+        {
+          "id": "FSRS-TR-01",
+          "textSha256": "d961e8458812b41523640a450e40b8c5793cf2899b702556c24890e02704ad79"
+        },
+        {
+          "id": "FSRS-TR-02",
+          "textSha256": "805d9d6d75fa0f6669b6fb7662ae6063ecb66ecf5e560f6bffa1d0dcce948421"
+        },
+        {
+          "id": "FSRS-TR-03",
+          "textSha256": "f09d181462b2e47e735bd50b524cd4035b755048467906fb47144fb1008d964b"
+        },
+        {
+          "id": "FSRS-TR-04",
+          "textSha256": "5825aab8e30d75751354abee46900f86b1b034cc1bb2d2d8c79317ddbdba8c17"
+        },
+        {
+          "id": "FSRS-TR-05",
+          "textSha256": "0fd34e9cccfec94358bcf85ab227912214d42b0542fcf32cf5077320c9506814"
+        },
+        {
+          "id": "FSRS-TR-06",
+          "textSha256": "3f21164f574199de524333546abd46cbad8a41b7a385b0fd4b6733f939eae503"
+        },
+        {
+          "id": "FSRS-TR-07",
+          "textSha256": "e7dacc87a81cf6a3b8d9d0686ce1b6b6adc98e44979ea6c5aac78d18b8f0ef85"
+        },
+        {
+          "id": "FSRS-TR-08",
+          "textSha256": "9660372303e83fbafcc7c803b21bd436ebd330d920ee4ed0f92fde83fd6f5d80"
+        },
+        {
+          "id": "FSRS-TR-09",
+          "textSha256": "0d662d41939fff0078470f0779017d131db0b87ecbb147f2361a60afda30f45b"
+        },
+        {
+          "id": "FSRS-TR-10",
+          "textSha256": "11ed3dbc88a5afb748971e7d1ba5a935dcad2d648c625a731fd355480ea5fb1d"
+        },
+        {
+          "id": "FSRS-TR-11",
+          "textSha256": "3959021a880f47bcbcbf1c1a316e0e922b7d674bc64e3540057a30271017975b"
+        },
+        {
+          "id": "FSRS-TR-12",
+          "textSha256": "9c7263d2303d4c2c48f6eabd9fd13630d095c9a5e9150ea3a73390bd446be49b"
+        },
+        {
+          "id": "FSRS-TR-13",
+          "textSha256": "1671c93ef3d2c656dd5ae78af205bbd960ea3ea10274101adadb296e594914ad"
+        },
+        {
+          "id": "FSRS-TR-14",
+          "textSha256": "ae43a4fdecf6fdb4af95138e974bae779b657699e11dd1ded0fbbb446a2e7bc6"
+        },
+        {
+          "id": "FSRS-TR-15",
+          "textSha256": "cbb57fe8a184bee73eb23eb92651b4bf680bd9dbe52530d9ff9a824767dd0e4e"
+        },
+        {
+          "id": "FSRS-TR-16",
+          "textSha256": "f991899b9deb80beb8dff012291f10d46295e039ecf945072dbe83e253711a6c"
+        },
+        {
+          "id": "FSRS-TR-17",
+          "textSha256": "ef76284ce18fc2d1bff9a6b89e1debe6c24d5c6868afa61c2b17908669b2f1e6"
+        },
+        {
+          "id": "FSRS-TR-18",
+          "textSha256": "a212b100f00adc163e88d35dca06f38cf43e492e645d67d005e30f298d884acd"
+        },
+        {
+          "id": "FSRS-TR-19",
+          "textSha256": "72445e44d1394519f377b15fde1e6db1a2eea57d1b180146611ba5dfa296d6fd"
+        },
+        {
+          "id": "FSRS-TR-20",
+          "textSha256": "59518398eb2ee3187f07cfbaf48c1064812c7e35435431a24cf0656176b067df"
+        },
+        {
+          "id": "FSRS-TR-21",
+          "textSha256": "5cec3d2b20230d6176043408c21cfe8c969044bdc3d563360b4add401746cae4"
+        },
+        {
+          "id": "FSRS-TR-22",
+          "textSha256": "a8e0047a2763fad2509794b3261ca0a10ab3c4a08f8d05f1b75a3513b73af078"
+        },
+        {
+          "id": "FSRS-TR-23",
+          "textSha256": "8a675c11e23a8fc4fff4dab41a6a5586f28da1947136000476d96edbf9816db8"
+        },
+        {
+          "id": "FSRS-TR-24",
+          "textSha256": "db55496144e5d52a7cb3422213ffddf6fd97214e1e7d5abd3e670528cb6fed71"
+        },
+        {
+          "id": "FSRS-TR-25",
+          "textSha256": "a80a5bfa26d83734aff928ac30c2521cdc5a07b18093e881da6dc281fa45301b"
+        },
+        {
+          "id": "FSRS-TR-26",
+          "textSha256": "23fa6d3d6a455f29cd411c61ee0e0bdbf031b22735e328b5ed0de4854ccbd951"
+        },
+        {
+          "id": "FSRS-TR-27",
+          "textSha256": "f44c06911c353dc1d8058e7defc7170ece1ff6a485ac1935f2b280d32c4f9929"
+        },
+        {
+          "id": "FSRS-TR-28",
+          "textSha256": "f4fa6bfe6186df9af0f4ef3800ea9fb63335d5c0d114a0614a51c52ca04fc5bd"
+        },
+        {
+          "id": "FSRS-TR-29",
+          "textSha256": "07c54d0c36aa3398235bb06eb761db8f6e4bcdb2b72686a185ad16a7b2f5d7e2"
+        },
+        {
+          "id": "FSRS-TR-30",
+          "textSha256": "397f7bc7e52503969ed602b28df0b230489a3f323f72405e5fcc0e3d0d5d6efa"
+        },
+        {
+          "id": "FSRS-TR-31",
+          "textSha256": "7b06d130916a48b22402038afde35b43e7e6f746140c499aca615ff1ab0e110a"
+        },
+        {
+          "id": "FSRS-TR-32",
+          "textSha256": "8ab63e1739997de9d2eb813f00f69e638220a033f46b52d31bb8bd4f337e31dd"
+        },
+        {
+          "id": "FSRS-TR-33",
+          "textSha256": "479aaae28b79e615a5c87fc41baa7b921cc41defba65ff1431ce6a0f260c71f2"
+        },
+        {
+          "id": "FSRS-TR-34",
+          "textSha256": "f49854951646908841b15266a27e427c8307d3891d50bae107e1ece4f101b1a0"
+        },
+        {
+          "id": "FSRS-TR-35",
+          "textSha256": "2b6e17f807310e2c8b8c21c0cb89b18fbf1264c7d1a0bb0747dd75e6c51dc5ce"
+        },
+        {
+          "id": "FSRS-TR-36",
+          "textSha256": "e358168ea2ebc425cb0b09c1c424357de97eed9540dd7579abcbb75f985bd141"
+        },
+        {
+          "id": "FSRS-TR-37",
+          "textSha256": "5414a8b1293db83b1a66da2ac974e3c17d0206d07491ada1bc7965f33b3ed7ec"
+        },
+        {
+          "id": "FSRS-TR-38",
+          "textSha256": "5e42eaa52260cfd3f5a2b5cfd6f3aa227dbe644d9e7674b14878f16f009bb74d"
+        },
+        {
+          "id": "FSRS-TR-39",
+          "textSha256": "33d924bb0bfe1aa5dcf3cc4403ace59357cd34f9e7c245bdf480eab7adc3d351"
+        },
+        {
+          "id": "FSRS-TR-40",
+          "textSha256": "e635782b0e393f2dfaf06213eb74bc16d6579cd11ba5e05ca997c567e216bbe8"
+        },
+        {
+          "id": "FSRS-TR-41",
+          "textSha256": "008bb03659d8910199244296f54aba0e494c70d524b8935b7eb8496d5886da3e"
+        },
+        {
+          "id": "FSRS-TR-42",
+          "textSha256": "0a1d24e431f7045aa0d926f22a7a450b6d869ebe8bf4ffb92bda61d5923a6ca4"
+        },
+        {
+          "id": "FSRS-TR-43",
+          "textSha256": "589d84ceb81ce9ec4c04e477cebc155cc20fcc12e53889ed67b1ee3bbe15f49c"
+        },
+        {
+          "id": "FSRS-TR-44",
+          "textSha256": "e890a274300a1f9ffe529d43bbebca11b8dd58c2152bd8c2cda29b4d23c4dc26"
+        },
+        {
+          "id": "FSRS-TR-45",
+          "textSha256": "5e93c61c7cbd9191357f41dd194b8d312abf80bd37508decb954191f296f1b33"
+        },
+        {
+          "id": "FSRS-TR-46",
+          "textSha256": "3572e42c17ffaad602080494ecf0ecdefb691a825ed5f5137cf4117b26040445"
+        },
+        {
+          "id": "FSRS-TR-47",
+          "textSha256": "50abf76cb0f516b834e729ce53a9f3429a5f7110519af89450f1648fe94c6ec5"
+        },
+        {
+          "id": "FSRS-TR-48",
+          "textSha256": "f2dcd1a81a4159d39e420a1e4121877e5131155261a385055302e3c43cf2acf9"
+        },
+        {
+          "id": "FSRS-TR-49",
+          "textSha256": "a99ea709c234cc0963be3a0aef32f2e4d5205629612cbc1dd5415d58fa182563"
+        },
+        {
+          "id": "FSRS-TR-50",
+          "textSha256": "34f8ad09efd77923523c215f0a8638eb0cd44216ca596b97214e873f085c08e0"
+        },
+        {
+          "id": "FSRS-TR-51",
+          "textSha256": "07f3e019599be043911551cb23df3f1e61d23cc1ff5b3b0f8cb379bc993ac13e"
+        },
+        {
+          "id": "FSRS-TR-52",
+          "textSha256": "2fd8ee9de76dc7d30396fe533297abc254541f5154d0190e386866fe4e3c4ba3"
+        },
+        {
+          "id": "FSRS-TR-53",
+          "textSha256": "c8fb4939570ff74d925c99bbb564068a6c6e0a85242d862cf15969b4ec29e07d"
+        },
+        {
+          "id": "FSRS-TR-54",
+          "textSha256": "814f746f5235f457befe1c742f48bd0d45297ea7e36fadef4405d338a3e18ba6"
+        },
+        {
+          "id": "FSRS-TR-55",
+          "textSha256": "81a82a555b3a7a4810445ba40e601a3d9e14e430a75d1f6f3df58e0733e8b009"
+        },
+        {
+          "id": "FSRS-TR-56",
+          "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+        },
+        {
+          "id": "FSRS-TR-57",
+          "textSha256": "bc4b1e2ac40804d45f6524f954e33b005bd614734acf268741a25332d1ee51d9"
+        },
+        {
+          "id": "FSRS-TR-58",
+          "textSha256": "ac04843b873026ac15c9e20a053ec2d570a42605e2d2d65bdeaaac4e20cde684"
+        },
+        {
+          "id": "FSRS-TR-59",
+          "textSha256": "cb92b69c42f0a0ddae195fe14e5d77a98ec165ee646f63cbfe667cfe272d2f24"
+        }
+      ],
+      "localLinks": [
+        "/yardim/deste-secenekleri/#fsrs",
+        "/yardim/kartlarim-ve-arama/#card-info",
+        "#reschedule",
+        "/yardim/yedekler/",
+        "/yardim/deste-secenekleri/#daily-limits",
+        "/yardim/anki-ile-kullanma/",
+        "/yardim/deste-secenekleri/",
+        "/yardim/temel-kavramlar/#scheduler",
+        "/yardim/kartlarim-ve-arama/"
+      ],
+      "anchors": [
+        "what-is-fsrs",
+        "turn-on-fsrs",
+        "desired-retention",
+        "optimize",
+        "evaluate-and-simulate",
+        "reschedule",
+        "memory-state",
+        "when-to-use",
+        "differences"
+      ],
+      "overflowPx": 0,
+      "pageErrors": [],
+      "glossaryScopePassed": true
+    }
+  ]
+}

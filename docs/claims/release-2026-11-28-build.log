@@ -1,0 +1,67 @@
+npm warn Unknown user config "allow-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tusankim-website@1.0.0 build
+> astro check && astro build
+
+00:33:56 [types] Generated 169ms
+00:33:56 [check] Getting diagnostics for Astro files in /Users/bugra/Projeler/tus-flashcard-app/website...
+Result (99 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+00:33:58 [types] Generated 80ms
+00:33:58 [build] output: "static"
+00:33:58 [build] mode: "static"
+00:33:58 [build] directory: /Users/bugra/Projeler/tus-flashcard-app/website/dist/
+00:33:58 [build] Collecting build info...
+00:33:58 [build] ✓ Completed in 88ms.
+00:33:58 [build] Building static entrypoints...
+00:33:58 [vite] ✓ built in 334ms
+00:33:58 [vite] ✓ built in 31ms
+00:33:58 [build] Rearranging server assets...
+
+ generating static routes 
+00:33:58   ├─ /404.html (+5ms) 
+00:33:58   ├─ /arama-index.json (+7ms) 
+00:33:58   ├─ /calisma-plani/index.html (+4ms) 
+00:33:58   ├─ /data/demo-cards.json (+1ms) 
+00:33:58   ├─ /data/demo-decks.json (+2ms) 
+00:33:58   ├─ /destek/index.html (+1ms) 
+00:33:58   ├─ /gizlilik/index.html (+1ms) 
+00:33:58   ├─ /kart-denemesi/index.html (+2ms) 
+00:33:58   ├─ /kullanim-kosullari/index.html (+1ms) 
+00:33:58   ├─ /kurucu/index.html (+1ms) 
+00:33:58   ├─ /puan-hesapla/index.html (+1ms) 
+00:33:58   ├─ /referanslar/index.html (+3ms) 
+00:33:58   ├─ /sitemap.xml (+1ms) 
+00:33:58   ├─ /sss/index.html (+2ms) 
+00:33:58   ├─ /tus-calisma-rehberi/index.html (+4ms) 
+00:33:58   ├─ /yardim/tusankim-nedir/index.html (+1ms) 
+00:33:58   ├─ /yardim/temel-kavramlar/index.html (+1ms) 
+00:33:58   ├─ /yardim/hizli-baslangic/index.html (+0ms) 
+00:33:58   ├─ /yardim/desteler/index.html (+0ms) 
+00:33:58   ├─ /yardim/calisma-ekrani/index.html (+1ms) 
+00:33:58   ├─ /yardim/deste-secenekleri/index.html (+0ms) 
+00:33:58   ├─ /yardim/fsrs/index.html (+0ms) 
+00:33:58   ├─ /yardim/kart-ekleme/index.html (+0ms) 
+00:33:58   ├─ /yardim/not-turleri/index.html (+0ms) 
+00:33:58   ├─ /yardim/kartlarim-ve-arama/index.html (+1ms) 
+00:33:58   ├─ /yardim/filtrelenmis-deste/index.html (+0ms) 
+00:33:58   ├─ /yardim/istatistikler/index.html (+0ms) 
+00:33:58   ├─ /yardim/kronometre/index.html (+0ms) 
+00:33:58   ├─ /yardim/ice-disa-aktarma/index.html (+1ms) 
+00:33:58   ├─ /yardim/yedekler/index.html (+0ms) 
+00:33:58   ├─ /yardim/ayarlar/index.html (+0ms) 
+00:33:58   ├─ /yardim/tus-kartlari/index.html (+1ms) 
+00:33:58   ├─ /yardim/kisayollar/index.html (+1ms) 
+00:33:58   ├─ /yardim/anki-ile-kullanma/index.html (+0ms) 
+00:33:58   ├─ /yardim/sss/index.html (+0ms) 
+00:33:58   ├─ /yardim/sozluk/index.html (+0ms) 
+00:33:58   ├─ /yardim/index.html (+1ms) 
+00:33:58   ├─ /index.html (+2ms) 
+00:33:58 ✓ Completed in 118ms.
+
+00:33:58 [build] ✓ Completed in 521ms.
+00:33:58 [build] 34 page(s) built in 618ms
+00:33:58 [build] Complete!

@@ -11,6 +11,7 @@ const groups = NAV_GROUPS.map((group) => {
 const links = NAV_LINK_IDS.map(page);
 ---
 <header class="site-header">
+  <div class="header-query">
   <div class="site-container header-inner">
     <a href="/" class="brand" aria-label="TusAnkiM — Ana sayfa">
       <img src="/images/app-mark.png" alt="" width="36" height="36" />
@@ -59,8 +60,9 @@ const links = NAV_LINK_IDS.map(page);
       </button>
     </div>
   </div>
+  </div>
 </header>
-<dialog id="mobile-nav-dialog" closedby="any" aria-labelledby="mobile-nav-title" class="mobile-drawer">
+<dialog id="mobile-nav-dialog" data-dialog-motion="drawer" closedby="closerequest" aria-labelledby="mobile-nav-title" class="mobile-drawer">
   <div class="drawer-heading">
     <h2 id="mobile-nav-title">TusAnkiM</h2>
     <button id="mobile-nav-close" type="button" aria-label="Menüyü kapat">
@@ -132,11 +134,12 @@ const links = NAV_LINK_IDS.map(page);
   .header-actions button, .drawer-heading button { display: grid; place-items: center; flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem; border-radius: .5rem; }
   #mobile-nav-open { display: none; }
   #site-search-open { color: #344344; }
-  #site-search-open:focus-visible { background: #eaf5f2; color: #0e7469; }
+  #site-search-open:focus-visible { color: #0e7469; }
   @media (hover: hover) and (pointer: fine) {
-    #site-search-open:hover { background: #eaf5f2; color: #0e7469; }
+    #site-search-open:hover { color: #0e7469; }
+    #mobile-nav-open:hover, #mobile-nav-close:hover { color: #0e7469; }
   }
-  .mobile-drawer { margin: 0 0 0 auto; padding: 1.25rem; width: min(22rem, 90vw); height: 100%; max-height: none; background: #fff; color: #24292c; border-left: 1px solid #dde1e4; overflow-y: auto; }
+  .mobile-drawer { margin: 0 0 0 auto; padding: 1.25rem; padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); width: min(22rem, 100%); max-width: 100%; height: 100dvh; max-height: 100dvh; background: #fff; color: #24292c; border-left: 1px solid #dde1e4; overflow-y: auto; }
   .mobile-drawer :focus-visible,
   #mobile-nav-open:focus-visible {
     outline: 2px solid #0e7469;
@@ -145,30 +148,10 @@ const links = NAV_LINK_IDS.map(page);
   }
   @media (prefers-reduced-motion: no-preference) {
     #mobile-nav-open, #mobile-nav-close, #site-search-open {
-      transition: scale 150ms cubic-bezier(.23, 1, .32, 1);
+      transition: scale var(--motion-press) var(--motion-ease-out);
     }
-    #mobile-nav-open:active, #mobile-nav-close:active, #site-search-open:active { scale: .97; }
-    .mobile-drawer[open] { animation: drawer-enter 200ms cubic-bezier(.23, 1, .32, 1); }
-    .mobile-drawer[open]::backdrop { animation: drawer-backdrop-enter 200ms cubic-bezier(.23, 1, .32, 1); }
-
-    @supports (overlay: auto) and (transition-behavior: allow-discrete) {
-      .mobile-drawer {
-        opacity: 0;
-        translate: 1rem 0;
-        transition: opacity 160ms, translate 160ms, display 160ms allow-discrete, overlay 160ms allow-discrete;
-        transition-timing-function: cubic-bezier(.23, 1, .32, 1);
-      }
-      .mobile-drawer[open] { animation: none; opacity: 1; translate: 0; transition-duration: 200ms; }
-      .mobile-drawer::backdrop { opacity: 0; transition: opacity 160ms, display 160ms allow-discrete, overlay 160ms allow-discrete; }
-      .mobile-drawer[open]::backdrop { animation: none; opacity: 1; transition-duration: 200ms; }
-      @starting-style {
-        .mobile-drawer[open] { opacity: 0; translate: 1rem 0; }
-        .mobile-drawer[open]::backdrop { opacity: 0; }
-      }
-    }
+    #mobile-nav-open:active, #mobile-nav-close:active, #site-search-open:active { scale: var(--motion-press-scale); }
   }
-  @keyframes drawer-enter { from { opacity: 0; translate: 1rem 0; } }
-  @keyframes drawer-backdrop-enter { from { opacity: 0; } }
   .drawer-heading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid #dde1e4; }
   .drawer-heading h2 { font-weight: 600; font-size: 1.125rem; letter-spacing: -.03em; }
   .mobile-drawer nav { padding-block: .5rem 2rem; }
@@ -193,10 +176,24 @@ const links = NAV_LINK_IDS.map(page);
     .brand img { width: 1.875rem; height: 1.875rem; }
     .header-actions .button-primary { padding-inline: .875rem; font-size: .875rem; }
   }
-  @media (max-width: 359px) {
-    .brand img { display: none; }
-    .header-actions .button-primary { padding-inline: .625rem; }
+  @container (max-width: 24rem) {
+    .header-inner { gap: .5rem; padding-inline: 1rem; }
+    .brand img, .header-actions .button-primary { display: none; }
+    .header-actions { gap: .25rem; }
   }
+  /* Progressive fallback for browsers without container queries. */
+  @supports not (container-type: inline-size) {
+    @media (max-width: 960px) {
+      .desktop-nav { display: none; }
+      #mobile-nav-open { display: grid; }
+      .header-inner { gap: .5rem; }
+      .brand img { width: 1.875rem; height: 1.875rem; }
+    }
+    @media (max-width: 384px) {
+      .header-actions .button-primary, .brand img { display: none; }
+    }
+  }
+  @media (max-height: 30em) { .site-header { position: relative; } }
 </style>
 <script>
   // Desktop menu groups: a click opens one panel, Escape, a click elsewhere or
@@ -234,15 +231,16 @@ const links = NAV_LINK_IDS.map(page);
   const navOpen = document.getElementById('mobile-nav-open') as HTMLButtonElement;
   const navClose = document.getElementById('mobile-nav-close') as HTMLButtonElement;
   const navDialog = document.getElementById('mobile-nav-dialog') as HTMLDialogElement;
-  navOpen.addEventListener('click', () => { if (!navDialog.open) navDialog.showModal(); });
-  navClose.addEventListener('click', () => navDialog.close());
+  const navMotion = dialogMotion(navDialog);
+  navOpen.addEventListener('click', () => navMotion.open());
+  navClose.addEventListener('click', () => navMotion.close());
   navDialog.addEventListener('close', () => {
     if (navDialog.open || !navOpen.getClientRects().length) return;
     const active = document.activeElement;
     if (active === document.body || navDialog.contains(active)) navOpen.focus({ preventScroll: true });
   });
   navDialog.addEventListener('click', (event) => {
-    if ((event.target as Element).closest('a')) navDialog.close();
+    if ((event.target as Element).closest('a')) navMotion.close();
   });
   // Light-dismiss fallback for iOS versions without closedby support.
   if (!('closedBy' in HTMLDialogElement.prototype)) {

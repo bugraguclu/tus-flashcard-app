@@ -1,0 +1,28 @@
+npm warn Unknown user config "allow-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tusankim-website@1.0.0 verify
+> node --experimental-strip-types --test scripts/gitDates.test.ts scripts/helpReading.test.ts scripts/guideSearch.test.ts scripts/tusScore.test.ts && node scripts/test-study-planner.mjs && node scripts/verify-site.mjs
+
+✔ content dates survive nested cwd and refuse missing or shallow history (204.672458ms)
+✔ calisma-rehberi planner sources advance newest date independently of the route file (160.8955ms)
+✔ folds Turkish, case and punctuation without dropping abbreviations (0.518875ms)
+✔ matches softened Turkish stems in either direction (0.177625ms)
+✔ finds tools alongside guides, prioritizes title hits and requires each term (0.075708ms)
+✔ all 21 guides have short task steps and valid related guides (0.581417ms)
+✔ reading groups preserve every paragraph and deep link from the source (3.387042ms)
+✔ authored anchors before a heading remain inside its revealable section (0.153791ms)
+✔ Markdown paragraph wrappers keep a deep link with the section it names (0.068209ms)
+✔ ÖSYM net arithmetic preserves negative nets and rejects invalid sessions (0.2875ms)
+✔ 5% applies to a supplied score, and inverse respects the official 85 ceiling (0.08275ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 423.105542
+[test-study-planner] PASSED: 17 unit tests green.
+[verify-search] Home: 61,290 HTML bytes, 672 elements; Group 3 metadata/schema checks executed.
+[verify-brand] 33 PNG covers, icon dimensions, contact removal and sitemap/schema date parity checked.
+[verify-site] PASSED: 34 HTML pages, 33 sitemap URLs, 72 search entries, 1195 reference records, structural, content and integrity checks green.

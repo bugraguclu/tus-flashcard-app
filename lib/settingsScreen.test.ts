@@ -61,13 +61,14 @@ vi.mock('react-native', async () => ({
     Keyboard: { dismiss: () => {} },
     useWindowDimensions: () => ({ width: 390, height: 844, fontScale: 1 }),
     Linking: { openURL: async () => true },
-    StyleSheet: { create: (styles: unknown) => styles, hairlineWidth: 1, absoluteFill: {} },
+    StyleSheet: { create: (styles: unknown) => styles, flatten: (styles: any): any => Array.isArray(styles) ? Object.assign({}, ...styles.map((style: any) => Array.isArray(style) ? Object.assign({}, ...style.filter(Boolean)) : style).filter(Boolean)) : styles, hairlineWidth: 1, absoluteFill: {} },
     ActivityIndicator: 'ActivityIndicator', KeyboardAvoidingView: 'KeyboardAvoidingView', Modal: 'Modal', Pressable: 'Pressable', ScrollView: 'ScrollView',
     Switch: 'Switch', Text: 'Text', TextInput: 'TextInput', TouchableOpacity: 'TouchableOpacity',
     TouchableWithoutFeedback: 'TouchableWithoutFeedback', View: 'View',
 }));
 vi.mock('react-native-safe-area-context', () => ({ SafeAreaView: 'SafeAreaView' }));
 vi.mock('expo-constants', () => ({ default: { expoConfig: { version: '1.0.0' } } }));
+vi.mock('expo-haptics', () => ({ selectionAsync: async () => {} }));
 vi.mock('expo-router', async () => {
     const { useEffect } = await import('react');
     const navigation = { setOptions: () => {} };

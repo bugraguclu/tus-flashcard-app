@@ -36,9 +36,10 @@ and planner. The same app runs in the browser.
 ## Overview
 
 TusAnkiM is a flashcard app for medical students preparing for TUS (Tıpta Uzmanlık Sınavı,
-Turkey's medical specialty exam). It schedules reviews the way Anki does, reads and writes Anki
-packages, and keeps the whole collection on the device. There is no account and no server, and it
-works fully offline.
+Turkey's medical specialty exam). It implements an Anki-compatible scheduling and package subset, described in the
+[compatibility matrix](docs/ANKI_COMPATIBILITY.md), and keeps the collection on the device. Local study works without an account or network connection; the browser needs an initial online
+load. Optional accounts are available in builds configured with an account server; they do not
+synchronize the collection. See [account setup and boundaries](docs/HESAP_GIRIS.md).
 
 Beside the cards, a study stopwatch (Kronometre) times study sessions against a daily goal, plans
 the days up to the exam, and shows where the time went in a calendar and a study analysis.
@@ -52,7 +53,8 @@ and [Turkish](docs/user-guide/tr/01-welcome.md).
 ## Live preview
 
 The [TusAnkiM website][website] opens at the Vercel domain. [Ücretsiz dene][preview] opens the
-browser app. Both are built from `master` on every push. The iPhone app is the release target, and the browser version is a preview of the same code.
+browser app. The repository’s Vercel build configuration assembles both into one deployment;
+automatic publication depends on the hosting project’s Git integration. The iPhone app is the release target, and the browser version is a preview of the same code.
 It opens with an empty collection: install the free TUS card pack from the deck list, or drop your
 own deck onto the window.
 
@@ -66,8 +68,9 @@ Shortcuts exist only on iPhone.
 ### Study
 
 - Anki's card lifecycle: new, learning, review and relearning cards, with learning steps, lapses,
-  leeches, sibling burying, daily limits and learn-ahead
-- Anki's classic scheduler or FSRS-6, all thirteen review orders, filtered decks and Custom Study
+  leeches, sibling burying, daily review limits and learn-ahead; new cards have no daily quota
+- Anki's classic scheduler or FSRS-6, review ordering (13 choices with FSRS, 11 with classic
+  scheduling), filtered decks and Custom Study
 - Answer undo, Timebox, auto advance, typed answers, text-to-speech and an on-card whiteboard
 - Tap zones, swipe gestures and keyboard shortcuts for answering
 
@@ -148,8 +151,9 @@ Shortcuts exist only on iPhone.
   `javascript:` URLs are stripped from fields and templates, and each card renders in an isolated
   WebView document whose Content-Security-Policy blocks scripts, network access and navigation.
   A link on a card asks before it leaves the app.
-- A local Expo module written in Swift adds per-deck Shortcuts. The collection is encrypted
-  at rest with `NSFileProtectionComplete`.
+- A local Expo module written in Swift adds per-deck Shortcuts. The iPhone project requests
+  `NSFileProtectionComplete` as its default file protection. Verification on a passcode-protected
+  release device is listed in the [iOS checklist](docs/IOS_RELEASE_CHECKLIST.md).
 
 ## Tech stack
 
@@ -222,8 +226,10 @@ development build.
 
 ## Security and privacy
 
-Study data stays on the device. There is no account, analytics or tracking, and the iOS privacy
-manifest declares no collected data; see the [privacy policy](docs/privacy.html). Please report
+Study data stays on the device. Optional accounts send account information to the configured
+account server; cards and study history are not synchronized. The iOS privacy manifest declares
+name, email address and user ID for app functionality, with tracking set to false; see the
+[privacy policy](docs/privacy.html) and [account boundaries](docs/HESAP_GIRIS.md). Please report
 vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## License

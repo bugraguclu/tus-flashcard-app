@@ -1,0 +1,40 @@
+npm warn Unknown user config "allow-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tus-flashcard-app@1.0.0 quality
+> npm run check && npm run verify:ios
+
+npm warn Unknown user config "allow-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tus-flashcard-app@1.0.0 check
+> npm run typecheck && npm test
+
+npm warn Unknown user config "allow-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tus-flashcard-app@1.0.0 typecheck
+> tsc --noEmit
+
+npm warn Unknown user config "allow-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tus-flashcard-app@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.10 /Users/bugra/Projeler/tus-flashcard-app
+
+
+ Test Files  369 passed | 2 skipped (371)
+      Tests  3938 passed | 5 skipped (3943)
+   Start at  00:30:32
+   Duration  27.84s (transform 12.65s, setup 0ms, import 40.60s, tests 70.79s, environment 29ms)
+
+npm warn Unknown user config "allow-scripts". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tus-flashcard-app@1.0.0 verify:ios
+> node scripts/verify-ios-readiness.mjs
+
+(node:63811) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/bugra/Projeler/tus-flashcard-app/scripts/referenceAudit.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/bugra/Projeler/tus-flashcard-app/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+- App Store legal identity still contains publisher/address/contact placeholders; run npm run verify:app-store before submission
+iOS configuration and Anki compatibility registry verified.

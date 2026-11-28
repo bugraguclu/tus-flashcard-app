@@ -1,0 +1,36 @@
+/* Interaction feedback shares build-time tokens with the iPhone app (lib/motion.ts).
+ * Keep content, counters and study answers immediate; motion belongs to the controls. */
+:where(button, .button-primary, .button-secondary, .seg-radio-label, .course-check-label):not(:disabled):not([aria-disabled="true"]) {
+  transition:
+    scale var(--motion-press) var(--motion-ease-out),
+    background-color var(--motion-press) ease,
+    border-color var(--motion-press) ease,
+    color var(--motion-press) ease;
+}
+
+/* Native selects keep their accessible platform picker; only the field responds here. */
+select, input:not([type="range"]):not([type="radio"]):not([type="checkbox"]) {
+  transition: border-color var(--motion-press) ease, background-color var(--motion-press) ease;
+}
+
+.nav-link::after {
+  transform: scaleX(.65);
+  transform-origin: center;
+  transition: opacity var(--motion-press) ease, transform var(--motion-press) var(--motion-ease-out);
+}
+.nav-link[aria-current="page"]::after, .nav-link:focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover::after { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, .button-primary, .button-secondary):not(:disabled):not([aria-disabled="true"]):active,
+  input:not(:disabled) + .seg-radio-label:active,
+  .course-check-label:not(:has(input:disabled)):active {
+    scale: var(--motion-press-scale);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link::after { transform: none; }
+}

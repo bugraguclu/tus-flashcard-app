@@ -1,0 +1,3281 @@
+{
+  "startedAt": "2026-11-27T18:52:08.315Z",
+  "finishedAt": "2026-11-27T18:52:27.494Z",
+  "scope": "Local Turkish copy transfer, links and anchors. English remains a project document. No semantic, native-device, learning-effect or backup-restoration or Shortcuts certification.",
+  "files": {
+    "docs/user-guide/tr/04-decks.md": "59127a6cc2361d014394362209d0c541d80f3b82c7a90f8ba17bf5db4f193ba4",
+    "website/dist/yardim/desteler/index.html": "0081eb531441ebcba392c86d63d51531fafe8519aa5de9883423c8bf8cc1391c"
+  },
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "pages": [
+        {
+          "route": "/yardim/desteler/",
+          "matched": [
+            {
+              "id": "DECKS-TR-001",
+              "textSha256": "3fd736924e7a98f93a1506d14e14f1e90507030fea5350d650c385ba55e10753"
+            },
+            {
+              "id": "DECKS-TR-002",
+              "textSha256": "88aa0df59e0d90e86a840259029d49fe648ca7a4789424fc5000c229ca7db18f"
+            },
+            {
+              "id": "DECKS-TR-003",
+              "textSha256": "ebc246d3920aca69db07184c98c4a35db50de492567429cdc8449eccee38ddd5"
+            },
+            {
+              "id": "DECKS-TR-004",
+              "textSha256": "2548bdb759acc62a06450eaefae5622acfce46100664c2abcbb7cb644a48ce0d"
+            },
+            {
+              "id": "DECKS-TR-005",
+              "textSha256": "fd4e42ef8d2ef25b0bbca1d5e5ffaf9b5ddb37169ac37127d6f2966d979004ad"
+            },
+            {
+              "id": "DECKS-TR-006",
+              "textSha256": "50c9845f9d7e08f5cafe36bcf51132c0a1dc9dd795e31df0271b6aa9cb53e322"
+            },
+            {
+              "id": "DECKS-TR-007",
+              "textSha256": "f5c908cc8581d927b1484ac67ebb72c82dca5347836e8a74bafab6e300c1bfd0"
+            },
+            {
+              "id": "DECKS-TR-008",
+              "textSha256": "07341fc1b32b62e2b0df68fd95c813e9852f28059ba4828fb355c0e0dd3c5d77"
+            },
+            {
+              "id": "DECKS-TR-009",
+              "textSha256": "03fa95a28884d8c2ec7f24e4cc78dc9db977a12ae0adad7cdf7305e6b89d1d9b"
+            },
+            {
+              "id": "DECKS-TR-010",
+              "textSha256": "b5e77a68f7f2cb252d397d316a5c8d94213da0bde5d67929ea0a8a993368e5fc"
+            },
+            {
+              "id": "DECKS-TR-011",
+              "textSha256": "eea024eea25c3304410b6c96a74838886d2aeeae83e1bae3cbc4757a1616de55"
+            },
+            {
+              "id": "DECKS-TR-012",
+              "textSha256": "7023fb68c403554ef4656b384088b9c8dee2b22266a748143875cd5dd82c9da9"
+            },
+            {
+              "id": "DECKS-TR-013",
+              "textSha256": "7138e31957f62826c5d070be37fb3455ca42511b014eb92806fd238d9ebace8d"
+            },
+            {
+              "id": "DECKS-TR-014",
+              "textSha256": "97892f0f7f826033be583ea0aec93f14a6161dbea90d63c25ad386dde604ddbf"
+            },
+            {
+              "id": "DECKS-TR-015",
+              "textSha256": "d3932a29db4243bc1394ea123d3e82a69473f777e4247139de3d9c3da04821e7"
+            },
+            {
+              "id": "DECKS-TR-016",
+              "textSha256": "cf2b63820ab72a8e3714ca30ed34378a912d98d786380b6b8d730679fa4f9a63"
+            },
+            {
+              "id": "DECKS-TR-017",
+              "textSha256": "343b1bf96aedf3da08f1dfa2f8e9d9df6e306c157db877a3943440a0f7d2ad70"
+            },
+            {
+              "id": "DECKS-TR-018",
+              "textSha256": "15c3e26aaa617fa5997fe3b23f67feede2b9ce2b90066bc81cdaad89e2f2ff45"
+            },
+            {
+              "id": "DECKS-TR-019",
+              "textSha256": "978051762faf6bc2b512d22d7720e8f35658f5450d297796a56b442482a51549"
+            },
+            {
+              "id": "DECKS-TR-020",
+              "textSha256": "f34427be0789b1498f8d2a3cb45293c49547e2444436cd34f38c7f4c77bdd60f"
+            },
+            {
+              "id": "DECKS-TR-021",
+              "textSha256": "54d3eaf492d5ee41543b33520b302e30f6c55d6a2d73edf04aebc850425401b2"
+            },
+            {
+              "id": "DECKS-TR-022",
+              "textSha256": "4be9e0448e51de8eb9ed3f2fa326890cd6899f910ba47611f27e3957711f1c3e"
+            },
+            {
+              "id": "DECKS-TR-023",
+              "textSha256": "b3e88a04fe1ce9ab5b04ee0b59c538eda4c8d56be0c2cf957edd855c9895fbaf"
+            },
+            {
+              "id": "DECKS-TR-024",
+              "textSha256": "03b3f7083211adc2ab50140fe4e3c4593e1b1b4cb07227f5cced77d9b5abe7ce"
+            },
+            {
+              "id": "DECKS-TR-025",
+              "textSha256": "1b190c096a17d87d61a89d4a72fb7c8d8cd77a3522d04866bb223fab6616bf83"
+            },
+            {
+              "id": "DECKS-TR-026",
+              "textSha256": "97af2b682f7b3d753bd3b79bcb351a4636c7b2a7b0352a8c5456fa5ad92f544d"
+            },
+            {
+              "id": "DECKS-TR-027",
+              "textSha256": "debae1f7af1e0cb6b77f3ffd7620f8963c0158812f7b6ffdfad28277d7faa379"
+            },
+            {
+              "id": "DECKS-TR-028",
+              "textSha256": "d44323b1915760610fda462185efc8f62bc0f7e8203217cb85f3f1f7d9bfeb8d"
+            },
+            {
+              "id": "DECKS-TR-029",
+              "textSha256": "342286e8175f2f1ee4fd86fe6cb9b741337ec17f5d291c260a0ece93bc5017a8"
+            },
+            {
+              "id": "DECKS-TR-030",
+              "textSha256": "78443e0468cc21e9f471edd196ac9f1ad293801d4371fbc0e094f1377f272c2a"
+            },
+            {
+              "id": "DECKS-TR-031",
+              "textSha256": "9edec90daeb81244bdb04a69313ad89b5b9c242c000c0bd4d52a8a1c959f6f23"
+            },
+            {
+              "id": "DECKS-TR-032",
+              "textSha256": "8aeeb22b99921fc07ec3aa9f4a91958d6ffaaa730c6d37c058974d62394688d8"
+            },
+            {
+              "id": "DECKS-TR-033",
+              "textSha256": "543f24bfa3b6665c7f8c74d339bae7ccb9856a390942b219943526de201fd05d"
+            },
+            {
+              "id": "DECKS-TR-034",
+              "textSha256": "6ca792815c2812e0825cd25422bb6536d3b2e9ec40a8bbb5086d33e8e30c41f5"
+            },
+            {
+              "id": "DECKS-TR-035",
+              "textSha256": "51d3744845ec6e0ef4f95269fb30a5d7e7d0450e8b9cb1e464b544d88ea381b9"
+            },
+            {
+              "id": "DECKS-TR-036",
+              "textSha256": "a00910815a064fc4d90a3f24e985ddbcf3d6d2207faf0dc133f13f0f7a499ec3"
+            },
+            {
+              "id": "DECKS-TR-037",
+              "textSha256": "6e5c7f51f4cce1863d20f4b844ad76b8b9bf8773106a44cd1b5da3bfa3bad1e4"
+            },
+            {
+              "id": "DECKS-TR-038",
+              "textSha256": "10838788bfe2d2444a9048787f9cdbb524bcff0ed47b125cf43ec706f5a1130b"
+            },
+            {
+              "id": "DECKS-TR-039",
+              "textSha256": "514103eec24eeee962de5426bacae7928e6aeaeefe320dd1d8f47ea94a4f3916"
+            },
+            {
+              "id": "DECKS-TR-040",
+              "textSha256": "b2a7d6791e368dff06c1995b4322b143b26d31aa4937b53dd2d14708c459d20b"
+            },
+            {
+              "id": "DECKS-TR-041",
+              "textSha256": "daa474aaac462cef7e576d495831275cd451d18cd557277aa9b9666599f26702"
+            },
+            {
+              "id": "DECKS-TR-042",
+              "textSha256": "4cc19ea2ad594dfa05c993af5dba9d26f0beba8c85a6faaf9fb745705bde9d4c"
+            },
+            {
+              "id": "DECKS-TR-043",
+              "textSha256": "f409e988edbcadfbfa56dee2ca247c6a14b813518b413303cfca1753e4689673"
+            },
+            {
+              "id": "DECKS-TR-044",
+              "textSha256": "5c9adfb13072151611d6f207b80046baf9ef515a9a694603bedaefe06aa1d83c"
+            },
+            {
+              "id": "DECKS-TR-045",
+              "textSha256": "b1ba5fc364426093a25d90b1d465d60fbee7d7a8bd382fc35258d31c90020ade"
+            },
+            {
+              "id": "DECKS-TR-046",
+              "textSha256": "2964dbce5a9534255c938a2e4ec78b718b060994431f55ba0f57386e5ebaeff5"
+            },
+            {
+              "id": "DECKS-TR-047",
+              "textSha256": "4e02cc983135598809096a8b286689f9bf1abd264f6ea726a4ae920bae1d22b5"
+            },
+            {
+              "id": "DECKS-TR-048",
+              "textSha256": "187729228e665feca3062487a6bf9d73c9472b5ee0855c57168f8521a7005426"
+            },
+            {
+              "id": "DECKS-TR-049",
+              "textSha256": "447b0ce0e25ac7d45dade68971575088d1a5cf86d2ef76276c67cbe6d183fd40"
+            },
+            {
+              "id": "DECKS-TR-050",
+              "textSha256": "1932cf52c5ccea6d56e320d2d3930229dc02ea4a16a576829f17d959ce17ecd2"
+            },
+            {
+              "id": "DECKS-TR-051",
+              "textSha256": "e30c26b631bbb829be2bf43b7ed73e1d31ba1b7f9d54f650986ffa58daf72dc9"
+            },
+            {
+              "id": "DECKS-TR-052",
+              "textSha256": "0839fadf40ffb3354a950d3cf0de801cd2062bc1c87767745f8b7b285b407717"
+            },
+            {
+              "id": "DECKS-TR-053",
+              "textSha256": "e00650a5de1aaf22026f9344c928a841fd137659e12a9b7bf36f10799df43227"
+            },
+            {
+              "id": "DECKS-TR-054",
+              "textSha256": "b1ae5b8826153e6d56386a8f8866905d891df92cbd7ece7929e1cbdb7955d6ff"
+            },
+            {
+              "id": "DECKS-TR-055",
+              "textSha256": "de05b98d74940d0a5b67b6094c5a6afefe7b2f77cdd0dfb9d3361812257a0e96"
+            },
+            {
+              "id": "DECKS-TR-056",
+              "textSha256": "41c1aa158d58285ad246ca19b0fdbb7838a8143ba3a44d76c81d6b6ab74ad729"
+            },
+            {
+              "id": "DECKS-TR-057",
+              "textSha256": "3f2677896ffca3d125cc988e68515c7843bfff0aed62d14d24990c719a4dc90b"
+            },
+            {
+              "id": "DECKS-TR-058",
+              "textSha256": "35120cc9df07cd328042035046153457100b0b0b483ff9005e7acbe3b0ab0029"
+            },
+            {
+              "id": "DECKS-TR-059",
+              "textSha256": "1eb05cb5c53158749cd0fc75f8b09a9a5684e7da50befcc56dd6eaf41264ef6e"
+            },
+            {
+              "id": "DECKS-TR-060",
+              "textSha256": "73cefa3bcd2bd899cf02d8d73527ef94f33b9def728490255855db33ef12b7d8"
+            },
+            {
+              "id": "DECKS-TR-061",
+              "textSha256": "56e9e6ca80a2f897401c3fcb116ec5b01373b840fffa0ba87e907049862ae348"
+            },
+            {
+              "id": "DECKS-TR-062",
+              "textSha256": "aed3520e6cef97bf771da2d93f1879f084268c1366c1c2855016ef039eb7c2f4"
+            },
+            {
+              "id": "DECKS-TR-063",
+              "textSha256": "d7dbc98ffb8781d2320287ba20e62dc8fdb0146f87fb54b21cab876d55f868f5"
+            },
+            {
+              "id": "DECKS-TR-064",
+              "textSha256": "fe49e4450ce5ef0588f823b11a740e1fbec85abbbdce657b7e725c41094483c2"
+            },
+            {
+              "id": "DECKS-TR-065",
+              "textSha256": "ff76a97bfc67513e05614cd195bd3a82d6db581e6dc3130211da8e0c00b7f9e3"
+            },
+            {
+              "id": "DECKS-TR-066",
+              "textSha256": "8dbdfb614ee77781eb501565e3423856ec461b4af6adf260368e10b8f56ab874"
+            },
+            {
+              "id": "DECKS-TR-067",
+              "textSha256": "a14d0157769fbdbb235c6fda532e4d0e86936cb53a86207fda25a617b68d13ac"
+            },
+            {
+              "id": "DECKS-TR-068",
+              "textSha256": "2239f598ad946810f11601a60a4c476435253286e08c935d84a0b43a78ba2e6f"
+            },
+            {
+              "id": "DECKS-TR-069",
+              "textSha256": "fae7baa955ae3d77059e8bbddca6ce6c616f3175615e7663d1176081ebb438b6"
+            },
+            {
+              "id": "DECKS-TR-070",
+              "textSha256": "c3199dbb7395126fa9d8e6c563fe1fd4dca8ee843663fb5df53147ca4d277f4f"
+            },
+            {
+              "id": "DECKS-TR-071",
+              "textSha256": "c816176310c59660980de776705c7262df337fb07e0792ffd26fcf1b13e97577"
+            },
+            {
+              "id": "DECKS-TR-072",
+              "textSha256": "349ab252671692757a37b7e747bc12c290fe44af3603e5218bbd2d1b64aca856"
+            },
+            {
+              "id": "DECKS-TR-073",
+              "textSha256": "3bb213b67a857f92aa49c6fb3765a8d81ecdf49756350e63baa16bfaaf09b943"
+            },
+            {
+              "id": "DECKS-TR-074",
+              "textSha256": "daae5931630dc2095180c11c18ee8c94991503897a365bbf60e08c020d78235b"
+            },
+            {
+              "id": "DECKS-TR-075",
+              "textSha256": "16cdf4b0e7e462d9fcd9ddebfeebb181e3759aaa0ac504048848518803e4cbd8"
+            },
+            {
+              "id": "DECKS-TR-076",
+              "textSha256": "e79ac21c42772f69e0ca9c246d5b3a1968bc6c64c28068d00249b9fe6dcebc56"
+            },
+            {
+              "id": "DECKS-TR-077",
+              "textSha256": "3d69cc12262a314d01d0b827144cde2df01da39a25fd42bc2900957f8ecdd556"
+            },
+            {
+              "id": "DECKS-TR-078",
+              "textSha256": "6720a2f13037be9385762f5187cfb5ca80357aa60426c615275fe466c5da3a0b"
+            },
+            {
+              "id": "DECKS-TR-079",
+              "textSha256": "a28fa3468c572660422b38af23ca90786f756b715c48c2a6a03aad68c7271657"
+            },
+            {
+              "id": "DECKS-TR-080",
+              "textSha256": "11d60bb177c2b00b8b2d6b1a54b2cd0fc3ed5b1d517f4aab3da596cf4f8a32ef"
+            },
+            {
+              "id": "DECKS-TR-081",
+              "textSha256": "4df6ee49378bea697860633b877fecbcc3fceaaa4a6e625e4572da267ab1ce8a"
+            },
+            {
+              "id": "DECKS-TR-082",
+              "textSha256": "9bd6c7b0de5428dd3e4905793cafdf19adc526e1171a0fa38adcdd2f399d3f8b"
+            },
+            {
+              "id": "DECKS-TR-083",
+              "textSha256": "8433f955bcd22459a00a7e6bf366425ceb8e5f91a01bcdb30154147e55bd48f4"
+            },
+            {
+              "id": "DECKS-TR-084",
+              "textSha256": "e63cd319e52ed5cc7e2377c7217534fb41356df10e243ea51574c195ec4c8d1a"
+            },
+            {
+              "id": "DECKS-TR-085",
+              "textSha256": "5e403d264b5e22d728e22b4887206e8028c7de9bea224e55fe067ee48fac5a7b"
+            },
+            {
+              "id": "DECKS-TR-086",
+              "textSha256": "7347a710846dd69e849e38654d70af75ef56c17d43bc41388c11e8d5e5f13f30"
+            },
+            {
+              "id": "DECKS-TR-087",
+              "textSha256": "c70cb5506862d1b290c9112a8000a780da6826b0c1b99be330187b7fb154ada8"
+            },
+            {
+              "id": "DECKS-TR-088",
+              "textSha256": "6980ba7d74d8b8d28d8fca1216adc90f17dfd363c034d2b069d99e8f1034cc83"
+            },
+            {
+              "id": "DECKS-TR-089",
+              "textSha256": "c6b01af2a2687ab0dc352c28e165cea47092f2d8a4507622f44ac6fe4bbbe5e7"
+            },
+            {
+              "id": "DECKS-TR-090",
+              "textSha256": "fa9bb5d6d037a37657d6c9cd8f70af8537d7d41ecf314d18c16cb83fcb143f21"
+            },
+            {
+              "id": "DECKS-TR-091",
+              "textSha256": "74eb4487c3f79f71e2ed99c63cafc7ee2a1f140993d8ef338e34f5139df16be1"
+            },
+            {
+              "id": "DECKS-TR-092",
+              "textSha256": "09670f85bf59236ab6b063cd85b30446622cdccf69e25b85a2912e3532b0b33f"
+            },
+            {
+              "id": "DECKS-TR-093",
+              "textSha256": "0cd7d6a58e41ceccf181b62e78fb5ce4be9d8d2027691f5977b1013bf0ba5e9c"
+            },
+            {
+              "id": "DECKS-TR-094",
+              "textSha256": "5e88683516dd9fd3d9a9b80d71dd60f1de1a03dd9b0b574b6169616e4a6136fe"
+            },
+            {
+              "id": "DECKS-TR-095",
+              "textSha256": "8dac188e0aa655469775de1a1cfa494a4b5eb40008c3028526e98780d89d8c97"
+            },
+            {
+              "id": "DECKS-TR-096",
+              "textSha256": "579a7d516243fbeb1e1e650f9d9260fdeee41b006adae3346a6ea552183e0020"
+            },
+            {
+              "id": "DECKS-TR-097",
+              "textSha256": "d75a26ce84fa7e93f90350109f7fbc6a94f94069428f5d8c4ec2ddaf30b86878"
+            },
+            {
+              "id": "DECKS-TR-098",
+              "textSha256": "255a31c4574c45a79d9801803d5fef589dfb513639f0ac9513a201bd2e0d0c62"
+            },
+            {
+              "id": "DECKS-TR-099",
+              "textSha256": "17755da5d69f66c91a50f2d4fbe0ecdff5277a6525a07bb51634abee708ad975"
+            },
+            {
+              "id": "DECKS-TR-100",
+              "textSha256": "1be8b58c623ca1d1cfb0e4a689fe594486f26041e511ac62ddf2665da6a0d6b4"
+            },
+            {
+              "id": "DECKS-TR-101",
+              "textSha256": "a1f5bca9c23db67314c94e7544bdd1e1671551a569593de3d3ee4a13a460d706"
+            },
+            {
+              "id": "DECKS-TR-102",
+              "textSha256": "e1301ca4f60d85278a629a2cec8153f2cdb7597c72f11fafd3cef57a5259e482"
+            },
+            {
+              "id": "DECKS-TR-103",
+              "textSha256": "1eccacdfc6efa62e22f3f33ea9fa6fee92071461b46b870441f2306506e9c416"
+            },
+            {
+              "id": "DECKS-TR-104",
+              "textSha256": "0af5e6f2a0dbd07bfb15d0e396eff5d96ef137f8fcc774f51866fad250dc71f2"
+            },
+            {
+              "id": "DECKS-TR-105",
+              "textSha256": "78717e87ac87e03dcfb24899aa6b97d21612c279d14980d8848aa3e7147d1641"
+            },
+            {
+              "id": "DECKS-TR-106",
+              "textSha256": "4ddd8f70e96f9d67f6dc93dae362579ccd2fea47e4f9523992e2d9e64c1e8836"
+            },
+            {
+              "id": "DECKS-TR-107",
+              "textSha256": "5617b8cde03c6eeffe35e64de117a9d159b02777618fdce7762a3fc213a9ac21"
+            },
+            {
+              "id": "DECKS-TR-108",
+              "textSha256": "2fe0204fb5bf420ca921f1b1cbfba38a208094b2267705d9ce64090a0916d107"
+            },
+            {
+              "id": "DECKS-TR-109",
+              "textSha256": "42cedb57d5e73f0134269fc13a2287f61379d2fd6032889aad87120a83015541"
+            },
+            {
+              "id": "DECKS-TR-110",
+              "textSha256": "814964dcee9e3539ebafb3ecb3a3dd05b677e1156eed01e94041d962688d434f"
+            },
+            {
+              "id": "DECKS-TR-111",
+              "textSha256": "af17dc172149d6860509b0c3381dfa0dd99e88248c7b7d90aaa834d78a7c71be"
+            },
+            {
+              "id": "DECKS-TR-112",
+              "textSha256": "01d36564e1a610eaeba821522453d4a3f53852926ee55c489969f958bdb39c3c"
+            },
+            {
+              "id": "DECKS-TR-113",
+              "textSha256": "102af4bd4d2dff8797280232e94cd340bd096ec0eecb49e04541a2b8559dfd9c"
+            },
+            {
+              "id": "DECKS-TR-114",
+              "textSha256": "04cca39ded82e7f8670609287011e94a830d3e69558fa4d5abe399e64698332f"
+            },
+            {
+              "id": "DECKS-TR-115",
+              "textSha256": "720270fcbd238a943d0a1d8d271e0163b3528a60afd495ce3cb01fddcc2d66bf"
+            },
+            {
+              "id": "DECKS-TR-116",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "DECKS-TR-117",
+              "textSha256": "81a82a555b3a7a4810445ba40e601a3d9e14e430a75d1f6f3df58e0733e8b009"
+            },
+            {
+              "id": "DECKS-TR-118",
+              "textSha256": "8097449e0d1900dc71940914ca42858467fdf66318dbe05eef1d458062df1322"
+            },
+            {
+              "id": "DECKS-TR-119",
+              "textSha256": "4f7a66b03809fb735e16ecd119a70f274962c896c11753faa93db9cebdee9881"
+            },
+            {
+              "id": "DECKS-TR-120",
+              "textSha256": "4ba647a151a634cb781459b8aec683c0229650a3ec987a3e733ee4c77457bf4e"
+            },
+            {
+              "id": "DECKS-TR-121",
+              "textSha256": "bd9921fee930674fa5dbb10f12af2cf0a9cfcc74b78a2787cf295960dab4a6ea"
+            }
+          ],
+          "localLinks": [
+            "#deck-counts",
+            "/yardim/tus-kartlari/",
+            "/yardim/deste-secenekleri/#daily-limits",
+            "#deck-overview",
+            "/yardim/calisma-ekrani/",
+            "/yardim/deste-secenekleri/#presets",
+            "#deck-picker",
+            "#rename-and-move",
+            "/yardim/filtrelenmis-deste/#create-filtered-deck",
+            "#create-deck",
+            "/yardim/kart-ekleme/",
+            "/yardim/yedekler/#empty-cards",
+            "/yardim/ice-disa-aktarma/",
+            "/yardim/yedekler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/filtrelenmis-deste/#custom-study",
+            "/yardim/filtrelenmis-deste/#rebuild-and-empty",
+            "#deck-shortcut",
+            "#deck-description",
+            "#delete-deck",
+            "/yardim/filtrelenmis-deste/#delete-filtered-deck",
+            "/yardim/tus-kartlari/#remove-the-pack",
+            "/yardim/temel-kavramlar/#study-day",
+            "/yardim/kisayollar/",
+            "/yardim/kartlarim-ve-arama/",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/not-turleri/",
+            "/yardim/filtrelenmis-deste/"
+          ],
+          "anchors": [
+            "deck-list",
+            "deck-counts",
+            "open-and-study",
+            "create-deck",
+            "subdecks",
+            "add-menu",
+            "more-menu",
+            "deck-menu",
+            "rename-and-move",
+            "delete-deck",
+            "deck-overview",
+            "deck-description",
+            "deck-shortcut",
+            "deck-picker",
+            "navigation"
+          ],
+          "overflowPx": 0
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "pages": [
+        {
+          "route": "/yardim/desteler/",
+          "matched": [
+            {
+              "id": "DECKS-TR-001",
+              "textSha256": "3fd736924e7a98f93a1506d14e14f1e90507030fea5350d650c385ba55e10753"
+            },
+            {
+              "id": "DECKS-TR-002",
+              "textSha256": "88aa0df59e0d90e86a840259029d49fe648ca7a4789424fc5000c229ca7db18f"
+            },
+            {
+              "id": "DECKS-TR-003",
+              "textSha256": "ebc246d3920aca69db07184c98c4a35db50de492567429cdc8449eccee38ddd5"
+            },
+            {
+              "id": "DECKS-TR-004",
+              "textSha256": "2548bdb759acc62a06450eaefae5622acfce46100664c2abcbb7cb644a48ce0d"
+            },
+            {
+              "id": "DECKS-TR-005",
+              "textSha256": "fd4e42ef8d2ef25b0bbca1d5e5ffaf9b5ddb37169ac37127d6f2966d979004ad"
+            },
+            {
+              "id": "DECKS-TR-006",
+              "textSha256": "50c9845f9d7e08f5cafe36bcf51132c0a1dc9dd795e31df0271b6aa9cb53e322"
+            },
+            {
+              "id": "DECKS-TR-007",
+              "textSha256": "f5c908cc8581d927b1484ac67ebb72c82dca5347836e8a74bafab6e300c1bfd0"
+            },
+            {
+              "id": "DECKS-TR-008",
+              "textSha256": "07341fc1b32b62e2b0df68fd95c813e9852f28059ba4828fb355c0e0dd3c5d77"
+            },
+            {
+              "id": "DECKS-TR-009",
+              "textSha256": "03fa95a28884d8c2ec7f24e4cc78dc9db977a12ae0adad7cdf7305e6b89d1d9b"
+            },
+            {
+              "id": "DECKS-TR-010",
+              "textSha256": "b5e77a68f7f2cb252d397d316a5c8d94213da0bde5d67929ea0a8a993368e5fc"
+            },
+            {
+              "id": "DECKS-TR-011",
+              "textSha256": "eea024eea25c3304410b6c96a74838886d2aeeae83e1bae3cbc4757a1616de55"
+            },
+            {
+              "id": "DECKS-TR-012",
+              "textSha256": "7023fb68c403554ef4656b384088b9c8dee2b22266a748143875cd5dd82c9da9"
+            },
+            {
+              "id": "DECKS-TR-013",
+              "textSha256": "7138e31957f62826c5d070be37fb3455ca42511b014eb92806fd238d9ebace8d"
+            },
+            {
+              "id": "DECKS-TR-014",
+              "textSha256": "97892f0f7f826033be583ea0aec93f14a6161dbea90d63c25ad386dde604ddbf"
+            },
+            {
+              "id": "DECKS-TR-015",
+              "textSha256": "d3932a29db4243bc1394ea123d3e82a69473f777e4247139de3d9c3da04821e7"
+            },
+            {
+              "id": "DECKS-TR-016",
+              "textSha256": "cf2b63820ab72a8e3714ca30ed34378a912d98d786380b6b8d730679fa4f9a63"
+            },
+            {
+              "id": "DECKS-TR-017",
+              "textSha256": "343b1bf96aedf3da08f1dfa2f8e9d9df6e306c157db877a3943440a0f7d2ad70"
+            },
+            {
+              "id": "DECKS-TR-018",
+              "textSha256": "15c3e26aaa617fa5997fe3b23f67feede2b9ce2b90066bc81cdaad89e2f2ff45"
+            },
+            {
+              "id": "DECKS-TR-019",
+              "textSha256": "978051762faf6bc2b512d22d7720e8f35658f5450d297796a56b442482a51549"
+            },
+            {
+              "id": "DECKS-TR-020",
+              "textSha256": "f34427be0789b1498f8d2a3cb45293c49547e2444436cd34f38c7f4c77bdd60f"
+            },
+            {
+              "id": "DECKS-TR-021",
+              "textSha256": "54d3eaf492d5ee41543b33520b302e30f6c55d6a2d73edf04aebc850425401b2"
+            },
+            {
+              "id": "DECKS-TR-022",
+              "textSha256": "4be9e0448e51de8eb9ed3f2fa326890cd6899f910ba47611f27e3957711f1c3e"
+            },
+            {
+              "id": "DECKS-TR-023",
+              "textSha256": "b3e88a04fe1ce9ab5b04ee0b59c538eda4c8d56be0c2cf957edd855c9895fbaf"
+            },
+            {
+              "id": "DECKS-TR-024",
+              "textSha256": "03b3f7083211adc2ab50140fe4e3c4593e1b1b4cb07227f5cced77d9b5abe7ce"
+            },
+            {
+              "id": "DECKS-TR-025",
+              "textSha256": "1b190c096a17d87d61a89d4a72fb7c8d8cd77a3522d04866bb223fab6616bf83"
+            },
+            {
+              "id": "DECKS-TR-026",
+              "textSha256": "97af2b682f7b3d753bd3b79bcb351a4636c7b2a7b0352a8c5456fa5ad92f544d"
+            },
+            {
+              "id": "DECKS-TR-027",
+              "textSha256": "debae1f7af1e0cb6b77f3ffd7620f8963c0158812f7b6ffdfad28277d7faa379"
+            },
+            {
+              "id": "DECKS-TR-028",
+              "textSha256": "d44323b1915760610fda462185efc8f62bc0f7e8203217cb85f3f1f7d9bfeb8d"
+            },
+            {
+              "id": "DECKS-TR-029",
+              "textSha256": "342286e8175f2f1ee4fd86fe6cb9b741337ec17f5d291c260a0ece93bc5017a8"
+            },
+            {
+              "id": "DECKS-TR-030",
+              "textSha256": "78443e0468cc21e9f471edd196ac9f1ad293801d4371fbc0e094f1377f272c2a"
+            },
+            {
+              "id": "DECKS-TR-031",
+              "textSha256": "9edec90daeb81244bdb04a69313ad89b5b9c242c000c0bd4d52a8a1c959f6f23"
+            },
+            {
+              "id": "DECKS-TR-032",
+              "textSha256": "8aeeb22b99921fc07ec3aa9f4a91958d6ffaaa730c6d37c058974d62394688d8"
+            },
+            {
+              "id": "DECKS-TR-033",
+              "textSha256": "543f24bfa3b6665c7f8c74d339bae7ccb9856a390942b219943526de201fd05d"
+            },
+            {
+              "id": "DECKS-TR-034",
+              "textSha256": "6ca792815c2812e0825cd25422bb6536d3b2e9ec40a8bbb5086d33e8e30c41f5"
+            },
+            {
+              "id": "DECKS-TR-035",
+              "textSha256": "51d3744845ec6e0ef4f95269fb30a5d7e7d0450e8b9cb1e464b544d88ea381b9"
+            },
+            {
+              "id": "DECKS-TR-036",
+              "textSha256": "a00910815a064fc4d90a3f24e985ddbcf3d6d2207faf0dc133f13f0f7a499ec3"
+            },
+            {
+              "id": "DECKS-TR-037",
+              "textSha256": "6e5c7f51f4cce1863d20f4b844ad76b8b9bf8773106a44cd1b5da3bfa3bad1e4"
+            },
+            {
+              "id": "DECKS-TR-038",
+              "textSha256": "10838788bfe2d2444a9048787f9cdbb524bcff0ed47b125cf43ec706f5a1130b"
+            },
+            {
+              "id": "DECKS-TR-039",
+              "textSha256": "514103eec24eeee962de5426bacae7928e6aeaeefe320dd1d8f47ea94a4f3916"
+            },
+            {
+              "id": "DECKS-TR-040",
+              "textSha256": "b2a7d6791e368dff06c1995b4322b143b26d31aa4937b53dd2d14708c459d20b"
+            },
+            {
+              "id": "DECKS-TR-041",
+              "textSha256": "daa474aaac462cef7e576d495831275cd451d18cd557277aa9b9666599f26702"
+            },
+            {
+              "id": "DECKS-TR-042",
+              "textSha256": "4cc19ea2ad594dfa05c993af5dba9d26f0beba8c85a6faaf9fb745705bde9d4c"
+            },
+            {
+              "id": "DECKS-TR-043",
+              "textSha256": "f409e988edbcadfbfa56dee2ca247c6a14b813518b413303cfca1753e4689673"
+            },
+            {
+              "id": "DECKS-TR-044",
+              "textSha256": "5c9adfb13072151611d6f207b80046baf9ef515a9a694603bedaefe06aa1d83c"
+            },
+            {
+              "id": "DECKS-TR-045",
+              "textSha256": "b1ba5fc364426093a25d90b1d465d60fbee7d7a8bd382fc35258d31c90020ade"
+            },
+            {
+              "id": "DECKS-TR-046",
+              "textSha256": "2964dbce5a9534255c938a2e4ec78b718b060994431f55ba0f57386e5ebaeff5"
+            },
+            {
+              "id": "DECKS-TR-047",
+              "textSha256": "4e02cc983135598809096a8b286689f9bf1abd264f6ea726a4ae920bae1d22b5"
+            },
+            {
+              "id": "DECKS-TR-048",
+              "textSha256": "187729228e665feca3062487a6bf9d73c9472b5ee0855c57168f8521a7005426"
+            },
+            {
+              "id": "DECKS-TR-049",
+              "textSha256": "447b0ce0e25ac7d45dade68971575088d1a5cf86d2ef76276c67cbe6d183fd40"
+            },
+            {
+              "id": "DECKS-TR-050",
+              "textSha256": "1932cf52c5ccea6d56e320d2d3930229dc02ea4a16a576829f17d959ce17ecd2"
+            },
+            {
+              "id": "DECKS-TR-051",
+              "textSha256": "e30c26b631bbb829be2bf43b7ed73e1d31ba1b7f9d54f650986ffa58daf72dc9"
+            },
+            {
+              "id": "DECKS-TR-052",
+              "textSha256": "0839fadf40ffb3354a950d3cf0de801cd2062bc1c87767745f8b7b285b407717"
+            },
+            {
+              "id": "DECKS-TR-053",
+              "textSha256": "e00650a5de1aaf22026f9344c928a841fd137659e12a9b7bf36f10799df43227"
+            },
+            {
+              "id": "DECKS-TR-054",
+              "textSha256": "b1ae5b8826153e6d56386a8f8866905d891df92cbd7ece7929e1cbdb7955d6ff"
+            },
+            {
+              "id": "DECKS-TR-055",
+              "textSha256": "de05b98d74940d0a5b67b6094c5a6afefe7b2f77cdd0dfb9d3361812257a0e96"
+            },
+            {
+              "id": "DECKS-TR-056",
+              "textSha256": "41c1aa158d58285ad246ca19b0fdbb7838a8143ba3a44d76c81d6b6ab74ad729"
+            },
+            {
+              "id": "DECKS-TR-057",
+              "textSha256": "3f2677896ffca3d125cc988e68515c7843bfff0aed62d14d24990c719a4dc90b"
+            },
+            {
+              "id": "DECKS-TR-058",
+              "textSha256": "35120cc9df07cd328042035046153457100b0b0b483ff9005e7acbe3b0ab0029"
+            },
+            {
+              "id": "DECKS-TR-059",
+              "textSha256": "1eb05cb5c53158749cd0fc75f8b09a9a5684e7da50befcc56dd6eaf41264ef6e"
+            },
+            {
+              "id": "DECKS-TR-060",
+              "textSha256": "73cefa3bcd2bd899cf02d8d73527ef94f33b9def728490255855db33ef12b7d8"
+            },
+            {
+              "id": "DECKS-TR-061",
+              "textSha256": "56e9e6ca80a2f897401c3fcb116ec5b01373b840fffa0ba87e907049862ae348"
+            },
+            {
+              "id": "DECKS-TR-062",
+              "textSha256": "aed3520e6cef97bf771da2d93f1879f084268c1366c1c2855016ef039eb7c2f4"
+            },
+            {
+              "id": "DECKS-TR-063",
+              "textSha256": "d7dbc98ffb8781d2320287ba20e62dc8fdb0146f87fb54b21cab876d55f868f5"
+            },
+            {
+              "id": "DECKS-TR-064",
+              "textSha256": "fe49e4450ce5ef0588f823b11a740e1fbec85abbbdce657b7e725c41094483c2"
+            },
+            {
+              "id": "DECKS-TR-065",
+              "textSha256": "ff76a97bfc67513e05614cd195bd3a82d6db581e6dc3130211da8e0c00b7f9e3"
+            },
+            {
+              "id": "DECKS-TR-066",
+              "textSha256": "8dbdfb614ee77781eb501565e3423856ec461b4af6adf260368e10b8f56ab874"
+            },
+            {
+              "id": "DECKS-TR-067",
+              "textSha256": "a14d0157769fbdbb235c6fda532e4d0e86936cb53a86207fda25a617b68d13ac"
+            },
+            {
+              "id": "DECKS-TR-068",
+              "textSha256": "2239f598ad946810f11601a60a4c476435253286e08c935d84a0b43a78ba2e6f"
+            },
+            {
+              "id": "DECKS-TR-069",
+              "textSha256": "fae7baa955ae3d77059e8bbddca6ce6c616f3175615e7663d1176081ebb438b6"
+            },
+            {
+              "id": "DECKS-TR-070",
+              "textSha256": "c3199dbb7395126fa9d8e6c563fe1fd4dca8ee843663fb5df53147ca4d277f4f"
+            },
+            {
+              "id": "DECKS-TR-071",
+              "textSha256": "c816176310c59660980de776705c7262df337fb07e0792ffd26fcf1b13e97577"
+            },
+            {
+              "id": "DECKS-TR-072",
+              "textSha256": "349ab252671692757a37b7e747bc12c290fe44af3603e5218bbd2d1b64aca856"
+            },
+            {
+              "id": "DECKS-TR-073",
+              "textSha256": "3bb213b67a857f92aa49c6fb3765a8d81ecdf49756350e63baa16bfaaf09b943"
+            },
+            {
+              "id": "DECKS-TR-074",
+              "textSha256": "daae5931630dc2095180c11c18ee8c94991503897a365bbf60e08c020d78235b"
+            },
+            {
+              "id": "DECKS-TR-075",
+              "textSha256": "16cdf4b0e7e462d9fcd9ddebfeebb181e3759aaa0ac504048848518803e4cbd8"
+            },
+            {
+              "id": "DECKS-TR-076",
+              "textSha256": "e79ac21c42772f69e0ca9c246d5b3a1968bc6c64c28068d00249b9fe6dcebc56"
+            },
+            {
+              "id": "DECKS-TR-077",
+              "textSha256": "3d69cc12262a314d01d0b827144cde2df01da39a25fd42bc2900957f8ecdd556"
+            },
+            {
+              "id": "DECKS-TR-078",
+              "textSha256": "6720a2f13037be9385762f5187cfb5ca80357aa60426c615275fe466c5da3a0b"
+            },
+            {
+              "id": "DECKS-TR-079",
+              "textSha256": "a28fa3468c572660422b38af23ca90786f756b715c48c2a6a03aad68c7271657"
+            },
+            {
+              "id": "DECKS-TR-080",
+              "textSha256": "11d60bb177c2b00b8b2d6b1a54b2cd0fc3ed5b1d517f4aab3da596cf4f8a32ef"
+            },
+            {
+              "id": "DECKS-TR-081",
+              "textSha256": "4df6ee49378bea697860633b877fecbcc3fceaaa4a6e625e4572da267ab1ce8a"
+            },
+            {
+              "id": "DECKS-TR-082",
+              "textSha256": "9bd6c7b0de5428dd3e4905793cafdf19adc526e1171a0fa38adcdd2f399d3f8b"
+            },
+            {
+              "id": "DECKS-TR-083",
+              "textSha256": "8433f955bcd22459a00a7e6bf366425ceb8e5f91a01bcdb30154147e55bd48f4"
+            },
+            {
+              "id": "DECKS-TR-084",
+              "textSha256": "e63cd319e52ed5cc7e2377c7217534fb41356df10e243ea51574c195ec4c8d1a"
+            },
+            {
+              "id": "DECKS-TR-085",
+              "textSha256": "5e403d264b5e22d728e22b4887206e8028c7de9bea224e55fe067ee48fac5a7b"
+            },
+            {
+              "id": "DECKS-TR-086",
+              "textSha256": "7347a710846dd69e849e38654d70af75ef56c17d43bc41388c11e8d5e5f13f30"
+            },
+            {
+              "id": "DECKS-TR-087",
+              "textSha256": "c70cb5506862d1b290c9112a8000a780da6826b0c1b99be330187b7fb154ada8"
+            },
+            {
+              "id": "DECKS-TR-088",
+              "textSha256": "6980ba7d74d8b8d28d8fca1216adc90f17dfd363c034d2b069d99e8f1034cc83"
+            },
+            {
+              "id": "DECKS-TR-089",
+              "textSha256": "c6b01af2a2687ab0dc352c28e165cea47092f2d8a4507622f44ac6fe4bbbe5e7"
+            },
+            {
+              "id": "DECKS-TR-090",
+              "textSha256": "fa9bb5d6d037a37657d6c9cd8f70af8537d7d41ecf314d18c16cb83fcb143f21"
+            },
+            {
+              "id": "DECKS-TR-091",
+              "textSha256": "74eb4487c3f79f71e2ed99c63cafc7ee2a1f140993d8ef338e34f5139df16be1"
+            },
+            {
+              "id": "DECKS-TR-092",
+              "textSha256": "09670f85bf59236ab6b063cd85b30446622cdccf69e25b85a2912e3532b0b33f"
+            },
+            {
+              "id": "DECKS-TR-093",
+              "textSha256": "0cd7d6a58e41ceccf181b62e78fb5ce4be9d8d2027691f5977b1013bf0ba5e9c"
+            },
+            {
+              "id": "DECKS-TR-094",
+              "textSha256": "5e88683516dd9fd3d9a9b80d71dd60f1de1a03dd9b0b574b6169616e4a6136fe"
+            },
+            {
+              "id": "DECKS-TR-095",
+              "textSha256": "8dac188e0aa655469775de1a1cfa494a4b5eb40008c3028526e98780d89d8c97"
+            },
+            {
+              "id": "DECKS-TR-096",
+              "textSha256": "579a7d516243fbeb1e1e650f9d9260fdeee41b006adae3346a6ea552183e0020"
+            },
+            {
+              "id": "DECKS-TR-097",
+              "textSha256": "d75a26ce84fa7e93f90350109f7fbc6a94f94069428f5d8c4ec2ddaf30b86878"
+            },
+            {
+              "id": "DECKS-TR-098",
+              "textSha256": "255a31c4574c45a79d9801803d5fef589dfb513639f0ac9513a201bd2e0d0c62"
+            },
+            {
+              "id": "DECKS-TR-099",
+              "textSha256": "17755da5d69f66c91a50f2d4fbe0ecdff5277a6525a07bb51634abee708ad975"
+            },
+            {
+              "id": "DECKS-TR-100",
+              "textSha256": "1be8b58c623ca1d1cfb0e4a689fe594486f26041e511ac62ddf2665da6a0d6b4"
+            },
+            {
+              "id": "DECKS-TR-101",
+              "textSha256": "a1f5bca9c23db67314c94e7544bdd1e1671551a569593de3d3ee4a13a460d706"
+            },
+            {
+              "id": "DECKS-TR-102",
+              "textSha256": "e1301ca4f60d85278a629a2cec8153f2cdb7597c72f11fafd3cef57a5259e482"
+            },
+            {
+              "id": "DECKS-TR-103",
+              "textSha256": "1eccacdfc6efa62e22f3f33ea9fa6fee92071461b46b870441f2306506e9c416"
+            },
+            {
+              "id": "DECKS-TR-104",
+              "textSha256": "0af5e6f2a0dbd07bfb15d0e396eff5d96ef137f8fcc774f51866fad250dc71f2"
+            },
+            {
+              "id": "DECKS-TR-105",
+              "textSha256": "78717e87ac87e03dcfb24899aa6b97d21612c279d14980d8848aa3e7147d1641"
+            },
+            {
+              "id": "DECKS-TR-106",
+              "textSha256": "4ddd8f70e96f9d67f6dc93dae362579ccd2fea47e4f9523992e2d9e64c1e8836"
+            },
+            {
+              "id": "DECKS-TR-107",
+              "textSha256": "5617b8cde03c6eeffe35e64de117a9d159b02777618fdce7762a3fc213a9ac21"
+            },
+            {
+              "id": "DECKS-TR-108",
+              "textSha256": "2fe0204fb5bf420ca921f1b1cbfba38a208094b2267705d9ce64090a0916d107"
+            },
+            {
+              "id": "DECKS-TR-109",
+              "textSha256": "42cedb57d5e73f0134269fc13a2287f61379d2fd6032889aad87120a83015541"
+            },
+            {
+              "id": "DECKS-TR-110",
+              "textSha256": "814964dcee9e3539ebafb3ecb3a3dd05b677e1156eed01e94041d962688d434f"
+            },
+            {
+              "id": "DECKS-TR-111",
+              "textSha256": "af17dc172149d6860509b0c3381dfa0dd99e88248c7b7d90aaa834d78a7c71be"
+            },
+            {
+              "id": "DECKS-TR-112",
+              "textSha256": "01d36564e1a610eaeba821522453d4a3f53852926ee55c489969f958bdb39c3c"
+            },
+            {
+              "id": "DECKS-TR-113",
+              "textSha256": "102af4bd4d2dff8797280232e94cd340bd096ec0eecb49e04541a2b8559dfd9c"
+            },
+            {
+              "id": "DECKS-TR-114",
+              "textSha256": "04cca39ded82e7f8670609287011e94a830d3e69558fa4d5abe399e64698332f"
+            },
+            {
+              "id": "DECKS-TR-115",
+              "textSha256": "720270fcbd238a943d0a1d8d271e0163b3528a60afd495ce3cb01fddcc2d66bf"
+            },
+            {
+              "id": "DECKS-TR-116",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "DECKS-TR-117",
+              "textSha256": "81a82a555b3a7a4810445ba40e601a3d9e14e430a75d1f6f3df58e0733e8b009"
+            },
+            {
+              "id": "DECKS-TR-118",
+              "textSha256": "8097449e0d1900dc71940914ca42858467fdf66318dbe05eef1d458062df1322"
+            },
+            {
+              "id": "DECKS-TR-119",
+              "textSha256": "4f7a66b03809fb735e16ecd119a70f274962c896c11753faa93db9cebdee9881"
+            },
+            {
+              "id": "DECKS-TR-120",
+              "textSha256": "4ba647a151a634cb781459b8aec683c0229650a3ec987a3e733ee4c77457bf4e"
+            },
+            {
+              "id": "DECKS-TR-121",
+              "textSha256": "bd9921fee930674fa5dbb10f12af2cf0a9cfcc74b78a2787cf295960dab4a6ea"
+            }
+          ],
+          "localLinks": [
+            "#deck-counts",
+            "/yardim/tus-kartlari/",
+            "/yardim/deste-secenekleri/#daily-limits",
+            "#deck-overview",
+            "/yardim/calisma-ekrani/",
+            "/yardim/deste-secenekleri/#presets",
+            "#deck-picker",
+            "#rename-and-move",
+            "/yardim/filtrelenmis-deste/#create-filtered-deck",
+            "#create-deck",
+            "/yardim/kart-ekleme/",
+            "/yardim/yedekler/#empty-cards",
+            "/yardim/ice-disa-aktarma/",
+            "/yardim/yedekler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/filtrelenmis-deste/#custom-study",
+            "/yardim/filtrelenmis-deste/#rebuild-and-empty",
+            "#deck-shortcut",
+            "#deck-description",
+            "#delete-deck",
+            "/yardim/filtrelenmis-deste/#delete-filtered-deck",
+            "/yardim/tus-kartlari/#remove-the-pack",
+            "/yardim/temel-kavramlar/#study-day",
+            "/yardim/kisayollar/",
+            "/yardim/kartlarim-ve-arama/",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/not-turleri/",
+            "/yardim/filtrelenmis-deste/"
+          ],
+          "anchors": [
+            "deck-list",
+            "deck-counts",
+            "open-and-study",
+            "create-deck",
+            "subdecks",
+            "add-menu",
+            "more-menu",
+            "deck-menu",
+            "rename-and-move",
+            "delete-deck",
+            "deck-overview",
+            "deck-description",
+            "deck-shortcut",
+            "deck-picker",
+            "navigation"
+          ],
+          "overflowPx": 0
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "pages": [
+        {
+          "route": "/yardim/desteler/",
+          "matched": [
+            {
+              "id": "DECKS-TR-001",
+              "textSha256": "3fd736924e7a98f93a1506d14e14f1e90507030fea5350d650c385ba55e10753"
+            },
+            {
+              "id": "DECKS-TR-002",
+              "textSha256": "88aa0df59e0d90e86a840259029d49fe648ca7a4789424fc5000c229ca7db18f"
+            },
+            {
+              "id": "DECKS-TR-003",
+              "textSha256": "ebc246d3920aca69db07184c98c4a35db50de492567429cdc8449eccee38ddd5"
+            },
+            {
+              "id": "DECKS-TR-004",
+              "textSha256": "2548bdb759acc62a06450eaefae5622acfce46100664c2abcbb7cb644a48ce0d"
+            },
+            {
+              "id": "DECKS-TR-005",
+              "textSha256": "fd4e42ef8d2ef25b0bbca1d5e5ffaf9b5ddb37169ac37127d6f2966d979004ad"
+            },
+            {
+              "id": "DECKS-TR-006",
+              "textSha256": "50c9845f9d7e08f5cafe36bcf51132c0a1dc9dd795e31df0271b6aa9cb53e322"
+            },
+            {
+              "id": "DECKS-TR-007",
+              "textSha256": "f5c908cc8581d927b1484ac67ebb72c82dca5347836e8a74bafab6e300c1bfd0"
+            },
+            {
+              "id": "DECKS-TR-008",
+              "textSha256": "07341fc1b32b62e2b0df68fd95c813e9852f28059ba4828fb355c0e0dd3c5d77"
+            },
+            {
+              "id": "DECKS-TR-009",
+              "textSha256": "03fa95a28884d8c2ec7f24e4cc78dc9db977a12ae0adad7cdf7305e6b89d1d9b"
+            },
+            {
+              "id": "DECKS-TR-010",
+              "textSha256": "b5e77a68f7f2cb252d397d316a5c8d94213da0bde5d67929ea0a8a993368e5fc"
+            },
+            {
+              "id": "DECKS-TR-011",
+              "textSha256": "eea024eea25c3304410b6c96a74838886d2aeeae83e1bae3cbc4757a1616de55"
+            },
+            {
+              "id": "DECKS-TR-012",
+              "textSha256": "7023fb68c403554ef4656b384088b9c8dee2b22266a748143875cd5dd82c9da9"
+            },
+            {
+              "id": "DECKS-TR-013",
+              "textSha256": "7138e31957f62826c5d070be37fb3455ca42511b014eb92806fd238d9ebace8d"
+            },
+            {
+              "id": "DECKS-TR-014",
+              "textSha256": "97892f0f7f826033be583ea0aec93f14a6161dbea90d63c25ad386dde604ddbf"
+            },
+            {
+              "id": "DECKS-TR-015",
+              "textSha256": "d3932a29db4243bc1394ea123d3e82a69473f777e4247139de3d9c3da04821e7"
+            },
+            {
+              "id": "DECKS-TR-016",
+              "textSha256": "cf2b63820ab72a8e3714ca30ed34378a912d98d786380b6b8d730679fa4f9a63"
+            },
+            {
+              "id": "DECKS-TR-017",
+              "textSha256": "343b1bf96aedf3da08f1dfa2f8e9d9df6e306c157db877a3943440a0f7d2ad70"
+            },
+            {
+              "id": "DECKS-TR-018",
+              "textSha256": "15c3e26aaa617fa5997fe3b23f67feede2b9ce2b90066bc81cdaad89e2f2ff45"
+            },
+            {
+              "id": "DECKS-TR-019",
+              "textSha256": "978051762faf6bc2b512d22d7720e8f35658f5450d297796a56b442482a51549"
+            },
+            {
+              "id": "DECKS-TR-020",
+              "textSha256": "f34427be0789b1498f8d2a3cb45293c49547e2444436cd34f38c7f4c77bdd60f"
+            },
+            {
+              "id": "DECKS-TR-021",
+              "textSha256": "54d3eaf492d5ee41543b33520b302e30f6c55d6a2d73edf04aebc850425401b2"
+            },
+            {
+              "id": "DECKS-TR-022",
+              "textSha256": "4be9e0448e51de8eb9ed3f2fa326890cd6899f910ba47611f27e3957711f1c3e"
+            },
+            {
+              "id": "DECKS-TR-023",
+              "textSha256": "b3e88a04fe1ce9ab5b04ee0b59c538eda4c8d56be0c2cf957edd855c9895fbaf"
+            },
+            {
+              "id": "DECKS-TR-024",
+              "textSha256": "03b3f7083211adc2ab50140fe4e3c4593e1b1b4cb07227f5cced77d9b5abe7ce"
+            },
+            {
+              "id": "DECKS-TR-025",
+              "textSha256": "1b190c096a17d87d61a89d4a72fb7c8d8cd77a3522d04866bb223fab6616bf83"
+            },
+            {
+              "id": "DECKS-TR-026",
+              "textSha256": "97af2b682f7b3d753bd3b79bcb351a4636c7b2a7b0352a8c5456fa5ad92f544d"
+            },
+            {
+              "id": "DECKS-TR-027",
+              "textSha256": "debae1f7af1e0cb6b77f3ffd7620f8963c0158812f7b6ffdfad28277d7faa379"
+            },
+            {
+              "id": "DECKS-TR-028",
+              "textSha256": "d44323b1915760610fda462185efc8f62bc0f7e8203217cb85f3f1f7d9bfeb8d"
+            },
+            {
+              "id": "DECKS-TR-029",
+              "textSha256": "342286e8175f2f1ee4fd86fe6cb9b741337ec17f5d291c260a0ece93bc5017a8"
+            },
+            {
+              "id": "DECKS-TR-030",
+              "textSha256": "78443e0468cc21e9f471edd196ac9f1ad293801d4371fbc0e094f1377f272c2a"
+            },
+            {
+              "id": "DECKS-TR-031",
+              "textSha256": "9edec90daeb81244bdb04a69313ad89b5b9c242c000c0bd4d52a8a1c959f6f23"
+            },
+            {
+              "id": "DECKS-TR-032",
+              "textSha256": "8aeeb22b99921fc07ec3aa9f4a91958d6ffaaa730c6d37c058974d62394688d8"
+            },
+            {
+              "id": "DECKS-TR-033",
+              "textSha256": "543f24bfa3b6665c7f8c74d339bae7ccb9856a390942b219943526de201fd05d"
+            },
+            {
+              "id": "DECKS-TR-034",
+              "textSha256": "6ca792815c2812e0825cd25422bb6536d3b2e9ec40a8bbb5086d33e8e30c41f5"
+            },
+            {
+              "id": "DECKS-TR-035",
+              "textSha256": "51d3744845ec6e0ef4f95269fb30a5d7e7d0450e8b9cb1e464b544d88ea381b9"
+            },
+            {
+              "id": "DECKS-TR-036",
+              "textSha256": "a00910815a064fc4d90a3f24e985ddbcf3d6d2207faf0dc133f13f0f7a499ec3"
+            },
+            {
+              "id": "DECKS-TR-037",
+              "textSha256": "6e5c7f51f4cce1863d20f4b844ad76b8b9bf8773106a44cd1b5da3bfa3bad1e4"
+            },
+            {
+              "id": "DECKS-TR-038",
+              "textSha256": "10838788bfe2d2444a9048787f9cdbb524bcff0ed47b125cf43ec706f5a1130b"
+            },
+            {
+              "id": "DECKS-TR-039",
+              "textSha256": "514103eec24eeee962de5426bacae7928e6aeaeefe320dd1d8f47ea94a4f3916"
+            },
+            {
+              "id": "DECKS-TR-040",
+              "textSha256": "b2a7d6791e368dff06c1995b4322b143b26d31aa4937b53dd2d14708c459d20b"
+            },
+            {
+              "id": "DECKS-TR-041",
+              "textSha256": "daa474aaac462cef7e576d495831275cd451d18cd557277aa9b9666599f26702"
+            },
+            {
+              "id": "DECKS-TR-042",
+              "textSha256": "4cc19ea2ad594dfa05c993af5dba9d26f0beba8c85a6faaf9fb745705bde9d4c"
+            },
+            {
+              "id": "DECKS-TR-043",
+              "textSha256": "f409e988edbcadfbfa56dee2ca247c6a14b813518b413303cfca1753e4689673"
+            },
+            {
+              "id": "DECKS-TR-044",
+              "textSha256": "5c9adfb13072151611d6f207b80046baf9ef515a9a694603bedaefe06aa1d83c"
+            },
+            {
+              "id": "DECKS-TR-045",
+              "textSha256": "b1ba5fc364426093a25d90b1d465d60fbee7d7a8bd382fc35258d31c90020ade"
+            },
+            {
+              "id": "DECKS-TR-046",
+              "textSha256": "2964dbce5a9534255c938a2e4ec78b718b060994431f55ba0f57386e5ebaeff5"
+            },
+            {
+              "id": "DECKS-TR-047",
+              "textSha256": "4e02cc983135598809096a8b286689f9bf1abd264f6ea726a4ae920bae1d22b5"
+            },
+            {
+              "id": "DECKS-TR-048",
+              "textSha256": "187729228e665feca3062487a6bf9d73c9472b5ee0855c57168f8521a7005426"
+            },
+            {
+              "id": "DECKS-TR-049",
+              "textSha256": "447b0ce0e25ac7d45dade68971575088d1a5cf86d2ef76276c67cbe6d183fd40"
+            },
+            {
+              "id": "DECKS-TR-050",
+              "textSha256": "1932cf52c5ccea6d56e320d2d3930229dc02ea4a16a576829f17d959ce17ecd2"
+            },
+            {
+              "id": "DECKS-TR-051",
+              "textSha256": "e30c26b631bbb829be2bf43b7ed73e1d31ba1b7f9d54f650986ffa58daf72dc9"
+            },
+            {
+              "id": "DECKS-TR-052",
+              "textSha256": "0839fadf40ffb3354a950d3cf0de801cd2062bc1c87767745f8b7b285b407717"
+            },
+            {
+              "id": "DECKS-TR-053",
+              "textSha256": "e00650a5de1aaf22026f9344c928a841fd137659e12a9b7bf36f10799df43227"
+            },
+            {
+              "id": "DECKS-TR-054",
+              "textSha256": "b1ae5b8826153e6d56386a8f8866905d891df92cbd7ece7929e1cbdb7955d6ff"
+            },
+            {
+              "id": "DECKS-TR-055",
+              "textSha256": "de05b98d74940d0a5b67b6094c5a6afefe7b2f77cdd0dfb9d3361812257a0e96"
+            },
+            {
+              "id": "DECKS-TR-056",
+              "textSha256": "41c1aa158d58285ad246ca19b0fdbb7838a8143ba3a44d76c81d6b6ab74ad729"
+            },
+            {
+              "id": "DECKS-TR-057",
+              "textSha256": "3f2677896ffca3d125cc988e68515c7843bfff0aed62d14d24990c719a4dc90b"
+            },
+            {
+              "id": "DECKS-TR-058",
+              "textSha256": "35120cc9df07cd328042035046153457100b0b0b483ff9005e7acbe3b0ab0029"
+            },
+            {
+              "id": "DECKS-TR-059",
+              "textSha256": "1eb05cb5c53158749cd0fc75f8b09a9a5684e7da50befcc56dd6eaf41264ef6e"
+            },
+            {
+              "id": "DECKS-TR-060",
+              "textSha256": "73cefa3bcd2bd899cf02d8d73527ef94f33b9def728490255855db33ef12b7d8"
+            },
+            {
+              "id": "DECKS-TR-061",
+              "textSha256": "56e9e6ca80a2f897401c3fcb116ec5b01373b840fffa0ba87e907049862ae348"
+            },
+            {
+              "id": "DECKS-TR-062",
+              "textSha256": "aed3520e6cef97bf771da2d93f1879f084268c1366c1c2855016ef039eb7c2f4"
+            },
+            {
+              "id": "DECKS-TR-063",
+              "textSha256": "d7dbc98ffb8781d2320287ba20e62dc8fdb0146f87fb54b21cab876d55f868f5"
+            },
+            {
+              "id": "DECKS-TR-064",
+              "textSha256": "fe49e4450ce5ef0588f823b11a740e1fbec85abbbdce657b7e725c41094483c2"
+            },
+            {
+              "id": "DECKS-TR-065",
+              "textSha256": "ff76a97bfc67513e05614cd195bd3a82d6db581e6dc3130211da8e0c00b7f9e3"
+            },
+            {
+              "id": "DECKS-TR-066",
+              "textSha256": "8dbdfb614ee77781eb501565e3423856ec461b4af6adf260368e10b8f56ab874"
+            },
+            {
+              "id": "DECKS-TR-067",
+              "textSha256": "a14d0157769fbdbb235c6fda532e4d0e86936cb53a86207fda25a617b68d13ac"
+            },
+            {
+              "id": "DECKS-TR-068",
+              "textSha256": "2239f598ad946810f11601a60a4c476435253286e08c935d84a0b43a78ba2e6f"
+            },
+            {
+              "id": "DECKS-TR-069",
+              "textSha256": "fae7baa955ae3d77059e8bbddca6ce6c616f3175615e7663d1176081ebb438b6"
+            },
+            {
+              "id": "DECKS-TR-070",
+              "textSha256": "c3199dbb7395126fa9d8e6c563fe1fd4dca8ee843663fb5df53147ca4d277f4f"
+            },
+            {
+              "id": "DECKS-TR-071",
+              "textSha256": "c816176310c59660980de776705c7262df337fb07e0792ffd26fcf1b13e97577"
+            },
+            {
+              "id": "DECKS-TR-072",
+              "textSha256": "349ab252671692757a37b7e747bc12c290fe44af3603e5218bbd2d1b64aca856"
+            },
+            {
+              "id": "DECKS-TR-073",
+              "textSha256": "3bb213b67a857f92aa49c6fb3765a8d81ecdf49756350e63baa16bfaaf09b943"
+            },
+            {
+              "id": "DECKS-TR-074",
+              "textSha256": "daae5931630dc2095180c11c18ee8c94991503897a365bbf60e08c020d78235b"
+            },
+            {
+              "id": "DECKS-TR-075",
+              "textSha256": "16cdf4b0e7e462d9fcd9ddebfeebb181e3759aaa0ac504048848518803e4cbd8"
+            },
+            {
+              "id": "DECKS-TR-076",
+              "textSha256": "e79ac21c42772f69e0ca9c246d5b3a1968bc6c64c28068d00249b9fe6dcebc56"
+            },
+            {
+              "id": "DECKS-TR-077",
+              "textSha256": "3d69cc12262a314d01d0b827144cde2df01da39a25fd42bc2900957f8ecdd556"
+            },
+            {
+              "id": "DECKS-TR-078",
+              "textSha256": "6720a2f13037be9385762f5187cfb5ca80357aa60426c615275fe466c5da3a0b"
+            },
+            {
+              "id": "DECKS-TR-079",
+              "textSha256": "a28fa3468c572660422b38af23ca90786f756b715c48c2a6a03aad68c7271657"
+            },
+            {
+              "id": "DECKS-TR-080",
+              "textSha256": "11d60bb177c2b00b8b2d6b1a54b2cd0fc3ed5b1d517f4aab3da596cf4f8a32ef"
+            },
+            {
+              "id": "DECKS-TR-081",
+              "textSha256": "4df6ee49378bea697860633b877fecbcc3fceaaa4a6e625e4572da267ab1ce8a"
+            },
+            {
+              "id": "DECKS-TR-082",
+              "textSha256": "9bd6c7b0de5428dd3e4905793cafdf19adc526e1171a0fa38adcdd2f399d3f8b"
+            },
+            {
+              "id": "DECKS-TR-083",
+              "textSha256": "8433f955bcd22459a00a7e6bf366425ceb8e5f91a01bcdb30154147e55bd48f4"
+            },
+            {
+              "id": "DECKS-TR-084",
+              "textSha256": "e63cd319e52ed5cc7e2377c7217534fb41356df10e243ea51574c195ec4c8d1a"
+            },
+            {
+              "id": "DECKS-TR-085",
+              "textSha256": "5e403d264b5e22d728e22b4887206e8028c7de9bea224e55fe067ee48fac5a7b"
+            },
+            {
+              "id": "DECKS-TR-086",
+              "textSha256": "7347a710846dd69e849e38654d70af75ef56c17d43bc41388c11e8d5e5f13f30"
+            },
+            {
+              "id": "DECKS-TR-087",
+              "textSha256": "c70cb5506862d1b290c9112a8000a780da6826b0c1b99be330187b7fb154ada8"
+            },
+            {
+              "id": "DECKS-TR-088",
+              "textSha256": "6980ba7d74d8b8d28d8fca1216adc90f17dfd363c034d2b069d99e8f1034cc83"
+            },
+            {
+              "id": "DECKS-TR-089",
+              "textSha256": "c6b01af2a2687ab0dc352c28e165cea47092f2d8a4507622f44ac6fe4bbbe5e7"
+            },
+            {
+              "id": "DECKS-TR-090",
+              "textSha256": "fa9bb5d6d037a37657d6c9cd8f70af8537d7d41ecf314d18c16cb83fcb143f21"
+            },
+            {
+              "id": "DECKS-TR-091",
+              "textSha256": "74eb4487c3f79f71e2ed99c63cafc7ee2a1f140993d8ef338e34f5139df16be1"
+            },
+            {
+              "id": "DECKS-TR-092",
+              "textSha256": "09670f85bf59236ab6b063cd85b30446622cdccf69e25b85a2912e3532b0b33f"
+            },
+            {
+              "id": "DECKS-TR-093",
+              "textSha256": "0cd7d6a58e41ceccf181b62e78fb5ce4be9d8d2027691f5977b1013bf0ba5e9c"
+            },
+            {
+              "id": "DECKS-TR-094",
+              "textSha256": "5e88683516dd9fd3d9a9b80d71dd60f1de1a03dd9b0b574b6169616e4a6136fe"
+            },
+            {
+              "id": "DECKS-TR-095",
+              "textSha256": "8dac188e0aa655469775de1a1cfa494a4b5eb40008c3028526e98780d89d8c97"
+            },
+            {
+              "id": "DECKS-TR-096",
+              "textSha256": "579a7d516243fbeb1e1e650f9d9260fdeee41b006adae3346a6ea552183e0020"
+            },
+            {
+              "id": "DECKS-TR-097",
+              "textSha256": "d75a26ce84fa7e93f90350109f7fbc6a94f94069428f5d8c4ec2ddaf30b86878"
+            },
+            {
+              "id": "DECKS-TR-098",
+              "textSha256": "255a31c4574c45a79d9801803d5fef589dfb513639f0ac9513a201bd2e0d0c62"
+            },
+            {
+              "id": "DECKS-TR-099",
+              "textSha256": "17755da5d69f66c91a50f2d4fbe0ecdff5277a6525a07bb51634abee708ad975"
+            },
+            {
+              "id": "DECKS-TR-100",
+              "textSha256": "1be8b58c623ca1d1cfb0e4a689fe594486f26041e511ac62ddf2665da6a0d6b4"
+            },
+            {
+              "id": "DECKS-TR-101",
+              "textSha256": "a1f5bca9c23db67314c94e7544bdd1e1671551a569593de3d3ee4a13a460d706"
+            },
+            {
+              "id": "DECKS-TR-102",
+              "textSha256": "e1301ca4f60d85278a629a2cec8153f2cdb7597c72f11fafd3cef57a5259e482"
+            },
+            {
+              "id": "DECKS-TR-103",
+              "textSha256": "1eccacdfc6efa62e22f3f33ea9fa6fee92071461b46b870441f2306506e9c416"
+            },
+            {
+              "id": "DECKS-TR-104",
+              "textSha256": "0af5e6f2a0dbd07bfb15d0e396eff5d96ef137f8fcc774f51866fad250dc71f2"
+            },
+            {
+              "id": "DECKS-TR-105",
+              "textSha256": "78717e87ac87e03dcfb24899aa6b97d21612c279d14980d8848aa3e7147d1641"
+            },
+            {
+              "id": "DECKS-TR-106",
+              "textSha256": "4ddd8f70e96f9d67f6dc93dae362579ccd2fea47e4f9523992e2d9e64c1e8836"
+            },
+            {
+              "id": "DECKS-TR-107",
+              "textSha256": "5617b8cde03c6eeffe35e64de117a9d159b02777618fdce7762a3fc213a9ac21"
+            },
+            {
+              "id": "DECKS-TR-108",
+              "textSha256": "2fe0204fb5bf420ca921f1b1cbfba38a208094b2267705d9ce64090a0916d107"
+            },
+            {
+              "id": "DECKS-TR-109",
+              "textSha256": "42cedb57d5e73f0134269fc13a2287f61379d2fd6032889aad87120a83015541"
+            },
+            {
+              "id": "DECKS-TR-110",
+              "textSha256": "814964dcee9e3539ebafb3ecb3a3dd05b677e1156eed01e94041d962688d434f"
+            },
+            {
+              "id": "DECKS-TR-111",
+              "textSha256": "af17dc172149d6860509b0c3381dfa0dd99e88248c7b7d90aaa834d78a7c71be"
+            },
+            {
+              "id": "DECKS-TR-112",
+              "textSha256": "01d36564e1a610eaeba821522453d4a3f53852926ee55c489969f958bdb39c3c"
+            },
+            {
+              "id": "DECKS-TR-113",
+              "textSha256": "102af4bd4d2dff8797280232e94cd340bd096ec0eecb49e04541a2b8559dfd9c"
+            },
+            {
+              "id": "DECKS-TR-114",
+              "textSha256": "04cca39ded82e7f8670609287011e94a830d3e69558fa4d5abe399e64698332f"
+            },
+            {
+              "id": "DECKS-TR-115",
+              "textSha256": "720270fcbd238a943d0a1d8d271e0163b3528a60afd495ce3cb01fddcc2d66bf"
+            },
+            {
+              "id": "DECKS-TR-116",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "DECKS-TR-117",
+              "textSha256": "81a82a555b3a7a4810445ba40e601a3d9e14e430a75d1f6f3df58e0733e8b009"
+            },
+            {
+              "id": "DECKS-TR-118",
+              "textSha256": "8097449e0d1900dc71940914ca42858467fdf66318dbe05eef1d458062df1322"
+            },
+            {
+              "id": "DECKS-TR-119",
+              "textSha256": "4f7a66b03809fb735e16ecd119a70f274962c896c11753faa93db9cebdee9881"
+            },
+            {
+              "id": "DECKS-TR-120",
+              "textSha256": "4ba647a151a634cb781459b8aec683c0229650a3ec987a3e733ee4c77457bf4e"
+            },
+            {
+              "id": "DECKS-TR-121",
+              "textSha256": "bd9921fee930674fa5dbb10f12af2cf0a9cfcc74b78a2787cf295960dab4a6ea"
+            }
+          ],
+          "localLinks": [
+            "#deck-counts",
+            "/yardim/tus-kartlari/",
+            "/yardim/deste-secenekleri/#daily-limits",
+            "#deck-overview",
+            "/yardim/calisma-ekrani/",
+            "/yardim/deste-secenekleri/#presets",
+            "#deck-picker",
+            "#rename-and-move",
+            "/yardim/filtrelenmis-deste/#create-filtered-deck",
+            "#create-deck",
+            "/yardim/kart-ekleme/",
+            "/yardim/yedekler/#empty-cards",
+            "/yardim/ice-disa-aktarma/",
+            "/yardim/yedekler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/filtrelenmis-deste/#custom-study",
+            "/yardim/filtrelenmis-deste/#rebuild-and-empty",
+            "#deck-shortcut",
+            "#deck-description",
+            "#delete-deck",
+            "/yardim/filtrelenmis-deste/#delete-filtered-deck",
+            "/yardim/tus-kartlari/#remove-the-pack",
+            "/yardim/temel-kavramlar/#study-day",
+            "/yardim/kisayollar/",
+            "/yardim/kartlarim-ve-arama/",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/not-turleri/",
+            "/yardim/filtrelenmis-deste/"
+          ],
+          "anchors": [
+            "deck-list",
+            "deck-counts",
+            "open-and-study",
+            "create-deck",
+            "subdecks",
+            "add-menu",
+            "more-menu",
+            "deck-menu",
+            "rename-and-move",
+            "delete-deck",
+            "deck-overview",
+            "deck-description",
+            "deck-shortcut",
+            "deck-picker",
+            "navigation"
+          ],
+          "overflowPx": 0
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "pages": [
+        {
+          "route": "/yardim/desteler/",
+          "matched": [
+            {
+              "id": "DECKS-TR-001",
+              "textSha256": "3fd736924e7a98f93a1506d14e14f1e90507030fea5350d650c385ba55e10753"
+            },
+            {
+              "id": "DECKS-TR-002",
+              "textSha256": "88aa0df59e0d90e86a840259029d49fe648ca7a4789424fc5000c229ca7db18f"
+            },
+            {
+              "id": "DECKS-TR-003",
+              "textSha256": "ebc246d3920aca69db07184c98c4a35db50de492567429cdc8449eccee38ddd5"
+            },
+            {
+              "id": "DECKS-TR-004",
+              "textSha256": "2548bdb759acc62a06450eaefae5622acfce46100664c2abcbb7cb644a48ce0d"
+            },
+            {
+              "id": "DECKS-TR-005",
+              "textSha256": "fd4e42ef8d2ef25b0bbca1d5e5ffaf9b5ddb37169ac37127d6f2966d979004ad"
+            },
+            {
+              "id": "DECKS-TR-006",
+              "textSha256": "50c9845f9d7e08f5cafe36bcf51132c0a1dc9dd795e31df0271b6aa9cb53e322"
+            },
+            {
+              "id": "DECKS-TR-007",
+              "textSha256": "f5c908cc8581d927b1484ac67ebb72c82dca5347836e8a74bafab6e300c1bfd0"
+            },
+            {
+              "id": "DECKS-TR-008",
+              "textSha256": "07341fc1b32b62e2b0df68fd95c813e9852f28059ba4828fb355c0e0dd3c5d77"
+            },
+            {
+              "id": "DECKS-TR-009",
+              "textSha256": "03fa95a28884d8c2ec7f24e4cc78dc9db977a12ae0adad7cdf7305e6b89d1d9b"
+            },
+            {
+              "id": "DECKS-TR-010",
+              "textSha256": "b5e77a68f7f2cb252d397d316a5c8d94213da0bde5d67929ea0a8a993368e5fc"
+            },
+            {
+              "id": "DECKS-TR-011",
+              "textSha256": "eea024eea25c3304410b6c96a74838886d2aeeae83e1bae3cbc4757a1616de55"
+            },
+            {
+              "id": "DECKS-TR-012",
+              "textSha256": "7023fb68c403554ef4656b384088b9c8dee2b22266a748143875cd5dd82c9da9"
+            },
+            {
+              "id": "DECKS-TR-013",
+              "textSha256": "7138e31957f62826c5d070be37fb3455ca42511b014eb92806fd238d9ebace8d"
+            },
+            {
+              "id": "DECKS-TR-014",
+              "textSha256": "97892f0f7f826033be583ea0aec93f14a6161dbea90d63c25ad386dde604ddbf"
+            },
+            {
+              "id": "DECKS-TR-015",
+              "textSha256": "d3932a29db4243bc1394ea123d3e82a69473f777e4247139de3d9c3da04821e7"
+            },
+            {
+              "id": "DECKS-TR-016",
+              "textSha256": "cf2b63820ab72a8e3714ca30ed34378a912d98d786380b6b8d730679fa4f9a63"
+            },
+            {
+              "id": "DECKS-TR-017",
+              "textSha256": "343b1bf96aedf3da08f1dfa2f8e9d9df6e306c157db877a3943440a0f7d2ad70"
+            },
+            {
+              "id": "DECKS-TR-018",
+              "textSha256": "15c3e26aaa617fa5997fe3b23f67feede2b9ce2b90066bc81cdaad89e2f2ff45"
+            },
+            {
+              "id": "DECKS-TR-019",
+              "textSha256": "978051762faf6bc2b512d22d7720e8f35658f5450d297796a56b442482a51549"
+            },
+            {
+              "id": "DECKS-TR-020",
+              "textSha256": "f34427be0789b1498f8d2a3cb45293c49547e2444436cd34f38c7f4c77bdd60f"
+            },
+            {
+              "id": "DECKS-TR-021",
+              "textSha256": "54d3eaf492d5ee41543b33520b302e30f6c55d6a2d73edf04aebc850425401b2"
+            },
+            {
+              "id": "DECKS-TR-022",
+              "textSha256": "4be9e0448e51de8eb9ed3f2fa326890cd6899f910ba47611f27e3957711f1c3e"
+            },
+            {
+              "id": "DECKS-TR-023",
+              "textSha256": "b3e88a04fe1ce9ab5b04ee0b59c538eda4c8d56be0c2cf957edd855c9895fbaf"
+            },
+            {
+              "id": "DECKS-TR-024",
+              "textSha256": "03b3f7083211adc2ab50140fe4e3c4593e1b1b4cb07227f5cced77d9b5abe7ce"
+            },
+            {
+              "id": "DECKS-TR-025",
+              "textSha256": "1b190c096a17d87d61a89d4a72fb7c8d8cd77a3522d04866bb223fab6616bf83"
+            },
+            {
+              "id": "DECKS-TR-026",
+              "textSha256": "97af2b682f7b3d753bd3b79bcb351a4636c7b2a7b0352a8c5456fa5ad92f544d"
+            },
+            {
+              "id": "DECKS-TR-027",
+              "textSha256": "debae1f7af1e0cb6b77f3ffd7620f8963c0158812f7b6ffdfad28277d7faa379"
+            },
+            {
+              "id": "DECKS-TR-028",
+              "textSha256": "d44323b1915760610fda462185efc8f62bc0f7e8203217cb85f3f1f7d9bfeb8d"
+            },
+            {
+              "id": "DECKS-TR-029",
+              "textSha256": "342286e8175f2f1ee4fd86fe6cb9b741337ec17f5d291c260a0ece93bc5017a8"
+            },
+            {
+              "id": "DECKS-TR-030",
+              "textSha256": "78443e0468cc21e9f471edd196ac9f1ad293801d4371fbc0e094f1377f272c2a"
+            },
+            {
+              "id": "DECKS-TR-031",
+              "textSha256": "9edec90daeb81244bdb04a69313ad89b5b9c242c000c0bd4d52a8a1c959f6f23"
+            },
+            {
+              "id": "DECKS-TR-032",
+              "textSha256": "8aeeb22b99921fc07ec3aa9f4a91958d6ffaaa730c6d37c058974d62394688d8"
+            },
+            {
+              "id": "DECKS-TR-033",
+              "textSha256": "543f24bfa3b6665c7f8c74d339bae7ccb9856a390942b219943526de201fd05d"
+            },
+            {
+              "id": "DECKS-TR-034",
+              "textSha256": "6ca792815c2812e0825cd25422bb6536d3b2e9ec40a8bbb5086d33e8e30c41f5"
+            },
+            {
+              "id": "DECKS-TR-035",
+              "textSha256": "51d3744845ec6e0ef4f95269fb30a5d7e7d0450e8b9cb1e464b544d88ea381b9"
+            },
+            {
+              "id": "DECKS-TR-036",
+              "textSha256": "a00910815a064fc4d90a3f24e985ddbcf3d6d2207faf0dc133f13f0f7a499ec3"
+            },
+            {
+              "id": "DECKS-TR-037",
+              "textSha256": "6e5c7f51f4cce1863d20f4b844ad76b8b9bf8773106a44cd1b5da3bfa3bad1e4"
+            },
+            {
+              "id": "DECKS-TR-038",
+              "textSha256": "10838788bfe2d2444a9048787f9cdbb524bcff0ed47b125cf43ec706f5a1130b"
+            },
+            {
+              "id": "DECKS-TR-039",
+              "textSha256": "514103eec24eeee962de5426bacae7928e6aeaeefe320dd1d8f47ea94a4f3916"
+            },
+            {
+              "id": "DECKS-TR-040",
+              "textSha256": "b2a7d6791e368dff06c1995b4322b143b26d31aa4937b53dd2d14708c459d20b"
+            },
+            {
+              "id": "DECKS-TR-041",
+              "textSha256": "daa474aaac462cef7e576d495831275cd451d18cd557277aa9b9666599f26702"
+            },
+            {
+              "id": "DECKS-TR-042",
+              "textSha256": "4cc19ea2ad594dfa05c993af5dba9d26f0beba8c85a6faaf9fb745705bde9d4c"
+            },
+            {
+              "id": "DECKS-TR-043",
+              "textSha256": "f409e988edbcadfbfa56dee2ca247c6a14b813518b413303cfca1753e4689673"
+            },
+            {
+              "id": "DECKS-TR-044",
+              "textSha256": "5c9adfb13072151611d6f207b80046baf9ef515a9a694603bedaefe06aa1d83c"
+            },
+            {
+              "id": "DECKS-TR-045",
+              "textSha256": "b1ba5fc364426093a25d90b1d465d60fbee7d7a8bd382fc35258d31c90020ade"
+            },
+            {
+              "id": "DECKS-TR-046",
+              "textSha256": "2964dbce5a9534255c938a2e4ec78b718b060994431f55ba0f57386e5ebaeff5"
+            },
+            {
+              "id": "DECKS-TR-047",
+              "textSha256": "4e02cc983135598809096a8b286689f9bf1abd264f6ea726a4ae920bae1d22b5"
+            },
+            {
+              "id": "DECKS-TR-048",
+              "textSha256": "187729228e665feca3062487a6bf9d73c9472b5ee0855c57168f8521a7005426"
+            },
+            {
+              "id": "DECKS-TR-049",
+              "textSha256": "447b0ce0e25ac7d45dade68971575088d1a5cf86d2ef76276c67cbe6d183fd40"
+            },
+            {
+              "id": "DECKS-TR-050",
+              "textSha256": "1932cf52c5ccea6d56e320d2d3930229dc02ea4a16a576829f17d959ce17ecd2"
+            },
+            {
+              "id": "DECKS-TR-051",
+              "textSha256": "e30c26b631bbb829be2bf43b7ed73e1d31ba1b7f9d54f650986ffa58daf72dc9"
+            },
+            {
+              "id": "DECKS-TR-052",
+              "textSha256": "0839fadf40ffb3354a950d3cf0de801cd2062bc1c87767745f8b7b285b407717"
+            },
+            {
+              "id": "DECKS-TR-053",
+              "textSha256": "e00650a5de1aaf22026f9344c928a841fd137659e12a9b7bf36f10799df43227"
+            },
+            {
+              "id": "DECKS-TR-054",
+              "textSha256": "b1ae5b8826153e6d56386a8f8866905d891df92cbd7ece7929e1cbdb7955d6ff"
+            },
+            {
+              "id": "DECKS-TR-055",
+              "textSha256": "de05b98d74940d0a5b67b6094c5a6afefe7b2f77cdd0dfb9d3361812257a0e96"
+            },
+            {
+              "id": "DECKS-TR-056",
+              "textSha256": "41c1aa158d58285ad246ca19b0fdbb7838a8143ba3a44d76c81d6b6ab74ad729"
+            },
+            {
+              "id": "DECKS-TR-057",
+              "textSha256": "3f2677896ffca3d125cc988e68515c7843bfff0aed62d14d24990c719a4dc90b"
+            },
+            {
+              "id": "DECKS-TR-058",
+              "textSha256": "35120cc9df07cd328042035046153457100b0b0b483ff9005e7acbe3b0ab0029"
+            },
+            {
+              "id": "DECKS-TR-059",
+              "textSha256": "1eb05cb5c53158749cd0fc75f8b09a9a5684e7da50befcc56dd6eaf41264ef6e"
+            },
+            {
+              "id": "DECKS-TR-060",
+              "textSha256": "73cefa3bcd2bd899cf02d8d73527ef94f33b9def728490255855db33ef12b7d8"
+            },
+            {
+              "id": "DECKS-TR-061",
+              "textSha256": "56e9e6ca80a2f897401c3fcb116ec5b01373b840fffa0ba87e907049862ae348"
+            },
+            {
+              "id": "DECKS-TR-062",
+              "textSha256": "aed3520e6cef97bf771da2d93f1879f084268c1366c1c2855016ef039eb7c2f4"
+            },
+            {
+              "id": "DECKS-TR-063",
+              "textSha256": "d7dbc98ffb8781d2320287ba20e62dc8fdb0146f87fb54b21cab876d55f868f5"
+            },
+            {
+              "id": "DECKS-TR-064",
+              "textSha256": "fe49e4450ce5ef0588f823b11a740e1fbec85abbbdce657b7e725c41094483c2"
+            },
+            {
+              "id": "DECKS-TR-065",
+              "textSha256": "ff76a97bfc67513e05614cd195bd3a82d6db581e6dc3130211da8e0c00b7f9e3"
+            },
+            {
+              "id": "DECKS-TR-066",
+              "textSha256": "8dbdfb614ee77781eb501565e3423856ec461b4af6adf260368e10b8f56ab874"
+            },
+            {
+              "id": "DECKS-TR-067",
+              "textSha256": "a14d0157769fbdbb235c6fda532e4d0e86936cb53a86207fda25a617b68d13ac"
+            },
+            {
+              "id": "DECKS-TR-068",
+              "textSha256": "2239f598ad946810f11601a60a4c476435253286e08c935d84a0b43a78ba2e6f"
+            },
+            {
+              "id": "DECKS-TR-069",
+              "textSha256": "fae7baa955ae3d77059e8bbddca6ce6c616f3175615e7663d1176081ebb438b6"
+            },
+            {
+              "id": "DECKS-TR-070",
+              "textSha256": "c3199dbb7395126fa9d8e6c563fe1fd4dca8ee843663fb5df53147ca4d277f4f"
+            },
+            {
+              "id": "DECKS-TR-071",
+              "textSha256": "c816176310c59660980de776705c7262df337fb07e0792ffd26fcf1b13e97577"
+            },
+            {
+              "id": "DECKS-TR-072",
+              "textSha256": "349ab252671692757a37b7e747bc12c290fe44af3603e5218bbd2d1b64aca856"
+            },
+            {
+              "id": "DECKS-TR-073",
+              "textSha256": "3bb213b67a857f92aa49c6fb3765a8d81ecdf49756350e63baa16bfaaf09b943"
+            },
+            {
+              "id": "DECKS-TR-074",
+              "textSha256": "daae5931630dc2095180c11c18ee8c94991503897a365bbf60e08c020d78235b"
+            },
+            {
+              "id": "DECKS-TR-075",
+              "textSha256": "16cdf4b0e7e462d9fcd9ddebfeebb181e3759aaa0ac504048848518803e4cbd8"
+            },
+            {
+              "id": "DECKS-TR-076",
+              "textSha256": "e79ac21c42772f69e0ca9c246d5b3a1968bc6c64c28068d00249b9fe6dcebc56"
+            },
+            {
+              "id": "DECKS-TR-077",
+              "textSha256": "3d69cc12262a314d01d0b827144cde2df01da39a25fd42bc2900957f8ecdd556"
+            },
+            {
+              "id": "DECKS-TR-078",
+              "textSha256": "6720a2f13037be9385762f5187cfb5ca80357aa60426c615275fe466c5da3a0b"
+            },
+            {
+              "id": "DECKS-TR-079",
+              "textSha256": "a28fa3468c572660422b38af23ca90786f756b715c48c2a6a03aad68c7271657"
+            },
+            {
+              "id": "DECKS-TR-080",
+              "textSha256": "11d60bb177c2b00b8b2d6b1a54b2cd0fc3ed5b1d517f4aab3da596cf4f8a32ef"
+            },
+            {
+              "id": "DECKS-TR-081",
+              "textSha256": "4df6ee49378bea697860633b877fecbcc3fceaaa4a6e625e4572da267ab1ce8a"
+            },
+            {
+              "id": "DECKS-TR-082",
+              "textSha256": "9bd6c7b0de5428dd3e4905793cafdf19adc526e1171a0fa38adcdd2f399d3f8b"
+            },
+            {
+              "id": "DECKS-TR-083",
+              "textSha256": "8433f955bcd22459a00a7e6bf366425ceb8e5f91a01bcdb30154147e55bd48f4"
+            },
+            {
+              "id": "DECKS-TR-084",
+              "textSha256": "e63cd319e52ed5cc7e2377c7217534fb41356df10e243ea51574c195ec4c8d1a"
+            },
+            {
+              "id": "DECKS-TR-085",
+              "textSha256": "5e403d264b5e22d728e22b4887206e8028c7de9bea224e55fe067ee48fac5a7b"
+            },
+            {
+              "id": "DECKS-TR-086",
+              "textSha256": "7347a710846dd69e849e38654d70af75ef56c17d43bc41388c11e8d5e5f13f30"
+            },
+            {
+              "id": "DECKS-TR-087",
+              "textSha256": "c70cb5506862d1b290c9112a8000a780da6826b0c1b99be330187b7fb154ada8"
+            },
+            {
+              "id": "DECKS-TR-088",
+              "textSha256": "6980ba7d74d8b8d28d8fca1216adc90f17dfd363c034d2b069d99e8f1034cc83"
+            },
+            {
+              "id": "DECKS-TR-089",
+              "textSha256": "c6b01af2a2687ab0dc352c28e165cea47092f2d8a4507622f44ac6fe4bbbe5e7"
+            },
+            {
+              "id": "DECKS-TR-090",
+              "textSha256": "fa9bb5d6d037a37657d6c9cd8f70af8537d7d41ecf314d18c16cb83fcb143f21"
+            },
+            {
+              "id": "DECKS-TR-091",
+              "textSha256": "74eb4487c3f79f71e2ed99c63cafc7ee2a1f140993d8ef338e34f5139df16be1"
+            },
+            {
+              "id": "DECKS-TR-092",
+              "textSha256": "09670f85bf59236ab6b063cd85b30446622cdccf69e25b85a2912e3532b0b33f"
+            },
+            {
+              "id": "DECKS-TR-093",
+              "textSha256": "0cd7d6a58e41ceccf181b62e78fb5ce4be9d8d2027691f5977b1013bf0ba5e9c"
+            },
+            {
+              "id": "DECKS-TR-094",
+              "textSha256": "5e88683516dd9fd3d9a9b80d71dd60f1de1a03dd9b0b574b6169616e4a6136fe"
+            },
+            {
+              "id": "DECKS-TR-095",
+              "textSha256": "8dac188e0aa655469775de1a1cfa494a4b5eb40008c3028526e98780d89d8c97"
+            },
+            {
+              "id": "DECKS-TR-096",
+              "textSha256": "579a7d516243fbeb1e1e650f9d9260fdeee41b006adae3346a6ea552183e0020"
+            },
+            {
+              "id": "DECKS-TR-097",
+              "textSha256": "d75a26ce84fa7e93f90350109f7fbc6a94f94069428f5d8c4ec2ddaf30b86878"
+            },
+            {
+              "id": "DECKS-TR-098",
+              "textSha256": "255a31c4574c45a79d9801803d5fef589dfb513639f0ac9513a201bd2e0d0c62"
+            },
+            {
+              "id": "DECKS-TR-099",
+              "textSha256": "17755da5d69f66c91a50f2d4fbe0ecdff5277a6525a07bb51634abee708ad975"
+            },
+            {
+              "id": "DECKS-TR-100",
+              "textSha256": "1be8b58c623ca1d1cfb0e4a689fe594486f26041e511ac62ddf2665da6a0d6b4"
+            },
+            {
+              "id": "DECKS-TR-101",
+              "textSha256": "a1f5bca9c23db67314c94e7544bdd1e1671551a569593de3d3ee4a13a460d706"
+            },
+            {
+              "id": "DECKS-TR-102",
+              "textSha256": "e1301ca4f60d85278a629a2cec8153f2cdb7597c72f11fafd3cef57a5259e482"
+            },
+            {
+              "id": "DECKS-TR-103",
+              "textSha256": "1eccacdfc6efa62e22f3f33ea9fa6fee92071461b46b870441f2306506e9c416"
+            },
+            {
+              "id": "DECKS-TR-104",
+              "textSha256": "0af5e6f2a0dbd07bfb15d0e396eff5d96ef137f8fcc774f51866fad250dc71f2"
+            },
+            {
+              "id": "DECKS-TR-105",
+              "textSha256": "78717e87ac87e03dcfb24899aa6b97d21612c279d14980d8848aa3e7147d1641"
+            },
+            {
+              "id": "DECKS-TR-106",
+              "textSha256": "4ddd8f70e96f9d67f6dc93dae362579ccd2fea47e4f9523992e2d9e64c1e8836"
+            },
+            {
+              "id": "DECKS-TR-107",
+              "textSha256": "5617b8cde03c6eeffe35e64de117a9d159b02777618fdce7762a3fc213a9ac21"
+            },
+            {
+              "id": "DECKS-TR-108",
+              "textSha256": "2fe0204fb5bf420ca921f1b1cbfba38a208094b2267705d9ce64090a0916d107"
+            },
+            {
+              "id": "DECKS-TR-109",
+              "textSha256": "42cedb57d5e73f0134269fc13a2287f61379d2fd6032889aad87120a83015541"
+            },
+            {
+              "id": "DECKS-TR-110",
+              "textSha256": "814964dcee9e3539ebafb3ecb3a3dd05b677e1156eed01e94041d962688d434f"
+            },
+            {
+              "id": "DECKS-TR-111",
+              "textSha256": "af17dc172149d6860509b0c3381dfa0dd99e88248c7b7d90aaa834d78a7c71be"
+            },
+            {
+              "id": "DECKS-TR-112",
+              "textSha256": "01d36564e1a610eaeba821522453d4a3f53852926ee55c489969f958bdb39c3c"
+            },
+            {
+              "id": "DECKS-TR-113",
+              "textSha256": "102af4bd4d2dff8797280232e94cd340bd096ec0eecb49e04541a2b8559dfd9c"
+            },
+            {
+              "id": "DECKS-TR-114",
+              "textSha256": "04cca39ded82e7f8670609287011e94a830d3e69558fa4d5abe399e64698332f"
+            },
+            {
+              "id": "DECKS-TR-115",
+              "textSha256": "720270fcbd238a943d0a1d8d271e0163b3528a60afd495ce3cb01fddcc2d66bf"
+            },
+            {
+              "id": "DECKS-TR-116",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "DECKS-TR-117",
+              "textSha256": "81a82a555b3a7a4810445ba40e601a3d9e14e430a75d1f6f3df58e0733e8b009"
+            },
+            {
+              "id": "DECKS-TR-118",
+              "textSha256": "8097449e0d1900dc71940914ca42858467fdf66318dbe05eef1d458062df1322"
+            },
+            {
+              "id": "DECKS-TR-119",
+              "textSha256": "4f7a66b03809fb735e16ecd119a70f274962c896c11753faa93db9cebdee9881"
+            },
+            {
+              "id": "DECKS-TR-120",
+              "textSha256": "4ba647a151a634cb781459b8aec683c0229650a3ec987a3e733ee4c77457bf4e"
+            },
+            {
+              "id": "DECKS-TR-121",
+              "textSha256": "bd9921fee930674fa5dbb10f12af2cf0a9cfcc74b78a2787cf295960dab4a6ea"
+            }
+          ],
+          "localLinks": [
+            "#deck-counts",
+            "/yardim/tus-kartlari/",
+            "/yardim/deste-secenekleri/#daily-limits",
+            "#deck-overview",
+            "/yardim/calisma-ekrani/",
+            "/yardim/deste-secenekleri/#presets",
+            "#deck-picker",
+            "#rename-and-move",
+            "/yardim/filtrelenmis-deste/#create-filtered-deck",
+            "#create-deck",
+            "/yardim/kart-ekleme/",
+            "/yardim/yedekler/#empty-cards",
+            "/yardim/ice-disa-aktarma/",
+            "/yardim/yedekler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/filtrelenmis-deste/#custom-study",
+            "/yardim/filtrelenmis-deste/#rebuild-and-empty",
+            "#deck-shortcut",
+            "#deck-description",
+            "#delete-deck",
+            "/yardim/filtrelenmis-deste/#delete-filtered-deck",
+            "/yardim/tus-kartlari/#remove-the-pack",
+            "/yardim/temel-kavramlar/#study-day",
+            "/yardim/kisayollar/",
+            "/yardim/kartlarim-ve-arama/",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/not-turleri/",
+            "/yardim/filtrelenmis-deste/"
+          ],
+          "anchors": [
+            "deck-list",
+            "deck-counts",
+            "open-and-study",
+            "create-deck",
+            "subdecks",
+            "add-menu",
+            "more-menu",
+            "deck-menu",
+            "rename-and-move",
+            "delete-deck",
+            "deck-overview",
+            "deck-description",
+            "deck-shortcut",
+            "deck-picker",
+            "navigation"
+          ],
+          "overflowPx": 0
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "pages": [
+        {
+          "route": "/yardim/desteler/",
+          "matched": [
+            {
+              "id": "DECKS-TR-001",
+              "textSha256": "3fd736924e7a98f93a1506d14e14f1e90507030fea5350d650c385ba55e10753"
+            },
+            {
+              "id": "DECKS-TR-002",
+              "textSha256": "88aa0df59e0d90e86a840259029d49fe648ca7a4789424fc5000c229ca7db18f"
+            },
+            {
+              "id": "DECKS-TR-003",
+              "textSha256": "ebc246d3920aca69db07184c98c4a35db50de492567429cdc8449eccee38ddd5"
+            },
+            {
+              "id": "DECKS-TR-004",
+              "textSha256": "2548bdb759acc62a06450eaefae5622acfce46100664c2abcbb7cb644a48ce0d"
+            },
+            {
+              "id": "DECKS-TR-005",
+              "textSha256": "fd4e42ef8d2ef25b0bbca1d5e5ffaf9b5ddb37169ac37127d6f2966d979004ad"
+            },
+            {
+              "id": "DECKS-TR-006",
+              "textSha256": "50c9845f9d7e08f5cafe36bcf51132c0a1dc9dd795e31df0271b6aa9cb53e322"
+            },
+            {
+              "id": "DECKS-TR-007",
+              "textSha256": "f5c908cc8581d927b1484ac67ebb72c82dca5347836e8a74bafab6e300c1bfd0"
+            },
+            {
+              "id": "DECKS-TR-008",
+              "textSha256": "07341fc1b32b62e2b0df68fd95c813e9852f28059ba4828fb355c0e0dd3c5d77"
+            },
+            {
+              "id": "DECKS-TR-009",
+              "textSha256": "03fa95a28884d8c2ec7f24e4cc78dc9db977a12ae0adad7cdf7305e6b89d1d9b"
+            },
+            {
+              "id": "DECKS-TR-010",
+              "textSha256": "b5e77a68f7f2cb252d397d316a5c8d94213da0bde5d67929ea0a8a993368e5fc"
+            },
+            {
+              "id": "DECKS-TR-011",
+              "textSha256": "eea024eea25c3304410b6c96a74838886d2aeeae83e1bae3cbc4757a1616de55"
+            },
+            {
+              "id": "DECKS-TR-012",
+              "textSha256": "7023fb68c403554ef4656b384088b9c8dee2b22266a748143875cd5dd82c9da9"
+            },
+            {
+              "id": "DECKS-TR-013",
+              "textSha256": "7138e31957f62826c5d070be37fb3455ca42511b014eb92806fd238d9ebace8d"
+            },
+            {
+              "id": "DECKS-TR-014",
+              "textSha256": "97892f0f7f826033be583ea0aec93f14a6161dbea90d63c25ad386dde604ddbf"
+            },
+            {
+              "id": "DECKS-TR-015",
+              "textSha256": "d3932a29db4243bc1394ea123d3e82a69473f777e4247139de3d9c3da04821e7"
+            },
+            {
+              "id": "DECKS-TR-016",
+              "textSha256": "cf2b63820ab72a8e3714ca30ed34378a912d98d786380b6b8d730679fa4f9a63"
+            },
+            {
+              "id": "DECKS-TR-017",
+              "textSha256": "343b1bf96aedf3da08f1dfa2f8e9d9df6e306c157db877a3943440a0f7d2ad70"
+            },
+            {
+              "id": "DECKS-TR-018",
+              "textSha256": "15c3e26aaa617fa5997fe3b23f67feede2b9ce2b90066bc81cdaad89e2f2ff45"
+            },
+            {
+              "id": "DECKS-TR-019",
+              "textSha256": "978051762faf6bc2b512d22d7720e8f35658f5450d297796a56b442482a51549"
+            },
+            {
+              "id": "DECKS-TR-020",
+              "textSha256": "f34427be0789b1498f8d2a3cb45293c49547e2444436cd34f38c7f4c77bdd60f"
+            },
+            {
+              "id": "DECKS-TR-021",
+              "textSha256": "54d3eaf492d5ee41543b33520b302e30f6c55d6a2d73edf04aebc850425401b2"
+            },
+            {
+              "id": "DECKS-TR-022",
+              "textSha256": "4be9e0448e51de8eb9ed3f2fa326890cd6899f910ba47611f27e3957711f1c3e"
+            },
+            {
+              "id": "DECKS-TR-023",
+              "textSha256": "b3e88a04fe1ce9ab5b04ee0b59c538eda4c8d56be0c2cf957edd855c9895fbaf"
+            },
+            {
+              "id": "DECKS-TR-024",
+              "textSha256": "03b3f7083211adc2ab50140fe4e3c4593e1b1b4cb07227f5cced77d9b5abe7ce"
+            },
+            {
+              "id": "DECKS-TR-025",
+              "textSha256": "1b190c096a17d87d61a89d4a72fb7c8d8cd77a3522d04866bb223fab6616bf83"
+            },
+            {
+              "id": "DECKS-TR-026",
+              "textSha256": "97af2b682f7b3d753bd3b79bcb351a4636c7b2a7b0352a8c5456fa5ad92f544d"
+            },
+            {
+              "id": "DECKS-TR-027",
+              "textSha256": "debae1f7af1e0cb6b77f3ffd7620f8963c0158812f7b6ffdfad28277d7faa379"
+            },
+            {
+              "id": "DECKS-TR-028",
+              "textSha256": "d44323b1915760610fda462185efc8f62bc0f7e8203217cb85f3f1f7d9bfeb8d"
+            },
+            {
+              "id": "DECKS-TR-029",
+              "textSha256": "342286e8175f2f1ee4fd86fe6cb9b741337ec17f5d291c260a0ece93bc5017a8"
+            },
+            {
+              "id": "DECKS-TR-030",
+              "textSha256": "78443e0468cc21e9f471edd196ac9f1ad293801d4371fbc0e094f1377f272c2a"
+            },
+            {
+              "id": "DECKS-TR-031",
+              "textSha256": "9edec90daeb81244bdb04a69313ad89b5b9c242c000c0bd4d52a8a1c959f6f23"
+            },
+            {
+              "id": "DECKS-TR-032",
+              "textSha256": "8aeeb22b99921fc07ec3aa9f4a91958d6ffaaa730c6d37c058974d62394688d8"
+            },
+            {
+              "id": "DECKS-TR-033",
+              "textSha256": "543f24bfa3b6665c7f8c74d339bae7ccb9856a390942b219943526de201fd05d"
+            },
+            {
+              "id": "DECKS-TR-034",
+              "textSha256": "6ca792815c2812e0825cd25422bb6536d3b2e9ec40a8bbb5086d33e8e30c41f5"
+            },
+            {
+              "id": "DECKS-TR-035",
+              "textSha256": "51d3744845ec6e0ef4f95269fb30a5d7e7d0450e8b9cb1e464b544d88ea381b9"
+            },
+            {
+              "id": "DECKS-TR-036",
+              "textSha256": "a00910815a064fc4d90a3f24e985ddbcf3d6d2207faf0dc133f13f0f7a499ec3"
+            },
+            {
+              "id": "DECKS-TR-037",
+              "textSha256": "6e5c7f51f4cce1863d20f4b844ad76b8b9bf8773106a44cd1b5da3bfa3bad1e4"
+            },
+            {
+              "id": "DECKS-TR-038",
+              "textSha256": "10838788bfe2d2444a9048787f9cdbb524bcff0ed47b125cf43ec706f5a1130b"
+            },
+            {
+              "id": "DECKS-TR-039",
+              "textSha256": "514103eec24eeee962de5426bacae7928e6aeaeefe320dd1d8f47ea94a4f3916"
+            },
+            {
+              "id": "DECKS-TR-040",
+              "textSha256": "b2a7d6791e368dff06c1995b4322b143b26d31aa4937b53dd2d14708c459d20b"
+            },
+            {
+              "id": "DECKS-TR-041",
+              "textSha256": "daa474aaac462cef7e576d495831275cd451d18cd557277aa9b9666599f26702"
+            },
+            {
+              "id": "DECKS-TR-042",
+              "textSha256": "4cc19ea2ad594dfa05c993af5dba9d26f0beba8c85a6faaf9fb745705bde9d4c"
+            },
+            {
+              "id": "DECKS-TR-043",
+              "textSha256": "f409e988edbcadfbfa56dee2ca247c6a14b813518b413303cfca1753e4689673"
+            },
+            {
+              "id": "DECKS-TR-044",
+              "textSha256": "5c9adfb13072151611d6f207b80046baf9ef515a9a694603bedaefe06aa1d83c"
+            },
+            {
+              "id": "DECKS-TR-045",
+              "textSha256": "b1ba5fc364426093a25d90b1d465d60fbee7d7a8bd382fc35258d31c90020ade"
+            },
+            {
+              "id": "DECKS-TR-046",
+              "textSha256": "2964dbce5a9534255c938a2e4ec78b718b060994431f55ba0f57386e5ebaeff5"
+            },
+            {
+              "id": "DECKS-TR-047",
+              "textSha256": "4e02cc983135598809096a8b286689f9bf1abd264f6ea726a4ae920bae1d22b5"
+            },
+            {
+              "id": "DECKS-TR-048",
+              "textSha256": "187729228e665feca3062487a6bf9d73c9472b5ee0855c57168f8521a7005426"
+            },
+            {
+              "id": "DECKS-TR-049",
+              "textSha256": "447b0ce0e25ac7d45dade68971575088d1a5cf86d2ef76276c67cbe6d183fd40"
+            },
+            {
+              "id": "DECKS-TR-050",
+              "textSha256": "1932cf52c5ccea6d56e320d2d3930229dc02ea4a16a576829f17d959ce17ecd2"
+            },
+            {
+              "id": "DECKS-TR-051",
+              "textSha256": "e30c26b631bbb829be2bf43b7ed73e1d31ba1b7f9d54f650986ffa58daf72dc9"
+            },
+            {
+              "id": "DECKS-TR-052",
+              "textSha256": "0839fadf40ffb3354a950d3cf0de801cd2062bc1c87767745f8b7b285b407717"
+            },
+            {
+              "id": "DECKS-TR-053",
+              "textSha256": "e00650a5de1aaf22026f9344c928a841fd137659e12a9b7bf36f10799df43227"
+            },
+            {
+              "id": "DECKS-TR-054",
+              "textSha256": "b1ae5b8826153e6d56386a8f8866905d891df92cbd7ece7929e1cbdb7955d6ff"
+            },
+            {
+              "id": "DECKS-TR-055",
+              "textSha256": "de05b98d74940d0a5b67b6094c5a6afefe7b2f77cdd0dfb9d3361812257a0e96"
+            },
+            {
+              "id": "DECKS-TR-056",
+              "textSha256": "41c1aa158d58285ad246ca19b0fdbb7838a8143ba3a44d76c81d6b6ab74ad729"
+            },
+            {
+              "id": "DECKS-TR-057",
+              "textSha256": "3f2677896ffca3d125cc988e68515c7843bfff0aed62d14d24990c719a4dc90b"
+            },
+            {
+              "id": "DECKS-TR-058",
+              "textSha256": "35120cc9df07cd328042035046153457100b0b0b483ff9005e7acbe3b0ab0029"
+            },
+            {
+              "id": "DECKS-TR-059",
+              "textSha256": "1eb05cb5c53158749cd0fc75f8b09a9a5684e7da50befcc56dd6eaf41264ef6e"
+            },
+            {
+              "id": "DECKS-TR-060",
+              "textSha256": "73cefa3bcd2bd899cf02d8d73527ef94f33b9def728490255855db33ef12b7d8"
+            },
+            {
+              "id": "DECKS-TR-061",
+              "textSha256": "56e9e6ca80a2f897401c3fcb116ec5b01373b840fffa0ba87e907049862ae348"
+            },
+            {
+              "id": "DECKS-TR-062",
+              "textSha256": "aed3520e6cef97bf771da2d93f1879f084268c1366c1c2855016ef039eb7c2f4"
+            },
+            {
+              "id": "DECKS-TR-063",
+              "textSha256": "d7dbc98ffb8781d2320287ba20e62dc8fdb0146f87fb54b21cab876d55f868f5"
+            },
+            {
+              "id": "DECKS-TR-064",
+              "textSha256": "fe49e4450ce5ef0588f823b11a740e1fbec85abbbdce657b7e725c41094483c2"
+            },
+            {
+              "id": "DECKS-TR-065",
+              "textSha256": "ff76a97bfc67513e05614cd195bd3a82d6db581e6dc3130211da8e0c00b7f9e3"
+            },
+            {
+              "id": "DECKS-TR-066",
+              "textSha256": "8dbdfb614ee77781eb501565e3423856ec461b4af6adf260368e10b8f56ab874"
+            },
+            {
+              "id": "DECKS-TR-067",
+              "textSha256": "a14d0157769fbdbb235c6fda532e4d0e86936cb53a86207fda25a617b68d13ac"
+            },
+            {
+              "id": "DECKS-TR-068",
+              "textSha256": "2239f598ad946810f11601a60a4c476435253286e08c935d84a0b43a78ba2e6f"
+            },
+            {
+              "id": "DECKS-TR-069",
+              "textSha256": "fae7baa955ae3d77059e8bbddca6ce6c616f3175615e7663d1176081ebb438b6"
+            },
+            {
+              "id": "DECKS-TR-070",
+              "textSha256": "c3199dbb7395126fa9d8e6c563fe1fd4dca8ee843663fb5df53147ca4d277f4f"
+            },
+            {
+              "id": "DECKS-TR-071",
+              "textSha256": "c816176310c59660980de776705c7262df337fb07e0792ffd26fcf1b13e97577"
+            },
+            {
+              "id": "DECKS-TR-072",
+              "textSha256": "349ab252671692757a37b7e747bc12c290fe44af3603e5218bbd2d1b64aca856"
+            },
+            {
+              "id": "DECKS-TR-073",
+              "textSha256": "3bb213b67a857f92aa49c6fb3765a8d81ecdf49756350e63baa16bfaaf09b943"
+            },
+            {
+              "id": "DECKS-TR-074",
+              "textSha256": "daae5931630dc2095180c11c18ee8c94991503897a365bbf60e08c020d78235b"
+            },
+            {
+              "id": "DECKS-TR-075",
+              "textSha256": "16cdf4b0e7e462d9fcd9ddebfeebb181e3759aaa0ac504048848518803e4cbd8"
+            },
+            {
+              "id": "DECKS-TR-076",
+              "textSha256": "e79ac21c42772f69e0ca9c246d5b3a1968bc6c64c28068d00249b9fe6dcebc56"
+            },
+            {
+              "id": "DECKS-TR-077",
+              "textSha256": "3d69cc12262a314d01d0b827144cde2df01da39a25fd42bc2900957f8ecdd556"
+            },
+            {
+              "id": "DECKS-TR-078",
+              "textSha256": "6720a2f13037be9385762f5187cfb5ca80357aa60426c615275fe466c5da3a0b"
+            },
+            {
+              "id": "DECKS-TR-079",
+              "textSha256": "a28fa3468c572660422b38af23ca90786f756b715c48c2a6a03aad68c7271657"
+            },
+            {
+              "id": "DECKS-TR-080",
+              "textSha256": "11d60bb177c2b00b8b2d6b1a54b2cd0fc3ed5b1d517f4aab3da596cf4f8a32ef"
+            },
+            {
+              "id": "DECKS-TR-081",
+              "textSha256": "4df6ee49378bea697860633b877fecbcc3fceaaa4a6e625e4572da267ab1ce8a"
+            },
+            {
+              "id": "DECKS-TR-082",
+              "textSha256": "9bd6c7b0de5428dd3e4905793cafdf19adc526e1171a0fa38adcdd2f399d3f8b"
+            },
+            {
+              "id": "DECKS-TR-083",
+              "textSha256": "8433f955bcd22459a00a7e6bf366425ceb8e5f91a01bcdb30154147e55bd48f4"
+            },
+            {
+              "id": "DECKS-TR-084",
+              "textSha256": "e63cd319e52ed5cc7e2377c7217534fb41356df10e243ea51574c195ec4c8d1a"
+            },
+            {
+              "id": "DECKS-TR-085",
+              "textSha256": "5e403d264b5e22d728e22b4887206e8028c7de9bea224e55fe067ee48fac5a7b"
+            },
+            {
+              "id": "DECKS-TR-086",
+              "textSha256": "7347a710846dd69e849e38654d70af75ef56c17d43bc41388c11e8d5e5f13f30"
+            },
+            {
+              "id": "DECKS-TR-087",
+              "textSha256": "c70cb5506862d1b290c9112a8000a780da6826b0c1b99be330187b7fb154ada8"
+            },
+            {
+              "id": "DECKS-TR-088",
+              "textSha256": "6980ba7d74d8b8d28d8fca1216adc90f17dfd363c034d2b069d99e8f1034cc83"
+            },
+            {
+              "id": "DECKS-TR-089",
+              "textSha256": "c6b01af2a2687ab0dc352c28e165cea47092f2d8a4507622f44ac6fe4bbbe5e7"
+            },
+            {
+              "id": "DECKS-TR-090",
+              "textSha256": "fa9bb5d6d037a37657d6c9cd8f70af8537d7d41ecf314d18c16cb83fcb143f21"
+            },
+            {
+              "id": "DECKS-TR-091",
+              "textSha256": "74eb4487c3f79f71e2ed99c63cafc7ee2a1f140993d8ef338e34f5139df16be1"
+            },
+            {
+              "id": "DECKS-TR-092",
+              "textSha256": "09670f85bf59236ab6b063cd85b30446622cdccf69e25b85a2912e3532b0b33f"
+            },
+            {
+              "id": "DECKS-TR-093",
+              "textSha256": "0cd7d6a58e41ceccf181b62e78fb5ce4be9d8d2027691f5977b1013bf0ba5e9c"
+            },
+            {
+              "id": "DECKS-TR-094",
+              "textSha256": "5e88683516dd9fd3d9a9b80d71dd60f1de1a03dd9b0b574b6169616e4a6136fe"
+            },
+            {
+              "id": "DECKS-TR-095",
+              "textSha256": "8dac188e0aa655469775de1a1cfa494a4b5eb40008c3028526e98780d89d8c97"
+            },
+            {
+              "id": "DECKS-TR-096",
+              "textSha256": "579a7d516243fbeb1e1e650f9d9260fdeee41b006adae3346a6ea552183e0020"
+            },
+            {
+              "id": "DECKS-TR-097",
+              "textSha256": "d75a26ce84fa7e93f90350109f7fbc6a94f94069428f5d8c4ec2ddaf30b86878"
+            },
+            {
+              "id": "DECKS-TR-098",
+              "textSha256": "255a31c4574c45a79d9801803d5fef589dfb513639f0ac9513a201bd2e0d0c62"
+            },
+            {
+              "id": "DECKS-TR-099",
+              "textSha256": "17755da5d69f66c91a50f2d4fbe0ecdff5277a6525a07bb51634abee708ad975"
+            },
+            {
+              "id": "DECKS-TR-100",
+              "textSha256": "1be8b58c623ca1d1cfb0e4a689fe594486f26041e511ac62ddf2665da6a0d6b4"
+            },
+            {
+              "id": "DECKS-TR-101",
+              "textSha256": "a1f5bca9c23db67314c94e7544bdd1e1671551a569593de3d3ee4a13a460d706"
+            },
+            {
+              "id": "DECKS-TR-102",
+              "textSha256": "e1301ca4f60d85278a629a2cec8153f2cdb7597c72f11fafd3cef57a5259e482"
+            },
+            {
+              "id": "DECKS-TR-103",
+              "textSha256": "1eccacdfc6efa62e22f3f33ea9fa6fee92071461b46b870441f2306506e9c416"
+            },
+            {
+              "id": "DECKS-TR-104",
+              "textSha256": "0af5e6f2a0dbd07bfb15d0e396eff5d96ef137f8fcc774f51866fad250dc71f2"
+            },
+            {
+              "id": "DECKS-TR-105",
+              "textSha256": "78717e87ac87e03dcfb24899aa6b97d21612c279d14980d8848aa3e7147d1641"
+            },
+            {
+              "id": "DECKS-TR-106",
+              "textSha256": "4ddd8f70e96f9d67f6dc93dae362579ccd2fea47e4f9523992e2d9e64c1e8836"
+            },
+            {
+              "id": "DECKS-TR-107",
+              "textSha256": "5617b8cde03c6eeffe35e64de117a9d159b02777618fdce7762a3fc213a9ac21"
+            },
+            {
+              "id": "DECKS-TR-108",
+              "textSha256": "2fe0204fb5bf420ca921f1b1cbfba38a208094b2267705d9ce64090a0916d107"
+            },
+            {
+              "id": "DECKS-TR-109",
+              "textSha256": "42cedb57d5e73f0134269fc13a2287f61379d2fd6032889aad87120a83015541"
+            },
+            {
+              "id": "DECKS-TR-110",
+              "textSha256": "814964dcee9e3539ebafb3ecb3a3dd05b677e1156eed01e94041d962688d434f"
+            },
+            {
+              "id": "DECKS-TR-111",
+              "textSha256": "af17dc172149d6860509b0c3381dfa0dd99e88248c7b7d90aaa834d78a7c71be"
+            },
+            {
+              "id": "DECKS-TR-112",
+              "textSha256": "01d36564e1a610eaeba821522453d4a3f53852926ee55c489969f958bdb39c3c"
+            },
+            {
+              "id": "DECKS-TR-113",
+              "textSha256": "102af4bd4d2dff8797280232e94cd340bd096ec0eecb49e04541a2b8559dfd9c"
+            },
+            {
+              "id": "DECKS-TR-114",
+              "textSha256": "04cca39ded82e7f8670609287011e94a830d3e69558fa4d5abe399e64698332f"
+            },
+            {
+              "id": "DECKS-TR-115",
+              "textSha256": "720270fcbd238a943d0a1d8d271e0163b3528a60afd495ce3cb01fddcc2d66bf"
+            },
+            {
+              "id": "DECKS-TR-116",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "DECKS-TR-117",
+              "textSha256": "81a82a555b3a7a4810445ba40e601a3d9e14e430a75d1f6f3df58e0733e8b009"
+            },
+            {
+              "id": "DECKS-TR-118",
+              "textSha256": "8097449e0d1900dc71940914ca42858467fdf66318dbe05eef1d458062df1322"
+            },
+            {
+              "id": "DECKS-TR-119",
+              "textSha256": "4f7a66b03809fb735e16ecd119a70f274962c896c11753faa93db9cebdee9881"
+            },
+            {
+              "id": "DECKS-TR-120",
+              "textSha256": "4ba647a151a634cb781459b8aec683c0229650a3ec987a3e733ee4c77457bf4e"
+            },
+            {
+              "id": "DECKS-TR-121",
+              "textSha256": "bd9921fee930674fa5dbb10f12af2cf0a9cfcc74b78a2787cf295960dab4a6ea"
+            }
+          ],
+          "localLinks": [
+            "#deck-counts",
+            "/yardim/tus-kartlari/",
+            "/yardim/deste-secenekleri/#daily-limits",
+            "#deck-overview",
+            "/yardim/calisma-ekrani/",
+            "/yardim/deste-secenekleri/#presets",
+            "#deck-picker",
+            "#rename-and-move",
+            "/yardim/filtrelenmis-deste/#create-filtered-deck",
+            "#create-deck",
+            "/yardim/kart-ekleme/",
+            "/yardim/yedekler/#empty-cards",
+            "/yardim/ice-disa-aktarma/",
+            "/yardim/yedekler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/filtrelenmis-deste/#custom-study",
+            "/yardim/filtrelenmis-deste/#rebuild-and-empty",
+            "#deck-shortcut",
+            "#deck-description",
+            "#delete-deck",
+            "/yardim/filtrelenmis-deste/#delete-filtered-deck",
+            "/yardim/tus-kartlari/#remove-the-pack",
+            "/yardim/temel-kavramlar/#study-day",
+            "/yardim/kisayollar/",
+            "/yardim/kartlarim-ve-arama/",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/not-turleri/",
+            "/yardim/filtrelenmis-deste/"
+          ],
+          "anchors": [
+            "deck-list",
+            "deck-counts",
+            "open-and-study",
+            "create-deck",
+            "subdecks",
+            "add-menu",
+            "more-menu",
+            "deck-menu",
+            "rename-and-move",
+            "delete-deck",
+            "deck-overview",
+            "deck-description",
+            "deck-shortcut",
+            "deck-picker",
+            "navigation"
+          ],
+          "overflowPx": 0
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "pages": [
+        {
+          "route": "/yardim/desteler/",
+          "matched": [
+            {
+              "id": "DECKS-TR-001",
+              "textSha256": "3fd736924e7a98f93a1506d14e14f1e90507030fea5350d650c385ba55e10753"
+            },
+            {
+              "id": "DECKS-TR-002",
+              "textSha256": "88aa0df59e0d90e86a840259029d49fe648ca7a4789424fc5000c229ca7db18f"
+            },
+            {
+              "id": "DECKS-TR-003",
+              "textSha256": "ebc246d3920aca69db07184c98c4a35db50de492567429cdc8449eccee38ddd5"
+            },
+            {
+              "id": "DECKS-TR-004",
+              "textSha256": "2548bdb759acc62a06450eaefae5622acfce46100664c2abcbb7cb644a48ce0d"
+            },
+            {
+              "id": "DECKS-TR-005",
+              "textSha256": "fd4e42ef8d2ef25b0bbca1d5e5ffaf9b5ddb37169ac37127d6f2966d979004ad"
+            },
+            {
+              "id": "DECKS-TR-006",
+              "textSha256": "50c9845f9d7e08f5cafe36bcf51132c0a1dc9dd795e31df0271b6aa9cb53e322"
+            },
+            {
+              "id": "DECKS-TR-007",
+              "textSha256": "f5c908cc8581d927b1484ac67ebb72c82dca5347836e8a74bafab6e300c1bfd0"
+            },
+            {
+              "id": "DECKS-TR-008",
+              "textSha256": "07341fc1b32b62e2b0df68fd95c813e9852f28059ba4828fb355c0e0dd3c5d77"
+            },
+            {
+              "id": "DECKS-TR-009",
+              "textSha256": "03fa95a28884d8c2ec7f24e4cc78dc9db977a12ae0adad7cdf7305e6b89d1d9b"
+            },
+            {
+              "id": "DECKS-TR-010",
+              "textSha256": "b5e77a68f7f2cb252d397d316a5c8d94213da0bde5d67929ea0a8a993368e5fc"
+            },
+            {
+              "id": "DECKS-TR-011",
+              "textSha256": "eea024eea25c3304410b6c96a74838886d2aeeae83e1bae3cbc4757a1616de55"
+            },
+            {
+              "id": "DECKS-TR-012",
+              "textSha256": "7023fb68c403554ef4656b384088b9c8dee2b22266a748143875cd5dd82c9da9"
+            },
+            {
+              "id": "DECKS-TR-013",
+              "textSha256": "7138e31957f62826c5d070be37fb3455ca42511b014eb92806fd238d9ebace8d"
+            },
+            {
+              "id": "DECKS-TR-014",
+              "textSha256": "97892f0f7f826033be583ea0aec93f14a6161dbea90d63c25ad386dde604ddbf"
+            },
+            {
+              "id": "DECKS-TR-015",
+              "textSha256": "d3932a29db4243bc1394ea123d3e82a69473f777e4247139de3d9c3da04821e7"
+            },
+            {
+              "id": "DECKS-TR-016",
+              "textSha256": "cf2b63820ab72a8e3714ca30ed34378a912d98d786380b6b8d730679fa4f9a63"
+            },
+            {
+              "id": "DECKS-TR-017",
+              "textSha256": "343b1bf96aedf3da08f1dfa2f8e9d9df6e306c157db877a3943440a0f7d2ad70"
+            },
+            {
+              "id": "DECKS-TR-018",
+              "textSha256": "15c3e26aaa617fa5997fe3b23f67feede2b9ce2b90066bc81cdaad89e2f2ff45"
+            },
+            {
+              "id": "DECKS-TR-019",
+              "textSha256": "978051762faf6bc2b512d22d7720e8f35658f5450d297796a56b442482a51549"
+            },
+            {
+              "id": "DECKS-TR-020",
+              "textSha256": "f34427be0789b1498f8d2a3cb45293c49547e2444436cd34f38c7f4c77bdd60f"
+            },
+            {
+              "id": "DECKS-TR-021",
+              "textSha256": "54d3eaf492d5ee41543b33520b302e30f6c55d6a2d73edf04aebc850425401b2"
+            },
+            {
+              "id": "DECKS-TR-022",
+              "textSha256": "4be9e0448e51de8eb9ed3f2fa326890cd6899f910ba47611f27e3957711f1c3e"
+            },
+            {
+              "id": "DECKS-TR-023",
+              "textSha256": "b3e88a04fe1ce9ab5b04ee0b59c538eda4c8d56be0c2cf957edd855c9895fbaf"
+            },
+            {
+              "id": "DECKS-TR-024",
+              "textSha256": "03b3f7083211adc2ab50140fe4e3c4593e1b1b4cb07227f5cced77d9b5abe7ce"
+            },
+            {
+              "id": "DECKS-TR-025",
+              "textSha256": "1b190c096a17d87d61a89d4a72fb7c8d8cd77a3522d04866bb223fab6616bf83"
+            },
+            {
+              "id": "DECKS-TR-026",
+              "textSha256": "97af2b682f7b3d753bd3b79bcb351a4636c7b2a7b0352a8c5456fa5ad92f544d"
+            },
+            {
+              "id": "DECKS-TR-027",
+              "textSha256": "debae1f7af1e0cb6b77f3ffd7620f8963c0158812f7b6ffdfad28277d7faa379"
+            },
+            {
+              "id": "DECKS-TR-028",
+              "textSha256": "d44323b1915760610fda462185efc8f62bc0f7e8203217cb85f3f1f7d9bfeb8d"
+            },
+            {
+              "id": "DECKS-TR-029",
+              "textSha256": "342286e8175f2f1ee4fd86fe6cb9b741337ec17f5d291c260a0ece93bc5017a8"
+            },
+            {
+              "id": "DECKS-TR-030",
+              "textSha256": "78443e0468cc21e9f471edd196ac9f1ad293801d4371fbc0e094f1377f272c2a"
+            },
+            {
+              "id": "DECKS-TR-031",
+              "textSha256": "9edec90daeb81244bdb04a69313ad89b5b9c242c000c0bd4d52a8a1c959f6f23"
+            },
+            {
+              "id": "DECKS-TR-032",
+              "textSha256": "8aeeb22b99921fc07ec3aa9f4a91958d6ffaaa730c6d37c058974d62394688d8"
+            },
+            {
+              "id": "DECKS-TR-033",
+              "textSha256": "543f24bfa3b6665c7f8c74d339bae7ccb9856a390942b219943526de201fd05d"
+            },
+            {
+              "id": "DECKS-TR-034",
+              "textSha256": "6ca792815c2812e0825cd25422bb6536d3b2e9ec40a8bbb5086d33e8e30c41f5"
+            },
+            {
+              "id": "DECKS-TR-035",
+              "textSha256": "51d3744845ec6e0ef4f95269fb30a5d7e7d0450e8b9cb1e464b544d88ea381b9"
+            },
+            {
+              "id": "DECKS-TR-036",
+              "textSha256": "a00910815a064fc4d90a3f24e985ddbcf3d6d2207faf0dc133f13f0f7a499ec3"
+            },
+            {
+              "id": "DECKS-TR-037",
+              "textSha256": "6e5c7f51f4cce1863d20f4b844ad76b8b9bf8773106a44cd1b5da3bfa3bad1e4"
+            },
+            {
+              "id": "DECKS-TR-038",
+              "textSha256": "10838788bfe2d2444a9048787f9cdbb524bcff0ed47b125cf43ec706f5a1130b"
+            },
+            {
+              "id": "DECKS-TR-039",
+              "textSha256": "514103eec24eeee962de5426bacae7928e6aeaeefe320dd1d8f47ea94a4f3916"
+            },
+            {
+              "id": "DECKS-TR-040",
+              "textSha256": "b2a7d6791e368dff06c1995b4322b143b26d31aa4937b53dd2d14708c459d20b"
+            },
+            {
+              "id": "DECKS-TR-041",
+              "textSha256": "daa474aaac462cef7e576d495831275cd451d18cd557277aa9b9666599f26702"
+            },
+            {
+              "id": "DECKS-TR-042",
+              "textSha256": "4cc19ea2ad594dfa05c993af5dba9d26f0beba8c85a6faaf9fb745705bde9d4c"
+            },
+            {
+              "id": "DECKS-TR-043",
+              "textSha256": "f409e988edbcadfbfa56dee2ca247c6a14b813518b413303cfca1753e4689673"
+            },
+            {
+              "id": "DECKS-TR-044",
+              "textSha256": "5c9adfb13072151611d6f207b80046baf9ef515a9a694603bedaefe06aa1d83c"
+            },
+            {
+              "id": "DECKS-TR-045",
+              "textSha256": "b1ba5fc364426093a25d90b1d465d60fbee7d7a8bd382fc35258d31c90020ade"
+            },
+            {
+              "id": "DECKS-TR-046",
+              "textSha256": "2964dbce5a9534255c938a2e4ec78b718b060994431f55ba0f57386e5ebaeff5"
+            },
+            {
+              "id": "DECKS-TR-047",
+              "textSha256": "4e02cc983135598809096a8b286689f9bf1abd264f6ea726a4ae920bae1d22b5"
+            },
+            {
+              "id": "DECKS-TR-048",
+              "textSha256": "187729228e665feca3062487a6bf9d73c9472b5ee0855c57168f8521a7005426"
+            },
+            {
+              "id": "DECKS-TR-049",
+              "textSha256": "447b0ce0e25ac7d45dade68971575088d1a5cf86d2ef76276c67cbe6d183fd40"
+            },
+            {
+              "id": "DECKS-TR-050",
+              "textSha256": "1932cf52c5ccea6d56e320d2d3930229dc02ea4a16a576829f17d959ce17ecd2"
+            },
+            {
+              "id": "DECKS-TR-051",
+              "textSha256": "e30c26b631bbb829be2bf43b7ed73e1d31ba1b7f9d54f650986ffa58daf72dc9"
+            },
+            {
+              "id": "DECKS-TR-052",
+              "textSha256": "0839fadf40ffb3354a950d3cf0de801cd2062bc1c87767745f8b7b285b407717"
+            },
+            {
+              "id": "DECKS-TR-053",
+              "textSha256": "e00650a5de1aaf22026f9344c928a841fd137659e12a9b7bf36f10799df43227"
+            },
+            {
+              "id": "DECKS-TR-054",
+              "textSha256": "b1ae5b8826153e6d56386a8f8866905d891df92cbd7ece7929e1cbdb7955d6ff"
+            },
+            {
+              "id": "DECKS-TR-055",
+              "textSha256": "de05b98d74940d0a5b67b6094c5a6afefe7b2f77cdd0dfb9d3361812257a0e96"
+            },
+            {
+              "id": "DECKS-TR-056",
+              "textSha256": "41c1aa158d58285ad246ca19b0fdbb7838a8143ba3a44d76c81d6b6ab74ad729"
+            },
+            {
+              "id": "DECKS-TR-057",
+              "textSha256": "3f2677896ffca3d125cc988e68515c7843bfff0aed62d14d24990c719a4dc90b"
+            },
+            {
+              "id": "DECKS-TR-058",
+              "textSha256": "35120cc9df07cd328042035046153457100b0b0b483ff9005e7acbe3b0ab0029"
+            },
+            {
+              "id": "DECKS-TR-059",
+              "textSha256": "1eb05cb5c53158749cd0fc75f8b09a9a5684e7da50befcc56dd6eaf41264ef6e"
+            },
+            {
+              "id": "DECKS-TR-060",
+              "textSha256": "73cefa3bcd2bd899cf02d8d73527ef94f33b9def728490255855db33ef12b7d8"
+            },
+            {
+              "id": "DECKS-TR-061",
+              "textSha256": "56e9e6ca80a2f897401c3fcb116ec5b01373b840fffa0ba87e907049862ae348"
+            },
+            {
+              "id": "DECKS-TR-062",
+              "textSha256": "aed3520e6cef97bf771da2d93f1879f084268c1366c1c2855016ef039eb7c2f4"
+            },
+            {
+              "id": "DECKS-TR-063",
+              "textSha256": "d7dbc98ffb8781d2320287ba20e62dc8fdb0146f87fb54b21cab876d55f868f5"
+            },
+            {
+              "id": "DECKS-TR-064",
+              "textSha256": "fe49e4450ce5ef0588f823b11a740e1fbec85abbbdce657b7e725c41094483c2"
+            },
+            {
+              "id": "DECKS-TR-065",
+              "textSha256": "ff76a97bfc67513e05614cd195bd3a82d6db581e6dc3130211da8e0c00b7f9e3"
+            },
+            {
+              "id": "DECKS-TR-066",
+              "textSha256": "8dbdfb614ee77781eb501565e3423856ec461b4af6adf260368e10b8f56ab874"
+            },
+            {
+              "id": "DECKS-TR-067",
+              "textSha256": "a14d0157769fbdbb235c6fda532e4d0e86936cb53a86207fda25a617b68d13ac"
+            },
+            {
+              "id": "DECKS-TR-068",
+              "textSha256": "2239f598ad946810f11601a60a4c476435253286e08c935d84a0b43a78ba2e6f"
+            },
+            {
+              "id": "DECKS-TR-069",
+              "textSha256": "fae7baa955ae3d77059e8bbddca6ce6c616f3175615e7663d1176081ebb438b6"
+            },
+            {
+              "id": "DECKS-TR-070",
+              "textSha256": "c3199dbb7395126fa9d8e6c563fe1fd4dca8ee843663fb5df53147ca4d277f4f"
+            },
+            {
+              "id": "DECKS-TR-071",
+              "textSha256": "c816176310c59660980de776705c7262df337fb07e0792ffd26fcf1b13e97577"
+            },
+            {
+              "id": "DECKS-TR-072",
+              "textSha256": "349ab252671692757a37b7e747bc12c290fe44af3603e5218bbd2d1b64aca856"
+            },
+            {
+              "id": "DECKS-TR-073",
+              "textSha256": "3bb213b67a857f92aa49c6fb3765a8d81ecdf49756350e63baa16bfaaf09b943"
+            },
+            {
+              "id": "DECKS-TR-074",
+              "textSha256": "daae5931630dc2095180c11c18ee8c94991503897a365bbf60e08c020d78235b"
+            },
+            {
+              "id": "DECKS-TR-075",
+              "textSha256": "16cdf4b0e7e462d9fcd9ddebfeebb181e3759aaa0ac504048848518803e4cbd8"
+            },
+            {
+              "id": "DECKS-TR-076",
+              "textSha256": "e79ac21c42772f69e0ca9c246d5b3a1968bc6c64c28068d00249b9fe6dcebc56"
+            },
+            {
+              "id": "DECKS-TR-077",
+              "textSha256": "3d69cc12262a314d01d0b827144cde2df01da39a25fd42bc2900957f8ecdd556"
+            },
+            {
+              "id": "DECKS-TR-078",
+              "textSha256": "6720a2f13037be9385762f5187cfb5ca80357aa60426c615275fe466c5da3a0b"
+            },
+            {
+              "id": "DECKS-TR-079",
+              "textSha256": "a28fa3468c572660422b38af23ca90786f756b715c48c2a6a03aad68c7271657"
+            },
+            {
+              "id": "DECKS-TR-080",
+              "textSha256": "11d60bb177c2b00b8b2d6b1a54b2cd0fc3ed5b1d517f4aab3da596cf4f8a32ef"
+            },
+            {
+              "id": "DECKS-TR-081",
+              "textSha256": "4df6ee49378bea697860633b877fecbcc3fceaaa4a6e625e4572da267ab1ce8a"
+            },
+            {
+              "id": "DECKS-TR-082",
+              "textSha256": "9bd6c7b0de5428dd3e4905793cafdf19adc526e1171a0fa38adcdd2f399d3f8b"
+            },
+            {
+              "id": "DECKS-TR-083",
+              "textSha256": "8433f955bcd22459a00a7e6bf366425ceb8e5f91a01bcdb30154147e55bd48f4"
+            },
+            {
+              "id": "DECKS-TR-084",
+              "textSha256": "e63cd319e52ed5cc7e2377c7217534fb41356df10e243ea51574c195ec4c8d1a"
+            },
+            {
+              "id": "DECKS-TR-085",
+              "textSha256": "5e403d264b5e22d728e22b4887206e8028c7de9bea224e55fe067ee48fac5a7b"
+            },
+            {
+              "id": "DECKS-TR-086",
+              "textSha256": "7347a710846dd69e849e38654d70af75ef56c17d43bc41388c11e8d5e5f13f30"
+            },
+            {
+              "id": "DECKS-TR-087",
+              "textSha256": "c70cb5506862d1b290c9112a8000a780da6826b0c1b99be330187b7fb154ada8"
+            },
+            {
+              "id": "DECKS-TR-088",
+              "textSha256": "6980ba7d74d8b8d28d8fca1216adc90f17dfd363c034d2b069d99e8f1034cc83"
+            },
+            {
+              "id": "DECKS-TR-089",
+              "textSha256": "c6b01af2a2687ab0dc352c28e165cea47092f2d8a4507622f44ac6fe4bbbe5e7"
+            },
+            {
+              "id": "DECKS-TR-090",
+              "textSha256": "fa9bb5d6d037a37657d6c9cd8f70af8537d7d41ecf314d18c16cb83fcb143f21"
+            },
+            {
+              "id": "DECKS-TR-091",
+              "textSha256": "74eb4487c3f79f71e2ed99c63cafc7ee2a1f140993d8ef338e34f5139df16be1"
+            },
+            {
+              "id": "DECKS-TR-092",
+              "textSha256": "09670f85bf59236ab6b063cd85b30446622cdccf69e25b85a2912e3532b0b33f"
+            },
+            {
+              "id": "DECKS-TR-093",
+              "textSha256": "0cd7d6a58e41ceccf181b62e78fb5ce4be9d8d2027691f5977b1013bf0ba5e9c"
+            },
+            {
+              "id": "DECKS-TR-094",
+              "textSha256": "5e88683516dd9fd3d9a9b80d71dd60f1de1a03dd9b0b574b6169616e4a6136fe"
+            },
+            {
+              "id": "DECKS-TR-095",
+              "textSha256": "8dac188e0aa655469775de1a1cfa494a4b5eb40008c3028526e98780d89d8c97"
+            },
+            {
+              "id": "DECKS-TR-096",
+              "textSha256": "579a7d516243fbeb1e1e650f9d9260fdeee41b006adae3346a6ea552183e0020"
+            },
+            {
+              "id": "DECKS-TR-097",
+              "textSha256": "d75a26ce84fa7e93f90350109f7fbc6a94f94069428f5d8c4ec2ddaf30b86878"
+            },
+            {
+              "id": "DECKS-TR-098",
+              "textSha256": "255a31c4574c45a79d9801803d5fef589dfb513639f0ac9513a201bd2e0d0c62"
+            },
+            {
+              "id": "DECKS-TR-099",
+              "textSha256": "17755da5d69f66c91a50f2d4fbe0ecdff5277a6525a07bb51634abee708ad975"
+            },
+            {
+              "id": "DECKS-TR-100",
+              "textSha256": "1be8b58c623ca1d1cfb0e4a689fe594486f26041e511ac62ddf2665da6a0d6b4"
+            },
+            {
+              "id": "DECKS-TR-101",
+              "textSha256": "a1f5bca9c23db67314c94e7544bdd1e1671551a569593de3d3ee4a13a460d706"
+            },
+            {
+              "id": "DECKS-TR-102",
+              "textSha256": "e1301ca4f60d85278a629a2cec8153f2cdb7597c72f11fafd3cef57a5259e482"
+            },
+            {
+              "id": "DECKS-TR-103",
+              "textSha256": "1eccacdfc6efa62e22f3f33ea9fa6fee92071461b46b870441f2306506e9c416"
+            },
+            {
+              "id": "DECKS-TR-104",
+              "textSha256": "0af5e6f2a0dbd07bfb15d0e396eff5d96ef137f8fcc774f51866fad250dc71f2"
+            },
+            {
+              "id": "DECKS-TR-105",
+              "textSha256": "78717e87ac87e03dcfb24899aa6b97d21612c279d14980d8848aa3e7147d1641"
+            },
+            {
+              "id": "DECKS-TR-106",
+              "textSha256": "4ddd8f70e96f9d67f6dc93dae362579ccd2fea47e4f9523992e2d9e64c1e8836"
+            },
+            {
+              "id": "DECKS-TR-107",
+              "textSha256": "5617b8cde03c6eeffe35e64de117a9d159b02777618fdce7762a3fc213a9ac21"
+            },
+            {
+              "id": "DECKS-TR-108",
+              "textSha256": "2fe0204fb5bf420ca921f1b1cbfba38a208094b2267705d9ce64090a0916d107"
+            },
+            {
+              "id": "DECKS-TR-109",
+              "textSha256": "42cedb57d5e73f0134269fc13a2287f61379d2fd6032889aad87120a83015541"
+            },
+            {
+              "id": "DECKS-TR-110",
+              "textSha256": "814964dcee9e3539ebafb3ecb3a3dd05b677e1156eed01e94041d962688d434f"
+            },
+            {
+              "id": "DECKS-TR-111",
+              "textSha256": "af17dc172149d6860509b0c3381dfa0dd99e88248c7b7d90aaa834d78a7c71be"
+            },
+            {
+              "id": "DECKS-TR-112",
+              "textSha256": "01d36564e1a610eaeba821522453d4a3f53852926ee55c489969f958bdb39c3c"
+            },
+            {
+              "id": "DECKS-TR-113",
+              "textSha256": "102af4bd4d2dff8797280232e94cd340bd096ec0eecb49e04541a2b8559dfd9c"
+            },
+            {
+              "id": "DECKS-TR-114",
+              "textSha256": "04cca39ded82e7f8670609287011e94a830d3e69558fa4d5abe399e64698332f"
+            },
+            {
+              "id": "DECKS-TR-115",
+              "textSha256": "720270fcbd238a943d0a1d8d271e0163b3528a60afd495ce3cb01fddcc2d66bf"
+            },
+            {
+              "id": "DECKS-TR-116",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "DECKS-TR-117",
+              "textSha256": "81a82a555b3a7a4810445ba40e601a3d9e14e430a75d1f6f3df58e0733e8b009"
+            },
+            {
+              "id": "DECKS-TR-118",
+              "textSha256": "8097449e0d1900dc71940914ca42858467fdf66318dbe05eef1d458062df1322"
+            },
+            {
+              "id": "DECKS-TR-119",
+              "textSha256": "4f7a66b03809fb735e16ecd119a70f274962c896c11753faa93db9cebdee9881"
+            },
+            {
+              "id": "DECKS-TR-120",
+              "textSha256": "4ba647a151a634cb781459b8aec683c0229650a3ec987a3e733ee4c77457bf4e"
+            },
+            {
+              "id": "DECKS-TR-121",
+              "textSha256": "bd9921fee930674fa5dbb10f12af2cf0a9cfcc74b78a2787cf295960dab4a6ea"
+            }
+          ],
+          "localLinks": [
+            "#deck-counts",
+            "/yardim/tus-kartlari/",
+            "/yardim/deste-secenekleri/#daily-limits",
+            "#deck-overview",
+            "/yardim/calisma-ekrani/",
+            "/yardim/deste-secenekleri/#presets",
+            "#deck-picker",
+            "#rename-and-move",
+            "/yardim/filtrelenmis-deste/#create-filtered-deck",
+            "#create-deck",
+            "/yardim/kart-ekleme/",
+            "/yardim/yedekler/#empty-cards",
+            "/yardim/ice-disa-aktarma/",
+            "/yardim/yedekler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/filtrelenmis-deste/#custom-study",
+            "/yardim/filtrelenmis-deste/#rebuild-and-empty",
+            "#deck-shortcut",
+            "#deck-description",
+            "#delete-deck",
+            "/yardim/filtrelenmis-deste/#delete-filtered-deck",
+            "/yardim/tus-kartlari/#remove-the-pack",
+            "/yardim/temel-kavramlar/#study-day",
+            "/yardim/kisayollar/",
+            "/yardim/kartlarim-ve-arama/",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/not-turleri/",
+            "/yardim/filtrelenmis-deste/"
+          ],
+          "anchors": [
+            "deck-list",
+            "deck-counts",
+            "open-and-study",
+            "create-deck",
+            "subdecks",
+            "add-menu",
+            "more-menu",
+            "deck-menu",
+            "rename-and-move",
+            "delete-deck",
+            "deck-overview",
+            "deck-description",
+            "deck-shortcut",
+            "deck-picker",
+            "navigation"
+          ],
+          "overflowPx": 0
+        }
+      ],
+      "pageErrors": []
+    }
+  ]
+}

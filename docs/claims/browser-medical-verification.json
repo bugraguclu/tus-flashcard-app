@@ -1,0 +1,23 @@
+{
+  "reviewDate": "2026-11-27",
+  "scope": "BRAF editorial heading on actual tablet demo; Chromium and WebKit at 390px; no claim of full medical or device testing",
+  "generatedDataSha256": "e41a634f61f7e66da7cc0a8912f822ec93a1b2ca4fd5b50a89f62ccdc47d4899",
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "heading": "Mutant BRAF inhibitörlerine örnekler → […]",
+      "extra": "Melanom; 2018'de onaylanan üçüncü BRAF inhibitörü: enkorafenib",
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "heading": "Mutant BRAF inhibitörlerine örnekler → […]",
+      "extra": "Melanom; 2018'de onaylanan üçüncü BRAF inhibitörü: enkorafenib",
+      "overflow": false,
+      "errors": []
+    }
+  ]
+}

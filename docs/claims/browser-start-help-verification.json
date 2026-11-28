@@ -1,0 +1,3341 @@
+{
+  "startedAt": "2026-11-27T18:40:23.450Z",
+  "finishedAt": "2026-11-27T18:41:03.213Z",
+  "scope": "Local Turkish copy transfer, links and anchors. English remains a project document. No semantic, native-device, learning-effect or backup-restoration certification.",
+  "files": {
+    "docs/user-guide/tr/01-welcome.md": "362c571692d27d3d1471fb88954f6177958a81be02632174081c872daa776922",
+    "website/dist/yardim/tusankim-nedir/index.html": "066f890dd7609c152aaa0eb6c8592befa62e955e05f2aafd5833a863f3000efa",
+    "docs/user-guide/tr/02-key-concepts.md": "be8767b41ad506753a91a718de7134cfb010ea25d27718fd66259b2538943d2f",
+    "website/dist/yardim/temel-kavramlar/index.html": "6ff9cc31bd3cc583c64977be35d37917e8e905bdcae0c7440f80d017d7b6949b",
+    "docs/user-guide/tr/03-quick-start.md": "5bf0928d4d1d040daa12a00500d64d54ab6e1a6a5fce645c8dde594340d28357",
+    "website/dist/yardim/hizli-baslangic/index.html": "425be517bb65a2053a32dcff5d4e1226e3ddc1a81f0ff609c74f0eed36522e27",
+    "docs/user-guide/tr/21-glossary.md": "5c5d11113f4d8fba0632a847cbd115c9f967f17f0d50377adb7cf0f9b39ce49a",
+    "website/dist/yardim/sozluk/index.html": "c70bf862e0962120077cd8630b447ce96c68e930c30f968d9f286ffbcbed57d7"
+  },
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "pages": [
+        {
+          "route": "/yardim/tusankim-nedir/",
+          "matched": [
+            {
+              "id": "START-WELCOME-TR-01",
+              "textSha256": "e5667f0853068731e5596e632a3d2f9098a1f9a60f9a7515faece610bc931bb1"
+            },
+            {
+              "id": "START-WELCOME-TR-02",
+              "textSha256": "6abf3c2c1025885db114b64d07f816402168a40684ce2da8109976de68fbdc10"
+            },
+            {
+              "id": "START-WELCOME-TR-03",
+              "textSha256": "6d0f726f309902ea301ecf54d3b96191de3708b70c58bec614620b4dcc4b8c94"
+            },
+            {
+              "id": "START-WELCOME-TR-04",
+              "textSha256": "8a536be85ec04244596b3c51b28efd01b2a2bd0e96daea23f9ea24724e0a1739"
+            },
+            {
+              "id": "START-WELCOME-TR-05",
+              "textSha256": "e831347cf3d88e73a273406b353cdfbf3567fbfb72547388dfba45d610b50394"
+            },
+            {
+              "id": "START-WELCOME-TR-06",
+              "textSha256": "094c23c64036f6d45023ee446e7d3c52c7c518cffc1bf1991da8d1a98c6101ad"
+            },
+            {
+              "id": "START-WELCOME-TR-07",
+              "textSha256": "b88da304166e96275e4a393f5ea92775093eb691bffa397eb2e7f07e8d323877"
+            },
+            {
+              "id": "START-WELCOME-TR-08",
+              "textSha256": "0d310ad2b95218e3216c14aad3d1c812415e008cfd0d036d2532ccb42e03e28d"
+            },
+            {
+              "id": "START-WELCOME-TR-09",
+              "textSha256": "542b5af7966798f60247301c2dee88d7950f1c0d63ab6aece800071c67f49d09"
+            },
+            {
+              "id": "START-WELCOME-TR-10",
+              "textSha256": "aa41ab9d84caf701d0abeb7b80c33365e4df02387e42be3d5072aab99195c734"
+            },
+            {
+              "id": "START-WELCOME-TR-11",
+              "textSha256": "48e493e38e31a4786ea627b94b6db26a0751a5add9e09b23fd12cb08f50ea0f4"
+            },
+            {
+              "id": "START-WELCOME-TR-12",
+              "textSha256": "b0dc20fefc5b2b784d624d267964fd38bcc10e7a2d0b206f130a99ac278b3c56"
+            },
+            {
+              "id": "START-WELCOME-TR-13",
+              "textSha256": "09838e32bddea6c3ab7cb28ad43afa7c276016462ec3062224456592560bf636"
+            },
+            {
+              "id": "START-WELCOME-TR-14",
+              "textSha256": "244b4c3965d79f5c92970ec632b88cd2bd4f5f4a84e7d657a3e17c54da1e91ec"
+            },
+            {
+              "id": "START-WELCOME-TR-15",
+              "textSha256": "92f3c2195a86cda7c5658406431435bc384e978dcf90962cced881edb184a228"
+            },
+            {
+              "id": "START-WELCOME-TR-16",
+              "textSha256": "dcd1ed4dc801fd3cb87946f79544c6a898ee95722934d45956cbdd6235bf7af6"
+            },
+            {
+              "id": "START-WELCOME-TR-17",
+              "textSha256": "7b75ae6462c7ca10e02fdeb89b7078f85a01762dfd68dfe74e6c56ac81b68dcb"
+            },
+            {
+              "id": "START-WELCOME-TR-18",
+              "textSha256": "a4deb94189ac38e5153d8305a1a5f67d3a6dece87a92ac856b0ce8e8c0e1a8fd"
+            },
+            {
+              "id": "START-WELCOME-TR-19",
+              "textSha256": "0cffbb6b21211ee9525f140159c404ce44e847dc2ebb4907ef498ebcbd30fec6"
+            },
+            {
+              "id": "START-WELCOME-TR-20",
+              "textSha256": "12cfedb55ff002a704b478c7f4156e3d29449305a0d4832ec5f869bc5f20bb56"
+            },
+            {
+              "id": "START-WELCOME-TR-21",
+              "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+            },
+            {
+              "id": "START-WELCOME-TR-22",
+              "textSha256": "7afaa68447cd865e0110737aeef79a08134b4ce7d2856639a7bb9c67bc098d61"
+            },
+            {
+              "id": "START-WELCOME-TR-23",
+              "textSha256": "cb92b69c42f0a0ddae195fe14e5d77a98ec165ee646f63cbfe667cfe272d2f24"
+            },
+            {
+              "id": "START-WELCOME-TR-24",
+              "textSha256": "164a648d3b6be1908a2f36f9d7d7447efbee241cb63c68338a4e1f80a6783990"
+            }
+          ],
+          "localLinks": [
+            "/yardim/calisma-ekrani/",
+            "/yardim/kart-ekleme/",
+            "/yardim/desteler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/kartlarim-ve-arama/",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/ice-disa-aktarma/",
+            "/yardim/anki-ile-kullanma/",
+            "/yardim/yedekler/#share-backup",
+            "/yardim/tus-kartlari/",
+            "/yardim/temel-kavramlar/",
+            "/yardim/hizli-baslangic/",
+            "/yardim/sss/",
+            "/yardim/sozluk/"
+          ],
+          "anchors": [
+            "what-you-can-do",
+            "your-data",
+            "tus-card-pack",
+            "important",
+            "using-this-guide"
+          ],
+          "overflowPx": 0
+        },
+        {
+          "route": "/yardim/temel-kavramlar/",
+          "matched": [
+            {
+              "id": "START-CONCEPTS-TR-01",
+              "textSha256": "29236847f6145287319b15b045eb0831044a24af1b07527336125cd0b89a3a10"
+            },
+            {
+              "id": "START-CONCEPTS-TR-02",
+              "textSha256": "ca7a484a08e2ca5df1a53905959440e553b4c3e38008ad44779992c7394d49aa"
+            },
+            {
+              "id": "START-CONCEPTS-TR-03",
+              "textSha256": "9b0b71d6e83a508c58ee30ed6afc1af8c9e6e6afe855c8d68574a8a69fefcdd2"
+            },
+            {
+              "id": "START-CONCEPTS-TR-04",
+              "textSha256": "11c2c3d2fa4b2dadda0eb16a72e76b7ab44af2ed9ed65d97e4f8632816a9ccbe"
+            },
+            {
+              "id": "START-CONCEPTS-TR-05",
+              "textSha256": "636242366b1b1d06cb78869a44010fb3296fa6435cbbdc361a0334e6fb16c6aa"
+            },
+            {
+              "id": "START-CONCEPTS-TR-06",
+              "textSha256": "b0720acd2c5097b10000962d5d608c823fcf643f4b2262a5c1ba71bcc0650fca"
+            },
+            {
+              "id": "START-CONCEPTS-TR-07",
+              "textSha256": "7e46d0cbff6b3462f7d33529a8c2f652f3795ec67d03a642a7f5c327a118e5cb"
+            },
+            {
+              "id": "START-CONCEPTS-TR-08",
+              "textSha256": "fb738c84ef6a6d761898f108a462312a9fd60fa11b4bea5bf2aed1f84cac3fe0"
+            },
+            {
+              "id": "START-CONCEPTS-TR-09",
+              "textSha256": "07735a58115931e6d9957eec8a2a6bdd1d080f2aa47073c1c0a757c9ad6591fe"
+            },
+            {
+              "id": "START-CONCEPTS-TR-10",
+              "textSha256": "37b9492428b71890124fca442eb818d07dcfd807621b85042d6f44b25ba82958"
+            },
+            {
+              "id": "START-CONCEPTS-TR-11",
+              "textSha256": "3e76af86ac75cf45e11791cc2245956129823893fa39f69266c911db976db2db"
+            },
+            {
+              "id": "START-CONCEPTS-TR-12",
+              "textSha256": "e913a9943ef695adb18e64f096aaf5802eac4c09967699d04ba1014434619a93"
+            },
+            {
+              "id": "START-CONCEPTS-TR-13",
+              "textSha256": "93d6454a5a7dc87cfe621891300fbccb4568581bb860af692873a0a60c356f97"
+            },
+            {
+              "id": "START-CONCEPTS-TR-14",
+              "textSha256": "fc538c3cd4fb0b0a2475bc19cfdba5f412d7fab8ab5bb17684eb1bfa725f386c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-15",
+              "textSha256": "144dd00964e39225280fdeba520e85efa0979163ecd5e60427dc4d4b519df032"
+            },
+            {
+              "id": "START-CONCEPTS-TR-16",
+              "textSha256": "00d386b17735abbeeed4716d062454eeb2defe42cf9eb207e0ae19f788195d1c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-17",
+              "textSha256": "ea43d8ff77644b43eefae64fed416a06c3276b38a53608d91ab3f53a5fd02584"
+            },
+            {
+              "id": "START-CONCEPTS-TR-18",
+              "textSha256": "fc966583fc035d30400e42332c9924923b298029fb287612f7d4754f0ea4215c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-19",
+              "textSha256": "0683bd6bf586c6d7268b5185737a43a2aa0ebd1f8b8c846af97e9a1f798c64b5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-20",
+              "textSha256": "347e1d45746d3c529ab5adcb87e01a11946e79a39450687cddac49811993a6cd"
+            },
+            {
+              "id": "START-CONCEPTS-TR-21",
+              "textSha256": "ba8fbd519240b41a007a2d52d017b2edf0d9c023f167db8bcff6d4db1b9977b8"
+            },
+            {
+              "id": "START-CONCEPTS-TR-22",
+              "textSha256": "ac5081d00fac15212df3ba5f5e4a4b5b8813fd0223031ae8da46bfce833eee2a"
+            },
+            {
+              "id": "START-CONCEPTS-TR-23",
+              "textSha256": "0efbca6bb1d03dac491c13ffa24c062f3d214ed2e82860ca20c75aac0b648a61"
+            },
+            {
+              "id": "START-CONCEPTS-TR-24",
+              "textSha256": "af695bb4a1244d4cffcebfeacee7fe8be54653b8df083c0278e7b5de50c0d1e0"
+            },
+            {
+              "id": "START-CONCEPTS-TR-25",
+              "textSha256": "881778aaac7b28ccc756fa04490ed45ed314b4af822c62b926a12c57c34d1094"
+            },
+            {
+              "id": "START-CONCEPTS-TR-26",
+              "textSha256": "7438de8371425979a849fe3b25c8771647392bfe52357139ff873550353e1889"
+            },
+            {
+              "id": "START-CONCEPTS-TR-27",
+              "textSha256": "997201491dbe815ec8a64af6fda0bdcc07bb74da5b6d811f8ec9f1d3f5fe9b0b"
+            },
+            {
+              "id": "START-CONCEPTS-TR-28",
+              "textSha256": "0406090c3de028f9fce226ea5ea84ad0eb9c457eefe49e93313129a3ef67451f"
+            },
+            {
+              "id": "START-CONCEPTS-TR-29",
+              "textSha256": "c886e8d40078b9157e67ff4a1d4d2264a3cfb78359447360be9214e1c0ddf15b"
+            },
+            {
+              "id": "START-CONCEPTS-TR-30",
+              "textSha256": "83eaa37145dfafe4c13aaeb4467cc32ba884e9f5a7d5c680a797e5840f79c267"
+            },
+            {
+              "id": "START-CONCEPTS-TR-31",
+              "textSha256": "a8f900d19e824130e75da3ad4696be34042d1ecb48a2481dcd5c5f064c3846e3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-32",
+              "textSha256": "52d8aa4545056091d71c077b32f2f16b4f1f0ad50f0010ed57e8b0030b15062f"
+            },
+            {
+              "id": "START-CONCEPTS-TR-33",
+              "textSha256": "55f04b93a217dcd11495d699d5557abdffcb2ff3b02fc96f3097ff7ea2b56c53"
+            },
+            {
+              "id": "START-CONCEPTS-TR-34",
+              "textSha256": "86775565515ca2635a19753b769cbf4b8fedebad04bd8236ef766ab2d3addce5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-35",
+              "textSha256": "4a33734e41420879d02d0675b0d7ec3425ff0eeaf5d3cddb111a45ece4de42d3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-36",
+              "textSha256": "1376e7ac15e1a2208f03fa0c7ab6229639c2d3bf14459bcae46ed1e0665e2565"
+            },
+            {
+              "id": "START-CONCEPTS-TR-37",
+              "textSha256": "c41801637ff84b81047f060e4aebc7eb2be89c39d171b9e8c39a610c23e9dc85"
+            },
+            {
+              "id": "START-CONCEPTS-TR-38",
+              "textSha256": "29e9a2343eb3cecec300c48cda658451cc533bb36de9551bea0f0b8b8e5eb3e3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-39",
+              "textSha256": "d89e82cda917f87cc8fa2ac80f3409f8ed547b588b0d858efd9d206c9943261c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-40",
+              "textSha256": "7588fd8a4d62efb7bd2e0c031e055b1cbaee79d1e8e6dfbe993ce2c88d661f4c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-41",
+              "textSha256": "d87356a07c9cce40af6ee3a1bff3b3d2bb42d833d819b05a52745c3910f2aad5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-42",
+              "textSha256": "3fa76e587eead3cf8c69045c1c97b8297b69070d34b07265e25cd7b611ee383a"
+            },
+            {
+              "id": "START-CONCEPTS-TR-43",
+              "textSha256": "8dde96a85f3aa8adf770380a61b170e2798cf71aaac209c89075072caefab723"
+            },
+            {
+              "id": "START-CONCEPTS-TR-44",
+              "textSha256": "ecbfee8218116f63ddba204bb8c6acc3ea859ad0bdc8f0b6d70d904d85d5ff79"
+            },
+            {
+              "id": "START-CONCEPTS-TR-45",
+              "textSha256": "d4962c05110f7d614e416b8175d2712e4bac20c4ac50ab0a85454a0176fbe4fc"
+            },
+            {
+              "id": "START-CONCEPTS-TR-46",
+              "textSha256": "a228a1a06beb51a65166f42a79e6b47de5bf6b78cd93bca6c932e1bebaa1de7e"
+            },
+            {
+              "id": "START-CONCEPTS-TR-47",
+              "textSha256": "e5b5c5ac458a42249b2c5bd94f88ee71dcbac0fa34f9a8ff9e4e83221fd4a966"
+            },
+            {
+              "id": "START-CONCEPTS-TR-48",
+              "textSha256": "8360d2aac4e3030e2d2f2d11ab343489eba608d283cd19dadad843899b706de7"
+            },
+            {
+              "id": "START-CONCEPTS-TR-49",
+              "textSha256": "1d8ba85263dddd54a6f48fd529ef1751f912f8b112f6ff924d978c6d357bf4ce"
+            },
+            {
+              "id": "START-CONCEPTS-TR-50",
+              "textSha256": "7afaa68447cd865e0110737aeef79a08134b4ce7d2856639a7bb9c67bc098d61"
+            },
+            {
+              "id": "START-CONCEPTS-TR-51",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-52",
+              "textSha256": "164a648d3b6be1908a2f36f9d7d7447efbee241cb63c68338a4e1f80a6783990"
+            }
+          ],
+          "localLinks": [
+            "/yardim/not-turleri/",
+            "/yardim/desteler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/fsrs/",
+            "/yardim/deste-secenekleri/#presets",
+            "/yardim/deste-secenekleri/#lapses",
+            "/yardim/filtrelenmis-deste/",
+            "/yardim/deste-secenekleri/#daily-limits",
+            "/yardim/hizli-baslangic/",
+            "/yardim/calisma-ekrani/",
+            "/yardim/sozluk/"
+          ],
+          "anchors": [
+            "spaced-repetition",
+            "notes-and-cards",
+            "note-types",
+            "decks",
+            "collection",
+            "tags-flags-marks",
+            "card-states",
+            "answer-buttons",
+            "scheduler",
+            "presets",
+            "study-day",
+            "leeches-and-siblings",
+            "filtered-decks"
+          ],
+          "overflowPx": 0
+        },
+        {
+          "route": "/yardim/hizli-baslangic/",
+          "matched": [
+            {
+              "id": "START-QUICK-START-TR-01",
+              "textSha256": "3d93ce7d9eff622ec321e305744685ebb4ced557deefa21a75362b68b1b65395"
+            },
+            {
+              "id": "START-QUICK-START-TR-02",
+              "textSha256": "022ed681615c11291d2852982fb76dd9031de964398cbaf672a4a3f7019ff75c"
+            },
+            {
+              "id": "START-QUICK-START-TR-03",
+              "textSha256": "0ae23e3e0d1dc0656a7fdaf93b6faf389fb789d8d2f0dc04791c136619f8313e"
+            },
+            {
+              "id": "START-QUICK-START-TR-04",
+              "textSha256": "78d9410509b2d788b2d187b6430d3fdcf6094ac52a9d8a5f4756db5c9f3712d2"
+            },
+            {
+              "id": "START-QUICK-START-TR-05",
+              "textSha256": "4e8b6ffbd5557ac7732fd2268f9294998c8282bf074a84582253d449f43680d6"
+            },
+            {
+              "id": "START-QUICK-START-TR-06",
+              "textSha256": "bf02aeea15ccf38085fd8c5976d65301c77336a33d8d052cde59ca98726dbe62"
+            },
+            {
+              "id": "START-QUICK-START-TR-07",
+              "textSha256": "24e5fd2b0388ddbbe420d544d4a12f8b618af46f1029ffd4135326fa5a82818a"
+            },
+            {
+              "id": "START-QUICK-START-TR-08",
+              "textSha256": "669e65013e9be5627d11c92c046ce5d62bb253d6061f1033296a37402f294cbf"
+            },
+            {
+              "id": "START-QUICK-START-TR-09",
+              "textSha256": "22beee5e998bb89b9c863d9a6554ce8e21eed8d8bfdceb98add39fc182f2172f"
+            },
+            {
+              "id": "START-QUICK-START-TR-10",
+              "textSha256": "64b268635f6e2680378c2250ebc0a0e052b8b0c65f86c4fda77cabffee5634fe"
+            },
+            {
+              "id": "START-QUICK-START-TR-11",
+              "textSha256": "0f1009412df2e236af493a5ec3c761ebb8eeddd64406f85570a4091ed89364c7"
+            },
+            {
+              "id": "START-QUICK-START-TR-12",
+              "textSha256": "b2cc125aa15000406a0649b2096b3945464ccdef0cb661caf2d567a2eb356f8f"
+            },
+            {
+              "id": "START-QUICK-START-TR-13",
+              "textSha256": "4aff34cc1e4b56e4ba3972e619ca8a9e9ef60a047c0335bc9ab7ea8789a93744"
+            },
+            {
+              "id": "START-QUICK-START-TR-14",
+              "textSha256": "544b0e67e4dbad5b3401c79c0689caa603342379de776336fae8f97360610829"
+            },
+            {
+              "id": "START-QUICK-START-TR-15",
+              "textSha256": "b39b25db55d565a63215c6b06fc874de0bf88137e41fd91b058d31197fe35f19"
+            },
+            {
+              "id": "START-QUICK-START-TR-16",
+              "textSha256": "8b7b415a94b6fbfa23da3d82a8348182316abd5667f795707d7a84492e2f8f4c"
+            },
+            {
+              "id": "START-QUICK-START-TR-17",
+              "textSha256": "14227d673cfe3ac05bd9e23e93523f6474317d511a1b2837a56ecb4b4ea7db66"
+            },
+            {
+              "id": "START-QUICK-START-TR-18",
+              "textSha256": "c388e27096f56d1fe28ad5c6a7926bcf58782bebda59770111353f409818f2b9"
+            },
+            {
+              "id": "START-QUICK-START-TR-19",
+              "textSha256": "3acf657d22343dea685b2ddd68b2afd3b24b337de2f4bda14efde0aeaff61d04"
+            },
+            {
+              "id": "START-QUICK-START-TR-20",
+              "textSha256": "01099b445ab4c03ad69bb7455d9f5659cf8712b9c7fbe2d651ce4dc8401ab9f9"
+            },
+            {
+              "id": "START-QUICK-START-TR-21",
+              "textSha256": "1ef7d6f07e002eeb55a98aa094ec009f7487aedaa3734d0a09015b0992beef9e"
+            },
+            {
+              "id": "START-QUICK-START-TR-22",
+              "textSha256": "85dfdfd6fdc310aee491a26af7f384e9854ba17500839ff460bc625fa7acd030"
+            },
+            {
+              "id": "START-QUICK-START-TR-23",
+              "textSha256": "eae4e14ebc27bca586ac49807da8cef4e0ee435fd66faab14edcfc805a7858fc"
+            },
+            {
+              "id": "START-QUICK-START-TR-24",
+              "textSha256": "20f7e0b59abf1df103fcf58c271174a01fe467a7473cbb30113ac1c53228f4d5"
+            },
+            {
+              "id": "START-QUICK-START-TR-25",
+              "textSha256": "2bfdeb97ea3896c7893e39ee4d66925b2e63fa596d6e2bfaadec4f4b75fc3918"
+            },
+            {
+              "id": "START-QUICK-START-TR-26",
+              "textSha256": "399c81c91a568de6db5670c826b915fbb278cef759f75a72943eef864edf9cf0"
+            },
+            {
+              "id": "START-QUICK-START-TR-27",
+              "textSha256": "9a90ef34e7d7001d70fd88b3c4564532e6d36b3a2f37991922020d158dffb569"
+            },
+            {
+              "id": "START-QUICK-START-TR-28",
+              "textSha256": "b9a4287fd948842f69dd4e37bec317eb32215f6954df2dc01fd1eabbc986d271"
+            },
+            {
+              "id": "START-QUICK-START-TR-29",
+              "textSha256": "c1408887f50ce48fd73c6d9d8e845d0a7e268ce7e22a96ab8c0098109e65ff64"
+            },
+            {
+              "id": "START-QUICK-START-TR-30",
+              "textSha256": "5d670cf87fcfe0f765ba6c7fa5334e8ca802b9a7cfee3ad94748e2703fca0af1"
+            },
+            {
+              "id": "START-QUICK-START-TR-31",
+              "textSha256": "de594f679ea12614ef12b210c10ae4858f98c43576f46be0d0f26e4979cc501b"
+            },
+            {
+              "id": "START-QUICK-START-TR-32",
+              "textSha256": "11b578dc09a879a16de04cc348cf1cb53d1655546d827ae85515ff120c8eba66"
+            },
+            {
+              "id": "START-QUICK-START-TR-33",
+              "textSha256": "e34d04f6b9337bcf95ff76f1e6d7cc7ebb571e62b9da54d0d26562e9a3a76c42"
+            },
+            {
+              "id": "START-QUICK-START-TR-34",
+              "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+            },
+            {
+              "id": "START-QUICK-START-TR-35",
+              "textSha256": "6086dcd2c9a8b1898a29b91fd4f1617c2c78ab66c551b77f11d754432b1fb8a8"
+            },
+            {
+              "id": "START-QUICK-START-TR-36",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "START-QUICK-START-TR-37",
+              "textSha256": "1232c60071d5ab00cf3da83cab823f25001f71b95aff1882c6b1bd786e6fb6c6"
+            }
+          ],
+          "localLinks": [
+            "/yardim/tus-kartlari/",
+            "/yardim/kart-ekleme/",
+            "/yardim/anki-ile-kullanma/#move-whole-collection",
+            "/yardim/temel-kavramlar/#answer-buttons",
+            "/yardim/calisma-ekrani/",
+            "/yardim/ayarlar/#notifications",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/yedekler/",
+            "/yardim/temel-kavramlar/",
+            "/yardim/desteler/",
+            "/yardim/sss/"
+          ],
+          "anchors": [
+            "first-screen",
+            "get-cards",
+            "install-tus-pack",
+            "create-own-cards",
+            "bring-anki-decks",
+            "first-study",
+            "daily-habit",
+            "protect-your-data"
+          ],
+          "overflowPx": 0
+        }
+      ],
+      "glossaryScopePassed": true,
+      "pageErrors": []
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "pages": [
+        {
+          "route": "/yardim/tusankim-nedir/",
+          "matched": [
+            {
+              "id": "START-WELCOME-TR-01",
+              "textSha256": "e5667f0853068731e5596e632a3d2f9098a1f9a60f9a7515faece610bc931bb1"
+            },
+            {
+              "id": "START-WELCOME-TR-02",
+              "textSha256": "6abf3c2c1025885db114b64d07f816402168a40684ce2da8109976de68fbdc10"
+            },
+            {
+              "id": "START-WELCOME-TR-03",
+              "textSha256": "6d0f726f309902ea301ecf54d3b96191de3708b70c58bec614620b4dcc4b8c94"
+            },
+            {
+              "id": "START-WELCOME-TR-04",
+              "textSha256": "8a536be85ec04244596b3c51b28efd01b2a2bd0e96daea23f9ea24724e0a1739"
+            },
+            {
+              "id": "START-WELCOME-TR-05",
+              "textSha256": "e831347cf3d88e73a273406b353cdfbf3567fbfb72547388dfba45d610b50394"
+            },
+            {
+              "id": "START-WELCOME-TR-06",
+              "textSha256": "094c23c64036f6d45023ee446e7d3c52c7c518cffc1bf1991da8d1a98c6101ad"
+            },
+            {
+              "id": "START-WELCOME-TR-07",
+              "textSha256": "b88da304166e96275e4a393f5ea92775093eb691bffa397eb2e7f07e8d323877"
+            },
+            {
+              "id": "START-WELCOME-TR-08",
+              "textSha256": "0d310ad2b95218e3216c14aad3d1c812415e008cfd0d036d2532ccb42e03e28d"
+            },
+            {
+              "id": "START-WELCOME-TR-09",
+              "textSha256": "542b5af7966798f60247301c2dee88d7950f1c0d63ab6aece800071c67f49d09"
+            },
+            {
+              "id": "START-WELCOME-TR-10",
+              "textSha256": "aa41ab9d84caf701d0abeb7b80c33365e4df02387e42be3d5072aab99195c734"
+            },
+            {
+              "id": "START-WELCOME-TR-11",
+              "textSha256": "48e493e38e31a4786ea627b94b6db26a0751a5add9e09b23fd12cb08f50ea0f4"
+            },
+            {
+              "id": "START-WELCOME-TR-12",
+              "textSha256": "b0dc20fefc5b2b784d624d267964fd38bcc10e7a2d0b206f130a99ac278b3c56"
+            },
+            {
+              "id": "START-WELCOME-TR-13",
+              "textSha256": "09838e32bddea6c3ab7cb28ad43afa7c276016462ec3062224456592560bf636"
+            },
+            {
+              "id": "START-WELCOME-TR-14",
+              "textSha256": "244b4c3965d79f5c92970ec632b88cd2bd4f5f4a84e7d657a3e17c54da1e91ec"
+            },
+            {
+              "id": "START-WELCOME-TR-15",
+              "textSha256": "92f3c2195a86cda7c5658406431435bc384e978dcf90962cced881edb184a228"
+            },
+            {
+              "id": "START-WELCOME-TR-16",
+              "textSha256": "dcd1ed4dc801fd3cb87946f79544c6a898ee95722934d45956cbdd6235bf7af6"
+            },
+            {
+              "id": "START-WELCOME-TR-17",
+              "textSha256": "7b75ae6462c7ca10e02fdeb89b7078f85a01762dfd68dfe74e6c56ac81b68dcb"
+            },
+            {
+              "id": "START-WELCOME-TR-18",
+              "textSha256": "a4deb94189ac38e5153d8305a1a5f67d3a6dece87a92ac856b0ce8e8c0e1a8fd"
+            },
+            {
+              "id": "START-WELCOME-TR-19",
+              "textSha256": "0cffbb6b21211ee9525f140159c404ce44e847dc2ebb4907ef498ebcbd30fec6"
+            },
+            {
+              "id": "START-WELCOME-TR-20",
+              "textSha256": "12cfedb55ff002a704b478c7f4156e3d29449305a0d4832ec5f869bc5f20bb56"
+            },
+            {
+              "id": "START-WELCOME-TR-21",
+              "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+            },
+            {
+              "id": "START-WELCOME-TR-22",
+              "textSha256": "7afaa68447cd865e0110737aeef79a08134b4ce7d2856639a7bb9c67bc098d61"
+            },
+            {
+              "id": "START-WELCOME-TR-23",
+              "textSha256": "cb92b69c42f0a0ddae195fe14e5d77a98ec165ee646f63cbfe667cfe272d2f24"
+            },
+            {
+              "id": "START-WELCOME-TR-24",
+              "textSha256": "164a648d3b6be1908a2f36f9d7d7447efbee241cb63c68338a4e1f80a6783990"
+            }
+          ],
+          "localLinks": [
+            "/yardim/calisma-ekrani/",
+            "/yardim/kart-ekleme/",
+            "/yardim/desteler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/kartlarim-ve-arama/",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/ice-disa-aktarma/",
+            "/yardim/anki-ile-kullanma/",
+            "/yardim/yedekler/#share-backup",
+            "/yardim/tus-kartlari/",
+            "/yardim/temel-kavramlar/",
+            "/yardim/hizli-baslangic/",
+            "/yardim/sss/",
+            "/yardim/sozluk/"
+          ],
+          "anchors": [
+            "what-you-can-do",
+            "your-data",
+            "tus-card-pack",
+            "important",
+            "using-this-guide"
+          ],
+          "overflowPx": 0
+        },
+        {
+          "route": "/yardim/temel-kavramlar/",
+          "matched": [
+            {
+              "id": "START-CONCEPTS-TR-01",
+              "textSha256": "29236847f6145287319b15b045eb0831044a24af1b07527336125cd0b89a3a10"
+            },
+            {
+              "id": "START-CONCEPTS-TR-02",
+              "textSha256": "ca7a484a08e2ca5df1a53905959440e553b4c3e38008ad44779992c7394d49aa"
+            },
+            {
+              "id": "START-CONCEPTS-TR-03",
+              "textSha256": "9b0b71d6e83a508c58ee30ed6afc1af8c9e6e6afe855c8d68574a8a69fefcdd2"
+            },
+            {
+              "id": "START-CONCEPTS-TR-04",
+              "textSha256": "11c2c3d2fa4b2dadda0eb16a72e76b7ab44af2ed9ed65d97e4f8632816a9ccbe"
+            },
+            {
+              "id": "START-CONCEPTS-TR-05",
+              "textSha256": "636242366b1b1d06cb78869a44010fb3296fa6435cbbdc361a0334e6fb16c6aa"
+            },
+            {
+              "id": "START-CONCEPTS-TR-06",
+              "textSha256": "b0720acd2c5097b10000962d5d608c823fcf643f4b2262a5c1ba71bcc0650fca"
+            },
+            {
+              "id": "START-CONCEPTS-TR-07",
+              "textSha256": "7e46d0cbff6b3462f7d33529a8c2f652f3795ec67d03a642a7f5c327a118e5cb"
+            },
+            {
+              "id": "START-CONCEPTS-TR-08",
+              "textSha256": "fb738c84ef6a6d761898f108a462312a9fd60fa11b4bea5bf2aed1f84cac3fe0"
+            },
+            {
+              "id": "START-CONCEPTS-TR-09",
+              "textSha256": "07735a58115931e6d9957eec8a2a6bdd1d080f2aa47073c1c0a757c9ad6591fe"
+            },
+            {
+              "id": "START-CONCEPTS-TR-10",
+              "textSha256": "37b9492428b71890124fca442eb818d07dcfd807621b85042d6f44b25ba82958"
+            },
+            {
+              "id": "START-CONCEPTS-TR-11",
+              "textSha256": "3e76af86ac75cf45e11791cc2245956129823893fa39f69266c911db976db2db"
+            },
+            {
+              "id": "START-CONCEPTS-TR-12",
+              "textSha256": "e913a9943ef695adb18e64f096aaf5802eac4c09967699d04ba1014434619a93"
+            },
+            {
+              "id": "START-CONCEPTS-TR-13",
+              "textSha256": "93d6454a5a7dc87cfe621891300fbccb4568581bb860af692873a0a60c356f97"
+            },
+            {
+              "id": "START-CONCEPTS-TR-14",
+              "textSha256": "fc538c3cd4fb0b0a2475bc19cfdba5f412d7fab8ab5bb17684eb1bfa725f386c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-15",
+              "textSha256": "144dd00964e39225280fdeba520e85efa0979163ecd5e60427dc4d4b519df032"
+            },
+            {
+              "id": "START-CONCEPTS-TR-16",
+              "textSha256": "00d386b17735abbeeed4716d062454eeb2defe42cf9eb207e0ae19f788195d1c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-17",
+              "textSha256": "ea43d8ff77644b43eefae64fed416a06c3276b38a53608d91ab3f53a5fd02584"
+            },
+            {
+              "id": "START-CONCEPTS-TR-18",
+              "textSha256": "fc966583fc035d30400e42332c9924923b298029fb287612f7d4754f0ea4215c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-19",
+              "textSha256": "0683bd6bf586c6d7268b5185737a43a2aa0ebd1f8b8c846af97e9a1f798c64b5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-20",
+              "textSha256": "347e1d45746d3c529ab5adcb87e01a11946e79a39450687cddac49811993a6cd"
+            },
+            {
+              "id": "START-CONCEPTS-TR-21",
+              "textSha256": "ba8fbd519240b41a007a2d52d017b2edf0d9c023f167db8bcff6d4db1b9977b8"
+            },
+            {
+              "id": "START-CONCEPTS-TR-22",
+              "textSha256": "ac5081d00fac15212df3ba5f5e4a4b5b8813fd0223031ae8da46bfce833eee2a"
+            },
+            {
+              "id": "START-CONCEPTS-TR-23",
+              "textSha256": "0efbca6bb1d03dac491c13ffa24c062f3d214ed2e82860ca20c75aac0b648a61"
+            },
+            {
+              "id": "START-CONCEPTS-TR-24",
+              "textSha256": "af695bb4a1244d4cffcebfeacee7fe8be54653b8df083c0278e7b5de50c0d1e0"
+            },
+            {
+              "id": "START-CONCEPTS-TR-25",
+              "textSha256": "881778aaac7b28ccc756fa04490ed45ed314b4af822c62b926a12c57c34d1094"
+            },
+            {
+              "id": "START-CONCEPTS-TR-26",
+              "textSha256": "7438de8371425979a849fe3b25c8771647392bfe52357139ff873550353e1889"
+            },
+            {
+              "id": "START-CONCEPTS-TR-27",
+              "textSha256": "997201491dbe815ec8a64af6fda0bdcc07bb74da5b6d811f8ec9f1d3f5fe9b0b"
+            },
+            {
+              "id": "START-CONCEPTS-TR-28",
+              "textSha256": "0406090c3de028f9fce226ea5ea84ad0eb9c457eefe49e93313129a3ef67451f"
+            },
+            {
+              "id": "START-CONCEPTS-TR-29",
+              "textSha256": "c886e8d40078b9157e67ff4a1d4d2264a3cfb78359447360be9214e1c0ddf15b"
+            },
+            {
+              "id": "START-CONCEPTS-TR-30",
+              "textSha256": "83eaa37145dfafe4c13aaeb4467cc32ba884e9f5a7d5c680a797e5840f79c267"
+            },
+            {
+              "id": "START-CONCEPTS-TR-31",
+              "textSha256": "a8f900d19e824130e75da3ad4696be34042d1ecb48a2481dcd5c5f064c3846e3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-32",
+              "textSha256": "52d8aa4545056091d71c077b32f2f16b4f1f0ad50f0010ed57e8b0030b15062f"
+            },
+            {
+              "id": "START-CONCEPTS-TR-33",
+              "textSha256": "55f04b93a217dcd11495d699d5557abdffcb2ff3b02fc96f3097ff7ea2b56c53"
+            },
+            {
+              "id": "START-CONCEPTS-TR-34",
+              "textSha256": "86775565515ca2635a19753b769cbf4b8fedebad04bd8236ef766ab2d3addce5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-35",
+              "textSha256": "4a33734e41420879d02d0675b0d7ec3425ff0eeaf5d3cddb111a45ece4de42d3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-36",
+              "textSha256": "1376e7ac15e1a2208f03fa0c7ab6229639c2d3bf14459bcae46ed1e0665e2565"
+            },
+            {
+              "id": "START-CONCEPTS-TR-37",
+              "textSha256": "c41801637ff84b81047f060e4aebc7eb2be89c39d171b9e8c39a610c23e9dc85"
+            },
+            {
+              "id": "START-CONCEPTS-TR-38",
+              "textSha256": "29e9a2343eb3cecec300c48cda658451cc533bb36de9551bea0f0b8b8e5eb3e3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-39",
+              "textSha256": "d89e82cda917f87cc8fa2ac80f3409f8ed547b588b0d858efd9d206c9943261c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-40",
+              "textSha256": "7588fd8a4d62efb7bd2e0c031e055b1cbaee79d1e8e6dfbe993ce2c88d661f4c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-41",
+              "textSha256": "d87356a07c9cce40af6ee3a1bff3b3d2bb42d833d819b05a52745c3910f2aad5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-42",
+              "textSha256": "3fa76e587eead3cf8c69045c1c97b8297b69070d34b07265e25cd7b611ee383a"
+            },
+            {
+              "id": "START-CONCEPTS-TR-43",
+              "textSha256": "8dde96a85f3aa8adf770380a61b170e2798cf71aaac209c89075072caefab723"
+            },
+            {
+              "id": "START-CONCEPTS-TR-44",
+              "textSha256": "ecbfee8218116f63ddba204bb8c6acc3ea859ad0bdc8f0b6d70d904d85d5ff79"
+            },
+            {
+              "id": "START-CONCEPTS-TR-45",
+              "textSha256": "d4962c05110f7d614e416b8175d2712e4bac20c4ac50ab0a85454a0176fbe4fc"
+            },
+            {
+              "id": "START-CONCEPTS-TR-46",
+              "textSha256": "a228a1a06beb51a65166f42a79e6b47de5bf6b78cd93bca6c932e1bebaa1de7e"
+            },
+            {
+              "id": "START-CONCEPTS-TR-47",
+              "textSha256": "e5b5c5ac458a42249b2c5bd94f88ee71dcbac0fa34f9a8ff9e4e83221fd4a966"
+            },
+            {
+              "id": "START-CONCEPTS-TR-48",
+              "textSha256": "8360d2aac4e3030e2d2f2d11ab343489eba608d283cd19dadad843899b706de7"
+            },
+            {
+              "id": "START-CONCEPTS-TR-49",
+              "textSha256": "1d8ba85263dddd54a6f48fd529ef1751f912f8b112f6ff924d978c6d357bf4ce"
+            },
+            {
+              "id": "START-CONCEPTS-TR-50",
+              "textSha256": "7afaa68447cd865e0110737aeef79a08134b4ce7d2856639a7bb9c67bc098d61"
+            },
+            {
+              "id": "START-CONCEPTS-TR-51",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-52",
+              "textSha256": "164a648d3b6be1908a2f36f9d7d7447efbee241cb63c68338a4e1f80a6783990"
+            }
+          ],
+          "localLinks": [
+            "/yardim/not-turleri/",
+            "/yardim/desteler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/fsrs/",
+            "/yardim/deste-secenekleri/#presets",
+            "/yardim/deste-secenekleri/#lapses",
+            "/yardim/filtrelenmis-deste/",
+            "/yardim/deste-secenekleri/#daily-limits",
+            "/yardim/hizli-baslangic/",
+            "/yardim/calisma-ekrani/",
+            "/yardim/sozluk/"
+          ],
+          "anchors": [
+            "spaced-repetition",
+            "notes-and-cards",
+            "note-types",
+            "decks",
+            "collection",
+            "tags-flags-marks",
+            "card-states",
+            "answer-buttons",
+            "scheduler",
+            "presets",
+            "study-day",
+            "leeches-and-siblings",
+            "filtered-decks"
+          ],
+          "overflowPx": 0
+        },
+        {
+          "route": "/yardim/hizli-baslangic/",
+          "matched": [
+            {
+              "id": "START-QUICK-START-TR-01",
+              "textSha256": "3d93ce7d9eff622ec321e305744685ebb4ced557deefa21a75362b68b1b65395"
+            },
+            {
+              "id": "START-QUICK-START-TR-02",
+              "textSha256": "022ed681615c11291d2852982fb76dd9031de964398cbaf672a4a3f7019ff75c"
+            },
+            {
+              "id": "START-QUICK-START-TR-03",
+              "textSha256": "0ae23e3e0d1dc0656a7fdaf93b6faf389fb789d8d2f0dc04791c136619f8313e"
+            },
+            {
+              "id": "START-QUICK-START-TR-04",
+              "textSha256": "78d9410509b2d788b2d187b6430d3fdcf6094ac52a9d8a5f4756db5c9f3712d2"
+            },
+            {
+              "id": "START-QUICK-START-TR-05",
+              "textSha256": "4e8b6ffbd5557ac7732fd2268f9294998c8282bf074a84582253d449f43680d6"
+            },
+            {
+              "id": "START-QUICK-START-TR-06",
+              "textSha256": "bf02aeea15ccf38085fd8c5976d65301c77336a33d8d052cde59ca98726dbe62"
+            },
+            {
+              "id": "START-QUICK-START-TR-07",
+              "textSha256": "24e5fd2b0388ddbbe420d544d4a12f8b618af46f1029ffd4135326fa5a82818a"
+            },
+            {
+              "id": "START-QUICK-START-TR-08",
+              "textSha256": "669e65013e9be5627d11c92c046ce5d62bb253d6061f1033296a37402f294cbf"
+            },
+            {
+              "id": "START-QUICK-START-TR-09",
+              "textSha256": "22beee5e998bb89b9c863d9a6554ce8e21eed8d8bfdceb98add39fc182f2172f"
+            },
+            {
+              "id": "START-QUICK-START-TR-10",
+              "textSha256": "64b268635f6e2680378c2250ebc0a0e052b8b0c65f86c4fda77cabffee5634fe"
+            },
+            {
+              "id": "START-QUICK-START-TR-11",
+              "textSha256": "0f1009412df2e236af493a5ec3c761ebb8eeddd64406f85570a4091ed89364c7"
+            },
+            {
+              "id": "START-QUICK-START-TR-12",
+              "textSha256": "b2cc125aa15000406a0649b2096b3945464ccdef0cb661caf2d567a2eb356f8f"
+            },
+            {
+              "id": "START-QUICK-START-TR-13",
+              "textSha256": "4aff34cc1e4b56e4ba3972e619ca8a9e9ef60a047c0335bc9ab7ea8789a93744"
+            },
+            {
+              "id": "START-QUICK-START-TR-14",
+              "textSha256": "544b0e67e4dbad5b3401c79c0689caa603342379de776336fae8f97360610829"
+            },
+            {
+              "id": "START-QUICK-START-TR-15",
+              "textSha256": "b39b25db55d565a63215c6b06fc874de0bf88137e41fd91b058d31197fe35f19"
+            },
+            {
+              "id": "START-QUICK-START-TR-16",
+              "textSha256": "8b7b415a94b6fbfa23da3d82a8348182316abd5667f795707d7a84492e2f8f4c"
+            },
+            {
+              "id": "START-QUICK-START-TR-17",
+              "textSha256": "14227d673cfe3ac05bd9e23e93523f6474317d511a1b2837a56ecb4b4ea7db66"
+            },
+            {
+              "id": "START-QUICK-START-TR-18",
+              "textSha256": "c388e27096f56d1fe28ad5c6a7926bcf58782bebda59770111353f409818f2b9"
+            },
+            {
+              "id": "START-QUICK-START-TR-19",
+              "textSha256": "3acf657d22343dea685b2ddd68b2afd3b24b337de2f4bda14efde0aeaff61d04"
+            },
+            {
+              "id": "START-QUICK-START-TR-20",
+              "textSha256": "01099b445ab4c03ad69bb7455d9f5659cf8712b9c7fbe2d651ce4dc8401ab9f9"
+            },
+            {
+              "id": "START-QUICK-START-TR-21",
+              "textSha256": "1ef7d6f07e002eeb55a98aa094ec009f7487aedaa3734d0a09015b0992beef9e"
+            },
+            {
+              "id": "START-QUICK-START-TR-22",
+              "textSha256": "85dfdfd6fdc310aee491a26af7f384e9854ba17500839ff460bc625fa7acd030"
+            },
+            {
+              "id": "START-QUICK-START-TR-23",
+              "textSha256": "eae4e14ebc27bca586ac49807da8cef4e0ee435fd66faab14edcfc805a7858fc"
+            },
+            {
+              "id": "START-QUICK-START-TR-24",
+              "textSha256": "20f7e0b59abf1df103fcf58c271174a01fe467a7473cbb30113ac1c53228f4d5"
+            },
+            {
+              "id": "START-QUICK-START-TR-25",
+              "textSha256": "2bfdeb97ea3896c7893e39ee4d66925b2e63fa596d6e2bfaadec4f4b75fc3918"
+            },
+            {
+              "id": "START-QUICK-START-TR-26",
+              "textSha256": "399c81c91a568de6db5670c826b915fbb278cef759f75a72943eef864edf9cf0"
+            },
+            {
+              "id": "START-QUICK-START-TR-27",
+              "textSha256": "9a90ef34e7d7001d70fd88b3c4564532e6d36b3a2f37991922020d158dffb569"
+            },
+            {
+              "id": "START-QUICK-START-TR-28",
+              "textSha256": "b9a4287fd948842f69dd4e37bec317eb32215f6954df2dc01fd1eabbc986d271"
+            },
+            {
+              "id": "START-QUICK-START-TR-29",
+              "textSha256": "c1408887f50ce48fd73c6d9d8e845d0a7e268ce7e22a96ab8c0098109e65ff64"
+            },
+            {
+              "id": "START-QUICK-START-TR-30",
+              "textSha256": "5d670cf87fcfe0f765ba6c7fa5334e8ca802b9a7cfee3ad94748e2703fca0af1"
+            },
+            {
+              "id": "START-QUICK-START-TR-31",
+              "textSha256": "de594f679ea12614ef12b210c10ae4858f98c43576f46be0d0f26e4979cc501b"
+            },
+            {
+              "id": "START-QUICK-START-TR-32",
+              "textSha256": "11b578dc09a879a16de04cc348cf1cb53d1655546d827ae85515ff120c8eba66"
+            },
+            {
+              "id": "START-QUICK-START-TR-33",
+              "textSha256": "e34d04f6b9337bcf95ff76f1e6d7cc7ebb571e62b9da54d0d26562e9a3a76c42"
+            },
+            {
+              "id": "START-QUICK-START-TR-34",
+              "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+            },
+            {
+              "id": "START-QUICK-START-TR-35",
+              "textSha256": "6086dcd2c9a8b1898a29b91fd4f1617c2c78ab66c551b77f11d754432b1fb8a8"
+            },
+            {
+              "id": "START-QUICK-START-TR-36",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "START-QUICK-START-TR-37",
+              "textSha256": "1232c60071d5ab00cf3da83cab823f25001f71b95aff1882c6b1bd786e6fb6c6"
+            }
+          ],
+          "localLinks": [
+            "/yardim/tus-kartlari/",
+            "/yardim/kart-ekleme/",
+            "/yardim/anki-ile-kullanma/#move-whole-collection",
+            "/yardim/temel-kavramlar/#answer-buttons",
+            "/yardim/calisma-ekrani/",
+            "/yardim/ayarlar/#notifications",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/yedekler/",
+            "/yardim/temel-kavramlar/",
+            "/yardim/desteler/",
+            "/yardim/sss/"
+          ],
+          "anchors": [
+            "first-screen",
+            "get-cards",
+            "install-tus-pack",
+            "create-own-cards",
+            "bring-anki-decks",
+            "first-study",
+            "daily-habit",
+            "protect-your-data"
+          ],
+          "overflowPx": 0
+        }
+      ],
+      "glossaryScopePassed": true,
+      "pageErrors": []
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "pages": [
+        {
+          "route": "/yardim/tusankim-nedir/",
+          "matched": [
+            {
+              "id": "START-WELCOME-TR-01",
+              "textSha256": "e5667f0853068731e5596e632a3d2f9098a1f9a60f9a7515faece610bc931bb1"
+            },
+            {
+              "id": "START-WELCOME-TR-02",
+              "textSha256": "6abf3c2c1025885db114b64d07f816402168a40684ce2da8109976de68fbdc10"
+            },
+            {
+              "id": "START-WELCOME-TR-03",
+              "textSha256": "6d0f726f309902ea301ecf54d3b96191de3708b70c58bec614620b4dcc4b8c94"
+            },
+            {
+              "id": "START-WELCOME-TR-04",
+              "textSha256": "8a536be85ec04244596b3c51b28efd01b2a2bd0e96daea23f9ea24724e0a1739"
+            },
+            {
+              "id": "START-WELCOME-TR-05",
+              "textSha256": "e831347cf3d88e73a273406b353cdfbf3567fbfb72547388dfba45d610b50394"
+            },
+            {
+              "id": "START-WELCOME-TR-06",
+              "textSha256": "094c23c64036f6d45023ee446e7d3c52c7c518cffc1bf1991da8d1a98c6101ad"
+            },
+            {
+              "id": "START-WELCOME-TR-07",
+              "textSha256": "b88da304166e96275e4a393f5ea92775093eb691bffa397eb2e7f07e8d323877"
+            },
+            {
+              "id": "START-WELCOME-TR-08",
+              "textSha256": "0d310ad2b95218e3216c14aad3d1c812415e008cfd0d036d2532ccb42e03e28d"
+            },
+            {
+              "id": "START-WELCOME-TR-09",
+              "textSha256": "542b5af7966798f60247301c2dee88d7950f1c0d63ab6aece800071c67f49d09"
+            },
+            {
+              "id": "START-WELCOME-TR-10",
+              "textSha256": "aa41ab9d84caf701d0abeb7b80c33365e4df02387e42be3d5072aab99195c734"
+            },
+            {
+              "id": "START-WELCOME-TR-11",
+              "textSha256": "48e493e38e31a4786ea627b94b6db26a0751a5add9e09b23fd12cb08f50ea0f4"
+            },
+            {
+              "id": "START-WELCOME-TR-12",
+              "textSha256": "b0dc20fefc5b2b784d624d267964fd38bcc10e7a2d0b206f130a99ac278b3c56"
+            },
+            {
+              "id": "START-WELCOME-TR-13",
+              "textSha256": "09838e32bddea6c3ab7cb28ad43afa7c276016462ec3062224456592560bf636"
+            },
+            {
+              "id": "START-WELCOME-TR-14",
+              "textSha256": "244b4c3965d79f5c92970ec632b88cd2bd4f5f4a84e7d657a3e17c54da1e91ec"
+            },
+            {
+              "id": "START-WELCOME-TR-15",
+              "textSha256": "92f3c2195a86cda7c5658406431435bc384e978dcf90962cced881edb184a228"
+            },
+            {
+              "id": "START-WELCOME-TR-16",
+              "textSha256": "dcd1ed4dc801fd3cb87946f79544c6a898ee95722934d45956cbdd6235bf7af6"
+            },
+            {
+              "id": "START-WELCOME-TR-17",
+              "textSha256": "7b75ae6462c7ca10e02fdeb89b7078f85a01762dfd68dfe74e6c56ac81b68dcb"
+            },
+            {
+              "id": "START-WELCOME-TR-18",
+              "textSha256": "a4deb94189ac38e5153d8305a1a5f67d3a6dece87a92ac856b0ce8e8c0e1a8fd"
+            },
+            {
+              "id": "START-WELCOME-TR-19",
+              "textSha256": "0cffbb6b21211ee9525f140159c404ce44e847dc2ebb4907ef498ebcbd30fec6"
+            },
+            {
+              "id": "START-WELCOME-TR-20",
+              "textSha256": "12cfedb55ff002a704b478c7f4156e3d29449305a0d4832ec5f869bc5f20bb56"
+            },
+            {
+              "id": "START-WELCOME-TR-21",
+              "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+            },
+            {
+              "id": "START-WELCOME-TR-22",
+              "textSha256": "7afaa68447cd865e0110737aeef79a08134b4ce7d2856639a7bb9c67bc098d61"
+            },
+            {
+              "id": "START-WELCOME-TR-23",
+              "textSha256": "cb92b69c42f0a0ddae195fe14e5d77a98ec165ee646f63cbfe667cfe272d2f24"
+            },
+            {
+              "id": "START-WELCOME-TR-24",
+              "textSha256": "164a648d3b6be1908a2f36f9d7d7447efbee241cb63c68338a4e1f80a6783990"
+            }
+          ],
+          "localLinks": [
+            "/yardim/calisma-ekrani/",
+            "/yardim/kart-ekleme/",
+            "/yardim/desteler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/kartlarim-ve-arama/",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/ice-disa-aktarma/",
+            "/yardim/anki-ile-kullanma/",
+            "/yardim/yedekler/#share-backup",
+            "/yardim/tus-kartlari/",
+            "/yardim/temel-kavramlar/",
+            "/yardim/hizli-baslangic/",
+            "/yardim/sss/",
+            "/yardim/sozluk/"
+          ],
+          "anchors": [
+            "what-you-can-do",
+            "your-data",
+            "tus-card-pack",
+            "important",
+            "using-this-guide"
+          ],
+          "overflowPx": 0
+        },
+        {
+          "route": "/yardim/temel-kavramlar/",
+          "matched": [
+            {
+              "id": "START-CONCEPTS-TR-01",
+              "textSha256": "29236847f6145287319b15b045eb0831044a24af1b07527336125cd0b89a3a10"
+            },
+            {
+              "id": "START-CONCEPTS-TR-02",
+              "textSha256": "ca7a484a08e2ca5df1a53905959440e553b4c3e38008ad44779992c7394d49aa"
+            },
+            {
+              "id": "START-CONCEPTS-TR-03",
+              "textSha256": "9b0b71d6e83a508c58ee30ed6afc1af8c9e6e6afe855c8d68574a8a69fefcdd2"
+            },
+            {
+              "id": "START-CONCEPTS-TR-04",
+              "textSha256": "11c2c3d2fa4b2dadda0eb16a72e76b7ab44af2ed9ed65d97e4f8632816a9ccbe"
+            },
+            {
+              "id": "START-CONCEPTS-TR-05",
+              "textSha256": "636242366b1b1d06cb78869a44010fb3296fa6435cbbdc361a0334e6fb16c6aa"
+            },
+            {
+              "id": "START-CONCEPTS-TR-06",
+              "textSha256": "b0720acd2c5097b10000962d5d608c823fcf643f4b2262a5c1ba71bcc0650fca"
+            },
+            {
+              "id": "START-CONCEPTS-TR-07",
+              "textSha256": "7e46d0cbff6b3462f7d33529a8c2f652f3795ec67d03a642a7f5c327a118e5cb"
+            },
+            {
+              "id": "START-CONCEPTS-TR-08",
+              "textSha256": "fb738c84ef6a6d761898f108a462312a9fd60fa11b4bea5bf2aed1f84cac3fe0"
+            },
+            {
+              "id": "START-CONCEPTS-TR-09",
+              "textSha256": "07735a58115931e6d9957eec8a2a6bdd1d080f2aa47073c1c0a757c9ad6591fe"
+            },
+            {
+              "id": "START-CONCEPTS-TR-10",
+              "textSha256": "37b9492428b71890124fca442eb818d07dcfd807621b85042d6f44b25ba82958"
+            },
+            {
+              "id": "START-CONCEPTS-TR-11",
+              "textSha256": "3e76af86ac75cf45e11791cc2245956129823893fa39f69266c911db976db2db"
+            },
+            {
+              "id": "START-CONCEPTS-TR-12",
+              "textSha256": "e913a9943ef695adb18e64f096aaf5802eac4c09967699d04ba1014434619a93"
+            },
+            {
+              "id": "START-CONCEPTS-TR-13",
+              "textSha256": "93d6454a5a7dc87cfe621891300fbccb4568581bb860af692873a0a60c356f97"
+            },
+            {
+              "id": "START-CONCEPTS-TR-14",
+              "textSha256": "fc538c3cd4fb0b0a2475bc19cfdba5f412d7fab8ab5bb17684eb1bfa725f386c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-15",
+              "textSha256": "144dd00964e39225280fdeba520e85efa0979163ecd5e60427dc4d4b519df032"
+            },
+            {
+              "id": "START-CONCEPTS-TR-16",
+              "textSha256": "00d386b17735abbeeed4716d062454eeb2defe42cf9eb207e0ae19f788195d1c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-17",
+              "textSha256": "ea43d8ff77644b43eefae64fed416a06c3276b38a53608d91ab3f53a5fd02584"
+            },
+            {
+              "id": "START-CONCEPTS-TR-18",
+              "textSha256": "fc966583fc035d30400e42332c9924923b298029fb287612f7d4754f0ea4215c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-19",
+              "textSha256": "0683bd6bf586c6d7268b5185737a43a2aa0ebd1f8b8c846af97e9a1f798c64b5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-20",
+              "textSha256": "347e1d45746d3c529ab5adcb87e01a11946e79a39450687cddac49811993a6cd"
+            },
+            {
+              "id": "START-CONCEPTS-TR-21",
+              "textSha256": "ba8fbd519240b41a007a2d52d017b2edf0d9c023f167db8bcff6d4db1b9977b8"
+            },
+            {
+              "id": "START-CONCEPTS-TR-22",
+              "textSha256": "ac5081d00fac15212df3ba5f5e4a4b5b8813fd0223031ae8da46bfce833eee2a"
+            },
+            {
+              "id": "START-CONCEPTS-TR-23",
+              "textSha256": "0efbca6bb1d03dac491c13ffa24c062f3d214ed2e82860ca20c75aac0b648a61"
+            },
+            {
+              "id": "START-CONCEPTS-TR-24",
+              "textSha256": "af695bb4a1244d4cffcebfeacee7fe8be54653b8df083c0278e7b5de50c0d1e0"
+            },
+            {
+              "id": "START-CONCEPTS-TR-25",
+              "textSha256": "881778aaac7b28ccc756fa04490ed45ed314b4af822c62b926a12c57c34d1094"
+            },
+            {
+              "id": "START-CONCEPTS-TR-26",
+              "textSha256": "7438de8371425979a849fe3b25c8771647392bfe52357139ff873550353e1889"
+            },
+            {
+              "id": "START-CONCEPTS-TR-27",
+              "textSha256": "997201491dbe815ec8a64af6fda0bdcc07bb74da5b6d811f8ec9f1d3f5fe9b0b"
+            },
+            {
+              "id": "START-CONCEPTS-TR-28",
+              "textSha256": "0406090c3de028f9fce226ea5ea84ad0eb9c457eefe49e93313129a3ef67451f"
+            },
+            {
+              "id": "START-CONCEPTS-TR-29",
+              "textSha256": "c886e8d40078b9157e67ff4a1d4d2264a3cfb78359447360be9214e1c0ddf15b"
+            },
+            {
+              "id": "START-CONCEPTS-TR-30",
+              "textSha256": "83eaa37145dfafe4c13aaeb4467cc32ba884e9f5a7d5c680a797e5840f79c267"
+            },
+            {
+              "id": "START-CONCEPTS-TR-31",
+              "textSha256": "a8f900d19e824130e75da3ad4696be34042d1ecb48a2481dcd5c5f064c3846e3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-32",
+              "textSha256": "52d8aa4545056091d71c077b32f2f16b4f1f0ad50f0010ed57e8b0030b15062f"
+            },
+            {
+              "id": "START-CONCEPTS-TR-33",
+              "textSha256": "55f04b93a217dcd11495d699d5557abdffcb2ff3b02fc96f3097ff7ea2b56c53"
+            },
+            {
+              "id": "START-CONCEPTS-TR-34",
+              "textSha256": "86775565515ca2635a19753b769cbf4b8fedebad04bd8236ef766ab2d3addce5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-35",
+              "textSha256": "4a33734e41420879d02d0675b0d7ec3425ff0eeaf5d3cddb111a45ece4de42d3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-36",
+              "textSha256": "1376e7ac15e1a2208f03fa0c7ab6229639c2d3bf14459bcae46ed1e0665e2565"
+            },
+            {
+              "id": "START-CONCEPTS-TR-37",
+              "textSha256": "c41801637ff84b81047f060e4aebc7eb2be89c39d171b9e8c39a610c23e9dc85"
+            },
+            {
+              "id": "START-CONCEPTS-TR-38",
+              "textSha256": "29e9a2343eb3cecec300c48cda658451cc533bb36de9551bea0f0b8b8e5eb3e3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-39",
+              "textSha256": "d89e82cda917f87cc8fa2ac80f3409f8ed547b588b0d858efd9d206c9943261c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-40",
+              "textSha256": "7588fd8a4d62efb7bd2e0c031e055b1cbaee79d1e8e6dfbe993ce2c88d661f4c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-41",
+              "textSha256": "d87356a07c9cce40af6ee3a1bff3b3d2bb42d833d819b05a52745c3910f2aad5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-42",
+              "textSha256": "3fa76e587eead3cf8c69045c1c97b8297b69070d34b07265e25cd7b611ee383a"
+            },
+            {
+              "id": "START-CONCEPTS-TR-43",
+              "textSha256": "8dde96a85f3aa8adf770380a61b170e2798cf71aaac209c89075072caefab723"
+            },
+            {
+              "id": "START-CONCEPTS-TR-44",
+              "textSha256": "ecbfee8218116f63ddba204bb8c6acc3ea859ad0bdc8f0b6d70d904d85d5ff79"
+            },
+            {
+              "id": "START-CONCEPTS-TR-45",
+              "textSha256": "d4962c05110f7d614e416b8175d2712e4bac20c4ac50ab0a85454a0176fbe4fc"
+            },
+            {
+              "id": "START-CONCEPTS-TR-46",
+              "textSha256": "a228a1a06beb51a65166f42a79e6b47de5bf6b78cd93bca6c932e1bebaa1de7e"
+            },
+            {
+              "id": "START-CONCEPTS-TR-47",
+              "textSha256": "e5b5c5ac458a42249b2c5bd94f88ee71dcbac0fa34f9a8ff9e4e83221fd4a966"
+            },
+            {
+              "id": "START-CONCEPTS-TR-48",
+              "textSha256": "8360d2aac4e3030e2d2f2d11ab343489eba608d283cd19dadad843899b706de7"
+            },
+            {
+              "id": "START-CONCEPTS-TR-49",
+              "textSha256": "1d8ba85263dddd54a6f48fd529ef1751f912f8b112f6ff924d978c6d357bf4ce"
+            },
+            {
+              "id": "START-CONCEPTS-TR-50",
+              "textSha256": "7afaa68447cd865e0110737aeef79a08134b4ce7d2856639a7bb9c67bc098d61"
+            },
+            {
+              "id": "START-CONCEPTS-TR-51",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-52",
+              "textSha256": "164a648d3b6be1908a2f36f9d7d7447efbee241cb63c68338a4e1f80a6783990"
+            }
+          ],
+          "localLinks": [
+            "/yardim/not-turleri/",
+            "/yardim/desteler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/fsrs/",
+            "/yardim/deste-secenekleri/#presets",
+            "/yardim/deste-secenekleri/#lapses",
+            "/yardim/filtrelenmis-deste/",
+            "/yardim/deste-secenekleri/#daily-limits",
+            "/yardim/hizli-baslangic/",
+            "/yardim/calisma-ekrani/",
+            "/yardim/sozluk/"
+          ],
+          "anchors": [
+            "spaced-repetition",
+            "notes-and-cards",
+            "note-types",
+            "decks",
+            "collection",
+            "tags-flags-marks",
+            "card-states",
+            "answer-buttons",
+            "scheduler",
+            "presets",
+            "study-day",
+            "leeches-and-siblings",
+            "filtered-decks"
+          ],
+          "overflowPx": 0
+        },
+        {
+          "route": "/yardim/hizli-baslangic/",
+          "matched": [
+            {
+              "id": "START-QUICK-START-TR-01",
+              "textSha256": "3d93ce7d9eff622ec321e305744685ebb4ced557deefa21a75362b68b1b65395"
+            },
+            {
+              "id": "START-QUICK-START-TR-02",
+              "textSha256": "022ed681615c11291d2852982fb76dd9031de964398cbaf672a4a3f7019ff75c"
+            },
+            {
+              "id": "START-QUICK-START-TR-03",
+              "textSha256": "0ae23e3e0d1dc0656a7fdaf93b6faf389fb789d8d2f0dc04791c136619f8313e"
+            },
+            {
+              "id": "START-QUICK-START-TR-04",
+              "textSha256": "78d9410509b2d788b2d187b6430d3fdcf6094ac52a9d8a5f4756db5c9f3712d2"
+            },
+            {
+              "id": "START-QUICK-START-TR-05",
+              "textSha256": "4e8b6ffbd5557ac7732fd2268f9294998c8282bf074a84582253d449f43680d6"
+            },
+            {
+              "id": "START-QUICK-START-TR-06",
+              "textSha256": "bf02aeea15ccf38085fd8c5976d65301c77336a33d8d052cde59ca98726dbe62"
+            },
+            {
+              "id": "START-QUICK-START-TR-07",
+              "textSha256": "24e5fd2b0388ddbbe420d544d4a12f8b618af46f1029ffd4135326fa5a82818a"
+            },
+            {
+              "id": "START-QUICK-START-TR-08",
+              "textSha256": "669e65013e9be5627d11c92c046ce5d62bb253d6061f1033296a37402f294cbf"
+            },
+            {
+              "id": "START-QUICK-START-TR-09",
+              "textSha256": "22beee5e998bb89b9c863d9a6554ce8e21eed8d8bfdceb98add39fc182f2172f"
+            },
+            {
+              "id": "START-QUICK-START-TR-10",
+              "textSha256": "64b268635f6e2680378c2250ebc0a0e052b8b0c65f86c4fda77cabffee5634fe"
+            },
+            {
+              "id": "START-QUICK-START-TR-11",
+              "textSha256": "0f1009412df2e236af493a5ec3c761ebb8eeddd64406f85570a4091ed89364c7"
+            },
+            {
+              "id": "START-QUICK-START-TR-12",
+              "textSha256": "b2cc125aa15000406a0649b2096b3945464ccdef0cb661caf2d567a2eb356f8f"
+            },
+            {
+              "id": "START-QUICK-START-TR-13",
+              "textSha256": "4aff34cc1e4b56e4ba3972e619ca8a9e9ef60a047c0335bc9ab7ea8789a93744"
+            },
+            {
+              "id": "START-QUICK-START-TR-14",
+              "textSha256": "544b0e67e4dbad5b3401c79c0689caa603342379de776336fae8f97360610829"
+            },
+            {
+              "id": "START-QUICK-START-TR-15",
+              "textSha256": "b39b25db55d565a63215c6b06fc874de0bf88137e41fd91b058d31197fe35f19"
+            },
+            {
+              "id": "START-QUICK-START-TR-16",
+              "textSha256": "8b7b415a94b6fbfa23da3d82a8348182316abd5667f795707d7a84492e2f8f4c"
+            },
+            {
+              "id": "START-QUICK-START-TR-17",
+              "textSha256": "14227d673cfe3ac05bd9e23e93523f6474317d511a1b2837a56ecb4b4ea7db66"
+            },
+            {
+              "id": "START-QUICK-START-TR-18",
+              "textSha256": "c388e27096f56d1fe28ad5c6a7926bcf58782bebda59770111353f409818f2b9"
+            },
+            {
+              "id": "START-QUICK-START-TR-19",
+              "textSha256": "3acf657d22343dea685b2ddd68b2afd3b24b337de2f4bda14efde0aeaff61d04"
+            },
+            {
+              "id": "START-QUICK-START-TR-20",
+              "textSha256": "01099b445ab4c03ad69bb7455d9f5659cf8712b9c7fbe2d651ce4dc8401ab9f9"
+            },
+            {
+              "id": "START-QUICK-START-TR-21",
+              "textSha256": "1ef7d6f07e002eeb55a98aa094ec009f7487aedaa3734d0a09015b0992beef9e"
+            },
+            {
+              "id": "START-QUICK-START-TR-22",
+              "textSha256": "85dfdfd6fdc310aee491a26af7f384e9854ba17500839ff460bc625fa7acd030"
+            },
+            {
+              "id": "START-QUICK-START-TR-23",
+              "textSha256": "eae4e14ebc27bca586ac49807da8cef4e0ee435fd66faab14edcfc805a7858fc"
+            },
+            {
+              "id": "START-QUICK-START-TR-24",
+              "textSha256": "20f7e0b59abf1df103fcf58c271174a01fe467a7473cbb30113ac1c53228f4d5"
+            },
+            {
+              "id": "START-QUICK-START-TR-25",
+              "textSha256": "2bfdeb97ea3896c7893e39ee4d66925b2e63fa596d6e2bfaadec4f4b75fc3918"
+            },
+            {
+              "id": "START-QUICK-START-TR-26",
+              "textSha256": "399c81c91a568de6db5670c826b915fbb278cef759f75a72943eef864edf9cf0"
+            },
+            {
+              "id": "START-QUICK-START-TR-27",
+              "textSha256": "9a90ef34e7d7001d70fd88b3c4564532e6d36b3a2f37991922020d158dffb569"
+            },
+            {
+              "id": "START-QUICK-START-TR-28",
+              "textSha256": "b9a4287fd948842f69dd4e37bec317eb32215f6954df2dc01fd1eabbc986d271"
+            },
+            {
+              "id": "START-QUICK-START-TR-29",
+              "textSha256": "c1408887f50ce48fd73c6d9d8e845d0a7e268ce7e22a96ab8c0098109e65ff64"
+            },
+            {
+              "id": "START-QUICK-START-TR-30",
+              "textSha256": "5d670cf87fcfe0f765ba6c7fa5334e8ca802b9a7cfee3ad94748e2703fca0af1"
+            },
+            {
+              "id": "START-QUICK-START-TR-31",
+              "textSha256": "de594f679ea12614ef12b210c10ae4858f98c43576f46be0d0f26e4979cc501b"
+            },
+            {
+              "id": "START-QUICK-START-TR-32",
+              "textSha256": "11b578dc09a879a16de04cc348cf1cb53d1655546d827ae85515ff120c8eba66"
+            },
+            {
+              "id": "START-QUICK-START-TR-33",
+              "textSha256": "e34d04f6b9337bcf95ff76f1e6d7cc7ebb571e62b9da54d0d26562e9a3a76c42"
+            },
+            {
+              "id": "START-QUICK-START-TR-34",
+              "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+            },
+            {
+              "id": "START-QUICK-START-TR-35",
+              "textSha256": "6086dcd2c9a8b1898a29b91fd4f1617c2c78ab66c551b77f11d754432b1fb8a8"
+            },
+            {
+              "id": "START-QUICK-START-TR-36",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "START-QUICK-START-TR-37",
+              "textSha256": "1232c60071d5ab00cf3da83cab823f25001f71b95aff1882c6b1bd786e6fb6c6"
+            }
+          ],
+          "localLinks": [
+            "/yardim/tus-kartlari/",
+            "/yardim/kart-ekleme/",
+            "/yardim/anki-ile-kullanma/#move-whole-collection",
+            "/yardim/temel-kavramlar/#answer-buttons",
+            "/yardim/calisma-ekrani/",
+            "/yardim/ayarlar/#notifications",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/yedekler/",
+            "/yardim/temel-kavramlar/",
+            "/yardim/desteler/",
+            "/yardim/sss/"
+          ],
+          "anchors": [
+            "first-screen",
+            "get-cards",
+            "install-tus-pack",
+            "create-own-cards",
+            "bring-anki-decks",
+            "first-study",
+            "daily-habit",
+            "protect-your-data"
+          ],
+          "overflowPx": 0
+        }
+      ],
+      "glossaryScopePassed": true,
+      "pageErrors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "pages": [
+        {
+          "route": "/yardim/tusankim-nedir/",
+          "matched": [
+            {
+              "id": "START-WELCOME-TR-01",
+              "textSha256": "e5667f0853068731e5596e632a3d2f9098a1f9a60f9a7515faece610bc931bb1"
+            },
+            {
+              "id": "START-WELCOME-TR-02",
+              "textSha256": "6abf3c2c1025885db114b64d07f816402168a40684ce2da8109976de68fbdc10"
+            },
+            {
+              "id": "START-WELCOME-TR-03",
+              "textSha256": "6d0f726f309902ea301ecf54d3b96191de3708b70c58bec614620b4dcc4b8c94"
+            },
+            {
+              "id": "START-WELCOME-TR-04",
+              "textSha256": "8a536be85ec04244596b3c51b28efd01b2a2bd0e96daea23f9ea24724e0a1739"
+            },
+            {
+              "id": "START-WELCOME-TR-05",
+              "textSha256": "e831347cf3d88e73a273406b353cdfbf3567fbfb72547388dfba45d610b50394"
+            },
+            {
+              "id": "START-WELCOME-TR-06",
+              "textSha256": "094c23c64036f6d45023ee446e7d3c52c7c518cffc1bf1991da8d1a98c6101ad"
+            },
+            {
+              "id": "START-WELCOME-TR-07",
+              "textSha256": "b88da304166e96275e4a393f5ea92775093eb691bffa397eb2e7f07e8d323877"
+            },
+            {
+              "id": "START-WELCOME-TR-08",
+              "textSha256": "0d310ad2b95218e3216c14aad3d1c812415e008cfd0d036d2532ccb42e03e28d"
+            },
+            {
+              "id": "START-WELCOME-TR-09",
+              "textSha256": "542b5af7966798f60247301c2dee88d7950f1c0d63ab6aece800071c67f49d09"
+            },
+            {
+              "id": "START-WELCOME-TR-10",
+              "textSha256": "aa41ab9d84caf701d0abeb7b80c33365e4df02387e42be3d5072aab99195c734"
+            },
+            {
+              "id": "START-WELCOME-TR-11",
+              "textSha256": "48e493e38e31a4786ea627b94b6db26a0751a5add9e09b23fd12cb08f50ea0f4"
+            },
+            {
+              "id": "START-WELCOME-TR-12",
+              "textSha256": "b0dc20fefc5b2b784d624d267964fd38bcc10e7a2d0b206f130a99ac278b3c56"
+            },
+            {
+              "id": "START-WELCOME-TR-13",
+              "textSha256": "09838e32bddea6c3ab7cb28ad43afa7c276016462ec3062224456592560bf636"
+            },
+            {
+              "id": "START-WELCOME-TR-14",
+              "textSha256": "244b4c3965d79f5c92970ec632b88cd2bd4f5f4a84e7d657a3e17c54da1e91ec"
+            },
+            {
+              "id": "START-WELCOME-TR-15",
+              "textSha256": "92f3c2195a86cda7c5658406431435bc384e978dcf90962cced881edb184a228"
+            },
+            {
+              "id": "START-WELCOME-TR-16",
+              "textSha256": "dcd1ed4dc801fd3cb87946f79544c6a898ee95722934d45956cbdd6235bf7af6"
+            },
+            {
+              "id": "START-WELCOME-TR-17",
+              "textSha256": "7b75ae6462c7ca10e02fdeb89b7078f85a01762dfd68dfe74e6c56ac81b68dcb"
+            },
+            {
+              "id": "START-WELCOME-TR-18",
+              "textSha256": "a4deb94189ac38e5153d8305a1a5f67d3a6dece87a92ac856b0ce8e8c0e1a8fd"
+            },
+            {
+              "id": "START-WELCOME-TR-19",
+              "textSha256": "0cffbb6b21211ee9525f140159c404ce44e847dc2ebb4907ef498ebcbd30fec6"
+            },
+            {
+              "id": "START-WELCOME-TR-20",
+              "textSha256": "12cfedb55ff002a704b478c7f4156e3d29449305a0d4832ec5f869bc5f20bb56"
+            },
+            {
+              "id": "START-WELCOME-TR-21",
+              "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+            },
+            {
+              "id": "START-WELCOME-TR-22",
+              "textSha256": "7afaa68447cd865e0110737aeef79a08134b4ce7d2856639a7bb9c67bc098d61"
+            },
+            {
+              "id": "START-WELCOME-TR-23",
+              "textSha256": "cb92b69c42f0a0ddae195fe14e5d77a98ec165ee646f63cbfe667cfe272d2f24"
+            },
+            {
+              "id": "START-WELCOME-TR-24",
+              "textSha256": "164a648d3b6be1908a2f36f9d7d7447efbee241cb63c68338a4e1f80a6783990"
+            }
+          ],
+          "localLinks": [
+            "/yardim/calisma-ekrani/",
+            "/yardim/kart-ekleme/",
+            "/yardim/desteler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/kartlarim-ve-arama/",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/ice-disa-aktarma/",
+            "/yardim/anki-ile-kullanma/",
+            "/yardim/yedekler/#share-backup",
+            "/yardim/tus-kartlari/",
+            "/yardim/temel-kavramlar/",
+            "/yardim/hizli-baslangic/",
+            "/yardim/sss/",
+            "/yardim/sozluk/"
+          ],
+          "anchors": [
+            "what-you-can-do",
+            "your-data",
+            "tus-card-pack",
+            "important",
+            "using-this-guide"
+          ],
+          "overflowPx": 0
+        },
+        {
+          "route": "/yardim/temel-kavramlar/",
+          "matched": [
+            {
+              "id": "START-CONCEPTS-TR-01",
+              "textSha256": "29236847f6145287319b15b045eb0831044a24af1b07527336125cd0b89a3a10"
+            },
+            {
+              "id": "START-CONCEPTS-TR-02",
+              "textSha256": "ca7a484a08e2ca5df1a53905959440e553b4c3e38008ad44779992c7394d49aa"
+            },
+            {
+              "id": "START-CONCEPTS-TR-03",
+              "textSha256": "9b0b71d6e83a508c58ee30ed6afc1af8c9e6e6afe855c8d68574a8a69fefcdd2"
+            },
+            {
+              "id": "START-CONCEPTS-TR-04",
+              "textSha256": "11c2c3d2fa4b2dadda0eb16a72e76b7ab44af2ed9ed65d97e4f8632816a9ccbe"
+            },
+            {
+              "id": "START-CONCEPTS-TR-05",
+              "textSha256": "636242366b1b1d06cb78869a44010fb3296fa6435cbbdc361a0334e6fb16c6aa"
+            },
+            {
+              "id": "START-CONCEPTS-TR-06",
+              "textSha256": "b0720acd2c5097b10000962d5d608c823fcf643f4b2262a5c1ba71bcc0650fca"
+            },
+            {
+              "id": "START-CONCEPTS-TR-07",
+              "textSha256": "7e46d0cbff6b3462f7d33529a8c2f652f3795ec67d03a642a7f5c327a118e5cb"
+            },
+            {
+              "id": "START-CONCEPTS-TR-08",
+              "textSha256": "fb738c84ef6a6d761898f108a462312a9fd60fa11b4bea5bf2aed1f84cac3fe0"
+            },
+            {
+              "id": "START-CONCEPTS-TR-09",
+              "textSha256": "07735a58115931e6d9957eec8a2a6bdd1d080f2aa47073c1c0a757c9ad6591fe"
+            },
+            {
+              "id": "START-CONCEPTS-TR-10",
+              "textSha256": "37b9492428b71890124fca442eb818d07dcfd807621b85042d6f44b25ba82958"
+            },
+            {
+              "id": "START-CONCEPTS-TR-11",
+              "textSha256": "3e76af86ac75cf45e11791cc2245956129823893fa39f69266c911db976db2db"
+            },
+            {
+              "id": "START-CONCEPTS-TR-12",
+              "textSha256": "e913a9943ef695adb18e64f096aaf5802eac4c09967699d04ba1014434619a93"
+            },
+            {
+              "id": "START-CONCEPTS-TR-13",
+              "textSha256": "93d6454a5a7dc87cfe621891300fbccb4568581bb860af692873a0a60c356f97"
+            },
+            {
+              "id": "START-CONCEPTS-TR-14",
+              "textSha256": "fc538c3cd4fb0b0a2475bc19cfdba5f412d7fab8ab5bb17684eb1bfa725f386c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-15",
+              "textSha256": "144dd00964e39225280fdeba520e85efa0979163ecd5e60427dc4d4b519df032"
+            },
+            {
+              "id": "START-CONCEPTS-TR-16",
+              "textSha256": "00d386b17735abbeeed4716d062454eeb2defe42cf9eb207e0ae19f788195d1c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-17",
+              "textSha256": "ea43d8ff77644b43eefae64fed416a06c3276b38a53608d91ab3f53a5fd02584"
+            },
+            {
+              "id": "START-CONCEPTS-TR-18",
+              "textSha256": "fc966583fc035d30400e42332c9924923b298029fb287612f7d4754f0ea4215c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-19",
+              "textSha256": "0683bd6bf586c6d7268b5185737a43a2aa0ebd1f8b8c846af97e9a1f798c64b5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-20",
+              "textSha256": "347e1d45746d3c529ab5adcb87e01a11946e79a39450687cddac49811993a6cd"
+            },
+            {
+              "id": "START-CONCEPTS-TR-21",
+              "textSha256": "ba8fbd519240b41a007a2d52d017b2edf0d9c023f167db8bcff6d4db1b9977b8"
+            },
+            {
+              "id": "START-CONCEPTS-TR-22",
+              "textSha256": "ac5081d00fac15212df3ba5f5e4a4b5b8813fd0223031ae8da46bfce833eee2a"
+            },
+            {
+              "id": "START-CONCEPTS-TR-23",
+              "textSha256": "0efbca6bb1d03dac491c13ffa24c062f3d214ed2e82860ca20c75aac0b648a61"
+            },
+            {
+              "id": "START-CONCEPTS-TR-24",
+              "textSha256": "af695bb4a1244d4cffcebfeacee7fe8be54653b8df083c0278e7b5de50c0d1e0"
+            },
+            {
+              "id": "START-CONCEPTS-TR-25",
+              "textSha256": "881778aaac7b28ccc756fa04490ed45ed314b4af822c62b926a12c57c34d1094"
+            },
+            {
+              "id": "START-CONCEPTS-TR-26",
+              "textSha256": "7438de8371425979a849fe3b25c8771647392bfe52357139ff873550353e1889"
+            },
+            {
+              "id": "START-CONCEPTS-TR-27",
+              "textSha256": "997201491dbe815ec8a64af6fda0bdcc07bb74da5b6d811f8ec9f1d3f5fe9b0b"
+            },
+            {
+              "id": "START-CONCEPTS-TR-28",
+              "textSha256": "0406090c3de028f9fce226ea5ea84ad0eb9c457eefe49e93313129a3ef67451f"
+            },
+            {
+              "id": "START-CONCEPTS-TR-29",
+              "textSha256": "c886e8d40078b9157e67ff4a1d4d2264a3cfb78359447360be9214e1c0ddf15b"
+            },
+            {
+              "id": "START-CONCEPTS-TR-30",
+              "textSha256": "83eaa37145dfafe4c13aaeb4467cc32ba884e9f5a7d5c680a797e5840f79c267"
+            },
+            {
+              "id": "START-CONCEPTS-TR-31",
+              "textSha256": "a8f900d19e824130e75da3ad4696be34042d1ecb48a2481dcd5c5f064c3846e3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-32",
+              "textSha256": "52d8aa4545056091d71c077b32f2f16b4f1f0ad50f0010ed57e8b0030b15062f"
+            },
+            {
+              "id": "START-CONCEPTS-TR-33",
+              "textSha256": "55f04b93a217dcd11495d699d5557abdffcb2ff3b02fc96f3097ff7ea2b56c53"
+            },
+            {
+              "id": "START-CONCEPTS-TR-34",
+              "textSha256": "86775565515ca2635a19753b769cbf4b8fedebad04bd8236ef766ab2d3addce5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-35",
+              "textSha256": "4a33734e41420879d02d0675b0d7ec3425ff0eeaf5d3cddb111a45ece4de42d3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-36",
+              "textSha256": "1376e7ac15e1a2208f03fa0c7ab6229639c2d3bf14459bcae46ed1e0665e2565"
+            },
+            {
+              "id": "START-CONCEPTS-TR-37",
+              "textSha256": "c41801637ff84b81047f060e4aebc7eb2be89c39d171b9e8c39a610c23e9dc85"
+            },
+            {
+              "id": "START-CONCEPTS-TR-38",
+              "textSha256": "29e9a2343eb3cecec300c48cda658451cc533bb36de9551bea0f0b8b8e5eb3e3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-39",
+              "textSha256": "d89e82cda917f87cc8fa2ac80f3409f8ed547b588b0d858efd9d206c9943261c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-40",
+              "textSha256": "7588fd8a4d62efb7bd2e0c031e055b1cbaee79d1e8e6dfbe993ce2c88d661f4c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-41",
+              "textSha256": "d87356a07c9cce40af6ee3a1bff3b3d2bb42d833d819b05a52745c3910f2aad5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-42",
+              "textSha256": "3fa76e587eead3cf8c69045c1c97b8297b69070d34b07265e25cd7b611ee383a"
+            },
+            {
+              "id": "START-CONCEPTS-TR-43",
+              "textSha256": "8dde96a85f3aa8adf770380a61b170e2798cf71aaac209c89075072caefab723"
+            },
+            {
+              "id": "START-CONCEPTS-TR-44",
+              "textSha256": "ecbfee8218116f63ddba204bb8c6acc3ea859ad0bdc8f0b6d70d904d85d5ff79"
+            },
+            {
+              "id": "START-CONCEPTS-TR-45",
+              "textSha256": "d4962c05110f7d614e416b8175d2712e4bac20c4ac50ab0a85454a0176fbe4fc"
+            },
+            {
+              "id": "START-CONCEPTS-TR-46",
+              "textSha256": "a228a1a06beb51a65166f42a79e6b47de5bf6b78cd93bca6c932e1bebaa1de7e"
+            },
+            {
+              "id": "START-CONCEPTS-TR-47",
+              "textSha256": "e5b5c5ac458a42249b2c5bd94f88ee71dcbac0fa34f9a8ff9e4e83221fd4a966"
+            },
+            {
+              "id": "START-CONCEPTS-TR-48",
+              "textSha256": "8360d2aac4e3030e2d2f2d11ab343489eba608d283cd19dadad843899b706de7"
+            },
+            {
+              "id": "START-CONCEPTS-TR-49",
+              "textSha256": "1d8ba85263dddd54a6f48fd529ef1751f912f8b112f6ff924d978c6d357bf4ce"
+            },
+            {
+              "id": "START-CONCEPTS-TR-50",
+              "textSha256": "7afaa68447cd865e0110737aeef79a08134b4ce7d2856639a7bb9c67bc098d61"
+            },
+            {
+              "id": "START-CONCEPTS-TR-51",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-52",
+              "textSha256": "164a648d3b6be1908a2f36f9d7d7447efbee241cb63c68338a4e1f80a6783990"
+            }
+          ],
+          "localLinks": [
+            "/yardim/not-turleri/",
+            "/yardim/desteler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/fsrs/",
+            "/yardim/deste-secenekleri/#presets",
+            "/yardim/deste-secenekleri/#lapses",
+            "/yardim/filtrelenmis-deste/",
+            "/yardim/deste-secenekleri/#daily-limits",
+            "/yardim/hizli-baslangic/",
+            "/yardim/calisma-ekrani/",
+            "/yardim/sozluk/"
+          ],
+          "anchors": [
+            "spaced-repetition",
+            "notes-and-cards",
+            "note-types",
+            "decks",
+            "collection",
+            "tags-flags-marks",
+            "card-states",
+            "answer-buttons",
+            "scheduler",
+            "presets",
+            "study-day",
+            "leeches-and-siblings",
+            "filtered-decks"
+          ],
+          "overflowPx": 0
+        },
+        {
+          "route": "/yardim/hizli-baslangic/",
+          "matched": [
+            {
+              "id": "START-QUICK-START-TR-01",
+              "textSha256": "3d93ce7d9eff622ec321e305744685ebb4ced557deefa21a75362b68b1b65395"
+            },
+            {
+              "id": "START-QUICK-START-TR-02",
+              "textSha256": "022ed681615c11291d2852982fb76dd9031de964398cbaf672a4a3f7019ff75c"
+            },
+            {
+              "id": "START-QUICK-START-TR-03",
+              "textSha256": "0ae23e3e0d1dc0656a7fdaf93b6faf389fb789d8d2f0dc04791c136619f8313e"
+            },
+            {
+              "id": "START-QUICK-START-TR-04",
+              "textSha256": "78d9410509b2d788b2d187b6430d3fdcf6094ac52a9d8a5f4756db5c9f3712d2"
+            },
+            {
+              "id": "START-QUICK-START-TR-05",
+              "textSha256": "4e8b6ffbd5557ac7732fd2268f9294998c8282bf074a84582253d449f43680d6"
+            },
+            {
+              "id": "START-QUICK-START-TR-06",
+              "textSha256": "bf02aeea15ccf38085fd8c5976d65301c77336a33d8d052cde59ca98726dbe62"
+            },
+            {
+              "id": "START-QUICK-START-TR-07",
+              "textSha256": "24e5fd2b0388ddbbe420d544d4a12f8b618af46f1029ffd4135326fa5a82818a"
+            },
+            {
+              "id": "START-QUICK-START-TR-08",
+              "textSha256": "669e65013e9be5627d11c92c046ce5d62bb253d6061f1033296a37402f294cbf"
+            },
+            {
+              "id": "START-QUICK-START-TR-09",
+              "textSha256": "22beee5e998bb89b9c863d9a6554ce8e21eed8d8bfdceb98add39fc182f2172f"
+            },
+            {
+              "id": "START-QUICK-START-TR-10",
+              "textSha256": "64b268635f6e2680378c2250ebc0a0e052b8b0c65f86c4fda77cabffee5634fe"
+            },
+            {
+              "id": "START-QUICK-START-TR-11",
+              "textSha256": "0f1009412df2e236af493a5ec3c761ebb8eeddd64406f85570a4091ed89364c7"
+            },
+            {
+              "id": "START-QUICK-START-TR-12",
+              "textSha256": "b2cc125aa15000406a0649b2096b3945464ccdef0cb661caf2d567a2eb356f8f"
+            },
+            {
+              "id": "START-QUICK-START-TR-13",
+              "textSha256": "4aff34cc1e4b56e4ba3972e619ca8a9e9ef60a047c0335bc9ab7ea8789a93744"
+            },
+            {
+              "id": "START-QUICK-START-TR-14",
+              "textSha256": "544b0e67e4dbad5b3401c79c0689caa603342379de776336fae8f97360610829"
+            },
+            {
+              "id": "START-QUICK-START-TR-15",
+              "textSha256": "b39b25db55d565a63215c6b06fc874de0bf88137e41fd91b058d31197fe35f19"
+            },
+            {
+              "id": "START-QUICK-START-TR-16",
+              "textSha256": "8b7b415a94b6fbfa23da3d82a8348182316abd5667f795707d7a84492e2f8f4c"
+            },
+            {
+              "id": "START-QUICK-START-TR-17",
+              "textSha256": "14227d673cfe3ac05bd9e23e93523f6474317d511a1b2837a56ecb4b4ea7db66"
+            },
+            {
+              "id": "START-QUICK-START-TR-18",
+              "textSha256": "c388e27096f56d1fe28ad5c6a7926bcf58782bebda59770111353f409818f2b9"
+            },
+            {
+              "id": "START-QUICK-START-TR-19",
+              "textSha256": "3acf657d22343dea685b2ddd68b2afd3b24b337de2f4bda14efde0aeaff61d04"
+            },
+            {
+              "id": "START-QUICK-START-TR-20",
+              "textSha256": "01099b445ab4c03ad69bb7455d9f5659cf8712b9c7fbe2d651ce4dc8401ab9f9"
+            },
+            {
+              "id": "START-QUICK-START-TR-21",
+              "textSha256": "1ef7d6f07e002eeb55a98aa094ec009f7487aedaa3734d0a09015b0992beef9e"
+            },
+            {
+              "id": "START-QUICK-START-TR-22",
+              "textSha256": "85dfdfd6fdc310aee491a26af7f384e9854ba17500839ff460bc625fa7acd030"
+            },
+            {
+              "id": "START-QUICK-START-TR-23",
+              "textSha256": "eae4e14ebc27bca586ac49807da8cef4e0ee435fd66faab14edcfc805a7858fc"
+            },
+            {
+              "id": "START-QUICK-START-TR-24",
+              "textSha256": "20f7e0b59abf1df103fcf58c271174a01fe467a7473cbb30113ac1c53228f4d5"
+            },
+            {
+              "id": "START-QUICK-START-TR-25",
+              "textSha256": "2bfdeb97ea3896c7893e39ee4d66925b2e63fa596d6e2bfaadec4f4b75fc3918"
+            },
+            {
+              "id": "START-QUICK-START-TR-26",
+              "textSha256": "399c81c91a568de6db5670c826b915fbb278cef759f75a72943eef864edf9cf0"
+            },
+            {
+              "id": "START-QUICK-START-TR-27",
+              "textSha256": "9a90ef34e7d7001d70fd88b3c4564532e6d36b3a2f37991922020d158dffb569"
+            },
+            {
+              "id": "START-QUICK-START-TR-28",
+              "textSha256": "b9a4287fd948842f69dd4e37bec317eb32215f6954df2dc01fd1eabbc986d271"
+            },
+            {
+              "id": "START-QUICK-START-TR-29",
+              "textSha256": "c1408887f50ce48fd73c6d9d8e845d0a7e268ce7e22a96ab8c0098109e65ff64"
+            },
+            {
+              "id": "START-QUICK-START-TR-30",
+              "textSha256": "5d670cf87fcfe0f765ba6c7fa5334e8ca802b9a7cfee3ad94748e2703fca0af1"
+            },
+            {
+              "id": "START-QUICK-START-TR-31",
+              "textSha256": "de594f679ea12614ef12b210c10ae4858f98c43576f46be0d0f26e4979cc501b"
+            },
+            {
+              "id": "START-QUICK-START-TR-32",
+              "textSha256": "11b578dc09a879a16de04cc348cf1cb53d1655546d827ae85515ff120c8eba66"
+            },
+            {
+              "id": "START-QUICK-START-TR-33",
+              "textSha256": "e34d04f6b9337bcf95ff76f1e6d7cc7ebb571e62b9da54d0d26562e9a3a76c42"
+            },
+            {
+              "id": "START-QUICK-START-TR-34",
+              "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+            },
+            {
+              "id": "START-QUICK-START-TR-35",
+              "textSha256": "6086dcd2c9a8b1898a29b91fd4f1617c2c78ab66c551b77f11d754432b1fb8a8"
+            },
+            {
+              "id": "START-QUICK-START-TR-36",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "START-QUICK-START-TR-37",
+              "textSha256": "1232c60071d5ab00cf3da83cab823f25001f71b95aff1882c6b1bd786e6fb6c6"
+            }
+          ],
+          "localLinks": [
+            "/yardim/tus-kartlari/",
+            "/yardim/kart-ekleme/",
+            "/yardim/anki-ile-kullanma/#move-whole-collection",
+            "/yardim/temel-kavramlar/#answer-buttons",
+            "/yardim/calisma-ekrani/",
+            "/yardim/ayarlar/#notifications",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/yedekler/",
+            "/yardim/temel-kavramlar/",
+            "/yardim/desteler/",
+            "/yardim/sss/"
+          ],
+          "anchors": [
+            "first-screen",
+            "get-cards",
+            "install-tus-pack",
+            "create-own-cards",
+            "bring-anki-decks",
+            "first-study",
+            "daily-habit",
+            "protect-your-data"
+          ],
+          "overflowPx": 0
+        }
+      ],
+      "glossaryScopePassed": true,
+      "pageErrors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "pages": [
+        {
+          "route": "/yardim/tusankim-nedir/",
+          "matched": [
+            {
+              "id": "START-WELCOME-TR-01",
+              "textSha256": "e5667f0853068731e5596e632a3d2f9098a1f9a60f9a7515faece610bc931bb1"
+            },
+            {
+              "id": "START-WELCOME-TR-02",
+              "textSha256": "6abf3c2c1025885db114b64d07f816402168a40684ce2da8109976de68fbdc10"
+            },
+            {
+              "id": "START-WELCOME-TR-03",
+              "textSha256": "6d0f726f309902ea301ecf54d3b96191de3708b70c58bec614620b4dcc4b8c94"
+            },
+            {
+              "id": "START-WELCOME-TR-04",
+              "textSha256": "8a536be85ec04244596b3c51b28efd01b2a2bd0e96daea23f9ea24724e0a1739"
+            },
+            {
+              "id": "START-WELCOME-TR-05",
+              "textSha256": "e831347cf3d88e73a273406b353cdfbf3567fbfb72547388dfba45d610b50394"
+            },
+            {
+              "id": "START-WELCOME-TR-06",
+              "textSha256": "094c23c64036f6d45023ee446e7d3c52c7c518cffc1bf1991da8d1a98c6101ad"
+            },
+            {
+              "id": "START-WELCOME-TR-07",
+              "textSha256": "b88da304166e96275e4a393f5ea92775093eb691bffa397eb2e7f07e8d323877"
+            },
+            {
+              "id": "START-WELCOME-TR-08",
+              "textSha256": "0d310ad2b95218e3216c14aad3d1c812415e008cfd0d036d2532ccb42e03e28d"
+            },
+            {
+              "id": "START-WELCOME-TR-09",
+              "textSha256": "542b5af7966798f60247301c2dee88d7950f1c0d63ab6aece800071c67f49d09"
+            },
+            {
+              "id": "START-WELCOME-TR-10",
+              "textSha256": "aa41ab9d84caf701d0abeb7b80c33365e4df02387e42be3d5072aab99195c734"
+            },
+            {
+              "id": "START-WELCOME-TR-11",
+              "textSha256": "48e493e38e31a4786ea627b94b6db26a0751a5add9e09b23fd12cb08f50ea0f4"
+            },
+            {
+              "id": "START-WELCOME-TR-12",
+              "textSha256": "b0dc20fefc5b2b784d624d267964fd38bcc10e7a2d0b206f130a99ac278b3c56"
+            },
+            {
+              "id": "START-WELCOME-TR-13",
+              "textSha256": "09838e32bddea6c3ab7cb28ad43afa7c276016462ec3062224456592560bf636"
+            },
+            {
+              "id": "START-WELCOME-TR-14",
+              "textSha256": "244b4c3965d79f5c92970ec632b88cd2bd4f5f4a84e7d657a3e17c54da1e91ec"
+            },
+            {
+              "id": "START-WELCOME-TR-15",
+              "textSha256": "92f3c2195a86cda7c5658406431435bc384e978dcf90962cced881edb184a228"
+            },
+            {
+              "id": "START-WELCOME-TR-16",
+              "textSha256": "dcd1ed4dc801fd3cb87946f79544c6a898ee95722934d45956cbdd6235bf7af6"
+            },
+            {
+              "id": "START-WELCOME-TR-17",
+              "textSha256": "7b75ae6462c7ca10e02fdeb89b7078f85a01762dfd68dfe74e6c56ac81b68dcb"
+            },
+            {
+              "id": "START-WELCOME-TR-18",
+              "textSha256": "a4deb94189ac38e5153d8305a1a5f67d3a6dece87a92ac856b0ce8e8c0e1a8fd"
+            },
+            {
+              "id": "START-WELCOME-TR-19",
+              "textSha256": "0cffbb6b21211ee9525f140159c404ce44e847dc2ebb4907ef498ebcbd30fec6"
+            },
+            {
+              "id": "START-WELCOME-TR-20",
+              "textSha256": "12cfedb55ff002a704b478c7f4156e3d29449305a0d4832ec5f869bc5f20bb56"
+            },
+            {
+              "id": "START-WELCOME-TR-21",
+              "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+            },
+            {
+              "id": "START-WELCOME-TR-22",
+              "textSha256": "7afaa68447cd865e0110737aeef79a08134b4ce7d2856639a7bb9c67bc098d61"
+            },
+            {
+              "id": "START-WELCOME-TR-23",
+              "textSha256": "cb92b69c42f0a0ddae195fe14e5d77a98ec165ee646f63cbfe667cfe272d2f24"
+            },
+            {
+              "id": "START-WELCOME-TR-24",
+              "textSha256": "164a648d3b6be1908a2f36f9d7d7447efbee241cb63c68338a4e1f80a6783990"
+            }
+          ],
+          "localLinks": [
+            "/yardim/calisma-ekrani/",
+            "/yardim/kart-ekleme/",
+            "/yardim/desteler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/kartlarim-ve-arama/",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/ice-disa-aktarma/",
+            "/yardim/anki-ile-kullanma/",
+            "/yardim/yedekler/#share-backup",
+            "/yardim/tus-kartlari/",
+            "/yardim/temel-kavramlar/",
+            "/yardim/hizli-baslangic/",
+            "/yardim/sss/",
+            "/yardim/sozluk/"
+          ],
+          "anchors": [
+            "what-you-can-do",
+            "your-data",
+            "tus-card-pack",
+            "important",
+            "using-this-guide"
+          ],
+          "overflowPx": 0
+        },
+        {
+          "route": "/yardim/temel-kavramlar/",
+          "matched": [
+            {
+              "id": "START-CONCEPTS-TR-01",
+              "textSha256": "29236847f6145287319b15b045eb0831044a24af1b07527336125cd0b89a3a10"
+            },
+            {
+              "id": "START-CONCEPTS-TR-02",
+              "textSha256": "ca7a484a08e2ca5df1a53905959440e553b4c3e38008ad44779992c7394d49aa"
+            },
+            {
+              "id": "START-CONCEPTS-TR-03",
+              "textSha256": "9b0b71d6e83a508c58ee30ed6afc1af8c9e6e6afe855c8d68574a8a69fefcdd2"
+            },
+            {
+              "id": "START-CONCEPTS-TR-04",
+              "textSha256": "11c2c3d2fa4b2dadda0eb16a72e76b7ab44af2ed9ed65d97e4f8632816a9ccbe"
+            },
+            {
+              "id": "START-CONCEPTS-TR-05",
+              "textSha256": "636242366b1b1d06cb78869a44010fb3296fa6435cbbdc361a0334e6fb16c6aa"
+            },
+            {
+              "id": "START-CONCEPTS-TR-06",
+              "textSha256": "b0720acd2c5097b10000962d5d608c823fcf643f4b2262a5c1ba71bcc0650fca"
+            },
+            {
+              "id": "START-CONCEPTS-TR-07",
+              "textSha256": "7e46d0cbff6b3462f7d33529a8c2f652f3795ec67d03a642a7f5c327a118e5cb"
+            },
+            {
+              "id": "START-CONCEPTS-TR-08",
+              "textSha256": "fb738c84ef6a6d761898f108a462312a9fd60fa11b4bea5bf2aed1f84cac3fe0"
+            },
+            {
+              "id": "START-CONCEPTS-TR-09",
+              "textSha256": "07735a58115931e6d9957eec8a2a6bdd1d080f2aa47073c1c0a757c9ad6591fe"
+            },
+            {
+              "id": "START-CONCEPTS-TR-10",
+              "textSha256": "37b9492428b71890124fca442eb818d07dcfd807621b85042d6f44b25ba82958"
+            },
+            {
+              "id": "START-CONCEPTS-TR-11",
+              "textSha256": "3e76af86ac75cf45e11791cc2245956129823893fa39f69266c911db976db2db"
+            },
+            {
+              "id": "START-CONCEPTS-TR-12",
+              "textSha256": "e913a9943ef695adb18e64f096aaf5802eac4c09967699d04ba1014434619a93"
+            },
+            {
+              "id": "START-CONCEPTS-TR-13",
+              "textSha256": "93d6454a5a7dc87cfe621891300fbccb4568581bb860af692873a0a60c356f97"
+            },
+            {
+              "id": "START-CONCEPTS-TR-14",
+              "textSha256": "fc538c3cd4fb0b0a2475bc19cfdba5f412d7fab8ab5bb17684eb1bfa725f386c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-15",
+              "textSha256": "144dd00964e39225280fdeba520e85efa0979163ecd5e60427dc4d4b519df032"
+            },
+            {
+              "id": "START-CONCEPTS-TR-16",
+              "textSha256": "00d386b17735abbeeed4716d062454eeb2defe42cf9eb207e0ae19f788195d1c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-17",
+              "textSha256": "ea43d8ff77644b43eefae64fed416a06c3276b38a53608d91ab3f53a5fd02584"
+            },
+            {
+              "id": "START-CONCEPTS-TR-18",
+              "textSha256": "fc966583fc035d30400e42332c9924923b298029fb287612f7d4754f0ea4215c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-19",
+              "textSha256": "0683bd6bf586c6d7268b5185737a43a2aa0ebd1f8b8c846af97e9a1f798c64b5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-20",
+              "textSha256": "347e1d45746d3c529ab5adcb87e01a11946e79a39450687cddac49811993a6cd"
+            },
+            {
+              "id": "START-CONCEPTS-TR-21",
+              "textSha256": "ba8fbd519240b41a007a2d52d017b2edf0d9c023f167db8bcff6d4db1b9977b8"
+            },
+            {
+              "id": "START-CONCEPTS-TR-22",
+              "textSha256": "ac5081d00fac15212df3ba5f5e4a4b5b8813fd0223031ae8da46bfce833eee2a"
+            },
+            {
+              "id": "START-CONCEPTS-TR-23",
+              "textSha256": "0efbca6bb1d03dac491c13ffa24c062f3d214ed2e82860ca20c75aac0b648a61"
+            },
+            {
+              "id": "START-CONCEPTS-TR-24",
+              "textSha256": "af695bb4a1244d4cffcebfeacee7fe8be54653b8df083c0278e7b5de50c0d1e0"
+            },
+            {
+              "id": "START-CONCEPTS-TR-25",
+              "textSha256": "881778aaac7b28ccc756fa04490ed45ed314b4af822c62b926a12c57c34d1094"
+            },
+            {
+              "id": "START-CONCEPTS-TR-26",
+              "textSha256": "7438de8371425979a849fe3b25c8771647392bfe52357139ff873550353e1889"
+            },
+            {
+              "id": "START-CONCEPTS-TR-27",
+              "textSha256": "997201491dbe815ec8a64af6fda0bdcc07bb74da5b6d811f8ec9f1d3f5fe9b0b"
+            },
+            {
+              "id": "START-CONCEPTS-TR-28",
+              "textSha256": "0406090c3de028f9fce226ea5ea84ad0eb9c457eefe49e93313129a3ef67451f"
+            },
+            {
+              "id": "START-CONCEPTS-TR-29",
+              "textSha256": "c886e8d40078b9157e67ff4a1d4d2264a3cfb78359447360be9214e1c0ddf15b"
+            },
+            {
+              "id": "START-CONCEPTS-TR-30",
+              "textSha256": "83eaa37145dfafe4c13aaeb4467cc32ba884e9f5a7d5c680a797e5840f79c267"
+            },
+            {
+              "id": "START-CONCEPTS-TR-31",
+              "textSha256": "a8f900d19e824130e75da3ad4696be34042d1ecb48a2481dcd5c5f064c3846e3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-32",
+              "textSha256": "52d8aa4545056091d71c077b32f2f16b4f1f0ad50f0010ed57e8b0030b15062f"
+            },
+            {
+              "id": "START-CONCEPTS-TR-33",
+              "textSha256": "55f04b93a217dcd11495d699d5557abdffcb2ff3b02fc96f3097ff7ea2b56c53"
+            },
+            {
+              "id": "START-CONCEPTS-TR-34",
+              "textSha256": "86775565515ca2635a19753b769cbf4b8fedebad04bd8236ef766ab2d3addce5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-35",
+              "textSha256": "4a33734e41420879d02d0675b0d7ec3425ff0eeaf5d3cddb111a45ece4de42d3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-36",
+              "textSha256": "1376e7ac15e1a2208f03fa0c7ab6229639c2d3bf14459bcae46ed1e0665e2565"
+            },
+            {
+              "id": "START-CONCEPTS-TR-37",
+              "textSha256": "c41801637ff84b81047f060e4aebc7eb2be89c39d171b9e8c39a610c23e9dc85"
+            },
+            {
+              "id": "START-CONCEPTS-TR-38",
+              "textSha256": "29e9a2343eb3cecec300c48cda658451cc533bb36de9551bea0f0b8b8e5eb3e3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-39",
+              "textSha256": "d89e82cda917f87cc8fa2ac80f3409f8ed547b588b0d858efd9d206c9943261c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-40",
+              "textSha256": "7588fd8a4d62efb7bd2e0c031e055b1cbaee79d1e8e6dfbe993ce2c88d661f4c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-41",
+              "textSha256": "d87356a07c9cce40af6ee3a1bff3b3d2bb42d833d819b05a52745c3910f2aad5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-42",
+              "textSha256": "3fa76e587eead3cf8c69045c1c97b8297b69070d34b07265e25cd7b611ee383a"
+            },
+            {
+              "id": "START-CONCEPTS-TR-43",
+              "textSha256": "8dde96a85f3aa8adf770380a61b170e2798cf71aaac209c89075072caefab723"
+            },
+            {
+              "id": "START-CONCEPTS-TR-44",
+              "textSha256": "ecbfee8218116f63ddba204bb8c6acc3ea859ad0bdc8f0b6d70d904d85d5ff79"
+            },
+            {
+              "id": "START-CONCEPTS-TR-45",
+              "textSha256": "d4962c05110f7d614e416b8175d2712e4bac20c4ac50ab0a85454a0176fbe4fc"
+            },
+            {
+              "id": "START-CONCEPTS-TR-46",
+              "textSha256": "a228a1a06beb51a65166f42a79e6b47de5bf6b78cd93bca6c932e1bebaa1de7e"
+            },
+            {
+              "id": "START-CONCEPTS-TR-47",
+              "textSha256": "e5b5c5ac458a42249b2c5bd94f88ee71dcbac0fa34f9a8ff9e4e83221fd4a966"
+            },
+            {
+              "id": "START-CONCEPTS-TR-48",
+              "textSha256": "8360d2aac4e3030e2d2f2d11ab343489eba608d283cd19dadad843899b706de7"
+            },
+            {
+              "id": "START-CONCEPTS-TR-49",
+              "textSha256": "1d8ba85263dddd54a6f48fd529ef1751f912f8b112f6ff924d978c6d357bf4ce"
+            },
+            {
+              "id": "START-CONCEPTS-TR-50",
+              "textSha256": "7afaa68447cd865e0110737aeef79a08134b4ce7d2856639a7bb9c67bc098d61"
+            },
+            {
+              "id": "START-CONCEPTS-TR-51",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-52",
+              "textSha256": "164a648d3b6be1908a2f36f9d7d7447efbee241cb63c68338a4e1f80a6783990"
+            }
+          ],
+          "localLinks": [
+            "/yardim/not-turleri/",
+            "/yardim/desteler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/fsrs/",
+            "/yardim/deste-secenekleri/#presets",
+            "/yardim/deste-secenekleri/#lapses",
+            "/yardim/filtrelenmis-deste/",
+            "/yardim/deste-secenekleri/#daily-limits",
+            "/yardim/hizli-baslangic/",
+            "/yardim/calisma-ekrani/",
+            "/yardim/sozluk/"
+          ],
+          "anchors": [
+            "spaced-repetition",
+            "notes-and-cards",
+            "note-types",
+            "decks",
+            "collection",
+            "tags-flags-marks",
+            "card-states",
+            "answer-buttons",
+            "scheduler",
+            "presets",
+            "study-day",
+            "leeches-and-siblings",
+            "filtered-decks"
+          ],
+          "overflowPx": 0
+        },
+        {
+          "route": "/yardim/hizli-baslangic/",
+          "matched": [
+            {
+              "id": "START-QUICK-START-TR-01",
+              "textSha256": "3d93ce7d9eff622ec321e305744685ebb4ced557deefa21a75362b68b1b65395"
+            },
+            {
+              "id": "START-QUICK-START-TR-02",
+              "textSha256": "022ed681615c11291d2852982fb76dd9031de964398cbaf672a4a3f7019ff75c"
+            },
+            {
+              "id": "START-QUICK-START-TR-03",
+              "textSha256": "0ae23e3e0d1dc0656a7fdaf93b6faf389fb789d8d2f0dc04791c136619f8313e"
+            },
+            {
+              "id": "START-QUICK-START-TR-04",
+              "textSha256": "78d9410509b2d788b2d187b6430d3fdcf6094ac52a9d8a5f4756db5c9f3712d2"
+            },
+            {
+              "id": "START-QUICK-START-TR-05",
+              "textSha256": "4e8b6ffbd5557ac7732fd2268f9294998c8282bf074a84582253d449f43680d6"
+            },
+            {
+              "id": "START-QUICK-START-TR-06",
+              "textSha256": "bf02aeea15ccf38085fd8c5976d65301c77336a33d8d052cde59ca98726dbe62"
+            },
+            {
+              "id": "START-QUICK-START-TR-07",
+              "textSha256": "24e5fd2b0388ddbbe420d544d4a12f8b618af46f1029ffd4135326fa5a82818a"
+            },
+            {
+              "id": "START-QUICK-START-TR-08",
+              "textSha256": "669e65013e9be5627d11c92c046ce5d62bb253d6061f1033296a37402f294cbf"
+            },
+            {
+              "id": "START-QUICK-START-TR-09",
+              "textSha256": "22beee5e998bb89b9c863d9a6554ce8e21eed8d8bfdceb98add39fc182f2172f"
+            },
+            {
+              "id": "START-QUICK-START-TR-10",
+              "textSha256": "64b268635f6e2680378c2250ebc0a0e052b8b0c65f86c4fda77cabffee5634fe"
+            },
+            {
+              "id": "START-QUICK-START-TR-11",
+              "textSha256": "0f1009412df2e236af493a5ec3c761ebb8eeddd64406f85570a4091ed89364c7"
+            },
+            {
+              "id": "START-QUICK-START-TR-12",
+              "textSha256": "b2cc125aa15000406a0649b2096b3945464ccdef0cb661caf2d567a2eb356f8f"
+            },
+            {
+              "id": "START-QUICK-START-TR-13",
+              "textSha256": "4aff34cc1e4b56e4ba3972e619ca8a9e9ef60a047c0335bc9ab7ea8789a93744"
+            },
+            {
+              "id": "START-QUICK-START-TR-14",
+              "textSha256": "544b0e67e4dbad5b3401c79c0689caa603342379de776336fae8f97360610829"
+            },
+            {
+              "id": "START-QUICK-START-TR-15",
+              "textSha256": "b39b25db55d565a63215c6b06fc874de0bf88137e41fd91b058d31197fe35f19"
+            },
+            {
+              "id": "START-QUICK-START-TR-16",
+              "textSha256": "8b7b415a94b6fbfa23da3d82a8348182316abd5667f795707d7a84492e2f8f4c"
+            },
+            {
+              "id": "START-QUICK-START-TR-17",
+              "textSha256": "14227d673cfe3ac05bd9e23e93523f6474317d511a1b2837a56ecb4b4ea7db66"
+            },
+            {
+              "id": "START-QUICK-START-TR-18",
+              "textSha256": "c388e27096f56d1fe28ad5c6a7926bcf58782bebda59770111353f409818f2b9"
+            },
+            {
+              "id": "START-QUICK-START-TR-19",
+              "textSha256": "3acf657d22343dea685b2ddd68b2afd3b24b337de2f4bda14efde0aeaff61d04"
+            },
+            {
+              "id": "START-QUICK-START-TR-20",
+              "textSha256": "01099b445ab4c03ad69bb7455d9f5659cf8712b9c7fbe2d651ce4dc8401ab9f9"
+            },
+            {
+              "id": "START-QUICK-START-TR-21",
+              "textSha256": "1ef7d6f07e002eeb55a98aa094ec009f7487aedaa3734d0a09015b0992beef9e"
+            },
+            {
+              "id": "START-QUICK-START-TR-22",
+              "textSha256": "85dfdfd6fdc310aee491a26af7f384e9854ba17500839ff460bc625fa7acd030"
+            },
+            {
+              "id": "START-QUICK-START-TR-23",
+              "textSha256": "eae4e14ebc27bca586ac49807da8cef4e0ee435fd66faab14edcfc805a7858fc"
+            },
+            {
+              "id": "START-QUICK-START-TR-24",
+              "textSha256": "20f7e0b59abf1df103fcf58c271174a01fe467a7473cbb30113ac1c53228f4d5"
+            },
+            {
+              "id": "START-QUICK-START-TR-25",
+              "textSha256": "2bfdeb97ea3896c7893e39ee4d66925b2e63fa596d6e2bfaadec4f4b75fc3918"
+            },
+            {
+              "id": "START-QUICK-START-TR-26",
+              "textSha256": "399c81c91a568de6db5670c826b915fbb278cef759f75a72943eef864edf9cf0"
+            },
+            {
+              "id": "START-QUICK-START-TR-27",
+              "textSha256": "9a90ef34e7d7001d70fd88b3c4564532e6d36b3a2f37991922020d158dffb569"
+            },
+            {
+              "id": "START-QUICK-START-TR-28",
+              "textSha256": "b9a4287fd948842f69dd4e37bec317eb32215f6954df2dc01fd1eabbc986d271"
+            },
+            {
+              "id": "START-QUICK-START-TR-29",
+              "textSha256": "c1408887f50ce48fd73c6d9d8e845d0a7e268ce7e22a96ab8c0098109e65ff64"
+            },
+            {
+              "id": "START-QUICK-START-TR-30",
+              "textSha256": "5d670cf87fcfe0f765ba6c7fa5334e8ca802b9a7cfee3ad94748e2703fca0af1"
+            },
+            {
+              "id": "START-QUICK-START-TR-31",
+              "textSha256": "de594f679ea12614ef12b210c10ae4858f98c43576f46be0d0f26e4979cc501b"
+            },
+            {
+              "id": "START-QUICK-START-TR-32",
+              "textSha256": "11b578dc09a879a16de04cc348cf1cb53d1655546d827ae85515ff120c8eba66"
+            },
+            {
+              "id": "START-QUICK-START-TR-33",
+              "textSha256": "e34d04f6b9337bcf95ff76f1e6d7cc7ebb571e62b9da54d0d26562e9a3a76c42"
+            },
+            {
+              "id": "START-QUICK-START-TR-34",
+              "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+            },
+            {
+              "id": "START-QUICK-START-TR-35",
+              "textSha256": "6086dcd2c9a8b1898a29b91fd4f1617c2c78ab66c551b77f11d754432b1fb8a8"
+            },
+            {
+              "id": "START-QUICK-START-TR-36",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "START-QUICK-START-TR-37",
+              "textSha256": "1232c60071d5ab00cf3da83cab823f25001f71b95aff1882c6b1bd786e6fb6c6"
+            }
+          ],
+          "localLinks": [
+            "/yardim/tus-kartlari/",
+            "/yardim/kart-ekleme/",
+            "/yardim/anki-ile-kullanma/#move-whole-collection",
+            "/yardim/temel-kavramlar/#answer-buttons",
+            "/yardim/calisma-ekrani/",
+            "/yardim/ayarlar/#notifications",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/yedekler/",
+            "/yardim/temel-kavramlar/",
+            "/yardim/desteler/",
+            "/yardim/sss/"
+          ],
+          "anchors": [
+            "first-screen",
+            "get-cards",
+            "install-tus-pack",
+            "create-own-cards",
+            "bring-anki-decks",
+            "first-study",
+            "daily-habit",
+            "protect-your-data"
+          ],
+          "overflowPx": 0
+        }
+      ],
+      "glossaryScopePassed": true,
+      "pageErrors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "pages": [
+        {
+          "route": "/yardim/tusankim-nedir/",
+          "matched": [
+            {
+              "id": "START-WELCOME-TR-01",
+              "textSha256": "e5667f0853068731e5596e632a3d2f9098a1f9a60f9a7515faece610bc931bb1"
+            },
+            {
+              "id": "START-WELCOME-TR-02",
+              "textSha256": "6abf3c2c1025885db114b64d07f816402168a40684ce2da8109976de68fbdc10"
+            },
+            {
+              "id": "START-WELCOME-TR-03",
+              "textSha256": "6d0f726f309902ea301ecf54d3b96191de3708b70c58bec614620b4dcc4b8c94"
+            },
+            {
+              "id": "START-WELCOME-TR-04",
+              "textSha256": "8a536be85ec04244596b3c51b28efd01b2a2bd0e96daea23f9ea24724e0a1739"
+            },
+            {
+              "id": "START-WELCOME-TR-05",
+              "textSha256": "e831347cf3d88e73a273406b353cdfbf3567fbfb72547388dfba45d610b50394"
+            },
+            {
+              "id": "START-WELCOME-TR-06",
+              "textSha256": "094c23c64036f6d45023ee446e7d3c52c7c518cffc1bf1991da8d1a98c6101ad"
+            },
+            {
+              "id": "START-WELCOME-TR-07",
+              "textSha256": "b88da304166e96275e4a393f5ea92775093eb691bffa397eb2e7f07e8d323877"
+            },
+            {
+              "id": "START-WELCOME-TR-08",
+              "textSha256": "0d310ad2b95218e3216c14aad3d1c812415e008cfd0d036d2532ccb42e03e28d"
+            },
+            {
+              "id": "START-WELCOME-TR-09",
+              "textSha256": "542b5af7966798f60247301c2dee88d7950f1c0d63ab6aece800071c67f49d09"
+            },
+            {
+              "id": "START-WELCOME-TR-10",
+              "textSha256": "aa41ab9d84caf701d0abeb7b80c33365e4df02387e42be3d5072aab99195c734"
+            },
+            {
+              "id": "START-WELCOME-TR-11",
+              "textSha256": "48e493e38e31a4786ea627b94b6db26a0751a5add9e09b23fd12cb08f50ea0f4"
+            },
+            {
+              "id": "START-WELCOME-TR-12",
+              "textSha256": "b0dc20fefc5b2b784d624d267964fd38bcc10e7a2d0b206f130a99ac278b3c56"
+            },
+            {
+              "id": "START-WELCOME-TR-13",
+              "textSha256": "09838e32bddea6c3ab7cb28ad43afa7c276016462ec3062224456592560bf636"
+            },
+            {
+              "id": "START-WELCOME-TR-14",
+              "textSha256": "244b4c3965d79f5c92970ec632b88cd2bd4f5f4a84e7d657a3e17c54da1e91ec"
+            },
+            {
+              "id": "START-WELCOME-TR-15",
+              "textSha256": "92f3c2195a86cda7c5658406431435bc384e978dcf90962cced881edb184a228"
+            },
+            {
+              "id": "START-WELCOME-TR-16",
+              "textSha256": "dcd1ed4dc801fd3cb87946f79544c6a898ee95722934d45956cbdd6235bf7af6"
+            },
+            {
+              "id": "START-WELCOME-TR-17",
+              "textSha256": "7b75ae6462c7ca10e02fdeb89b7078f85a01762dfd68dfe74e6c56ac81b68dcb"
+            },
+            {
+              "id": "START-WELCOME-TR-18",
+              "textSha256": "a4deb94189ac38e5153d8305a1a5f67d3a6dece87a92ac856b0ce8e8c0e1a8fd"
+            },
+            {
+              "id": "START-WELCOME-TR-19",
+              "textSha256": "0cffbb6b21211ee9525f140159c404ce44e847dc2ebb4907ef498ebcbd30fec6"
+            },
+            {
+              "id": "START-WELCOME-TR-20",
+              "textSha256": "12cfedb55ff002a704b478c7f4156e3d29449305a0d4832ec5f869bc5f20bb56"
+            },
+            {
+              "id": "START-WELCOME-TR-21",
+              "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+            },
+            {
+              "id": "START-WELCOME-TR-22",
+              "textSha256": "7afaa68447cd865e0110737aeef79a08134b4ce7d2856639a7bb9c67bc098d61"
+            },
+            {
+              "id": "START-WELCOME-TR-23",
+              "textSha256": "cb92b69c42f0a0ddae195fe14e5d77a98ec165ee646f63cbfe667cfe272d2f24"
+            },
+            {
+              "id": "START-WELCOME-TR-24",
+              "textSha256": "164a648d3b6be1908a2f36f9d7d7447efbee241cb63c68338a4e1f80a6783990"
+            }
+          ],
+          "localLinks": [
+            "/yardim/calisma-ekrani/",
+            "/yardim/kart-ekleme/",
+            "/yardim/desteler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/kartlarim-ve-arama/",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/ice-disa-aktarma/",
+            "/yardim/anki-ile-kullanma/",
+            "/yardim/yedekler/#share-backup",
+            "/yardim/tus-kartlari/",
+            "/yardim/temel-kavramlar/",
+            "/yardim/hizli-baslangic/",
+            "/yardim/sss/",
+            "/yardim/sozluk/"
+          ],
+          "anchors": [
+            "what-you-can-do",
+            "your-data",
+            "tus-card-pack",
+            "important",
+            "using-this-guide"
+          ],
+          "overflowPx": 0
+        },
+        {
+          "route": "/yardim/temel-kavramlar/",
+          "matched": [
+            {
+              "id": "START-CONCEPTS-TR-01",
+              "textSha256": "29236847f6145287319b15b045eb0831044a24af1b07527336125cd0b89a3a10"
+            },
+            {
+              "id": "START-CONCEPTS-TR-02",
+              "textSha256": "ca7a484a08e2ca5df1a53905959440e553b4c3e38008ad44779992c7394d49aa"
+            },
+            {
+              "id": "START-CONCEPTS-TR-03",
+              "textSha256": "9b0b71d6e83a508c58ee30ed6afc1af8c9e6e6afe855c8d68574a8a69fefcdd2"
+            },
+            {
+              "id": "START-CONCEPTS-TR-04",
+              "textSha256": "11c2c3d2fa4b2dadda0eb16a72e76b7ab44af2ed9ed65d97e4f8632816a9ccbe"
+            },
+            {
+              "id": "START-CONCEPTS-TR-05",
+              "textSha256": "636242366b1b1d06cb78869a44010fb3296fa6435cbbdc361a0334e6fb16c6aa"
+            },
+            {
+              "id": "START-CONCEPTS-TR-06",
+              "textSha256": "b0720acd2c5097b10000962d5d608c823fcf643f4b2262a5c1ba71bcc0650fca"
+            },
+            {
+              "id": "START-CONCEPTS-TR-07",
+              "textSha256": "7e46d0cbff6b3462f7d33529a8c2f652f3795ec67d03a642a7f5c327a118e5cb"
+            },
+            {
+              "id": "START-CONCEPTS-TR-08",
+              "textSha256": "fb738c84ef6a6d761898f108a462312a9fd60fa11b4bea5bf2aed1f84cac3fe0"
+            },
+            {
+              "id": "START-CONCEPTS-TR-09",
+              "textSha256": "07735a58115931e6d9957eec8a2a6bdd1d080f2aa47073c1c0a757c9ad6591fe"
+            },
+            {
+              "id": "START-CONCEPTS-TR-10",
+              "textSha256": "37b9492428b71890124fca442eb818d07dcfd807621b85042d6f44b25ba82958"
+            },
+            {
+              "id": "START-CONCEPTS-TR-11",
+              "textSha256": "3e76af86ac75cf45e11791cc2245956129823893fa39f69266c911db976db2db"
+            },
+            {
+              "id": "START-CONCEPTS-TR-12",
+              "textSha256": "e913a9943ef695adb18e64f096aaf5802eac4c09967699d04ba1014434619a93"
+            },
+            {
+              "id": "START-CONCEPTS-TR-13",
+              "textSha256": "93d6454a5a7dc87cfe621891300fbccb4568581bb860af692873a0a60c356f97"
+            },
+            {
+              "id": "START-CONCEPTS-TR-14",
+              "textSha256": "fc538c3cd4fb0b0a2475bc19cfdba5f412d7fab8ab5bb17684eb1bfa725f386c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-15",
+              "textSha256": "144dd00964e39225280fdeba520e85efa0979163ecd5e60427dc4d4b519df032"
+            },
+            {
+              "id": "START-CONCEPTS-TR-16",
+              "textSha256": "00d386b17735abbeeed4716d062454eeb2defe42cf9eb207e0ae19f788195d1c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-17",
+              "textSha256": "ea43d8ff77644b43eefae64fed416a06c3276b38a53608d91ab3f53a5fd02584"
+            },
+            {
+              "id": "START-CONCEPTS-TR-18",
+              "textSha256": "fc966583fc035d30400e42332c9924923b298029fb287612f7d4754f0ea4215c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-19",
+              "textSha256": "0683bd6bf586c6d7268b5185737a43a2aa0ebd1f8b8c846af97e9a1f798c64b5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-20",
+              "textSha256": "347e1d45746d3c529ab5adcb87e01a11946e79a39450687cddac49811993a6cd"
+            },
+            {
+              "id": "START-CONCEPTS-TR-21",
+              "textSha256": "ba8fbd519240b41a007a2d52d017b2edf0d9c023f167db8bcff6d4db1b9977b8"
+            },
+            {
+              "id": "START-CONCEPTS-TR-22",
+              "textSha256": "ac5081d00fac15212df3ba5f5e4a4b5b8813fd0223031ae8da46bfce833eee2a"
+            },
+            {
+              "id": "START-CONCEPTS-TR-23",
+              "textSha256": "0efbca6bb1d03dac491c13ffa24c062f3d214ed2e82860ca20c75aac0b648a61"
+            },
+            {
+              "id": "START-CONCEPTS-TR-24",
+              "textSha256": "af695bb4a1244d4cffcebfeacee7fe8be54653b8df083c0278e7b5de50c0d1e0"
+            },
+            {
+              "id": "START-CONCEPTS-TR-25",
+              "textSha256": "881778aaac7b28ccc756fa04490ed45ed314b4af822c62b926a12c57c34d1094"
+            },
+            {
+              "id": "START-CONCEPTS-TR-26",
+              "textSha256": "7438de8371425979a849fe3b25c8771647392bfe52357139ff873550353e1889"
+            },
+            {
+              "id": "START-CONCEPTS-TR-27",
+              "textSha256": "997201491dbe815ec8a64af6fda0bdcc07bb74da5b6d811f8ec9f1d3f5fe9b0b"
+            },
+            {
+              "id": "START-CONCEPTS-TR-28",
+              "textSha256": "0406090c3de028f9fce226ea5ea84ad0eb9c457eefe49e93313129a3ef67451f"
+            },
+            {
+              "id": "START-CONCEPTS-TR-29",
+              "textSha256": "c886e8d40078b9157e67ff4a1d4d2264a3cfb78359447360be9214e1c0ddf15b"
+            },
+            {
+              "id": "START-CONCEPTS-TR-30",
+              "textSha256": "83eaa37145dfafe4c13aaeb4467cc32ba884e9f5a7d5c680a797e5840f79c267"
+            },
+            {
+              "id": "START-CONCEPTS-TR-31",
+              "textSha256": "a8f900d19e824130e75da3ad4696be34042d1ecb48a2481dcd5c5f064c3846e3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-32",
+              "textSha256": "52d8aa4545056091d71c077b32f2f16b4f1f0ad50f0010ed57e8b0030b15062f"
+            },
+            {
+              "id": "START-CONCEPTS-TR-33",
+              "textSha256": "55f04b93a217dcd11495d699d5557abdffcb2ff3b02fc96f3097ff7ea2b56c53"
+            },
+            {
+              "id": "START-CONCEPTS-TR-34",
+              "textSha256": "86775565515ca2635a19753b769cbf4b8fedebad04bd8236ef766ab2d3addce5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-35",
+              "textSha256": "4a33734e41420879d02d0675b0d7ec3425ff0eeaf5d3cddb111a45ece4de42d3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-36",
+              "textSha256": "1376e7ac15e1a2208f03fa0c7ab6229639c2d3bf14459bcae46ed1e0665e2565"
+            },
+            {
+              "id": "START-CONCEPTS-TR-37",
+              "textSha256": "c41801637ff84b81047f060e4aebc7eb2be89c39d171b9e8c39a610c23e9dc85"
+            },
+            {
+              "id": "START-CONCEPTS-TR-38",
+              "textSha256": "29e9a2343eb3cecec300c48cda658451cc533bb36de9551bea0f0b8b8e5eb3e3"
+            },
+            {
+              "id": "START-CONCEPTS-TR-39",
+              "textSha256": "d89e82cda917f87cc8fa2ac80f3409f8ed547b588b0d858efd9d206c9943261c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-40",
+              "textSha256": "7588fd8a4d62efb7bd2e0c031e055b1cbaee79d1e8e6dfbe993ce2c88d661f4c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-41",
+              "textSha256": "d87356a07c9cce40af6ee3a1bff3b3d2bb42d833d819b05a52745c3910f2aad5"
+            },
+            {
+              "id": "START-CONCEPTS-TR-42",
+              "textSha256": "3fa76e587eead3cf8c69045c1c97b8297b69070d34b07265e25cd7b611ee383a"
+            },
+            {
+              "id": "START-CONCEPTS-TR-43",
+              "textSha256": "8dde96a85f3aa8adf770380a61b170e2798cf71aaac209c89075072caefab723"
+            },
+            {
+              "id": "START-CONCEPTS-TR-44",
+              "textSha256": "ecbfee8218116f63ddba204bb8c6acc3ea859ad0bdc8f0b6d70d904d85d5ff79"
+            },
+            {
+              "id": "START-CONCEPTS-TR-45",
+              "textSha256": "d4962c05110f7d614e416b8175d2712e4bac20c4ac50ab0a85454a0176fbe4fc"
+            },
+            {
+              "id": "START-CONCEPTS-TR-46",
+              "textSha256": "a228a1a06beb51a65166f42a79e6b47de5bf6b78cd93bca6c932e1bebaa1de7e"
+            },
+            {
+              "id": "START-CONCEPTS-TR-47",
+              "textSha256": "e5b5c5ac458a42249b2c5bd94f88ee71dcbac0fa34f9a8ff9e4e83221fd4a966"
+            },
+            {
+              "id": "START-CONCEPTS-TR-48",
+              "textSha256": "8360d2aac4e3030e2d2f2d11ab343489eba608d283cd19dadad843899b706de7"
+            },
+            {
+              "id": "START-CONCEPTS-TR-49",
+              "textSha256": "1d8ba85263dddd54a6f48fd529ef1751f912f8b112f6ff924d978c6d357bf4ce"
+            },
+            {
+              "id": "START-CONCEPTS-TR-50",
+              "textSha256": "7afaa68447cd865e0110737aeef79a08134b4ce7d2856639a7bb9c67bc098d61"
+            },
+            {
+              "id": "START-CONCEPTS-TR-51",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "START-CONCEPTS-TR-52",
+              "textSha256": "164a648d3b6be1908a2f36f9d7d7447efbee241cb63c68338a4e1f80a6783990"
+            }
+          ],
+          "localLinks": [
+            "/yardim/not-turleri/",
+            "/yardim/desteler/",
+            "/yardim/deste-secenekleri/",
+            "/yardim/fsrs/",
+            "/yardim/deste-secenekleri/#presets",
+            "/yardim/deste-secenekleri/#lapses",
+            "/yardim/filtrelenmis-deste/",
+            "/yardim/deste-secenekleri/#daily-limits",
+            "/yardim/hizli-baslangic/",
+            "/yardim/calisma-ekrani/",
+            "/yardim/sozluk/"
+          ],
+          "anchors": [
+            "spaced-repetition",
+            "notes-and-cards",
+            "note-types",
+            "decks",
+            "collection",
+            "tags-flags-marks",
+            "card-states",
+            "answer-buttons",
+            "scheduler",
+            "presets",
+            "study-day",
+            "leeches-and-siblings",
+            "filtered-decks"
+          ],
+          "overflowPx": 0
+        },
+        {
+          "route": "/yardim/hizli-baslangic/",
+          "matched": [
+            {
+              "id": "START-QUICK-START-TR-01",
+              "textSha256": "3d93ce7d9eff622ec321e305744685ebb4ced557deefa21a75362b68b1b65395"
+            },
+            {
+              "id": "START-QUICK-START-TR-02",
+              "textSha256": "022ed681615c11291d2852982fb76dd9031de964398cbaf672a4a3f7019ff75c"
+            },
+            {
+              "id": "START-QUICK-START-TR-03",
+              "textSha256": "0ae23e3e0d1dc0656a7fdaf93b6faf389fb789d8d2f0dc04791c136619f8313e"
+            },
+            {
+              "id": "START-QUICK-START-TR-04",
+              "textSha256": "78d9410509b2d788b2d187b6430d3fdcf6094ac52a9d8a5f4756db5c9f3712d2"
+            },
+            {
+              "id": "START-QUICK-START-TR-05",
+              "textSha256": "4e8b6ffbd5557ac7732fd2268f9294998c8282bf074a84582253d449f43680d6"
+            },
+            {
+              "id": "START-QUICK-START-TR-06",
+              "textSha256": "bf02aeea15ccf38085fd8c5976d65301c77336a33d8d052cde59ca98726dbe62"
+            },
+            {
+              "id": "START-QUICK-START-TR-07",
+              "textSha256": "24e5fd2b0388ddbbe420d544d4a12f8b618af46f1029ffd4135326fa5a82818a"
+            },
+            {
+              "id": "START-QUICK-START-TR-08",
+              "textSha256": "669e65013e9be5627d11c92c046ce5d62bb253d6061f1033296a37402f294cbf"
+            },
+            {
+              "id": "START-QUICK-START-TR-09",
+              "textSha256": "22beee5e998bb89b9c863d9a6554ce8e21eed8d8bfdceb98add39fc182f2172f"
+            },
+            {
+              "id": "START-QUICK-START-TR-10",
+              "textSha256": "64b268635f6e2680378c2250ebc0a0e052b8b0c65f86c4fda77cabffee5634fe"
+            },
+            {
+              "id": "START-QUICK-START-TR-11",
+              "textSha256": "0f1009412df2e236af493a5ec3c761ebb8eeddd64406f85570a4091ed89364c7"
+            },
+            {
+              "id": "START-QUICK-START-TR-12",
+              "textSha256": "b2cc125aa15000406a0649b2096b3945464ccdef0cb661caf2d567a2eb356f8f"
+            },
+            {
+              "id": "START-QUICK-START-TR-13",
+              "textSha256": "4aff34cc1e4b56e4ba3972e619ca8a9e9ef60a047c0335bc9ab7ea8789a93744"
+            },
+            {
+              "id": "START-QUICK-START-TR-14",
+              "textSha256": "544b0e67e4dbad5b3401c79c0689caa603342379de776336fae8f97360610829"
+            },
+            {
+              "id": "START-QUICK-START-TR-15",
+              "textSha256": "b39b25db55d565a63215c6b06fc874de0bf88137e41fd91b058d31197fe35f19"
+            },
+            {
+              "id": "START-QUICK-START-TR-16",
+              "textSha256": "8b7b415a94b6fbfa23da3d82a8348182316abd5667f795707d7a84492e2f8f4c"
+            },
+            {
+              "id": "START-QUICK-START-TR-17",
+              "textSha256": "14227d673cfe3ac05bd9e23e93523f6474317d511a1b2837a56ecb4b4ea7db66"
+            },
+            {
+              "id": "START-QUICK-START-TR-18",
+              "textSha256": "c388e27096f56d1fe28ad5c6a7926bcf58782bebda59770111353f409818f2b9"
+            },
+            {
+              "id": "START-QUICK-START-TR-19",
+              "textSha256": "3acf657d22343dea685b2ddd68b2afd3b24b337de2f4bda14efde0aeaff61d04"
+            },
+            {
+              "id": "START-QUICK-START-TR-20",
+              "textSha256": "01099b445ab4c03ad69bb7455d9f5659cf8712b9c7fbe2d651ce4dc8401ab9f9"
+            },
+            {
+              "id": "START-QUICK-START-TR-21",
+              "textSha256": "1ef7d6f07e002eeb55a98aa094ec009f7487aedaa3734d0a09015b0992beef9e"
+            },
+            {
+              "id": "START-QUICK-START-TR-22",
+              "textSha256": "85dfdfd6fdc310aee491a26af7f384e9854ba17500839ff460bc625fa7acd030"
+            },
+            {
+              "id": "START-QUICK-START-TR-23",
+              "textSha256": "eae4e14ebc27bca586ac49807da8cef4e0ee435fd66faab14edcfc805a7858fc"
+            },
+            {
+              "id": "START-QUICK-START-TR-24",
+              "textSha256": "20f7e0b59abf1df103fcf58c271174a01fe467a7473cbb30113ac1c53228f4d5"
+            },
+            {
+              "id": "START-QUICK-START-TR-25",
+              "textSha256": "2bfdeb97ea3896c7893e39ee4d66925b2e63fa596d6e2bfaadec4f4b75fc3918"
+            },
+            {
+              "id": "START-QUICK-START-TR-26",
+              "textSha256": "399c81c91a568de6db5670c826b915fbb278cef759f75a72943eef864edf9cf0"
+            },
+            {
+              "id": "START-QUICK-START-TR-27",
+              "textSha256": "9a90ef34e7d7001d70fd88b3c4564532e6d36b3a2f37991922020d158dffb569"
+            },
+            {
+              "id": "START-QUICK-START-TR-28",
+              "textSha256": "b9a4287fd948842f69dd4e37bec317eb32215f6954df2dc01fd1eabbc986d271"
+            },
+            {
+              "id": "START-QUICK-START-TR-29",
+              "textSha256": "c1408887f50ce48fd73c6d9d8e845d0a7e268ce7e22a96ab8c0098109e65ff64"
+            },
+            {
+              "id": "START-QUICK-START-TR-30",
+              "textSha256": "5d670cf87fcfe0f765ba6c7fa5334e8ca802b9a7cfee3ad94748e2703fca0af1"
+            },
+            {
+              "id": "START-QUICK-START-TR-31",
+              "textSha256": "de594f679ea12614ef12b210c10ae4858f98c43576f46be0d0f26e4979cc501b"
+            },
+            {
+              "id": "START-QUICK-START-TR-32",
+              "textSha256": "11b578dc09a879a16de04cc348cf1cb53d1655546d827ae85515ff120c8eba66"
+            },
+            {
+              "id": "START-QUICK-START-TR-33",
+              "textSha256": "e34d04f6b9337bcf95ff76f1e6d7cc7ebb571e62b9da54d0d26562e9a3a76c42"
+            },
+            {
+              "id": "START-QUICK-START-TR-34",
+              "textSha256": "d2a60e758de4dccd3f25607728b0e8878856ab5aea295eb99a5978c133e8cfc2"
+            },
+            {
+              "id": "START-QUICK-START-TR-35",
+              "textSha256": "6086dcd2c9a8b1898a29b91fd4f1617c2c78ab66c551b77f11d754432b1fb8a8"
+            },
+            {
+              "id": "START-QUICK-START-TR-36",
+              "textSha256": "df4872070a59bf41b899224bd133889768c6b42d50c03bf22443e1ab304ccb6c"
+            },
+            {
+              "id": "START-QUICK-START-TR-37",
+              "textSha256": "1232c60071d5ab00cf3da83cab823f25001f71b95aff1882c6b1bd786e6fb6c6"
+            }
+          ],
+          "localLinks": [
+            "/yardim/tus-kartlari/",
+            "/yardim/kart-ekleme/",
+            "/yardim/anki-ile-kullanma/#move-whole-collection",
+            "/yardim/temel-kavramlar/#answer-buttons",
+            "/yardim/calisma-ekrani/",
+            "/yardim/ayarlar/#notifications",
+            "/yardim/istatistikler/",
+            "/yardim/kronometre/",
+            "/yardim/yedekler/",
+            "/yardim/temel-kavramlar/",
+            "/yardim/desteler/",
+            "/yardim/sss/"
+          ],
+          "anchors": [
+            "first-screen",
+            "get-cards",
+            "install-tus-pack",
+            "create-own-cards",
+            "bring-anki-decks",
+            "first-study",
+            "daily-habit",
+            "protect-your-data"
+          ],
+          "overflowPx": 0
+        }
+      ],
+      "glossaryScopePassed": true,
+      "pageErrors": []
+    }
+  ]
+}

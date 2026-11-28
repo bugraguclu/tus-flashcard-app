@@ -1,0 +1,16 @@
+{
+  "phase": "before",
+  "viewport": {
+    "width": 1100,
+    "height": 900
+  },
+  "message": {
+    "tabIndex": 0,
+    "role": null,
+    "name": null,
+    "hidden": null
+  },
+  "tabLandsOnMessage": true,
+  "namedNoteActions": 1,
+  "pointerOpensNote": true
+}

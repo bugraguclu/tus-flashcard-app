@@ -49,7 +49,7 @@ export const HELP_INTROS: Record<string, HelpIntro> = {
     groups: [{ title: 'Ayar grubu ve günlük limitler', from: 'Deste seçeneklerini açmak' }, { title: 'Öğrenme, unutma ve FSRS', from: 'Yeni kartlar' }, { title: 'Sıralama, gömme ve çalışma araçları', from: 'Görüntüleme sırası' }, { title: 'Gelişmiş ayarlar ve kaydetme', from: 'Kolay günler' }],
   },
   'fsrs': {
-    intro: 'FSRS-6, cevap geçmişinden kartı ne zaman unutabileceğini tahmin eder ve tekrar aralığını buna göre seçer. Hedef hatırlama oranı çalışma yükünü de etkiler.',
+    intro: 'FSRS-6, cevap geçmişinden hatırlama olasılığını modeller ve hedeflediğin orana göre tekrar aralığı seçer. Hedef oran iş yükünü etkiler; gerçekleşecek hatırlamayı garanti etmez.',
     steps: ['Bir destenin ••• menüsünden Deste seçenekleri aç.', 'FSRS bölümünde zamanlayıcıyı ve hedeflenen hatırlama oranını kontrol et.', 'Değişikliği kaydet; optimize etme ve yeniden zamanlama işlemlerini kullanmadan önce aşağıdaki açıklamaları oku.'],
     note: 'FSRS açma veya kapatma bütün koleksiyon için geçerlidir. Hedefi yükseltmek genellikle daha sık tekrar getirir.',
     related: ['deste-secenekleri', 'calisma-ekrani', 'istatistikler'],

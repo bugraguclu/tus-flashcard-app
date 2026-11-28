@@ -150,6 +150,9 @@ copy them; change them only on the owner's word.
   while `swipeEnabled` is off, unless the sheet has a Cancel. Give a sheet its Cancel with
   `cancelLabel` (and `cancelDisabled`), not a `headerLeft` button: a phone draws it as a text
   button, the dialog's close button takes its place, so the two never show together.
+- A routed screen's `ScreenHeader` shares its page background: it stays transparent, without a
+  bottom rule, so theme changes do not leave a separate pale band above the content. An explicit
+  `tint` may supply a background. Keep its controls and the iPhone safe-area inset in place.
 - A header's back control is spoken as "Geri dön" / "Go back", or names the one place it returns
   to ("Destelere dön", "Ayarlara dön"). One meaning has one wording.
 - Left raw on purpose: the number inside a stepper, a time box and the keyboard-shortcut field
@@ -167,6 +170,15 @@ copy them; change them only on the owner's word.
   a name and its button) spreads `fieldRowProps` (`components/ui/fieldRow.ts`) on that box. In a
   browser the focus ring is then drawn around the box, as around a `TextField`, instead of as a
   second frame inside it; never style `outline*` by hand.
+- A control with a visible face smaller than its press area spreads `focusFaceProps`
+  (`components/ui/focusFace.ts`) on that face. Web hover tint and the keyboard ring then follow
+  its corners while the full press area stays available; `StudyDayBox`, a standalone `Checkbox`
+  and the floating buttons use this, as do SearchField's clear circle and the recorder's round
+  secondary action above its caption. PasswordField uses the shared round `IconButton` for its
+  show/hide action. Mark only an interactive face: a passive checkbox inside
+  `CheckRow` stays unmarked so feedback covers the whole row. Split chips round the body and
+  remove action at their outer corners; `AppSwitch` gives its web input a pill shape and leaves
+  focus styling to the shared hook. See [web feedback verification](WEB_CONTROL_FEEDBACK_VERIFICATION.md).
 - Do not show or hide content on a field's focus alone: in a browser the press that moves focus
   away then lands on whatever slid under the pointer. Follow the software keyboard instead
   (`useKeyboardVisible`), as the Kronometre's course picker does.

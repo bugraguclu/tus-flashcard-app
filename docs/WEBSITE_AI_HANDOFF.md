@@ -141,6 +141,226 @@
 - Ham arama talebi araştırması (`research/tus-search-demand/`) yorumcu adları içerdiği için
   herkese açık repoya alınmadı; repo dışında, temizlenmiş kopyasıyla paket olarak saklanır.
 
+## 28 Kasım 2026 — Uygulamayla eşleşen kart demosu
+
+- Ana sayfanın genişletilmiş tableti Desteler ekranından başlar: TUS Kartları →
+  Temel/Klinik Bilimler → 11 örnek ders. Üst deste seçimi alt dersleri kapsar;
+  sayaçlar yalnız demo kartlarını sayar. Değerlendirme ve geri alma korunur.
+- Çalışma ekranındaki düğme, her genişlikte açılıp kapanan bir menü gösterir.
+  Menüde yalnız deste ağacı ve ana listeye dönen Desteler düğmesi vardır. İlk
+  Desteler ekranında üç çizgi yoktur. Alt araç çubuğu iki demodan da kaldırılmıştır.
+- Ortak deste seçici uygulamanın düzenini izler: Tüm desteler, hiyerarşik satırlar,
+  seçili deste işareti, başlıkta arama/yeni deste ve İptal. Arama ve oluşturma
+  aynı pencerenin adımlarıdır; geri dönüş açılmış dalları korur. Kapatma, Escape,
+  perdeyle kapama ve odak dönüşü çalışır. Kart ve pencere gövdeleri kendi içinde
+  kayar; çalışma başlığı ve cevap düğmeleri sabit kalır.
+- Ana demoda kartın altındaki Önceki/Sonraki düğmeleri, kart sayacı ve referans
+  satırı kaldırıldı. Referans sayfaları ve bölümün dış açıklamaları korunur.
+- Tekrar/Zor/İyi/Kolay düğmelerinin üzerinde `<1dk`, `<6dk`, `<10dk`, `8 gün`
+  görünür. `website/src/lib/demoFsrs.ts` uygulamanın öğrenme adımlarını,
+  FSRS-6 varsayılan parametrelerini, %90 hedef hatırlamayı ve ortak süre
+  biçimlendirmesini kullanır. Bu statik ilk-yanıt örneğinde kişisel optimizasyon,
+  geçmiş veya kart kimliğine göre fuzz yoktur; dış açıklama bu sınırı belirtir.
+- Gerçek uygulamanın zamanlama/saklama davranışı ve 11 ana/33 diğer tablet
+  örneğinin metni değişmedi. Deste listesi stilleri ortak dosyada tutulur.
+- Doğrulama: website build/check (0 hata/uyarı/ipucu), verify ve kök quality
+  başarılı (3.938 test geçti, 5 atlandı). Chromium/WebKit × 320/390/1440 px
+  × iki demo: 12 menü akışı ve 264 kart kontrolü geçti. Fiziksel iPhone ve
+  VoiceOver testi yapılmadı. Son görseller/raporlar sohbet çalışma alanındaki
+  `demo-fsrs/` klasöründedir. Yerel önizleme sahibinin isteğiyle açık bırakılır.
+
+## 28 Kasım 2026 — Konu kapsamı pazarlama özeti
+
+- `HomeReferences` başlığı “Çıkmış TUS sorularında %96’ya varan konu kapsamı”,
+  üst açıklaması “AI destekli analiz” olarak düzenlendi. Oran, veri kaynağındaki
+  altı sınavın en yüksek konu kapsamından hesaplanır: 192/200 (%96; 2026/2).
+- Ana sayfa pazarlama metninde yıl gösterilmez. Tek sınavın en yüksek sonucu
+  olduğu açık yazılır; toplamın %92,7 konu kapsamı ve %43,6 çözüm desteği ayrı
+  kalır. Ders yüzdeleri konu kapsamını gösterir ve buna göre sıralanır.
+- `HomeProof` aynı en yüksek oranı kullanır. `ReferenceProvenance` yalnız ana
+  sayfada tarih göstermeden katalog sürümü sınırını ve onay durumunu açıklar.
+  `/referanslar/` dönemleri, analiz tarihini ve 76/200 sınav öncesi–82/200 analiz
+  ayrımını korur. Ham referans verisi ve eşleştirme kararları değişmedi.
+- Website build + verify geçti (34 HTML sayfası, 1.195 referans kaydı);
+  kök `npm run quality` geçti (3.938 test başarılı, 5 atlanan).
+  Görsel tarayıcı kontrolü, aracın çalışma alanındaki sembolik bağlantı nedeniyle
+  başlatılamaması yüzünden yapılamadı. Commit/push/deploy yapılmadı.
+
+## 28 Kasım 2026 — Ana sayfada tablet içi çalışma
+
+- Ana sayfanın `LiveCardDemo` bileşeni de ortak `IpadFrame` içinde çalışır.
+  Üstte deste/sayaç kontrolü, altta cevap/derece düğmeleri ve beşli araç çubuğu
+  kaydırılan gövdenin kardeşidir; uzun bir kart bunları aşağı sürüklemez.
+- Kart gövdesi ve deste listesi kaydırmayı kendi içinde tutar (`overscroll-contain`).
+  Deste seçimi ve beş araç native modal odak/klavye davranışını korur, ancak pencere
+  ve karartması tablet ekranının sınırları içinde çizilir. Boyut değişiminde sınırlar
+  yeniden hesaplanır; araç başlığı ve alt açıklaması sabittir, gövdesi kayar.
+- Doğrulama: website build + verify ve kök quality başarılı (3.938 test geçti).
+  Chromium/WebKit × 320/390/1440 px × ana/tablet: 12 senaryoda uzun kartın
+  kayması ve kart sonunda fare tekerleği üst/alt barı veya dış sayfayı oynatmadı;
+  pencereler tablet sınırlarını korudu. 264 kart cevap/değerlendirme kontrolü geçti.
+  Kanıtlar `output/demo-tablet-2026-11-28/`; fiziksel iPhone testi yapılmadı.
+- Yerel önizleme kullanıcının isteğiyle `http://127.0.0.1:4321/#demo-bolumu`
+  adresinde açık tutulur. Uygulama koleksiyonu veya gerçek zamanlama değiştirilmedi.
+
+## 27 Kasım 2026 — Etkileşimli demo araçları
+
+- Ana sayfa ve tablet demosu `components/demo/DemoControls.astro`,
+  `scripts/demoControls.ts` ve `styles/demo-controls.css` üzerinden aynı beş araçla
+  çalışır: Kartlarım, Kronometre, Ekle, İstatistik ve Ayarlar.
+- Çalışma başlığındaki deste/sayaç kontrolü, ekran değiştirmeden native `dialog`
+  içinde aranabilir ve açılıp kapanabilir bir deste ağacı gösterir. Seçili deste
+  işaretlidir; iptal kartın açık cevabını korur. Yeni deste aynı pencerede oluşturulur.
+  Escape, kapatma düğmesi ve perdeyle kapama mevcut `dialogMotion` davranışını kullanır;
+  odak Safari'de de pencereyi açan kontrole geri döner.
+- Kişisel örnek kartlar düz metin olarak eklenir ve hemen çalışılabilir; HTML
+  çalıştırılmaz. Kart araması, tekrar/öğrenme sayacı, değerlendirme istatistiği ve
+  geri alma aynı demo durumunu kullanır. Kronometre başka bir araç açıkken de sürer;
+  duraklat/devam/sıfırla çalışır. Yazı boyutu ve ek bilgi tercihi yalnız demoyu etkiler.
+- Veriler yalnız sayfanın belleğindedir; IndexedDB, localStorage, uygulamanın
+  koleksiyonu, kalıcı zamanlama veya gerçek FSRS hesabı kullanılmaz. Yenileme demo
+  verisini sıfırlar. Mevcut 11 ana ve 33 tablet örneğinin içerikleri korunur.
+- Son doğrulama: website build + verify başarılı; kök `npm run quality` başarılı
+  (3.938 geçti, 5 atlandı). Chromium/WebKit × 320/390/1440 px × ana/tablet demo:
+  12 yeni araç senaryosu ve 264 kart cevap/değerlendirme kontrolü başarılı.
+  Başlangıç kayması, yatay taşma veya JS hatası yok; alt çubuk hedefleri en az 44px.
+  Kanıt ve görseller `output/demo-controls-2026-11-27/` içinde.
+  Fiziksel iPhone ve VoiceOver denenmedi; commit/push/deploy yapılmadı.
+
+## 27 Kasım 2026 — İddia ve kaynak denetimi
+
+- Ana kayıt kökteki `claims.md`; bütün belge/katalog metin adayları, kaynak URL’leri,
+  1.195 referansın public izdüşümü ve 7.721 notun alan/hash kayıtları `docs/claims/`
+  altında. Bunlar tarama kayıtlarıdır; toplu tıbbi doğruluk onayı değildir.
+- ÖSYM 2026/2 başvuru kılavuzu §4.2 ve PDF sayfa 28 görsel olarak karşılaştırıldı:
+  tıp mezunlarında ağırlıklı T = %60/%40, K = %40/%60 **standart puan**.
+  Eski %70/%30–%50/%50 ifadeleri ve onları zorlayan test/kural düzeltildi.
+  Ham netten puan üreten kaynaksız doğrusal model ve ±1,5 hata aralığı kaldırıldı.
+  `/puan-hesapla/` net ve bilinen puanın %5 kesintisini hesaplar; negatif neti
+  korur, geçersiz oturumda sonuç vermez, hedefi 0,95 ile ters çevirir.
+- 2027 takvim günleri ÖSYM ile karşılaştırıldı; kılavuzda doğrulanmamış saatler
+  `exams.json` içindeki tarih değerlerinden çıkarıldı. 11 çalışma alanı, resmî
+  Tablo 1B sınıflamasıyla eş tutulmaz; çalışma önerileri başarı garantisi değildir.
+- Referans oranları **26 Ekim 2026 `fbd7d94` analizi** olarak anlatılır. Paket
+  hash’i farklıdır: 160 notun alan baytları değişmiş; 72 referans bunlara dokunur.
+  Bu fark semantik yanlışlık sayılmaz, yeniden inceleme gerektirir.
+  `ReferenceProvenance.astro` bu sürüm sınırını ana sayfa/rehber/referanslarda gösterir.
+- Tablet demosunda ön yüz/Extra çatışması veya kritik kapsam sorunu olan 11 örnek
+  çıkarıldı. `website/scripts/demo-review.mjs` sabit 33 örneği tutar; otomatik
+  yeni adayla doldurulmaz. Asıl uygulama kataloğunun metni değiştirilmedi.
+  Demo metinleri güncel paketten uyarlanır; sınav öncesi bilgi var işaretiyle birebir eski
+  metin iddiası ayrılır. Aralık etiketleri örnektir, gerçek FSRS hesabı değildir.
+- Devam incelemesinde 41 nottaki 156 tıbbi önerme 86 kaynak kaydına ayrıldı;
+  kaynak bölümü ve erişim düzeyi `docs/claims/medical-sources.jsonl` içinde.
+  BRAF örneğinin web başlığı “inhibitörlerine örnekler” olarak düzeltilir;
+  iki örnek sınıfın toplamı değildir. Katalogdaki eski başlık ayrıca açık kalır.
+  Bu başlık gerçek Farmakoloji demosunda 390 px Chromium/WebKit ile kontrol edildi;
+  cevap/Extra ve enkorafenib bilgisi korunur, taşma/JS hatası görülmedi.
+  `scripts/render-medical-claims.py --check` yazılmış kararları rapor/GUID/hash
+  ile karşılaştırır; tıbbi karar üretmez.
+- `website/scripts/demo-editorial.mjs` 24 tablet örneği için dar ve kaynaklı
+  web düzeltmelerini ortak uygular; kaynak cümle değişirse üretim durup yeniden
+  inceleme ister. S2 erişkin/tipik/değişken diye belirtilir (ana demoda da);
+  tibialis posterior “önemli bir kas” diye adlandırılır; kanıtsız trapezoid önceliği
+  kaldırılır; P2 açıklaması pulmoner empedansla genişletilir; Poiseuille `r⁴` üssü
+  ve laminer model koşulu korunur. BRAF örnekler başlığı aynı modüldedir.
+  Pirimidin yolu çok basamaklıdır; Alport’ta seçilmiş XLAS ve boyanma istisnaları,
+  vernal konjonktivitte sistemik/lokal IgE ayrımı, C. perfringens suş koşulları ve
+  ısırık profilaksisinin endikasyon sınırı da aynı modülde açık yazılır.
+  GCNIS listesi örnek olarak etiketlenir; AIH serolojik tipleri tarihsel bağlama alınır
+  (EASL 2025 erişkin alt tiplemeyi önermez). Wells’te süre/kanser aktivitesi ve
+  görüntüleme istisnaları korunur; >4 prognostik yüksek-risk etiketi değildir.
+  Bruton bulguları kesin tanı olarak sunulmaz; B hücre sayımı olduğu belirtilir.
+  Kabergolin tercih edilen medikal seçenek olarak yazılır; seçilmiş hastada cerrahi dışlanmaz.
+  EoE örneği biyopsi ölçütünü ve PPI yanıtsızlığının zorunlu olmadığını açıklar.
+  ERCP örneğinde pankreatik enjeksiyon, kesin/olası risk ve seçilmiş profilaksi kapsamı korunur.
+  Sekestrasyonda aorta dışı sistemik beslenme ve belirtisiz olgu olasılığı açık yazılır.
+  PALM-COEIN FIGO 2018 nüfus/sürüm koşuluyla gösterilir. β-hCG örneğinde eşik değişkenliği ve klinik izlem koşulları açık kalır.
+  Berry/RLN cerrahi yaralanma iddiası AHNS 2018 §2.2.1 kapsamında desteklenir.
+  Antibiyotik listesi örnektir; gentamisin/polimiksin B istisnaları açıklanır. Silikoziste fungal süperenfeksiyon akut/hızlanmış tipe bağlanır. Stauffer’da bulgular ve nefrektomi sonrası düzelme koşulludur; 2025 corrigendum tam metni okunmuş sayılmaz.
+  Ana demo JSON uç noktası editoryal düzeltme işaretini de taşır.
+  Bütün bu örnekler “katalogdan uyarlanmış” diye anlatılır; APKG değişmez.
+  Anatomi/fizyoloji değişikliğine ait tarihsel browser tekrarı Chromium/WebKit × 320/390/1440 px: altı görünümde
+  36 editoryal örnek kontrolü, 0 yatay taşma ve 0 JS hatası.
+- Tarihsel HTML: `output/` altındaki 67 dosyanın 14.456 metin adayı ayrı
+  envanterlendi; tarihsel sayfa metni güncel doğrulanmış iddia sayılmaz.
+- Yeni biyokimya/mikrobiyoloji değişiklikleriyle gerçek tablet akışında yeniden
+  Chromium/WebKit × 320/390/1440 px kontrolü: 66 örnek kontrolü, taşma/JS hatası yok;
+  `docs/claims/browser-editorial-verification.json` o ara sürümün veri hash’lerini kaydeder.
+- Son web düzeltmeleriyle Chromium/WebKit × 320/390/1440 px üzerinde bütün 11 ana ve 33 tablet kartının gerçek cevap aç/değerlendir akışları kontrol edildi: **264 kart kontrolü**, 0 yatay taşma, 0 JS hatası. 24 tablet ve 10 ana örnekte editoryal işaret var. `docs/claims/browser-demo-payload-verification.json` son veri hash’lerini kaydeder; eski browser dosyaları tarihsel ara sürümlerdir. `website/scripts/verify-demo-browser.mjs` mevcut Playwright kurulumu ile tekrar çalıştırılabilir. Bu kontrol klinik doğruluk onayı değildir.
+- Paket farklarında 66 notun normalize cevap metni/medya işaretlemesi korunmuş,
+  94 notta cevap/Extra değişmiştir. Etkilenen 72 referansın 36’sında cevap metni
+  değişmiştir. Ayrıntılar `docs/claims/catalog-note-diffs.jsonl` ve
+  `reference-note-diffs.jsonl`; `scripts/audit-catalog-claim-diffs.py --check`
+  iki gerçek paketle karşılaştırır. Bu sayımlar klinik doğruluk onayı değildir.
+- Website build/verify başarılı: 34 HTML, 33 sitemap URL’si, 72 arama girdisi,
+  11 Node + 17 planlayıcı testi. Kök quality başarılı: 3.937 test, 5 atlanan.
+  Chromium/WebKit’te 320/390/1440 px: 36 sayfa/genişlik ve 6 etkileşim senaryosu,
+  taşma veya JS hatası yok. Fiziksel iPhone/VoiceOver testi yapılmadı.
+- README’de yedi iddia kod/manifest/Apple belgeleriyle karşılaştırılıp daraltıldı. İsteğe bağlı hesap/sunucu, ad/e-posta/kullanıcı kimliği gizlilik bildirimi, sınırsız yeni kartlar ve FSRS’ye bağlı sıra sayısı açık yazılır. Dosya koruma ayarı fiziksel cihaz sonucu gibi anlatılmaz. `docs/claims/project-reviewed.jsonl` eski/yeni metinleri ve hash’leri saklar.
+- SSS/Hakkımızda dosyalarının 99 metin alanı 164 konuma bağlı iddia/beyan/öneri birimine ayrıldı; 19 kod/kanıt grubu `docs/claims/website-copy-evidence.jsonl` içinde. 93 kod/test kapsamı, 8 sürüm sayımı, 21 eski ön değerlendirme, 14 yayıncı beyanı, 24 öneri/yönlendirme ve 4 operasyonel kanıt eksikliği ayrılır. Bu sayı bütün site veya tıbbi doğruluk onayı değildir. SSS’de güncelleme kimliği/türü, FSRS açma ve uyumlu tarayıcı koşulları açık yazılır. `scripts/render-website-copy-claims.py --check` alan/hash/rapor tutarlılığını denetler; karar üretmez.
+- Son SSS/Hakkımızda tarayıcı kontrolü: iki motor × üç genişlikte 132 açılmış yanıt/schema eşleşmesi, her görünümde 15 bağlantı/fragment, arama/temizleme, dört paragraf ve dört ilke karşılaştırması geçti. Taşma/JS hatası yok; `docs/claims/browser-copy-verification.json` son kaynak/sayfa hash’lerini tutar. Önceki kart akışı testinin veri hash’leri bu içerik değişikliğiyle değişmedi; raporlar farklı kapsamlıdır.
+- Canlı Vercel yolları erişilebilir; `tusankim.com` bu ortamda DNS ile
+  çözümlenemedi. E-posta teslimi ve hekim editör onayı açık. Bu değişiklikler
+  yereldir; deploy/commit/push yapılmadı. Ayrıntılar `claims.md` içindedir.
+
+## 24 Kasım 2026 — Mobil, metin büyütme ve masaüstü yakınlaştırması
+
+- Üst menünün kırılma noktası artık 1168px kapsayıcı ve metin boyutuna göre
+  belirlenir; dar alanda yinelenen deneme çağrısı menüde kalır. Gerçek header
+  yüksekliği bölüm kaydırmasını belirler; kısa yatay ekranda header ve rehber
+  içindekiler alanı akışta kalır. Menü boyut değiştirirken görünür kontrole uyar.
+- İki parçalı ana sayfa, rehber ve araç düzenlerinde gereksiz 12 sütun aralıkları
+  kaldırıldı. Rehber kartları, planlayıcı seçenekleri ve puan sonuçları kullanılabilir
+  alana ve yazı boyutuna göre sütun sayısını değiştirir. Sayısal hesaplamalar korundu.
+- Ana sayfa referans tablosu dar alanda etiketli satırlar olur; tablo erişilebilirlik
+  rolleri Chromium/WebKit'te korunur. Rehber tablolarında sabit satır ve metin
+  kırpılması, filtrelerde daralan seçim alanları ve büyütülmüş kart düğmeleri düzeltildi.
+- Son kaynaklarda 33 rota × 6 genişlik (320–2560px), 33 rota × 3 genişlikte
+  %200 yazı, WebKit'te 80 görünüm ve Chromium'da gerçek %67–400 masaüstü zoom
+  ile 64 görünüm: toplam 441 kontrol, taşma/kontrol kırpılması/JS hatası yok.
+  Tüm son raporlar aynı kaynak SHA-256 özetiyle başlar ve biter.
+- Üretim build/check/verify ve kök `npm run quality` geçti (3.836 test, 5 atlanan).
+  Üretimde iki motorda menü/arama/kart/referans/puan/planlayıcı etkileşimleri,
+  14 ek odak/yeniden boyutlandırma/kısa ekran/404 kontrolü geçti. Fiziksel iPhone,
+  Safari uygulaması ve VoiceOver testi bu tur yapılmadı. Ayrıntılar ve görseller
+  `output/website-responsive-2026-11-23/README.md` altında.
+
+## 23 Kasım 2026 — İçeriği koruyan tasarım düzenlemesi
+
+- 34 statik sayfanın görünür ana içeriği, bölüm sırası, bölüm ve başlık kimlikleri
+  önceki üretim çıktısıyla karşılaştırıldı: metin veya bölüm kaybı yok. Yalnızca
+  bağlantı sonlarındaki dekoratif oklar kaldırıldı; bütün araçlar ve veriler korundu.
+- Belif Website `2c3b005` / `94659b7` ve Yemek Takibi `104fd175` / `ac6eb411`
+  tasarım kararları esas alındı: ortak koyu/beyaz butonlar, 8px köşe, akıcı ve
+  daha hafif başlıklar, beyaz/açık gri yüzeyler ve ince ayraçlar. Ticari font veya
+  marka varlığı alınmadı. Anlam taşıyan grafik ve değerlendirme renkleri korundu.
+- Ana sayfa ve çalışma rehberindeki dekoratif noktalar, kapsül eylemler,
+  gradyanlar, renkli gölgeler, yükselen kartlar ve kaydırma reveal animasyonları
+  kaldırıldı. Uygulama ekran görüntüleri sade bir zeminde gösterilir; ek fotoğraf
+  telefon çerçevesi yüklenmez. Planlayıcının form ve sonuç grupları sadeleştirildi.
+- Header, içerik ve footer aynı kapsayıcı kenarlarını kullanır. Mobil menü 960px
+  altında açılır; CSS ve menüyü kapatan media sorgusu eşleşir. Menü bağlantıları
+  ve butonlar en az 44px hedef taşır. Kenarlıksız kontroller hover sırasında yalnız
+  renk değiştirir; hover kuralları işaretçi desteğine göre uygulanır.
+- Son çağrı alanındaki negatif alt boşluk kaldırılarak footer'ın butonları
+  örtmesi düzeltildi. Ders çözüm desteği satırları artık ilgili `/referanslar/?ders=`
+  filtresini açar. Klavye odağı, arama, diyaloglar ve Reduce Motion korunur.
+- `website` build: 0 hata/uyarı/ipucu; verify: 34 HTML, 33 sitemap URL'si,
+  72 arama girdisi ve 1.195 referans kaydı başarılı. Kök `npm run quality` başarılı:
+  3.836 test geçti, 5 test atlandı; iOS hazırlık ve kaynak kayıt denetimi geçti.
+- Chromium: 33 rota × 6 genişlik (320/390/768/820/1024/1440px), taşma,
+  başlangıç kayması, header/footer çakışması ve JS hatası yok. WebKit: ana sayfa,
+  rehber, planlayıcı, referans ve puan sayfaları 320/390/820/1440px'de aynı
+  kontrollerden geçti. Menü, site araması, kart cevabı/değerlendirme/ders seçimi,
+  referans filtreleri, puan/%5 kesinti ve tablet demosu iki motorda da çalıştı.
+  Üretim önizlemesinde 10 sayfa/genişlik kontrolü ve aynı altı etkileşim başarılı;
+  planlayıcının profil/tarih/kapsam/haftalık düzen/hedef hatırlama/grafik birimi/
+  ders sıralaması kontrolleri Chromium ve WebKit'te doğrulandı. 960/961/1024px
+  header geçişi çakışmıyor; SSS hedefi 44×44px. Son üretim görselleri ve raporlar
+  `output/website-design-2026-11-23/` altında. Fiziksel iPhone / VoiceOver kontrolü
+  bu tur yapılmadı.
+
 ## 21 Kasım 2026 — Alt sayfaların okuma düzeni
 
 - Referans kayıtları ince ayraçlı satırlara dönüştü. Filtreler ayrı bir alanda;
@@ -464,3 +684,30 @@ komutu yerel dağıtım çıktısını da üretir.
 - `cd website && npm run build && npm run verify`: `astro check` **0 hata / 0 uyarı / 0 ipucu**, **31 sayfa**, tüm WCAG/MWG/CSP/bütünlük kontrolleri yeşil.
 - Canlı headless Chromium denetimi (`1440px`, `1024px`, `768px`, `375px`, `320px`): **0 JS hatası, 0 HTTP 4xx/5xx hatası, 0 yatay taşma, ilk yüklemede `scrollY === 0`, 0 WCAG AA kontrast ihlali (açılmış demo kartı dâhil), 0 mobil küçük dokunma hedefi.**
 - Kök depo `npm run quality`: `tsc --noEmit` temiz, **3.374 Vitest testi geçti**, `verify:ios` geçti.
+
+
+## 6. Web hareket sistemi (2026-11-24)
+
+- Süreler ve eğriler `lib/motion.ts` kaynağından `website/src/layouts/Layout.astro`
+  tarafından CSS değişkenlerine çevrilir; `dialog::backdrop` üzerinde de açıkça tanımlanır.
+  Referanslar: Hisse Analizi `0fb5221` / `800b587`, Yemek Takibi `1dc787d3`,
+  TusAnkiM mobil `3f7a7de1` / `7c7bad41`, Belif `d3e9e78` / `069fb8e`.
+- `website/src/styles/motion.css`: etkin düğmeler ve planlayıcı seçimleri %97 / 150 ms
+  basma geri bildirimi verir. Native select korunur; alan ve gezinme çizgisi kısa geçişlerle
+  yanıt verir. Kart cevabı, puan, sayaç ve hesaplama sonuçları animasyon beklemez.
+- `website/src/lib/dialogMotion.ts` ve `styles/dialog-motion.css`: native arama penceresi
+  %95 ölçekten 200 ms'de, yan menü sağ kenardan 260 ms'de açılır. Çıkışlar %80 sürededir;
+  native modal, perde ve odak koruması çıkış bitene kadar kalır. Escape, backdrop ve kapat
+  aynı yolu kullanır; Ctrl/Cmd+K aramanın devam eden kapanışını tersine çevirebilir.
+- `styles/disclosure-motion.css`: FAQ, yardım ve planlayıcı details içerikleri destekleyen
+  tarayıcılarda 200/160 ms açılır/kapanır. Yardım bölüm seçicisi sayfayı itmeden ölçeklenir.
+  Intrinsic-size geçişi desteklemeyen tarayıcılar native details davranışını sürdürür.
+  Reduce Motion açıkken hareket kaldırılır; hash, Find-in-Page ve JS'siz details korunur.
+- Doğrulama: Astro check 0 hata/uyarı/ipucu; üretim build + verify 34 HTML sayfası ve
+  33 sitemap URL'sinde geçti. Chrome ve yerel WebKit motorunda gerçek giriş/çıkış,
+  perdeyle kapama, odak dönüşü, kapanışı yeniden açma ve canlı Reduce Motion kontrol edildi.
+  Yardım hash'i, planlayıcı basma/seçim, native FAQ açma/kapama ve JS'siz FAQ ayrıca doğrulandı.
+  WebKit üretim çıktısında sıfır çalışma zamanı hatası verdi; geliştirme HMR modül hatası
+  üretim çıktısında tekrarlanmadı. Bu kayıt fiziksel iPhone/VoiceOver testi yerine geçmez.
+- Son kök `npm run quality`: TypeScript temiz; 3.836 test geçti, 5 test atlandı; iOS
+  yapılandırması ve kaynak kayıt doğrulaması geçti.

@@ -26,18 +26,20 @@ interface Props {
     bodyStyle?: StyleProp<ViewStyle>;
     /** Let the contained card scroll without pulling a surrounding sheet. */
     inSheet?: boolean;
+    /** The editor's simpler layout: no deck line, and Question/Answer span the full width. */
+    compact?: boolean;
 }
 
 /** The editor and Browse render the same card templates, including every image on each side. */
 export function CardPreviewContent({ payload, deck, side, onSideChange, bodyHeight,
-    audioPlaybackRate = 1, metaStyle, bodyStyle, inSheet = false }: Props) {
+    audioPlaybackRate = 1, metaStyle, bodyStyle, inSheet = false, compact = false }: Props) {
     const colors = useThemeColors();
     const { l } = useI18n();
     const Body = inSheet ? SheetNoDrag : View;
     return <>
-        <Text style={metaStyle ?? [styles.meta, { color: colors.textMuted }]} numberOfLines={1}>
+        {compact ? null : <Text style={metaStyle ?? [styles.meta, { color: colors.textMuted }]} numberOfLines={1}>
             {deck?.name.replaceAll('::', ' › ') ?? '—'}
-        </Text>
+        </Text>}
         <SegmentedControl
             options={[
                 { value: 'question', label: l('Soru', 'Question') },
@@ -46,6 +48,7 @@ export function CardPreviewContent({ payload, deck, side, onSideChange, bodyHeig
             value={side}
             onChange={onSideChange}
             accessibilityLabel={l('Önizleme', 'Preview')}
+            fill={compact}
         />
         <Body style={[bodyStyle ?? [styles.body, { backgroundColor: colors.bgSecondary, borderColor: colors.border }], { height: bodyHeight }]}>
             {payload ? <CardWebView

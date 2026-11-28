@@ -42,13 +42,13 @@ için de kullanabilirsiniz.
 
 | Türkçe | İngilizce | Açıklama |
 | --- | --- | --- |
-| Yeni | New | Hiç görülmemiş kart. İstatistiklerde **Görülmemiş** (Unseen) olarak da geçer. |
+| Yeni | New | Çalışılmamış veya sıfırlanarak yeni kuyruğa alınmış kart. **Görülmemiş** (Unseen) istatistik etiketidir; geçmişin mutlaka boş olduğu anlamına gelmez. |
 | Öğrenme | Learning, Learn | Kısa adımlarla öğrenilmekte olan kart. |
-| Tekrar (kart) | Review | Öğrenilmiş, vadesi gelen kart. Cevap düğmesi olan **Tekrar** ile karıştırmayın. |
+| Tekrar (kart) | Review | Öğrenmeyi tamamlamış kart; vadesi henüz gelmemiş olabilir. Cevap düğmesi olan **Tekrar** ile karıştırmayın. |
 | Yeniden öğrenme | Relearning | Tekrarda unutulup yeniden kısa adımlarla çalışılan kart. |
 | Genç / Olgun | Young / Mature | Aralığı 21 günden kısa / en az 21 gün olan tekrar kartı. |
 | Askıya alınmış, Askıda | Suspended | Siz geri açana kadar gösterilmeyen kart. |
-| Gömülü | Buried | Yalnızca bugün için kenara konmuş kart. |
+| Gömülü | Buried | Çalışma günü sonuna kadar kenara konmuş kart; gün değişiminde gömme kalkar. |
 | Unutma | Lapse | Tekrar kartında **Tekrar** düğmesine basılması. |
 | Sürekli Unutulan Kart | Leech | Çok kez unutulan kart. Bkz. [Deste seçenekleri](06-deck-options.md#lapses). |
 
@@ -98,7 +98,7 @@ için de kullanabilirsiniz.
 | En fazla aralık | Maximum interval | Bir kartın alabileceği en uzun aralık. |
 | Başlangıç kolaylığı, Kolay bonusu, Zor aralık çarpanı, Aralık düzenleyici | Starting ease, Easy bonus, Hard interval multiplier, Interval modifier | Klasik zamanlayıcının çarpanları. |
 | Hedeflenen hatırlama oranı | Desired retention | FSRS'in hedeflediği hatırlama olasılığı, örneğin 0,90. Bkz. [FSRS](07-fsrs.md). |
-| Hafıza gücü, Zorluk, Hatırlanabilirlik | Stability, Difficulty, Retrievability | FSRS'in her kart için tuttuğu değerler. |
+| Hafıza gücü, Zorluk, Hatırlanabilirlik | Stability, Difficulty, Retrievability | FSRS-6 kararlılık ve zorluğu saklar; hatırlanabilirliği kararlılık ve geçen süreden hesaplar. Bunlar model değerleridir. |
 | Parametreleri optimize et | Optimize parameters | FSRS'i kendi tekrar geçmişinize göre ayarlar. |
 
 <a id="cards-terms"></a>

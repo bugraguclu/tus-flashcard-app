@@ -14,7 +14,7 @@
     "parts": [
       {
         "type": "text",
-        "value": "Dura mater ve arachnoid mater spinalis'in sonlandığı vertebra seviyesi:\n\n"
+        "value": "Erişkinde dura mater ve arachnoid mater spinalis'in tipik sonlanma seviyesi:\n\n"
       },
       {
         "type": "cloze",
@@ -23,7 +23,7 @@
       },
       {
         "type": "text",
-        "value": " vertebra seviyesinde sonlanır"
+        "value": " vertebra düzeyi (bireysel değişkenlik vardır)"
       }
     ],
     "extra": "",
@@ -177,7 +177,7 @@
     "parts": [
       {
         "type": "text",
-        "value": "Germ hücreli neoplazi in situ (GCNIS) zemininden gelişmeyen testis tümörleri (3):\n\n"
+        "value": "Germ hücreli neoplazi in situ (GCNIS) ile ilişkili olmayan testis tümörlerine örnekler:\n\n"
       },
       {
         "type": "cloze",
@@ -227,7 +227,7 @@
     "parts": [
       {
         "type": "text",
-        "value": "Esas olarak Gram negatif aerob basillere etkili antibiyotikler (3) → "
+        "value": "Gram negatif aerob basillere etkili ilaç ve sınıflarına örnekler → "
       },
       {
         "type": "cloze",
@@ -264,11 +264,11 @@
       {
         "type": "cloze",
         "index": 1,
-        "answer": "tüberküloz, mantar"
+        "answer": "tüberküloz"
       },
       {
         "type": "text",
-        "value": " enfeksiyonlarının sıklığı artar"
+        "value": " riski artar"
       }
     ],
     "extra": "",
@@ -300,11 +300,11 @@
       {
         "type": "cloze",
         "index": 1,
-        "answer": "X'e bağlı infantil agamaglobulinemi"
+        "answer": "X'e bağlı agamaglobulinemi"
       },
       {
         "type": "text",
-        "value": ") → tanı koydurucu bulguları → tonsiller "
+        "value": ") → şüphe uyandıran tipik bulguları → tonsiller "
       },
       {
         "type": "cloze",
@@ -313,16 +313,16 @@
       },
       {
         "type": "text",
-        "value": " / LAP ve splenomegali "
+        "value": " / Lenfoid doku "
       },
       {
         "type": "cloze",
         "index": 2,
-        "answer": "yok"
+        "answer": "azalmış"
       },
       {
         "type": "text",
-        "value": " / CD19-20 "
+        "value": " / CD19+ / CD20+ B hücre sayısı "
       },
       {
         "type": "cloze",
@@ -354,7 +354,7 @@
     "parts": [
       {
         "type": "text",
-        "value": "PPI tedavisine yanıtsız belirtiler + baryumlu grafide halkalı görünüm (kedi kuyruğunu andıran yuvarlak çizgiler):\n\n"
+        "value": "Özofagus belirtileri ve baryumlu grafide halkalı görünüm varsa düşünülebilecek hastalık:\n\n"
       },
       {
         "type": "cloze",
@@ -422,7 +422,7 @@
     "parts": [
       {
         "type": "text",
-        "value": "Pulmoner sekestrasyon özellikleri:\n\nHava yolundan "
+        "value": "Pulmoner sekestrasyon özellikleri:\n\nNormal trakeobronşiyal ağaçtan "
       },
       {
         "type": "cloze",
@@ -431,7 +431,7 @@
       },
       {
         "type": "text",
-        "value": "\n\nDoğrudan "
+        "value": "\n\nSistemik arterden, sıklıkla "
       },
       {
         "type": "cloze",
@@ -449,7 +449,7 @@
       },
       {
         "type": "text",
-        "value": " akciğer enfeksiyonlarına yol açar"
+        "value": " akciğer enfeksiyonlarına yol açabilir"
       }
     ],
     "extra": "",

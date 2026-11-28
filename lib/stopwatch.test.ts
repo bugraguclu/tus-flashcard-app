@@ -183,11 +183,12 @@ describe('hand entry', () => {
         expect(manualSessionProblem({ ...entry, startMs: NOW - 24 * 60 * MINUTE - MINUTE, endMs: NOW, breakMs: 0 }, NOW)).toBe('tooLong');
     });
 
-    it('refuses breaks longer than the span and leaves at least a minute of study', () => {
+    it('refuses breaks longer than the span and leaves at least five minutes of study', () => {
         expect(manualSessionProblem({ ...entry, breakMs: 91 * MINUTE }, NOW)).toBe('break');
         expect(manualSessionProblem({ ...entry, breakMs: -MINUTE }, NOW)).toBe('break');
         expect(manualSessionProblem({ ...entry, breakMs: 90 * MINUTE }, NOW)).toBe('tooShort');
-        expect(manualSessionProblem({ ...entry, breakMs: 89 * MINUTE }, NOW)).toBeNull();
+        expect(manualSessionProblem({ ...entry, breakMs: 85 * MINUTE + 1 }, NOW)).toBe('tooShort');
+        expect(manualSessionProblem({ ...entry, breakMs: 85 * MINUTE }, NOW)).toBeNull();
     });
 
     it('refuses a total break with no break counted, as TUSBuddy does', () => {
@@ -481,4 +482,12 @@ describe('a stopwatch left running', () => {
         const onBreak = pauseStopwatch(startStopwatch('Anatomi', 1, T0), T0 + HOUR);
         expect(looksForgotten(onBreak, T0 + 12 * HOUR)).toBe(false);
     });
+});
+
+
+it('restricts new manual sessions to starts within the last 24 hours without blocking an old note-only edit', () => {
+    const entry = { startMs: T0, endMs: T0 + 60 * MINUTE, breakMs: 0 };
+    expect(manualSessionProblem(entry, T0 + 24 * 60 * MINUTE)).toBeNull();
+    expect(manualSessionProblem(entry, T0 + (24 * 60 + 1) * MINUTE)).toBe('past');
+    expect(manualSessionProblem(entry, T0 + 48 * 60 * MINUTE, true)).toBeNull();
 });

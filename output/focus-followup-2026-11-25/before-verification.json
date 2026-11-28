@@ -1,0 +1,137 @@
+[
+  {
+    "engine": "chromium",
+    "width": 1000,
+    "theme": "dark",
+    "case": "search clear hover, keyboard, 44pt target and Space clearing",
+    "hover": {
+      "target": {
+        "background": "linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06))",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": null,
+      "rect": {
+        "x": 851,
+        "y": 125,
+        "width": 44,
+        "height": 42,
+        "top": 125,
+        "right": 895,
+        "bottom": 167,
+        "left": 851
+      }
+    },
+    "focus": {
+      "target": {
+        "background": "none",
+        "outline": "solid",
+        "width": "2px",
+        "radius": "0px"
+      },
+      "face": null,
+      "rect": {
+        "x": 851,
+        "y": 125,
+        "width": 44,
+        "height": 42,
+        "top": 125,
+        "right": 895,
+        "bottom": 167,
+        "left": 851
+      }
+    },
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "width": 1000,
+    "theme": "dark",
+    "case": "password accessory rounded feedback and show/hide preserving value",
+    "hover": {
+      "target": {
+        "background": "linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06))",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": null,
+      "rect": {
+        "x": 665,
+        "y": 259,
+        "width": 44,
+        "height": 44,
+        "top": 259,
+        "right": 709,
+        "bottom": 303,
+        "left": 665
+      }
+    },
+    "focus": {
+      "target": {
+        "background": "none",
+        "outline": "solid",
+        "width": "2px",
+        "radius": "0px"
+      },
+      "face": null,
+      "rect": {
+        "x": 665,
+        "y": 259,
+        "width": 44,
+        "height": 44,
+        "top": 259,
+        "right": 709,
+        "bottom": 303,
+        "left": 665
+      }
+    },
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "width": 1000,
+    "theme": "dark",
+    "case": "recorder pause/resume/redo face, Space and caption click (synthetic microphone)",
+    "hover": {
+      "target": {
+        "background": "linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06))",
+        "outline": "none",
+        "width": "3px",
+        "radius": "0px"
+      },
+      "face": null,
+      "rect": {
+        "x": 390,
+        "y": 481.5,
+        "width": 48,
+        "height": 67,
+        "top": 481.5,
+        "right": 438,
+        "bottom": 548.5,
+        "left": 390
+      }
+    },
+    "focus": {
+      "target": {
+        "background": "none",
+        "outline": "solid",
+        "width": "2px",
+        "radius": "0px"
+      },
+      "face": null,
+      "rect": {
+        "x": 390,
+        "y": 481.5,
+        "width": 48,
+        "height": 67,
+        "top": 481.5,
+        "right": 438,
+        "bottom": 548.5,
+        "left": 390
+      }
+    },
+    "pass": true
+  }
+]

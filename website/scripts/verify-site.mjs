@@ -331,6 +331,13 @@ check(puanHtml.includes('data-score-warn role="alert"'), 'puan-hesapla: validati
 check(puanHtml.includes('Klinik puanı: %40 Temel + %60 Klinik; Temel puanı: %60 Temel + %40 Klinik'), 'puan-hesapla: missing accurate weight footnote');
 
 const refHtml = fs.readFileSync(path.join(DIST, 'referanslar/index.html'), 'utf8');
+const referenceSummary = JSON.parse(fs.readFileSync(path.join(WEBSITE_ROOT, 'src/data/generated/references-summary.json'), 'utf8'));
+if (catalogData.catalogShaShort !== referenceSummary.katalogShaShort) {
+  for (const [name, html] of [['home', indexHtml], ['guide', guideHtml], ['references', refHtml]]) {
+    check(html.includes('Dağıtılan paketin içerik özeti bu analizden farklıdır.'), `${name}: missing reference/catalog version boundary`);
+  }
+}
+
 check(refHtml.includes('for="ref-pre"'), 'referanslar: checkbox label must explicitly associate via for="ref-pre"');
 
 verifySearchOutput({ dist: DIST, htmlFiles, check });

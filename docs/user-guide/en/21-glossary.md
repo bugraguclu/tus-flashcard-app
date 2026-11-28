@@ -42,13 +42,13 @@ you are looking for in Anki resources.
 
 | English | Turkish | Description |
 | --- | --- | --- |
-| New | Yeni | A card never seen. In the statistics it also appears as **Unseen** (Görülmemiş). |
+| New | Yeni | An unstudied card or one reset into the new queue. **Unseen** is a statistics label; the review history need not be empty. |
 | Learning, Learn | Öğrenme | A card being learned in short steps. |
-| Review | Tekrar (kart) | A learned card that is due. In Turkish the **Again** button is also called "Tekrar"; do not mix the two up. |
+| Review | Tekrar (kart) | A card that has finished learning; it may not be due yet. In Turkish **Again** is also called "Tekrar"; do not mix the two up. |
 | Relearning | Yeniden öğrenme | A card forgotten during review and studied again in short steps. |
 | Young / Mature | Genç / Olgun | A review card with an interval shorter than 21 days / of at least 21 days. |
 | Suspended | Askıya alınmış, Askıda | A card that is not shown until you turn it back on. |
-| Buried | Gömülü | A card set aside for today only. |
+| Buried | Gömülü | A card set aside until the study day ends; the bury clears at rollover. |
 | Lapse | Unutma | Tapping **Again** on a review card. |
 | Leech | Sürekli Unutulan Kart | A card forgotten many times. See [Deck options](06-deck-options.md#lapses). |
 
@@ -98,7 +98,7 @@ you are looking for in Anki resources.
 | Maximum interval | En fazla aralık | The longest interval a card can get. |
 | Starting ease, Easy bonus, Hard interval multiplier, Interval modifier | Başlangıç kolaylığı, Kolay bonusu, Zor aralık çarpanı, Aralık düzenleyici | The classic scheduler's multipliers. |
 | Desired retention | Hedeflenen hatırlama oranı | The recall probability FSRS aims for, for example 0.90. See [FSRS](07-fsrs.md). |
-| Stability, Difficulty, Retrievability | Hafıza gücü, Zorluk, Hatırlanabilirlik | The values FSRS keeps for each card. |
+| Stability, Difficulty, Retrievability | Hafıza gücü, Zorluk, Hatırlanabilirlik | FSRS-6 stores stability and difficulty; retrievability is computed from stability and elapsed time. These are model values. |
 | Optimize parameters | Parametreleri optimize et | Tunes FSRS to your own review history. |
 
 <a id="cards-terms"></a>

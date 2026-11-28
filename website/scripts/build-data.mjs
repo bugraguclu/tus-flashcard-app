@@ -4,6 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import JSZip from 'jszip';
+import { PUBLIC_DEMO_QIDS } from './demo-review.mjs';
+import { reviewedDemoContent } from './demo-editorial.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEBSITE_ROOT = path.resolve(__dirname, '..');
@@ -380,6 +382,7 @@ function buildDemoCards(rawRef, notesMap) {
     const extraClean = note.f1 && !/<img/i.test(note.f1)
       ? sanitizeCardText(note.f1, { keepCloze: false }).replace(/\n+/g, ' ').trim()
       : '';
+    const reviewed = reviewedDemoContent(ref.qid, parts, extraClean);
 
     cards.push({
       id: `demo-${item.qid.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
@@ -393,10 +396,9 @@ function buildDemoCards(rawRef, notesMap) {
       olculenBilgi: ref.olculenBilgi,
       cardId: `BKA-${String(note.id).slice(-6)}`,
       activeCloze: item.activeCloze ?? 1,
-      parts,
-      extra: extraClean,
+      ...reviewed,
       osymUrl: OSYM_ARCHIVE_URL,
-      // Typical FSRS-6 first-review intervals (defaults: w0..w3)
+      // Fixed UI demonstration labels, not live or default FSRS-6 predictions.
       intervals: {
         again: '10 dk',
         hard: '1 gün',
@@ -460,6 +462,7 @@ function buildDemoDecks(rawRef, notesMap) {
     const extraClean = note.f1 && !/<img/i.test(note.f1)
       ? sanitizeCardText(note.f1, { keepCloze: false }).replace(/\n+/g, ' ').trim()
       : '';
+    const reviewed = reviewedDemoContent(ref.qid, parts, extraClean);
 
     const qNum = ref.qid.split('-')[1] || ref.qid;
     const isPreExam = ref.sinav === '2026/2' && ref.sinavOncesiSurumde === 'evet';
@@ -472,12 +475,11 @@ function buildDemoDecks(rawRef, notesMap) {
       topic: `${ref.sinav} TUS · ${qNum}`,
       sinav: ref.sinav,
       qid: ref.qid,
-      verifiedLabel: isPreExam ? '2026/2 TUS · a78ae1f Doğrudan' : `${ref.sinav} TUS · Doğrudan`,
+      verifiedLabel: isPreExam ? '2026/2 · Bilgi a78ae1f sürümünde de var (ön değerlendirme)' : `${ref.sinav} TUS · Doğrudan`,
       olculenBilgi: stripForbiddenMeta(String(ref.olculenBilgi ?? '')).trim(),
       cardId: `BKA-${String(note.id).slice(-6)}`,
       activeCloze,
-      parts,
-      extra: extraClean,
+      ...reviewed,
       initialBucket: BUCKETS[slotIdx] ?? 'new',
       intervals: {
         again: '10 dk',
@@ -503,7 +505,7 @@ function buildDemoDecks(rawRef, notesMap) {
 
     const pool = [];
     for (const ref of rawRef.kayitlar) {
-      if (ref.rozet !== 'DOGRUDAN' || ref.ders !== branch.ders) continue;
+      if (ref.rozet !== 'DOGRUDAN' || ref.ders !== branch.ders || !PUBLIC_DEMO_QIDS.has(ref.qid)) continue;
       const nid = Array.isArray(ref.notIds) && ref.notIds.length > 0 ? Number(ref.notIds[0]) : null;
       if (!nid || usedNids.has(nid)) continue;
       const note = notesMap.get(nid);
@@ -538,9 +540,6 @@ function buildDemoDecks(rawRef, notesMap) {
       if (card) branchCards.push(card);
     }
 
-    if (branchCards.length < CARDS_PER_DECK) {
-      throw new Error(`Insufficient safe cards for ${branch.deckId}: got ${branchCards.length}, expected ${CARDS_PER_DECK}`);
-    }
     cards.push(...branchCards);
   }
 
@@ -614,7 +613,7 @@ function verifyOutputs(catalog, summary, records, demoCards, demoDecks) {
   assertEq(summary.preExam2026_2.preExamHayir, 2, '2026/2 pre-exam hayir');
   assertEq(summary.preExam2026_2.topicCoverage, 192, '2026/2 topic coverage');
   assertEq(demoCards.length, 11, 'demo cards count');
-  assertEq(demoDecks.cards.length, 44, 'demo deck cards count');
+  assertEq(demoDecks.cards.length, PUBLIC_DEMO_QIDS.size, 'reviewed demo deck cards count');
 }
 
 async function main() {

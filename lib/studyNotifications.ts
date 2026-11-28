@@ -62,7 +62,10 @@ function mapPermission(status: Notifications.NotificationPermissionsStatus): Stu
     }
 
     const authorized = isIosAuthorized(status);
-    const allowsAlert = authorized && status.ios?.allowsAlert !== false;
+    // Provisional permission only delivers quietly in Notification Center, even if iOS
+    // reports the alert interaction as enabled. It still needs an explicit authorization request.
+    const provisional = status.ios?.status === Notifications.IosAuthorizationStatus.PROVISIONAL;
+    const allowsAlert = authorized && !provisional && status.ios?.allowsAlert !== false;
     let state: StudyNotificationPermissionState;
 
     if (authorized) {

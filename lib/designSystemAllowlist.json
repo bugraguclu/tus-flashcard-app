@@ -175,7 +175,7 @@
     "touch": 1
   },
   "components/stopwatch/LiveSessionCard.tsx": {
-    "touch": 2,
+    "touch": 1,
     "smallTouch": 1
   },
   "components/stopwatch/NoStudyPlanCard.tsx": {

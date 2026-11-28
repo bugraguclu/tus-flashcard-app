@@ -51,7 +51,7 @@ interface StudyDayBoxProps extends Omit<ViewProps, 'style' | 'children'> {
     isToday: boolean;
     /** Faded: a day still to come, or a neighbouring month's day in a month grid. */
     dimmed?: boolean;
-    /** The day the calendar below the grid is scrolled to. Today keeps its own outline. */
+    /** The day selected in the calendar. Today keeps its own outline. */
     selected?: boolean;
     isCompact: boolean;
     /** Full-contrast date numbers. */

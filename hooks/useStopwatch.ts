@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
+import { commitStopwatchWrite } from '../lib/stopwatchWrites';
+import { normalizeStopwatchProgram, programPhasePosition, type StopwatchProgram } from '../lib/stopwatchProgram';
 import { useFocusEffect } from 'expo-router';
 import {
-    MIN_SESSION_MS,
-    finishStopwatch,
     pauseStopwatch,
     resumeStopwatch,
     setStopwatchNote,
-    startStopwatch,
     stopwatchElapsed,
     type RunningStopwatch,
     type StopwatchPrefs,
@@ -15,7 +14,9 @@ import {
     type StudySessionRecord,
 } from '../lib/stopwatch';
 import {
-    insertStudySession,
+    deleteStudySession,
+    finishStoredStopwatch,
+    startStoredStopwatch,
     loadRunningStopwatch,
     loadStopwatchPrefs,
     saveRunningStopwatch,
@@ -37,6 +38,7 @@ export function useStopwatch(buildAlertCopy: (state: RunningStopwatch, prefs: St
     const [prefs, setPrefs] = useState<StopwatchPrefs>(() => loadStopwatchPrefs());
     const [running, setRunning] = useState<RunningStopwatch | null>(() => loadRunningStopwatch());
     const [nowMs, setNowMs] = useState(() => Date.now());
+    const activeWrite = useRef(false);
     const copyRef = useRef(buildAlertCopy);
     copyRef.current = buildAlertCopy;
 
@@ -50,10 +52,14 @@ export function useStopwatch(buildAlertCopy: (state: RunningStopwatch, prefs: St
     // Storage is the source of truth: a restore, or the same collection open in another web tab,
     // may have changed it while this screen was out of sight.
     const reload = useCallback(() => {
-        setPrefs(loadStopwatchPrefs());
-        setRunning(loadRunningStopwatch());
+        if (activeWrite.current) return;
+        const nextPrefs = loadStopwatchPrefs();
+        const next = loadRunningStopwatch();
+        setPrefs(nextPrefs);
+        setRunning(next);
         setNowMs(Date.now());
-    }, []);
+        syncAlert(next, nextPrefs);
+    }, [syncAlert]);
 
     useFocusEffect(reload);
 
@@ -71,59 +77,71 @@ export function useStopwatch(buildAlertCopy: (state: RunningStopwatch, prefs: St
         return () => clearInterval(timer);
     }, [isRunning]));
 
-    const commitRunning = useCallback((next: RunningStopwatch | null, nextPrefs: StopwatchPrefs) => {
-        saveRunningStopwatch(next);
-        setRunning(next);
-        setNowMs(Date.now());
-        syncAlert(next, nextPrefs);
-    }, [syncAlert]);
+    // Serialize durable writes, so a pause/note/finish queued while a web commit is pending
+    // sees its predecessor's state and a retry never creates a second recording.
+    const writes = useRef<Promise<unknown>>(Promise.resolve());
+    const perform = useCallback(<T,>(write: () => T, undoSession?: (result: T) => void): Promise<T> => {
+        const result = writes.current.then(async () => {
+            activeWrite.current = true;
+            let saved: T;
+            try {
+                saved = await commitStopwatchWrite(write, undoSession);
+            } finally {
+                activeWrite.current = false;
+            }
+            reload();
+            return saved;
+        });
+        writes.current = result.catch(() => undefined);
+        return result;
+    }, [reload]);
 
-    const updatePrefs = useCallback((patch: Partial<StopwatchPrefs>): StopwatchPrefs => {
-        const next = saveStopwatchPrefs({ ...prefs, ...patch });
-        setPrefs(next);
-        // The reminder switch and the block lengths decide what is pending.
-        if (running) syncAlert(running, next);
-        return next;
-    }, [prefs, running, syncAlert]);
+    const updatePrefs = useCallback((patch: Partial<StopwatchPrefs> | ((current: StopwatchPrefs) => Partial<StopwatchPrefs>)) => perform(() => {
+        const current = loadStopwatchPrefs();
+        return saveStopwatchPrefs({ ...current, ...(typeof patch === 'function' ? patch(current) : patch) });
+    }), [perform]);
 
-    const start = useCallback((subject: string, pass: number, kind: StudyKind) => {
-        const state = startStopwatch(subject, pass, Date.now(), kind);
-        // Remembered as the choice "Çalışmaya Başla" offers first next time.
-        const nextPrefs = saveStopwatchPrefs({ ...prefs, plan: { subject: state.subject, kind: state.kind, pass: state.pass } });
-        setPrefs(nextPrefs);
-        commitRunning(state, nextPrefs);
-    }, [prefs, commitRunning]);
+    const start = useCallback((subject: string, pass: number, kind: StudyKind, program?: StopwatchProgram) => {
+        const now = Date.now();
+        return perform(() => startStoredStopwatch(subject, pass, kind, now, program));
+    }, [perform]);
 
-    /** Write the running session's note ("Çalışma Notu"), saved with it when it stops. */
-    const setNote = useCallback((note: string) => {
-        if (running) commitRunning(setStopwatchNote(running, note), prefs);
-    }, [running, prefs, commitRunning]);
+    const changeRunning = useCallback((change: (state: RunningStopwatch) => RunningStopwatch) => perform(() => {
+        const current = loadRunningStopwatch();
+        if (current) saveRunningStopwatch(change(current));
+    }), [perform]);
+
+    const setProgram = useCallback((program: StopwatchProgram) => changeRunning((current) => {
+        const next = normalizeStopwatchProgram(program);
+        const currentIndex = current.program
+            ? programPhasePosition(current.program, 'study', stopwatchElapsed(current, Date.now()).studyMs)?.index ?? 0
+            : 0;
+        if (!next || next.mode !== current.program?.mode || currentIndex >= next.studyMinutes.length) {
+            throw new Error('Invalid stopwatch program');
+        }
+        return { ...current, program: next };
+    }), [changeRunning]);
+
+    const setNote = useCallback((note: string) => changeRunning((current) => setStopwatchNote(current, note)), [changeRunning]);
 
     const pause = useCallback(() => {
-        if (running) commitRunning(pauseStopwatch(running, Date.now()), prefs);
-    }, [running, prefs, commitRunning]);
+        const now = Date.now();
+        return changeRunning((current) => pauseStopwatch(current, now));
+    }, [changeRunning]);
 
     const resume = useCallback(() => {
-        if (running) commitRunning(resumeStopwatch(running, Date.now()), prefs);
-    }, [running, prefs, commitRunning]);
-
-    /**
-     * Stop and save. Returns the stored session, or null when it was shorter than a minute and so
-     * not kept. The session is stored before the stopwatch is cleared: if storing fails, the
-     * stopwatch keeps running and nothing is lost.
-     */
-    const finish = useCallback((): StudySessionRecord | null => {
-        if (!running) return null;
         const now = Date.now();
-        const draft = finishStopwatch(running, now);
-        const record = draft.studyMs >= MIN_SESSION_MS ? insertStudySession(draft, 'timer', now) : null;
-        commitRunning(null, prefs);
-        return record;
-    }, [running, prefs, commitRunning]);
+        return changeRunning((current) => resumeStopwatch(current, now));
+    }, [changeRunning]);
 
-    const discard = useCallback(() => {
-        commitRunning(null, prefs);
-    }, [prefs, commitRunning]);
+    const finish = useCallback((): Promise<StudySessionRecord | null> => {
+        const now = Date.now();
+        return perform(() => finishStoredStopwatch(now), (record) => {
+            if (record) deleteStudySession(record.id);
+        });
+    }, [perform]);
+
+    const discard = useCallback(() => perform(() => saveRunningStopwatch(null)), [perform]);
 
     return {
         prefs,
@@ -135,6 +153,7 @@ export function useStopwatch(buildAlertCopy: (state: RunningStopwatch, prefs: St
         pause,
         resume,
         setNote,
+        setProgram,
         finish,
         discard,
         /** Read the preferences and the running stopwatch from storage again (pull-to-refresh). */

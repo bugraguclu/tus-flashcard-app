@@ -7,21 +7,22 @@ web_path: /yardim/tusankim-nedir
 app_help: help?article=welcome
 app_screens:
   - "Yardım merkezi açılış makalesi — app/help.tsx (yeni)"
-  - "Ayarlar › Hakkında — app/settings.tsx (renderAbout)"
-verified_against: master c6108e6 (2026-10-25)
+  - "Ayarlar › Hakkında — components/settings/SettingsScreen.tsx (renderAbout)"
+verified_against: local d6b3cf3 (2026-11-27; içerik denetimi, docs/claims/start-help-claims.md)
 ---
 
 # TusAnkiM nedir?
 
-TusAnkiM, TUS'a (Tıpta Uzmanlık Sınavı) hazırlananlar için yapılmış bir bilgi kartı uygulamasıdır.
-Kartlarınızı aralıklı tekrar yöntemiyle, yani tam unutmak üzereyken karşınıza çıkararak çalıştırır.
+TusAnkiM, TUS'a (Tıpta Uzmanlık Eğitimi Giriş Sınavı) hazırlananlar için yapılmış bir bilgi kartı uygulamasıdır.
+Aralıklı tekrar zamanlayıcısı, verdiğiniz cevaplara ve ayarlarınıza göre kartları yeniden planlar;
+tam olarak ne zaman unutacağınızı ölçmez.
 Kendi kartlarınızı yazabilir, Anki'de hazırladığınız desteleri içe aktarabilir veya hazır TUS kart
 paketini ücretsiz kurabilirsiniz.
 
 <a id="what-you-can-do"></a>
 ## Neler yapabilirsiniz?
 
-- **Çalışmak:** Kartın sorusunu görür, cevabı açar, ne kadar iyi hatırladığınızı dört düğmeden
+- **Çalışmak:** Kartın sorusunu görür, cevabı açar, ne kadar iyi hatırladığınızı değerlendirme düğmelerinden
   biriyle söylersiniz. Uygulama kartın ne zaman yeniden geleceğini buna göre hesaplar.
   Bkz. [Çalışma ekranı](05-studying.md).
 - **Kart yazmak:** Biçimlendirme, resim, ses kaydı, fotoğraf üzerine çizim ve boşluk doldurma
@@ -30,41 +31,48 @@ paketini ücretsiz kurabilirsiniz.
   deste için ayrı çalışma ayarı kullanabilirsiniz. Bkz. [Desteler](04-decks.md) ve
   [Deste seçenekleri](06-deck-options.md).
 - **Aramak ve toplu işlem yapmak:** **Kartlarım** ekranında bütün kartlarınızı arayabilir,
-  etiketleyebilir, bayraklayabilir, taşıyabilir veya askıya alabilirsiniz.
+  etiketleyebilir, bayraklayabilir, taşıyabilir veya askıya alabilirsiniz. Hazır TUS kartlarında
+  bazı düzenleme ve taşıma işlemleri sınırlandırılır.
   Bkz. [Kartlarım ve arama](10-browser-and-search.md).
 - **İlerlemenizi izlemek:** İstatistikler, günlük seri, çalışma takvimi ve ders çalışma süresini
   ölçen **Kronometre**. Bkz. [İstatistikler](12-statistics.md) ve
   [Kronometre ve çalışma takvimi](13-stopwatch-and-calendar.md).
-- **Anki ile veri alışverişi:** `.apkg` ve `.colpkg` paketlerini, CSV/TSV/TXT dosyalarını içe ve
-  dışa aktarabilirsiniz. Bkz. [İçe ve dışa aktarma](14-import-export.md) ve
+- **Anki ile veri alışverişi:** Desteklenen kişisel `.apkg` ve `.colpkg` paketleri ile metin
+  dosyalarını içe/dışa aktarabilirsiniz; hazır TUS paketi ve ilerlemesi dışa aktarılmaz.
+  Biçim ve kapsam sınırları için bkz. [İçe ve dışa aktarma](14-import-export.md) ve
   [Anki ile birlikte kullanma](19-using-with-anki.md).
 
 <a id="your-data"></a>
 ## Verileriniz nerede durur?
 
-- Kartlarınız, tekrar geçmişiniz, yedekleriniz ve ayarlarınız **yalnızca cihazınızda** saklanır.
-  Hesap açmanız gerekmez; kartlarınız ve çalışma geçmişiniz hiçbir sunucuya gönderilmez. Uygulamada
-  reklam, analitik veya takip yoktur.
-- Uygulama tamamen **çevrimdışı** çalışır. İnternet bağlantısı çalışmak için gerekmez.
-- **Uygulamayı silerseniz cihazdaki bütün verileri de silinir.** Silmeden önce koleksiyonunuzu
-  dışa aktarın.
+- Koleksiyonunuz iPhone'da yerel veritabanında, web önizlemesinde tarayıcı deposunda tutulur;
+  uygulama kartları ve çalışma geçmişini otomatik olarak sunucuya eşitlemez. Hesap olmadan
+  çalışabilirsiniz. Hesap sunucusu tanımlanmış derlemelerde isteğe bağlı hesap özelliği ad,
+  e-posta ve hesap bilgilerini sunucuya gönderir; koleksiyonu eşitlemez.
+- Kurulu kartlarla yerel çalışma **çevrimdışı** yapılabilir. Web ilk yükleme/önbellek ve hazır
+  paket indirmesinde internet gerektirebilir; hesap işlemleri de ağ bağlantısı kullanır.
+- **iPhone'da Uygulamayı Sil**, uygulamanın yerel koleksiyonunu da kaldırır; **Uygulamayı Boşalt**
+  veriyi koruyan farklı bir işlemdir. Silmeden önce kişisel kartlarınızı dışa aktarın ve
+  yedeklerinizi cihaz dışında saklayın.
 - Cihazlar arasında **otomatik eşitleme yoktur**. Kartlarınızı başka bir cihaza taşımak için
   koleksiyonunuzu dışa aktarıp diğer cihazda içe aktarırsınız.
   Bkz. [İçe ve dışa aktarma](14-import-export.md).
-- Uygulama cihazda otomatik yedek alır. Cihazınızı kaybetmeye karşı korunmak için ara sıra
-  koleksiyonunuzu **⋮ › Dışa aktar** ile bir `.colpkg` dosyası olarak **Dosyalar** uygulamasına veya
-  bilgisayarınıza kaydedin. Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md#share-backup).
+- Otomatik yedek açıksa uygulama değişiklikleri ayarlanan aralık ve uygun çalışma penceresinde
+  yerel yedeğe alır. Kişisel kartlarınızı **⋮ › Dışa aktar** ile `.colpkg` olarak ayrıca saklayabilirsiniz;
+  bu dosya hazır TUS paketini, onun ilerlemesini veya bütün uygulama verilerini kapsamaz.
+  Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md#share-backup).
 
 > **Web sürümünde:** Uygulamanın tarayıcıda açılan bir önizlemesi de vardır
-> (`tusankim.vercel.app`). Orada koleksiyon tarayıcınızın kendi deposunda tutulur ve hiçbir yere
-> yüklenmez; tarayıcının site verilerini silerseniz koleksiyon da silinir. Asıl uygulama iPhone
-> uygulamasıdır.
+> (`tusankim.vercel.app`). Koleksiyon tarayıcı deposundadır ve otomatik bulut eşitlemesi yoktur;
+> sitenin verilerini silmek koleksiyonu kaybettirebilir. Web önizlemesi iPhone sürümünün bütün
+> cihaz davranışlarını doğrulamaz; tek yayın hedefi iPhone'dur.
 
 <a id="tus-card-pack"></a>
 ## Hazır TUS kart paketi
 
-Deste listesinde, kendi destelerinizin yanında isteğe bağlı bir hazır paket görürsünüz: 12 temel ve
-klinik bilim dersinde 9.575 kart. Paket ücretsiz kurulur ve kendi kartlarınıza dokunmaz.
+Deste listesinde isteğe bağlı hazır paket görürsünüz: 11 temel/klinik çalışma alanı ile
+**Deneme ve Soru** grubunda toplam 9.575 kart. Güncel ücretsiz beta ayarında kurulum ödeme istemez;
+kişisel kartlar paket kurulumundan korunur.
 Bkz. [TUS Kartları paketi](17-tus-card-pack.md).
 
 <a id="important"></a>
@@ -82,9 +90,9 @@ Bkz. [TUS Kartları paketi](17-tus-card-pack.md).
 <a id="using-this-guide"></a>
 ## Bu kılavuzu kullanma
 
-- Uygulamada bir ekranın başlığındaki **ⓘ** veya bir ayar kartındaki **?** düğmesi o ekranın kısa
-  açıklamasını açar. Açıklamanın altındaki **Daha fazla bilgi** bağlantısı sizi bu kılavuzun ilgili
-  bölümüne getirir.
+- Bu web rehberinde **Bu rehberde** menüsünü ve açılır konu gruplarını kullanabilirsiniz.
+  Uygulamada bazı ayar kartlarının **?** düğmesi kısa açıklama açar; bu klasördeki planlanan
+  Yardım merkezi ve bütün ekranlardan **Daha fazla bilgi** bağlantıları henüz uygulanmış değildir.
 - Yeni başlıyorsanız sırayla [Temel kavramlar](02-key-concepts.md) ve
   [Hızlı başlangıç](03-quick-start.md) bölümlerini okuyun.
 - Bir sorunla karşılaştıysanız [Sık sorulanlar ve sorun giderme](20-faq.md) bölümüne bakın.

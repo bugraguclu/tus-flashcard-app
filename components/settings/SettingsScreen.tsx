@@ -70,6 +70,7 @@ import { EmptyState, LoadingState, Notice } from '../ui/Feedback';
 import { SearchField } from '../ui/Fields';
 import { PRIVACY_URL, SUPPORT_URL } from '../../lib/legalLinks';
 import AccountSettingsRow from '../account/AccountSettingsRow';
+import ThemePersonalizationSection from './ThemePersonalizationSection';
 import { ListRow, SelectRow, SwitchRow, ValueRow } from '../ui/Rows';
 import { Stepper } from '../ui/Stepper';
 import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon, CheckIcon, ExternalLinkIcon, RefreshIcon } from '../ui/icons';
@@ -337,6 +338,7 @@ export default function SettingsScreen({ section: activeSection }: { section: Se
     const [tapSide, setTapSide] = useState<TapSide>('question');
     const [notificationThresholdPickerVisible, setNotificationThresholdPickerVisible] = useState(false);
     const [maintenanceAction, setMaintenanceAction] = useState<'check' | 'audit' | 'optimize' | 'reset' | null>(null);
+    const [colorPickerDragging, setColorPickerDragging] = useState(false);
     // "✓ Kaydedildi" confirms the save with a single beat as it appears.
     const savedPulse = useSuccessPulse(showSaved);
 
@@ -894,6 +896,11 @@ export default function SettingsScreen({ section: activeSection }: { section: Se
                         { value: 'light' as const, label: l('Açık', 'Light') },
                         { value: 'dark' as const, label: l('Koyu', 'Dark') },
                     ]}
+                />
+                <ThemePersonalizationSection
+                    value={settings.themePersonalization}
+                    onChange={(next) => updateSetting('themePersonalization', next)}
+                    onPickerDraggingChange={setColorPickerDragging}
                 />
             </Card>
             <Card padded title={l('Vurgu rengi', 'Accent colour')}>
@@ -1474,6 +1481,7 @@ export default function SettingsScreen({ section: activeSection }: { section: Se
             />
             <ScrollView
                 showsVerticalScrollIndicator={false}
+                scrollEnabled={colorPickerDragging ? false : undefined}
                 contentContainerStyle={styles.scrollContent}
                 contentInsetAdjustmentBehavior="never"
                 automaticallyAdjustContentInsets={false}

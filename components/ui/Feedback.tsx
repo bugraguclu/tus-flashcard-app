@@ -162,6 +162,9 @@ export function ProgressBar({ value, color, accessibilityLabel, style }: Progres
             accessibilityRole="progressbar"
             accessibilityLabel={accessibilityLabel}
             accessibilityValue={{ min: 0, max: 100, now: Math.round(fraction * 100) }}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(fraction * 100)}
         >
             <View style={[styles.fill, { width: `${fraction * 100}%`, backgroundColor: color ?? colors.accent }]} />
         </View>
