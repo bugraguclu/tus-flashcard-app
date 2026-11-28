@@ -2,8 +2,6 @@ import type { AnkiCard, Note } from './models';
 import type { FsrsMemoryState } from './fsrs';
 import type { IntervalBalancer } from './schedulingIntervals';
 import type { TextSizeLevel } from './textScale';
-import type { ThemePersonalization, ThemeStyleKind } from './themePalettes';
-export type { ThemePersonalization, ThemeStyleKind };
 
 /**
  * Simple flashcard shape used for legacy data and seed content.
@@ -234,8 +232,6 @@ export interface AppSettings {
     themeMode: ThemeMode;
     /** The accent colour: a preset id or `#rrggbb` (lib/accentTheme.ts). Absent means the app's teal. */
     accentColor?: string;
-    /** Color palette, single-color, custom gradient hex, or animated ambient theme preference. */
-    themePersonalization?: ThemePersonalization;
     /** App-wide text size: one of the four steps of the Settings slider. Cards keep `cardZoomPercent`. */
     textSizeLevel?: TextSizeLevel;
     keyBindings: KeyBindings;

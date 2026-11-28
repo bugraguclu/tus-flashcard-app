@@ -1,16 +1,9 @@
-import React, { createContext, useContext, useMemo } from 'react';
+import React, { createContext, useContext } from 'react';
 import { Platform, useColorScheme, type ColorSchemeName } from 'react-native';
 import { applyAccent } from '../lib/accentTheme';
-import {
-    applyThemePersonalization,
-    DEFAULT_THEME_PERSONALIZATION,
-    normalizeThemePersonalization,
-    type ThemePersonalization,
-} from '../lib/themePalettes';
 
 export type ColorScheme = typeof LightColors;
 export type ThemeMode = 'system' | 'light' | 'dark';
-export type { ThemePersonalization } from '../lib/themePalettes';
 
 /** Theme selection is user-facing and applied live throughout theme-aware screens. */
 export const DARK_MODE_UI_ENABLED = true;
@@ -195,59 +188,31 @@ export const Colors = LightColors;
 
 const ThemeColorsContext = createContext<ColorScheme>(LightColors);
 const ThemeIsDarkContext = createContext<boolean>(false);
-const ThemePersonalizationContext = createContext<ThemePersonalization>(DEFAULT_THEME_PERSONALIZATION);
 
 export function resolveThemeColors(
     mode: ThemeMode,
     systemScheme: ColorSchemeName,
     accent?: string,
-    personalization?: ThemePersonalization,
 ): { colors: ColorScheme; isDark: boolean } {
     const effective = mode === 'system' ? systemScheme : mode;
     const isDark = effective === 'dark';
-    // The accent colour tints the default look; a chosen theme style (palette, solid, custom,
-    // animated) then sets its own colours on top of it.
-    const accented = applyAccent(isDark ? DarkColors : LightColors, accent, isDark);
-    const colors = applyThemePersonalization(accented, isDark, personalization);
-    return { colors, isDark };
+    return { colors: applyAccent(isDark ? DarkColors : LightColors, accent, isDark), isDark };
 }
 
 /**
  * Wraps the app and resolves the user's `themeMode` preference ('system' | 'light' | 'dark')
- * against the OS color scheme, applies the chosen accent colour (lib/accentTheme.ts) and then
- * `themePersonalization` (curated palette, solid color, custom gradient color, or animated theme,
- * lib/themePalettes.ts), feeding the result to useThemeColors() below. Must sit inside AppProvider
- * (needs the persisted settings) and outside anything that calls useThemeColors().
+ * against the OS color scheme and applies the chosen accent colour (lib/accentTheme.ts), feeding
+ * the result to useThemeColors() below. Must sit inside AppProvider (needs the persisted
+ * settings) and outside anything that calls useThemeColors().
  */
-export function ThemeColorsProvider({
-    mode,
-    accent,
-    personalization,
-    children,
-}: {
-    mode: ThemeMode;
-    accent?: string;
-    personalization?: ThemePersonalization;
-    children: React.ReactNode;
-}) {
+export function ThemeColorsProvider({ mode, accent, children }: { mode: ThemeMode; accent?: string; children: React.ReactNode }) {
     const systemScheme = useColorScheme();
-    const normalized = React.useMemo(
-        () => normalizeThemePersonalization(personalization),
-        [personalization],
-    );
     // One palette object per choice: every themed screen memoises its styles on it.
-    const { colors, isDark } = React.useMemo(
-        () => resolveThemeColors(mode, systemScheme, accent, normalized),
-        [accent, mode, systemScheme, normalized],
-    );
+    const { colors, isDark } = React.useMemo(() => resolveThemeColors(mode, systemScheme, accent), [accent, mode, systemScheme]);
     return React.createElement(
-        ThemePersonalizationContext.Provider,
-        { value: normalized },
-        React.createElement(
-            ThemeIsDarkContext.Provider,
-            { value: isDark },
-            React.createElement(ThemeColorsContext.Provider, { value: colors }, children),
-        ),
+        ThemeIsDarkContext.Provider,
+        { value: isDark },
+        React.createElement(ThemeColorsContext.Provider, { value: colors }, children),
     );
 }
 
@@ -263,11 +228,6 @@ export function useThemeColors(): ColorScheme {
  */
 export function useIsDarkTheme(): boolean {
     return useContext(ThemeIsDarkContext);
-}
-
-/** Returns the active normalized theme personalization (palette, solid, custom, animated, or default). */
-export function useThemePersonalization(): ThemePersonalization {
-    return useContext(ThemePersonalizationContext);
 }
 
 export const Spacing = {
