@@ -218,11 +218,9 @@ check(!/Cloze-AnKingMaster|<img|<script|"reaId"/i.test(refRaw), 'dist/data/refer
 // 8. Round 2 regression checks (ARIA, TUS regulation accuracy, contrast, keyboard, tap targets)
 const indexHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 check(indexHtml.includes('data-demo-scope') && indexHtml.includes('aria-label="Deste seç"'), 'index.html: demo deck picker needs an accessible trigger');
-for (const tool of ['cards', 'timer', 'add', 'stats', 'settings']) check(indexHtml.includes(`data-demo-tool="${tool}"`), `index.html: missing demo tool ${tool}`);
 // Home keeps the working demo and separates pre-exam/current reference evidence.
 check(indexHtml.includes('1.195') && indexHtml.includes('1.108'), 'index.html: missing reference totals');
 check(indexHtml.includes('76/200') && indexHtml.includes('82/200') && indexHtml.includes('a78ae1f'), 'index.html: missing pre-exam/current reference distinction');
-check(indexHtml.includes('data-demo-prev') && indexHtml.includes('data-demo-next'), 'index.html: missing demo navigation');
 check(indexHtml.includes('href="/kart-denemesi/"') && indexHtml.includes('href="/calisma-plani/"') && indexHtml.includes('href="/tus-calisma-rehberi/"'), 'index.html: missing links to the tablet demo, study planner, and TUS study guide');
 check(!indexHtml.includes('data-cd-announce'), 'index.html: removed countdown returned');
 

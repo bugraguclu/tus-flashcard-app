@@ -4,6 +4,34 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 28 Kasım 2026 — Uygulamayla eşleşen kart demosu
+
+- Ana sayfanın genişletilmiş tableti Desteler ekranından başlar: TUS Kartları →
+  Temel/Klinik Bilimler → 11 örnek ders. Üst deste seçimi alt dersleri kapsar;
+  sayaçlar yalnız demo kartlarını sayar. Değerlendirme ve geri alma korunur.
+- Çalışma ekranındaki düğme, her genişlikte açılıp kapanan bir menü gösterir.
+  Menüde yalnız deste ağacı ve ana listeye dönen Desteler düğmesi vardır. İlk
+  Desteler ekranında üç çizgi yoktur. Alt araç çubuğu iki demodan da kaldırılmıştır.
+- Ortak deste seçici uygulamanın düzenini izler: Tüm desteler, hiyerarşik satırlar,
+  seçili deste işareti, başlıkta arama/yeni deste ve İptal. Arama ve oluşturma
+  aynı pencerenin adımlarıdır; geri dönüş açılmış dalları korur. Kapatma, Escape,
+  perdeyle kapama ve odak dönüşü çalışır. Kart ve pencere gövdeleri kendi içinde
+  kayar; çalışma başlığı ve cevap düğmeleri sabit kalır.
+- Ana demoda kartın altındaki Önceki/Sonraki düğmeleri, kart sayacı ve referans
+  satırı kaldırıldı. Referans sayfaları ve bölümün dış açıklamaları korunur.
+- Tekrar/Zor/İyi/Kolay düğmelerinin üzerinde `<1dk`, `<6dk`, `<10dk`, `8 gün`
+  görünür. `website/src/lib/demoFsrs.ts` uygulamanın öğrenme adımlarını,
+  FSRS-6 varsayılan parametrelerini, %90 hedef hatırlamayı ve ortak süre
+  biçimlendirmesini kullanır. Bu statik ilk-yanıt örneğinde kişisel optimizasyon,
+  geçmiş veya kart kimliğine göre fuzz yoktur; dış açıklama bu sınırı belirtir.
+- Gerçek uygulamanın zamanlama/saklama davranışı ve 11 ana/33 diğer tablet
+  örneğinin metni değişmedi. Deste listesi stilleri ortak dosyada tutulur.
+- Doğrulama: website build/check (0 hata/uyarı/ipucu), verify ve kök quality
+  başarılı (3.938 test geçti, 5 atlandı). Chromium/WebKit × 320/390/1440 px
+  × iki demo: 12 menü akışı ve 264 kart kontrolü geçti. Fiziksel iPhone ve
+  VoiceOver testi yapılmadı. Son görseller/raporlar sohbet çalışma alanındaki
+  `demo-fsrs/` klasöründedir. Yerel önizleme sahibinin isteğiyle açık bırakılır.
+
 ## 28 Kasım 2026 — Konu kapsamı pazarlama özeti
 
 - `HomeReferences` başlığı “Çıkmış TUS sorularında %96’ya varan konu kapsamı”,

@@ -1,4 +1,6 @@
 import { setupDemoControls, type DemoGrade, type DemoDeckChoice } from './demoControls';
+import { homeDemoDecks, deckContains } from './demoDeckTree';
+import { renderDemoDeckList } from './demoDeckList';
 type Part = { type: 'text'; value: string } | { type: 'cloze'; index: number; answer: string; hint?: string };
 type Card = { qid: string; sinav: string; ders: string; activeCloze?: number; parts: Part[]; extra: string; id: string; deckId: string; personal?: boolean };
 
@@ -12,37 +14,55 @@ export function initLiveCardDemos() {
     const revealWrap = find<HTMLElement>('[data-demo-reveal-wrap]');
     const revealButton = find<HTMLButtonElement>('[data-demo-reveal]');
     const grades = find<HTMLElement>('[data-demo-grades]');
-    const counter = find<HTMLElement>('[data-demo-counter]');
-    const source = find<HTMLElement>('[data-demo-source]');
-    const reference = find<HTMLAnchorElement>('[data-demo-ref-link]');
     const live = find<HTMLElement>('[data-demo-live]');
     const status = find<HTMLElement>('[data-demo-status]');
     const retry = find<HTMLButtonElement>('[data-demo-retry]');
     const undo = find<HTMLButtonElement>('[data-home-undo]');
     let cards: Card[] = [];
-    let scope = 'all';
+    let scope = 'tus-cards';
     let current = 0;
     let revealed = false;
+    let page: 'decks' | 'study' = 'decks';
+    const expanded = new Set(['tus-cards']);
     const reviewed = new Set<string>();
     const learning = new Set<string>();
     const customDecks: DemoDeckChoice[] = [];
     let sampleDecks: DemoDeckChoice[] = [];
     const history: { scope: string; current: number; reviewed: Set<string>; learning: Set<string> }[] = [];
     let controls: ReturnType<typeof setupDemoControls>;
-    const visible = () => cards.filter((card) => scope === 'all' || card.deckId === scope);
+    const inScope = (id: string, deckId: string) => deckContains([...sampleDecks, ...customDecks], id, deckId);
+    const visible = () => cards.filter((card) => inScope(scope, card.deckId));
     const active = () => visible()[current];
-    const newCount = (id: string) => cards.filter((card) => (id === 'all' || card.deckId === id) && !reviewed.has(card.id)).length;
-    const learnCount = (id: string) => cards.filter((card) => (id === 'all' || card.deckId === id) && learning.has(card.id)).length;
+    const newCount = (id: string) => cards.filter((card) => inScope(id, card.deckId) && !reviewed.has(card.id)).length;
+    const learnCount = (id: string) => cards.filter((card) => inScope(id, card.deckId) && learning.has(card.id)).length;
     const countLabel = (id: string) => `${newCount(id)} yeni · ${learnCount(id)} öğrenme`;
     const decks = (): DemoDeckChoice[] => [
-      { id: 'all', title: 'TUS Deneme', counts: countLabel('all') },
-      ...sampleDecks.map((deck) => ({ ...deck, counts: countLabel(deck.id) })),
-      ...customDecks.map((deck) => ({ ...deck, counts: countLabel(deck.id) })),
+      { id: 'all', title: 'Tüm desteler', isAll: true },
+      ...[...sampleDecks, ...customDecks].map((deck) => ({ ...deck, counts: countLabel(deck.id), cardCount: cards.filter((card) => inScope(deck.id, card.deckId)).length })),
     ];
+    function renderDecks() {
+      renderDemoDeckList({ root, decks: decks(), expanded, counts: (id) => ({ new: newCount(id), learning: learnCount(id), review: 0 }), select: selectDeck });
+    }
+    function showPage(next: 'decks' | 'study', focus = false) {
+      page = next;
+      root.dataset.demoPage = next;
+      find('[data-demo-screen=decks]').hidden = next !== 'decks';
+      find('[data-demo-screen=study]').hidden = next !== 'study';
+      if (next === 'decks') renderDecks();
+      if (focus) {
+        const target = next === 'decks'
+          ? root.querySelector<HTMLElement>(`[data-demo-study="${scope}"]`) ?? find('[data-demo-deck-heading]')
+          : body;
+        target.focus({ preventScroll: true });
+      }
+    }
     function render() {
       const card = active();
       body.replaceChildren();
-      find('[data-demo-deck-title]').textContent = decks().find((deck) => deck.id === scope)?.title ?? 'TUS Deneme';
+      find('[data-demo-deck-title]').textContent = decks().find((deck) => deck.id === scope)?.title ?? 'TUS Kartları';
+      find('[data-demo-course]').textContent = card?.ders ?? 'Kendi kartların';
+      controls?.refreshSidebar();
+      renderDecks();
       find('[data-demo-new-count]').textContent = String(newCount(scope));
       find('[data-demo-learn-count]').textContent = String(learnCount(scope));
       find('[data-demo-new-count]').classList.toggle('is-current', Boolean(card && !reviewed.has(card.id)));
@@ -51,10 +71,9 @@ export function initLiveCardDemos() {
       revealButton.disabled = !card;
       revealWrap.hidden = revealed || !card;
       grades.hidden = !revealed || !card;
-      root.querySelectorAll<HTMLButtonElement>('[data-demo-prev], [data-demo-next]').forEach((button) => { button.disabled = visible().length < 2; });
       if (!card) {
-        body.textContent = 'Bu destede henüz kart yok. Alttaki Ekle düğmesiyle ilk kartını oluştur.';
-        extra.hidden = true; counter.textContent = '0 kart'; source.textContent = 'Kendi deneme desten'; reference.hidden = true; return;
+        body.textContent = 'Bu destede henüz kart yok. Örnek kartları çalışmak için başka bir deste seçebilirsin.';
+        extra.hidden = true; return;
       }
       for (const part of card.parts) {
         if (part.type === 'cloze' && part.index === (card.activeCloze ?? 1)) {
@@ -69,10 +88,6 @@ export function initLiveCardDemos() {
       }
       extra.textContent = card.personal ? '' : card.extra;
       extra.hidden = !revealed || !card.extra || Boolean(card.personal);
-      counter.textContent = `Kart ${current + 1} / ${visible().length}`;
-      source.textContent = card.personal ? 'Kendi deneme kartın' : `${card.sinav} TUS · ${card.qid.split('-')[1]} · Doğrudan`;
-      reference.hidden = Boolean(card.personal);
-      reference.href = `/referanslar/?sinav=${encodeURIComponent(card.sinav)}&ders=${encodeURIComponent(card.ders)}&q=${encodeURIComponent(card.qid.split('-')[1] ?? '')}`;
     }
     function select(index: number) {
       const size = visible().length;
@@ -81,7 +96,7 @@ export function initLiveCardDemos() {
       root.querySelector('[data-demo-scroll]')?.scrollTo({ top: 0 });
       live.textContent = active() ? `${active().ders}. Kart ${current + 1} / ${size}.` : 'Yeni deste hazır. İlk kartını ekleyebilirsin.';
     }
-    function selectDeck(id: string) { scope = id; select(0); }
+    function selectDeck(id: string) { scope = id; select(0); showPage('study', !root.querySelector('dialog[open]')); }
     function reveal() {
       if (revealed || !active()) return;
       const moveFocus = document.activeElement === revealButton || document.activeElement === body;
@@ -94,22 +109,26 @@ export function initLiveCardDemos() {
       history.push({ scope, current, reviewed: new Set(reviewed), learning: new Set(learning) });
       reviewed.add(active().id);
       if (rating === 'again') learning.add(active().id); else learning.delete(active().id);
-      controls.recordGrade(rating);
       select(current + 1); revealButton.focus({ preventScroll: true });
     }
     undo.addEventListener('click', () => {
       const previous = history.pop(); if (!previous) return;
       scope = previous.scope; current = previous.current; reviewed.clear(); previous.reviewed.forEach((id) => reviewed.add(id));
       learning.clear(); previous.learning.forEach((id) => learning.add(id));
-      controls.undoGrade(); revealed = false; render(); live.textContent = 'Son değerlendirme geri alındı.';
+      revealed = false; render(); live.textContent = 'Son değerlendirme geri alındı.';
       revealButton.focus({ preventScroll: true });
     });
     revealButton.addEventListener('click', reveal);
-    find('[data-demo-prev]').addEventListener('click', () => select(current - 1));
-    find('[data-demo-next]').addEventListener('click', () => select(current + 1));
+    find('[data-demo-back]').addEventListener('click', () => showPage('decks', true));
+    find('[data-demo-reset]').addEventListener('click', () => {
+      reviewed.clear(); learning.clear(); history.length = 0; select(0);
+      live.textContent = 'Deneme ilerlemesi sıfırlandı.';
+    });
     root.querySelectorAll<HTMLButtonElement>('[data-demo-grade]').forEach((button) => button.addEventListener('click', () => grade(button.dataset.demoGrade as DemoGrade)));
     root.addEventListener('keydown', (event) => {
       if (event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (page !== 'study') return;
+      if (event.key === 'Escape') { event.preventDefault(); showPage('decks', true); return; }
       if (event.target === body && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
         event.preventDefault(); select(current + (event.key === 'ArrowLeft' ? -1 : 1));
       } else if ((event.key === ' ' || event.key === 'Enter') && event.target === body && !revealed) {
@@ -126,20 +145,21 @@ export function initLiveCardDemos() {
         const data: Card[] = await response.json();
         if (!Array.isArray(data) || data.length !== Number(root.dataset.cardCount) || data.some((card) => !Array.isArray(card.parts) || !card.qid || !card.ders)) throw new Error('Invalid demo data');
         cards = data.map((card, index) => ({ ...card, id: `sample-${index}`, deckId: `course-${index}` }));
-        sampleDecks = data.map((card, index) => ({ id: `course-${index}`, title: card.ders, depth: 1, parentId: 'all' }));
+        sampleDecks = homeDemoDecks(data.map((card) => card.ders));
         controls = setupDemoControls(root, {
           decks, selectedDeck: () => scope, selectDeck,
+          openDecks: () => showPage('decks'),
           cards: () => cards.map((card) => ({ id: card.id, deckId: card.deckId, title: card.parts.map((part) => part.type === 'text' ? part.value : '[…]').join('') })),
-          selectCard: (id) => { const card = cards.find((item) => item.id === id)!; scope = card.deckId; select(visible().findIndex((item) => item.id === id)); },
+          selectCard: (id) => { const card = cards.find((item) => item.id === id)!; scope = card.deckId; select(visible().findIndex((item) => item.id === id)); showPage('study'); },
           createDeck: (title) => { const id = `personal-${customDecks.length}`; customDecks.push({ id, title }); return id; },
           addCard: (deckId, front, back) => {
             const id = `personal-card-${cards.length}`;
             cards.push({ id, deckId, qid: id, ders: decks().find((deck) => deck.id === deckId)?.title ?? '', sinav: '', personal: true, parts: [{ type: 'text', value: front }], extra: back });
-            scope = deckId; select(visible().findIndex((card) => card.id === id));
+            scope = deckId; select(visible().findIndex((card) => card.id === id)); showPage('study');
           },
         });
         find<HTMLButtonElement>('[data-demo-scope]').disabled = false;
-        render(); status.hidden = true;
+        render(); showPage(page); status.hidden = true;
       } catch {
         status.textContent = 'Kartlar yüklenemedi. Yeniden deneyebilir veya referans kayıtlarını inceleyebilirsin.'; retry.hidden = false;
       }

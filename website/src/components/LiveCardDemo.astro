@@ -2,15 +2,23 @@
 import DemoControls from './demo/DemoControls.astro';
 import IpadFrame from './demo/IpadFrame.astro';
 import DemoIcons from './demo/DemoIcons.astro';
+import DemoDeckList from './demo/DemoDeckList.astro';
 import demoCards from '../data/generated/demo-cards.json';
+import { INITIAL_FSRS_INTERVALS } from '../lib/demoFsrs';
 const first = demoCards[0];
 ---
-<section id="demo" class="demo" aria-labelledby="demo-heading" data-live-demo data-card-count={demoCards.length} data-cards-url="/data/demo-cards.json">
+<section id="demo" class="demo" aria-labelledby="demo-heading" data-live-demo data-demo-page="decks" data-card-count={demoCards.length} data-cards-url="/data/demo-cards.json">
+  <h2 id="demo-heading" class="sr-only">Örnek desteler ve kart çalışma</h2>
   <IpadFrame>
+  <div class="demo-app-shell">
+  <div class="demo-reviewer">
+  <DemoDeckList decks={[]} cards={[]} />
+  <div data-demo-screen="study" hidden class="demo-study-view">
   <div class="demo-toolbar">
-    <h2 id="demo-heading" class="sr-only">Örnek kart</h2>
+    <button type="button" data-demo-back class="demo-menu-button" aria-label="Destelere dön"><DemoIcons name="back" /></button>
+    <button type="button" data-demo-menu disabled class="demo-menu-button" aria-label="Uygulama menüsünü aç" aria-haspopup="dialog"><DemoIcons name="menu" /></button>
     <button type="button" data-demo-scope disabled class="demo-home-scope" aria-label="Deste seç" aria-haspopup="dialog">
-      <span data-demo-deck-title>TUS Deneme</span>
+      <span data-demo-deck-title>TUS Kartları</span>
       <span class="demo-home-counts" aria-label="Yeni, öğrenme ve tekrar kartları">
         <span data-demo-new-count class="is-current">{demoCards.length}</span><span data-demo-learn-count>0</span><span>0</span>
         <DemoIcons name="chevron-down" size={20} />
@@ -19,6 +27,7 @@ const first = demoCards[0];
     <button type="button" data-home-undo disabled class="demo-home-undo" aria-label="Son değerlendirmeyi geri al"><DemoIcons name="undo" /></button>
   </div>
   <div class="demo-card-scroll" data-demo-scroll>
+  <div class="demo-context"><span data-demo-course>{first.ders}</span><DemoIcons name="chevron-right" size={15} /><span>Örnek kart</span></div>
   <div class="demo-paper">
     <p class="demo-instruction">Boşluğu tahmin et, cevabı aç.</p>
     <div data-demo-body class="demo-question" tabindex="0" aria-label="Örnek çalışma kartı" aria-keyshortcuts="Space Enter ArrowLeft ArrowRight">
@@ -28,15 +37,6 @@ const first = demoCards[0];
     </div>
     <p data-demo-extra hidden class="demo-extra"></p>
   </div>
-  <div class="demo-navigation">
-    <button type="button" data-demo-prev disabled aria-label="Önceki kart">Önceki</button>
-    <span data-demo-counter>Kart 1 / {demoCards.length}</span>
-    <button type="button" data-demo-next disabled aria-label="Sonraki kart">Sonraki</button>
-  </div>
-  <p class="demo-source">
-    <span data-demo-source>{first.sinav} TUS · {first.qid.split('-')[1]} · Doğrudan</span>
-    <a data-demo-ref-link href={`/referanslar/?sinav=${encodeURIComponent(first.sinav)}&ders=${encodeURIComponent(first.ders)}&q=${first.qid.split('-')[1]}`}>Referans kaydı</a>
-  </p>
   </div>
     <div class="demo-answer">
       <div data-demo-reveal-wrap>
@@ -47,13 +47,16 @@ const first = demoCards[0];
         <div class="demo-grades">
           {[
             ['again', 'Tekrar'], ['hard', 'Zor'], ['good', 'İyi'], ['easy', 'Kolay'],
-          ].map(([value, label]) => <button type="button" data-demo-grade={value}>{label}</button>)}
+          ].map(([value, label]) => <button type="button" data-demo-grade={value}><span data-demo-interval={value} class="demo-grade-interval">{INITIAL_FSRS_INTERVALS[value as keyof typeof INITIAL_FSRS_INTERVALS]}</span><span>{label}</span></button>)}
         </div>
       </div>
     </div>
+  </div>
   <DemoControls prefix="home-demo" />
+  </div>
+  </div>
   </IpadFrame>
-  <p class="demo-footnote">11 kart örneği · Güncel katalogdan uyarlanmıştır. İlgili bilgi, ön değerlendirmede sınav öncesi <code>a78ae1f</code> sürümünde de var olarak işaretlenmiştir. Bu denemedeki yanıtlar saklanmaz. Aralık etiketleri örnektir; kişisel FSRS hesabı yapılmaz.</p>
+  <p class="demo-footnote">11 kart örneği · Güncel katalogdan uyarlanmıştır. İlgili bilgi, ön değerlendirmede sınav öncesi <code>a78ae1f</code> sürümünde de var olarak işaretlenmiştir. Bu denemedeki yanıtlar saklanmaz. Süreler varsayılan FSRS-6 başlangıç örneğidir; kişisel FSRS hesabı yapılmaz.</p>
   <p data-demo-status role="status" class="demo-footnote">Kartlar yükleniyor…</p>
   <button type="button" data-demo-retry hidden class="text-link">Yeniden yükle</button>
   <noscript><p class="demo-footnote">Kartları denemek için JavaScript’i açabilir veya referans kayıtlarını inceleyebilirsin.</p></noscript>

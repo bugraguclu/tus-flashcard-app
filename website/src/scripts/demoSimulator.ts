@@ -168,7 +168,6 @@ function setupDemoSimulator(root: HTMLElement, payload: Payload): void {
     let reviewedToday = 0;
     const undoStack: UndoSnapshot[] = [];
     const customDecks: DemoDeckChoice[] = [];
-    let controls: ReturnType<typeof setupDemoControls>;
 
     function announce(msg: string) {
       if (liveEl) liveEl.textContent = msg;
@@ -176,6 +175,7 @@ function setupDemoSimulator(root: HTMLElement, payload: Payload): void {
 
     function syncChromeSurface(screen: 'decks' | 'study') {
       const isStudy = screen === 'study';
+      root.dataset.demoPage = screen;
       for (const el of [statusBarEl, homeBarEl]) {
         if (!el) continue;
         el.classList.toggle('bg-white', !isStudy);
@@ -279,7 +279,7 @@ function setupDemoSimulator(root: HTMLElement, payload: Payload): void {
         if (completeDescEl) {
           completeDescEl.textContent = payload.cards.some((item) => leafSet.has(item.deckId))
             ? `“${deckMeta.title}” destesi için bu denemedeki tüm kartlar tamamlandı.`
-            : 'Bu destede henüz kart yok. Alttaki Ekle düğmesiyle ilk kartını oluştur.';
+            : 'Bu destede henüz kart yok. Örnek kartları çalışmak için başka bir deste seçebilirsin.';
         }
         if (completeSubEl) {
           completeSubEl.textContent = `Bugün bu denemede ${reviewedToday} kart değerlendirdin.`;
@@ -433,7 +433,6 @@ function setupDemoSimulator(root: HTMLElement, payload: Payload): void {
         queue = rest;
       }
 
-      controls.recordGrade(rating);
       reviewedToday += 1;
       revealed = false;
       renderStudy();
@@ -463,7 +462,6 @@ function setupDemoSimulator(root: HTMLElement, payload: Payload): void {
         cardStates.set(k, v);
       }
       reviewedToday = prev.reviewedToday;
-      controls.undoGrade();
       revealed = false;
       renderStudy();
       announce('Son değerlendirme geri alındı.');
@@ -489,7 +487,6 @@ function setupDemoSimulator(root: HTMLElement, payload: Payload): void {
         cardStates.set(card.id, card.initialBucket);
       }
       reviewedToday = 0;
-      controls.reset();
       undoStack.length = 0;
       for (const [id] of expandedMap.entries()) {
         expandedMap.set(id, true);
@@ -598,10 +595,11 @@ function setupDemoSimulator(root: HTMLElement, payload: Payload): void {
       visit(payload.decks, 0);
       return [...choices, ...customDecks];
     }
-    controls = setupDemoControls(root, {
+    setupDemoControls(root, {
       decks: deckChoices,
       selectedDeck: () => activeDeckId ?? payload.decks[0].id,
       selectDeck: (id) => openDeck(id, { focusStudy: false }),
+      openDecks: () => returnToDecks({ moveFocus: false }),
       cards: () => payload.cards.map((card) => ({ id: card.id, deckId: card.deckId, title: card.parts.map((part) => part.type === 'text' ? part.value : '[…]').join('') })),
       selectCard: (id) => {
         const card = cardById.get(id); if (!card) return;

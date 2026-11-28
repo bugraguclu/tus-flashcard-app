@@ -2,24 +2,19 @@
 import DemoIcons from './DemoIcons.astro';
 import '../../styles/demo-controls.css';
 const { prefix = 'demo' } = Astro.props;
-const tools = [
-  ['cards', 'Kartlarım'], ['timer', 'Kronometre'], ['add', 'Ekle'],
-  ['stats', 'İstatistik'], ['settings', 'Ayarlar'],
-] as const;
 ---
-<nav class="demo-dock" aria-label="Deneme uygulaması araçları">
-  {tools.map(([name, label]) => (
-    <button type="button" data-demo-tool={name} disabled aria-haspopup="dialog" class:list={['demo-dock-item', { 'demo-dock-add': name === 'add' }]}>
-      <span class="demo-dock-icon"><DemoIcons name={name} size={22} /></span>
-      <span>{label}</span>
-    </button>
-  ))}
-</nav>
 <dialog data-demo-dialog data-dialog-motion aria-labelledby={`${prefix}-dialog-title`} class="demo-dialog">
   <div class="demo-dialog-header">
+    <span data-demo-dialog-leading hidden></span>
     <h2 id={`${prefix}-dialog-title`} data-demo-dialog-title></h2>
+    <span data-demo-dialog-field hidden></span>
+    <span data-demo-dialog-tools class="demo-dialog-tools"></span>
     <button type="button" data-demo-dialog-close aria-label="Pencereyi kapat"><DemoIcons name="close" size={22} /></button>
   </div>
   <div data-demo-dialog-body class="demo-dialog-body"></div>
-  <p class="demo-dialog-note">Canlı deneme · Eklediğin kartlar ve yanıtların bu sayfada kalır; sayfa yenilenince sıfırlanır.</p>
+  <div data-demo-dialog-footer class="demo-dialog-footer" hidden></div>
+  <p class="demo-dialog-note">Canlı deneme · Yanıtların bu sayfada kalır; sayfa yenilenince sıfırlanır.</p>
 </dialog>
+{(['chevron-down', 'cards', 'check', 'search', 'add', 'back', 'folder', 'deck'] as const).map((name) => (
+  <template data-demo-icon={name}><DemoIcons name={name} /></template>
+))}

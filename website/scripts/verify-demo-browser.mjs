@@ -47,7 +47,7 @@ try {
           await page.goto(origin + (mode === 'home' ? '/' : '/kart-denemesi/'));
           const root = page.locator(mode === 'home' ? '[data-live-demo]' : '[data-demo-simulator]');
           const cards = mode === 'home' ? home : tablet.cards;
-          if (mode === 'home') await root.locator('[data-demo-scope]:not(:disabled)').waitFor({ state: 'visible' });
+          if (mode === 'home') { await root.locator('[data-demo-study="tus-cards"]').click(); }
           else await root.locator('[data-demo-study="tus-deneme"]').click();
           for (let index = 0; index < cards.length; index++) {
             const card = cards[index];

@@ -22,6 +22,7 @@ export const PAGES: PageEntry[] = [
     sources: [
       'website/src/pages/index.astro', 'website/src/components/LiveCardDemo.astro', 'website/src/components/demo/IpadFrame.astro',
       'website/src/scripts/liveCardDemo.ts', 'website/src/scripts/demoControls.ts',
+      'website/src/lib/demoFsrs.ts',
       'website/src/components/demo/DemoControls.astro', 'website/src/components/demo/DemoIcons.astro', 'website/src/styles/demo-controls.css',
       'website/src/components/home/HomeHero.astro', 'website/src/components/home/HomeProof.astro',
       'website/src/components/home/HomePlan.astro', 'website/src/components/home/HomeReferences.astro', 'website/src/components/ReferenceProvenance.astro',
