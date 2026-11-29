@@ -91,7 +91,8 @@ export function getHelpArticles(): HelpArticle[] {
   // First pass: map filename (e.g. 05-studying.md) -> slug (calisma-ekrani)
   const rawDocs = files.map((file) => {
     const full = path.join(GUIDE_DIR, file);
-    const raw = fs.readFileSync(full, 'utf8');
+    // The guide source is shared with the in-app guide, which still spells the brand the old way.
+    const raw = fs.readFileSync(full, 'utf8').replaceAll('TusAnkiM', 'TusAnkim');
     const { meta, body } = parseFrontmatter(raw);
     const webPathRaw = meta.web_path || `/yardim/${meta.id || file.replace(/\.md$/, '')}`;
     const slug = webPathRaw.replace(/^\/yardim\//, '').replace(/\/+$/, '');

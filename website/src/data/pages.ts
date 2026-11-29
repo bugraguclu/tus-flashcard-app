@@ -185,7 +185,7 @@ export const PAGES: PageEntry[] = [
   {
     id: 'ozellikler',
     path: '/ozellikler',
-    title: 'TusAnkiM Özellikleri',
+    title: 'TusAnkim Özellikleri',
     navLabel: 'Özellikler',
     footerLabel: 'Özellikler',
     published: true,

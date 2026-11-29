@@ -113,7 +113,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
           Günlük kart sayısı (yeni + tekrar)
         </span>
         <span class="legend mt-1">
-          <span><i style="background:#0e7469"></i>TusAnkiM</span>
+          <span><i style="background:#0e7469"></i>TusAnkim</span>
           <span data-legend-mega><i style="background:#d9661a"></i>27.341 kartlık mega deste</span>
         </span>
       </div>
@@ -261,7 +261,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
     <!-- Day Inspector & Keyboard Scrubber -->
     <div class="rounded-lg bg-surfaceSoft border border-lineLight px-3.5 py-2.5 space-y-1">
       <p class="text-sm font-semibold text-ink tabular-nums leading-relaxed" data-day-readout>
-        {initialInspectDay}. gün · TusAnkiM: {formatTrInt(initialPt.totalCards)} kart ({initialPt.newCards} yeni +{' '}
+        {initialInspectDay}. gün · TusAnkim: {formatTrInt(initialPt.totalCards)} kart ({initialPt.newCards} yeni +{' '}
         {formatTrInt(initialPt.reviews)} tekrar, ~{formatDurationTr(initialPt.minutes)}) · Mega deste:{' '}
         {formatTrInt(initialPt.megaTotalCards)} kart (~{formatDurationTr(initialPt.megaMinutes)})
       </p>
@@ -292,7 +292,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
         <div>
           <dt class="flex flex-wrap justify-between gap-x-2 text-sm">
             <span class="font-semibold text-ink" data-cmp-target-label>
-              TusAnkiM · {formatTrInt(initial.target.remainingCards)} kart
+              TusAnkim · {formatTrInt(initial.target.remainingCards)} kart
             </span>
             <span class="tabular-nums font-bold text-teal" data-cmp-target-pct>
               {formatTrPct(initial.target.memorizedPct)}
@@ -423,10 +423,10 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
     </details>
   </div>
 
-  <!-- TusAnkiM Deck Settings & Share / Calendar Export / CTA Bar -->
+  <!-- TusAnkim Deck Settings & Share / Calendar Export / CTA Bar -->
   <div class="border-t border-line bg-white pt-4 sm:p-5 space-y-4">
     <div>
-      <h4 class="text-sm font-bold text-ink">TusAnkiM’de gireceğin Deste Seçenekleri</h4>
+      <h4 class="text-sm font-bold text-ink">TusAnkim’de gireceğin Deste Seçenekleri</h4>
       <dl class="planner-settings mt-2.5 gap-2.5 text-sm">
         <div class="rounded-lg bg-surfaceSoft border border-lineLight p-3">
           <dt class="text-inkMuted">Günlük yeni kart</dt>
@@ -515,7 +515,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
   </div>
 
   <p class="text-xs text-inkMuted leading-relaxed">
-    Kaynak: TusAnkiM <span lang="en">FSRS-6</span> simülatörü (<code>lib/fsrsSimulator.ts</code>; %85, %90 ve %93 hedef hatırlama için önceden hesaplanmış eğriler).
+    Kaynak: TusAnkim <span lang="en">FSRS-6</span> simülatörü (<code>lib/fsrsSimulator.ts</code>; %85, %90 ve %93 hedef hatırlama için önceden hesaplanmış eğriler).
     Gerçek günlük süren okuma hızına ve kartların zorluğuna göre değişir. Yöntemin ayrıntıları:{' '}
     <a href="/yardim/fsrs/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">
       FSRS ve tekrar takvimi

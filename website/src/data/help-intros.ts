@@ -8,7 +8,7 @@ export interface HelpIntro {
 
 export const HELP_INTROS: Record<string, HelpIntro> = {
   'tusankim-nedir': {
-    intro: 'TusAnkiM, kartlarla tekrar yapmanı ve çalışma süreni takip etmeni sağlar. İlk adım için hazır TUS paketini açabilir veya kendi kartlarını ekleyebilirsin.',
+    intro: 'TusAnkim, kartlarla tekrar yapmanı ve çalışma süreni takip etmeni sağlar. İlk adım için hazır TUS paketini açabilir veya kendi kartlarını ekleyebilirsin.',
     steps: ['Desteler ekranından hazır paketi, kendi kartlarını veya bir Anki dosyasını seç.', 'Bir desteye dokun; soruyu yanıtla ve ne kadar iyi hatırladığını değerlendir.', 'Zamanı gelen kartlara dön; konu çalışmanı Kronometre ile kaydet.'],
     note: 'Verilerin cihazında tutulur. Otomatik bulut eşitleme yok; cihaz dışına yedek almak senin kontrolünde.',
     related: ['hizli-baslangic', 'temel-kavramlar', 'yedekler'],
@@ -132,11 +132,11 @@ export const HELP_INTROS: Record<string, HelpIntro> = {
     groups: [{ title: 'Deste ve uygulama bağlantıları', from: 'Deste kısayolları' }, { title: 'Tarayıcı ve klavye', from: 'Web sürümü' }],
   },
   'anki-ile-kullanma': {
-    intro: 'Kişisel Anki destelerini dosyayla TusAnkiM’e getirip tekrar dışa aktarabilirsin. Desteklenen içerik ve bilinen farkları taşımadan önce kontrol et.',
-    steps: ['Anki’den seçtiğin desteyi .apkg olarak dışa aktar.', 'Dosyayı TusAnkiM’in İçe aktar ekranında seç; geçmişi getirip getirmeyeceğini kontrol et.', 'İşlem günlüğünü oku ve örnek kartların metin, medya ve zamanlamasını incele.'],
+    intro: 'Kişisel Anki destelerini dosyayla TusAnkim’e getirip tekrar dışa aktarabilirsin. Desteklenen içerik ve bilinen farkları taşımadan önce kontrol et.',
+    steps: ['Anki’den seçtiğin desteyi .apkg olarak dışa aktar.', 'Dosyayı TusAnkim’in İçe aktar ekranında seç; geçmişi getirip getirmeyeceğini kontrol et.', 'İşlem günlüğünü oku ve örnek kartların metin, medya ve zamanlamasını incele.'],
     note: 'Tam koleksiyon için kullanılan .colpkg mevcut koleksiyonun yerine geçer. İki uygulama arasında otomatik eşitleme ve tam özellik eşitliği yoktur.',
     related: ['ice-disa-aktarma', 'yedekler', 'not-turleri'],
-    groups: [{ title: 'Anki’den kart getirme', from: 'Neler taşınır?' }, { title: 'Geri taşıma ve birlikte kullanma', from: "TusAnkiM'den Anki'ye götürmek" }, { title: 'Bilinen farklar ve dosya sınırları', from: "Anki'den farklı çalışan yerler" }],
+    groups: [{ title: 'Anki’den kart getirme', from: 'Neler taşınır?' }, { title: 'Geri taşıma ve birlikte kullanma', from: "TusAnkim'den Anki'ye götürmek" }, { title: 'Bilinen farklar ve dosya sınırları', from: "Anki'den farklı çalışan yerler" }],
   },
   'sss': {
     intro: 'Kart gelmemesi, yanlış cevap düğmesi veya dosya açılmaması gibi kullanım sorunlarını burada çözebilirsin. Fiyat ve ürün soruları ayrı SSS sayfasında.',

@@ -218,7 +218,7 @@ export function renderDayInspectorDom(
       ? ` · Mega deste: ${formatTrInt(pt.megaTotalCards)} kart (~${formatDurationTr(pt.megaMinutes)})`
       : '';
 
-    refs.dayReadout.textContent = `${clamped}. gün (${dateStr}) · TusAnkiM: ${formatTrInt(pt.totalCards)} kart (${phaseNote}, ~${formatDurationTr(pt.minutes)})${megaPart}`;
+    refs.dayReadout.textContent = `${clamped}. gün (${dateStr}) · TusAnkim: ${formatTrInt(pt.totalCards)} kart (${phaseNote}, ~${formatDurationTr(pt.minutes)})${megaPart}`;
   }
 
   return clamped;

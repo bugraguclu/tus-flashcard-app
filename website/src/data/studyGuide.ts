@@ -40,7 +40,7 @@ const [exam1, exam2] = examsData.exams;
 if (!exam1 || !exam2) throw new Error('Missing 2027 exams in exams.json');
 
 export const GUIDE_META = {
-  title: 'TUS Çalışma Rehberi 2027: Plan ve FSRS-6 | TusAnkiM',
+  title: 'TUS Çalışma Rehberi 2027: Plan ve FSRS-6 | TusAnkim',
   description:
     '2027 TUS çalışma rehberi: günde kaç kart çalışmalı, 11 branşa nasıl zaman ayırmalı, puan nasıl hesaplanır, sınav ne zaman? Sık takılınan 7 soruna çözümler.',
   kicker: 'TUS çalışma rehberi · 2027',
@@ -329,8 +329,8 @@ export const GUIDE_FAQS: GuideFaq[] = [
     a: `Resmî ÖSYM 2027 sınav takvimine göre ${exam1.name} ${exam1.examDateLabel}’de yapılır (başvuru ${exam1.applicationLabel.replace(' 2027', '')}, sonuç ${exam1.resultLabel.replace(' 2027', '')}). ${exam2.name} ise ${exam2.examDateLabel}’de (başvuru ${exam2.applicationLabel.replace(' 2027', '')}, sonuç ${exam2.resultLabel.replace(' 2027', '')}). Son 14–30 günde yeni kart açma. Deneme yanlışlarına, vadesi gelen tekrarlara ve Filtrelenmiş Deste Önizleme oturumlarına öncelik ver.`,
   },
   {
-    q: 'TusAnkiM hangi cihazlarda çalışır ve BKA TUS paketi dışa aktarılır mı?',
-    a: 'TusAnkiM iPhone için geliştiriliyor. Bugün web tarayıcısında (Mac, Windows, iPad, Android tarayıcı) ücretsiz beta olarak çalışır; kartların ve çalışma geçmişin cihazında kalır. Kendi .apkg ve .colpkg destelerini içe ve dışa aktarabilirsin. Hazır BKA TUS paketi ve ilerlemesi dışa aktarılamaz. Otomatik bulut eşitleme, Android uygulaması ve Tercih Simülasyonu henüz hazır değil; geliştiriyoruz.',
+    q: 'TusAnkim hangi cihazlarda çalışır ve BKA TUS paketi dışa aktarılır mı?',
+    a: 'TusAnkim iPhone için geliştiriliyor. Bugün web tarayıcısında (Mac, Windows, iPad, Android tarayıcı) ücretsiz beta olarak çalışır; kartların ve çalışma geçmişin cihazında kalır. Kendi .apkg ve .colpkg destelerini içe ve dışa aktarabilirsin. Hazır BKA TUS paketi ve ilerlemesi dışa aktarılamaz. Otomatik bulut eşitleme, Android uygulaması ve Tercih Simülasyonu henüz hazır değil; geliştiriyoruz.',
   },
 ];
 

@@ -9,7 +9,7 @@ export const REHBER_PART_6: RehberArticle[] = [
     category: 'Tercih ve Yerleştirme',
     tone: 'Markasız',
     questionH1: 'TUS’ta %5 puan kesintisi kimlere uygulanır?',
-    seoTitle: 'TUS’ta %5 puan kesintisi kimlere uygulanır? | TusAnkiM',
+    seoTitle: 'TUS’ta %5 puan kesintisi kimlere uygulanır? | TusAnkim',
     seoDescription:
       'TUS’ta %5 kesinti üç durumda uygulanır: eğitim sürerken sınava girmek, istifa etmek, yerleşip başlamamak. Hangisi her sınavda, hangisi bir kez?',
     directAnswer:
@@ -97,7 +97,7 @@ export const REHBER_PART_6: RehberArticle[] = [
     category: 'Sınav ve Takvim',
     tone: 'Markasız',
     questionH1: 'TUS’ta 135 dakika nasıl yönetilir?',
-    seoTitle: 'TUS’ta 135 dakika nasıl yönetilir? Tur planı | TusAnkiM',
+    seoTitle: 'TUS’ta 135 dakika nasıl yönetilir? Tur planı | TusAnkim',
     seoDescription:
       'TUS’ta her oturum 100 soru ve 135 dakikadır (soru başına 81 saniye). İlk tur 95 dk, ikinci tur 25 dk, optik kontrol 15 dk ve 4 yanlış 1 doğru kuralı.',
     directAnswer:
@@ -111,7 +111,7 @@ export const REHBER_PART_6: RehberArticle[] = [
       '[2026-TUS 2. dönem başvuru kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre Temel Tıp saat 10.15’te, Klinik Tıp saat 14.45’te başlar. Her oturumda 100 soru için 135 dakika verilir ve her testte 4 yanlış 1 doğruyu götürür. Sınavın ilk 100 dakikasında ve son 15 dakikasında salondan çıkış yasaktır; bu kural zaman planını doğal olarak üç bloğa böler.',
       'Birinci blokta (ilk 95 dakika) soru başına yaklaşık 55–60 saniye hızla ilerlemek idealdir. İlk okuyuşta emin olduğun soruları çöz, iki şık arasında kaldığın ya da uzun işlem isteyen soruları kitapçıkta belirgin işaretle ve geç. Optik formu her sayfa bitince kodla. Bu hem kaydırma riskini azaltır hem gözüne kısa bir mola verir. Bu düzenle 50. soruya geldiğinde yaklaşık 45–50. dakikada olursun.',
       'İkinci blokta (95–120. dakikalar, 25 dakika) yalnızca boş bıraktığın ve işaretlediğin sorulara dön. 4 yanlış 1 doğruyu götürdüğü için hiçbir fikrin olmayan soruda rastgele işaretleme yapma. Üç şıkkı kesin elediysen kalan iki şık arasında işaretlemek beklenen değerde +0,375 net getirir. Hiç eleme yapamadığın soruda beklenen değer sıfırdır. Zorlandığın uzun Klinik vaka sorularını ikinci tura bırakmak ilk turdaki hızını korur.',
-      'Üçüncü blok olan son 15 dakikada salondan çıkış zaten yasaktır. Bu süreyi cevapları şüpheyle değiştirmek için değil, optik formdaki boş satırları ve kitapçık eşleşmesini son kez kontrol etmek için kullan. İlk cevabı yalnızca kesin bir bilgi hatası ya da soru kökünde “değildir” gibi bir okuma yanlışı yakaladığında değiştir. Sınav öncesi denemelerini aynı 135 dakikalık blokla ve TusAnkiM’deki Kronometre düzeniyle çalışmak bu ritmi otomatikleştirir. Öğleden sonraki Klinik oturumda yorgunluk artar. Tur düzenini denemelerde önceden oturt. Her tam denemede 95, 25 ve 15 dakikalık üç bloğu aynı sırayla uygula.',
+      'Üçüncü blok olan son 15 dakikada salondan çıkış zaten yasaktır. Bu süreyi cevapları şüpheyle değiştirmek için değil, optik formdaki boş satırları ve kitapçık eşleşmesini son kez kontrol etmek için kullan. İlk cevabı yalnızca kesin bir bilgi hatası ya da soru kökünde “değildir” gibi bir okuma yanlışı yakaladığında değiştir. Sınav öncesi denemelerini aynı 135 dakikalık blokla ve TusAnkim’deki Kronometre düzeniyle çalışmak bu ritmi otomatikleştirir. Öğleden sonraki Klinik oturumda yorgunluk artar. Tur düzenini denemelerde önceden oturt. Her tam denemede 95, 25 ve 15 dakikalık üç bloğu aynı sırayla uygula.',
     ],
     table: {
       caption: '2026-TUS 2. dönem 100 soru / 135 dakika oturum yapısına göre 3 bloklu süre planı',
@@ -178,7 +178,7 @@ export const REHBER_PART_6: RehberArticle[] = [
     category: 'Çalışma Planı',
     tone: 'Yumuşak',
     questionH1: 'TUS’tan önceki son hafta ve son 3 gün ne yapılır?',
-    seoTitle: 'TUS’tan önce son hafta ve son 3 gün planı | TusAnkiM',
+    seoTitle: 'TUS’tan önce son hafta ve son 3 gün planı | TusAnkim',
     seoDescription:
       'TUS son haftasında yeni kaynak açılmaz; yalnız tekrar kartları ve hata notları taranır, uyku 10.15 oturumuna ayarlanır ve son 3 günde lojistik tamamlanır.',
     directAnswer:
@@ -192,7 +192,7 @@ export const REHBER_PART_6: RehberArticle[] = [
       'Bilgiyi kendini sınayarak hatırlamak, aynı süreyi yeniden okumaya harcamaktan daha kalıcıdır ([Roediger ve Karpicke, 2006](https://doi.org/10.1111/j.1467-9280.2006.01693.x)). Son haftada kitabı baştan okumak yerine vadesi gelen kartları hatırlamaya çalış. Son 7 günde yeni kart açma.',
       'Sınavdan 7, 6 ve 5 gün önce yalnızca vadesi gelen FSRS-6 tekrarlarını ve zorlandığın kartları tara. Son 1 ayın deneme yanlışlarından çıkardığın kısa notları da gözden geçir. Son bir tam deneme çözeceksen bunu en geç 4 gün önce çöz. Ertesi gün yalnızca yanlışlarını ayıkla.',
       '[2026-TUS 2. dönem kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre Temel oturum 10.15’te (son giriş 10.00), Klinik oturum 14.45’te (son giriş 14.30) başlar. Son hafta boyunca her sabah aynı saatte kalkıp 10.15–12.30 ve 14.45–17.00 aralıklarında aktif tekrar yapmak biyolojik ritmini sınav saatlerine oturtur. Son 3 günde yoğun çalışmayı günde 3–4 saatle sınırla. Uyku saatini sınav sabahına göre şimdiden sabitle; sınav günü 10.00’dan önce binada olmak için ne zaman kalkman gerektiğini hesapla. Ulaşım süresine en az 30 dakika pay ekle.',
-      'Son gün (sınavdan 1 gün önce) ağır konu tekrarını bırak; yalnız 1–2 saatlik hafif göz gezdirme yap ve akşam erken uyu. İki oturumun ayrı Sınava Giriş Belgelerini, geçerli T.C. kimlik kartını ve etiketsiz şeffaf su şişeni önceki akşam hazır koy. Sınav haftasındaki tekrar kuyruğunu çevrimdışı sürdürmek istersen [TusAnkiM Web uygulamasını](https://tusankim.vercel.app/uygulama) kullanabilir, [Sınav Günü Kontrol Listesi](/rehber/tus-sinav-gunu-ne-goturulur/) ile belgelerini tek tek doğrulayabilirsin. Sabah kahvaltını ve ulaşım planını önceden netleştirmek iki oturum boyunca zihnini sakin tutar.',
+      'Son gün (sınavdan 1 gün önce) ağır konu tekrarını bırak; yalnız 1–2 saatlik hafif göz gezdirme yap ve akşam erken uyu. İki oturumun ayrı Sınava Giriş Belgelerini, geçerli T.C. kimlik kartını ve etiketsiz şeffaf su şişeni önceki akşam hazır koy. Sınav haftasındaki tekrar kuyruğunu çevrimdışı sürdürmek istersen [TusAnkim Web uygulamasını](https://tusankim.vercel.app/uygulama) kullanabilir, [Sınav Günü Kontrol Listesi](/rehber/tus-sinav-gunu-ne-goturulur/) ile belgelerini tek tek doğrulayabilirsin. Sabah kahvaltını ve ulaşım planını önceden netleştirmek iki oturum boyunca zihnini sakin tutar.',
     ],
     table: {
       caption: 'TUS’tan önceki son 7 gün için gün gün tekrar, uyku ve lojistik düzeni',

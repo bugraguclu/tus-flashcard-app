@@ -277,10 +277,10 @@ test('UTC calendar date math is DST-free and formats Turkish months accurately',
   assert.equal(planner.parseIsoCalendarUtcMs('2027-02-30'), null);
 });
 
-test('Share summary text includes core metrics and TusAnkiM deck settings', () => {
+test('Share summary text includes core metrics and TusAnkim deck settings', () => {
   const res = planner.runPlanner(planner.DEFAULT_PLANNER_INPUT);
   const txt = planner.buildShareSummaryText(res, planner.parseIsoCalendarUtcMs('2026-11-23'));
-  assert.ok(txt.includes('TusAnkiM FSRS-6 Çalışma Planım'));
+  assert.ok(txt.includes('TusAnkim FSRS-6 Çalışma Planım'));
   assert.ok(txt.includes('9.575 kart'));
   assert.ok(txt.includes('60 kart'));
   assert.ok(txt.includes('FSRS-6 hedef hatırlama: %90'));
@@ -336,10 +336,10 @@ test('Offline .ics calendar generator outputs valid RFC 5545 milestones with CRL
   const ics = planner.buildPlannerIcs(res, base);
   assert.ok(ics.startsWith('BEGIN:VCALENDAR\r\n'));
   assert.ok(ics.endsWith('END:VCALENDAR\r\n'));
-  assert.ok(ics.includes('PRODID:-//TusAnkiM//FSRS-6 Study Planner//TR\r\n'));
-  assert.ok(ics.includes('SUMMARY:TusAnkiM Plan Başlangıcı'));
-  assert.ok(ics.includes('SUMMARY:TusAnkiM: Dahiliye'));
-  assert.ok(ics.includes('SUMMARY:TusAnkiM: İlk Tur Bitişi'));
+  assert.ok(ics.includes('PRODID:-//TusAnkim//FSRS-6 Study Planner//TR\r\n'));
+  assert.ok(ics.includes('SUMMARY:TusAnkim Plan Başlangıcı'));
+  assert.ok(ics.includes('SUMMARY:TusAnkim: Dahiliye'));
+  assert.ok(ics.includes('SUMMARY:TusAnkim: İlk Tur Bitişi'));
   assert.ok(ics.includes('SUMMARY:TUS Hedef Günü'));
   // Every VEVENT opened must be closed (1 start + 12 courses + 1 finish + 1 exam = 15)
   const starts = (ics.match(/BEGIN:VEVENT\r\n/g) || []).length;

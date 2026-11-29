@@ -318,7 +318,7 @@ function mountPlanner(root: HTMLElement): void {
 
     // Mega-deck comparison bars
     if (cmpWrap) cmpWrap.hidden = !res.input.showMega;
-    if (cmpTargetLabel) cmpTargetLabel.textContent = `TusAnkiM · ${formatTrInt(res.target.remainingCards)} kart`;
+    if (cmpTargetLabel) cmpTargetLabel.textContent = `TusAnkim · ${formatTrInt(res.target.remainingCards)} kart`;
     if (cmpTargetPct) cmpTargetPct.textContent = formatTrPct(res.target.memorizedPct);
     if (cmpTargetBar) cmpTargetBar.style.width = `${Math.min(100, res.target.memorizedPct)}%`;
     if (cmpTargetNote) {

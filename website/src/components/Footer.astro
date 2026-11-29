@@ -12,7 +12,7 @@ const instagram = SOCIAL.find((social) => social.icon === 'instagram');
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-about">
-        <a class="footer-brand" href="/">TusAnkiM</a>
+        <a class="footer-brand" href="/">TusAnkim</a>
         <p>{SITE.tagline}</p>
       </div>
       {groups.map((group) => (
@@ -34,7 +34,7 @@ const instagram = SOCIAL.find((social) => social.icon === 'instagram');
     </div>
     <p class="footer-disclaimer">{SITE.disclaimer}</p>
     <div class="footer-bottom">
-      <span>© {new Date().getFullYear()} TusAnkiM</span>
+      <span>© {new Date().getFullYear()} TusAnkim</span>
       {LEGAL_PAGES && <nav aria-label="Yasal bağlantılar">{legalLinks.map((p) => <a href={link(p.path)}>{p.footerLabel ?? p.navLabel}</a>)}</nav>}
     </div>
   </div>

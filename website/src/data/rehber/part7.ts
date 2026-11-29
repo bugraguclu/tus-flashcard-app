@@ -9,7 +9,7 @@ export const REHBER_PART_7: RehberArticle[] = [
     category: 'Sınav ve Takvim',
     tone: 'Markasız',
     questionH1: 'TUS başvurusu nasıl yapılır?',
-    seoTitle: 'TUS başvurusu nasıl yapılır? AİS ve tarihler | TusAnkiM',
+    seoTitle: 'TUS başvurusu nasıl yapılır? AİS ve tarihler | TusAnkim',
     seoDescription:
       'TUS başvurusu ais.osym.gov.tr üzerinden yapılır: 2027-TUS 1. dönem 2–10 Şubat, 2. dönem 5–13 Temmuz. Geç başvuru tek gün, ücret %50 fazla.',
     directAnswer:
@@ -96,7 +96,7 @@ export const REHBER_PART_7: RehberArticle[] = [
     category: 'Çalışma Planı',
     tone: 'Yumuşak',
     questionH1: 'TUS deneme yanlışları nasıl kalıcı hâle getirilir?',
-    seoTitle: 'TUS deneme analizi: yanlışları karta çevirme | TusAnkiM',
+    seoTitle: 'TUS deneme analizi: yanlışları karta çevirme | TusAnkim',
     seoDescription:
       'Deneme yanlışları pasif deftere yazmak yerine 3 hata tipine (bilgi eksiği, iki şık, dikkat) ayrılıp tek cümlelik tekrar kartına çevrildiğinde kalıcı olur.',
     directAnswer:
@@ -110,7 +110,7 @@ export const REHBER_PART_7: RehberArticle[] = [
       'Kendini sınayarak hatırlamak, aynı süreyi notu yeniden okumaya harcamaktan daha kalıcıdır ([Roediger ve Karpicke, 2006](https://doi.org/10.1111/j.1467-9280.2006.01693.x)). [Anki kılavuzu](https://docs.ankiweb.net/background.html) da aktif hatırlamayı bu yüzden temel alır. TUS’ta her oturumda 4 yanlış 1 doğruyu götürdüğü için aynı çeldiriciye ikinci kez düşmek hem bir doğruyu hem 0,25 neti kaybettirir. Bu yüzden deneme analizi denemeyi çözmek kadar değerlidir.',
       'Etkili analiz üç hata tipini ayırmakla başlar. Birinci tip **bilgi eksiğidir**: sorudaki mekanizmayı, ilk tetkiki ya da etkeni hiç bilmiyorsundur. Bunun çözümü tek bilgi ölçen kısa bir Cloze ya da soru-cevap kartı üretmektir. İkinci tip **iki şıkta kalmadır**: iki benzer kavramı karıştırıyorsundur; buraya uzun özet yerine “A ile B arasındaki tek ayırt edici fark” kartı eklenir.',
       'Üçüncü tip **dikkat ve süre hatasıdır**: bilgiyi aslında biliyorsundur ama soru kökünü hızlı okumuş ya da son dakikalarda acele etmişsindir. Bu sorular için bilgi kartı yazmak desteyi gereksiz şişirir; bunun yerine deneme günlüğüne yalnız tek satırlık uyarı (örneğin “olumsuz kökü altını çizerek oku”) düşmek yeterlidir. İki şık arasında atarak doğru tutturduğun soruları da ikinci gruba eklemek gizli açıkları kapatır.',
-      'Deneme analizini aynı gün ya da en geç ertesi gün bitirmek gerekir; çünkü hangi şıkta neden tereddüt ettiğini yalnız o zaman net hatırlarsın. Hata kartlarını ayrı bir etiketle işaretleyip [FSRS-6 zamanlamasıyla](/rehber/tus-icin-fsrs-6-nedir/) takip ettiğinde algoritma zorlandığın kartı otomatik olarak daha sık karşına getirir. Bir denemeden genelde 15–30 kısa kart çıkar. Birkaç denemede biriken bu küçük hata destesi en sık kaybettiğin netleri korur. Ayrıca sınavdan önceki son 2 haftada yalnızca bu hata etiketinden kurduğun kısa tekrar oturumları zaman kazandırır. Kendi kartlarını [TusAnkiM Web uygulamasında](https://tusankim.vercel.app/uygulama) yazıp `.apkg` olarak dışa aktarabilirsin.',
+      'Deneme analizini aynı gün ya da en geç ertesi gün bitirmek gerekir; çünkü hangi şıkta neden tereddüt ettiğini yalnız o zaman net hatırlarsın. Hata kartlarını ayrı bir etiketle işaretleyip [FSRS-6 zamanlamasıyla](/rehber/tus-icin-fsrs-6-nedir/) takip ettiğinde algoritma zorlandığın kartı otomatik olarak daha sık karşına getirir. Bir denemeden genelde 15–30 kısa kart çıkar. Birkaç denemede biriken bu küçük hata destesi en sık kaybettiğin netleri korur. Ayrıca sınavdan önceki son 2 haftada yalnızca bu hata etiketinden kurduğun kısa tekrar oturumları zaman kazandırır. Kendi kartlarını [TusAnkim Web uygulamasında](https://tusankim.vercel.app/uygulama) yazıp `.apkg` olarak dışa aktarabilirsin.',
     ],
     table: {
       caption: 'TUS deneme yanlışlarının 3 hata tipine göre ayrımı ve doğru düzeltme yöntemi',

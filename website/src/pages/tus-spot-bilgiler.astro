@@ -15,7 +15,7 @@ const crumbs = breadcrumbList(origin, [
 
 const colSchema = collectionPage(origin, {
   path: '/tus-spot-bilgiler',
-  name: 'TUS spot bilgiler ve aktif tekrar kartları | TusAnkiM',
+  name: 'TUS spot bilgiler ve aktif tekrar kartları | TusAnkim',
   description:
     '12 ders ve 106 alt destede 9.575 TUS kartı, 11 branştan denenebilir örnek spot kartı ve FSRS-6 ile aktif tekrar.',
   items: demoCards.map((c, idx) => ({
@@ -31,7 +31,7 @@ const temelCount = demoCards.filter((c) => c.test === 'Temel').length;
 const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
 ---
 <Layout
-  title="TUS spot bilgiler: kartla aktif tekrar | TusAnkiM"
+  title="TUS spot bilgiler: kartla aktif tekrar | TusAnkim"
   description="TUS spot bilgileri okumak yerine kartla kendini sına: 11 örnek spot kartını hemen dene, 12 ders ve 106 alt destede 9.575 TUS kartının dağılımını gör."
   modifiedTime={modDate}
   schema={[crumbs, colSchema]}

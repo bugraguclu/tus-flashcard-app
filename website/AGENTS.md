@@ -1,4 +1,4 @@
-# TusAnkiM `website/` Engineering Contract
+# TusAnkim `website/` Engineering Contract
 
 Read `../docs/WEBSITE_AI_HANDOFF.md` before modifying this directory. This file lists the non-negotiable invariants for AI agents working on the marketing & product website.
 

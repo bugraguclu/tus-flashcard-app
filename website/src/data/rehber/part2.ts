@@ -9,7 +9,7 @@ export const REHBER_PART_2: RehberArticle[] = [
     category: 'Sınav ve Takvim',
     tone: 'Markasız',
     questionH1: 'TUS puanı nasıl hesaplanır? %5 kesinti ve 45 barajı',
-    seoTitle: 'TUS puanı nasıl hesaplanır? %5 kesinti kuralı | TusAnkiM',
+    seoTitle: 'TUS puanı nasıl hesaplanır? %5 kesinti kuralı | TusAnkim',
     seoDescription:
       'TUS puanı nasıl hesaplanır? 4 yanlış 1 doğruyu götürür. Klinik puanı %40 Temel + %60 Klinik, Temel puanı %60 + %40. 45 barajı ve %5 kesinti kuralı.',
     directAnswer:
@@ -57,9 +57,9 @@ export const REHBER_PART_2: RehberArticle[] = [
         publisher: 'Resmî Gazete',
       },
       {
-        label: 'TusAnkiM — TUS çıkmış soru analizi (son 6 sınav, 1.195 soru)',
+        label: 'TusAnkim — TUS çıkmış soru analizi (son 6 sınav, 1.195 soru)',
         url: '/tus-cikmis-sorular-ve-analiz/',
-        publisher: 'TusAnkiM',
+        publisher: 'TusAnkim',
       },
     ],
     relatedLinks: [
@@ -77,7 +77,7 @@ export const REHBER_PART_2: RehberArticle[] = [
     category: 'Sınav ve Takvim',
     tone: 'Markasız',
     questionH1: '2027 TUS tarihleri neler, kalan güne göre nasıl çalışılır?',
-    seoTitle: '2027 TUS tarihleri ve kalan güne göre plan | TusAnkiM',
+    seoTitle: '2027 TUS tarihleri ve kalan güne göre plan | TusAnkim',
     seoDescription:
       '2027 TUS tarihleri: 1. Dönem 27 Mart 2027, 2. Dönem 22 Ağustos 2027. Başvuru ve sonuç günleri ile 120–365 gün kalan aday için günlük kart ve tekrar planı.',
     directAnswer:

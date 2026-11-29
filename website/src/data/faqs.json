@@ -1,7 +1,7 @@
 {
   "page": {
-    "metaTitle": "TUS Kartları ve Ücretsiz Deneme | TusAnkiM SSS",
-    "metaDescription": "TusAnkiM’i ücretsiz dene. Planlar ve fiyatlar, kartlar ne kadar iyi, hangi sorulara karşılık geliyor, günde kaç kart çalışmalı? Kısa ve açık yanıtlar.",
+    "metaTitle": "TUS Kartları ve Ücretsiz Deneme | TusAnkim SSS",
+    "metaDescription": "TusAnkim’i ücretsiz dene. Planlar ve fiyatlar, kartlar ne kadar iyi, hangi sorulara karşılık geliyor, günde kaç kart çalışmalı? Kısa ve açık yanıtlar.",
     "kicker": "Ürün ve erişim",
     "title": "Sıkça sorulan sorular",
     "lead": "",
@@ -32,8 +32,8 @@
   "items": [
     {
       "cat": "genel",
-      "q": "TusAnkiM ile TUS’a hazırlanırken ne yapabilirim?",
-      "a": "9.575 hazır kartla tekrar yapar, kendi kartlarını yazar ve ne kadar çalıştığını takip edersin. Hangi kartı hangi gün tekrar edeceğini FSRS-6 cevaplarına bakarak hesaplar. Kronometre ve Çalışma Takvimi de o gün ne kadar çalıştığını gösterir. TusAnkiM bağımsız bir uygulamadır; Anki veya Ankitects ile resmî bağlantısı yoktur."
+      "q": "TusAnkim ile TUS’a hazırlanırken ne yapabilirim?",
+      "a": "9.575 hazır kartla tekrar yapar, kendi kartlarını yazar ve ne kadar çalıştığını takip edersin. Hangi kartı hangi gün tekrar edeceğini FSRS-6 cevaplarına bakarak hesaplar. Kronometre ve Çalışma Takvimi de o gün ne kadar çalıştığını gösterir. TusAnkim bağımsız bir uygulamadır; Anki veya Ankitects ile resmî bağlantısı yoktur."
     },
     {
       "cat": "genel",
@@ -98,7 +98,7 @@
     {
       "cat": "platform",
       "q": "Hangi cihazlarda çalışır?",
-      "a": "TusAnkiM’i iPhone için geliştiriyoruz. Bugün Mac, Windows, iPad ve Android’de tarayıcıdan kullanabilirsin. Android uygulaması ve cihazlar arası otomatik eşitleme şu anda yok; her cihazdaki veri ayrı durur. Cihaz değiştirmeden önce [nelerin taşınıp nelerin taşınmadığına](/yardim/tus-kartlari/#new-device) bak."
+      "a": "TusAnkim’i iPhone için geliştiriyoruz. Bugün Mac, Windows, iPad ve Android’de tarayıcıdan kullanabilirsin. Android uygulaması ve cihazlar arası otomatik eşitleme şu anda yok; her cihazdaki veri ayrı durur. Cihaz değiştirmeden önce [nelerin taşınıp nelerin taşınmadığına](/yardim/tus-kartlari/#new-device) bak."
     },
     {
       "cat": "platform",
@@ -147,8 +147,8 @@
     },
     {
       "cat": "genel",
-      "q": "TusAnkiM, Anki’nin kendisi mi?",
-      "a": "Hayır. TusAnkiM bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir. Anki’nin açık dosya biçimlerini (.apkg ve .colpkg) okuyup yazdığı için kendi Anki destelerini getirebilir, sonra geri götürebilirsin. Tam Anki eşdeğeri olduğumuzu iddia etmiyoruz; farklar [Anki ile birlikte kullanma rehberinde](/yardim/anki-ile-kullanma/) yazıyor."
+      "q": "TusAnkim, Anki’nin kendisi mi?",
+      "a": "Hayır. TusAnkim bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir. Anki’nin açık dosya biçimlerini (.apkg ve .colpkg) okuyup yazdığı için kendi Anki destelerini getirebilir, sonra geri götürebilirsin. Tam Anki eşdeğeri olduğumuzu iddia etmiyoruz; farklar [Anki ile birlikte kullanma rehberinde](/yardim/anki-ile-kullanma/) yazıyor."
     }
   ]
 }

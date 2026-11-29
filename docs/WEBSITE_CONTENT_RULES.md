@@ -1,4 +1,4 @@
-# TusAnkiM Web Sitesi — İçerik Şeması, Yazım Dili ve Arka Plan Kanıt Sözleşmesi
+# TusAnkim Web Sitesi — İçerik Şeması, Yazım Dili ve Arka Plan Kanıt Sözleşmesi
 
 > **Kapsam:** `website/src/data/rehber/` altındaki tüm **TUS Yazıları** (`/rehber/`) ve sitenin içerik sayfaları için bağlayıcı editöryal sözleşme. Bu belgedeki bakım listesi, doğrulama kayıtları, bilinen yanlışlar ve iç etiketler **arka plan bilgisidir**; okura görünen sayfalara yazılmaz.
 >
@@ -42,7 +42,7 @@ Her yazı aynı sırada ilerler. Yeni ve revize yazılarda (sıra ≥ 9) ana gö
 - Tarih kuralı: `published ≤ updated ≤ bugün`.
 
 ### Meta ve görsel
-- `seoTitle`: en fazla **58 karakter** (` | TusAnkiM` dâhil), cümle düzeni, ana ifade başta. OG kapağı bu başlıktan `npm run assets:build` ile üretilir.
+- `seoTitle`: en fazla **58 karakter** (` | TusAnkim` dâhil), cümle düzeni, ana ifade başta. OG kapağı bu başlıktan `npm run assets:build` ile üretilir.
 - `seoDescription`: **90–160 karakter**, ilk cümle cevabın kendisi, en az bir somut sayı.
 - `category`: `Sınav ve Takvim`, `Tercih ve Yerleştirme`, `Çalışma Planı`, `Ders ve Soru Analizi`, `FSRS-6 ve Uygulama`.
 - Görünüm 25 Kasım 2026 sade görünümüne uyar (`docs/WEBSITE_AI_HANDOFF.md`): hap/çip yok, renkli zeminli kutu yok, tablolar yalnız `border-y`, bölümler ince `border-t` ayraçla ayrılır, bağlantılar `text-link`. `/rehber/` konu başlıklarına bölünür; JavaScript filtre yoktur.
@@ -65,7 +65,7 @@ Her yazı aynı sırada ilerler. Yeni ve revize yazılarda (sıra ≥ 9) ana gö
   - Kalıplar: *"Bu sayede"*, *"Böylece"*, *"Kısacası"*, *"Unutma ki"*, `&`, kaynaksız net artışı ya da başarı vaadi.
 - **Telif, marka, dürüstlük:**
   - ÖSYM soru kökü, şıkları ya da soru metni yazılmaz.
-  - Kişi adı yazılmaz; imza `TusAnkiM`. Bağımsız hekim editör onayı tamamlanana kadar `Person` ya da `reviewedBy` şeması eklenmez.
+  - Kişi adı yazılmaz; imza `TusAnkim`. Bağımsız hekim editör onayı tamamlanana kadar `Person` ya da `reviewedBy` şeması eklenmez.
   - Fiyat geçerse `website/src/data/offer.json`'daki üç planla aynı olur: Ücretsiz 0 TL (günde 100 kart reklamsız, limit aşılınca reklam), Gold aylık 100 TL, Çalışma Kartları tek seferlik 2.000 TL. Web senkronu canlı derlemede açık olana kadar "yakında" yazılır. Eski *"ücretli seçenekler ve reklamlar henüz devrede değil"* cümlesi 29 Kasım 2026'da kaldırıldı; yeni metne yazılmaz.
   - Anki'den söz edilirken bağımsızlık beyanı korunur; Anki kötülenmez.
   - `Doğrudan`, `Dolaylı` ve `Konu Kapsamı` sınıfları karıştırılmaz; bunun yapay zekâ destekli ön değerlendirme olduğu ve hekim editör onayının tamamlanmadığı yazılır.
@@ -116,7 +116,7 @@ Son doğrulama: **26 Kasım 2026**. Belgeler tam metin okunarak doğrulandı (Ö
   - Yanlış beyan sonradan anlaşılırsa sınavdan kazanılan tüm haklar kaybedilir.
 - **Ek yerleştirme (7):** Şartlar: o döneme girmiş olmak, o dönem sonucuyla hiçbir programa yerleşmemiş olmak, puan 45 ve üzeri (dil şartı 5.3 gereği). Ek yerleştirme için tercih ücreti ödenir; ödemeyenin tercihleri geçersiz. Boş kontenjan kaynağı: tercih edilmeyen kadrolar, atanmaya uygun olmayan adaylar, süresinde başvurmayanlar. ÖSYM duyurusuna göre ek yerleştirmede başvuru kılavuzunun ilke ve kuralları uygulanır.
 
-### 4.3 TusAnkiM açık verileri ve bilimsel kaynaklar
+### 4.3 TusAnkim açık verileri ve bilimsel kaynaklar
 
 - **Katalog (`website/src/data/generated/catalog.json`, 2026-10-26):** 9.575 kart · 7.721 not · 12 ders · 106 konu alt destesi (Temel 3.957, Klinik 4.812, Deneme ve Soru 806). Ders kartları: Pediatri 1.506, Dahiliye 1.183, Farmakoloji 827, Kadın Doğum 755, Genel Cerrahi 742, Mikrobiyoloji 730, Patoloji 724, Küçük Stajlar 626, Biyokimya 602, FHE 597, Anatomi 477.
 - **Referanslar (`website/src/data/generated/references-summary.json`; `/referanslar/` sayfaları 29 Kasım 2026'da kaldırıldı, 301 ile `/tus-cikmis-sorular-ve-analiz/`'e gider):** Son 6 TUS (2024/1–2026/2, 1.195 soru): çözüm desteği 521/1.195 (%43,6 = 333 Doğrudan + 188 Dolaylı), konu kapsamı 1.108/1.195 (%92,7; altı sınavın ayrı oranlarının ortalaması da %92,7), 87 kart yok. Ders soru sayıları: Pediatri 148, Dahiliye 143, Küçük Stajlar 126, Genel Cerrahi 120, Biyokimya 109, Mikrobiyoloji 108, Patoloji 107, Farmakoloji 106, FHE 90, Anatomi 78, Kadın Doğum 60. `2026/2` sınav öncesi `git a78ae1f`: 76/200; güncel 82/200; konu kapsamı 192/200.

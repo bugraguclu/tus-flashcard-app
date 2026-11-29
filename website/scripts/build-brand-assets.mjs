@@ -48,9 +48,9 @@ const covers = {
   'calisma-plani': ['TUS çalışma planı', 've tempo hesaplayıcı'],
   yardim: ['Yardım Merkezi'],
   sss: ['Sıkça sorulan sorular'],
-  ozellikler: ['TusAnkiM neler yapar?'],
+  ozellikler: ['TusAnkim neler yapar?'],
   fiyatlar: ['Fiyatlar: Ücretsiz, Gold', 've Çalışma Kartları'],
-  hakkimizda: ['Neden TusAnkiM’i kurduk?'],
+  hakkimizda: ['Neden TusAnkim’i kurduk?'],
   destek: ['Nasıl yardımcı olabiliriz?'],
   gizlilik: ['Gizlilik politikası ve KVKK'],
   'kullanim-kosullari': ['Kullanım koşulları'],
@@ -81,7 +81,7 @@ for (const article of getHelpArticles()) {
   covers[`yardim/${article.slug}`] = await fitTitle(title);
 }
 for (const article of [...REHBER_PART_1, ...REHBER_PART_2, ...REHBER_PART_3, ...REHBER_PART_4, ...REHBER_PART_5, ...REHBER_PART_6, ...REHBER_PART_7]) {
-  covers[`rehber/${article.slug}`] = await fitTitle(article.seoTitle.replace(/\s*\|\s*TusAnkiM$/, ''));
+  covers[`rehber/${article.slug}`] = await fitTitle(article.seoTitle.replace(/\s*\|\s*TusAnkim$/, ''));
 }
 const markData = (await sharp(mark).resize(108, 108).png().toBuffer()).toString('base64');
 const manifest = {};
@@ -89,7 +89,7 @@ for (const [slug, lines] of Object.entries(covers)) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
     <rect width="1200" height="630" fill="#ffffff"/>
     <image href="data:image/png;base64,${markData}" x="64" y="44" width="108" height="108"/>
-    <text x="190" y="112" font-family="Arial, sans-serif" font-size="30" font-weight="600" fill="#24292c">TusAnkiM</text>
+    <text x="190" y="112" font-family="Arial, sans-serif" font-size="30" font-weight="600" fill="#24292c">TusAnkim</text>
     ${lines.map((line, index) => `<text x="80" y="${(lines.length > 2 ? 242 : 280) + index * 82}" font-family="Arial, sans-serif" font-size="62" font-weight="600" letter-spacing="-1.5" fill="#24292c">${escape(line)}</text>`).join('')}
     <path d="M80 506H1120" stroke="#dde1e4"/>
     <text x="80" y="565" font-family="Arial, sans-serif" font-size="24" fill="#0e7469">TUS için aralıklı tekrar</text>

@@ -14,18 +14,18 @@ const origin = new URL(Astro.site!).origin;
 const crumbs = breadcrumbList(origin, [{ name: 'Ana Sayfa', path: '/' }, { name: 'Özellikler', path: '/ozellikler' }]);
 const pageSchema = {
   '@context': 'https://schema.org', '@type': 'WebPage', url: origin + '/ozellikler/',
-  name: 'TusAnkiM özellikleri', inLanguage: 'tr-TR', about: { '@id': origin + '/#application' },
+  name: 'TusAnkim özellikleri', inLanguage: 'tr-TR', about: { '@id': origin + '/#application' },
   ...dateModified(pageSources('ozellikler')),
 };
 ---
 <Layout
-  title="Özellikler: FSRS-6, Kronometre, Anki | TusAnkiM"
-  description={`TusAnkiM’de ${num(catalog.totals.cards)} hazır TUS kartı, FSRS-6 tekrar takvimi, Kronometre, Çalışma Takvimi ve Anki desteleri için kayıpsız aktarım tek uygulamada.`}
+  title="Özellikler: FSRS-6, Kronometre, Anki | TusAnkim"
+  description={`TusAnkim’de ${num(catalog.totals.cards)} hazır TUS kartı, FSRS-6 tekrar takvimi, Kronometre, Çalışma Takvimi ve Anki desteleri için kayıpsız aktarım tek uygulamada.`}
   schema={[crumbs, pageSchema]}
 >
   <PageIntro
     crumb="Özellikler"
-    title="TusAnkiM neler yapar?"
+    title="TusAnkim neler yapar?"
     lead="Hazır TUS kartları, hangi gün neyi tekrar edeceğini söyleyen takvim, çalışma süren ve kendi Anki destelerin. Hepsi aynı uygulamada."
   >
     <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="button-primary mt-5">Ücretsiz dene<span class="sr-only"> (yeni sekmede açılır)</span></a>

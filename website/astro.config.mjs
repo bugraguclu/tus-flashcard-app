@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const websiteTsconfig = fileURLToPath(new URL('./tsconfig.json', import.meta.url));
 
-// Static marketing & product site for TusAnkiM.
+// Static marketing & product site for TusAnkim.
 // Sitemap is served by src/pages/sitemap.xml.ts (consistent trailing-slash URLs and git lastmod).
 // Tailwind runs via PostCSS (postcss.config.mjs + src/styles/tailwind.css) cleanly on Astro 7.
 export default defineConfig({

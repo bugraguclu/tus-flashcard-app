@@ -1,6 +1,6 @@
-# TusAnkiM — Doğrulanmış Ürün ve TUS Çalışma Rehberi Özeti
+# TusAnkim — Doğrulanmış Ürün ve TUS Çalışma Rehberi Özeti
 
-> Bağımsız ürün beyanı: TusAnkiM bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir.
+> Bağımsız ürün beyanı: TusAnkim bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir.
 > Kapsam notu: Aşağıdaki veriler eğitim planlaması amaçlıdır; tıbbi tavsiye değildir ve resmî ÖSYM TUS kılavuzlarının yerine geçmez.
 
 ## 1. Ürün ve Platform Gerçeği
@@ -12,7 +12,7 @@
 - **Erişim ve Fiyat:** Üç plan var. Ücretsiz (0 TL): kendi destelerin, günde 100 kart reklamsız (limit aşılınca reklam), FSRS-6, Kronometre, seçili demo soruları ve .apkg/.colpkg aktarımı. Gold (aylık 100 TL): reklamsız, kart limiti yok, internetsiz çalışma ve otomatik yedek; web ile senkronizasyon yakında. Çalışma Kartları (tek seferlik 2.000 TL): Gold’daki her şey, 9.575 karta ömür boyu erişim ve destek taleplerinde öncelik.
 
 ## Kısa Yanıtlar
-- **TusAnkiM nedir?** TUS’a hazırlananlar için Türkçe bir aralıklı tekrar uygulaması. İçinde 9.575 hazır kart var; hangi kartın hangi gün tekrar edileceğini FSRS-6 hesaplar.
+- **TusAnkim nedir?** TUS’a hazırlananlar için Türkçe bir aralıklı tekrar uygulaması. İçinde 9.575 hazır kart var; hangi kartın hangi gün tekrar edileceğini FSRS-6 hesaplar.
 - **Ücretli mi?** Ücretsiz plan var (0 TL, günde 100 kart reklamsız). Gold aylık 100 TL, 9.575 kartlık Çalışma Kartları tek seferlik 2.000 TL.
 - **Anki ile ilişkisi ne?** Bağımsız bir proje. Anki’nin `.apkg` ve `.colpkg` dosyalarını okuyup yazar; tam Anki eşdeğeri olduğunu iddia etmez.
 - **Kartlar işe yarıyor mu?** Son 6 TUS’taki 1.195 sorunun 521’inde (%43,6) kartlar çözüme yardım ediyor. Bu sayı yapay zekâ destekli bir ön değerlendirme; bağımsız hekim editör onayı henüz tamamlanmadı.

@@ -112,7 +112,7 @@ for (const hf of htmlFiles) {
 
   check(/<html\b[^>]*\blang="tr"/.test(html), `${rel}: missing <html lang="tr">`);
   check(html.includes('href="#icerik"') && html.includes('id="icerik"'), `${rel}: missing skip link target #icerik`);
-  check(html.includes('TusAnkiM bağımsız bir projedir'), `${rel}: missing independent-product disclaimer`);
+  check(html.includes('TusAnkim bağımsız bir projedir'), `${rel}: missing independent-product disclaimer`);
 
   // Strip <script> blocks for markup-only structural checks (template literals inside scripts have JS expressions)
   const htmlNoScripts = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');

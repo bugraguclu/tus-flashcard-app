@@ -9,7 +9,7 @@ export const REHBER_PART_1: RehberArticle[] = [
     category: 'FSRS-6 ve Uygulama',
     tone: 'Markalı',
     questionH1: 'TUS’ta kaç kart çalışılmalı? 9.575 mi, 30.000 mi?',
-    seoTitle: 'TUS’ta kaç kart çalışılmalı? Mega deste kıyası | TusAnkiM',
+    seoTitle: 'TUS’ta kaç kart çalışılmalı? Mega deste kıyası | TusAnkim',
     seoDescription:
       'TUS’ta kaç kart çalışılmalı? 9.575 kartlık deste günde 60 yeni kartla 160 günde biter. 27.341 kartlık mega deste aynı tempoda 365 günde bile bitmez.',
     directAnswer:
@@ -42,7 +42,7 @@ export const REHBER_PART_1: RehberArticle[] = [
       'Günlük tekrar süren kalıcı olarak 120 dakikayı geçiyorsa yeni kart açmayı durdur. Önce bekleyen tekrarları ve deneme yanlışlarını bitir.',
     ],
     boundaryNote:
-      'Süre ve kart tahminleri TusAnkiM’in FSRS-6 simülasyonundaki varsayımlara dayanır. Gerçek süren okuma hızına, kartları ne kadar zor bulduğuna ve tekrar düzenine göre değişir. Bu yazı çalışma planı yapmana yardım eder; resmî sınav kılavuzunun yerini tutmaz.',
+      'Süre ve kart tahminleri TusAnkim’in FSRS-6 simülasyonundaki varsayımlara dayanır. Gerçek süren okuma hızına, kartları ne kadar zor bulduğuna ve tekrar düzenine göre değişir. Bu yazı çalışma planı yapmana yardım eder; resmî sınav kılavuzunun yerini tutmaz.',
     sources: [
       {
         label: 'A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling (ACM KDD ’22)',
@@ -55,9 +55,9 @@ export const REHBER_PART_1: RehberArticle[] = [
         publisher: 'Open Spaced Repetition',
       },
       {
-        label: 'TusAnkiM — TUS çıkmış soru analizi (son 6 sınav, 1.195 soru)',
+        label: 'TusAnkim — TUS çıkmış soru analizi (son 6 sınav, 1.195 soru)',
         url: '/tus-cikmis-sorular-ve-analiz/',
-        publisher: 'TusAnkiM',
+        publisher: 'TusAnkim',
       },
     ],
     relatedLinks: [
@@ -76,7 +76,7 @@ export const REHBER_PART_1: RehberArticle[] = [
     category: 'FSRS-6 ve Uygulama',
     tone: 'Yumuşak',
     questionH1: 'TUS için FSRS-6 nedir, neden %20–30 daha az tekrar yaptırır?',
-    seoTitle: 'TUS için FSRS-6 nedir? SM-2’den farkı | TusAnkiM',
+    seoTitle: 'TUS için FSRS-6 nedir? SM-2’den farkı | TusAnkim',
     seoDescription:
       'FSRS-6 nedir? Bir kartı unutmak üzere olduğun gün karşına çıkaran tekrar algoritması. TUS hazırlığında aynı %90 hatırlama için %20–30 daha az tekrar ister.',
     directAnswer:
@@ -134,7 +134,7 @@ export const REHBER_PART_1: RehberArticle[] = [
       },
     ],
     relatedLinks: [
-      { label: 'TusAnkiM FSRS kılavuzu', href: '/yardim/fsrs/' },
+      { label: 'TusAnkim FSRS kılavuzu', href: '/yardim/fsrs/' },
       { label: 'TUS’ta kaç kart çalışılmalı?', href: '/rehber/tusta-kac-kart-calisilmali/' },
       { label: 'Anki uyumlu sistem nasıl kullanılır?', href: '/rehber/tus-icin-anki-uyumlu-sistem/' },
     ],
@@ -148,11 +148,11 @@ export const REHBER_PART_1: RehberArticle[] = [
     category: 'FSRS-6 ve Uygulama',
     tone: 'Yumuşak',
     questionH1: 'TUS için Anki uyumlu sistem nasıl kullanılır?',
-    seoTitle: 'TUS için Anki uyumlu sistem nasıl kullanılır? | TusAnkiM',
+    seoTitle: 'TUS için Anki uyumlu sistem nasıl kullanılır? | TusAnkim',
     seoDescription:
       'TUS için Anki uyumlu sistem nasıl kullanılır? .apkg ile deste eklersin, .colpkg ile tüm koleksiyonu taşırsın. Görseller, etiketler ve FSRS-6 ayarları burada.',
     directAnswer:
-      'Anki uyumlu bir düzende kartların, şablonların, görsellerin ve tekrar geçmişin .apkg (deste) veya .colpkg (koleksiyon) paketiyle cihazdan cihaza taşınır. TusAnkiM bağımsız bir uygulamadır; .apkg ve .colpkg dosyalarını açar, FSRS-6 ile zamanlar, arayüzü Türkçedir ve verilerin cihazında kalır.',
+      'Anki uyumlu bir düzende kartların, şablonların, görsellerin ve tekrar geçmişin .apkg (deste) veya .colpkg (koleksiyon) paketiyle cihazdan cihaza taşınır. TusAnkim bağımsız bir uygulamadır; .apkg ve .colpkg dosyalarını açar, FSRS-6 ile zamanlar, arayüzü Türkçedir ve verilerin cihazında kalır.',
     whyMisconceived: [
       'Birçok hekim adayı aralıklı tekrara başlarken İngilizce ayar ekranlarına, HTML/CSS şablon kodlarına ve masaüstü eklentilerine takılır. Çoğu daha ilk haftada kurulumdan vazgeçer.',
       'İkinci korku veri kaybetmektir. Cihaz ya da uygulama değiştirince tekrar geçmişinin, etiketlerin ve anatomi/histoloji görsellerinin gideceği sanılır. Oysa standart paket bu verilerin hepsini içinde taşır.',
@@ -160,7 +160,7 @@ export const REHBER_PART_1: RehberArticle[] = [
     ],
     truthParagraphs: [
       'Bir .apkg dosyası yalnızca seçtiğin desteleri taşır ve bunları mevcut koleksiyonuna ekler. İçinde notlar, kartlar, şablonlar, ses ve görseller bulunur; istersen zamanlama geçmişi de girer. Bir .colpkg dosyası ise bütün koleksiyondur: tüm desteler, ayarlar ve veritabanının o anki durumu. [Anki Resmî Dışa Aktarma Kılavuzu’nda](https://docs.ankiweb.net/exporting.html#collection-colpkg) yazdığı gibi, içe aktarınca mevcut koleksiyonunun yerini alır. Bu yüzden .colpkg açmadan önce mutlaka yedek al (otomatik ya da elle).',
-      'TusAnkiM bağımsız bir projedir; Anki, [AnkiMobile](https://docs.ankimobile.net/) veya Ankitects ile resmî bir bağlantısı ya da ortaklığı yoktur. Yine de [Anki Giriş ve Temel Kavramlar kılavuzundaki](https://docs.ankiweb.net/intro.html) açık veri modeline uyar. .apkg ve .colpkg dosyalarını, boşluk doldurma (Cloze) ve görsel gizleme (Image Occlusion) kartlarını, medya dosyalarını, etiketleri ve FSRS-6 zamanlayıcısını destekler. Hepsi cihazındaki veritabanında, internet olmadan çalışır.',
+      'TusAnkim bağımsız bir projedir; Anki, [AnkiMobile](https://docs.ankimobile.net/) veya Ankitects ile resmî bir bağlantısı ya da ortaklığı yoktur. Yine de [Anki Giriş ve Temel Kavramlar kılavuzundaki](https://docs.ankiweb.net/intro.html) açık veri modeline uyar. .apkg ve .colpkg dosyalarını, boşluk doldurma (Cloze) ve görsel gizleme (Image Occlusion) kartlarını, medya dosyalarını, etiketleri ve FSRS-6 zamanlayıcısını destekler. Hepsi cihazındaki veritabanında, internet olmadan çalışır.',
       'Pratikte şöyle çalışırsın. Dershane notlarından, CSV/TSV tablolarından veya deneme yanlışlarından hazırladığın .apkg destelerini iPhone veya web tarayıcısı üzerinden koleksiyonuna eklersin. İstersen 9.575 kartlık BKA TUS koleksiyonuyla aynı ekranda çalışırsın. Bu koleksiyon 12 katalog dersini kapsar: 11 ÖSYM TUS branşı ve karışık pekiştirme için 806 kartlık Deneme ve Soru destesi. Katalogdaki FHE dersi ÖSYM sınıflamasında Fizyoloji-Histoloji-Embriyoloji adını taşır.',
       'Uygulamanın Tarayıcı ekranında deck:, tag:, flag: veya is:due gibi arama filtreleriyle yalnızca zorlandığın branşları seçebilirsin. Seçtiklerinden geçici bir Filtrelenmiş Deste (Özel Çalışma) kurarsın. Kronometre ve Çalışma Takvimi günlük süreni tek çizelgede gösterir. Notlarını tablo olarak hazırladıysan CSV/TSV içe aktarmada sütunları not alanlarıyla eşlersin.',
       'Verilerin iki yönde de taşınır. Önceki düzeninden getirdiğin desteler, not türleri (Temel, ters kartlı, Boşluk Doldurma ve Görsel Gizleme), kart şablonları, medya dosyaları ve tekrar geçmişin cihazındaki veritabanında çevrimdışı durur. Uygulama otomatik yedek alır; tek dokunuşla .colpkg veya .apkg olarak dışa da aktarırsın. Kişisel notların tek bir uygulamaya kilitlenmez ve yedek dosyasından geri yüklenir. Hazır BKA TUS paketi ise katalog koruması nedeniyle yalnızca uygulama içinde çalışır.',
@@ -182,7 +182,7 @@ export const REHBER_PART_1: RehberArticle[] = [
       'Her hafta yerel yedek al. Bunun için .colpkg dışa aktarımını ya da cihazının paylaşım menüsünü kullan.',
     ],
     boundaryNote:
-      'TusAnkiM bağımsız bir yazılımdır; Anki, AnkiMobile veya Ankitects ile ortaklığı ya da resmî bağı yoktur. Masaüstü eklentileri (add-on) iPhone’da ve web’de çalışmaz. Standart kart verin ve şablonların korunur.',
+      'TusAnkim bağımsız bir yazılımdır; Anki, AnkiMobile veya Ankitects ile ortaklığı ya da resmî bağı yoktur. Masaüstü eklentileri (add-on) iPhone’da ve web’de çalışmaz. Standart kart verin ve şablonların korunur.',
     sources: [
       {
         label: 'Anki Manual — Giriş ve Paket Kavramları',

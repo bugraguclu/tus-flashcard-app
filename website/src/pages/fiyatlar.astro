@@ -14,7 +14,7 @@ const pageSchema = {
   name: 'TusAnkim fiyatlar ve erişim', inLanguage: 'tr-TR',
   about: { '@id': origin + '/#application' },
   mainEntity: {
-    '@type': 'SoftwareApplication', '@id': origin + '/#application', name: 'TusAnkiM',
+    '@type': 'SoftwareApplication', '@id': origin + '/#application', name: 'TusAnkim',
     offers: planOffers(SITE.webAppUrl, offer.tiers),
   },
   ...dateModified(pageSources('fiyatlar')),
@@ -22,7 +22,7 @@ const pageSchema = {
 const faqSchema = faqPage(origin, '/fiyatlar', offer.faq.map((f) => ({ question: f.q, answer: f.a })));
 ---
 <Layout
-  title="Fiyatlar ve Erişim | TusAnkiM"
+  title="Fiyatlar ve Erişim | TusAnkim"
   description="TusAnkim fiyatları: Ücretsiz plan 0 TL (günde 100 kart reklamsız), Gold aylık 100 TL, 9.575 kartlık Çalışma Kartları tek seferlik 2.000 TL."
   schema={[crumbs, pageSchema, faqSchema]}
 >

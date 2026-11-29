@@ -200,7 +200,7 @@ async function main() {
   }
 
   const output = {
-    engine: 'TusAnkiM FSRS-6 (lib/fsrsSimulator.ts)',
+    engine: 'TusAnkim FSRS-6 (lib/fsrsSimulator.ts)',
     desiredRetention: DESIRED_RETENTION,
     horizons: HORIZONS,
     paces: PACES,
@@ -250,7 +250,7 @@ async function main() {
   }));
 
   const plannerOutput = {
-    engine: 'TusAnkiM FSRS-6 (lib/fsrsSimulator.ts)',
+    engine: 'TusAnkim FSRS-6 (lib/fsrsSimulator.ts)',
     maxDays: PLANNER_MAX_DAYS,
     megaCards: SCOPES.find((s) => s.id === 'mega').cards,
     cohortSize: PLANNER_SEEDS.length * PLANNER_COHORT,

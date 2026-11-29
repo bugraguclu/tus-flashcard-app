@@ -9,7 +9,7 @@ export const REHBER_PART_4: RehberArticle[] = [
     category: 'Tercih ve Yerleştirme',
     tone: 'Markasız',
     questionH1: 'TUS tercihi nasıl yapılır?',
-    seoTitle: 'TUS tercihi nasıl yapılır? 30 tercih kuralı | TusAnkiM',
+    seoTitle: 'TUS tercihi nasıl yapılır? 30 tercih kuralı | TusAnkim',
     seoDescription:
       'TUS tercihi ais.osym.gov.tr üzerinden en fazla 30 programla yapılır. 45 puan barajı, yabancı dil, eşit puan, 10 iş günü kayıt ve %5 kesinti kuralları.',
     directAnswer:
@@ -103,7 +103,7 @@ export const REHBER_PART_4: RehberArticle[] = [
     category: 'Tercih ve Yerleştirme',
     tone: 'Markasız',
     questionH1: 'TUS’a yabancı dil puanı olmadan girilir mi?',
-    seoTitle: 'TUS yabancı dil şartı: 50 puan ve 5 yıl kuralı | TusAnkiM',
+    seoTitle: 'TUS yabancı dil şartı: 50 puan ve 5 yıl kuralı | TusAnkim',
     seoDescription:
       'Evet, yabancı dil puanı olmadan TUS’a girilir; ancak yerleştirme için son 5 yılda en az 50 puan şarttır. 2026-TUS 2. dönem dil kuralları ve belge süresi.',
     directAnswer:
@@ -196,7 +196,7 @@ export const REHBER_PART_4: RehberArticle[] = [
     category: 'Çalışma Planı',
     tone: 'Yumuşak',
     questionH1: 'TUS’a 2 ay kala yeni kaynak açılır mı, nasıl çalışılır?',
-    seoTitle: 'TUS’a 2 ay kala ne yapmalı? 8 haftalık plan | TusAnkiM',
+    seoTitle: 'TUS’a 2 ay kala ne yapmalı? 8 haftalık plan | TusAnkim',
     seoDescription:
       'TUS’a 2 ay kala yeni kaynak açma. İlk 4 haftada yalnız 1–2 zayıf derste günde en fazla 40 yeni kart, son 4 haftada yalnız tekrar ve deneme analizi.',
     directAnswer:
@@ -207,10 +207,10 @@ export const REHBER_PART_4: RehberArticle[] = [
       'Adaylar ayrıca son güne kadar yeni kart eklemenin daha fazla bilgi kazandıracağını sanır. Oysa son haftalarda açılan her yeni kart eski tekrar kuyruğunu büyütür ve deneme analizine kalan süreyi tüketir.',
     ],
     truthParagraphs: [
-      'Aralıklı tekrar araştırmaları, aynı çalışma süresinin tek seferde yığılmak yerine günlere yayıldığında daha kalıcı olduğunu gösterir ([Cepeda ve ark., 2006](https://doi.org/10.1037/0033-2909.132.3.354)). TusAnkiM’in %90 hatırlama hedefli FSRS-6 simülasyonunda 9.575 kartlık tam paket günde 60 yeni kartla 160 günde biter. Günde 80 yeni kartta bile ilk tur 120 gün sürer. 60 günlük pencerede tüm paketi sıfırdan bitirmeye çalışmak yetişmez ve biriken tekrar kuyruğu deneme zamanını kapatır.',
+      'Aralıklı tekrar araştırmaları, aynı çalışma süresinin tek seferde yığılmak yerine günlere yayıldığında daha kalıcı olduğunu gösterir ([Cepeda ve ark., 2006](https://doi.org/10.1037/0033-2909.132.3.354)). TusAnkim’in %90 hatırlama hedefli FSRS-6 simülasyonunda 9.575 kartlık tam paket günde 60 yeni kartla 160 günde biter. Günde 80 yeni kartta bile ilk tur 120 gün sürer. 60 günlük pencerede tüm paketi sıfırdan bitirmeye çalışmak yetişmez ve biriken tekrar kuyruğu deneme zamanını kapatır.',
       'Bu yüzden son 8 hafta iki ayrı faza bölünür. İlk 4 haftada yalnızca öncelikli 1–2 zayıf dersten sınırlı yeni kart eklenir. Örneğin 800 kartlık bir ders günde 40 yeni kartla 20 günde biter. Katalogda Anatomi 477, Biyokimya 602, Mikrobiyoloji 730 ve Farmakoloji 827 karttır. Son 4 haftaya girildiğinde yeni kart sıfırlanır; yalnızca vadesi gelen FSRS-6 tekrarları ve haftalık tam denemeler yürütülür.',
       '[2026-TUS 2. dönem kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre TUS tek günde iki oturumda yapılır. Temel Tıp 10.15’te, Klinik Tıp 14.45’te başlar; her oturumda 100 soru için 135 dakika verilir. Son 2 ayda çalışan hekim ya da intörn için günde yaklaşık 2–3 saat (60–90 dakika kart tekrarı, kalan süre deneme yanlışı) sürdürülebilir sınırdır. Tam zamanlı mezun aday ise günde 5–6 saatlik bloklarla haftada 2 tam deneme çözüp ertesi gün yanlışlarını ayıklayabilir.',
-      'TusAnkiM’in son 6 TUS (2024/1–2026/2, 1.195 soru) ön değerlendirmesinde Doğrudan ve Dolaylı toplam çözüm desteği derslere göre değişir. Bu oran Farmakolojide %56,6 ve Biyokimyada %56,0 iken Anatomide %28,2 ve Küçük Stajlarda %30,2 düzeyindedir. Bu değerlendirme yapay zekâ destekli ön sınıflamadır; bağımsız hekim editör onayı henüz tamamlanmadı. Kalan güne göre günlük kart yükünü [çalışma planı aracında](/calisma-plani/) hesaplayabilirsin.',
+      'TusAnkim’in son 6 TUS (2024/1–2026/2, 1.195 soru) ön değerlendirmesinde Doğrudan ve Dolaylı toplam çözüm desteği derslere göre değişir. Bu oran Farmakolojide %56,6 ve Biyokimyada %56,0 iken Anatomide %28,2 ve Küçük Stajlarda %30,2 düzeyindedir. Bu değerlendirme yapay zekâ destekli ön sınıflamadır; bağımsız hekim editör onayı henüz tamamlanmadı. Kalan güne göre günlük kart yükünü [çalışma planı aracında](/calisma-plani/) hesaplayabilirsin.',
     ],
     table: {
       caption: 'TUS’a 2 ay (8 hafta) kala hafta hafta çalışma planı ve günlük süre dağılımı',
@@ -263,7 +263,7 @@ export const REHBER_PART_4: RehberArticle[] = [
       {
         label: 'Son 6 TUS (2024/1–2026/2) ders referansları',
         url: '/tus-cikmis-sorular-ve-analiz/',
-        publisher: 'TusAnkiM',
+        publisher: 'TusAnkim',
       },
     ],
     relatedLinks: [

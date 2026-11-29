@@ -9,7 +9,7 @@ export const REHBER_PART_5: RehberArticle[] = [
     category: 'Sınav ve Takvim',
     tone: 'Markasız',
     questionH1: 'TUS sınav günü yanına ne alırsın, ne alamazsın?',
-    seoTitle: 'TUS sınav günü ne götürülür? Kimlik ve yasaklar | TusAnkiM',
+    seoTitle: 'TUS sınav günü ne götürülür? Kimlik ve yasaklar | TusAnkim',
     seoDescription:
       'TUS sınav günü yalnızca Sınava Giriş Belgesi, geçerli kimlik ve etiketsiz şeffaf su alınır. 10.00 ve 14.30 son giriş saatleri, kimlik ve yasak listesi.',
     directAnswer:
@@ -92,7 +92,7 @@ export const REHBER_PART_5: RehberArticle[] = [
     category: 'Ders ve Soru Analizi',
     tone: 'Yumuşak',
     questionH1: 'TUS’ta hangi dersten kaç soru çıkar?',
-    seoTitle: 'TUS’ta hangi dersten kaç soru çıkar? 200 soru | TusAnkiM',
+    seoTitle: 'TUS’ta hangi dersten kaç soru çıkar? 200 soru | TusAnkim',
     seoDescription:
       'TUS toplam 200 sorudur: 100 Temel ve 100 Klinik. 2026-TUS 2. dönem kılavuzu Tablo 1B ile son 6 sınavda sayılan 1.195 sorunun ders ders dağılımı.',
     directAnswer:
@@ -105,7 +105,7 @@ export const REHBER_PART_5: RehberArticle[] = [
     truthParagraphs: [
       '[2026-TUS 2. dönem başvuru kılavuzu](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) Tablo 1B her oturumu 100 soru olarak tanımlar. Temel Tıp Bilimleri Testinde Biyokimya, Mikrobiyoloji, Patoloji ve Farmakoloji 18’er sorudur. Anatomi 13, Histoloji-Embriyoloji 8 ve Fizyoloji 7 sorudur. Klinik testin yaklaşık %5’i güncel sağlık konularından gelir.',
       'Klinik Tıp Bilimleri Testinde kılavuz dört ana grup verir: Dahiliye grubu 35, Cerrahi grubu 30, Pediatri 25 ve Kadın Doğum 10 soru. Tabloda Küçük Stajlar için ayrı satır yoktur. Nöroloji, dermatoloji, göz, KBB ve psikiyatri gibi stajlar bu iki grubun toplamına girer. Bu yüzden kılavuz tablosunu çalışma programına çevirirken çıkmış soru sayımına da bakmalısın. Sayım, stajların iki grup içindeki gerçek payını ders ders gösterir.',
-      'TusAnkiM’in [son 6 TUS (2024/1–2026/2) referans veri setinde](/tus-cikmis-sorular-ve-analiz/) iptal edilen sorular düşüldükten sonra toplam 1.195 soru 11 çalışma dersi altında sayıldı. Altı sınavda Anatomi 78 (sınav başı 13), Fizyoloji-Histoloji-Embriyoloji 90 (sınav başı 14–16), Biyokimya 109, Mikrobiyoloji 108, Patoloji 107 ve Farmakoloji 106 soru olarak kaydedildi. Klinik oturumda ise Pediatri 148, Dahiliye 143, Küçük Stajlar 126, Genel Cerrahi 120 ve Kadın Doğum 60 soru oluşturdu.',
+      'TusAnkim’in [son 6 TUS (2024/1–2026/2) referans veri setinde](/tus-cikmis-sorular-ve-analiz/) iptal edilen sorular düşüldükten sonra toplam 1.195 soru 11 çalışma dersi altında sayıldı. Altı sınavda Anatomi 78 (sınav başı 13), Fizyoloji-Histoloji-Embriyoloji 90 (sınav başı 14–16), Biyokimya 109, Mikrobiyoloji 108, Patoloji 107 ve Farmakoloji 106 soru olarak kaydedildi. Klinik oturumda ise Pediatri 148, Dahiliye 143, Küçük Stajlar 126, Genel Cerrahi 120 ve Kadın Doğum 60 soru oluşturdu.',
       'İki tablo birlikte okunduğunda çalışma önceliği netleşir. Pediatri ve Dahiliye tek başına Klinik oturumun neredeyse yarısını oluşturur; Küçük Stajlar ve Genel Cerrahi yaklaşık 20–21’er soruyla onları izler. Temel oturumda 18’er soruluk dört ana ders toplam 72 soruya ulaşır. Derslere ayırdığın haftalık çalışma süresini bu gerçek soru paylarıyla dengelemen gerekir. Her branşın dönem dönem çıkmış soru sayısını [TUS Çıkmış Sorular ve Analiz](/tus-cikmis-sorular-ve-analiz/) sayfasında inceleyebilir, [Çalışma Planı](/calisma-plani/) aracıyla ders bazlı tekrar süresi çıkarabilirsin.',
     ],
     table: {
@@ -168,7 +168,7 @@ export const REHBER_PART_5: RehberArticle[] = [
       {
         label: 'TUS çıkmış sorular ve analiz (son 6 TUS, 1.195 soru)',
         url: '/tus-cikmis-sorular-ve-analiz/',
-        publisher: 'TusAnkiM',
+        publisher: 'TusAnkim',
       },
     ],
     relatedLinks: [
@@ -186,7 +186,7 @@ export const REHBER_PART_5: RehberArticle[] = [
     category: 'Ders ve Soru Analizi',
     tone: 'Yumuşak',
     questionH1: 'Hangi TUS dersinde kart tekrarı ne kadar işe yarar?',
-    seoTitle: 'TUS’ta ders ders kart desteği: 11 ders | TusAnkiM',
+    seoTitle: 'TUS’ta ders ders kart desteği: 11 ders | TusAnkim',
     seoDescription:
       'Son 6 TUS’taki 1.195 soruda kart desteği derse göre %28,2 ile %56,6 arasında değişir. Hangi derste kart, hangi derste vaka sorusu gerekir?',
     directAnswer:
@@ -197,7 +197,7 @@ export const REHBER_PART_5: RehberArticle[] = [
       'İnternetteki pek çok “konu dağılımı” listesi de dönem ve kaynak vermeden yuvarlak alt konu sayıları paylaşır. Doğrulanmamış tahmini listelere göre konu elemek sınavda beklenmedik boşluklar doğurur.',
     ],
     truthParagraphs: [
-      'TusAnkiM’in [son 6 TUS (2024/1–2026/2, 1.195 soru) referans analizinde](/tus-cikmis-sorular-ve-analiz/) her soru üç ayrı sınıfta değerlendirildi. Doğrudan, kartın soruyu tek başına çözdürdüğünü gösterir. Dolaylı, kartın tek bir yorum adımıyla çözdürdüğünü gösterir. Konu Kapsamı ise konunun destede olduğunu ama o ayrıntının kartta olmadığını gösterir. Bu çalışma yapay zekâ destekli ön değerlendirmedir; bağımsız hekim editör onayı henüz tamamlanmadı. Genel toplamda çözüm desteği 521/1.195 (%43,6; 333 Doğrudan + 188 Dolaylı), konu kapsamı ise 1.108/1.195 (%92,7) düzeyindedir.',
+      'TusAnkim’in [son 6 TUS (2024/1–2026/2, 1.195 soru) referans analizinde](/tus-cikmis-sorular-ve-analiz/) her soru üç ayrı sınıfta değerlendirildi. Doğrudan, kartın soruyu tek başına çözdürdüğünü gösterir. Dolaylı, kartın tek bir yorum adımıyla çözdürdüğünü gösterir. Konu Kapsamı ise konunun destede olduğunu ama o ayrıntının kartta olmadığını gösterir. Bu çalışma yapay zekâ destekli ön değerlendirmedir; bağımsız hekim editör onayı henüz tamamlanmadı. Genel toplamda çözüm desteği 521/1.195 (%43,6; 333 Doğrudan + 188 Dolaylı), konu kapsamı ise 1.108/1.195 (%92,7) düzeyindedir.',
       'Temel Bilimlerde (3.957 kart, 6 ders) kart tekrarının en yüksek karşılık verdiği dersler [Farmakoloji](/tus-cikmis-sorular-ve-analiz/#brans-farmakoloji) (%56,6; 60/106), [Biyokimya](/tus-cikmis-sorular-ve-analiz/#brans-biyokimya) (%56,0; 61/109) ve [Mikrobiyoloji](/tus-cikmis-sorular-ve-analiz/#brans-mikrobiyoloji) (%55,6; 60/108) oldu. [Patoloji](/tus-cikmis-sorular-ve-analiz/#brans-patoloji) %47,7 (51/107) ve [Fizyoloji-Histoloji-Embriyoloji](/tus-cikmis-sorular-ve-analiz/#brans-fizyoloji-histoloji-embriyoloji) %38,9 (35/90) ile orta bantta kaldı. [Anatomi](/tus-cikmis-sorular-ve-analiz/#brans-anatomi) ise %28,2 (22/78) ile görsel atlas ve periferik sinir-komşuluk tekrarlarına en çok ihtiyaç duyan Temel derstir.',
       'Klinik Bilimlerde (4.812 kart, 5 ders) en yüksek kart desteği [Pediatri](/tus-cikmis-sorular-ve-analiz/#brans-pediatri) (%52,0; 77/148) ve [Dahiliye](/tus-cikmis-sorular-ve-analiz/#brans-dahiliye) (%40,6; 58/143) derslerinde ölçüldü. [Kadın Doğum](/tus-cikmis-sorular-ve-analiz/#brans-kadin-dogum) %35,0 (21/60), [Genel Cerrahi](/tus-cikmis-sorular-ve-analiz/#brans-genel-cerrahi) %31,7 (38/120) ve [Küçük Stajlar](/tus-cikmis-sorular-ve-analiz/#brans-kucuk-stajlar) %30,2 (38/126) oranında kaldı. Bu üç derste konu kapsamı %86,5–%96,7 bandında yüksek olsa da vaka yorumu ve tanı-tedavi adımları ek soru pratiği ister.',
       'ÖSYM alt konu bazında soru sayısı yayımlamaz. Bu yüzden alt konu tahmini yerine ders düzeyindeki boşluklara bak. Her dersin güçlü alt destelerini ve açık alanlarını ilgili ders sayfasında görebilirsin. [Çalışma planı aracıyla](/calisma-plani/) ders bazlı günlük kart dağılımını ayarlayabilirsin. Yüksek destekli dersleri kartla taze tut, düşük destekli derslere soru saati ayır.',
@@ -240,7 +240,7 @@ export const REHBER_PART_5: RehberArticle[] = [
       },
     ],
     boundaryNote:
-      'Buradaki oranlar TusAnkiM’in son 6 TUS (2024/1–2026/2, 1.195 soru) yapay zekâ destekli ön sınıflamasına dayanır; bağımsız hekim editör onayı henüz tamamlanmadı. Alt konu bazlı resmî soru sayısı ÖSYM tarafından yayımlanmadığından tahmini alt konu rakamları verilmez.',
+      'Buradaki oranlar TusAnkim’in son 6 TUS (2024/1–2026/2, 1.195 soru) yapay zekâ destekli ön sınıflamasına dayanır; bağımsız hekim editör onayı henüz tamamlanmadı. Alt konu bazlı resmî soru sayısı ÖSYM tarafından yayımlanmadığından tahmini alt konu rakamları verilmez.',
     sources: [
       {
         label: '2026-TUS 2. Dönem Başvuru Kılavuzu Tablo 1B (3 Temmuz 2026)',
@@ -255,7 +255,7 @@ export const REHBER_PART_5: RehberArticle[] = [
       {
         label: '11 dersin referans cetveli (2024/1–2026/2)',
         url: '/tus-cikmis-sorular-ve-analiz/',
-        publisher: 'TusAnkiM',
+        publisher: 'TusAnkim',
       },
     ],
     relatedLinks: [
@@ -273,7 +273,7 @@ export const REHBER_PART_5: RehberArticle[] = [
     category: 'Tercih ve Yerleştirme',
     tone: 'Markasız',
     questionH1: 'TUS ek yerleştirme nedir, kimler başvurabilir?',
-    seoTitle: 'TUS ek yerleştirme nedir? Başvuru şartları | TusAnkiM',
+    seoTitle: 'TUS ek yerleştirme nedir? Başvuru şartları | TusAnkim',
     seoDescription:
       'TUS ek yerleştirme, ilk yerleştirmede boş kalan kadrolar için açılır. Şartlar: o dönem sınava girmek, yerleşmemiş olmak, 45 puan ve dil belgesi.',
     directAnswer:

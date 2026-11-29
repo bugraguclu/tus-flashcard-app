@@ -195,7 +195,7 @@ export function setupDemoControls(root: HTMLElement, adapter: Adapter) {
     menu.setAttribute('aria-expanded', 'false');
     menu.addEventListener('click', () => {
       if (dialog.open && dialog.dataset.demoView === 'sidebar') { motion.close(); return; }
-      trigger = menu; open('TusAnkiM', 'sidebar'); buildSidebar(body);
+      trigger = menu; open('TusAnkim', 'sidebar'); buildSidebar(body);
       closeButton.focus({ preventScroll: true });
     });
   }

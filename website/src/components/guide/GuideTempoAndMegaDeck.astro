@@ -97,7 +97,7 @@ const xTicks = [1, 60, 120, 180];
           Sınava kaç gün var? Temponu ona göre seç
         </h2>
         <p class="text-inkMuted mt-3 leading-relaxed">
-          Aşağıdaki sayıları elle yazmadık. {num(catalog.totals.cards)} kartın tamamını TusAnkiM’in
+          Aşağıdaki sayıları elle yazmadık. {num(catalog.totals.cards)} kartın tamamını TusAnkim’in
           <span lang="en">FSRS-6</span> simülatöründen (%{retention} hedef hatırlama) geçirdik. Her profil hazırlığı ikiye böler:
           <strong>1. faz (yeni kart + tekrar)</strong> ve sınavdan önceki <strong>2. faz (yalnız tekrar + deneme)</strong>.
         </p>
@@ -185,7 +185,7 @@ const xTicks = [1, 60, 120, 180];
         <dl class="mt-6 space-y-4">
           <div>
             <dt class="flex justify-between text-sm">
-              <span class="font-semibold text-ink">TusAnkiM · {totalCardsLabel} kart</span>
+              <span class="font-semibold text-ink">TusAnkim · {totalCardsLabel} kart</span>
               <span class="tabular-nums font-bold text-teal">{pct(mine.memorizedPct)}</span>
             </dt>
             <dd class="mt-1.5">
@@ -214,7 +214,7 @@ const xTicks = [1, 60, 120, 180];
         <figcaption class="flex flex-wrap items-center justify-between gap-2 text-sm">
           <span class="font-semibold text-ink">Günlük kart sayısı (yeni + tekrar · {H} gün, {P} yeni/gün)</span>
           <span class="guide-legend">
-            <span><i style="background:#0e7469"></i>TusAnkiM ({totalCardsLabel})</span>
+            <span><i style="background:#0e7469"></i>TusAnkim ({totalCardsLabel})</span>
             <span><i style="background:#d9661a"></i>Mega deste ({megaCardsLabel})</span>
           </span>
         </figcaption>
@@ -222,7 +222,7 @@ const xTicks = [1, 60, 120, 180];
           class="guide-chart mt-3 w-full h-auto"
           viewBox={`0 0 ${W} ${HT}`}
           role="img"
-          aria-label={`${H} gün boyunca günlük kart sayısı. İki deste ${mine.finishDay ?? H}. güne kadar benzer seyreder; sonra TusAnkiM yalnız tekrara iner, mega deste yeni kart eklemeye devam eder.`}
+          aria-label={`${H} gün boyunca günlük kart sayısı. İki deste ${mine.finishDay ?? H}. güne kadar benzer seyreder; sonra TusAnkim yalnız tekrara iner, mega deste yeni kart eklemeye devam eder.`}
         >
           {yTicks.map((v) => (
             <g>
@@ -239,7 +239,7 @@ const xTicks = [1, 60, 120, 180];
           <path class="guide-chart-line" d={minePath} stroke="#0e7469" style="--len: 900" />
         </svg>
         <p class="mt-2 text-xs text-inkMuted">
-          Kaynak: TusAnkiM <span lang="en">FSRS-6</span> simülatörü (%{retention} hedef hatırlama).
+          Kaynak: TusAnkim <span lang="en">FSRS-6</span> simülatörü (%{retention} hedef hatırlama).
           Günlük sınırları <a href="/yardim/deste-secenekleri/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">deste seçenekleri rehberinde</a>,
           kendi eğrini <a href="/calisma-plani/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">Çalışma Planı aracında</a> görebilirsin.
         </p>

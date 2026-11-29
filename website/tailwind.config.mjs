@@ -20,7 +20,7 @@ export default {
         display: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {
-        // WCAG 2.2 AA verified palette synced with TusAnkiM constants/theme.ts
+        // WCAG 2.2 AA verified palette synced with TusAnkim constants/theme.ts
         ink: '#24292c',         // 14.7:1 on white
         inkMuted: '#596166',    // 6.31:1 on white (replaces low-contrast text-ink/45)
         paper: '#ffffff',

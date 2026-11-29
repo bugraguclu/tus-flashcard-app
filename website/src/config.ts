@@ -21,14 +21,14 @@ export const LEGAL_PAGES = true;
 const webAppUrl = 'https://tusankim.vercel.app/uygulama/';
 
 export const SITE = {
-  name: 'TusAnkiM',
-  titleSuffix: 'TusAnkiM — TUS Aralıklı Tekrar ve Kart Sistemi',
+  name: 'TusAnkim',
+  titleSuffix: 'TusAnkim — TUS Aralıklı Tekrar ve Kart Sistemi',
   domain: 'tusankim.com',
   tagline: 'TUS için günlük kart tekrarı.',
   description:
-    'TUS için 9.575 hazır kart, FSRS-6 aralıklı tekrar ve çalışma takibi. iPhone için geliştirilen TusAnkiM’i tarayıcıda ücretsiz dene.',
+    'TUS için 9.575 hazır kart, FSRS-6 aralıklı tekrar ve çalışma takibi. iPhone için geliştirilen TusAnkim’i tarayıcıda ücretsiz dene.',
   disclaimer:
-    'TusAnkiM bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir.',
+    'TusAnkim bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir.',
   webAppUrl,
   // Replace with live App Store link once published; currently directs to iPhone/Web onboarding anchor.
   appStoreUrl: webAppUrl,

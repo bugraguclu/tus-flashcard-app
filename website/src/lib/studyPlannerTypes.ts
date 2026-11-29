@@ -434,7 +434,7 @@ export function buildShareSummaryText(result: PlannerResult, startUtcMs?: number
       : `${input.days} gün`;
 
   return [
-    'TusAnkiM FSRS-6 Çalışma Planım',
+    'TusAnkim FSRS-6 Çalışma Planım',
     `• Kapsam: ${scopeDisplayLabel(input.scope, result.activeCourses.length)}, ${formatTrInt(target.remainingCards)} kart`,
     `• Süre: ${examLine}`,
     `• Günlük yeni kart: ${result.activePace} kart (${settings.cadenceLabel})`,
@@ -443,7 +443,7 @@ export function buildShareSummaryText(result: PlannerResult, startUtcMs?: number
     `• En yoğun gün: ${formatTrInt(target.peakCards)} kart (~${formatDurationTr(target.peakMinutes)}, ${target.peakDay}. gün)`,
     `• Sınav günü akılda kalan: ${formatTrPct(target.memorizedPct)} (${formatTrInt(target.memorized)} kart, FSRS-6 %${input.retention})`,
     '',
-    'TusAnkiM / Anki Deste Seçenekleri:',
+    'TusAnkim / Anki Deste Seçenekleri:',
     `- Günlük yeni kart sınırı: ${settings.newPerDay}`,
     `- Günlük tekrar sınırı: ${settings.reviewLimitLabel}`,
     `- FSRS-6 hedef hatırlama: %${settings.retentionPct}`,
@@ -488,10 +488,10 @@ export function buildPlannerIcs(result: PlannerResult, startUtcMs: number): stri
   const lines: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//TusAnkiM//FSRS-6 Study Planner//TR',
+    'PRODID:-//TusAnkim//FSRS-6 Study Planner//TR',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:TusAnkiM TUS Çalışma Planı',
+    'X-WR-CALNAME:TusAnkim TUS Çalışma Planı',
   ];
 
   const addAllDayEvent = (uidKey: string, offsetDays: number, summary: string, description: string) => {
@@ -512,7 +512,7 @@ export function buildPlannerIcs(result: PlannerResult, startUtcMs: number): stri
   addAllDayEvent(
     'start',
     0,
-    `TusAnkiM Plan Başlangıcı (${result.activePace} yeni kart/gün)`,
+    `TusAnkim Plan Başlangıcı (${result.activePace} yeni kart/gün)`,
     [
       `Kapsam: ${scopeDisplayLabel(input.scope, result.activeCourses.length)} (${formatTrInt(target.remainingCards)} kart)`,
       `Deste Seçenekleri: Yeni=${settings.newPerDay}/gün, Tekrar=Sınırsız, FSRS-6=%${settings.retentionPct}`,
@@ -530,7 +530,7 @@ export function buildPlannerIcs(result: PlannerResult, startUtcMs: number): stri
     addAllDayEvent(
       `course-${item.course.id}`,
       item.startDay - 1,
-      `TusAnkiM: ${item.course.name} (${formatTrInt(item.remainingCards)} kart)`,
+      `TusAnkim: ${item.course.name} (${formatTrInt(item.remainingCards)} kart)`,
       [
         `Hedef aralık: ${item.startDay}–${item.endDay}. gün (${item.activeDays} aktif gün)`,
         `Günlük tempo: ${result.activePace} yeni kart/gün`,
@@ -543,7 +543,7 @@ export function buildPlannerIcs(result: PlannerResult, startUtcMs: number): stri
     addAllDayEvent(
       'first-pass-done',
       target.finishDay - 1,
-      'TusAnkiM: İlk Tur Bitişi — Yalnız Tekrar + Deneme Fazı',
+      'TusAnkim: İlk Tur Bitişi — Yalnız Tekrar + Deneme Fazı',
       `Tüm ${formatTrInt(target.remainingCards)} kart açıldı. Kalan ${target.reviewOnlyTailDays} gün yalnız FSRS-6 tekrarları ve deneme çözümü.`,
     );
   }
@@ -551,7 +551,7 @@ export function buildPlannerIcs(result: PlannerResult, startUtcMs: number): stri
   addAllDayEvent(
     'exam-target',
     input.days,
-    'TUS Hedef Günü (TusAnkiM Planı)',
+    'TUS Hedef Günü (TusAnkim Planı)',
     `Tahmini hafızadaki kart oranı: ${formatTrPct(target.memorizedPct)} (${formatTrInt(target.memorized)} / ${formatTrInt(target.remainingCards)} kart, FSRS-6 %${input.retention}).`,
   );
 

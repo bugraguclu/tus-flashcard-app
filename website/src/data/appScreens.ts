@@ -11,7 +11,7 @@ export const heroDevicesImage = {
   src: '/images/uygulama/hero-telefon-pc.webp',
   width: 1600,
   height: 1074,
-  alt: 'TusAnkiM telefon ve bilgisayar ekranları. Solda iPhone’da Desteler ekranı, sağda MacBook Pro’da Farmakoloji çalışma kartı ve FSRS tekrar düğmeleri.',
+  alt: 'TusAnkim telefon ve bilgisayar ekranları. Solda iPhone’da Desteler ekranı, sağda MacBook Pro’da Farmakoloji çalışma kartı ve FSRS tekrar düğmeleri.',
 } as const;
 
 // Quick-start captures: live web app, 2026-11-29, 402 × 786 CSS px (1×).

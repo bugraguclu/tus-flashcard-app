@@ -9,7 +9,7 @@ export const REHBER_PART_3: RehberArticle[] = [
     category: 'Çalışma Planı',
     tone: 'Markasız',
     questionH1: 'TUS çalışırken doğru bilinen 7 yanlış nedir?',
-    seoTitle: 'TUS çalışırken doğru bilinen 7 yanlış | TusAnkiM',
+    seoTitle: 'TUS çalışırken doğru bilinen 7 yanlış | TusAnkim',
     seoDescription:
       'TUS çalışırken doğru bilinen 7 yanlış: pasif okuma, mega deste, konu kapsamını çözüm desteği sanmak, son aya tekrar biriktirmek. Her birinin doğrusu burada.',
     directAnswer:
@@ -44,7 +44,7 @@ export const REHBER_PART_3: RehberArticle[] = [
       'Deneme yanlışlarını bekletmeden kısa karşılaştırma kartlarına çevir.',
     ],
     boundaryNote:
-      'Örnek oranlar TusAnkiM’in son 6 TUS (2024/1–2026/2) ön değerlendirme verisine ve FSRS-6 simülasyonuna dayanır. Her adayın ön bilgisi farklıdır. Bu yazı tıbbi veya resmî danışmanlığın yerini tutmaz.',
+      'Örnek oranlar TusAnkim’in son 6 TUS (2024/1–2026/2) ön değerlendirme verisine ve FSRS-6 simülasyonuna dayanır. Her adayın ön bilgisi farklıdır. Bu yazı tıbbi veya resmî danışmanlığın yerini tutmaz.',
     sources: [
       {
         label: 'A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling (ACM KDD ’22)',
@@ -52,9 +52,9 @@ export const REHBER_PART_3: RehberArticle[] = [
         publisher: 'ACM Digital Library',
       },
       {
-        label: 'TusAnkiM — TUS çıkmış soru analizi (son 6 sınav, 1.195 soru)',
+        label: 'TusAnkim — TUS çıkmış soru analizi (son 6 sınav, 1.195 soru)',
         url: '/tus-cikmis-sorular-ve-analiz/',
-        publisher: 'TusAnkiM',
+        publisher: 'TusAnkim',
       },
       {
         label: 'Anki Manual — Temel Çalışma İlkeleri',
@@ -76,10 +76,10 @@ export const REHBER_PART_3: RehberArticle[] = [
     updated: '2026-11-29',
     category: 'FSRS-6 ve Uygulama',
     tone: 'Markalı',
-    questionH1: 'TusAnkiM ücretsiz mi, iPhone’da ve web’de nasıl kullanılır?',
-    seoTitle: 'TusAnkiM ücretsiz mi? Fiyatlar ve kullanım | TusAnkiM',
+    questionH1: 'TusAnkim ücretsiz mi, iPhone’da ve web’de nasıl kullanılır?',
+    seoTitle: 'TusAnkim ücretsiz mi? Fiyatlar ve kullanım | TusAnkim',
     seoDescription:
-      'TusAnkiM ücretsiz mi? Ücretsiz plan 0 TL (günde 100 kart reklamsız), Gold aylık 100 TL, 9.575 kartlık Çalışma Kartları tek seferlik 2.000 TL.',
+      'TusAnkim ücretsiz mi? Ücretsiz plan 0 TL (günde 100 kart reklamsız), Gold aylık 100 TL, 9.575 kartlık Çalışma Kartları tek seferlik 2.000 TL.',
     directAnswer:
       'Evet, TusAnkim’i ücretsiz kullanabilirsin. Ücretsiz plan 0 TL: günde 100 kart reklamsız çalışırsın, limiti aşınca reklam girer. Gold aylık 100 TL; reklamı ve kart limitini kaldırır. Çalışma Kartları tek seferlik 2.000 TL; Gold’daki her şeye ek olarak 9.575 hazır karta ömür boyu erişim ve destekte öncelik verir. Seçili demo soruları üç planda da açık.',
     whyMisconceived: [
@@ -88,9 +88,9 @@ export const REHBER_PART_3: RehberArticle[] = [
       'Tıp fakültesi öğrenci kulüplerinin ve dönem temsilcilerinin iş birliği için bize doğrudan yazabileceği de pek bilinmez.',
     ],
     truthParagraphs: [
-      'TusAnkiM’de verilerin cihazında kalır. Kartların, tekrar geçmişin, Kronometre oturumların ve otomatik yedeklerin yalnızca kendi cihazında saklanır. Tanıtım sitesinde çerez, reklam ağı veya üçüncü taraf izleme pikseli yoktur. iPhone uygulaması geliştiriliyor. Yayımlandığında dosyaların cihaz kilitliyken [Apple Complete File Protection (NSFileProtectionComplete)](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.default-data-protection) ile korunacak; uygulama buna göre yapılandırıldı. Bugün uygulama web tarayıcısında çalışır: Mac, Windows, iPad ve iPhone Safari dahil mobil tarayıcılarda tusankim.vercel.app/uygulama adresinden açarsın. Kurmadan önce sitedeki 11 canlı deneme kartıyla kart düzenine bakabilirsin. Otomatik bulut eşitleme, Android uygulaması ve TUS Tercih Simülasyonu geliştirme aşamasında (Yakında).',
+      'TusAnkim’de verilerin cihazında kalır. Kartların, tekrar geçmişin, Kronometre oturumların ve otomatik yedeklerin yalnızca kendi cihazında saklanır. Tanıtım sitesinde çerez, reklam ağı veya üçüncü taraf izleme pikseli yoktur. iPhone uygulaması geliştiriliyor. Yayımlandığında dosyaların cihaz kilitliyken [Apple Complete File Protection (NSFileProtectionComplete)](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.default-data-protection) ile korunacak; uygulama buna göre yapılandırıldı. Bugün uygulama web tarayıcısında çalışır: Mac, Windows, iPad ve iPhone Safari dahil mobil tarayıcılarda tusankim.vercel.app/uygulama adresinden açarsın. Kurmadan önce sitedeki 11 canlı deneme kartıyla kart düzenine bakabilirsin. Otomatik bulut eşitleme, Android uygulaması ve TUS Tercih Simülasyonu geliştirme aşamasında (Yakında).',
       'Üç plan var. **Ücretsiz (0 TL):** Günde 100 kart reklamsız çalışırsın; limiti aşınca çalışmaya devam edersin, araya reklam girer. FSRS-6, Kronometre ve seçili demo soruları açıktır; kendi destelerini ve notlarını oluşturur, [Anki açık paket biçimleri](https://docs.ankiweb.net/exporting.html#collection-colpkg) (.apkg / .colpkg) ve CSV/TSV dosyalarıyla içe ve dışa aktarırsın. **Gold (aylık 100 TL):** Reklam yok, kart limiti yok; internetsiz çalışma ve cihazında otomatik yedek de var. Web ile senkronizasyon yakında; şu an açık değil. **Çalışma Kartları (tek seferlik 2.000 TL):** Gold’daki her şeye ek olarak 9.575 kartlık BKA TUS koleksiyonuna ömür boyu erişim ve destek taleplerinde öncelik verir. Koleksiyonda 7.721 not, 106 konu alt destesi ve 12 ders var: 3.957 Temel, 4.812 Klinik, 806 Deneme ve Soru kartı (FHE = Fizyoloji-Histoloji-Embriyoloji). Güncel fiyatlar için [Fiyatlar](/fiyatlar/) sayfasına bak.',
-      'TusAnkiM bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir. Açık paket biçimlerini kullandığı için kişisel destelerini istediğin zaman dışa aktarırsın. Başlarken üç yolun var: seçili demo sorularını çözmek, kendi .apkg veya .colpkg desteni eklemek ya da 9.575 kartlık BKA TUS arşivi için Çalışma Kartları’nı seçmek. Ekranların hepsi 21 Türkçe Yardım Rehberinde adım adım anlatılır. Tıp fakültesi öğrenci toplulukları, çalışma grupları ve dönem temsilcileri iş birliği için destek@tusankim.com adresine yazabilir; ücretsiz erişim gibi koşulları birlikte netleştiririz. Teknik sorunları ve kart düzeltme önerilerini de aynı adrese, kart kimliğiyle bildir.',
+      'TusAnkim bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir. Açık paket biçimlerini kullandığı için kişisel destelerini istediğin zaman dışa aktarırsın. Başlarken üç yolun var: seçili demo sorularını çözmek, kendi .apkg veya .colpkg desteni eklemek ya da 9.575 kartlık BKA TUS arşivi için Çalışma Kartları’nı seçmek. Ekranların hepsi 21 Türkçe Yardım Rehberinde adım adım anlatılır. Tıp fakültesi öğrenci toplulukları, çalışma grupları ve dönem temsilcileri iş birliği için destek@tusankim.com adresine yazabilir; ücretsiz erişim gibi koşulları birlikte netleştiririz. Teknik sorunları ve kart düzeltme önerilerini de aynı adrese, kart kimliğiyle bildir.',
     ],
     table: {
       caption: 'TusAnkim’in üç planı: fiyat, reklam, kart erişimi ve platform durumu',
@@ -142,7 +142,7 @@ export const REHBER_PART_3: RehberArticle[] = [
     category: 'Çalışma Planı',
     tone: 'Markasız',
     questionH1: '5. sınıf, intörn ve son 1 ay için TUS çalışma programı nasıl kurulur?',
-    seoTitle: '5. sınıf, intörn ve son 1 ay TUS programı | TusAnkiM',
+    seoTitle: '5. sınıf, intörn ve son 1 ay TUS programı | TusAnkim',
     seoDescription:
       '5. sınıf, intörn ve son 1 ay için TUS çalışma programı: günde kaç yeni kart açacağın, tekrara ne kadar süre ayıracağın ve 9.575 kartı hangi tempoda bitireceğin.',
     directAnswer:
@@ -187,9 +187,9 @@ export const REHBER_PART_3: RehberArticle[] = [
         publisher: 'Anki Manual',
       },
       {
-        label: 'TusAnkiM — TUS çıkmış soru analizi (son 6 sınav, 1.195 soru)',
+        label: 'TusAnkim — TUS çıkmış soru analizi (son 6 sınav, 1.195 soru)',
         url: '/tus-cikmis-sorular-ve-analiz/',
-        publisher: 'TusAnkiM',
+        publisher: 'TusAnkim',
       },
     ],
     relatedLinks: [

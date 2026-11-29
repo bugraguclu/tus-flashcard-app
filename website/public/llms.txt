@@ -1,6 +1,6 @@
-# TusAnkiM
+# TusAnkim
 
-> TUS (Tıpta Uzmanlık Sınavı) hazırlığı için Türkçe aralıklı tekrar (FSRS-6) uygulaması, 9.575 kartlık BKA TUS koleksiyonu (son 6 TUS’ta çıkan konuların %92,7’si kartlarda) ve TUS çalışma rehberi. TusAnkiM bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir.
+> TUS (Tıpta Uzmanlık Sınavı) hazırlığı için Türkçe aralıklı tekrar (FSRS-6) uygulaması, 9.575 kartlık BKA TUS koleksiyonu (son 6 TUS’ta çıkan konuların %92,7’si kartlarda) ve TUS çalışma rehberi. TusAnkim bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir.
 
 ## Temel Sayfalar
 - [Ana Sayfa](https://tusankim.com/): Ürün tanıtımı, 11 dersten canlı kart demosu, çıkmış sorulardaki konu kapsamı, planlar ve çalışma araçları.
@@ -16,7 +16,7 @@
 - [Sıkça Sorulan Sorular](https://tusankim.com/sss/): Kart kalitesi, referans yöntemi, erişim ve cihazlar hakkında kısa yanıtlar.
 - [Özellikler](https://tusankim.com/ozellikler/): FSRS-6 tekrar takvimi, Kronometre, Çalışma Takvimi, kayıpsız Anki aktarımı ve puan hesaplayıcı.
 - [Fiyatlar ve Erişim](https://tusankim.com/fiyatlar/): Üç plan: Ücretsiz 0 TL (günde 100 kart reklamsız, limit aşılınca reklam), Gold aylık 100 TL (reklamsız, kart limiti yok; web senkronu yakında), Çalışma Kartları tek seferlik 2.000 TL (9.575 karta ömür boyu erişim, destekte öncelik).
-- [Hakkımızda](https://tusankim.com/hakkimizda/): TusAnkiM neden kuruldu, kartlar nasıl hazırlanıyor ve çıkmış sorularla nasıl karşılaştırılıyor.
+- [Hakkımızda](https://tusankim.com/hakkimizda/): TusAnkim neden kuruldu, kartlar nasıl hazırlanıyor ve çıkmış sorularla nasıl karşılaştırılıyor.
 
 ## Tam Metin Özeti
 - [llms-full.txt](https://tusankim.com/llms-full.txt): Doğrulanmış rakamlar, 11 branş tablosu, FSRS-6 simülasyon değerleri ve TUS çalışma rehberi özeti.
