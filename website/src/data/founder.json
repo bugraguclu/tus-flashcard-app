@@ -2,7 +2,7 @@
   "kicker": "Hakkımızda",
   "name": "TusAnkim",
   "role": "TUS için aralıklı tekrar",
-  "quote": "Önce kartlara bak, sonra nasıl hazırladığımızı oku. Güvenirsen günlük tekrarını burada kurarsın.",
+  "summary": "TusAnkim neden kuruldu, kartlar nasıl hazırlanıyor ve çıkmış sorularla nasıl karşılaştırılıyor.",
   "letterTitle": "Hakkımızda",
   "letterParagraphs": [
     "TUS’a kartla hazırlanmak isteyen biri üç şeye takılıyor: hangi desteye güveneceğini bilemiyor, iPhone’da rahat çalışacağı bir uygulama bulmakta zorlanıyor ve ne kadar çalıştığını başka bir yerde tutuyor. TusAnkim’i bu üçünü tek uygulamada çözmek için kurduk. Hazır koleksiyondan çalışabilir, kendi kartlarını yazabilir, kendi Anki destelerini getirebilirsin.",

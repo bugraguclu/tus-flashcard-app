@@ -7,13 +7,12 @@ const origin = new URL(Astro.site!).origin;
 const crumbs = breadcrumbList(origin, [{ name: 'Ana Sayfa', path: '/' }, { name: 'Hakkımızda', path: '/hakkimizda' }]);
 const pageSchema = {
   '@context': 'https://schema.org', '@type': 'AboutPage', url: origin + '/hakkimizda/',
-  name: 'TusAnkim hakkında', description: founder.quote, inLanguage: 'tr-TR', ...dateModified(pageSources('hakkimizda')),
+  name: 'TusAnkim hakkında', description: founder.summary, inLanguage: 'tr-TR', ...dateModified(pageSources('hakkimizda')),
 };
 ---
 <Layout title="Hakkımızda | TusAnkim" description="TusAnkim’i neden kurduk, 9.575 TUS kartını nasıl hazırlıyoruz ve kartları çıkmış sorularla nasıl karşılaştırıyoruz? Kısaca anlatıyoruz." schema={[crumbs, pageSchema]}>
   <article class="about-page">
     <h1>{founder.letterTitle}</h1>
-    <p class="about-intro">{founder.quote}</p>
     <div class="about-letter">{founder.letterParagraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
     <section class="about-principles" aria-labelledby="approach-heading">
       <h2 id="approach-heading">Kartlar ve referanslar</h2>

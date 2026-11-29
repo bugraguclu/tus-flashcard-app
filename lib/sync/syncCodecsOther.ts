@@ -137,7 +137,7 @@ export const DEVICE_SETTINGS = [
     'toolsOverlayPosition', 'focusTypeAnswer', 'showDeckTitle', 'centerCardContent', 'showRemainingTime', 'keepScreenOn',
     'ninePointTouchEnabled', 'questionTapActions', 'answerTapActions', 'gesturesEnabled', 'swipeSensitivity',
     'swipeLeftAction', 'swipeRightAction', 'swipeUpAction', 'swipeDownAction', 'fullScreenNavigationDrawer',
-    'doubleBackToExit', 'cardZoomPercent', 'imageZoomPercent', 'answerButtonScalePercent', 'twoRowAnswerButtons',
+    'doubleBackToExit', 'deckMovementEnabled', 'cardZoomPercent', 'imageZoomPercent', 'answerButtonScalePercent', 'twoRowAnswerButtons',
     'browserFontScalePercent', 'showBrowserAudioFilenames', 'showAnswerLongPressMs', 'answerDoubleTapMs',
     'autoBackupEnabled', 'backupIntervalMinutes', 'backupDailyCopies', 'backupWeeklyCopies', 'backupMonthlyCopies',
     'studyNotificationsEnabled', 'studyNotificationThreshold', 'studyNotificationHour', 'studyNotificationMinute',
