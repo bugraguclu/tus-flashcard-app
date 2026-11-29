@@ -21,7 +21,6 @@ const branchRows = BRANCH_STUDY_NOTES.map((note) => {
     destek: ref.destek,
     destekOran: ref.destekOran,
     konuKapsamiOran: ref.konuKapsamiOran,
-    refHref: `/referanslar/?ders=${encodeURIComponent(note.ders)}`,
   };
 });
 
@@ -48,7 +47,7 @@ const scoreBenchmarks = [
           çözüm desteğini ve neye odaklanman gerektiğini bulursun.
         </p>
       </div>
-      <a href="/referanslar/" class="text-link shrink-0">{num(refSummary.overall.soru)} soruyu tek tek incele →</a>
+      <a href="/tus-cikmis-sorular-ve-analiz/" class="text-link shrink-0">Branş branş soru dağılımı →</a>
     </div>
 
     <div class="guide-table-wrap" tabindex="0" role="region" aria-labelledby="branches-heading">
@@ -68,9 +67,7 @@ const scoreBenchmarks = [
           {branchRows.map((b) => (
             <tr>
               <th scope="row">
-                <a href={b.refHref} class="inline-flex items-center min-h-[2.75rem] -my-1.5 text-ink hover:text-teal underline decoration-line hover:decoration-teal underline-offset-4">
-                  {b.ders}
-                </a>
+                {b.ders}
                 <span class="block text-xs font-normal text-inkMuted mt-0.5">{b.group} · {b.priorityTag}</span>
               </th>
               <td data-col="Sınav sorusu" class="tabular-nums whitespace-nowrap">{b.examQuestionsLabel}</td>
@@ -104,6 +101,7 @@ const scoreBenchmarks = [
           <strong class="text-ink">Şeffaflık notu:</strong> Katalogda 12 ders var (11 ÖSYM branşı + {karmaCourse ? `${num(karmaCourse.cards)} kartlık karma Deneme ve Soru` : 'karma Deneme ve Soru'}).
           Referans oranlarını 11 resmî TUS branşı üzerinden, <code>{refSummary.katalogCommit}</code> sürümünde hesapladık.
           Bu, yapay zekâ destekli bir ön değerlendirmedir; bağımsız hekim editör onayı henüz tamamlanmadı.
+          {catalog.catalogShaShort !== refSummary.katalogShaShort && ' Dağıtılan paketin içerik özeti bu analizden farklıdır.'}
         </p>
         <p>
           <strong>2026/2 TUS ayrımı:</strong> Sınavdan 2 gün önceki sürümde (<code>{refSummary.preExam2026_2.commit}</code>)

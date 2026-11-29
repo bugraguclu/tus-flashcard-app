@@ -3,10 +3,6 @@
     "title": "9.575 TUS kartı. Unutmadan önce tekrar",
     "sha256": "72065d5510bbef9370d9a94ce5722300556a8d6d548c5eaf59cc230b867822ef"
   },
-  "/images/og/referanslar.png": {
-    "title": "TUS referansları",
-    "sha256": "84991311fd10e11e7d29407d464e231b0fd07b7d907258d19b0d7e5e087609e4"
-  },
   "/images/og/puan-hesapla.png": {
     "title": "TUS puan ve hedef net hesaplayıcı",
     "sha256": "2da46d9cb6c23ace2c64154eeafb7171c13fad0f915b5c9b390fb168a7f1fc49"
@@ -15,17 +11,9 @@
     "title": "TUS çalışma rehberi: plan, 11 branş ve FSRS-6",
     "sha256": "7d59f5f763c0d83879dec9059280b94196b54891d1fa5079e3423a22ffef92ba"
   },
-  "/images/og/tus-calisma-rehberi.png": {
-    "title": "TUS çalışma rehberi 2027 plan ve FSRS-6",
-    "sha256": "a4c40e31d60dd3e7e6a6b4c891ef826a2550e63c16ee519f23c359254441ef6f"
-  },
   "/images/og/calisma-plani.png": {
     "title": "TUS çalışma planı ve tempo hesaplayıcı",
     "sha256": "49e695f10310cac07244a67063f36df5ebc0172c93110c7508f1a52e9182e2a2"
-  },
-  "/images/og/kart-denemesi.png": {
-    "title": "Kartları tablette dene",
-    "sha256": "2b4de7926c2e3c96e7cc7459d9e31dd007ab2878b6984dffed1f1f0df818068b"
   },
   "/images/og/yardim.png": {
     "title": "Yardım Merkezi",
@@ -40,8 +28,8 @@
     "sha256": "dbb1750a734df76553d88a3201597fd2ee687ce6d9b8446c0400cd5368278d38"
   },
   "/images/og/fiyatlar.png": {
-    "title": "Şimdi ücretsiz. Sonrası için üç seçenek",
-    "sha256": "6ec077ba554acd51ad3ceae47b0febc0a045dcc9f1a2eb881d1e7551f7380fa5"
+    "title": "Fiyatlar: Ücretsiz, Gold ve Çalışma Kartları",
+    "sha256": "04206a44bbe73f4eb1b03a227ba5447802bba07b2216d62651e74dba0afae904"
   },
   "/images/og/hakkimizda.png": {
     "title": "Neden TusAnkiM’i kurduk?",
@@ -162,50 +150,6 @@
   "/images/og/yardim/sozluk.png": {
     "title": "Sözlük",
     "sha256": "1f680ba61dfb7ece2495dd7b2a377ba4eff91efa26ba683242fea4396ba3efef"
-  },
-  "/images/og/referanslar/anatomi.png": {
-    "title": "Anatomi TUS referansları",
-    "sha256": "1b4ed1f0a557a12f1864b5674fe1ee50240096a6ff7ad0a22024479bbd44cd26"
-  },
-  "/images/og/referanslar/fizyoloji-histoloji-embriyoloji.png": {
-    "title": "Fizyoloji, Histoloji ve Embriyoloji TUS referansları",
-    "sha256": "bba2616f981fcc6b11933d1b7e1811d488c1e0a9aa9094d6510d3a1684f73be3"
-  },
-  "/images/og/referanslar/biyokimya.png": {
-    "title": "Biyokimya TUS referansları",
-    "sha256": "5d138b4ec7e332670266f91c63602dad0a67beec7ffa59ca2cdba8583f8d94e7"
-  },
-  "/images/og/referanslar/mikrobiyoloji.png": {
-    "title": "Mikrobiyoloji TUS referansları",
-    "sha256": "17eb6bac062ecf5ca9c6049d8155675bfcdcfbc3f0b4688a37c9abda49b4470c"
-  },
-  "/images/og/referanslar/patoloji.png": {
-    "title": "Patoloji TUS referansları",
-    "sha256": "fcf410505c88d02cc19daadb39e140e894692de5d016f785fcc442fc0330eb0e"
-  },
-  "/images/og/referanslar/farmakoloji.png": {
-    "title": "Farmakoloji TUS referansları",
-    "sha256": "4b4dadd0c505b65571ad63321aaaac28ca34baa012c3b6be59aa7ec682c557d1"
-  },
-  "/images/og/referanslar/dahiliye.png": {
-    "title": "Dahiliye TUS referansları",
-    "sha256": "0a846225d9717a906e9895fc12f686c87499fc4e1601426ff2cea974ffaffc7b"
-  },
-  "/images/og/referanslar/pediatri.png": {
-    "title": "Pediatri TUS referansları",
-    "sha256": "e5e8778441da1d55437736c4e9442f6eb0374bc21d27ee9d451cb3346c21c613"
-  },
-  "/images/og/referanslar/genel-cerrahi.png": {
-    "title": "Genel Cerrahi TUS referansları",
-    "sha256": "65698b5c5cabe1418748f8bd9e4fab94fe753f64a3cb8c52ae4799d443b789f0"
-  },
-  "/images/og/referanslar/kadin-dogum.png": {
-    "title": "Kadın Doğum TUS referansları",
-    "sha256": "011587da667f4754642725c0b1dbcc2aebc4e6cb736b75b4460acc101523456b"
-  },
-  "/images/og/referanslar/kucuk-stajlar.png": {
-    "title": "Küçük Stajlar TUS referansları",
-    "sha256": "c0ec1c6c95ccad970d3d897bee8f0080d16e52a367091db07d119ba92aed229d"
   },
   "/images/og/rehber/tusta-kac-kart-calisilmali.png": {
     "title": "TUS’ta kaç kart çalışılmalı? Mega deste kıyası",

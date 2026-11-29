@@ -70,19 +70,28 @@ export function verifySearchOutput({ dist, htmlFiles, check }) {
   check(home.includes('data-demo-retry'), 'home: external demo failure needs a retry action');
   check(home.includes('href="/sss/"'), 'home: missing link to full FAQ');
   // The home page stays a short overview; the detail lives on its own pages.
-  for (const id of ['demo-bolumu', 'neden-tusankim', 'referans-ozet', 'calisma-plani', 'fiyatlandirma', 'sss']) {
+  for (const id of ['demo-bolumu', 'neden-tusankim', 'cikmis-soru-performansi', 'calisma-plani', 'fiyatlandirma', 'sss']) {
     check(homeMarkup.includes(`id="${id}"`), `home: missing overview section #${id}`);
   }
-  for (const href of ['/ozellikler/', '/fiyatlar/', '/referanslar/', '/hakkimizda/']) {
+  for (const href of ['/ozellikler/', '/fiyatlar/', '/calisma-plani/', '/tus-calisma-rehberi/', '/puan-hesapla/', '/hakkimizda/']) {
     check(homeMarkup.includes(`href="${href}"`), `home: missing link to ${href}`);
   }
-  check((homeMarkup.match(/<section\b/g) || []).length <= 8, 'home: too many sections; move detail to a sub-page');
+  check((homeMarkup.match(/<section\b/g) || []).length <= 9, 'home: too many sections; move detail to a sub-page');
   const features = markup(read('ozellikler/index.html'));
   for (const id of ['fsrs', 'kronometre', 'anki', 'kisaca']) {
     check(features.includes(`id="${id}"`), `ozellikler: missing feature section #${id}`);
   }
   const pricing = markup(read('fiyatlar/index.html'));
-  check(pricing.includes('₺2.000') && pricing.includes('₺50') && /henüz devrede değil/.test(pricing), 'fiyatlar: tiers or beta note missing');
+  // /fiyatlar/ and the home page show the same three plans from offer.json; /fiyatlar/ adds their FAQ.
+  const offer = JSON.parse(fs.readFileSync(path.join(dist, '../src/data/offer.json'), 'utf8'));
+  for (const tier of offer.tiers) {
+    for (const [name, html] of [['fiyatlar', pricing], ['home', homeMarkup]]) {
+      check(html.includes(`data-tier="${tier.id}"`) && html.includes(tier.price), `${name}: plan ${tier.id} or its price missing`);
+    }
+  }
+  check(pricing.includes('id="fiyat-sss"') && offer.faq.every((item) => decode(pricing).includes(item.q)), 'fiyatlar: pricing FAQ missing under the plans');
+  const pricingFaq = byType(schemas(read('fiyatlar/index.html'), 'fiyatlar'), 'FAQPage');
+  check(pricingFaq?.mainEntity?.length === offer.faq.length, 'fiyatlar: FAQPage schema differs from the pricing FAQ');
   for (const file of htmlFiles) {
     const visible = markup(fs.readFileSync(file, 'utf8'));
     check(!/href="https?:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(visible), `${path.relative(dist, file)}: disabled WhatsApp link was rendered`);
@@ -92,11 +101,11 @@ export function verifySearchOutput({ dist, htmlFiles, check }) {
   const app = byType(schemas(home, 'home'), 'SoftwareApplication');
   check(Boolean(app?.publisher?.['@id'] && app?.featureList?.length && app?.softwareHelp?.url), 'home: incomplete application metadata');
   localResource(app?.screenshot, 'home screenshot');
-  check(app?.offers?.price === 0 && app?.offers?.priceCurrency === 'TRY', 'home: current free beta offer must be 0 TRY');
-  const launchNote = decode(homeMarkup.replace(/<[^>]+>/g, ' ')).match(/Planlanan lansman:[^.]+\.[^.]+\./)?.[0];
-  check(/beta/i.test(app?.offers?.name ?? ''), 'home: current offer must explicitly name beta access');
-  check(Boolean(launchNote) === /Planlanan lansman:/.test(app?.offers?.description ?? ''), 'home: launch pricing visibility differs between page and schema');
-  if (launchNote) check(app.offers.description.includes(launchNote), 'home: visible planned pricing differs from schema');
+  const offers = Array.isArray(app?.offers) ? app.offers : [];
+  check(offers.length === offer.tiers.length && offer.tiers.every((tier, i) => offers[i]?.name === tier.name
+    && offers[i]?.price === tier.priceValue && offers[i]?.priceCurrency === 'TRY'
+    && (tier.billing !== 'monthly' || offers[i]?.priceSpecification?.billingDuration === 'P1M')),
+  'home: schema offers differ from offer.json');
 
   const faqs = JSON.parse(fs.readFileSync(path.join(dist, '../src/data/faqs.json'), 'utf8'));
   const faqHtml = read('sss/index.html');
@@ -125,7 +134,8 @@ export function verifySearchOutput({ dist, htmlFiles, check }) {
       `demo: card ${index} content changed in transit`);
   }
   check(!/Cloze-AnKingMaster|<img|<script|"reaId"/i.test(JSON.stringify(demo)), 'demo: unsafe content in external JSON');
-  const tablet = read('kart-denemesi/index.html');
+  // /kart-denemesi/ is gone (301 to /#demo-bolumu); the tablet demo still runs inside the study guide.
+  const tablet = read('tus-calisma-rehberi/index.html');
   check(tablet.includes('data-decks-url="/data/demo-decks.json"') && tablet.includes('data-demo-retry'), 'tablet demo: cards must load from /data/demo-decks.json with a retry action');
   check(!tablet.includes('data-demo-payload'), 'tablet demo: card JSON was embedded in the page again');
   const deckDemo = JSON.parse(read('data/demo-decks.json'));
@@ -208,12 +218,6 @@ export function verifySearchOutput({ dist, htmlFiles, check }) {
   check(Boolean(guideFaq?.mainEntity?.length >= 8), 'tus-calisma-rehberi: missing 8+ question FAQPage schema');
   dated(guideArticle, 'tus-calisma-rehberi');
 
-  const refs = read('referanslar/index.html');
-  const dataset = byType(schemas(refs, 'references'), 'Dataset');
-  check(dataset?.temporalCoverage === '2024/2026', 'references: missing 2024–2026 coverage');
-  check(dataset?.distribution?.['@type'] === 'DataDownload' && dataset?.distribution?.encodingFormat === 'application/json', 'references: missing JSON distribution');
-  localResource(dataset?.distribution?.contentUrl, 'references distribution');
-  check(markup(refs).includes('href="/data/references.json"'), 'references: JSON download must be visible');
   for (const [file, type] of [['destek/index.html', 'ContactPage'], ['gizlilik/index.html', 'WebPage'], ['kullanim-kosullari/index.html', 'WebPage']]) {
     const page = byType(schemas(read(file), file), type);
     check(Boolean(page?.url && page?.isPartOf), `${file}: missing ${type} identity`);

@@ -43,15 +43,13 @@ await fs.writeFile(path.join(publicDir, 'favicon.ico'), Buffer.concat([ico, ...i
 
 const covers = {
   home: ['9.575 TUS kartı.', 'Unutmadan önce tekrar'],
-  referanslar: ['TUS referansları'],
   'puan-hesapla': ['TUS puan ve', 'hedef net hesaplayıcı'],
   'tus-calisma-rehberi': ['TUS çalışma rehberi:', 'plan, 11 branş ve FSRS-6'],
   'calisma-plani': ['TUS çalışma planı', 've tempo hesaplayıcı'],
-  'kart-denemesi': ['Kartları tablette dene'],
   yardim: ['Yardım Merkezi'],
   sss: ['Sıkça sorulan sorular'],
   ozellikler: ['TusAnkiM neler yapar?'],
-  fiyatlar: ['Şimdi ücretsiz.', 'Sonrası için üç seçenek'],
+  fiyatlar: ['Fiyatlar: Ücretsiz, Gold', 've Çalışma Kartları'],
   hakkimizda: ['Neden TusAnkiM’i kurduk?'],
   destek: ['Nasıl yardımcı olabiliriz?'],
   gizlilik: ['Gizlilik politikası ve KVKK'],
@@ -61,11 +59,6 @@ const covers = {
   'tus-taban-puanlari-ve-kontenjan': ['2025–2026 TUS taban', 'puanları ve kontenjanlar'],
   'tus-spot-bilgiler': ['TUS spot bilgiler', 'nasıl kalıcı çalışılır?'],
   'tus-icin-ankimobile-alternatifi': ['TUS için iPhone’da', 'AnkiMobile alternatifi var mı?'],
-};
-const REFERENCE_BRANCHES = {
-  anatomi: 'Anatomi', 'fizyoloji-histoloji-embriyoloji': 'Fizyoloji, Histoloji ve Embriyoloji', biyokimya: 'Biyokimya',
-  mikrobiyoloji: 'Mikrobiyoloji', patoloji: 'Patoloji', farmakoloji: 'Farmakoloji', dahiliye: 'Dahiliye',
-  pediatri: 'Pediatri', 'genel-cerrahi': 'Genel Cerrahi', 'kadin-dogum': 'Kadın Doğum', 'kucuk-stajlar': 'Küçük Stajlar',
 };
 const escape = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 async function fitTitle(title) {
@@ -86,9 +79,6 @@ async function fitTitle(title) {
 for (const article of getHelpArticles()) {
   const title = article.slug === 'sss' ? 'Sorun giderme' : article.title;
   covers[`yardim/${article.slug}`] = await fitTitle(title);
-}
-for (const [slug, name] of Object.entries(REFERENCE_BRANCHES)) {
-  covers[`referanslar/${slug}`] = await fitTitle(`${name} TUS referansları`);
 }
 for (const article of [...REHBER_PART_1, ...REHBER_PART_2, ...REHBER_PART_3, ...REHBER_PART_4, ...REHBER_PART_5, ...REHBER_PART_6, ...REHBER_PART_7]) {
   covers[`rehber/${article.slug}`] = await fitTitle(article.seoTitle.replace(/\s*\|\s*TusAnkiM$/, ''));

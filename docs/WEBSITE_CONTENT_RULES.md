@@ -33,7 +33,7 @@ Her yazı aynı sırada ilerler. Yeni ve revize yazılarda (sıra ≥ 9) ana gö
 5. **Ne yapmalısın? (`actionSteps`):** 3–5 somut, bugün uygulanabilir adım, sen diliyle. Başlığı şablon basar.
    - **SSS (`faq`, isteğe bağlı):** 3–5 gerçek arama sorusu; her yanıt 1–3 cümle, ilk cümle cevabın kendisi. `<details>` akordeonu ve `FAQPage` JSON-LD olarak basılır.
 6. **Sınır uyarısı (`boundaryNote`):** 1–2 cümle. Tıbbi tanı, tedavi ya da doz tavsiyesi vermez.
-7. **Kaynaklar (`sources`):** En az 2 kaynak. Resmî belge, hakemli makale ya da sitemizin açık veri sayfası. Kendi sayfalarımız **site içi göreli yolla** yazılır (`/referanslar/`), mutlak `tusankim.com` adresiyle değil; şablon JSON-LD `citation` alanında bunları sitenin adresine çevirir.
+7. **Kaynaklar (`sources`):** En az 2 kaynak. Resmî belge, hakemli makale ya da sitemizin açık veri sayfası. Kendi sayfalarımız **site içi göreli yolla** yazılır (`/tus-cikmis-sorular-ve-analiz/`), mutlak `tusankim.com` adresiyle değil; şablon JSON-LD `citation` alanında bunları sitenin adresine çevirir.
 8. **İlgili yazılar ve araçlar (`relatedLinks`):** 3–4 site içi bağlantı. Şablon sona "Tüm TUS yazıları" bağlantısını kendisi ekler.
 
 ### Tarihler
@@ -66,7 +66,7 @@ Her yazı aynı sırada ilerler. Yeni ve revize yazılarda (sıra ≥ 9) ana gö
 - **Telif, marka, dürüstlük:**
   - ÖSYM soru kökü, şıkları ya da soru metni yazılmaz.
   - Kişi adı yazılmaz; imza `TusAnkiM`. Bağımsız hekim editör onayı tamamlanana kadar `Person` ya da `reviewedBy` şeması eklenmez.
-  - Fiyat geçerse ücretsiz beta durumu ve *"ücretli seçenekler ve reklamlar henüz devrede değil"* cümlesi zorunludur.
+  - Fiyat geçerse `website/src/data/offer.json`'daki üç planla aynı olur: Ücretsiz 0 TL (günde 100 kart reklamsız, limit aşılınca reklam), Gold aylık 100 TL, Çalışma Kartları tek seferlik 2.000 TL. Web senkronu canlı derlemede açık olana kadar "yakında" yazılır. Eski *"ücretli seçenekler ve reklamlar henüz devrede değil"* cümlesi 29 Kasım 2026'da kaldırıldı; yeni metne yazılmaz.
   - Anki'den söz edilirken bağımsızlık beyanı korunur; Anki kötülenmez.
   - `Doğrudan`, `Dolaylı` ve `Konu Kapsamı` sınıfları karıştırılmaz; bunun yapay zekâ destekli ön değerlendirme olduğu ve hekim editör onayının tamamlanmadığı yazılır.
   - Bilimsel bir genelleme (aralıklı tekrar, aktif hatırlama) yalnızca onu gerçekten gösteren kaynağa bağlanır. FSRS'nin ACM KDD '22 makalesi bir zamanlama optimizasyonu çalışmasıdır; "yeniden okuma işe yaramaz" iddiasının kaynağı değildir.
@@ -119,12 +119,13 @@ Son doğrulama: **26 Kasım 2026**. Belgeler tam metin okunarak doğrulandı (Ö
 ### 4.3 TusAnkiM açık verileri ve bilimsel kaynaklar
 
 - **Katalog (`website/src/data/generated/catalog.json`, 2026-10-26):** 9.575 kart · 7.721 not · 12 ders · 106 konu alt destesi (Temel 3.957, Klinik 4.812, Deneme ve Soru 806). Ders kartları: Pediatri 1.506, Dahiliye 1.183, Farmakoloji 827, Kadın Doğum 755, Genel Cerrahi 742, Mikrobiyoloji 730, Patoloji 724, Küçük Stajlar 626, Biyokimya 602, FHE 597, Anatomi 477.
-- **Referanslar (`website/src/data/generated/references-summary.json`):** Son 6 TUS (2024/1–2026/2, 1.195 soru): çözüm desteği 521/1.195 (%43,6 = 333 Doğrudan + 188 Dolaylı), konu kapsamı 1.108/1.195 (%92,7), 87 kart yok. Ders soru sayıları: Pediatri 148, Dahiliye 143, Küçük Stajlar 126, Genel Cerrahi 120, Biyokimya 109, Mikrobiyoloji 108, Patoloji 107, Farmakoloji 106, FHE 90, Anatomi 78, Kadın Doğum 60. `2026/2` sınav öncesi `git a78ae1f`: 76/200; güncel 82/200; konu kapsamı 192/200.
+- **Referanslar (`website/src/data/generated/references-summary.json`; `/referanslar/` sayfaları 29 Kasım 2026'da kaldırıldı, 301 ile `/tus-cikmis-sorular-ve-analiz/`'e gider):** Son 6 TUS (2024/1–2026/2, 1.195 soru): çözüm desteği 521/1.195 (%43,6 = 333 Doğrudan + 188 Dolaylı), konu kapsamı 1.108/1.195 (%92,7; altı sınavın ayrı oranlarının ortalaması da %92,7), 87 kart yok. Ders soru sayıları: Pediatri 148, Dahiliye 143, Küçük Stajlar 126, Genel Cerrahi 120, Biyokimya 109, Mikrobiyoloji 108, Patoloji 107, Farmakoloji 106, FHE 90, Anatomi 78, Kadın Doğum 60. `2026/2` sınav öncesi `git a78ae1f`: 76/200; güncel 82/200; konu kapsamı 192/200.
 - **FSRS-6 simülasyonu (`fsrs-curves.json`, %90 hedef):** 9.575 kart günde 40 yeni kartla 240, 60 ile 160, 80 ile 120 günde biter. 800 kartlık ders günde 40 yeni kartla 20 günde biter.
 - **Bilimsel kaynaklar:**
   - Aralıklı tekrar: Cepeda ve ark. (2006), *Psychological Bulletin* 132(3), `https://doi.org/10.1037/0033-2909.132.3.354`.
   - Kendini sınama (test etkisi): Roediger ve Karpicke (2006), *Psychological Science* 17(3), `https://doi.org/10.1111/j.1467-9280.2006.01693.x`.
   - FSRS: ACM KDD '22 (`https://dl.acm.org/doi/10.1145/3534678.3539081`) yalnızca FSRS'nin ne olduğu ve zamanlama yöntemi için; FSRS-6 şartnamesi (`https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm`).
+  - FSRS ile SM-2: Anki kılavuzunun FSRS bölümü (`https://docs.ankiweb.net/deck-options.html#fsrs`) FSRS'in aynı sürede daha fazla bilgiyi hatırlamaya *yardım edebileceğini* söyler; sayı vermez. Benchmark (`https://github.com/open-spaced-repetition/srs-benchmark`, 29 Kasım 2026): 9.999 Anki koleksiyonu; SM-2'ye karşı yüzde tabloda değil, yalnız görselde. "%X daha az tekrar" yazılmaz.
   - Anki Manual (`https://docs.ankiweb.net/background.html` aktif hatırlama ve aralıklı tekrar; `studying.html`, `deck-options.html`), AnkiMobile Manual (`https://docs.ankimobile.net/`).
 
 ---
@@ -162,7 +163,10 @@ Son doğrulama: **26 Kasım 2026**. Belgeler tam metin okunarak doğrulandı (Ö
 | "Emanet olmayabilir" | Hiçbir eşya emanete alınmaz |
 | İntörn TUS'a girer | Sınav tarihi itibarıyla diploma tescili gerekir |
 | ACM KDD '22 "pasif okumanın katkısı sınırlı" der | Bu iddianın kaynağı Roediger ve Karpicke (2006) |
-| Kendi sayfalarımıza `https://tusankim.com/...` kaynak bağlantısı | Göreli yol (`/referanslar/`); alan adı 26 Kasım 2026'da DNS'te çözülmüyordu |
+| Kendi sayfalarımıza `https://tusankim.com/...` kaynak bağlantısı | Göreli yol (`/tus-cikmis-sorular-ve-analiz/`); alan adı 26 Kasım 2026'da DNS'te çözülmüyordu |
+| %92,7 "soruları çözüyor" ya da "çözüm desteği" | %92,7 **konu kapsamıdır** (1.108/1.195 sorunun konusu destede). Çözüm desteği 521/1.195 (%43,6); 2026/2 için 76/200 sınav öncesi, 82/200 güncel |
+| "Arkasında uzman hekim var" ya da kişi/uzman adı | `founder.json` uzman ya da hekim adı vermez; bağımsız hekim editör onayı tamamlanmadı |
+| "İlerlemenin kaydedilmesi için hesap gerekir" | Canlı derlemede hesap yok (`EXPO_PUBLIC_ACCOUNT_API_URL` tanımsız); ilerleme hesapsız cihazda kalır |
 
 ---
 

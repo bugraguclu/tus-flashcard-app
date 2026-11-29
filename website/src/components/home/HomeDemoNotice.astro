@@ -1,0 +1,83 @@
+---
+// A one-time notice for a first visit: the first time the learner works the home demo, a note
+// drops in from the top and leaves on its own. Lives on the home side so the demo stays untouched.
+---
+<div class="demo-notice" data-demo-notice role="status" aria-live="polite" hidden>
+  <p data-demo-notice-text></p>
+</div>
+
+<style>
+  .demo-notice {
+    position: fixed;
+    inset-block-start: max(0.75rem, env(safe-area-inset-top));
+    inset-inline: 1rem;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .demo-notice[hidden] { display: none; }
+  .demo-notice p {
+    max-inline-size: 26rem;
+    padding: 0.75rem 1.125rem;
+    border: 1px solid #dde1e4;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 12px 32px -16px rgba(36, 41, 44, 0.35);
+    color: #24292c;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    opacity: 0;
+    translate: 0 -1.5rem;
+    transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), translate 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .demo-notice[data-shown] p { opacity: 1; translate: 0 0; }
+  .demo-notice[data-leaving] p { transition-duration: 0.18s; }
+  @media (prefers-reduced-motion: reduce) {
+    .demo-notice p { translate: none; transition: opacity 0.2s linear; }
+  }
+</style>
+
+<script>
+  const KEY = 'tusankim:demo-notice-seen';
+  const MESSAGE = 'Bu demodaki ilerlemen kaydedilmez';
+  const notice = document.querySelector<HTMLElement>('[data-demo-notice]');
+  const text = notice?.querySelector<HTMLElement>('[data-demo-notice-text]');
+  const demo = document.querySelector<HTMLElement>('[data-live-demo]');
+
+  const seen = () => {
+    try { return window.localStorage.getItem(KEY) === '1'; } catch { return false; }
+  };
+  const remember = () => {
+    try { window.localStorage.setItem(KEY, '1'); } catch { /* private mode: show once per page */ }
+  };
+
+  if (notice && text && demo && !seen()) {
+    let done = false;
+    const show = () => {
+      if (done) return;
+      done = true;
+      demo.removeEventListener('click', show, true);
+      demo.removeEventListener('keydown', show, true);
+      remember();
+      notice.hidden = false;
+      // The live region is filled after it is visible so screen readers announce it.
+      requestAnimationFrame(() => {
+        text.textContent = MESSAGE;
+        notice.setAttribute('data-shown', '');
+      });
+      window.setTimeout(() => {
+        notice.setAttribute('data-leaving', '');
+        notice.removeAttribute('data-shown');
+        window.setTimeout(() => {
+          notice.hidden = true;
+          text.textContent = '';
+        }, 220);
+      }, 4000);
+    };
+    demo.addEventListener('click', show, true);
+    demo.addEventListener('keydown', show, true);
+  }
+</script>

@@ -2,7 +2,6 @@ import type { APIRoute } from 'astro';
 import { sitemapPages } from '../data/pages';
 import { getHelpArticles } from '../lib/helpDocs';
 import { newest, pageSources, helpSources } from '../lib/lastmod';
-import { getBranches } from '../data/branches';
 import { REHBER_ARTICLES } from '../data/rehber/index';
 
 const withSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
@@ -22,17 +21,10 @@ export const GET: APIRoute = async ({ site }) => {
     lastmod: newest(helpSources(art.sourceRelPath)),
   }));
 
-  const branchMod = newest([
-    'website/src/pages/referanslar/[brans].astro',
-    'website/src/data/branches.ts',
-    'website/src/data/generated/references-summary.json',
-  ]);
-  const branchEntries = getBranches().map((b) => ({ path: `/referanslar/${b.slug}`, lastmod: branchMod }));
-
   // Each article's own `updated` date, matching its Article dateModified.
   const rehberEntries = REHBER_ARTICLES.map((r) => ({ path: `/rehber/${r.slug}`, lastmod: r.updated }));
 
-  const all = [...staticEntries, ...helpEntries, ...branchEntries, ...rehberEntries];
+  const all = [...staticEntries, ...helpEntries, ...rehberEntries];
 
   const body =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +

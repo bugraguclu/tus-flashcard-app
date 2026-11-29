@@ -10,6 +10,14 @@ const WEBSITE_ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(WEBSITE_ROOT, 'dist');
 
 const failures = [];
+
+// Permanent redirects of the deployed site (repository vercel.json). A link to a retired path
+// still resolves through its 301, so pages owned elsewhere are not broken while they catch up.
+const REDIRECTS = JSON.parse(fs.readFileSync(path.resolve(WEBSITE_ROOT, '../vercel.json'), 'utf8')).redirects ?? [];
+const redirectPatterns = REDIRECTS.filter((r) => r.permanent && !r.has).map((r) => new RegExp(
+  '^' + r.source.replace(/[.+^$()|[\]\\]/g, '\\$&').replace(/\{\/\}\?/g, '/?').replace(/:[a-zA-Z]+/g, '[^/]+') + '$',
+));
+const isPermanentRedirect = (p) => redirectPatterns.some((re) => re.test(p));
 const check = (cond, msg) => {
   if (!cond) failures.push(msg);
 };
@@ -42,8 +50,6 @@ const requiredFiles = [
   'index.html',
   'tus-calisma-rehberi/index.html',
   'calisma-plani/index.html',
-  'kart-denemesi/index.html',
-  'referanslar/index.html',
   'puan-hesapla/index.html',
   'hakkimizda/index.html',
   'ozellikler/index.html',
@@ -63,7 +69,6 @@ const requiredFiles = [
   'llms.txt',
   'llms-full.txt',
   'arama-index.json',
-  'data/references.json',
 ];
 for (const rf of requiredFiles) {
   check(fs.existsSync(path.join(DIST, rf)), `Missing required built file: ${rf}`);
@@ -86,7 +91,7 @@ for (const svgFile of files.filter((f) => f.endsWith('.svg'))) {
 
 // 4. Audit every HTML page
 const htmlFiles = files.filter((f) => f.endsWith('.html'));
-check(htmlFiles.length === 72, `Expected 72 HTML pages (20 core + 20 rehber + 11 branş + 21 help guides), got ${htmlFiles.length}`);
+check(htmlFiles.length === 59, `Expected 59 HTML pages (18 core + 20 rehber + 21 help guides), got ${htmlFiles.length}`);
 
 const forbiddenText = [
   { re: /7\s*gün[^<.]{0,80}iade|koşulsuz\s+iade|iade\s+garantisi/i, label: 'Removed refund promise' },
@@ -159,10 +164,6 @@ for (const hf of htmlFiles) {
     check(!(/\bfetchpriority="high"/i.test(img) && /\bloading="lazy"/i.test(img)), `${rel}: <img> combines fetchpriority=high and loading=lazy`);
   }
 
-  // Planned paid tiers are never presented as active: any page that prices them also states the beta.
-  if (/₺1\.000|ara ara reklam/.test(html)) {
-    check(html.includes('henüz devrede değil'), `${rel}: paid tiers or ads shown without the beta statement`);
-  }
   // No named-physician review claim until the editorial review exists (founder.json).
   check(!/kurucu hekim|"@type":"Person"|reviewedBy/i.test(html), `${rel}: physician review or Person/reviewedBy claim`);
 
@@ -194,7 +195,7 @@ for (const hf of htmlFiles) {
       }
     }
     check(
-      fs.existsSync(candidateFile) || fs.existsSync(candidateIndex),
+      fs.existsSync(candidateFile) || fs.existsSync(candidateIndex) || isPermanentRedirect(cleanPath),
       `${rel}: broken internal link "${href}"`,
     );
   }
@@ -203,7 +204,8 @@ for (const hf of htmlFiles) {
 // 5. Verify sitemap.xml
 const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-check(locs.length === 71, `sitemap.xml expected 71 URLs (19 pages + 20 rehber + 11 branş + 21 help guides), found ${locs.length}`);
+check(locs.length === 58, `sitemap.xml expected 58 URLs (17 pages + 20 rehber + 21 help guides), found ${locs.length}`);
+check(!locs.some((u) => /\/(referanslar|kart-denemesi)\//.test(u)), 'sitemap.xml lists a retired page');
 check(!locs.some((u) => u.includes('/404')), 'sitemap.xml must not include 404');
 check(locs.every((u) => u.startsWith('https://tusankim.com/') && u.endsWith('/')), 'All sitemap URLs must use https://tusankim.com/ and trailing slash');
 
@@ -219,19 +221,23 @@ for (const { url } of searchIndex) {
   }
 }
 
-// 7. Verify public/data/references.json integrity
-const refData = JSON.parse(fs.readFileSync(path.join(DIST, 'data/references.json'), 'utf8'));
-check(refData.kayitlar.length === 1195, `dist/data/references.json expected 1195 records, got ${refData.kayitlar.length}`);
-const refRaw = JSON.stringify(refData);
-check(!/Cloze-AnKingMaster|<img|<script|"reaId"/i.test(refRaw), 'dist/data/references.json contains forbidden fields/markup');
+// 7. Retired pages stay retired: no built page, and the deployed config 301s them.
+for (const gone of ['referanslar/index.html', 'kart-denemesi/index.html', 'data/references.json']) {
+  check(!fs.existsSync(path.join(DIST, gone)), `${gone} should no longer be built`);
+}
+for (const gone of ['/referanslar/', '/referanslar/anatomi/', '/kart-denemesi/']) {
+  check(isPermanentRedirect(gone), `vercel.json: ${gone} needs a permanent redirect`);
+}
 
 // 8. Round 2 regression checks (ARIA, TUS regulation accuracy, contrast, keyboard, tap targets)
 const indexHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 // Home keeps the working demo and separates pre-exam/current reference evidence.
-check(indexHtml.includes('1.195') && indexHtml.includes('1.108'), 'index.html: missing reference totals');
-check(indexHtml.includes('76/200') && indexHtml.includes('82/200') && indexHtml.includes('a78ae1f'), 'index.html: missing pre-exam/current reference distinction');
+// The performance section shows topic coverage (Konu Kapsamı) only, never as solution support.
+check(indexHtml.includes('1.195') && indexHtml.includes('1.108') && indexHtml.includes('%92,7'), 'index.html: missing topic-coverage totals');
+check(indexHtml.includes('konu kapsamıdır') && indexHtml.includes('ön değerlendirme'), 'index.html: topic coverage must be labelled and marked preliminary');
 check(indexHtml.includes('data-live-demo') && indexHtml.includes('data-demo-scope') && !indexHtml.includes('data-demo-payload'), 'index.html: missing the interactive deck/card demo, or its card JSON was embedded in the page');
-check(indexHtml.includes('href="/kart-denemesi/"') && indexHtml.includes('href="/calisma-plani/"') && indexHtml.includes('href="/tus-calisma-rehberi/"'), 'index.html: missing links to the tablet demo, study planner, and TUS study guide');
+check(indexHtml.includes('href="/calisma-plani/"') && indexHtml.includes('href="/tus-calisma-rehberi/"') && indexHtml.includes('href="/puan-hesapla/"'), 'index.html: missing links to the study planner, TUS study guide and score calculator');
+check(indexHtml.includes('data-demo-notice') && indexHtml.includes('Bu demodaki ilerlemen kaydedilmez'), 'index.html: missing the one-time demo progress notice');
 check(!indexHtml.includes('data-cd-announce'), 'index.html: removed countdown returned');
 
 const guideHtml = fs.readFileSync(path.join(DIST, 'tus-calisma-rehberi/index.html'), 'utf8');
@@ -291,10 +297,6 @@ if (guideSummaryPace) {
     guideVisible.includes(`${expectedCardsFormatted} kartlık BKA TUS paketinden`),
     `tus-calisma-rehberi: final CTA card count diverges from catalog.json (${expectedCardsFormatted})`,
   );
-  check(
-    indexHtml.includes(`Günde ${summaryPace} yeni kartla ilk turu ${summaryFinish}. günde bitirirsin; bu, günde ortalama ${summaryAvgDur} demek`),
-    `index.html: HomePlan summary diverges from #hizli-ozet (${summaryPace} new/day, day ${summaryFinish}, ${summaryAvgDur})`,
-  );
   const llmsTxt = fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8');
   const llmsFull = fs.readFileSync(path.join(DIST, 'llms-full.txt'), 'utf8');
   check(
@@ -330,15 +332,13 @@ check(puanHtml.includes('id="puan-kesinti"'), 'puan-hesapla: missing interactive
 check(puanHtml.includes('data-score-warn role="alert"'), 'puan-hesapla: validation warning must carry role="alert"');
 check(puanHtml.includes('Klinik puanı: %40 Temel + %60 Klinik; Temel puanı: %60 Temel + %40 Klinik'), 'puan-hesapla: missing accurate weight footnote');
 
-const refHtml = fs.readFileSync(path.join(DIST, 'referanslar/index.html'), 'utf8');
 const referenceSummary = JSON.parse(fs.readFileSync(path.join(WEBSITE_ROOT, 'src/data/generated/references-summary.json'), 'utf8'));
 if (catalogData.catalogShaShort !== referenceSummary.katalogShaShort) {
-  for (const [name, html] of [['home', indexHtml], ['guide', guideHtml], ['references', refHtml]]) {
+  for (const [name, html] of [['home', indexHtml], ['guide', guideHtml]]) {
     check(html.includes('Dağıtılan paketin içerik özeti bu analizden farklıdır.'), `${name}: missing reference/catalog version boundary`);
   }
 }
 
-check(refHtml.includes('for="ref-pre"'), 'referanslar: checkbox label must explicitly associate via for="ref-pre"');
 
 verifySearchOutput({ dist: DIST, htmlFiles, check });
 verifyBrandOutput({ dist: DIST, htmlFiles, check });
@@ -352,6 +352,6 @@ if (failures.length) {
 
 console.log(
   `[verify-site] PASSED: ${htmlFiles.length} HTML pages, ${locs.length} sitemap URLs, ` +
-  `${searchIndex.length} search entries, ${refData.kayitlar.length} reference records, ` +
+  `${searchIndex.length} search entries, ` +
   `structural, content and integrity checks green.`
 );

@@ -24,10 +24,12 @@ for (const engine of ['chromium', 'webkit']) {
             await route.continue();
           });
         }
-        await page.goto(origin + (mode === 'home' ? '/' : '/kart-denemesi/'));
+        await page.goto(origin + (mode === 'home' ? '/' : '/tus-calisma-rehberi/'));
         const root = page.locator(mode === 'home' ? '[data-live-demo]' : '[data-demo-simulator]');
         const rootDeck = mode === 'home' ? 'tus-cards' : 'tus-deneme';
         await root.locator(`[data-demo-study="${rootDeck}"]`).waitFor();
+        // Measured before any click: on the study guide the demo sits far down, and a click scrolls it into view.
+        const bootScroll = await page.evaluate(() => scrollY);
         if (releasePayload) {
           assert(await root.locator(`[data-demo-study="${rootDeck}"]`).isDisabled(), 'Deck acts before cards load');
           assert.equal(await root.getAttribute('aria-busy'), 'true');
@@ -39,7 +41,7 @@ for (const engine of ['chromium', 'webkit']) {
         const close = async () => { await page.keyboard.press('Escape'); await dialog.waitFor({ state: 'hidden' }); };
         const menu = root.locator('[data-demo-menu]');
         const card = root.locator(mode === 'home' ? '[data-demo-body]' : '[data-demo-card-body]');
-        assert.equal(await page.evaluate(() => scrollY), 0, 'Boot scrolled the page');
+        assert.equal(bootScroll, 0, 'Boot scrolled the page');
         assert.equal(await root.locator('.demo-dock, [data-demo-tool]').count(), 0, 'Removed toolbar is still mounted');
         assert.equal(await root.locator('[data-demo-screen=decks] [data-demo-menu]').count(), 0, 'Deck screen still has a hamburger');
         assert(await menu.isHidden());

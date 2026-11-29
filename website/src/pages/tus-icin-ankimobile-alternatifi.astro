@@ -30,7 +30,7 @@ const COMPARISON_ROWS = [
   {
     feature: 'iPhone’da fiyat',
     ankimobile: '₺1.299,99, tek seferlik (App Store Türkiye, 21 Kasım 2026)',
-    tusankim: 'Beta ücretsiz ve reklamsız. Planlanan: ₺0 ücretsiz kullanım (ara ara reklam), 9.575 kartın tamamı ₺2.000, reklam kaldırma ₺50',
+    tusankim: 'Ücretsiz plan 0 TL (günde 100 kart reklamsız); Gold aylık 100 TL; 9.575 kartlık Çalışma Kartları tek seferlik 2.000 TL',
   },
   {
     feature: 'Seçili demo soruları',
@@ -157,31 +157,28 @@ const COMPARISON_ROWS = [
       <h2 class="display text-section tracking-tightest text-ink">
         TusAnkiM ücretli mi?
       </h2>
-      <p class="text-sm text-inkMuted leading-relaxed">Şu an ücretsiz. Güncel beta sürümünde ücretli seçenekler ve reklamlar henüz devrede değil; TUS paketi ücretsiz açılır. Abonelik yok; planlanan üç seçenek şöyle.</p>
+      <p class="text-sm text-inkMuted leading-relaxed">Kendi destelerinle ücretsiz çalışabilirsin. Üç plan var; ayrıntılar <a href="/fiyatlar/" class="text-link">Fiyatlar</a> sayfasında.</p>
       <div class="grid md:grid-cols-3 gap-x-10 gap-y-8">
         <div class="border-t border-line pt-5 space-y-2">
-          <div class="text-xs font-bold text-teal">Seçenek 1 · ₺0</div>
-          <h3 class="display text-lg text-ink">Ücretsiz kullanım</h3>
+          <div class="text-xs font-bold text-teal">0 TL</div>
+          <h3 class="display text-lg text-ink">Ücretsiz</h3>
           <p class="text-sm text-inkMuted leading-relaxed">
-            Kendi destelerinle çalışırsın, <code>.apkg</code>/<code>.colpkg</code> dosyalarını içe ve dışa aktarırsın. FSRS-6,
-            Kronometre ve seçili demo soruları da açık. Ücretli seçenekler devreye girince ücretsiz kullanımda ara ara reklam çıkacak;
-            sıklığını sonra belirleyeceğiz.
+            Kendi destelerini getirirsin, <code>.apkg</code>/<code>.colpkg</code> dosyalarını içe ve dışa aktarırsın. Günde 100 kart
+            reklamsız; limiti aşınca reklam çıkar. FSRS-6, Kronometre ve seçili demo soruları açık.
+          </p>
+        </div>
+        <div class="border-t border-line pt-5 space-y-2">
+          <div class="text-xs font-bold text-teal">Aylık 100 TL</div>
+          <h3 class="display text-lg text-ink">Gold</h3>
+          <p class="text-sm text-inkMuted leading-relaxed">
+            Reklam yok, kart limiti yok. İnternetsiz çalışma ve cihazında otomatik yedek. Web ile senkronizasyon yakında.
           </p>
         </div>
         <div class="border-t-2 border-ink pt-5 space-y-2">
-          <div class="text-xs font-bold text-teal">Seçenek 2 · ₺2.000</div>
-          <h3 class="display text-lg text-ink">Tüm kartlar</h3>
+          <div class="text-xs font-bold text-teal">Tek seferlik 2.000 TL</div>
+          <h3 class="display text-lg text-ink">Çalışma Kartları</h3>
           <p class="text-sm text-inkMuted leading-relaxed">
-            BKA TUS arşivinin tamamını açar: 12 ders ve 106 alt destede <strong>9.575 kart</strong> (7.721 not).
-            Seçili demo soruları da açık. Arşiv 160 günde bitirilebilir.
-          </p>
-        </div>
-        <div class="border-t border-line pt-5 space-y-2">
-          <div class="text-xs font-bold text-teal">Seçenek 3 · ₺50</div>
-          <h3 class="display text-lg text-ink">Reklamları kaldırma</h3>
-          <p class="text-sm text-inkMuted leading-relaxed">
-            Ücretsiz kullanımda ara ara çıkacak reklamları kaldırır; kendi <code>.apkg</code>/<code>.colpkg</code> destelerinle ve
-            seçili demo sorularıyla kesintisiz çalışırsın.
+            Gold’daki her şey ve 12 ders, 106 alt destede <strong>9.575 karta</strong> (7.721 not) ömür boyu erişim. Destek taleplerinde öncelik.
           </p>
         </div>
       </div>

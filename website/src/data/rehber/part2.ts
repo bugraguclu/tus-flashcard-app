@@ -5,7 +5,7 @@ export const REHBER_PART_2: RehberArticle[] = [
     slug: 'tus-puani-nasil-hesaplanir',
     order: 4,
     published: '2026-11-21',
-    updated: '2026-11-26',
+    updated: '2026-11-29',
     category: 'Sınav ve Takvim',
     tone: 'Markasız',
     questionH1: 'TUS puanı nasıl hesaplanır? %5 kesinti ve 45 barajı',
@@ -65,7 +65,7 @@ export const REHBER_PART_2: RehberArticle[] = [
     relatedLinks: [
       { label: 'TUS puan hesaplayıcı', href: '/puan-hesapla/' },
       { label: '2027 TUS tarihleri ve çalışma planı', href: '/rehber/2027-tus-tarihleri-ve-calisma-plani/' },
-      { label: '11 ÖSYM TUS branşının referansları', href: '/referanslar/' },
+      { label: '11 ÖSYM TUS branşının referansları', href: '/tus-cikmis-sorular-ve-analiz/' },
     ],
     keywords: 'tus puanı nasıl hesaplanır %5 kesinti 45 barajı temel klinik ağırlık',
   },

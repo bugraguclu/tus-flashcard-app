@@ -1,64 +1,77 @@
 {
   "badge": "Fiyatlar ve erişim",
   "headline": "Fiyatlar ve erişim",
-  "subheadline": "Beta sürümünde 9.575 kartlık TUS paketi ücretsiz; ücretli seçenekler ve reklamlar henüz devrede değil. İleride üç seçenek olacak: reklamlı ücretsiz kullanım, 9.575 kartın tamamı ₺2.000 ve reklamları kaldırma ₺50. Seçili demo soruları üçünde de açık kalacak.",
+  "subheadline": "Üç plan var: kendi destelerinle ücretsiz çalış, Gold ile reklamı ve kart limitini kaldır ya da 9.575 hazır karta tek seferlik ödemeyle ömür boyu eriş.",
   "tiers": [
     {
       "id": "free",
       "name": "Ücretsiz",
-      "badge": "Ara ara reklam",
-      "price": "₺0",
+      "price": "0 TL",
+      "priceValue": 0,
+      "billing": "once",
       "period": "Süre sınırı yok",
       "highlight": false,
-      "summary": "Kendi destelerinle çalışırsın. FSRS-6, Kronometre ve seçili demo soruları dahil.",
+      "summary": "Kendi destelerini getir.",
       "features": [
-        "Seçili demo soruları açık",
-        "Ara ara reklam çıkacak; ne sıklıkta çıkacağını sonra belirleyeceğiz",
-        "Anki destelerini (.apkg / .colpkg) içe ve dışa aktarma",
-        "FSRS-6 tekrar takvimi ve kendi geçmişine göre ayarlama",
-        "Kronometre, Çalışma Takvimi ve cihazında otomatik yedek"
+        "Günde 100 kart ücretsiz ve reklamsız; limiti aşınca reklam",
+        "FSRS-6, Kronometre ve seçili demo sorularına sınırsız erişim",
+        "Anki destelerini (.apkg / .colpkg) içe ve dışa aktarma"
       ],
-      "ctaLabel": "Betayı ücretsiz dene",
-      "external": true
+      "ctaLabel": "Ücretsiz başla"
     },
     {
-      "id": "full-access",
-      "name": "Tüm kartlar",
-      "badge": "9.575 BKA TUS kartı",
-      "price": "₺2.000",
-      "period": "Kart arşivinin tamamı",
-      "highlight": true,
-      "summary": "9.575 kartlık BKA TUS koleksiyonunun tamamını açar.",
-      "features": [
-        "Seçili demo soruları dahil",
-        "9.575 kart · 7.721 not · 12 ders · 106 konu alt destesi",
-        "Kartları ve referans kayıtlarını her TUS döneminden sonra güncelliyoruz",
-        "FSRS-6, Kronometre, Çalışma Takvimi ve cihazında yedek",
-        "E-postayla teknik destek"
-      ],
-      "ctaLabel": "Betayı ücretsiz dene",
-      "external": true
-    },
-    {
-      "id": "ad-free",
-      "name": "Reklamsız",
-      "badge": "Reklamları kaldırır",
-      "price": "₺50",
-      "period": "Reklamsız kullanım",
+      "id": "gold",
+      "name": "Gold",
+      "price": "100 TL",
+      "priceValue": 100,
+      "billing": "monthly",
+      "period": "aylık",
       "highlight": false,
-      "summary": "Ücretsiz kullanımda çıkacak reklamları kaldırır; kendi destelerinle bölünmeden çalışırsın.",
+      "summary": "Reklamsız ve kart limiti olmadan çalış.",
       "features": [
-        "Seçili demo soruları dahil",
-        "Ücretsiz kullanımdaki reklamların hepsini kaldırır",
-        "Kendi .apkg / .colpkg destelerinle kesintisiz çalışma",
-        "FSRS-6, Kronometre ve Fotoğraf Düzenleyici",
+        "Web ile senkronizasyon, istediğin yerde kullan (yakında)",
+        "Reklam yok, kart limiti sınırsız",
+        "FSRS-6, Kronometre ve demo sorular sınırsız",
         "İnternetsiz çalışma ve cihazında otomatik yedek"
       ],
-      "ctaLabel": "Betayı ücretsiz dene",
-      "external": true
+      "ctaLabel": "Uygulamayı aç"
+    },
+    {
+      "id": "study-cards",
+      "name": "Çalışma Kartları",
+      "price": "2.000 TL",
+      "priceValue": 2000,
+      "billing": "once",
+      "period": "tek seferlik",
+      "highlight": true,
+      "summary": "Hazır TUS kartlarının tamamı.",
+      "features": [
+        "Gold’daki her şey",
+        "Kartlara ömür boyu sınırsız erişim",
+        "Destek taleplerinde öncelik",
+        "9.575 kart · 7.721 not · 12 ders · 106 konu alt destesi"
+      ],
+      "ctaLabel": "Uygulamayı aç"
     }
   ],
-  "transparencyNote": "Beta sürümünde ücretli seçenekler ve reklamlar henüz devrede değil; TUS paketi ücretsiz açılıyor. Ücretli erişimin ne zaman başlayacağını, ödeme koşullarını ve reklam sıklığını devreye almadan önce duyuracağız. Kartların ve ilerlemen cihazında durur. Cihazlar arasında otomatik eşitleme henüz yok; kendi destelerini dosyayla taşıyabilirsin.",
+  "faq": [
+    {
+      "q": "Ücretsiz planda günde 100 kart sınırı nasıl işler?",
+      "a": "Günde 100 karta kadar reklamsız çalışırsın. Limiti aşınca da çalışmaya devam edersin; bu kez araya reklam girer."
+    },
+    {
+      "q": "Gold ile Çalışma Kartları arasındaki fark ne?",
+      "a": "Gold aylık 100 TL; reklamı ve günlük kart limitini kaldırır. Çalışma Kartları tek seferlik 2.000 TL; Gold’daki her şeye ek olarak 9.575 hazır karta ömür boyu erişim ve destek taleplerinde öncelik içerir."
+    },
+    {
+      "q": "Kendi Anki destelerimi ücretsiz planda kullanabilir miyim?",
+      "a": "Evet. .apkg ve .colpkg destelerini ücretsiz planda da içe ve dışa aktarırsın; FSRS-6 ve Kronometre de bu planda açık."
+    },
+    {
+      "q": "Web ile telefon arasında senkronizasyon var mı?",
+      "a": "Gold ile gelecek, şu an açık değil. O zamana kadar destelerini .apkg ya da .colpkg dosyasıyla taşıyabilirsin."
+    }
+  ],
   "clubProgram": {
     "kicker": "Öğrenci toplulukları",
     "title": "Tıp kulüpleri ve dönem temsilcileriyle iş birliği",

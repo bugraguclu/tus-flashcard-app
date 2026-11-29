@@ -16,10 +16,8 @@ const APKG_PATH = path.join(REPO_ROOT, 'assets/catalog/bka-tus-complete.apkg');
 const REFERANSLAR_PATH = path.join(REPO_ROOT, 'docs/kartlar/referans-sistemi-2026-10-26/referanslar.json');
 
 const OUT_GENERATED = path.join(WEBSITE_ROOT, 'src/data/generated');
-const OUT_PUBLIC_DATA = path.join(WEBSITE_ROOT, 'public/data');
 
 fs.mkdirSync(OUT_GENERATED, { recursive: true });
-fs.mkdirSync(OUT_PUBLIC_DATA, { recursive: true });
 
 const OSYM_ARCHIVE_URL = 'https://www.osym.gov.tr/';
 
@@ -632,19 +630,10 @@ async function main() {
   fs.writeFileSync(path.join(OUT_GENERATED, 'references-summary.json'), JSON.stringify(summary, null, 2) + '\n');
   fs.writeFileSync(path.join(OUT_GENERATED, 'demo-cards.json'), JSON.stringify(demoCards, null, 2) + '\n');
   fs.writeFileSync(path.join(OUT_GENERATED, 'demo-decks.json'), JSON.stringify(demoDecks, null, 2) + '\n');
-  fs.writeFileSync(path.join(OUT_PUBLIC_DATA, 'references.json'), JSON.stringify({
-    tarih: rawRef.tarih,
-    katalogCommit: rawRef.katalog.commit,
-    sinavOncesi2026_2: 'a78ae1f (2026-08-21)',
-    osymUrl: OSYM_ARCHIVE_URL,
-    kayitlar: records,
-  }));
-
-  const refBytes = fs.statSync(path.join(OUT_PUBLIC_DATA, 'references.json')).size;
   console.log(
     `[build-data] Verified OK: ${catalog.totals.cards} cards, ${catalog.totals.notes} notes, ` +
     `${records.length} references (${summary.overall.destek} destek / ${summary.preExam2026_2.preExamEvet} 2026/2 pre-exam), ` +
-    `${demoCards.length} demo cards, ${demoDecks.cards.length} demo deck cards. public/data/references.json = ${(refBytes / 1024).toFixed(1)} KB.`
+    `${demoCards.length} demo cards, ${demoDecks.cards.length} demo deck cards.`
   );
 }
 

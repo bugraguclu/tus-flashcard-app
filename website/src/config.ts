@@ -6,13 +6,13 @@ export const PUBLIC = true;
 /** Show the 3-segment pricing cards (website/src/data/offer.json). */
 export const SHOW_PRICING_PROMO = true;
 
-/** Active pricing mode: 'three-segment' (₺0 ara ara reklam, ₺2.000 tüm kartlar, ₺50 reklam kaldırma) | 'free-beta' */
+/** Active pricing mode: 'three-segment' (Ücretsiz 0 TL, Gold 100 TL/ay, Çalışma Kartları 2.000 TL) | 'free-beta' */
 export const PRICING_MODE: 'three-segment' | 'free-beta' = 'three-segment';
 
 /** Current access and future pricing are deliberately separate. */
 export const ACCESS = {
   betaDescription: 'Beta sürümünde 9.575 kartlık TUS paketi ücretsiz. Ödeme de kart bilgisi de istemiyoruz.',
-  plannedLaunchDescription: 'İleride üç seçenek olacak: reklamlı ücretsiz kullanım, 9.575 kartın tamamı ₺2.000, reklamları kaldırma ₺50. Ücretli seçenekler ve reklamlar henüz devrede değil.',
+  plannedLaunchDescription: 'Üç plan var: Ücretsiz (0 TL, günde 100 kart reklamsız; limiti aşınca reklam), Gold (aylık 100 TL, reklamsız ve kart limiti olmadan) ve Çalışma Kartları (tek seferlik 2.000 TL, 9.575 karta ömür boyu erişim).',
 } as const;
 
 /** Publish /gizlilik/, /kullanim-kosullari/, /destek/ routes and footer links. */

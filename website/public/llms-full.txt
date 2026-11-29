@@ -9,11 +9,11 @@
 - **Platformlar:** iPhone için geliştirilmektedir; bugün web tarayıcısında (Mac, Windows, iPad, Android tarayıcı) ücretsiz beta olarak çalışır. Veriler cihazda yerel olarak saklanır.
 - **Anki Uyumu:** Kişisel `.apkg` ve `.colpkg` desteleri medya ve tekrar geçmişiyle içe ve dışa aktarılır. Hazır BKA TUS paketi ve ilerlemesi dışa aktarılmaz.
 - **Geliştirme Aşamasında (Yakında):** Otomatik bulut eşitleme, yerel Android uygulaması ve TUS Tercih Simülasyonu.
-- **Erişim ve Fiyat:** Güncel beta sürümünde TUS paketi ücretsiz açılır (ödeme veya kart bilgisi gerekmez). İleride üç seçenek olacak: ücretsiz kullanım (₺0, ara ara reklam), 9.575 kartın tamamı (₺2.000) ve reklamları kaldırma (₺50); seçili demo soruları üç seçenekte de açık olacak. Ücretli seçenekler ve reklamlar henüz devrede değil.
+- **Erişim ve Fiyat:** Üç plan var. Ücretsiz (0 TL): kendi destelerin, günde 100 kart reklamsız (limit aşılınca reklam), FSRS-6, Kronometre, seçili demo soruları ve .apkg/.colpkg aktarımı. Gold (aylık 100 TL): reklamsız, kart limiti yok, internetsiz çalışma ve otomatik yedek; web ile senkronizasyon yakında. Çalışma Kartları (tek seferlik 2.000 TL): Gold’daki her şey, 9.575 karta ömür boyu erişim ve destek taleplerinde öncelik.
 
 ## Kısa Yanıtlar
 - **TusAnkiM nedir?** TUS’a hazırlananlar için Türkçe bir aralıklı tekrar uygulaması. İçinde 9.575 hazır kart var; hangi kartın hangi gün tekrar edileceğini FSRS-6 hesaplar.
-- **Ücretli mi?** Beta sürümünde ücretsiz; ödeme veya kart bilgisi istenmez. Ücretli seçenekler ve reklamlar henüz devrede değil.
+- **Ücretli mi?** Ücretsiz plan var (0 TL, günde 100 kart reklamsız). Gold aylık 100 TL, 9.575 kartlık Çalışma Kartları tek seferlik 2.000 TL.
 - **Anki ile ilişkisi ne?** Bağımsız bir proje. Anki’nin `.apkg` ve `.colpkg` dosyalarını okuyup yazar; tam Anki eşdeğeri olduğunu iddia etmez.
 - **Kartlar işe yarıyor mu?** Son 6 TUS’taki 1.195 sorunun 521’inde (%43,6) kartlar çözüme yardım ediyor. Bu sayı yapay zekâ destekli bir ön değerlendirme; bağımsız hekim editör onayı henüz tamamlanmadı.
 - **Hangi cihazlarda çalışır?** Bugün tarayıcıda (Mac, Windows, iPad, Android). iPhone uygulaması geliştiriliyor. Cihazlar arası otomatik eşitleme henüz yok.
@@ -23,7 +23,7 @@
 - **Konu Kapsamı:** 1.108 / 1.195 (%92,7) — çözüm desteğinden ayrı sayılır.
 - **2026/2 Ağustos TUS Ayrımı:** Sınavdan 2 gün önceki sürümde (`git a78ae1f`, 21 Ağustos 2026) 76 / 200 (%38,0) çözüm desteği; güncel katalogda 82 / 200 (%41,0) çözüm desteği ve 192 / 200 (%96,0) konu kapsamı. Sınav sonrası güncellenen 6 kayıt ayrı işaretlenir.
 - **Değerlendirme Durumu:** Sınıflandırma yapay zekâ destekli ön değerlendirmedir; bağımsız hekim editör onayı sürmektedir. ÖSYM soru metinleri ve şıkları yayımlanmaz.
-- **Kaynak:** https://tusankim.com/referanslar/ ve https://tusankim.com/data/references.json
+- **Kaynak:** https://tusankim.com/tus-cikmis-sorular-ve-analiz/ (branş ve dönem dağılımı).
 
 ## 3. TUS Çalışma Rehberi (https://tusankim.com/tus-calisma-rehberi/)
 

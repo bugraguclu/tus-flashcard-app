@@ -1,50 +1,67 @@
 ---
-import { SITE, PRICING_MODE } from '../../config';
+// The three plans from src/data/offer.json. The home page and /fiyatlar/ show the same cards;
+// /fiyatlar/ also lists the pricing questions under them.
+import { SITE } from '../../config';
 import offer from '../../data/offer.json';
----
-<section id="secenekler" class="py-10 sm:py-14 bg-white" aria-label="Erişim seçenekleri">
-  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-    <ul role="list" class="tiers grid lg:grid-cols-3 gap-6 items-stretch" data-tiers>
-      {offer.tiers.map((tier, index) => (
-        <li class="tier rounded-2xl p-6 sm:p-8 flex flex-col" style={`--n:${index}`} data-tier={tier.id} data-selected={tier.highlight ? '' : undefined}>
-          <div class="flex items-baseline justify-between gap-3">
-            <h2 class="display text-xl text-ink">{tier.name}</h2>
-            <span class="tier-badge text-xs font-semibold">{tier.badge}</span>
-          </div>
-          <p class="mt-4 flex flex-wrap items-baseline gap-x-2.5">
-            <span class="tier-price display text-4xl tabular-nums">{tier.price}</span>
-            <span class="text-sm text-inkMuted">{tier.period}</span>
-          </p>
-          <p class="text-sm text-inkMuted mt-3 leading-relaxed">{tier.summary}</p>
-          <ul role="list" class="mt-5 space-y-2 flex-1">
-            {tier.features.map((feat, i) => (
-              <li class="flex items-start gap-2.5 text-sm text-ink">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0e7469" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tier-check shrink-0 mt-1" style={`--i:${i}`} aria-hidden="true"><path pathLength="1" d="M5 13l4 4L19 7" /></svg>
-                <span>{feat}</span>
-              </li>
-            ))}
-          </ul>
-          <a
-            href={SITE.webAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="tier-cta mt-6 inline-flex items-center justify-center w-full min-h-[3rem] rounded-full text-sm font-semibold"
-          >
-            {tier.ctaLabel}<span class="sr-only"> (yeni sekmede açılır)</span>
-          </a>
-        </li>
-      ))}
-    </ul>
 
-    <div class="mt-6 space-y-1.5 text-sm text-inkMuted leading-relaxed max-w-3xl" data-pricing-mode={PRICING_MODE}>
-      <p>{offer.transparencyNote}</p>
-      <p>
-        <strong class="text-ink">{offer.clubProgram.kicker}:</strong> {offer.clubProgram.text}{' '}
-        <a href="/destek/" class="text-teal underline underline-offset-2 hover:text-tealDark">Destek sayfasından başvurabilirsin</a>.
-      </p>
+interface Props {
+  /** Heading level of each plan name: h2 on /fiyatlar/, h3 under the home section heading. */
+  level?: 'h2' | 'h3';
+  showFaq?: boolean;
+}
+const { level = 'h2', showFaq = false } = Astro.props;
+const Heading = level;
+const FaqHeading = level;
+---
+<div class="pricing">
+  <ul role="list" class="tiers grid lg:grid-cols-3 gap-6 items-stretch" data-tiers>
+    {offer.tiers.map((tier, index) => (
+      <li class="tier rounded-2xl p-6 sm:p-8 flex flex-col" style={`--n:${index}`} data-tier={tier.id} data-selected={tier.highlight ? '' : undefined}>
+        <Heading class="display text-xl text-ink">{tier.name}</Heading>
+        <p class="mt-4 flex flex-wrap items-baseline gap-x-2.5">
+          <span class="tier-price display text-4xl tabular-nums">{tier.price}</span>
+          <span class="text-sm text-inkMuted">{tier.period}</span>
+        </p>
+        <p class="text-sm text-inkMuted mt-3 leading-relaxed">{tier.summary}</p>
+        <ul role="list" class="mt-5 space-y-2 flex-1">
+          {tier.features.map((feat, i) => (
+            <li class="flex items-start gap-2.5 text-sm text-ink">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0e7469" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tier-check shrink-0 mt-1" style={`--i:${i}`} aria-hidden="true"><path pathLength="1" d="M5 13l4 4L19 7" /></svg>
+              <span>{feat}</span>
+            </li>
+          ))}
+        </ul>
+        <a
+          href={SITE.webAppUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tier-cta mt-6 inline-flex items-center justify-center w-full min-h-[3rem] rounded-full text-sm font-semibold"
+        >
+          {tier.ctaLabel}<span class="sr-only"> ({tier.name}, yeni sekmede açılır)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  {showFaq && (
+    <div class="pricing-faq mt-12 max-w-3xl" id="fiyat-sss">
+      <FaqHeading class="display text-xl text-ink">Fiyatlarla ilgili sorular</FaqHeading>
+      <div class="faq mt-4">
+        {offer.faq.map((item) => (
+          <details>
+            <summary><span>{item.q}</span></summary>
+            <div class="faq-answer"><p>{item.a}</p></div>
+          </details>
+        ))}
+      </div>
     </div>
-  </div>
-</section>
+  )}
+
+  <p class="mt-8 text-sm text-inkMuted leading-relaxed max-w-3xl">
+    <strong class="text-ink">{offer.clubProgram.kicker}:</strong> {offer.clubProgram.text}{' '}
+    <a href="/destek/" class="text-teal underline underline-offset-2 hover:text-tealDark">Destek sayfasından başvurabilirsin</a>.
+  </p>
+</div>
 
 <style>
   /* The chosen card steps forward: it grows, lifts and takes the teal frame and the filled
@@ -66,9 +83,7 @@ import offer from '../../data/offer.json';
       0 10px 24px -14px rgba(36, 41, 44, 0.2);
   }
 
-  .tier-badge { color: #596166; }
   .tier-price { color: #24292c; }
-  .tier[data-selected] .tier-badge,
   .tier[data-selected] .tier-price { color: #0e7469; }
 
   .tier-cta {
@@ -97,7 +112,7 @@ import offer from '../../data/offer.json';
         border-color 0.25s ease;
       animation: tier-in 0.6s var(--ease) calc(var(--n) * 80ms) backwards;
     }
-    .tier-badge, .tier-price { transition: color 0.25s ease; }
+    .tier-price { transition: color 0.25s ease; }
     .tier-cta { transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease; }
     .tier[data-selected] .tier-check path {
       stroke-dasharray: 1;

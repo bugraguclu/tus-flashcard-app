@@ -1,24 +1,32 @@
 ---
 import catalog from '../../data/generated/catalog.json';
-import ref from '../../data/generated/references-summary.json';
 import { num } from '../../lib/format';
 
+const t = catalog.totals;
+const ankiFsrs = 'https://docs.ankiweb.net/deck-options.html#fsrs';
+const benchmark = 'https://github.com/open-spaced-repetition/srs-benchmark';
+const external = (href: string, label: string) =>
+  `<a href="${href}" target="_blank" rel="noopener noreferrer" class="why-inline">${label}<span class="sr-only"> (yeni sekmede açılır)</span></a>`;
+
+// Every claim here has a source in the repository or a linked public page:
+// card totals from catalog.json; the update rhythm from offer.json; the FSRS sentence from the
+// Anki manual's FSRS section; the 9,999 collections from the srs-benchmark README (29 Nov 2026).
 const reasons = [
   {
-    title: 'Kartın neye yaradığını görürsün',
-    text: `${num(catalog.totals.cards)} kartı son 6 TUS’un ${num(ref.overall.soru)} sorusuyla tek tek karşılaştırdık. Hangi kart hangi soruya yaradı, açıkça yazıyor.`,
-    href: '/referanslar/',
-    link: 'Referansları incele',
+    title: 'Hazır kartlar, her dönem güncel',
+    html: `${num(t.cards)} kart, ${t.courses} ders ve ${t.topicSubdecks} konu alt destesi. Kartları her TUS döneminden sonra güncelliyoruz. Çalışma planı, puan hesabı ve TUS rehberi de aynı yerde.`,
+    href: '#demo-bolumu',
+    link: 'Kartları dene',
   },
   {
-    title: 'Ne zaman tekrar edeceğini düşünmezsin',
-    text: 'FSRS-6 cevaplarına bakar ve her kartı unutmaya yaklaştığın gün önüne getirir.',
+    title: 'FSRS ile aralıklı tekrarın gücü',
+    html: `FSRS, kartı tam unutmadan önce önüne getirir. ${external(ankiFsrs, 'Anki kılavuzuna göre')} eski SM-2 algoritmasına kıyasla aynı sürede daha fazla bilgiyi hatırlamana yardım edebilir. Algoritma ${external(benchmark, '9.999 Anki koleksiyonunun')} tekrar geçmişiyle açıkça sınanıyor.`,
     href: '/ozellikler/#fsrs',
     link: 'FSRS-6 nasıl çalışır',
   },
   {
-    title: 'Çalışman tek yerde',
-    text: 'Kronometre, çalışma takvimi ve kendi Anki destelerin aynı uygulamada. İnternet yokken de açılır.',
+    title: 'İstediğin yerde, istediğin cihazda',
+    html: 'Kronometre, çalışma takvimi ve kendi Anki destelerin aynı uygulamada. Tarayıcıda açılır, internet yokken de çalışır. Web ile telefon arasında eşitleme yakında.',
     href: '/ozellikler/#kronometre',
     link: 'Araçları gör',
   },
@@ -28,18 +36,16 @@ const reasons = [
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
       <div>
-        <h2 id="why-heading" class="display text-section tracking-tightest text-ink">Neden TusAnkiM?</h2>
+        <h2 id="why-heading" class="display text-section tracking-tightest text-ink">Neden TusAnkim?</h2>
       </div>
       <a href="/ozellikler/" class="shrink-0 inline-flex items-center min-h-[2.75rem] text-sm font-semibold text-teal underline underline-offset-4 hover:text-tealDark">Tüm özellikler →</a>
     </div>
     <ul role="list" class="mt-8 grid md:grid-cols-3 gap-x-10 gap-y-8">
       {reasons.map((reason) => (
-        <li>
-          <a href={reason.href} class="why-card">
-            <h3 class="display text-lg text-ink">{reason.title}</h3>
-            <p class="text-inkMuted mt-2 leading-relaxed">{reason.text}</p>
-            <span class="why-link">{reason.link} →</span>
-          </a>
+        <li class="why-card">
+          <h3 class="display text-lg text-ink">{reason.title}</h3>
+          <p class="text-inkMuted mt-2 leading-relaxed" set:html={reason.html}></p>
+          <a href={reason.href} class="why-link">{reason.link} →</a>
         </li>
       ))}
     </ul>
@@ -55,9 +61,15 @@ const reasons = [
     border-top: 1px solid #dde1e4;
   }
   .why-card p { flex: 1; }
+  .why-card :global(.why-inline) {
+    color: #0e7469;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
   .why-link {
     display: inline-flex;
     align-items: center;
+    align-self: flex-start;
     min-block-size: 2.75rem;
     margin-block-start: 0.5rem;
     color: #0e7469;
@@ -65,7 +77,7 @@ const reasons = [
     font-weight: 700;
   }
   @media (hover: hover) and (pointer: fine) {
-    .why-card:hover .why-link { text-decoration: underline; text-underline-offset: 0.25em; }
+    .why-link:hover { text-decoration: underline; text-underline-offset: 0.25em; }
   }
-  .why-card:focus-visible { outline: 2px solid #0e7469; outline-offset: 2px; }
+  .why-link:focus-visible { outline: 2px solid #0e7469; outline-offset: 2px; }
 </style>

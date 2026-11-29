@@ -5,7 +5,7 @@ export const REHBER_PART_1: RehberArticle[] = [
     slug: 'tusta-kac-kart-calisilmali',
     order: 1,
     published: '2026-11-21',
-    updated: '2026-11-26',
+    updated: '2026-11-29',
     category: 'FSRS-6 ve Uygulama',
     tone: 'Markalı',
     questionH1: 'TUS’ta kaç kart çalışılmalı? 9.575 mi, 30.000 mi?',
@@ -62,7 +62,7 @@ export const REHBER_PART_1: RehberArticle[] = [
     ],
     relatedLinks: [
       { label: 'FSRS-6 nedir?', href: '/rehber/tus-icin-fsrs-6-nedir/' },
-      { label: 'Son 6 TUS: 11 branşın referansları', href: '/referanslar/' },
+      { label: 'Son 6 TUS: 11 branşın referansları', href: '/tus-cikmis-sorular-ve-analiz/' },
       { label: 'TUS kartları kılavuzu', href: '/yardim/tus-kartlari/' },
       { label: '2027 TUS çalışma planı', href: '/rehber/2027-tus-tarihleri-ve-calisma-plani/' },
     ],
