@@ -161,7 +161,7 @@ export function initLiveCardDemos() {
         find<HTMLButtonElement>('[data-demo-scope]').disabled = false;
         render(); showPage(page); status.hidden = true;
       } catch {
-        status.textContent = 'Kartlar yüklenemedi. Yeniden deneyebilir veya referans kayıtlarını inceleyebilirsin.'; retry.hidden = false;
+        status.textContent = 'Kartlar yüklenemedi. Yeniden deneyebilir veya çıkmış soru analizine bakabilirsin.'; retry.hidden = false;
       }
     }
     retry.addEventListener('click', loadCards); void loadCards();

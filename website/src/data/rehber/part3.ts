@@ -73,15 +73,15 @@ export const REHBER_PART_3: RehberArticle[] = [
     slug: 'tusankim-ucretsiz-mi-nasil-kullanilir',
     order: 7,
     published: '2026-11-21',
-    updated: '2026-11-26',
+    updated: '2026-11-29',
     category: 'FSRS-6 ve Uygulama',
     tone: 'Markalı',
     questionH1: 'TusAnkiM ücretsiz mi, iPhone’da ve web’de nasıl kullanılır?',
     seoTitle: 'TusAnkiM ücretsiz mi? Fiyatlar ve kullanım | TusAnkiM',
     seoDescription:
-      'TusAnkiM ücretsiz mi? Betada evet; ücretli seçenekler ve reklamlar henüz devrede değil. Plan: ücretsiz (ara ara reklam), ₺2.000 tüm kartlar, ₺50 reklamsız.',
+      'TusAnkiM ücretsiz mi? Ücretsiz plan 0 TL (günde 100 kart reklamsız), Gold aylık 100 TL, 9.575 kartlık Çalışma Kartları tek seferlik 2.000 TL.',
     directAnswer:
-      'Evet, TusAnkiM’i ücretsiz kullanabilirsin. Güncel beta sürümünde ücretli seçenekler ve reklamlar henüz devrede değil; TUS paketi ücretsiz açılır. Planlanan üç seçenek var: ücretsiz kullanım (ara ara reklam çıkacak, sıklığı sonradan ayarlanacak), 9.575 kartın tamamı için ₺2.000 ve reklamları kaldırmak için ₺50. Üçünde de seçili demo sorularını çözebilirsin.',
+      'Evet, TusAnkim’i ücretsiz kullanabilirsin. Ücretsiz plan 0 TL: günde 100 kart reklamsız çalışırsın, limiti aşınca reklam girer. Gold aylık 100 TL; reklamı ve kart limitini kaldırır. Çalışma Kartları tek seferlik 2.000 TL; Gold’daki her şeye ek olarak 9.575 hazır karta ömür boyu erişim ve destekte öncelik verir. Seçili demo soruları üç planda da açık.',
     whyMisconceived: [
       'Adaylar çoğu zaman hazır kart paketi ücretliyse uygulamanın tamamının ücretli olduğunu düşünür. Kendi hazırladığı ya da Anki’den aktardığı desteleri çalışmak için de aylık abonelik gerektiğini sanar.',
       'İkinci karışıklık platformlarla ilgilidir. iPhone uygulaması ile web sürümünün bambaşka özellikleri olduğu, internet kesilince de çalışma verilerine ulaşılamayacağı sanılır.',
@@ -89,29 +89,31 @@ export const REHBER_PART_3: RehberArticle[] = [
     ],
     truthParagraphs: [
       'TusAnkiM’de verilerin cihazında kalır. Kartların, tekrar geçmişin, Kronometre oturumların ve otomatik yedeklerin yalnızca kendi cihazında saklanır. Tanıtım sitesinde çerez, reklam ağı veya üçüncü taraf izleme pikseli yoktur. iPhone uygulaması geliştiriliyor. Yayımlandığında dosyaların cihaz kilitliyken [Apple Complete File Protection (NSFileProtectionComplete)](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.default-data-protection) ile korunacak; uygulama buna göre yapılandırıldı. Bugün uygulama web tarayıcısında çalışır: Mac, Windows, iPad ve iPhone Safari dahil mobil tarayıcılarda tusankim.vercel.app/uygulama adresinden açarsın. Kurmadan önce sitedeki 11 canlı deneme kartıyla kart düzenine bakabilirsin. Otomatik bulut eşitleme, Android uygulaması ve TUS Tercih Simülasyonu geliştirme aşamasında (Yakında).',
-      'Güncel beta sürümünde ücretli seçenekler ve reklamlar henüz devrede değil; TUS paketi ücretsiz açılır. Planlanan fiyatlandırmada üç seçenek var. **Ücretsiz Erişim (₺0):** Seçili demo sorularını çözersin, sınırsız sayıda kendi desteni ve notunu oluşturursun. Kişisel destelerini [Anki açık paket biçimleri](https://docs.ankiweb.net/exporting.html#collection-colpkg) (.apkg / .colpkg) ve CSV/TSV dosyalarıyla kayıpsız içe ve dışa aktarırsın. FSRS-6 parametre optimizasyonu, Kronometre, Çalışma Takvimi, Çalışma Planlama, Fotoğraf Düzenleyici, Görsel Gizleme ve otomatik yerel yedekleme de açıktır. Ücretli seçenekler devreye girdiğinde ücretsiz kullanıcılara ara ara reklam çıkacak; sıklığı yayın ayarlarına göre sonradan belirlenecek. **Tüm Kartlara Erişim (₺2.000):** 9.575 kartlık BKA TUS koleksiyonunun tamamını ve seçili demo sorularını açar. Koleksiyonda 7.721 not, 106 konu alt destesi ve 12 ders var: 3.957 Temel, 4.812 Klinik, 806 Deneme ve Soru kartı (FHE = Fizyoloji-Histoloji-Embriyoloji). **Reklamları Kaldırma (₺50):** Uygulama içi reklamları kaldırır; seçili demo sorularıyla kesintisiz çalışırsın.',
-      'TusAnkiM bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir. Açık paket biçimlerini kullandığı için kişisel destelerini istediğin zaman dışa aktarırsın. Başlarken üç yolun var: seçili demo sorularını çözmek, kendi .apkg veya .colpkg desteni eklemek ya da 9.575 kartlık BKA TUS arşivine geçmek. Ekranların hepsi 21 Türkçe Yardım Rehberinde adım adım anlatılır. Tıp fakültesi öğrenci toplulukları, çalışma grupları ve dönem temsilcileri iş birliği için destek@tusankim.com adresine yazabilir; ücretsiz erişim gibi koşulları birlikte netleştiririz. Teknik sorunları ve kart düzeltme önerilerini de aynı adrese, kart kimliğiyle bildir.',
+      'Üç plan var. **Ücretsiz (0 TL):** Günde 100 kart reklamsız çalışırsın; limiti aşınca çalışmaya devam edersin, araya reklam girer. FSRS-6, Kronometre ve seçili demo soruları açıktır; kendi destelerini ve notlarını oluşturur, [Anki açık paket biçimleri](https://docs.ankiweb.net/exporting.html#collection-colpkg) (.apkg / .colpkg) ve CSV/TSV dosyalarıyla içe ve dışa aktarırsın. **Gold (aylık 100 TL):** Reklam yok, kart limiti yok; internetsiz çalışma ve cihazında otomatik yedek de var. Web ile senkronizasyon yakında; şu an açık değil. **Çalışma Kartları (tek seferlik 2.000 TL):** Gold’daki her şeye ek olarak 9.575 kartlık BKA TUS koleksiyonuna ömür boyu erişim ve destek taleplerinde öncelik verir. Koleksiyonda 7.721 not, 106 konu alt destesi ve 12 ders var: 3.957 Temel, 4.812 Klinik, 806 Deneme ve Soru kartı (FHE = Fizyoloji-Histoloji-Embriyoloji). Güncel fiyatlar için [Fiyatlar](/fiyatlar/) sayfasına bak.',
+      'TusAnkiM bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir. Açık paket biçimlerini kullandığı için kişisel destelerini istediğin zaman dışa aktarırsın. Başlarken üç yolun var: seçili demo sorularını çözmek, kendi .apkg veya .colpkg desteni eklemek ya da 9.575 kartlık BKA TUS arşivi için Çalışma Kartları’nı seçmek. Ekranların hepsi 21 Türkçe Yardım Rehberinde adım adım anlatılır. Tıp fakültesi öğrenci toplulukları, çalışma grupları ve dönem temsilcileri iş birliği için destek@tusankim.com adresine yazabilir; ücretsiz erişim gibi koşulları birlikte netleştiririz. Teknik sorunları ve kart düzeltme önerilerini de aynı adrese, kart kimliğiyle bildir.',
     ],
     table: {
-      caption: 'TusAnkiM’de planlanan üç seçenek, demo erişimi ve platform durumu (güncel beta: ücretli seçenekler ve reklamlar henüz devrede değil)',
-      headers: ['Özellik', 'Ücretsiz Erişim (₺0)', 'Reklamları Kaldırma (₺50)', 'Tüm Kartlara Erişim (₺2.000)'],
+      caption: 'TusAnkim’in üç planı: fiyat, reklam, kart erişimi ve platform durumu',
+      headers: ['Özellik', 'Ücretsiz (0 TL)', 'Gold (aylık 100 TL)', 'Çalışma Kartları (2.000 TL, tek seferlik)'],
       rows: [
+        ['Reklam ve kart limiti', 'Günde 100 kart reklamsız; limiti aşınca reklam', 'Reklam yok, kart limiti yok', 'Reklam yok, kart limiti yok'],
         ['Seçili demo soruları', 'Açık', 'Açık', 'Açık'],
-        ['Reklam durumu', 'Ara ara reklam çıkacak (sıklığı sonra ayarlanacak)', 'Reklamsız', 'Tüm kart arşivine erişim'],
-        ['BKA TUS 9.575 kart paketi', 'Seçili demo sorularıyla incelersin', 'Seçili demo sorularıyla incelersin', '9.575 kart · 12 ders · 106 alt deste'],
+        ['BKA TUS 9.575 kart paketi', 'Dahil değil; seçili demo sorularıyla incelersin', 'Dahil değil; seçili demo sorularıyla incelersin', '9.575 kart · 12 ders · 106 alt deste, ömür boyu erişim'],
         ['Kişisel .apkg / .colpkg', 'Kayıpsız içe ve dışa aktarma', 'Kayıpsız içe ve dışa aktarma', 'Kayıpsız içe ve dışa aktarma'],
-        ['FSRS-6, Kronometre, Takvim', 'Hepsi açık (cihazında, çevrimdışı)', 'Hepsi açık (cihazında, çevrimdışı)', 'Hepsi açık (cihazında, çevrimdışı)'],
-        ['Platform durumu', 'Web açık · iPhone geliştiriliyor · Bulut / Android yakında', 'Web açık · iPhone geliştiriliyor', 'Web açık · iPhone geliştiriliyor'],
+        ['FSRS-6 ve Kronometre', 'Açık', 'Açık', 'Açık'],
+        ['İnternetsiz çalışma ve otomatik yedek', '—', 'Var', 'Var'],
+        ['Destek taleplerinde öncelik', '—', '—', 'Var'],
+        ['Platform durumu', 'Web açık · iPhone geliştiriliyor', 'Web açık · iPhone geliştiriliyor · Web senkronu yakında', 'Web açık · iPhone geliştiriliyor · Web senkronu yakında'],
       ],
     },
     actionSteps: [
       'Web uygulamasını (tusankim.vercel.app/uygulama) tarayıcında aç; iPhone’da Safari’yi kullan. Seçili demo sorularını hemen çözmeye başla.',
       'Elinde hazır .apkg veya .colpkg desten varsa İçe Aktar ekranından ekle ve FSRS-6 ile tekrara başla.',
-      'Güncel betada TUS paketini ücretsiz aç. Ücretli seçenekler devreye girdiğinde 9.575 kartlık BKA TUS arşivi için Tüm Kartlara Erişim’i (₺2.000), reklamsız çalışmak için Reklamları Kaldırma’yı (₺50) seçebileceksin.',
+      'Reklamsız ve limitsiz çalışmak istersen Gold’u (aylık 100 TL), 9.575 kartlık BKA TUS arşivi için Çalışma Kartları’nı (tek seferlik 2.000 TL) seç. Güncel planlar [Fiyatlar](/fiyatlar/) sayfasında.',
       'Tıp fakültesi kulübündeysen veya dönem temsilcisiysen iş birliği için destek@tusankim.com adresine kısa bir e-posta yaz.',
     ],
     boundaryNote:
-      'TusAnkiM bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir. Güncel beta sürümünde ücretli seçenekler ve reklamlar henüz devrede değil; TUS paketi ücretsiz açılır. Reklamlar devreye girdiğinde sıklıkları uygulama ayarlarıyla düzenlenecek. Tanıtım sitesinde takip çerezi veya analitik betiği çalışmaz.',
+      'TusAnkim bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir. Web ile senkronizasyon henüz açık değil; Gold ile gelecek. Tanıtım sitesinde takip çerezi veya analitik betiği çalışmaz.',
     sources: [
       {
         label: 'Anki Manual — Açık Paket Biçimleri (.apkg / .colpkg)',

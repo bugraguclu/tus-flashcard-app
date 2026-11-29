@@ -52,18 +52,6 @@ export const PAGES: PageEntry[] = [
     ],
   },
   {
-    // Retired page id. /referanslar/ now 301s to /tus-cikmis-sorular-ve-analiz/ (vercel.json);
-    // SiteSearch and /yardim/ (owned elsewhere) still ask for this id, so it resolves to the
-    // replacement page and stays out of the menu, sitemap and search index. Drop it once they do.
-    id: 'referanslar',
-    path: '/tus-cikmis-sorular-ve-analiz',
-    title: 'TUS Çıkmış Sorular ve Analiz',
-    navLabel: 'Çıkmış Sorular',
-    published: false,
-    sitemap: false,
-    sources: ['website/src/pages/tus-cikmis-sorular-ve-analiz.astro'],
-  },
-  {
     id: 'puan',
     path: '/puan-hesapla',
     title: 'TUS Puan Hesaplayıcı',

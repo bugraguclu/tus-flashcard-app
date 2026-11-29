@@ -1,7 +1,7 @@
 {
   "page": {
     "metaTitle": "TUS Kartları ve Ücretsiz Deneme | TusAnkiM SSS",
-    "metaDescription": "9.575 TUS kartını ücretsiz dene. Kartlar ne kadar iyi, hangi sorulara karşılık geliyor, günde kaç kart çalışmalı, fiyat ne olacak? Kısa ve açık yanıtlar.",
+    "metaDescription": "TusAnkiM’i ücretsiz dene. Planlar ve fiyatlar, kartlar ne kadar iyi, hangi sorulara karşılık geliyor, günde kaç kart çalışmalı? Kısa ve açık yanıtlar.",
     "kicker": "Ürün ve erişim",
     "title": "Sıkça sorulan sorular",
     "lead": "Kartlar, aralıklı tekrar, fiyat ve cihazlar hakkında en çok sorulanlar. Her yanıt birkaç cümle.",
@@ -38,7 +38,7 @@
     {
       "cat": "genel",
       "q": "Kartların kalitesini satın almadan nasıl görebilirim?",
-      "a": "[Ana sayfadaki gerçek kartları](/#demo-heading) aç, cevaba bak, altındaki referans kaydına tıkla. Demodaki 11 kart, 2026/2 TUS’tan önceki sürümden alındı. Sonra [referans kayıtlarında](/referanslar/) her kartın sınavda sorulan hangi bilgiye karşılık geldiğini tek tek görebilirsin. Bu kayıtlar yapay zekâ destekli bir ön değerlendirme; bağımsız hekim editör onayı henüz tamamlanmadı."
+      "a": "[Ana sayfadaki gerçek kartları](/#demo-heading) aç, cevaba bak, altındaki bağlantıdan çıkmış soru analizine geç. Demodaki 11 kart, 2026/2 TUS’tan önceki sürümden alındı. [Çıkmış soru analizinde](/tus-cikmis-sorular-ve-analiz/) kartların hangi branşta kaç soruya karşılık geldiğini görebilirsin. Bu kayıtlar yapay zekâ destekli bir ön değerlendirme; bağımsız hekim editör onayı henüz tamamlanmadı."
     },
     {
       "cat": "genel",
@@ -53,12 +53,12 @@
     {
       "cat": "referanslar",
       "q": "Kartlar son TUS sınavlarında kaç soruya karşılık geliyor?",
-      "a": "Son 6 TUS’ta (2024/1–2026/2) sorulan **1.195 sorunun 521’inde kartlar çözüme yardım ediyor**: 333’ünde doğrudan, 188’inde dolaylı. Ayrıca 1.108 sorunun konusu destede geçiyor; ama konunun geçmesi sorunun çözüldüğü anlamına gelmiyor, o yüzden ayrı sayıyoruz. Nasıl saydığımızı ve soru soru açıklamaları [Referanslar](/referanslar/) sayfasında görebilirsin. Sonuçlar yapay zekâ destekli bir ön değerlendirme; bağımsız hekim editör onayı henüz tamamlanmadı."
+      "a": "Son 6 TUS’ta (2024/1–2026/2) sorulan **1.195 sorunun 521’inde kartlar çözüme yardım ediyor**: 333’ünde doğrudan, 188’inde dolaylı. Ayrıca 1.108 sorunun konusu destede geçiyor; ama konunun geçmesi sorunun çözüldüğü anlamına gelmiyor, o yüzden ayrı sayıyoruz. Nasıl saydığımızı ve branş branş dağılımı [Çıkmış soru analizi](/tus-cikmis-sorular-ve-analiz/) sayfasında görebilirsin. Sonuçlar yapay zekâ destekli bir ön değerlendirme; bağımsız hekim editör onayı henüz tamamlanmadı."
     },
     {
       "cat": "referanslar",
       "q": "2026/2 TUS’ta sınavdan önce kartlarda ne vardı?",
-      "a": "**200 sorunun 76’sını** çözdüren bilgi, 21 Ağustos 2026 tarihli sınav öncesi sürümde zaten vardı. Bugünkü sürümde bu sayı 82. Sınavdan sonra güncellediğimiz 6 kaydı ayrıca işaretliyoruz, böylece “sonradan eklenmiş” olanı kendin ayırabilirsin. İkisini [Referanslar](/referanslar/) sayfasında karşılaştırabilirsin; değerlendirme bağımsız hekim editör onayından henüz geçmedi."
+      "a": "**200 sorunun 76’sını** çözdüren bilgi, 21 Ağustos 2026 tarihli sınav öncesi sürümde zaten vardı. Bugünkü sürümde bu sayı 82. Sınavdan sonra güncellediğimiz 6 kaydı ayrıca işaretliyoruz, böylece “sonradan eklenmiş” olanı kendin ayırabilirsin. İkisini [Çıkmış soru analizi](/tus-cikmis-sorular-ve-analiz/) sayfasında karşılaştırabilirsin; değerlendirme bağımsız hekim editör onayından henüz geçmedi."
     },
     {
       "cat": "referanslar",
@@ -88,12 +88,12 @@
     {
       "cat": "fiyat",
       "q": "Ücretsiz nasıl denerim?",
-      "a": "Beta sürümünde **9.575 kartlık TUS paketini ücretsiz açabilirsin**; ödeme ya da kart bilgisi istemiyoruz. Kendi kartlarını yazabilir, kendi Anki destelerini getirebilir, çalışma araçlarını deneyebilirsin. İlk adımlar [Hızlı başlangıç rehberinde](/yardim/hizli-baslangic/)."
+      "a": "Ücretsiz planla başlarsın; ödeme ya da kart bilgisi istemiyoruz. Günde 100 karta kadar reklamsız çalışırsın, limiti aşınca çalışmaya devam edersin ama araya reklam girer. Kendi kartlarını yazabilir, kendi Anki destelerini (.apkg / .colpkg) getirebilir, FSRS-6’yı ve Kronometre’yi kullanabilir, seçili demo sorularını çözebilirsin. 9.575 hazır kart Çalışma Kartları planında. İlk adımlar [Hızlı başlangıç rehberinde](/yardim/hizli-baslangic/)."
     },
     {
       "cat": "fiyat",
-      "q": "Fiyat ne olacak? ₺0, ₺2.000 ve ₺50 seçenekleri ne anlama geliyor?",
-      "a": "Beta sürümünde ücretli seçenekler ve reklamlar henüz devrede değil; **TUS paketi ücretsiz açılıyor.** İleride üç seçenek olacak. (1) **Ücretsiz kullanım (₺0):** ara ara reklam çıkacak; ne sıklıkta çıkacağını sonra belirleyeceğiz. (2) **9.575 BKA TUS kartının tamamı ₺2.000.** (3) **Reklamları kaldırma ₺50.** Seçili demo soruları üç seçenekte de açık olacak."
+      "q": "Hangi planlar var, ne kadar?",
+      "a": "Üç plan var. **Ücretsiz (0 TL):** günde 100 kart reklamsız, limiti aşınca reklam; FSRS-6, Kronometre, seçili demo soruları ve .apkg / .colpkg aktarımı açık. **Gold (aylık 100 TL):** reklam yok, kart limiti yok; internetsiz çalışma ve otomatik yedek var, web ile senkronizasyon yakında. **Çalışma Kartları (tek seferlik 2.000 TL):** Gold’daki her şeye ek olarak 9.575 karta ömür boyu erişim ve destek taleplerinde öncelik. Ayrıntılar [Fiyatlar](/fiyatlar/) sayfasında."
     },
     {
       "cat": "platform",
@@ -108,7 +108,7 @@
     {
       "cat": "referanslar",
       "q": "Kartları kim hazırlıyor, nasıl hazırlıyor?",
-      "a": "Projeyi neden kurduğumuzu ve kartlara nasıl baktığımızı [Hakkımızda](/hakkimizda/) sayfasında anlatıyoruz. Bize inanmak zorunda değilsin: gerçek demo kartlarına ve açıklamalı referans kayıtlarına kendin bak. Bağımsız hekim editör onayı henüz tamamlanmadı; bunu saklamıyoruz."
+      "a": "Projeyi neden kurduğumuzu ve kartlara nasıl baktığımızı [Hakkımızda](/hakkimizda/) sayfasında anlatıyoruz. Bize inanmak zorunda değilsin: gerçek demo kartlarına ve çıkmış soru analizine kendin bak. Bağımsız hekim editör onayı henüz tamamlanmadı; bunu saklamıyoruz."
     },
     {
       "cat": "fsrs",
@@ -133,7 +133,7 @@
     {
       "cat": "fiyat",
       "q": "Tek seferlik mi ödeyeceğim, aylık abonelik mi olacak?",
-      "a": "Şu anda hiç ödeme almıyoruz. İleride tüm kartlar (₺2.000) ve reklamları kaldırma (₺50) ayrı seçenekler olacak. Tek seferlik mi, süreli mi olacaklarını ve ödeme koşullarını ücretli erişim başlamadan önce duyuracağız. O zamana kadar betayı ücretsiz kullanabilirsin."
+      "a": "İkisi de var. Gold aylık 100 TL; istediğin zaman bırakırsın. Çalışma Kartları tek seferlik 2.000 TL; bir kez ödersin, 9.575 karta ömür boyu erişirsin ve Gold’daki her şey buna dahil. Ücretsiz plan 0 TL; günde 100 kart reklamsız, limiti aşınca reklamlı devam eder."
     },
     {
       "cat": "fiyat",

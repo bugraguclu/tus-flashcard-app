@@ -335,8 +335,7 @@ function setupDemoSimulator(root: HTMLElement, payload: Payload): void {
       }
       if (measuredEl && refLinkEl) {
         measuredEl.textContent = card.olculenBilgi;
-        const qNum = card.qid.split('-')[1] || card.qid;
-        refLinkEl.href = `/referanslar/?sinav=${encodeURIComponent(card.sinav)}&ders=${encodeURIComponent(card.ders)}&q=${encodeURIComponent(qNum)}`;
+        refLinkEl.href = '/tus-cikmis-sorular-ve-analiz/';
       }
 
       const activeIntervals = currentBucket === 'learning' ? LEARNING_INTERVALS : card.intervals;

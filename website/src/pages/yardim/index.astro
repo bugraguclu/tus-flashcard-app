@@ -10,7 +10,7 @@ import { newest, pageSources } from '../../lib/lastmod';
 
 const articles = getHelpArticles();
 const categories = [...new Set(articles.map((a) => a.category))];
-const entries = [...websiteGuideEntries(articles), ...websitePageEntries(['calisma-rehberi', 'calisma-plani', 'puan', 'referanslar', 'sss', 'destek'])];
+const entries = [...websiteGuideEntries(articles), ...websitePageEntries(['calisma-rehberi', 'calisma-plani', 'puan', 'cikmis-sorular', 'sss', 'destek'])];
 
 const origin = new URL(Astro.site!).origin;
 const crumbs = breadcrumbList(origin, [
