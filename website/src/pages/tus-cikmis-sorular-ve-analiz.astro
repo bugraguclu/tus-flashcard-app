@@ -127,12 +127,6 @@ const pre = refSummary.preExam2026_2;
             11 resmî ÖSYM TUS branşı üzerinden veriyoruz. Katalogdaki FHE; Fizyoloji, Histoloji ve Embriyoloji demektir.
           </p>
         </div>
-        <a
-          href="/referanslar/"
-          class="inline-flex items-center min-h-[2.75rem] text-sm font-semibold text-teal underline underline-offset-4 hover:text-tealDark shrink-0"
-        >
-          1.195 soruyu tek tek ara →
-        </a>
       </div>
 
       <div
@@ -161,12 +155,8 @@ const pre = refSummary.preExam2026_2;
             {branches.map((b) => {
               const avgPerExam = b.summary.soru / 6;
               return (
-                <tr>
-                  <th scope="row" class="py-3 px-4 font-semibold text-ink">
-                    <a href={`/referanslar/${b.slug}/`} class="text-ink hover:text-teal underline decoration-line underline-offset-2">
-                      {b.name}
-                    </a>
-                  </th>
+                <tr id={`brans-${b.slug}`} class="scroll-mt-24">
+                  <th scope="row" class="py-3 px-4 font-semibold text-ink">{b.name}</th>
                   <td class="py-3 px-4 text-xs text-inkMuted">{b.group}</td>
                   <td class="py-3 px-4 font-semibold text-ink">{b.summary.soru}</td>
                   <td class="py-3 px-4 text-inkMuted">~{fmtDec1(avgPerExam)}</td>

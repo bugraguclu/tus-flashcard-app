@@ -74,3 +74,27 @@ export const faqPage = (
     },
   })),
 });
+
+type OfferTier = { id: string; name: string; summary: string; priceValue: number; billing: string };
+
+/** schema.org Offers for the plans in src/data/offer.json; the monthly plan bills per month. */
+export const planOffers = (url: string, tiers: OfferTier[]) =>
+  tiers.map((tier) => ({
+    '@type': 'Offer',
+    name: tier.name,
+    description: tier.summary,
+    price: tier.priceValue,
+    priceCurrency: 'TRY',
+    url,
+    ...(tier.billing === 'monthly'
+      ? {
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: tier.priceValue,
+            priceCurrency: 'TRY',
+            billingDuration: 'P1M',
+            unitText: 'ay',
+          },
+        }
+      : {}),
+  }));

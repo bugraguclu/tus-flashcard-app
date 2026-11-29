@@ -1,6 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/referanslar{/}?", "destination": "/tus-cikmis-sorular-ve-analiz/", "permanent": true },
+    { "source": "/referanslar/:brans{/}?", "destination": "/tus-cikmis-sorular-ve-analiz/", "permanent": true },
+    { "source": "/kart-denemesi{/}?", "destination": "/#demo-bolumu", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

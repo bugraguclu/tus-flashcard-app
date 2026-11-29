@@ -3,8 +3,10 @@ import catalog from '../../data/generated/catalog.json';
 import { heroDevicesImage } from '../../data/appScreens';
 import { SITE } from '../../config';
 import { num } from '../../lib/format';
+import ref from '../../data/generated/references-summary.json';
 
 const cards = num(catalog.totals.cards);
+const topicCoverage = ref.overall.konuKapsamiOran.toLocaleString('tr-TR', { minimumFractionDigits: 1 });
 ---
 <section class="home-product-hero border-b border-line" aria-labelledby="hero-title">
   <div class="hero-layout max-w-content mx-auto px-5 sm:px-6 lg:px-6">
@@ -15,7 +17,7 @@ const cards = num(catalog.totals.cards);
         </h1>
         <p data-speakable class="mt-5 text-base sm:text-lg text-inkMuted leading-relaxed max-w-xl">
           Bugün hangi kartı tekrar edeceğini sen düşünme. TusAnkiM cevaplarına bakar,
-          <span lang="en" class="whitespace-nowrap">FSRS-6</span> ile hesaplar. Kartların son 6 TUS’taki karşılığını da soru soru gösteriyoruz.
+          <span lang="en" class="whitespace-nowrap">FSRS-6</span> ile hesaplar. Kartlar, son 6 TUS’ta çıkan konuların %{topicCoverage}’sini karşılıyor.
         </p>
 
         <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">

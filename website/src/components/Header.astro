@@ -196,6 +196,7 @@ const links = NAV_LINK_IDS.map(page);
   @media (max-height: 30em) { .site-header { position: relative; } }
 </style>
 <script>
+  import { dialogMotion } from '../lib/dialogMotion';
   // Desktop menu groups: a click opens one panel, Escape, a click elsewhere or
   // moving focus out of the group closes it.
   const groups = [...document.querySelectorAll<HTMLElement>('[data-nav-group]')];

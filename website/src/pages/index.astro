@@ -6,17 +6,18 @@ import HomeWhy from '../components/home/HomeWhy.astro';
 import HomeEvidence from '../components/home/HomeEvidence.astro';
 import HomePlan from '../components/home/HomePlan.astro';
 import HomeClose from '../components/home/HomeClose.astro';
+import HomeDemoNotice from '../components/home/HomeDemoNotice.astro';
+import offer from '../data/offer.json';
 import '../styles/home.css';
 
 import { appScreens } from '../data/appScreens';
 import catalog from '../data/generated/catalog.json';
-import { ACCESS, SITE, SHOW_PRICING_PROMO, PRICING_MODE } from '../config';
-import { breadcrumbList } from '../lib/schema';
+import { SITE } from '../config';
+import { breadcrumbList, planOffers } from '../lib/schema';
 import { dateModified, pageSources } from '../lib/lastmod';
 
 const origin = new URL(Astro.site!).origin;
 const homeCrumbs = breadcrumbList(origin, [{ name: 'Ana Sayfa', path: '/' }]);
-const beta = PRICING_MODE === 'free-beta';
 const cards = catalog.totals.cards.toLocaleString('tr-TR');
 
 const homeSchema = [
@@ -46,7 +47,7 @@ const homeSchema = [
       origin + '/ozellikler/',
       origin + '/tus-calisma-rehberi/',
       origin + '/calisma-plani/',
-      origin + '/referanslar/',
+      origin + '/tus-cikmis-sorular-ve-analiz/',
       origin + '/puan-hesapla/',
       origin + '/fiyatlar/',
       origin + '/yardim/',
@@ -79,11 +80,7 @@ const homeSchema = [
       'Kronometre, Çalışma Takvimi ve Çalışma Planlama',
       'Çevrimdışı çalışma, cihazda saklanan veriler ve otomatik yedekleme',
     ],
-    offers: {
-      '@type': 'Offer', name: 'Güncel ücretsiz beta', price: 0, priceCurrency: 'TRY',
-      url: SITE.webAppUrl,
-      description: [ACCESS.betaDescription, ...(SHOW_PRICING_PROMO && !beta ? [ACCESS.plannedLaunchDescription] : [])].join(' '),
-    },
+    offers: planOffers(SITE.webAppUrl, offer.tiers),
   },
 ];
 
@@ -103,11 +100,11 @@ const homeSchema = [
             Aşağıdakiler 11 dersten kart örnekleri. Bir deste seç, cevabı aklından geçir, sonra aç. Ne kadar kolay hatırladığını işaretle; uygulamada her gün yapacağın şey bu.
           </p>
         </div>
-        <a href="/kart-denemesi/" class="shrink-0 inline-flex items-center min-h-[2.75rem] text-sm font-semibold text-teal underline underline-offset-4 hover:text-tealDark">Tam ekranda dene →</a>
       </div>
       <div class="mt-8 min-w-0">
         <LiveCardDemo />
       </div>
+      <HomeDemoNotice />
     </div>
   </section>
   <HomeWhy />

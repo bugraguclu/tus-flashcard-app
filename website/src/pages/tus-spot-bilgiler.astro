@@ -92,8 +92,8 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
         <div class="border-t border-line pt-5 space-y-2">
           <h3 class="display text-base text-ink">Kurmadan önce ya da uygulamada dene</h3>
           <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-            Seçili demo soruları üç seçenekte de açık: ücretsiz kullanım (ara ara reklam), tüm kartlar (<strong>₺2.000</strong>) ve
-            reklamları kaldırma (<strong>₺50</strong>). Güncel beta sürümünde ücretli seçenekler ve reklamlar henüz devrede değil; TUS paketi ücretsiz açılır.
+            Seçili demo soruları üç planda da açık: Ücretsiz (0 TL, günde 100 kart reklamsız), Gold (aylık <strong>100 TL</strong>)
+            ve 9.575 kartlık Çalışma Kartları (tek seferlik <strong>2.000 TL</strong>). Ayrıntılar <a href="/fiyatlar/" class="text-link">Fiyatlar</a> sayfasında.
           </p>
         </div>
       </div>
@@ -145,7 +145,6 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
         {demoCards.map((card, idx) => {
           const activeCloze = card.activeCloze ?? 1;
           const qNum = card.qid.split('-')[1] || card.qid;
-          const refHref = `/referanslar/?sinav=${encodeURIComponent(card.sinav)}&ders=${encodeURIComponent(card.ders)}&q=${encodeURIComponent(qNum)}`;
           return (
             <article
               id={`spot-${idx + 1}`}
@@ -199,12 +198,6 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
                 >
                   Cevabı Göster
                 </button>
-                <a
-                  href={refHref}
-                  class="inline-flex items-center min-h-[2.75rem] text-xs font-semibold text-teal underline underline-offset-2 hover:text-tealDark"
-                >
-                  Referans kaydı →
-                </a>
               </div>
             </article>
           );

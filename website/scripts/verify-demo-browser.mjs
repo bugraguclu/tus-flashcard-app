@@ -44,7 +44,7 @@ try {
         page.on('pageerror', (error) => errors.push(error.message));
         const checks = [];
         for (const mode of ['home', 'tablet']) {
-          await page.goto(origin + (mode === 'home' ? '/' : '/kart-denemesi/'));
+          await page.goto(origin + (mode === 'home' ? '/' : '/tus-calisma-rehberi/'));
           const root = page.locator(mode === 'home' ? '[data-live-demo]' : '[data-demo-simulator]');
           const cards = mode === 'home' ? home : tablet.cards;
           if (mode === 'home') { await root.locator('[data-demo-study="tus-cards"]').click(); }

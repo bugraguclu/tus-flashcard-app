@@ -5,7 +5,7 @@ export const REHBER_PART_3: RehberArticle[] = [
     slug: 'tus-calisirken-dogru-bilinen-7-yanlis',
     order: 6,
     published: '2026-11-21',
-    updated: '2026-11-26',
+    updated: '2026-11-29',
     category: 'Çalışma Planı',
     tone: 'Markasız',
     questionH1: 'TUS çalışırken doğru bilinen 7 yanlış nedir?',
@@ -65,7 +65,7 @@ export const REHBER_PART_3: RehberArticle[] = [
     relatedLinks: [
       { label: 'TUS’ta kaç kart çalışılmalı?', href: '/rehber/tusta-kac-kart-calisilmali/' },
       { label: 'TUS puanı nasıl hesaplanır?', href: '/rehber/tus-puani-nasil-hesaplanir/' },
-      { label: '11 branşın referans analizi', href: '/referanslar/' },
+      { label: '11 branşın referans analizi', href: '/tus-cikmis-sorular-ve-analiz/' },
     ],
     keywords: 'tus doğru bilinen yanlışlar pasif tekrar mega deste son ay yığılma',
   },

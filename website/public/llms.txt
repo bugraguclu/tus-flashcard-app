@@ -1,23 +1,21 @@
 # TusAnkiM
 
-> TUS (Tıpta Uzmanlık Sınavı) hazırlığı için Türkçe aralıklı tekrar (FSRS-6) uygulaması, 9.575 kartlık BKA TUS koleksiyonu, kartların son 6 TUS’taki karşılığını soru soru gösteren açık referans verisi ve TUS çalışma rehberi. TusAnkiM bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir.
+> TUS (Tıpta Uzmanlık Sınavı) hazırlığı için Türkçe aralıklı tekrar (FSRS-6) uygulaması, 9.575 kartlık BKA TUS koleksiyonu (son 6 TUS’ta çıkan konuların %92,7’si kartlarda) ve TUS çalışma rehberi. TusAnkiM bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir.
 
 ## Temel Sayfalar
-- [Ana Sayfa](https://tusankim.com/): Ürün tanıtımı, 11 dersten canlı kart demosu, referans özeti ve çalışma araçları.
+- [Ana Sayfa](https://tusankim.com/): Ürün tanıtımı, 11 dersten canlı kart demosu, çıkmış sorulardaki konu kapsamı, planlar ve çalışma araçları.
 - [TUS Çalışma Rehberi (2027)](https://tusankim.com/tus-calisma-rehberi/): 4 aday profili için FSRS-6 temposu, 9.575 vs 27.341 mega deste kıyası, 2027 ÖSYM takvimi, 11 branş çalışma stratejisi, puan ağırlıkları, %5 kesinti kuralı ve TUS çalışırken en çok zorlanılan 7 alana somut çözümler.
 - [TUS Çalışma Planı ve Tempo Hesaplayıcı](https://tusankim.com/calisma-plani/): Sınav tarihine, derslere ve haftalık çalışma gününe göre interaktif FSRS-6 tempo simülatörü ve `.ics` takvim çıktısı.
 - [TUS Puan Hesaplayıcı](https://tusankim.com/puan-hesapla/): 100 Temel + 100 Klinik net hesabı, %70/%30 ve %50/%50 ağırlıklar, 45 barajı, %5 puan kesintisi (× 0,95) ve tersine hedef net planlayıcı.
-- [TUS Referansları](https://tusankim.com/referanslar/): Son 6 TUS (2024/1–2026/2, 1.195 soru) açık veri referans gezgini (`Doğrudan`, `Dolaylı` ve `Konu Kapsamı` ayrı); her branş için ayrı analiz sayfası (ör. [Anatomi](https://tusankim.com/referanslar/anatomi/)).
 - [TUS Çıkmış Sorular ve Analiz](https://tusankim.com/tus-cikmis-sorular-ve-analiz/): Son 6 TUS'taki 1.195 sorunun 11 branşa ve döneme göre dağılımı, çözüm desteği ve konu kapsamı.
 - [TUS Taban Puanları ve Kontenjan](https://tusankim.com/tus-taban-puanlari-ve-kontenjan/): ÖSYM 2025/1–2026/2 yerleştirme verileri; uzmanlık dallarına göre en düşük–en yüksek puan, doluluk ve kontenjan.
 - [TUS Spot Bilgiler](https://tusankim.com/tus-spot-bilgiler/): PDF spot listeleri yerine aktif hatırlama; 12 ders, 106 alt deste ve canlı demo kartları.
 - [TUS İçin AnkiMobile Alternatifi](https://tusankim.com/tus-icin-ankimobile-alternatifi/): iPhone ve web için .apkg/.colpkg uyumlu, FSRS-6'lı bağımsız alternatifin karşılaştırması.
 - [TUS Yazıları](https://tusankim.com/rehber/): 2027 takvimi, başvuru, sınav günü, 135 dk süre yönetimi, TUS tercihi, ek yerleştirme, %5 kesinti, yabancı dil şartı, ders bazlı soru dağılımı ve kart desteği, son 2 ay ve son hafta planı, puan hesabı ve FSRS-6 üzerine 20 yazı.
-- [Kartları Tablette Dene](https://tusankim.com/kart-denemesi/): 11 dersten 44 kartlık tarayıcı içi deste listesi ve çalışma ekranı demosu.
 - [Yardım Merkezi (21 Rehber)](https://tusankim.com/yardim/): Kurulum, FSRS-6, Deste Seçenekleri, Filtrelenmiş Deste, Kronometre, İstatistikler, Anki aktarım ve yedekleme kılavuzları.
-- [Sıkça Sorulan Sorular](https://tusankim.com/sss/): Kart kalitesi, referans yöntemi, ücretsiz beta, ileride gelecek üç fiyat seçeneği ve cihazlar hakkında kısa yanıtlar.
+- [Sıkça Sorulan Sorular](https://tusankim.com/sss/): Kart kalitesi, referans yöntemi, erişim ve cihazlar hakkında kısa yanıtlar.
 - [Özellikler](https://tusankim.com/ozellikler/): FSRS-6 tekrar takvimi, Kronometre, Çalışma Takvimi, kayıpsız Anki aktarımı ve puan hesaplayıcı.
-- [Fiyatlar ve Erişim](https://tusankim.com/fiyatlar/): Beta ücretsiz. İleride üç seçenek olacak (₺0 reklamlı, tüm kartlar ₺2.000, reklamsız ₺50); ücretli seçenekler henüz devrede değil.
+- [Fiyatlar ve Erişim](https://tusankim.com/fiyatlar/): Üç plan: Ücretsiz 0 TL (günde 100 kart reklamsız, limit aşılınca reklam), Gold aylık 100 TL (reklamsız, kart limiti yok; web senkronu yakında), Çalışma Kartları tek seferlik 2.000 TL (9.575 karta ömür boyu erişim, destekte öncelik).
 - [Hakkımızda](https://tusankim.com/hakkimizda/): TusAnkiM neden kuruldu, kartlar nasıl hazırlanıyor ve çıkmış sorularla nasıl karşılaştırılıyor.
 
 ## Tam Metin Özeti
