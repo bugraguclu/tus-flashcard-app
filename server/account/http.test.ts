@@ -162,10 +162,10 @@ describe('routing and responses', () => {
 describe('accounts over HTTP', () => {
     it('registers with 201, labels the session and reads it back with the bearer token', async () => {
         const { call, store } = await start();
-        const created = await call('POST', '/v1/register', { headers: { 'x-client': 'TusAnkiM iOS' }, body: registration() });
+        const created = await call('POST', '/v1/register', { headers: { 'x-client': 'TusAnkim iOS' }, body: registration() });
         expect(created.status).toBe(201);
         expect(created.body.user.email).toBe('ayse@example.com');
-        expect(store.findSession(hashToken(created.body.token))?.client).toBe('TusAnkiM iOS');
+        expect(store.findSession(hashToken(created.body.token))?.client).toBe('TusAnkim iOS');
 
         const long = await call('POST', '/v1/login', { headers: { 'x-client': 'x'.repeat(100) }, body: { email: 'ayse@example.com', password: PASSWORD } });
         expect(store.findSession(hashToken(long.body.token))?.client).toBe('x'.repeat(60));

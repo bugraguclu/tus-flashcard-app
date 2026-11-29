@@ -205,7 +205,7 @@ measured by the clock from the start of the block; switching to another deck sta
 ## Notifications
 <!-- In the app: Settings › Notifications group ? button (new, app/settings.tsx:1236) → the sheet's "Learn more" link → this section -->
 
-Every day at the time you choose, TusAnkiM sends a reminder if reviews are due:
+Every day at the time you choose, TusAnkim sends a reminder if reviews are due:
 **Time to study — 12 reviews are waiting.** Tapping it opens Decks.
 
 - **Notifications:** turns the reminder on or off (on by default).
@@ -222,7 +222,7 @@ Good to know:
 - Reminders are planned a few weeks ahead and recalculated every time you open or leave the app, so
   the number in the reminder reflects your latest study.
 - After a fresh install, your iPhone may deliver these reminders quietly, to Notification Center
-  only. For banners and sound, allow them in **iPhone Settings › Notifications › TusAnkiM**. Sound,
+  only. For banners and sound, allow them in **iPhone Settings › Notifications › TusAnkim**. Sound,
   vibration, lock-screen display and Focus modes are managed there too; the app has no separate
   vibration setting. The app icon never shows a count badge.
 - If you turn on **Notifications** while notification permission is off, the app points you to
@@ -351,7 +351,7 @@ The commands on this page run without waiting for **Save**.
   passwords in a support request.
 - The group's description shows the app's version number; mention it when you ask for support.
 
-TusAnkiM is an independent project; it works with Anki packages but is not affiliated with Anki or
+TusAnkim is an independent project; it works with Anki packages but is not affiliated with Anki or
 Ankitects.
 
 <a id="restore-defaults"></a>

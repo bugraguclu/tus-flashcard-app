@@ -1,5 +1,5 @@
 /*
- * TusAnkiM service worker.
+ * TusAnkim service worker.
  *
  * The iPhone app starts without a network because it is installed; this worker gives the
  * installed web app the same property. Pages are fetched network-first, so a new release is

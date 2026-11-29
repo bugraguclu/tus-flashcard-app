@@ -117,7 +117,7 @@ class ReplyReader {
     }
 }
 
-/** `TusAnkiM <no-reply@example.com>` or a bare address. */
+/** `TusAnkim <no-reply@example.com>` or a bare address. */
 export function parseAddress(value: string): { name: string; address: string } {
     const trimmed = value.trim();
     const named = /^(.*?)\s*<([^<>\s]+@[^<>\s]+)>$/.exec(trimmed);

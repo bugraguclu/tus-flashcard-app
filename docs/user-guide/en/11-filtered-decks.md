@@ -35,7 +35,7 @@ In the deck list, filtered decks appear in blue italics with a **⧉** mark. The
 subdecks, cannot have subdecks and cannot be dragged.
 
 > **Different from Anki:** Anki temporarily moves the cards it gathers into the filtered deck. In
-> TusAnkiM the cards stay in their own decks; the filtered deck only keeps a list of the cards it
+> TusAnkim the cards stay in their own decks; the filtered deck only keeps a list of the cards it
 > holds. Filtered decks are not exported; their cards are exported in their own decks.
 
 <a id="create-filtered-deck"></a>
@@ -202,7 +202,7 @@ you came from the study screen, the session starts right there. If no card match
 **No cards matched the criteria you provided.** appears and the window stays open.
 
 > **Different from Anki:** Custom Study has no "increase today's new card limit" option, because
-> new cards have no daily limit in TusAnkiM. See [Deck options](06-deck-options.md#daily-limits).
+> new cards have no daily limit in TusAnkim. See [Deck options](06-deck-options.md#daily-limits).
 
 <a id="custom-study-options"></a>
 ## Custom Study options

@@ -1,7 +1,7 @@
 ---
 id: welcome
-title: What is TusAnkiM?
-summary: What TusAnkiM is for, where your data is kept and how to use this guide.
+title: What is TusAnkim?
+summary: What TusAnkim is for, where your data is kept and how to use this guide.
 order: 1
 web_path: /en/help/what-is-tusankim
 app_help: help?article=welcome
@@ -11,9 +11,9 @@ app_screens:
 verified_against: local d6b3cf3 (2026-11-27; content audit, docs/claims/start-help-claims.md)
 ---
 
-# What is TusAnkiM?
+# What is TusAnkim?
 
-TusAnkiM is a flashcard app made for people preparing for TUS, the Turkish medical specialty exam.
+TusAnkim is a flashcard app made for people preparing for TUS, the Turkish medical specialty exam.
 Its spaced-repetition scheduler plans cards from your answers and settings; it does not measure
 the exact moment you will forget. You can
 write your own cards, import decks you made in Anki, or install the ready-made TUS card pack for
@@ -39,7 +39,7 @@ free.
 - **Exchange data with Anki:** You can import/export supported personal `.apkg` and `.colpkg`
   packages and text files; the ready-made TUS pack and its progress are not exported.
   See format and scope limits in [Import and export](14-import-export.md) and
-  [Using TusAnkiM with Anki](19-using-with-anki.md).
+  [Using TusAnkim with Anki](19-using-with-anki.md).
 
 <a id="your-data"></a>
 ## Where is your data kept?
@@ -76,11 +76,11 @@ configuration; personal cards are protected during installation. See [TUS card p
 <a id="important"></a>
 ## Good to know
 
-- **For education only.** TusAnkiM and the cards in it are for learning and exam preparation
+- **For education only.** TusAnkim and the cards in it are for learning and exam preparation
   only. They are not medical advice, diagnosis, treatment recommendations or clinical decision
   support. For clinical decisions, rely on current official sources and qualified healthcare
   professionals.
-- **An independent project.** TusAnkiM works with Anki packages but is not part of Anki. It is not
+- **An independent project.** TusAnkim works with Anki packages but is not part of Anki. It is not
   affiliated with or endorsed by Anki or Ankitects. Places where the app behaves differently from
   Anki are marked in this guide with **Different from Anki** notes.
 - **Language:** The app is available in Turkish and English. You change the language under
@@ -102,5 +102,5 @@ configuration; personal cards are protected during installation. See [TUS card p
 
 - [Key concepts](02-key-concepts.md)
 - [Quick start](03-quick-start.md)
-- [Using TusAnkiM with Anki](19-using-with-anki.md)
+- [Using TusAnkim with Anki](19-using-with-anki.md)
 - [Glossary](21-glossary.md)

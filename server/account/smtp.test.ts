@@ -82,7 +82,7 @@ describe('SMTP delivery', () => {
         const mail = codeMail({ purpose: 'reset', code: '482913', name: 'Ayşe Yılmaz', locale: 'tr' });
         await sendSmtp(
             { host: '127.0.0.1', port: relay.port, user: 'posta@tusankim.app', password: 'şifre-1', startTls: false, implicitTls: false, clientName: 'tusankim-test', timeoutMs: 5000 },
-            { from: 'TusAnkiM <posta@tusankim.app>', to: 'ayse@example.com', ...mail },
+            { from: 'TusAnkim <posta@tusankim.app>', to: 'ayse@example.com', ...mail },
         );
 
         expect(relay.commands[0]).toBe('EHLO tusankim-test');
@@ -94,7 +94,7 @@ describe('SMTP delivery', () => {
 
         const [message] = relay.messages;
         const subject = /^Subject: =\?UTF-8\?B\?([^?]+)\?=/m.exec(message)?.[1];
-        expect(Buffer.from(subject!, 'base64').toString('utf8')).toBe('482913 · TusAnkiM şifre yenileme kodunuz');
+        expect(Buffer.from(subject!, 'base64').toString('utf8')).toBe('482913 · TusAnkim şifre yenileme kodunuz');
         expect(message).toMatch(/^Message-ID: <[0-9a-f]+@tusankim\.app>$/m);
         expect(decodePart(message, 'text/plain')).toContain('482 913');
         expect(decodePart(message, 'text/plain')).toContain('Merhaba Ayşe Yılmaz,');
@@ -105,7 +105,7 @@ describe('SMTP delivery', () => {
         const mail = codeMail({ purpose: 'verify', code: '123456', name: '<b>Ali</b>', locale: 'en' });
         expect(mail.html).toContain('Hi &lt;b&gt;Ali&lt;/b&gt;,');
         expect(mail.html).not.toContain('<b>Ali</b>');
-        expect(mail.subject).toBe('123456 · your TusAnkiM verification code');
+        expect(mail.subject).toBe('123456 · your TusAnkim verification code');
     });
 
     it('reports a refused recipient with the relay’s reply code', async () => {

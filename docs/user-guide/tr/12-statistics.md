@@ -28,7 +28,7 @@ açar.
 > haritası, gerçek hatırlama (True Retention) tablosu, kart kolaylığı grafiği ve FSRS'ye özgü
 > kararlılık, zorluk ve hatırlanabilirlik grafikleri yoktur. Bir grafikten Kartlarım'a yalnızca
 > **Eklenenler** grafiğiyle geçebilirsiniz. **Bugün** kartı, **Çalışma serisi** ve **Desteler**
-> satırları ise TusAnkiM'e özgüdür. Hangi günlerde çalıştığınızı görmek için ısı haritası yerine
+> satırları ise TusAnkim'e özgüdür. Hangi günlerde çalıştığınızı görmek için ısı haritası yerine
 > [Çalışma Takvimi](13-stopwatch-and-calendar.md#study-calendar)'ni kullanın.
 
 <a id="scope-and-period"></a>

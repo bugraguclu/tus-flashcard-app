@@ -10,7 +10,7 @@ const config = {
     googleSignIn: false,
     appleSignIn: false,
     policyVersion: '2026-11-08',
-    operatorName: 'TusAnkiM',
+    operatorName: 'TusAnkim',
     contactEmail: 'destek@example.com',
     sync: true,
 };
@@ -25,7 +25,7 @@ function reply(status: number, body: unknown, headers: Record<string, string> = 
 }
 
 function client(fetchImpl: ReturnType<typeof vi.fn>, timeoutMs = 1000) {
-    return createAccountClient({ baseUrl: 'https://hesap.example.com', clientLabel: 'TusAnkiM test', fetch: fetchImpl as never, timeoutMs });
+    return createAccountClient({ baseUrl: 'https://hesap.example.com', clientLabel: 'TusAnkim test', fetch: fetchImpl as never, timeoutMs });
 }
 
 async function failure(promise: Promise<unknown>): Promise<AccountRequestError> {
@@ -48,7 +48,7 @@ describe('account client requests', () => {
         expect(init.method).toBe('POST');
         expect(init.headers.Authorization).toBe('Bearer secret-token');
         expect(init.headers['Content-Type']).toBe('application/json');
-        expect(init.headers['X-Client']).toBe('TusAnkiM test');
+        expect(init.headers['X-Client']).toBe('TusAnkim test');
         expect(JSON.parse(init.body)).toEqual({ currentPassword: 'a', password: 'b' });
     });
 

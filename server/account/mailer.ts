@@ -77,15 +77,15 @@ export function createMailer(config: Pick<ServerConfig, 'smtp' | 'devOutbox'>, l
 const COPY = {
     tr: {
         verify: {
-            subject: (code: string) => `${code} · TusAnkiM doğrulama kodunuz`,
+            subject: (code: string) => `${code} · TusAnkim doğrulama kodunuz`,
             heading: 'E-posta adresinizi doğrulayın',
-            lead: 'TusAnkiM hesabınızı doğrulamak için bu kodu uygulamaya girin:',
+            lead: 'TusAnkim hesabınızı doğrulamak için bu kodu uygulamaya girin:',
             ignore: 'Bu isteği siz yapmadıysanız bu e-postayı yok sayabilirsiniz; hesabınızda bir şey değişmez.',
         },
         reset: {
-            subject: (code: string) => `${code} · TusAnkiM şifre yenileme kodunuz`,
+            subject: (code: string) => `${code} · TusAnkim şifre yenileme kodunuz`,
             heading: 'Şifrenizi yenileyin',
-            lead: 'TusAnkiM şifrenizi yenilemek için bu kodu uygulamaya girin:',
+            lead: 'TusAnkim şifrenizi yenilemek için bu kodu uygulamaya girin:',
             ignore: 'Bu isteği siz yapmadıysanız bu e-postayı yok sayabilirsiniz; şifreniz değişmez.',
         },
         greeting: (name: string) => (name ? `Merhaba ${name},` : 'Merhaba,'),
@@ -94,15 +94,15 @@ const COPY = {
     },
     en: {
         verify: {
-            subject: (code: string) => `${code} · your TusAnkiM verification code`,
+            subject: (code: string) => `${code} · your TusAnkim verification code`,
             heading: 'Verify your e-mail address',
-            lead: 'Enter this code in the app to verify your TusAnkiM account:',
+            lead: 'Enter this code in the app to verify your TusAnkim account:',
             ignore: 'If you did not ask for this, you can ignore this e-mail; nothing changes in your account.',
         },
         reset: {
-            subject: (code: string) => `${code} · your TusAnkiM password reset code`,
+            subject: (code: string) => `${code} · your TusAnkim password reset code`,
             heading: 'Reset your password',
-            lead: 'Enter this code in the app to reset your TusAnkiM password:',
+            lead: 'Enter this code in the app to reset your TusAnkim password:',
             ignore: 'If you did not ask for this, you can ignore this e-mail; your password stays the same.',
         },
         greeting: (name: string) => (name ? `Hi ${name},` : 'Hi,'),
@@ -144,14 +144,14 @@ export function codeMail(input: { purpose: CodePurpose; code: string; name: stri
         copy.validity,
         purpose.ignore,
         '',
-        '— TusAnkiM',
+        '— TusAnkim',
     ].join('\n');
     const html = `<!doctype html>
 <html lang="${input.locale}">
 <body style="margin:0;padding:0;background:#eef6f2;">
 <div style="padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#2c3e36;">
   <div style="max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #d8ebe4;border-radius:16px;padding:32px 28px;">
-    <p style="margin:0 0 24px;font-size:15px;font-weight:700;letter-spacing:-0.2px;color:#2e8264;">TusAnkiM</p>
+    <p style="margin:0 0 24px;font-size:15px;font-weight:700;letter-spacing:-0.2px;color:#2e8264;">TusAnkim</p>
     <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;font-weight:700;color:#2c3e36;">${escapeHtml(purpose.heading)}</h1>
     <p style="margin:0 0 8px;font-size:15px;line-height:1.6;color:#556b62;">${escapeHtml(greeting)}</p>
     <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#556b62;">${escapeHtml(purpose.lead)}</p>

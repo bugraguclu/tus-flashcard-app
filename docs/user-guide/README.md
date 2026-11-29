@@ -1,6 +1,6 @@
-# TusAnkiM kullanıcı rehberi — içerik ve yerleşim haritası
+# TusAnkim kullanıcı rehberi — içerik ve yerleşim haritası
 
-Bu klasör, TusAnkiM kullanıcılarına gösterilecek bütün bilgilendirme metinlerinin tek kaynağıdır.
+Bu klasör, TusAnkim kullanıcılarına gösterilecek bütün bilgilendirme metinlerinin tek kaynağıdır.
 Aynı metinler hem **uygulamanın içinde** (Yardım merkezi, ⓘ bilgi sayfaları, kısa ipuçları) hem
 **web sitesinde** (yardım sayfaları) kullanılır. Bu dosya her parçanın **tam olarak nerede**
 kullanılacağını ve nasıl yayınlanacağını anlatır.
@@ -45,7 +45,7 @@ Makale listesi:
 
 | # | `id` | Dosya | Türkçe başlık · web adresi | İngilizce başlık · web adresi |
 | --- | --- | --- | --- | --- |
-| 1 | `welcome` | `01-welcome.md` | TusAnkiM nedir? · `/yardim/tusankim-nedir` | What is TusAnkiM? · `/en/help/what-is-tusankim` |
+| 1 | `welcome` | `01-welcome.md` | TusAnkim nedir? · `/yardim/tusankim-nedir` | What is TusAnkim? · `/en/help/what-is-tusankim` |
 | 2 | `concepts` | `02-key-concepts.md` | Temel kavramlar · `/yardim/temel-kavramlar` | Key concepts · `/en/help/key-concepts` |
 | 3 | `quick-start` | `03-quick-start.md` | Hızlı başlangıç · `/yardim/hizli-baslangic` | Quick start · `/en/help/quick-start` |
 | 4 | `decks` | `04-decks.md` | Desteler · `/yardim/desteler` | Decks · `/en/help/decks` |
@@ -63,7 +63,7 @@ Makale listesi:
 | 16 | `settings` | `16-settings.md` | Ayarlar · `/yardim/ayarlar` | Settings · `/en/help/settings` |
 | 17 | `tus-cards` | `17-tus-card-pack.md` | TUS Kartları paketi · `/yardim/tus-kartlari` | TUS card pack · `/en/help/tus-card-pack` |
 | 18 | `automation` | `18-shortcuts-and-automation.md` | Kısayollar ve otomasyon · `/yardim/kisayollar` | Shortcuts and automation · `/en/help/shortcuts` |
-| 19 | `anki` | `19-using-with-anki.md` | Anki ile birlikte kullanma · `/yardim/anki-ile-kullanma` | Using TusAnkiM with Anki · `/en/help/using-with-anki` |
+| 19 | `anki` | `19-using-with-anki.md` | Anki ile birlikte kullanma · `/yardim/anki-ile-kullanma` | Using TusAnkim with Anki · `/en/help/using-with-anki` |
 | 20 | `faq` | `20-faq.md` | Sık sorulanlar ve sorun giderme · `/yardim/sss` | FAQ and troubleshooting · `/en/help/faq` |
 | 21 | `glossary` | `21-glossary.md` | Sözlük · `/yardim/sozluk` | Glossary · `/en/help/glossary` |
 
@@ -152,14 +152,14 @@ doldurulduğunda yayımlar. Yardım sayfaları da aynı yayınla, aynı koşulla
 
 Her yardım sayfasında:
 
-- `<html lang="tr">` veya `lang="en"`; `<title>` = makale `title` + " — TusAnkiM Yardım" /
-  " — TusAnkiM Help"; `<meta name="description">` = makale `summary`.
+- `<html lang="tr">` veya `lang="en"`; `<title>` = makale `title` + " — TusAnkim Yardım" /
+  " — TusAnkim Help"; `<meta name="description">` = makale `summary`.
 - Dil bağlantısı: aynı `id`'li öbür dildeki sayfaya `hreflang` bağlantısı ve sayfanın üstünde
   **English** / **Türkçe** geçişi.
 - Üst gezinme: **Yardım ana sayfası**, **Sık sorulanlar**, **Destek**.
-- Alt bilgi (her sayfada aynı, değiştirmeden): "TusAnkiM bağımsız bir projedir; Anki veya Ankitects
+- Alt bilgi (her sayfada aynı, değiştirmeden): "TusAnkim bağımsız bir projedir; Anki veya Ankitects
   ile bağlantılı değildir ve onlar tarafından onaylanmamıştır. Uygulama ve kartlar yalnızca eğitim
-  amaçlıdır; tıbbi tavsiye değildir." / "TusAnkiM is an independent project, not affiliated with or
+  amaçlıdır; tıbbi tavsiye değildir." / "TusAnkim is an independent project, not affiliated with or
   endorsed by Anki or Ankitects. The app and its cards are for education only and are not medical
   advice." + **Gizlilik**, **Koşullar**, **Destek** bağlantıları.
 - Görünüm: mevcut `support.html` stiliyle aynı (sistem yazı tipi, en fazla 720 px genişlik,
@@ -220,7 +220,7 @@ ulaşılır. Web uygulaması (`tusankim.vercel.app`) yardım sayfalarını ayrı
 <a id="yazim-kurallari"></a>
 ## 7. Yazım kuralları
 
-- **Kimlik:** TusAnkiM bağımsız bir projedir. Anki adı ürünün adı veya kimliği olarak kullanılmaz;
+- **Kimlik:** TusAnkim bağımsız bir projedir. Anki adı ürünün adı veya kimliği olarak kullanılmaz;
   "Anki paketleriyle çalışır" denir. Her makale ve web sayfası bu ayrımı korur.
 - **Uyumluluk iddiası:** "Anki ile tam uyumlu" yazılmaz. Bir davranış "Anki'deki gibi" diye ancak
   `docs/ANKI_COMPATIBILITY.md` onu uygulanmış olarak gösteriyorsa anlatılır. Kullanıcının fark

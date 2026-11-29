@@ -137,7 +137,7 @@ export function nameFromEmail(email: string): string {
         .filter(Boolean)
         .map((word) => word.charAt(0).toLocaleUpperCase('tr-TR') + word.slice(1));
     const name = words.join(' ').slice(0, NAME_MAX_LENGTH).trim();
-    return name || 'TusAnkiM';
+    return name || 'TusAnkim';
 }
 
 export const ACCOUNT_PROMPT_RESOLVED_KEY = 'account_prompt_resolved_v1';

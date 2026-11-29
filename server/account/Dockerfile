@@ -1,4 +1,4 @@
-# TusAnkiM hesap sunucusu. Bağımlılığı yok: Node 24'ün kendi TypeScript desteğiyle çalışır.
+# TusAnkim hesap sunucusu. Bağımlılığı yok: Node 24'ün kendi TypeScript desteğiyle çalışır.
 # Depo kökünden derleyin:  docker build -f server/account/Dockerfile -t tusankim-account .
 FROM node:24-alpine
 

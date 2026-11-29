@@ -93,7 +93,7 @@ desteniz yerinde kalır.
 - Bir alt desteyi, bir dersi veya paketin tamamını çalışabilirsiniz. Üst desteyi çalıştığınızda
   altındaki bütün kartlar gelir.
 - Bütün kartlar **yeni** kart olarak gelir. Bu yüzden **Yeni** sütunu ilk gün büyük bir sayı
-  gösterir. TusAnkiM'de yeni kartlar için günlük sınır yoktur; günde kaç yeni kart açacağınıza
+  gösterir. TusAnkim'de yeni kartlar için günlük sınır yoktur; günde kaç yeni kart açacağınıza
   siz karar verirsiniz. Bkz. [Deste seçenekleri](06-deck-options.md#daily-limits).
 - Pratik bir yol: bir seferde tek bir ders veya alt deste seçin, günlük hedefinize ulaşınca
   çalışmayı bırakın. Ertesi gün tekrarlar öncelikli gelir.

@@ -231,4 +231,4 @@ change type.
 - [Adding and editing cards](08-adding-and-editing.md)
 - [Card Browser and search](10-browser-and-search.md)
 - [Studying](05-studying.md)
-- [Using TusAnkiM with Anki](19-using-with-anki.md)
+- [Using TusAnkim with Anki](19-using-with-anki.md)

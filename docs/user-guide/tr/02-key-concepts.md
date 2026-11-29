@@ -21,7 +21,7 @@ kavramların çoğu tanıdık gelecek; farklı olan yerler ayrıca belirtilmişt
 
 Genel öğrenme araştırmaları kendini test etmeyi ve çalışmayı zamana yaymayı destekler. Bu,
 uygulamanın tam unutma anınızı bildiği veya belirli bir TUS puan artışı sağladığı anlamına gelmez.
-TusAnkiM cevaplarınız ve ayarlarınıza göre tekrar zamanı hesaplar:
+TusAnkim cevaplarınız ve ayarlarınıza göre tekrar zamanı hesaplar:
 
 1. Kartın sorusunu görürsünüz ve cevabı aklınızdan söylemeye çalışırsınız.
 2. **Cevabı göster** ile cevabı açar, ne kadar iyi hatırladığınızı bir düğmeyle bildirirsiniz.
@@ -163,10 +163,10 @@ geri gelmesi ve istatistiklerdeki "bugün" bu saate göre hesaplanır. Saati
 
 **Filtrelenmiş deste**, bir aramaya uyan kartları geçici olarak bir araya toplayan özel bir
 destedir; örneğin "son 7 günde unuttuklarım" veya "farmakoloji etiketli ve bayraklı kartlar".
-TusAnkiM'de kartların asıl destesi değişmez; bitirme veya boşaltma geçici üyeliği sonlandırır.
+TusAnkim'de kartların asıl destesi değişmez; bitirme veya boşaltma geçici üyeliği sonlandırır.
 Bkz. [Filtrelenmiş deste ve özel çalışma](11-filtered-decks.md).
 
-> **Anki'den farkı:** TusAnkiM'de yeni kartlar için günlük sınır yoktur; çalışmak istediğiniz kadar
+> **Anki'den farkı:** TusAnkim'de yeni kartlar için günlük sınır yoktur; çalışmak istediğiniz kadar
 > yeni kart açabilirsiniz. Tekrar sınırları uygulanır; desteklenen kapsam ve farklar ayrıca belgelenir.
 > Bkz. [Deste seçenekleri](06-deck-options.md#daily-limits).
 

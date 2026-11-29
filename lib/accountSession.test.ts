@@ -85,8 +85,8 @@ describe('name from email', () => {
     });
 
     it('never returns an empty or overlong name', () => {
-        expect(nameFromEmail('..@example.com')).toBe('TusAnkiM');
-        expect(nameFromEmail('')).toBe('TusAnkiM');
+        expect(nameFromEmail('..@example.com')).toBe('TusAnkim');
+        expect(nameFromEmail('')).toBe('TusAnkim');
         expect(nameFromEmail(`${'a'.repeat(200)}@example.com`).length).toBeLessThanOrEqual(80);
     });
 });

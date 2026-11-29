@@ -16,7 +16,7 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 # Backups and maintenance
 
-TusAnkiM backs up your collection on this device by itself. On the **Backups** screen you see your
+TusAnkim backs up your collection on this device by itself. On the **Backups** screen you see your
 backups, make one yourself, restore one, or export a backup as a file. The maintenance tools find
 and repair inconsistencies in the collection.
 

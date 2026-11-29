@@ -211,7 +211,7 @@ Süre, bloğun başından itibaren saatle ölçülür; başka bir desteye geçme
 ## Bildirimler
 <!-- Uygulamada: Ayarlar › Bildirimler grubunun ? düğmesi (yeni, app/settings.tsx:1236) → bilgi sayfasının "Daha fazla bilgi" bağlantısı → bu bölüm -->
 
-TusAnkiM her gün seçtiğiniz saatte, zamanı gelmiş tekrar kartlarınız varsa bir hatırlatma
+TusAnkim her gün seçtiğiniz saatte, zamanı gelmiş tekrar kartlarınız varsa bir hatırlatma
 gönderir: **Çalışma zamanı — 12 tekrar kartı sizi bekliyor.** Bildirime dokunmak Desteler'i açar.
 
 - **Bildirimler:** Hatırlatmayı açar veya kapatır (varsayılan açık).
@@ -228,7 +228,7 @@ Bilmeniz gerekenler:
 - Hatırlatmalar birkaç hafta ileriye planlanır ve uygulamayı her açıp kapattığınızda yeniden
   hesaplanır. Böylece bildirimdeki sayı son çalışmanızı yansıtır.
 - İlk kurulumda iPhone bu hatırlatmaları sessizce, yalnızca Bildirim Merkezi'ne bırakabilir.
-  Afiş ve ses için **iPhone Ayarları › Bildirimler › TusAnkiM** bölümünden izin verin. Ses,
+  Afiş ve ses için **iPhone Ayarları › Bildirimler › TusAnkim** bölümünden izin verin. Ses,
   titreşim, kilit ekranında gösterme ve Odak modları da oradan yönetilir; uygulamanın ayrı bir
   titreşim ayarı yoktur. Uygulama simgesinde sayı rozeti gösterilmez.
 - Bildirim izni kapalıyken **Bildirimler** anahtarını açarsanız uygulama sizi **Ayarları Aç**
@@ -358,7 +358,7 @@ Bu sayfadaki komutlar **Kaydet** beklemeden çalışır.
   parola yazmayın.
 - Grubun açıklamasında uygulamanın sürüm numarası yazar; destek isterken bu numarayı belirtin.
 
-TusAnkiM bağımsız bir projedir; Anki paketleriyle çalışır ama Anki veya Ankitects ile bağlantılı
+TusAnkim bağımsız bir projedir; Anki paketleriyle çalışır ama Anki veya Ankitects ile bağlantılı
 değildir.
 
 <a id="restore-defaults"></a>

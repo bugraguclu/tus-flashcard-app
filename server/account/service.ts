@@ -54,7 +54,7 @@ export type { AccountErrorDetails } from './errors.ts';
 
 export interface RequestContext {
     ip: string;
-    /** The app's own label for the session, e.g. "TusAnkiM iOS". */
+    /** The app's own label for the session, e.g. "TusAnkim iOS". */
     client: string | null;
 }
 
@@ -378,7 +378,7 @@ export class AccountService {
         if (!this.config.registrationOpen) throw new AccountError('registration_closed', 403);
         if (body.consent !== true) throw invalidInput({ consent: 'consent_required' });
         const fallbackName = email.split('@')[0] ?? '';
-        const name = normalizeName(identity.name) || normalizeName(fallbackName) || 'TusAnkiM';
+        const name = normalizeName(identity.name) || normalizeName(fallbackName) || 'TusAnkim';
         const user: UserRow = {
             id: newId(),
             email,

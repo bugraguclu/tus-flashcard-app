@@ -1,8 +1,8 @@
-# TusAnkiM hesap sunucusu
+# TusAnkim hesap sunucusu
 
 Uygulamadaki **Giriş yap / Hesap oluştur** ekranının arka ucu. Yemek Takibi'nin Django hesap
 altyapısının (kayıt, giriş, oturum, e-posta doğrulama, şifre yenileme, şifre değiştirme, hesap
-silme, hesap etkinliği, hız sınırları, koşul kabulü kaydı) TusAnkiM'e uyarlanmış hâlidir.
+silme, hesap etkinliği, hız sınırları, koşul kabulü kaydı) TusAnkim'e uyarlanmış hâlidir.
 
 İki bilinçli fark var:
 

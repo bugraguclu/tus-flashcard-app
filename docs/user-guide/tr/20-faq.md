@@ -38,7 +38,7 @@ menüsü). Bkz. [Filtrelenmiş deste ve özel çalışma](11-filtered-decks.md).
 <a id="new-card-limit"></a>
 ### Günde kaç yeni kart çalışmalıyım?
 
-TusAnkiM yeni kartlara günlük sınır koymaz; kararı size bırakır. Her yeni kart sonraki günlerde
+TusAnkim yeni kartlara günlük sınır koymaz; kararı size bırakır. Her yeni kart sonraki günlerde
 tekrar olarak geri döner, bu yüzden bugün açtığınız yeni kartlar önümüzdeki haftaların tekrar
 yükünü belirler. Birkaç gün boyunca aynı sayıda yeni kart çalışıp tekrar yükünüzü izleyin, sonra
 artırın veya azaltın. [İstatistikler](12-statistics.md) ekranındaki tahmin grafiği bu konuda yol
@@ -81,7 +81,7 @@ düzenlemek için çalışma ekranından düzenleyiciyi açın. Bkz.
 1. **Ayarlar › Bildirimler** bölümünde **Bildirimler** anahtarının açık olduğunu kontrol edin.
 2. **Hatırlatma saati**'ni ve **Şu durumda bildir** seçeneğini kontrol edin. Hatırlatma, o saatte
    çalışılacak kart yoksa gelmeyebilir.
-3. iPhone'un **Ayarlar › Bildirimler › TusAnkiM** bölümünde bildirimlere izin verildiğinden emin
+3. iPhone'un **Ayarlar › Bildirimler › TusAnkim** bölümünde bildirimlere izin verildiğinden emin
    olun. **Bildirim izni gerekli** uyarısı görüyorsanız sorun budur.
 
 Bkz. [Ayarlar](16-settings.md#notifications).
@@ -104,7 +104,7 @@ kullanın. Bkz. [İçe ve dışa aktarma](14-import-export.md) ve
 <a id="card-looks-plain"></a>
 ### Paylaşılan bir destenin kartları Anki'deki gibi görünmüyor
 
-Bazı paylaşılan destelerin şablonlarında JavaScript kodu bulunur. TusAnkiM güvenlik için bu kodu
+Bazı paylaşılan destelerin şablonlarında JavaScript kodu bulunur. TusAnkim güvenlik için bu kodu
 çalıştırmaz; kart sade hâlde görünebilir. MathJax formülleri çizilir, ama `[latex]` görüntü
 formülleri gösterilmez. Bkz. [Anki ile birlikte kullanma](19-using-with-anki.md#differences).
 
@@ -130,7 +130,7 @@ etiket veya bayrağa göre de daraltabilirsiniz. Bkz. [Kartlarım ve arama](10-b
 1. Eski telefonda **⋮ › Dışa aktar** ekranını açın ve bütün desteler seçiliyken
    **Anki Koleksiyon Paketi (.colpkg)** biçimiyle, **Medyayı dahil et** açık olarak dışa aktarın.
 2. Dosyayı AirDrop, iCloud Drive veya bilgisayar üzerinden yeni telefona aktarın.
-3. Yeni telefonda TusAnkiM'i kurun ve dosyayı **⋮ › İçe aktar** ile açın.
+3. Yeni telefonda TusAnkim'i kurun ve dosyayı **⋮ › İçe aktar** ile açın.
 
 Koleksiyon paketi yeni telefondaki mevcut kartların yerine geçer; yeni kurulumda bu bir sorun
 değildir. **TUS Kartları** paketi bu dosyaya girmez: yeni telefonda paketi
@@ -141,7 +141,7 @@ değildir. **TUS Kartları** paketi bu dosyaya girmez: yeni telefonda paketi
 <a id="sync"></a>
 ### Kartlarım iPhone ile bilgisayarım arasında eşitleniyor mu?
 
-Hayır. TusAnkiM bütün verilerinizi yalnızca cihazınızda tutar; hesap, bulut veya eşitleme yoktur.
+Hayır. TusAnkim bütün verilerinizi yalnızca cihazınızda tutar; hesap, bulut veya eşitleme yoktur.
 Kartları başka bir cihaza veya Anki'ye dosyayla taşırsınız. Bkz.
 [Anki ile birlikte kullanma](19-using-with-anki.md#using-both).
 

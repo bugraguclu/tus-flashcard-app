@@ -85,7 +85,7 @@ export default function SignInScreen({ variant, initialMode, sendCodeOnOpen, onC
     const email = values.email.trim();
     const title: Record<SignInMode, string> = {
         login: l('Giriş yapın', 'Sign in'),
-        register: welcome ? l('TusAnkiM’e hoş geldiniz', 'Welcome to TusAnkiM') : l('Hesap oluşturun', 'Create an account'),
+        register: welcome ? l('TusAnkim’e hoş geldiniz', 'Welcome to TusAnkim') : l('Hesap oluşturun', 'Create an account'),
         forgot: l('Şifrenizi yenileyin', 'Reset your password'),
         reset: l('Yeni şifre belirleyin', 'Choose a new password'),
         verify: l('E-postanızı doğrulayın', 'Verify your email'),

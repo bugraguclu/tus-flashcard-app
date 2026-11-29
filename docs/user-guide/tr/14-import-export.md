@@ -9,15 +9,15 @@ app_screens:
   - "İçe aktar — app/import.tsx"
   - "İçe aktarma günlüğü — components/ImportLogView.tsx"
   - "Dışa aktar — app/export.tsx, components/DeckExportSelector.tsx"
-  - "Dosya devri (Paylaş › TusAnkiM) — app/_layout.tsx; web: components/WebAppIntegrations.tsx"
+  - "Dosya devri (Paylaş › TusAnkim) — app/_layout.tsx; web: components/WebAppIntegrations.tsx"
   - "Ayarlar › Veri yönetimi › İçe ve dışa aktar — components/settings/SettingsScreen.tsx"
 verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 ---
 
 # İçe ve dışa aktarma
 
-Bu bölüm, başka bir yerde hazırlanmış kartları TusAnkiM'e almayı (içe aktarma) ve kendi
-destelerinizi bir dosyaya kaydetmeyi (dışa aktarma) anlatır. TusAnkiM, Anki'nin `.apkg` ve
+Bu bölüm, başka bir yerde hazırlanmış kartları TusAnkim'e almayı (içe aktarma) ve kendi
+destelerinizi bir dosyaya kaydetmeyi (dışa aktarma) anlatır. TusAnkim, Anki'nin `.apkg` ve
 `.colpkg` paketleriyle ve CSV/TSV/TXT metin dosyalarıyla çalışır. Cihazlar arasında otomatik
 eşitleme olmadığı için bir cihazdan diğerine geçerken de bu dosyaları kullanırsınız.
 
@@ -29,7 +29,7 @@ eşitleme olmadığı için bir cihazdan diğerine geçerken de bu dosyaları ku
 
 - **Desteler** ekranında sağ üstteki **•••** düğmesi › **İçe aktar**
 - **Ayarlar › Veri yönetimi › Deste ve verileri içe aktar**
-- Ya da dosyayı başka bir uygulamadan TusAnkiM'e gönderin (bkz. [aşağıda](#open-from-files)).
+- Ya da dosyayı başka bir uygulamadan TusAnkim'e gönderin (bkz. [aşağıda](#open-from-files)).
 
 1. **Dosya seç**'e dokunun ve dosyayı seçin.
 2. Uygulama dosyanın türünü uzantısından anlar ve o türün seçeneklerini gösterir. Başka bir
@@ -52,9 +52,9 @@ aktarmasından önce otomatik bir güvenlik yedeği alınır
 ## Dosyalar, Mail veya AirDrop'tan açma
 <!-- Uygulamada: dosya devri app/_layout.tsx:596-620; iOS belge türleri app.json:25-75; web sürükle-bırak components/WebAppIntegrations.tsx:58-116 -->
 
-iPhone'da bir `.apkg`, `.colpkg`, `.csv`, `.tsv` veya `.txt` dosyasını doğrudan TusAnkiM'e
+iPhone'da bir `.apkg`, `.colpkg`, `.csv`, `.tsv` veya `.txt` dosyasını doğrudan TusAnkim'e
 gönderebilirsiniz: **Dosyalar** uygulamasında dosyaya basılı tutun (Mail'de ekin, AirDrop'ta gelen
-dosyanın üzerinde de aynı) ve **Paylaş**'a dokunup listeden **TusAnkiM**'i seçin. **İçe aktar**
+dosyanın üzerinde de aynı) ve **Paylaş**'a dokunup listeden **TusAnkim**'i seçin. **İçe aktar**
 ekranı dosya seçilmiş olarak açılır. `.zip` uzantılı bir paketi uygulamanın içinden
 **Dosya seç** ile açın.
 
@@ -66,7 +66,7 @@ ekranı dosya seçilmiş olarak açılır. `.zip` uzantılı bir paketi uygulama
 ## Deste paketi (.apkg)
 <!-- Uygulamada: İçe aktar › İÇE AKTARMA SEÇENEKLERİ (.apkg) app/import.tsx:878-915 -->
 
-Paylaşılan desteler ve Anki'den veya TusAnkiM'den dışa aktarılan desteler bu biçimdedir. Paketin
+Paylaşılan desteler ve Anki'den veya TusAnkim'den dışa aktarılan desteler bu biçimdedir. Paketin
 içeriği koleksiyonunuza eklenir; sizin kartlarınızdan hiçbiri silinmez. Seçenekler:
 
 - **Çalışma ilerlemesini içe aktar** (açık): Kartlar paketteki tarihleri, aralıkları ve tekrar
@@ -272,20 +272,20 @@ Metin dosyalarında:
   türü adını dahil et** ve **Benzersiz kimliği dahil et** (kapalı). Benzersiz kimlik açıkken dosyayı
   sonradan geri içe aktardığınızda aynı notlar güncellenir, kopyaları oluşmaz.
 
-Dışa aktarılan dosyalar Anki'nin yazdığı gibi yazılır; bir dosya TusAnkiM ile Anki arasında
+Dışa aktarılan dosyalar Anki'nin yazdığı gibi yazılır; bir dosya TusAnkim ile Anki arasında
 istediğiniz kadar gidip gelse de içindeki hiçbir şey değişmez.
 
 <a id="move-to-new-device"></a>
 ## Koleksiyonu yeni bir cihaza taşıma
 <!-- Uygulamada: Dışa aktar (colpkg) app/export.tsx; İçe aktar (colpkg) app/import.tsx:449-458 -->
 
-TusAnkiM cihazlar arasında eşitleme yapmaz; koleksiyonu bir dosyayla taşırsınız.
+TusAnkim cihazlar arasında eşitleme yapmaz; koleksiyonu bir dosyayla taşırsınız.
 
 1. Eski cihazda **Desteler › ••• › Dışa aktar**'ı açın. Bütün desteler seçili kalsın, biçim
    **Anki Koleksiyon Paketi (.colpkg)** ve **Medyayı dahil et** açık olsun.
 2. **Dışa aktar**'a dokunun. Paylaşım sayfasında AirDrop ile yeni cihaza gönderin ya da
    **Dosyalar'a Kaydet** ile iCloud Drive'a kaydedin.
-3. Yeni cihazda TusAnkiM'i kurun, dosyayı **Paylaş › TusAnkiM** ile açın, **İçe aktar**'a
+3. Yeni cihazda TusAnkim'i kurun, dosyayı **Paylaş › TusAnkim** ile açın, **İçe aktar**'a
    dokunun ve **Koleksiyon değiştirilsin mi?** sorusunu onaylayın.
 4. Destelerinizi ve birkaç kartı kontrol edin. Eski cihazdaki koleksiyonu ancak bundan sonra silin.
 
@@ -311,7 +311,7 @@ geçiyorsanız [Anki ile birlikte kullanma](19-using-with-anki.md) bölümüne b
    et** açık olsun.
 3. **Dışa aktar**'a dokunun ve dosyayı gönderin.
 
-Alıcı dosyayı TusAnkiM'de **İçe aktar** ile açabilir; Anki de bu paketleri açar. Kişisel not
+Alıcı dosyayı TusAnkim'de **İçe aktar** ile açabilir; Anki de bu paketleri açar. Kişisel not
 veya etiket içeren desteleri paylaşmadan önce gözden geçirin. TUS Kartları paketindeki desteler
 paylaşılamaz.
 

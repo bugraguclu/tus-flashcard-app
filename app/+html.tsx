@@ -14,7 +14,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
                 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
                 <meta name="description" content="Aralıklı tekrarla çalışılan, çevrimdışı kullanılabilen TUS kartları." />
                 {/* What a chat app or social site shows for a shared link; `og:title` comes per page from PageTitle. */}
-                <meta property="og:site_name" content="TusAnkiM" />
+                <meta property="og:site_name" content="TusAnkim" />
                 <meta property="og:type" content="website" />
                 <meta property="og:description" content="Aralıklı tekrarla çalışılan, çevrimdışı kullanılabilen TUS kartları." />
                 <meta property="og:image" content="/icons/icon-512.png" />
@@ -24,7 +24,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
                 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
                 <meta name="mobile-web-app-capable" content="yes" />
                 <meta name="apple-mobile-web-app-capable" content="yes" />
-                <meta name="apple-mobile-web-app-title" content="TusAnkiM" />
+                <meta name="apple-mobile-web-app-title" content="TusAnkim" />
                 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
                 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e8f5f0" />
                 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />

@@ -263,7 +263,7 @@ describe('sign-in and sessions', () => {
             googleSignIn: false,
             appleSignIn: false,
             policyVersion: ACCOUNT_POLICY_VERSION,
-            operatorName: 'TusAnkiM Test',
+            operatorName: 'TusAnkim Test',
             contactEmail: 'help@example.com',
             sync: false,
         });

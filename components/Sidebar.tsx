@@ -188,7 +188,7 @@ export function Sidebar(props: SidebarProps) {
                 accessibilityLabel={t('tabs.backToDecks')}
                 {...webTitle(t('tabs.backToDecks'))}
             >
-                <Text style={styles.sidebarTitle}>TusAnkiM</Text>
+                <Text style={styles.sidebarTitle}>TusAnkim</Text>
                 <Text style={styles.sidebarSubtitle}>{t('sidebar.spacedRepetition')}</Text>
             </TouchableOpacity>
 

@@ -20,8 +20,8 @@ sessions day by day. Open the Stopwatch with the **Stopwatch** button in the bot
 **Decks** screen, or by tapping the **Study streak** card on **Statistics**; the calendar button in
 the Stopwatch's header opens the Study Calendar.
 
-> **Different from Anki:** The Stopwatch and the Study Calendar are TusAnkiM's own; Anki has
-> nothing like them. Stopwatch sessions are not part of `.apkg` packages; they are kept in TusAnkiM
+> **Different from Anki:** The Stopwatch and the Study Calendar are TusAnkim's own; Anki has
+> nothing like them. Stopwatch sessions are not part of `.apkg` packages; they are kept in TusAnkim
 > backups.
 
 > **In the web version:** In a wide browser window, the sidebar next to the study screen also has
@@ -183,7 +183,7 @@ The plans from **Study Planning** that fall on today appear as cards under today
 - The gear left of the card, and the card itself, open **Study Planning**.
 
 With no plans at all, today shows **You have no study plan!** ("Create a study plan and let
-TusAnkiM tell you what to study each day."); **Create** opens the plan wizard.
+TusAnkim tell you what to study each day."); **Create** opens the plan wizard.
 With plans for other days only, the card says **Nothing planned for today!** and **Plans** opens
 them.
 
@@ -235,7 +235,7 @@ counting too.
 - A session belongs to the study day it started on. A stopwatch started before the day turned and
   still running stays at the top of **Today**, and **Today**'s total takes its time since the
   day turned.
-- Saved sessions and your stopwatch settings are included in TusAnkiM backups; a stopwatch that is
+- Saved sessions and your stopwatch settings are included in TusAnkim backups; a stopwatch that is
   still running is not. See [Backups and maintenance](15-backups-and-maintenance.md).
 
 <a id="study-calendar"></a>

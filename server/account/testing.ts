@@ -57,7 +57,7 @@ export function createHarness(config: Partial<HarnessConfig> = {}, extra: Pick<A
         secret: 'test-secret-that-is-long-enough-0123456789',
         registrationOpen: true,
         emailVerificationRequired: false,
-        operatorName: 'TusAnkiM Test',
+        operatorName: 'TusAnkim Test',
         contactEmail: 'help@example.com',
         sessionDays: 60,
         ...config,
@@ -72,7 +72,7 @@ export function createHarness(config: Partial<HarnessConfig> = {}, extra: Pick<A
         hasher: new PasswordHasher(FAST_COST),
         ...extra,
     });
-    const context: RequestContext = { ip: '203.0.113.7', client: 'TusAnkiM test' };
+    const context: RequestContext = { ip: '203.0.113.7', client: 'TusAnkim test' };
     return { clock, store, mailer, settings, limiter, service, context };
 }
 

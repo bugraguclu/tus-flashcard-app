@@ -29,7 +29,7 @@ import { useStartupStatus } from './AppContext';
 import { useI18n } from '../hooks/useI18n';
 
 /*
- * The learner's TusAnkiM account. Everything here is optional: with no server configured the
+ * The learner's TusAnkim account. Everything here is optional: with no server configured the
  * status is 'disabled' and nothing in the app changes, and with one configured but unreachable the
  * app keeps the last known state. Studying never waits on this provider.
  */
@@ -120,7 +120,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     const enabled = baseUrl !== null;
     const client = useMemo(() => createAccountClient({
         baseUrl,
-        clientLabel: Platform.OS === 'web' ? 'TusAnkiM web' : 'TusAnkiM iOS',
+        clientLabel: Platform.OS === 'web' ? 'TusAnkim web' : 'TusAnkim iOS',
     }), [baseUrl]);
     const { isLoading: startupLoading, startupError } = useStartupStatus();
     const { locale } = useI18n();

@@ -1,5 +1,5 @@
 /**
- * TusAnkiM's motion rules as plain numbers, so they can be tested without React Native;
+ * TusAnkim's motion rules as plain numbers, so they can be tested without React Native;
  * `constants/motion.ts` turns them into React Native easings and spring configs.
  *
  * - Something that appears eases out: it starts fast and lands softly. Something already on

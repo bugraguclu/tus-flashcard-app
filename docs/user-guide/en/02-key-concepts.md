@@ -14,14 +14,14 @@ verified_against: local d6b3cf3 (2026-11-27; content audit, docs/claims/start-he
 # Key concepts
 
 This page explains the words you will meet all over the app. If you have used Anki, most of them
-will be familiar; the places where TusAnkiM differs are pointed out.
+will be familiar; the places where TusAnkim differs are pointed out.
 
 <a id="spaced-repetition"></a>
 ## How spaced repetition works
 
 General learning research supports self-testing and distributing study over time. This does not
 mean the app knows your exact forgetting moment or produces a particular TUS score improvement.
-TusAnkiM calculates review times from your answers and settings:
+TusAnkim calculates review times from your answers and settings:
 
 1. You see the question on the card and try to answer it in your head.
 2. You reveal the answer with **Show Answer** and tap a button to say how well you remembered.
@@ -163,10 +163,10 @@ cards and "today" in the statistics all follow this hour. You can change it unde
 
 A **filtered deck** is a special deck that temporarily gathers the cards matching a search; for
 example, "cards I forgot in the last 7 days" or "cards tagged pharmacology that are flagged".
-In TusAnkiM the home deck does not change; finishing or emptying ends the temporary membership.
+In TusAnkim the home deck does not change; finishing or emptying ends the temporary membership.
 See [Filtered decks and Custom Study](11-filtered-decks.md).
 
-> **Different from Anki:** TusAnkiM has no daily limit for new cards; you can open as many new
+> **Different from Anki:** TusAnkim has no daily limit for new cards; you can open as many new
 > cards as you want to study. Review limits are applied; supported scope and differences are documented separately.
 > See [Deck options](06-deck-options.md#daily-limits).
 

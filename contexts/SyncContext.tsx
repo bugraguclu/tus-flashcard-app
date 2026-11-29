@@ -67,7 +67,7 @@ export function SyncProvider({ children }: { children: React.ReactNode }) {
     const syncAccount = useMemo<SyncAccount | null>(() => (available && userId && account.baseUrl
         ? {
             baseUrl: account.baseUrl,
-            clientLabel: Platform.OS === 'web' ? 'TusAnkiM web' : 'TusAnkiM iOS',
+            clientLabel: Platform.OS === 'web' ? 'TusAnkim web' : 'TusAnkim iOS',
             userId,
             getToken: account.getToken,
         }

@@ -178,4 +178,4 @@ learning step falls within the learn ahead limit.
 ## Related topics
 
 - [Key concepts](02-key-concepts.md)
-- [Using TusAnkiM with Anki](19-using-with-anki.md)
+- [Using TusAnkim with Anki](19-using-with-anki.md)

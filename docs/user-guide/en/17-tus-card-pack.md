@@ -94,7 +94,7 @@ If you already have a deck of your own called **TUS Kartları**, the pack is ins
 - You can study one subdeck, one course or the whole pack. Studying a parent deck includes every
   card below it.
 - Every card arrives as a **new** card, so the **New** column shows a large number on the first
-  day. TusAnkiM has no daily limit for new cards; you decide how many new cards to open each day.
+  day. TusAnkim has no daily limit for new cards; you decide how many new cards to open each day.
   See [Deck options](06-deck-options.md#daily-limits).
 - A practical approach: pick one course or subdeck at a time and stop when you reach your daily
   goal. The next day your reviews come first.

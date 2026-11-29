@@ -191,7 +191,7 @@ satır eklenir. Bu işlem kendiliğinden geri alınamaz; çok sayıda kartı etk
 > - İstatistikler'de FSRS'e özel hatırlama grafikleri yoktur. Simülatörde Anki'deki "Karar vermeme
 >   yardım et" düğmesi ve birden çok sonucu üst üste gösterme yoktur.
 > - Ayar gruplarını tek tek optimize edersiniz; hepsini birden optimize eden bir komut yoktur.
-> - FSRS, yeni kartların günlük sınırını değiştirmez: TusAnkiM'de yeni kartlar için günlük sınır
+> - FSRS, yeni kartların günlük sınırını değiştirmez: TusAnkim'de yeni kartlar için günlük sınır
 >   yoktur. Bkz. [Deste seçenekleri](06-deck-options.md#daily-limits).
 > - Hesaplamalar Anki'nin belirli bir sürümüyle karşılaştırılarak test edilir; yine de çok küçük
 >   sayısal farklar olabilir.

@@ -188,14 +188,14 @@ Both schedulers study your cards with spaced repetition; which one you choose is
 > - Statistics has no FSRS-specific retention charts. The simulator has no "Help me decide" button
 >   and shows one run at a time.
 > - You optimize presets one at a time; there is no command that optimizes them all at once.
-> - FSRS does not change the daily limit for new cards: TusAnkiM has no daily limit for new cards.
+> - FSRS does not change the daily limit for new cards: TusAnkim has no daily limit for new cards.
 >   See [Deck options](06-deck-options.md#daily-limits).
 > - The calculations are tested against a specific Anki version; very small numerical differences
 >   are still possible.
 
 In decks you bring from Anki, the parameters, the desired and historical retention and the
 **Ignore reviews before** date are kept; 17- or 19-number parameter lists from older FSRS versions
-are converted to 21 numbers. See [Using TusAnkiM with Anki](19-using-with-anki.md).
+are converted to 21 numbers. See [Using TusAnkim with Anki](19-using-with-anki.md).
 
 ## Related topics
 
@@ -203,4 +203,4 @@ are converted to 21 numbers. See [Using TusAnkiM with Anki](19-using-with-anki.m
 - [Key concepts](02-key-concepts.md#scheduler)
 - [Card Browser and search](10-browser-and-search.md)
 - [Backups and maintenance](15-backups-and-maintenance.md)
-- [Using TusAnkiM with Anki](19-using-with-anki.md)
+- [Using TusAnkim with Anki](19-using-with-anki.md)

@@ -15,7 +15,7 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 # Shortcuts and automation
 
-Ways to open TusAnkiM faster and use it from other apps: shortcuts that open a deck in one tap,
+Ways to open TusAnkim faster and use it from other apps: shortcuts that open a deck in one tap,
 `tusankim://` links that add a note or run a search, the web version that runs in a browser, and
 keyboard shortcuts.
 
@@ -27,7 +27,7 @@ You can add a deck you study often to Apple's **Shortcuts** app:
 1. On the **Decks** screen, open the deck's **•••** menu and tap **Create shortcut**.
 2. Add the shortcut on the sheet your iPhone shows.
 3. Run it from the **Shortcuts** app, from an icon you add to the Home Screen, or by saying the
-   deck's name to Siri. TusAnkiM opens straight into studying that deck.
+   deck's name to Siri. TusAnkim opens straight into studying that deck.
 
 Details: [Decks](04-decks.md#deck-shortcut).
 
@@ -37,7 +37,7 @@ Details: [Decks](04-decks.md#deck-shortcut).
 <a id="url-automation"></a>
 ## tusankim:// links
 
-On iPhone, a link starting with `tusankim://` opens TusAnkiM. Two actions are supported:
+On iPhone, a link starting with `tusankim://` opens TusAnkim. Two actions are supported:
 
 | Action | Link | What happens |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ tusankim://x-callback-url/addnote?type=Cloze&deck=Farmakoloji&fldText=%7B%7Bc1%3
 ```
 
 If the link is incomplete (no `type`, no `deck` or no field), the deck or note type cannot be
-found, the deck is a filtered deck, or none of the fields is in the note type, TusAnkiM says why in
+found, the deck is a filtered deck, or none of the fields is in the note type, TusAnkim says why in
 a **Couldn't open the link** notice and stays on the screen it was on; for unmatched fields the
 notice lists the note type's fields. A link cannot add notes to the decks of the TUS card pack;
 naming such a deck brings up the same notice.
@@ -115,7 +115,7 @@ not used.
 <a id="web-version"></a>
 ## Web version
 
-TusAnkiM has a preview that runs in a browser: `tusankim.vercel.app`. It is the same app; your
+TusAnkim has a preview that runs in a browser: `tusankim.vercel.app`. It is the same app; your
 collection is kept in your browser's own storage and is never uploaded. The main app is the iPhone
 app. What is different on the web:
 

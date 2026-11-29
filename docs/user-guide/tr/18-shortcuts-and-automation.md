@@ -15,7 +15,7 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 # Kısayollar ve otomasyon
 
-TusAnkiM'i daha hızlı açmanın ve başka uygulamalardan kullanmanın yolları: bir desteyi tek
+TusAnkim'i daha hızlı açmanın ve başka uygulamalardan kullanmanın yolları: bir desteyi tek
 dokunuşla açan kısayollar, not ekleyen veya arama yapan `tusankim://` bağlantıları, tarayıcıda
 çalışan web sürümü ve klavye kısayolları.
 
@@ -27,7 +27,7 @@ Sık çalıştığınız bir desteyi Apple **Kestirmeler** uygulamasına ekleyeb
 1. **Desteler** ekranında destenin **•••** menüsünü açın ve **Kısayol oluştur**'a dokunun.
 2. iPhone'un açtığı sayfada kestirmeyi ekleyin.
 3. Kestirmeyi **Kestirmeler** uygulamasından, ana ekrana eklediğiniz simgeden veya Siri'ye
-   destenin adını söyleyerek çalıştırın. TusAnkiM o desteyle doğrudan çalışma ekranında açılır.
+   destenin adını söyleyerek çalıştırın. TusAnkim o desteyle doğrudan çalışma ekranında açılır.
 
 Ayrıntılar: [Desteler](04-decks.md#deck-shortcut).
 
@@ -37,7 +37,7 @@ Ayrıntılar: [Desteler](04-decks.md#deck-shortcut).
 <a id="url-automation"></a>
 ## tusankim:// bağlantıları
 
-iPhone'da `tusankim://` ile başlayan bir bağlantı TusAnkiM'i açar. İki işlem desteklenir:
+iPhone'da `tusankim://` ile başlayan bir bağlantı TusAnkim'i açar. İki işlem desteklenir:
 
 | İşlem | Bağlantı | Ne olur? |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ tusankim://x-callback-url/addnote?type=Cloze&deck=Farmakoloji&fldText=%7B%7Bc1%3
 ```
 
 Bağlantı eksikse (`type`, `deck` veya hiç alan yoksa), deste veya not türü bulunamazsa, deste
-filtreli bir desteyse ya da alanlardan hiçbiri not türünde yoksa TusAnkiM **Bağlantı açılamadı**
+filtreli bir desteyse ya da alanlardan hiçbiri not türünde yoksa TusAnkim **Bağlantı açılamadı**
 uyarısıyla nedenini söyler ve olduğu ekranda kalır; uyarı, eşleşmeyen alanlarda not türünün
 alanlarını da sayar. TUS Kartları paketindeki destelere bağlantıyla not eklenemez; böyle bir deste
 adı verirseniz de aynı uyarı çıkar.
@@ -115,7 +115,7 @@ açılmaz. Bu tabloda olmayan değerler (örneğin `x-error`, `x-cancel`, `dupes
 <a id="web-version"></a>
 ## Web sürümü
 
-TusAnkiM'in tarayıcıda çalışan bir önizlemesi vardır: `tusankim.vercel.app`. Aynı uygulamadır;
+TusAnkim'in tarayıcıda çalışan bir önizlemesi vardır: `tusankim.vercel.app`. Aynı uygulamadır;
 koleksiyonunuz tarayıcınızın kendi deposunda tutulur ve hiçbir yere yüklenmez. Asıl uygulama
 iPhone uygulamasıdır. Web sürümünde farklı olanlar:
 

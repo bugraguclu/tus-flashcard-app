@@ -6,7 +6,7 @@ import {
     safeExternalCallbackUrl,
 } from './externalLinking';
 
-describe('TusAnkiM x-callback URLs', () => {
+describe('TusAnkim x-callback URLs', () => {
     it('parses an add-note request with named fields and tags', () => {
         expect(parseExternalAppUrl(
             'tusankim://x-callback-url/addnote?type=Basic&deck=TUS%3A%3ADahiliye&fldFront=Kalp&fldBack=Heart&tags=kardiyo%20marked',

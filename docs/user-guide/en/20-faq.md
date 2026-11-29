@@ -38,7 +38,7 @@ If you still want to study, start a **Custom study** session for the deck (from 
 <a id="new-card-limit"></a>
 ### How many new cards should I study a day?
 
-TusAnkiM does not put a daily limit on new cards; it leaves the decision to you. Every new card
+TusAnkim does not put a daily limit on new cards; it leaves the decision to you. Every new card
 comes back as a review in the following days, so the new cards you open today shape your review
 load for the coming weeks. Study the same number of new cards for a few days and watch your review
 load, then go up or down. The forecast chart on the [Statistics](12-statistics.md) screen helps
@@ -80,7 +80,7 @@ from the study screen. See [Adding and editing cards](08-adding-and-editing.md) 
 1. Under **Settings › Notifications**, check that the **Notifications** switch is on.
 2. Check the **Reminder time** and the **Notify when** option. The reminder may not arrive if
    there are no cards to study at that time.
-3. Make sure notifications are allowed in the iPhone's **Settings › Notifications › TusAnkiM**.
+3. Make sure notifications are allowed in the iPhone's **Settings › Notifications › TusAnkim**.
    If you see the **Notification permission required** warning, this is the problem.
 
 See [Settings](16-settings.md#notifications).
@@ -103,9 +103,9 @@ which files are missing, use the **Check Media** button on the **Backups** scree
 <a id="card-looks-plain"></a>
 ### Cards from a shared deck do not look the way they do in Anki
 
-The templates of some shared decks contain JavaScript code. For safety, TusAnkiM does not run this
+The templates of some shared decks contain JavaScript code. For safety, TusAnkim does not run this
 code; the card may look plainer. MathJax formulas are drawn, but `[latex]` image formulas are not. See
-[Using TusAnkiM with Anki](19-using-with-anki.md#differences).
+[Using TusAnkim with Anki](19-using-with-anki.md#differences).
 
 <a id="text-size"></a>
 ### The text on cards is too small or too large
@@ -129,7 +129,7 @@ You can also narrow the list by deck, tag or flag. See
 1. On the old phone, open **⋮ › Export** and, with all decks selected, export in the
    **Anki Collection Package (.colpkg)** format with **Include media** on.
 2. Move the file to the new phone through AirDrop, iCloud Drive or a computer.
-3. Install TusAnkiM on the new phone and open the file with **⋮ › Import**.
+3. Install TusAnkim on the new phone and open the file with **⋮ › Import**.
 
 A collection package replaces the cards already on the new phone; on a fresh install this is not
 a problem. The **TUS Kartları** pack is not included in this file: on the new phone you install
@@ -140,9 +140,9 @@ the pack again with **Unlock cards for free**, and the pack's cards start as new
 <a id="sync"></a>
 ### Do my cards sync between my iPhone and my computer?
 
-No. TusAnkiM keeps all your data only on your device; there is no account, cloud or sync. You move
+No. TusAnkim keeps all your data only on your device; there is no account, cloud or sync. You move
 cards to another device or to Anki with a file. See
-[Using TusAnkiM with Anki](19-using-with-anki.md#using-both).
+[Using TusAnkim with Anki](19-using-with-anki.md#using-both).
 
 <a id="delete-app"></a>
 ### What happens if I delete the app?
@@ -238,5 +238,5 @@ You do not need to send your cards or backup files; if we need them, we will ask
 
 - [Quick start](03-quick-start.md)
 - [Backups and maintenance](15-backups-and-maintenance.md)
-- [Using TusAnkiM with Anki](19-using-with-anki.md)
+- [Using TusAnkim with Anki](19-using-with-anki.md)
 - [Glossary](21-glossary.md)

@@ -1,6 +1,6 @@
 import { settingsCategories } from '../components/settings/settingsCategories';
 
-export const APP_TITLE = 'TusAnkiM';
+export const APP_TITLE = 'TusAnkim';
 
 type Locale = 'tr' | 'en';
 
@@ -44,8 +44,8 @@ function screenTitle(pathname: string, locale: Locale): string | null {
 }
 
 /**
- * The browser tab title of the page at `pathname`: "İstatistikler · TusAnkiM". Every page used to
- * be titled "TusAnkiM", so tabs, history entries and shared links could not be told apart. The
+ * The browser tab title of the page at `pathname`: "İstatistikler · TusAnkim". Every page used to
+ * be titled "TusAnkim", so tabs, history entries and shared links could not be told apart. The
  * study screen at `/` is the app's front page and keeps the bare name, as does an address no
  * screen answers.
  */

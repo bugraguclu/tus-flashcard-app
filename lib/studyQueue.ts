@@ -40,7 +40,7 @@ import {
 
 /**
  * Today's study queue: review limits, gather/sort orders, burying and learn-ahead.
- * New cards have no daily cap in TusAnkiM; imported limit metadata stays intact for export.
+ * New cards have no daily cap in TusAnkim; imported limit metadata stays intact for export.
  */
 
 export interface QueueStats {

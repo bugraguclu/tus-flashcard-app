@@ -32,13 +32,13 @@ dışa aktarmada `styles.optionHint` (`app/export.tsx:393`), Ayarlar'da `DataAct
 - Başlık: Dosyadan kart alma
 - Özet: Bir dosya seçin; uygulama türünü uzantısından anlar ve uygun seçenekleri gösterir.
 - Maddeler: (1) **.apkg** desteleri koleksiyonunuza ekler; sizdeki kartların çalışma durumu değişmez. (2) **.colpkg** bütün koleksiyonunuzun yerine geçer. (3) **CSV, TSV, TXT** dosyalarında her satır bir not olur; sütunları alanlara siz eşlersiniz. Dosyayı UTF-8 olarak kaydedin. (4) Paketlerden ve var olan notları güncelleyen metin dosyalarından önce otomatik güvenlik yedeği alınır.
-- Not: Dosyaları Dosyalar, Mail veya AirDrop'tan **Paylaş › TusAnkiM** ile de gönderebilirsiniz.
+- Not: Dosyaları Dosyalar, Mail veya AirDrop'tan **Paylaş › TusAnkim** ile de gönderebilirsiniz.
 
 **EN**
 - Title: Bringing cards in from a file
 - Summary: Choose a file; the app recognises its type from the extension and shows the matching options.
 - Points: (1) **.apkg** adds decks to your collection; the study state of the cards you already have does not change. (2) **.colpkg** replaces your whole collection. (3) In **CSV, TSV, TXT** files every line becomes a note and you map the columns to fields. Save the file as UTF-8. (4) A safety backup is made automatically before package imports and before text imports that update existing notes.
-- Note: You can also send files from Files, Mail or AirDrop with **Share › TusAnkiM**.
+- Note: You can also send files from Files, Mail or AirDrop with **Share › TusAnkim**.
 
 ### help.export.sheet — Dışa aktar bilgi sayfası (yeni)
 - **Yer:** **Dışa aktar** / **Yedeği dışa aktar** ekranı başlığı, sağda ⓘ (yeni), `app/export.tsx:228-232` (`ScreenHeader` `actions`)

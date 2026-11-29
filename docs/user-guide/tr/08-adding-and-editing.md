@@ -75,7 +75,7 @@ Kaydetmek için en az bir kart üretecek kadar alan doldurulmalıdır. Hangi ala
 **Tersini Ekle** alanına bir şey yazarsanız (örneğin `e`) oluşur. Ayrıntı:
 [Hazır not türleri](09-note-types.md#stock-types).
 
-> **Anki'den farkı:** Anki ilk alanı boş bir notu kaydetmez. TusAnkiM, şablonlardan herhangi biri
+> **Anki'den farkı:** Anki ilk alanı boş bir notu kaydetmez. TusAnkim, şablonlardan herhangi biri
 > kart üretiyorsa kaydeder; örneğin ters kartlı bir notta yalnızca **Arka** doluysa yalnız ters
 > kart oluşur.
 

@@ -20,8 +20,8 @@ oturumlarınızı gün gün listeler. Kronometre'yi **Desteler** ekranının alt
 **Kronometre** düğmesiyle veya **İstatistikler** ekranındaki **Çalışma serisi** kartına dokunarak
 açarsınız; Çalışma Takvimi'ni Kronometre başlığındaki takvim düğmesi açar.
 
-> **Anki'den farkı:** Kronometre ve Çalışma Takvimi TusAnkiM'e özgüdür; Anki'de karşılıkları
-> yoktur. Kronometre oturumları `.apkg` paketlerine girmez, TusAnkiM yedeklerinde saklanır.
+> **Anki'den farkı:** Kronometre ve Çalışma Takvimi TusAnkim'e özgüdür; Anki'de karşılıkları
+> yoktur. Kronometre oturumları `.apkg` paketlerine girmez, TusAnkim yedeklerinde saklanır.
 
 > **Web sürümünde:** Geniş bir tarayıcı penceresinde, çalışma ekranının yanındaki kenar çubuğunda
 > **⏱️ Kronometre** ve **Çalışma Takvimi** düğmeleri de bulunur.
@@ -187,7 +187,7 @@ birer kart olarak görünür:
 - Kartın solundaki dişli ve kartın kendisi **Çalışma Planlama**'yı açar.
 
 Hiç planınız yoksa bugünün altında **Çalışma planınız yok!** kartı ("Çalışma planı oluşturun,
-hangi gün ne çalışacağınızı TusAnkiM söylesin.") görünür; **Oluştur** plan sihirbazını açar. Planlarınız olup hiçbiri bugüne düşmüyorsa kart **Bugün için planınız yok!**
+hangi gün ne çalışacağınızı TusAnkim söylesin.") görünür; **Oluştur** plan sihirbazını açar. Planlarınız olup hiçbiri bugüne düşmüyorsa kart **Bugün için planınız yok!**
 der ve **Planlar** planlarınızı açar.
 
 <a id="exam-date"></a>
@@ -241,7 +241,7 @@ işlemeye devam eder.
 - Bir oturum başladığı çalışma gününe yazılır. Gün dönümünden önce başlayıp hâlâ çalışan
   kronometre **Bugün**'ün en üstünde görünmeye devam eder; **Bugün** toplamına gün dönümünden
   sonraki süresi eklenir.
-- Kaydedilmiş oturumlarınız ve Kronometre ayarlarınız TusAnkiM yedeklerine girer; çalışmakta
+- Kaydedilmiş oturumlarınız ve Kronometre ayarlarınız TusAnkim yedeklerine girer; çalışmakta
   olan kronometre girmez. Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md).
 
 <a id="study-calendar"></a>

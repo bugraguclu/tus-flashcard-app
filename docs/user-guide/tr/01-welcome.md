@@ -1,7 +1,7 @@
 ---
 id: welcome
-title: TusAnkiM nedir?
-summary: TusAnkiM'in ne işe yaradığı, verilerinizin nerede durduğu ve kılavuzun nasıl kullanılacağı.
+title: TusAnkim nedir?
+summary: TusAnkim'in ne işe yaradığı, verilerinizin nerede durduğu ve kılavuzun nasıl kullanılacağı.
 order: 1
 web_path: /yardim/tusankim-nedir
 app_help: help?article=welcome
@@ -11,9 +11,9 @@ app_screens:
 verified_against: local d6b3cf3 (2026-11-27; içerik denetimi, docs/claims/start-help-claims.md)
 ---
 
-# TusAnkiM nedir?
+# TusAnkim nedir?
 
-TusAnkiM, TUS'a (Tıpta Uzmanlık Eğitimi Giriş Sınavı) hazırlananlar için yapılmış bir bilgi kartı uygulamasıdır.
+TusAnkim, TUS'a (Tıpta Uzmanlık Eğitimi Giriş Sınavı) hazırlananlar için yapılmış bir bilgi kartı uygulamasıdır.
 Aralıklı tekrar zamanlayıcısı, verdiğiniz cevaplara ve ayarlarınıza göre kartları yeniden planlar;
 tam olarak ne zaman unutacağınızı ölçmez.
 Kendi kartlarınızı yazabilir, Anki'de hazırladığınız desteleri içe aktarabilir veya hazır TUS kart
@@ -78,10 +78,10 @@ Bkz. [TUS Kartları paketi](17-tus-card-pack.md).
 <a id="important"></a>
 ## Bilmeniz gerekenler
 
-- **Eğitim amaçlıdır.** TusAnkiM ve içindeki kartlar yalnızca eğitim ve sınava hazırlık içindir;
+- **Eğitim amaçlıdır.** TusAnkim ve içindeki kartlar yalnızca eğitim ve sınava hazırlık içindir;
   tıbbi tavsiye, tanı, tedavi önerisi veya klinik karar desteği değildir. Klinik kararlarda güncel
   resmî kaynaklara ve yetkili sağlık profesyonellerine başvurun.
-- **Bağımsız bir projedir.** TusAnkiM, Anki paketleriyle çalışır ama Anki'nin bir parçası
+- **Bağımsız bir projedir.** TusAnkim, Anki paketleriyle çalışır ama Anki'nin bir parçası
   değildir; Anki veya Ankitects ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.
   Anki'den farklı çalışan yerler bu kılavuzda **Anki'den farkı** notlarıyla belirtilir.
 - **Dil:** Uygulama Türkçe ve İngilizce kullanılabilir. Dili **Ayarlar › Genel › Dil** bölümünden

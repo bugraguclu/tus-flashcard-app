@@ -35,7 +35,7 @@ Deste listesinde filtrelenmiş desteler eğik ve mavi yazıyla, **⧉** işareti
 olamazlar, altlarına deste alamazlar ve sürüklenemezler.
 
 > **Anki'den farkı:** Anki, filtrelenmiş desteye aldığı kartları geçici olarak o desteye taşır.
-> TusAnkiM'de kartlar kendi destelerinde kalır; filtrelenmiş deste yalnızca hangi kartları
+> TusAnkim'de kartlar kendi destelerinde kalır; filtrelenmiş deste yalnızca hangi kartları
 > içerdiğinin listesini tutar. Filtrelenmiş desteler dışa aktarılmaz; kartları kendi destelerinde
 > dışa aktarılır.
 
@@ -208,7 +208,7 @@ açılır; çalışma ekranından geldiyseniz oturum hemen orada başlar. Hiçbi
 **Verdiğiniz ölçütlere uyan kart bulunamadı.** mesajı çıkar ve pencere açık kalır.
 
 > **Anki'den farkı:** Özel çalışmada "bugünkü yeni kart limitini artır" seçeneği yoktur, çünkü
-> TusAnkiM'de yeni kartların günlük sınırı yoktur. Bkz.
+> TusAnkim'de yeni kartların günlük sınırı yoktur. Bkz.
 > [Deste seçenekleri](06-deck-options.md#daily-limits).
 
 <a id="custom-study-options"></a>

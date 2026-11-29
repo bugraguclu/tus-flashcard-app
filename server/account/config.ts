@@ -18,7 +18,7 @@ export interface SmtpConfig {
     startTls: boolean;
     /** TLS from the first byte (usually port 465). */
     implicitTls: boolean;
-    /** `TusAnkiM <no-reply@example.com>` or a bare address. */
+    /** `TusAnkim <no-reply@example.com>` or a bare address. */
     from: string;
     /** Name this server gives itself in EHLO. */
     clientName: string;
@@ -132,7 +132,7 @@ function smtp(env: Environment): SmtpConfig | null {
     }
     const user = text(env, 'EMAIL_HOST_USER');
     const fromSetting = text(env, 'DEFAULT_FROM_EMAIL');
-    const from = fromSetting || (user.includes('@') ? `TusAnkiM <${user}>` : '');
+    const from = fromSetting || (user.includes('@') ? `TusAnkim <${user}>` : '');
     if (!from) throw new ConfigError('DEFAULT_FROM_EMAIL is required when EMAIL_HOST is set');
     if (/[\r\n]/.test(from)) throw new ConfigError('DEFAULT_FROM_EMAIL must be a single line');
     return {

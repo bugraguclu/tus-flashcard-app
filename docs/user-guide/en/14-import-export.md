@@ -9,15 +9,15 @@ app_screens:
   - "Import — app/import.tsx"
   - "Import Log — components/ImportLogView.tsx"
   - "Export — app/export.tsx, components/DeckExportSelector.tsx"
-  - "File hand-off (Share › TusAnkiM) — app/_layout.tsx; web: components/WebAppIntegrations.tsx"
+  - "File hand-off (Share › TusAnkim) — app/_layout.tsx; web: components/WebAppIntegrations.tsx"
   - "Settings › Data Management › Import and export — app/settings.tsx"
 verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 ---
 
 # Import and export
 
-This article explains how to bring cards made elsewhere into TusAnkiM (import) and how to save
-your own decks to a file (export). TusAnkiM works with Anki's `.apkg` and `.colpkg` packages and
+This article explains how to bring cards made elsewhere into TusAnkim (import) and how to save
+your own decks to a file (export). TusAnkim works with Anki's `.apkg` and `.colpkg` packages and
 with CSV/TSV/TXT text files. There is no automatic syncing between devices, so you also use these
 files when you move from one device to another.
 
@@ -29,7 +29,7 @@ The **Import** screen imports every supported file type. To open it:
 
 - On the **Decks** screen, tap **•••** at the top right › **Import**
 - **Settings › Data Management › Import decks and data**
-- Or send the file to TusAnkiM from another app (see [below](#open-from-files)).
+- Or send the file to TusAnkim from another app (see [below](#open-from-files)).
 
 1. Tap **Choose File** and pick the file.
 2. The app recognises the file type from its extension and shows the options for that type. To
@@ -53,8 +53,8 @@ before every package import
 <!-- In the app: file hand-off app/_layout.tsx:596-620; iOS document types app.json:25-75; web drag and drop components/WebAppIntegrations.tsx:58-116 -->
 
 On iPhone you can send an `.apkg`, `.colpkg`, `.csv`, `.tsv` or `.txt` file straight to
-TusAnkiM: in the **Files** app, touch and hold the file (the same works for a Mail attachment or a
-file received with AirDrop), tap **Share** and choose **TusAnkiM** from the list. The **Import**
+TusAnkim: in the **Files** app, touch and hold the file (the same works for a Mail attachment or a
+file received with AirDrop), tap **Share** and choose **TusAnkim** from the list. The **Import**
 screen opens with the file already chosen. Open a package with a `.zip` extension from
 inside the app with **Choose File**.
 
@@ -66,7 +66,7 @@ inside the app with **Choose File**.
 ## Deck packages (.apkg)
 <!-- In the app: Import › IMPORT OPTIONS (.apkg) app/import.tsx:878-915 -->
 
-Shared decks, and decks exported from Anki or from TusAnkiM, come in this format. The package is
+Shared decks, and decks exported from Anki or from TusAnkim, come in this format. The package is
 added to your collection; none of your own cards are deleted. The options:
 
 - **Import any learning progress** (on): cards arrive with the package's due dates, intervals and
@@ -271,20 +271,20 @@ For text files:
   name** and **Include unique identifier** (off). With the unique identifier included, importing
   the file again later updates the same notes instead of creating copies.
 
-Exports are written the way Anki writes them, so a file can go between TusAnkiM and Anki as many
+Exports are written the way Anki writes them, so a file can go between TusAnkim and Anki as many
 times as you like without anything in it changing.
 
 <a id="move-to-new-device"></a>
 ## Moving your collection to a new device
 <!-- In the app: Export (colpkg) app/export.tsx; Import (colpkg) app/import.tsx:449-458 -->
 
-TusAnkiM does not sync between devices; you move the collection with a file.
+TusAnkim does not sync between devices; you move the collection with a file.
 
 1. On the old device open **Decks › ••• › Export**. Keep all decks selected, the format on **Anki
    Collection Package (.colpkg)** and **Include media** on.
 2. Tap **Export**. In the share sheet, send the file to the new device with AirDrop, or keep it in
    iCloud Drive with **Save to Files**.
-3. On the new device install TusAnkiM, open the file with **Share › TusAnkiM**, tap **Import**
+3. On the new device install TusAnkim, open the file with **Share › TusAnkim**, tap **Import**
    and confirm **Replace Collection?**.
 4. Check your decks and a few cards. Only then delete the collection on the old device.
 
@@ -296,7 +296,7 @@ the pack's cards does not move this way.
 If you already added cards on the new device, they are deleted. Export those decks as **.apkg**
 first and import them again after the move. You use the same route to move a backup from the old
 device (see [Sharing a backup](15-backups-and-maintenance.md#share-backup)). If you are coming from
-Anki, see [Using TusAnkiM with Anki](19-using-with-anki.md).
+Anki, see [Using TusAnkim with Anki](19-using-with-anki.md).
 
 > **Different from Anki:** There is no syncing through an AnkiWeb account. A move always uses a file
 > and replaces the collection on the target device.
@@ -310,7 +310,7 @@ Anki, see [Using TusAnkiM with Anki](19-using-with-anki.md).
    Keep **Include media** on.
 3. Tap **Export** and send the file.
 
-The recipient can open the file in TusAnkiM with **Import**; Anki opens these packages too.
+The recipient can open the file in TusAnkim with **Import**; Anki opens these packages too.
 Check decks for personal notes or tags before you share them. Decks from the TUS Cards pack cannot
 be shared.
 
@@ -336,7 +336,7 @@ installed only from inside the app (see [TUS card pack](17-tus-card-pack.md)). B
 ## Related topics
 
 - [Backups and maintenance](15-backups-and-maintenance.md)
-- [Using TusAnkiM with Anki](19-using-with-anki.md)
+- [Using TusAnkim with Anki](19-using-with-anki.md)
 - [Decks](04-decks.md)
 - [Note types and card templates](09-note-types.md)
 - [Card Browser and search](10-browser-and-search.md)

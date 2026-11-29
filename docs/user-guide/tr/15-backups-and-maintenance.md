@@ -16,7 +16,7 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 # Yedekler ve bakım
 
-TusAnkiM koleksiyonunuzun yedeğini bu cihazda kendiliğinden alır. **Yedekler** ekranında yedekleri
+TusAnkim koleksiyonunuzun yedeğini bu cihazda kendiliğinden alır. **Yedekler** ekranında yedekleri
 görür, elle yedek alır, geri yükler veya bir yedeği dosya olarak dışa aktarırsınız. Bakım araçları
 koleksiyondaki tutarsızlıkları bulur ve onarır.
 

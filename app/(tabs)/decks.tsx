@@ -743,8 +743,8 @@ export default function DecksScreen() {
                     l('Kestirme eklenemedi', 'Could not add shortcut'),
                     __DEV__ && status === 'unavailable'
                         ? l(
-                            'Bu özellik Expo Go yerine TusAnkiM uygulama yapısında çalışır. Uygulamayı yeniden derleyip tekrar deneyin.',
-                            'This feature works in a TusAnkiM app build rather than Expo Go. Rebuild the app and try again.',
+                            'Bu özellik Expo Go yerine TusAnkim uygulama yapısında çalışır. Uygulamayı yeniden derleyip tekrar deneyin.',
+                            'This feature works in a TusAnkim app build rather than Expo Go. Rebuild the app and try again.',
                         )
                         : l('Kestirme eklenemedi. Lütfen tekrar deneyin.', 'The shortcut could not be added. Please try again.'),
                 ), 300);

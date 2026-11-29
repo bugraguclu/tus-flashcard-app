@@ -1,6 +1,6 @@
 import { inferImportFileType } from './importFile';
 
-/** A document Files hands over ("Open in TusAnkiM"). It names a file, never a screen. */
+/** A document Files hands over ("Open in TusAnkim"). It names a file, never a screen. */
 const FILE_URL = /^file:/i;
 
 /**

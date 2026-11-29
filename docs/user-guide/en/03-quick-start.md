@@ -77,12 +77,12 @@ See [Adding and editing cards](08-adding-and-editing.md).
 ### Bring in your Anki deck
 
 1. Move the `.apkg` file you exported from Anki to your iPhone (AirDrop, iCloud Drive, Files).
-2. In the **Files** app, tap the file and choose TusAnkiM from the share menu. Or, in TusAnkiM,
+2. In the **Files** app, tap the file and choose TusAnkim from the share menu. Or, in TusAnkim,
    go to **⋮ › Import › Choose File**.
 3. Check the options and tap **Import**.
 
 If you want to move your whole Anki collection, read
-[Using TusAnkiM with Anki](19-using-with-anki.md#move-whole-collection) first: a collection
+[Using TusAnkim with Anki](19-using-with-anki.md#move-whole-collection) first: a collection
 replacement replaces the existing cards. Check options and the affected scope; the app requires
 a safety backup and explicit confirmation before replacing the collection.
 

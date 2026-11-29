@@ -81,7 +81,7 @@ Deck**, change the steps and tap **Save**.
 ## Daily limits
 <!-- In the app: Deck Options › ? button of the Daily Limits card (app/deck-options.tsx:1146; button components/deck-options/SettingControls.tsx:38-51); the guide's "Learn more" link → this section. The study screen's "Increase Review Limit" button (app/(tabs)/index.tsx:3297-3306) opens this screen. -->
 
-> **Different from Anki:** TusAnkiM has no daily limit for new cards; this is a deliberate product
+> **Different from Anki:** TusAnkim has no daily limit for new cards; this is a deliberate product
 > decision. You can open as many new cards as you want to study. The new-card limit of a deck that
 > came from Anki is not applied; it is only kept for export. The daily limit for review cards works
 > as in Anki.
@@ -144,7 +144,7 @@ matches what they have already passed. With FSRS on, the two interval fields are
 chooses the first interval.
 
 > **Different from Anki:** In Anki, **Insertion order** changes the position numbers of new cards.
-> TusAnkiM does not touch position numbers. With **Random** selected and **New card gather order**
+> TusAnkim does not touch position numbers. With **Random** selected and **New card gather order**
 > set to **Deck**, new cards come in a shuffled order each day; the order stays the same within the
 > day.
 

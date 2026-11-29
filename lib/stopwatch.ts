@@ -569,7 +569,7 @@ export interface StopwatchAlert {
     blockIndex?: number;
 }
 
-/** Minutes past a break's end at which TUSBuddy reminds the learner again, and so does TusAnkiM. */
+/** Minutes past a break's end at which TUSBuddy reminds the learner again, and so does TusAnkim. */
 export const BREAK_OVERRUN_REMINDER_MINUTES: readonly number[] = [1, 3, 5];
 
 /** When the current phase's reminder is due, or null when that reminder is turned off. */

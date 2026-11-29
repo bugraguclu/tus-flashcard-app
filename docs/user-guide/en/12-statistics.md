@@ -26,7 +26,7 @@ explanations of the charts.
 > **Different from Anki:** Statistics includes a subset of Anki's graphs. There is no calendar
 > heatmap, no True Retention table, no card ease graph and none of the FSRS graphs (stability,
 > difficulty, retrievability). Only the **Added** chart takes you to the Card Browser. The
-> **Today** card, the **Study streak** and the **Decks** rows are TusAnkiM's own. To see which days
+> **Today** card, the **Study streak** and the **Decks** rows are TusAnkim's own. To see which days
 > you studied, use the [Study Calendar](13-stopwatch-and-calendar.md#study-calendar) instead of a
 > heatmap.
 

@@ -167,7 +167,7 @@ function LocalizedErrorFallback({
 
     const handleCopyDetails = async () => {
         try {
-            const report = `[TusAnkiM Error Report]\nMessage: ${message}\nStack: ${componentStack || 'N/A'}`;
+            const report = `[TusAnkim Error Report]\nMessage: ${message}\nStack: ${componentStack || 'N/A'}`;
             await Clipboard.setStringAsync(report);
             setCopied(true);
             setTimeout(() => setCopied(false), 2500);
@@ -432,7 +432,7 @@ function WebDbGate({ children }: { children: React.ReactNode }) {
                 {/* Locale discovery differs between static rendering and the user's browser.
                     Keep the hydration placeholder language-neutral so React can attach without
                     replacing the security-hardened server document. */}
-                <Text style={{ fontSize: FontSize.lg, color: Colors.textMuted, marginTop: Spacing.sm }}>TusAnkiM</Text>
+                <Text style={{ fontSize: FontSize.lg, color: Colors.textMuted, marginTop: Spacing.sm }}>TusAnkim</Text>
             </View>
         );
     }

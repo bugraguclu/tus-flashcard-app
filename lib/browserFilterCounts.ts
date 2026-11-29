@@ -198,7 +198,7 @@ export function countForTag(facets: BrowserTagFacetCounts, tag: string): number 
 }
 
 /**
- * Exact card/note count when `selectedTags` are combined with OR (AnkiDroid/TusAnkiM rule).
+ * Exact card/note count when `selectedTags` are combined with OR (AnkiDroid/TusAnkim rule).
  * An empty selection means no tag filter, which returns the full base-scope `total`.
  */
 export function countMatchingSelectedTags(

@@ -76,7 +76,7 @@ geldiniz** sayfası ise yalnızca ilk açılışta, listeden önce bir kez gelir
   gelirse **↻** ile yenileyin.
 - "Birkaç dakika", **Ayarlar**'daki **Önceden öğrenme sınırı** kadardır (varsayılan 20 dakika).
 
-> **Anki'den farkı:** TusAnkiM normal destelerde uygun yeni kartlara günlük kota uygulamaz;
+> **Anki'den farkı:** TusAnkim normal destelerde uygun yeni kartlara günlük kota uygulamaz;
 > **Yeni** sayısı TUS paketinde binlerce olabilir. Askı, gömme ve filtre rezervasyonu gibi uygunluk
 > kuralları sürer. **Tekrar** günlük limitlerle sınırlıdır. Filtrelenmiş oturumların ayrıca kendi
 > sayım ve toplama sınırları vardır. Bkz. [Deste seçenekleri](06-deck-options.md#daily-limits).
@@ -92,7 +92,7 @@ Destenin açıklamasını, bugünkü sayılarını ve gömülü kartlarını gö
 **••• › Genel bakış**'ı açın (bkz. [Genel bakış](#deck-overview)).
 
 > **Anki'den farkı:** Anki masaüstü önce Genel bakış ve **Şimdi çalış** düğmesini gösterir.
-> TusAnkiM'de AnkiMobile'daki gibi deste adına dokunmak çalışma ekranını açar; hazır kart varsa
+> TusAnkim'de AnkiMobile'daki gibi deste adına dokunmak çalışma ekranını açar; hazır kart varsa
 > sorusu gösterilir.
 
 Çalışma ekranının kendisi için bkz. [Çalışma ekranı](05-studying.md).
@@ -214,7 +214,7 @@ Deste alt desteleriyle birlikte gider; hedefte ad çakışırsa uygun olana kada
 Filtrelenmiş desteler ve TUS Kartları desteleri sürüklenemez; tutamaçları soluk görünür. Taşımanın
 geri alma düğmesi yoktur: yanlış yere bıraktıysanız desteyi yeniden sürükleyin.
 
-> **Anki'den farkı:** Resmî Anki masaüstü kılavuzu deste listesini alfabetik anlatır. TusAnkiM'de
+> **Anki'den farkı:** Resmî Anki masaüstü kılavuzu deste listesini alfabetik anlatır. TusAnkim'de
 > aynı düzeydeki uygun desteleri sürükleyerek sıralayabilirsiniz; yeni desteler sona eklenir.
 
 > **Web sürümünde:** Sürükleme fareyle de çalışır. Tutamacın üzerinde durunca bırakma kuralları
@@ -292,7 +292,7 @@ iPhone uygulamasında bir deste için Apple Kestirmeler kaydı oluşturmak için
    daha sonra yeniden deneyin.
 3. Başarılı ekleme sonrasında **Kestirme eklendi** mesajı çıkar; kestirme **Kestirmeler** uygulamasındadır.
 
-Kestirmeyi çalıştırmak ilgili deste bağlantısını TusAnkiM'e iletir. Ekleme penceresini iptal
+Kestirmeyi çalıştırmak ilgili deste bağlantısını TusAnkim'e iletir. Ekleme penceresini iptal
 etmek kestirme oluşturmaz. Siri/ana ekran kullanımı için bkz. [Kısayollar ve otomasyon](18-shortcuts-and-automation.md).
 
 > **Web sürümünde:** **Kısayol oluştur**, panoya yazma başarılıysa deste bağlantısını kopyalar.
@@ -330,7 +330,7 @@ deste formu ortak deste seçiciyi kullanır. Gösterilen desteler ve seçimin et
   açılır. Bkz. [Not türleri ve kart şablonları](09-note-types.md).
 
 > **Web sürümünde:** En az 768 CSS px genişlikte çalışma ekranının solunda kalıcı kenar çubuğu
-> bulunur. Üstteki **TusAnkiM** Desteler'e döner. Ortada aktif deste ağacı (rozetleri toplam kart
+> bulunur. Üstteki **TusAnkim** Desteler'e döner. Ortada aktif deste ağacı (rozetleri toplam kart
 > sayısıdır) veya deste seçili değilken **Tüm dersler** ve dersler görünür. Alt bölümde
 > **Kartlarım**, **İstatistik**, **Kronometre**, **Çalışma Takvimi**, **Desteler** ve **Ayarlar**
 > bağlantıları vardır. Dar ekranda kalıcı çubuk yoktur; ayara ve ekrana göre açılır gezinme

@@ -12,7 +12,7 @@ import { alert } from '../lib/confirm';
 import { useI18n } from '../hooks/useI18n';
 
 /**
- * The web address of TusAnkiM's x-callback automation: `/x-callback-url?action=addnote&type=…`.
+ * The web address of TusAnkim's x-callback automation: `/x-callback-url?action=addnote&type=…`.
  *
  * An iPhone receives the same requests as `tusankim://x-callback-url/<action>?…`, handled in
  * `app/_layout.tsx`. A browser cannot own that scheme, so the site answers here instead; the query

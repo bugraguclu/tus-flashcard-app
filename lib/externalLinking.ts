@@ -53,7 +53,7 @@ const MAX_EXTERNAL_URL_LENGTH = 32_768;
 const X_CALLBACK_URL = /^tusankim:\/\/x-callback-url(?:[/?#]|$)/i;
 
 /**
- * Read the AnkiMobile-style x-callback subset supported by TusAnkiM. Null for any URL that is not
+ * Read the AnkiMobile-style x-callback subset supported by TusAnkim. Null for any URL that is not
  * an x-callback request (a file, a screen address), which other code handles.
  */
 export function readExternalAppUrl(rawUrl: string): ExternalAppUrlReading | null {

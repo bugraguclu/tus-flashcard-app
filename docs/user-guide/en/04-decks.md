@@ -75,7 +75,7 @@ cards comes only on first launch, once, before the list.
   the list is open, tap **↻**.
 - "A few minutes" is the **Learn ahead limit** in **Settings** (20 minutes by default).
 
-> **Different from Anki:** TusAnkiM applies no daily quota to eligible new cards in regular decks;
+> **Different from Anki:** TusAnkim applies no daily quota to eligible new cards in regular decks;
 > **New** may number in the thousands in the TUS pack. Suspension, burying and filtered reservations
 > still affect eligibility. **Review** has daily caps. Filtered sessions have their own gathering
 > and count limits. See [Deck options](06-deck-options.md#daily-limits).
@@ -91,7 +91,7 @@ To see the deck's description, today's numbers and buried cards first, open
 **••• › Overview** (see [Overview](#deck-overview)).
 
 > **Different from Anki:** Desktop Anki first shows the overview and **Study Now** button.
-> As in AnkiMobile, tapping a deck name in TusAnkiM opens study; a ready card's question appears
+> As in AnkiMobile, tapping a deck name in TusAnkim opens study; a ready card's question appears
 > if one is available.
 
 For the study screen itself, see [Studying](05-studying.md).
@@ -212,7 +212,7 @@ Filtered decks and TUS Kartları decks cannot be dragged; their handles are dimm
 undo button: if you dropped a deck in the wrong place, drag it again.
 
 > **Different from Anki:** The official desktop Anki manual describes an alphabetical deck list.
-> TusAnkiM lets you reorder eligible siblings by dragging; new decks are appended.
+> TusAnkim lets you reorder eligible siblings by dragging; new decks are appended.
 
 > **In the web version:** Dragging also works with the mouse. Hovering over the handle shows the
 > drop rules as a tooltip.
@@ -288,7 +288,7 @@ To create an Apple Shortcuts entry for a deck in the iPhone app:
    warning; try again later.
 3. A successful addition shows **Shortcut added**; the entry is in the **Shortcuts** app.
 
-Running the shortcut passes the deck link to TusAnkiM. Cancelling the add sheet creates no
+Running the shortcut passes the deck link to TusAnkim. Cancelling the add sheet creates no
 shortcut. See [Shortcuts and automation](18-shortcuts-and-automation.md) for Siri/Home Screen use.
 
 > **In the web version:** **Create shortcut** copies the deck link if the clipboard write
@@ -326,7 +326,7 @@ use the shared deck picker. Available decks and the effect of selection depend o
   **Manage note types…**. See [Note types and card templates](09-note-types.md).
 
 > **In the web version:** At least 768 CSS px of width shows a permanent sidebar beside study.
-> **TusAnkiM** at the top returns to Decks. The middle shows the active deck tree (badges are total
+> **TusAnkim** at the top returns to Decks. The middle shows the active deck tree (badges are total
 > cards), or **All Subjects** and subjects with no deck selected. The lower section links to
 > **Card Browser**, **Stats**, **Stopwatch**, **Study Calendar**, **Decks** and **Settings**.
 > Narrow screens have no permanent bar; a navigation drawer can be available depending on

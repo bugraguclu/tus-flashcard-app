@@ -319,7 +319,7 @@ export interface AppSettings {
     /** Local clock time used by the daily review reminder. */
     studyNotificationHour?: number;
     studyNotificationMinute?: number;
-    /** Preserved Anki interchange metadata; TusAnkiM does not cap daily new cards. */
+    /** Preserved Anki interchange metadata; TusAnkim does not cap daily new cards. */
     dailyNewLimit: number;
     dailyReviewLimit: number;
     /** Minutes between learning steps for new cards. */
@@ -372,7 +372,7 @@ export interface AppSettings {
     waitForAudio?: boolean;
     answerAction?: AutoAdvanceAnswerAction;
     /**
-     * Preserved Anki collection metadata. New cards always ignore review caps in TusAnkiM.
+     * Preserved Anki collection metadata. New cards always ignore review caps in TusAnkim.
      */
     newCardsIgnoreReviewLimit?: boolean;
     /**

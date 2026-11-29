@@ -194,7 +194,7 @@ export function validateBackupContents(contents: string): { valid: true } | { va
             return validateCanonicalBackupData(data);
         }
 
-        // Older TusAnkiM exports predate canonical SQLite snapshots. Require at
+        // Older TusAnkim exports predate canonical SQLite snapshots. Require at
         // least one known payload field so an arbitrary JSON object cannot replace data.
         const legacyKeys = ['settings', 'sessionStats', 'cardStates', 'customCards'];
         return legacyKeys.some((key) => Object.prototype.hasOwnProperty.call(data, key))

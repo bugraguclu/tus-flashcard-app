@@ -84,7 +84,7 @@ değiştirmek, Farmakoloji'yi olduğu gibi bırakmak istiyorsanız Patoloji'nin 
 ## Günlük limitler
 <!-- Uygulamada: Deste seçenekleri › Günlük limitler kartının ? düğmesi (app/deck-options.tsx:1146; düğme components/deck-options/SettingControls.tsx:38-51) açılan rehberin "Daha fazla bilgi" bağlantısı → bu bölüm. Çalışma ekranındaki "Tekrar limitini artır" düğmesi (app/(tabs)/index.tsx:3297-3306) bu ekranı açar. -->
 
-> **Anki'den farkı:** TusAnkiM'de yeni kartlar için günlük sınır yoktur; bu bilinçli bir ürün
+> **Anki'den farkı:** TusAnkim'de yeni kartlar için günlük sınır yoktur; bu bilinçli bir ürün
 > kararıdır. Çalışmak istediğiniz kadar yeni kart açabilirsiniz. Anki'den gelen bir destedeki yeni
 > kart limiti uygulanmaz, yalnızca dışa aktarırken korunur. Tekrar kartlarının günlük limiti ise
 > Anki'deki gibi çalışır.
@@ -147,7 +147,7 @@ Adımları değiştirdiğinizde öğrenmedeki kartlar baştan başlamaz; geçtik
 yerden devam eder. FSRS açıkken iki aralık alanı gizlenir; ilk aralığı FSRS seçer.
 
 > **Anki'den farkı:** Anki'de **Ekleniş sırası** yeni kartların konum numaralarını değiştirir.
-> TusAnkiM konum numaralarına dokunmaz. **Rastgele** seçiliyse ve **Yeni kart toplama sırası**
+> TusAnkim konum numaralarına dokunmaz. **Rastgele** seçiliyse ve **Yeni kart toplama sırası**
 > **Deste** ise yeni kartlar her gün karışık bir sırayla gelir; sıra gün içinde aynı kalır.
 
 <a id="lapses"></a>

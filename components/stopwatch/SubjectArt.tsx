@@ -10,7 +10,7 @@ import { capsulePath, halfCapsulePath, turnedPolygon } from './svgShapes';
 
 /**
  * Pictures of the TUS courses for the Kronometre's cards and its course grid, where TUSBuddy
- * shows a picture of each course. They are TusAnkiM's own drawings — a stack of books for
+ * shows a picture of each course. They are TusAnkim's own drawings — a stack of books for
  * "Karışık", a bone, a flask, a stethoscope and so on — on a 48-unit grid; a subject without one
  * (a deck's own name) keeps its initial letter.
  */

@@ -136,13 +136,13 @@ Hakkında satırının alt satırına veya ayar listesine girmelidir.
 - Üst etiket: BİLDİRİMLER
 - Başlık: Günlük çalışma hatırlatması
 - Özet: Her gün seçtiğiniz saatte, zamanı gelmiş tekrar kartlarınız seçtiğiniz sınırı aşıyorsa bir hatırlatma gelir. Bildirime dokunmak Desteler'i açar.
-- Maddeler: (1) Yalnızca tekrar kartları sayılır; yeni kartlar ve öğrenme adımındaki kartlar sayılmaz. (2) Ses, titreşim, afiş ve Odak modları iPhone Ayarları › Bildirimler › TusAnkiM bölümünden yönetilir. İlk bildirimler sessizce Bildirim Merkezi'ne gelebilir. (3) Hatırlatmalar uygulamayı her açıp kapattığınızda yeniden hesaplanır; uygulama simgesinde rozet gösterilmez.
+- Maddeler: (1) Yalnızca tekrar kartları sayılır; yeni kartlar ve öğrenme adımındaki kartlar sayılmaz. (2) Ses, titreşim, afiş ve Odak modları iPhone Ayarları › Bildirimler › TusAnkim bölümünden yönetilir. İlk bildirimler sessizce Bildirim Merkezi'ne gelebilir. (3) Hatırlatmalar uygulamayı her açıp kapattığınızda yeniden hesaplanır; uygulama simgesinde rozet gösterilmez.
 - Not (web): Web sürümünde hatırlatma yalnızca uygulama bir tarayıcı sekmesinde açıkken gelir.
 
 **EN**
 - Title: Daily study reminder
 - Summary: Every day at the time you choose, a reminder arrives if the reviews due exceed the limit you picked. Tapping it opens Decks.
-- Points: (1) Only review cards count; new cards and cards in a learning step do not. (2) Sound, vibration, banners and Focus modes are managed in iPhone Settings › Notifications › TusAnkiM. The first reminders may arrive quietly in Notification Center. (3) Reminders are recalculated every time you open or leave the app; the app icon shows no badge.
+- Points: (1) Only review cards count; new cards and cards in a learning step do not. (2) Sound, vibration, banners and Focus modes are managed in iPhone Settings › Notifications › TusAnkim. The first reminders may arrive quietly in Notification Center. (3) Reminders are recalculated every time you open or leave the app; the app icon shows no badge.
 - Note (web): In the web version, reminders arrive only while the app is open in a browser tab.
 
 | ID | Yer | Tür | TR | EN | Durum |
@@ -304,4 +304,4 @@ Hepsi `lib/permissions.ts:20-41` üzerinden açılır: iPhone'da **Ayarları Aç
 | ID | Yer | Tür | TR | EN | Durum |
 | --- | --- | --- | --- | --- | --- |
 | help.automation.saved | Bağlantıyla açılan not kaydedilince, `app/editor.tsx:983-995` | uyarı | Tamamlandı — Not kaydedildi; N kart oluşturuldu. | Done — Note saved; N card(s) created. | Mevcut — koru |
-| help.decks.shortcutFailed | Kestirme eklenemedi, `app/(tabs)/decks.tsx:726-731` | uyarı | Kestirme eklenemedi — Kestirme eklenemedi. Lütfen tekrar deneyin. | Could not add shortcut — The shortcut could not be added. Please try again. | Mevcut — koru (2026-11-08; `in-app/01-decks.md` › `help.decks.shortcut.failed` metniyle uygulandı. Expo Go metni yalnızca geliştirme yapısında, `unavailable` durumunda kalır. Eski metin: "Bu özellik Expo Go yerine TusAnkiM uygulama yapısında çalışır. Uygulamayı yeniden derleyip tekrar deneyin.") |
+| help.decks.shortcutFailed | Kestirme eklenemedi, `app/(tabs)/decks.tsx:726-731` | uyarı | Kestirme eklenemedi — Kestirme eklenemedi. Lütfen tekrar deneyin. | Could not add shortcut — The shortcut could not be added. Please try again. | Mevcut — koru (2026-11-08; `in-app/01-decks.md` › `help.decks.shortcut.failed` metniyle uygulandı. Expo Go metni yalnızca geliştirme yapısında, `unavailable` durumunda kalır. Eski metin: "Bu özellik Expo Go yerine TusAnkim uygulama yapısında çalışır. Uygulamayı yeniden derleyip tekrar deneyin.") |
