@@ -78,6 +78,7 @@ flatten(decks, 0);
   <div class="w-full max-w-[920px] mx-auto flex-1 flex flex-col min-h-0">
     <!-- Header matching app/(tabs)/decks.tsx -->
     <div class="px-4 sm:px-5 py-2 bg-white flex items-center justify-between gap-2 shrink-0">
+      <button type="button" data-deck-movement-settings aria-label="Deste taşıma ayarı" class="demo-icon-button"><DemoIcons name="settings" size={22} /></button>
       <h3 data-demo-deck-heading tabindex="-1" class="flex-1 text-[22px] leading-[28px] font-semibold text-ink tracking-[-0.01em]">Desteler</h3>
       <button
         type="button"
@@ -97,6 +98,7 @@ flatten(decks, 0);
         <span class="demo-col-learn text-gradeHard">Öğrenme</span>
         <span class="demo-col-review text-gradeGood">Tekrar</span>
       </span>
+      <span class="w-11 shrink-0" aria-hidden="true"></span>
     </div>
 
     <!-- Scrollable hierarchical deck list -->
@@ -148,4 +150,27 @@ flatten(decks, 0);
       ))}
     </div>
   </div>
+<dialog data-deck-movement-dialog class="demo-dialog demo-screen-dialog"></dialog>
+<template data-deck-menu-icon><DemoIcons name="more" size={22} /></template>
+<template data-deck-close-icon><DemoIcons name="close" size={22} /></template>
+<template data-deck-toggle-icon><DemoIcons name="chevron-down" size={20} /></template>
 </div>
+<script>
+  import { setupDemoDeckMovement } from '../../scripts/demoDeckMovement';
+  function setup() {
+    document.querySelectorAll<HTMLElement>('[data-demo-screen="decks"]').forEach((screen) => {
+      setupDemoDeckMovement(screen);
+    });
+  }
+  document.addEventListener('astro:page-load', setup);
+  setup();
+</script>
+<style is:global>
+  .demo-deck-drag-source { opacity: .22; }
+  .demo-deck-drop-target { background: var(--color-accent-light, #e6f3f1); }
+  .demo-deck-drag-preview { position: fixed; z-index: 1000; pointer-events: none; max-width: 260px; padding: 12px; border-radius: 12px; background: white; color: #24292c; box-shadow: 0 8px 24px rgb(0 0 0 / .18); font-size: 14px; }
+  [data-personal-toggle][hidden] { display: none; }
+  [data-deck-movement-dialog] .demo-setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
+  [data-deck-movement-dialog] .demo-setting-row input { width: 44px; height: 24px; accent-color: #4b9e94; }
+  [data-deck-movement-dialog] .demo-dialog-body { display: flex; flex-direction: column; gap: 12px; }
+</style>

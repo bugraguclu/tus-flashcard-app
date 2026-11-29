@@ -1,5 +1,6 @@
 import type { DemoDeckChoice } from './demoControls';
 import { deckContains } from './demoDeckTree';
+import { projectDemoDeckMoves } from './demoDeckMoveState';
 
 export function demoElement<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', className = '') {
   const node = document.createElement(tag);
@@ -30,7 +31,8 @@ export function renderDemoDeckTree(options: {
   query?: string;
   sidebar?: boolean;
 }) {
-  const { root, list, decks, selected, expanded, select, sidebar = false } = options;
+  const { root, list, selected, expanded, select, sidebar = false } = options;
+  const decks = projectDemoDeckMoves(root, options.decks);
   const query = options.query?.trim().toLocaleLowerCase('tr') ?? '';
   list.replaceChildren();
   const visible = new Set<string>();

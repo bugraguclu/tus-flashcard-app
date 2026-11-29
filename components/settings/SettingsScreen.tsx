@@ -306,8 +306,11 @@ function SwipeSensitivitySlider({ value, onChange, label, summary, styles }: {
  * own in the Settings stack, so the back swipe on a category returns to the list; the draft they
  * edit is shared through `SettingsDraftProvider`.
  */
-export default function SettingsScreen({ section: activeSection }: { section: SectionId | null }) {
+export default function SettingsScreen({ section: activeSection, focusSetting: setting }: { section: SectionId | null; focusSetting?: string }) {
     const router = useRouter();
+    const scrollRef = useRef<ScrollView>(null);
+    const focusedSettingRef = useRef<string | undefined>(undefined);
+    useEffect(() => { focusedSettingRef.current = undefined; }, [setting]);
     const { refreshSettings: refreshData } = useAppSettingsActions();
     const { invalidateCollection, markSchedulingStale } = useCollectionInvalidation();
     const { refreshCatalogAccess } = useCatalogStatus();
@@ -870,6 +873,19 @@ export default function SettingsScreen({ section: activeSection }: { section: Se
 
     const renderGeneral = useCallback(() => (
         <>
+            <View onLayout={(event) => {
+                if (setting === 'deckMovementEnabled' && focusedSettingRef.current !== setting) {
+                    focusedSettingRef.current = setting;
+                    scrollRef.current?.scrollTo({ y: event.nativeEvent.layout.y, animated: false });
+                }
+            }} nativeID="deckMovementEnabled">
+                <Card divided title={l('Desteler', 'Decks')}>
+                    <SwitchRow title={l('Destelerini taşımaya izin ver', 'Allow moving decks')}
+                        summary={l('Deste adına basılı tutup sürükleyerek taşıyın. TUS Kartları desteleri taşınamaz.', 'Touch and hold a deck name to drag it. TUS Cards decks cannot be moved.')}
+                        value={settings.deckMovementEnabled === true}
+                        onValueChange={(value) => updateSetting('deckMovementEnabled', value)} />
+                </Card>
+            </View>
             <Card padded title={l('Dil', 'Language')}>
                 <SegmentedControl
                     fill
@@ -965,7 +981,7 @@ export default function SettingsScreen({ section: activeSection }: { section: Se
                 onPress={handleResetSettings}
             />
         </>
-    ), [colors, handleResetSettings, l, settings, styles, updateSetting]);
+    ), [colors, handleResetSettings, l, settings, styles, updateSetting, setting]);
 
     const renderNewStudy = () => (
         <>
@@ -1473,6 +1489,7 @@ export default function SettingsScreen({ section: activeSection }: { section: Se
                 ) : undefined}
             />
             <ScrollView
+                ref={scrollRef}
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={styles.scrollContent}
                 contentInsetAdjustmentBehavior="never"

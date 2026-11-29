@@ -359,6 +359,8 @@ export function renameDeck(id: number, newName: string): void {
     );
     const subtreeIds = new Set(subtree.map((row) => row.id));
     for (const row of subtree) {
+        // A legacy personal ancestor must never carry owned catalog descendants with it.
+        assertCatalogDeckNotRenamable(row.id);
         const resolvedName = row.id === id
             ? newName
             : `${newName}::${row.name.slice(oldPrefix.length)}`;
@@ -570,6 +572,9 @@ export function reorderDeckRelative(
     const deck = getDeck(deckId);
     const target = getDeck(targetDeckId);
     if (!deck || !target) throw new Error(translateActive('decks.notFound'));
+    for (const descendant of getAllDecks()) {
+        if (descendant.name.startsWith(`${deck.name}::`)) assertCatalogDeckNotRenamable(descendant);
+    }
     if (deck.id === target.id) return deck.name;
     if (target.name.startsWith(`${deck.name}::`)) {
         throw new Error(translateActive('decks.cannotPlaceBesideOwnSubdeck'));
@@ -597,8 +602,17 @@ export function reorderDeckRelative(
     const nowSec = Math.floor(Date.now() / 1000);
     for (let index = 0; index < siblings.length; index++) {
         const sibling = siblings[index];
-        if (sibling.sortOrder === index) continue;
-        sibling.sortOrder = index;
+        // Reordering personal decks never rewrites catalog metadata.
+        if (isCatalogDeck(sibling)) continue;
+        const previousCatalog = siblings.slice(0, index).reverse().find(isCatalogDeck);
+        const nextCatalog = siblings.slice(index + 1).find(isCatalogDeck);
+        const start = previousCatalog ? siblings.indexOf(previousCatalog) : -1;
+        const end = nextCatalog ? siblings.indexOf(nextCatalog) : siblings.length;
+        const low = previousCatalog?.sortOrder ?? -1;
+        const high = nextCatalog?.sortOrder ?? (low + end - start);
+        const order = low + (high - low) * (index - start) / (end - start);
+        if (sibling.sortOrder === order) continue;
+        sibling.sortOrder = order;
         sibling.mod = nowSec;
         sibling.usn = -1;
         saveDeck(sibling);

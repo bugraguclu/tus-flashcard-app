@@ -1,3 +1,5 @@
+import { useDeckMovement } from '../../components/decks/useDeckMovement';
+import { useReduceMotion } from '../../hooks/useReduceMotion';
 // Anki-style deck list: the app's landing screen. Deck tree with per-deck counts,
 // tap-to-study (parents include their subdecks), a gear menu per deck (rename,
 // options/limits, custom study, delete) and drag-and-drop nesting via the row handle or a held deck name.
@@ -8,6 +10,7 @@ import * as Clipboard from 'expo-clipboard';
 import * as Linking from 'expo-linking';
 import {
     View,
+    AppState,
     FlatList,
     TouchableOpacity,
     StyleSheet,
@@ -203,6 +206,7 @@ export default function DecksScreen() {
     const colors = useThemeColors();
     const styles = useMemo(() => createStyles(colors), [colors]);
     const { settings } = useAppSettings();
+    const reduceMotion = useReduceMotion();
     const { collectionVersion, invalidateCollection } = useCollectionInvalidation();
     const { activeDeckName, setActiveDeckName } = useStudyScope();
     const { catalogInstalled, catalogInstalling } = useCatalogStatus();
@@ -353,6 +357,14 @@ export default function DecksScreen() {
         cancel: () => void;
     } | null>(null);
 
+    useFocusEffect(useCallback(() => () => dragHandlersRef.current?.cancel(), []));
+    useEffect(() => {
+        const subscription = AppState.addEventListener('change', (state) => {
+            if (state !== 'active') dragHandlersRef.current?.cancel();
+        });
+        return () => subscription.remove();
+    }, []);
+
     useEffect(() => {
         if (Platform.OS === 'android') {
             UIManager.setLayoutAnimationEnabledExperimental?.(true);
@@ -368,6 +380,7 @@ export default function DecksScreen() {
     // Rows already on screen slide to their new places (ease in and out); subdecks that appear fade
     // in easing out, and those that go leave a fifth faster, so a collapse never holds the list up.
     const animateDeckTreeLayout = useCallback(() => {
+        if (reduceMotion) return;
         LayoutAnimation.configureNext({
             duration: DECK_TREE_LAYOUT_MS,
             update: { type: LayoutAnimation.Types.easeInEaseOut },
@@ -378,7 +391,7 @@ export default function DecksScreen() {
                 duration: exitDuration(DECK_TREE_LAYOUT_MS),
             },
         });
-    }, []);
+    }, [reduceMotion]);
 
     // The context learns the install state one effect after this screen first renders, which would
     // flash the locked row at a learner who already owns the pack; the collection itself is the
@@ -871,12 +884,20 @@ export default function DecksScreen() {
         });
     };
 
+    const movement = useDeckMovement(settings.deckMovementEnabled === true, (oldName, nextName) => {
+        animateDeckTreeLayout();
+        updateExpandedDecks((prev) => remapExpandedDeckPaths(prev, oldName, nextName, getParentDeckName(nextName)));
+        followActiveDeckRename(oldName, nextName);
+        refresh();
+    });
+
     // The menu is a sheet of its own: a dialog or sheet chosen in it opens once it has gone.
     const handleDeckMenuAction = (deck: Deck, action: DeckRowMenuAction) => {
         switch (action) {
             case 'overview': openDeckMenuRoute(`/deck-overview?deck=${encodeURIComponent(deck.name)}`); return;
             case 'add': openDeckMenuRoute(isCatalogDeck(deck) ? '/editor' : `/editor?deckId=${deck.id}`); return;
             case 'browse': openDeckMenuRoute(`/browser?deck=${encodeURIComponent(deck.name)}`); return;
+            case 'move': runAfterDeckModalClose(() => movement.open(deck)); return;
             case 'rename': runAfterDeckModalClose(() => openRename(deck)); return;
             case 'createSubdeck': runAfterDeckModalClose(() => openCreateSubdeck(deck)); return;
             case 'options': openDeckMenuRoute(`/deck-options?deckId=${deck.id}`); return;
@@ -1053,7 +1074,7 @@ export default function DecksScreen() {
     };
 
     const beginDeckDrag = (node: DeckTreeNode, pageY: number) => {
-        if (node.deck.isFiltered || isCatalogDeck(node.deck)) return;
+        if (!movement.allow(node.deck)) return;
         draggingRef.current = node.deck.name;
         dragPageYRef.current = pageY;
         dropTargetRef.current = null;
@@ -1063,7 +1084,8 @@ export default function DecksScreen() {
         dragPreviewLift.stopAnimation();
         dragPreviewLift.setValue(0);
         // The picked-up deck rises to full size without overshooting it.
-        Animated.spring(dragPreviewLift, {
+        if (reduceMotion) dragPreviewLift.setValue(1);
+        else Animated.spring(dragPreviewLift, {
             toValue: 1,
             ...MotionSpring.lift,
             useNativeDriver: NATIVE_DRIVER,
@@ -1087,6 +1109,7 @@ export default function DecksScreen() {
      * (web) and VoiceOver's actions on it. Returns whether it moved.
      */
     const stepDeck = (deck: Deck, direction: 'up' | 'down'): boolean => {
+        if (!movement.allow(deck)) return false;
         const parent = getParentDeckName(deck.name);
         const siblings = getAllDecks()
             .filter((entry) => getParentDeckName(entry.name) === parent)
@@ -1116,7 +1139,7 @@ export default function DecksScreen() {
 
         if (!dragged || !target) return;
         const deck = getAllDecks().find((entry) => entry.name === dragged);
-        if (!deck) return;
+        if (!deck || !movement.allow(deck)) return;
 
         const decoded = decodeDeckDropTarget(target);
         if (!decoded) return;
@@ -1234,7 +1257,7 @@ export default function DecksScreen() {
         const isDropBefore = rowDropTarget?.placement === 'before';
         const isDropAfter = rowDropTarget?.placement === 'after';
         const rowDropFeedback = rowDropTarget ? dragDropFeedback : null;
-        const dragResponder = !deck.isFiltered && !isCatalogDeck(deck)
+        const dragResponder = settings.deckMovementEnabled === true && !deck.isFiltered && !isCatalogDeck(deck)
             ? getDragResponder(node)
             : null;
         const maxIndentDepth = isCompact ? 4 : 10;
@@ -1250,7 +1273,7 @@ export default function DecksScreen() {
                     styles.deckRow,
                     { paddingLeft: contentIndent },
                     press.pressed && styles.deckRowPressed,
-                    isDragging && styles.deckRowDragging,
+                    isDragging && (reduceMotion ? { opacity: 0.22 } : styles.deckRowDragging),
                     isInsideDropTarget && styles.deckRowDropTarget,
                 ]}
                 {...HOVER_ROW_PROPS}
@@ -1297,21 +1320,22 @@ export default function DecksScreen() {
                     <View style={styles.expandBtn} />
                 )}
 
-                <View style={styles.deckMain}>
-                    <DeckNameButton
-                        style={styles.deckNameTouchable}
-                        onPress={() => handleStudyDeck(deck.name)}
-                        onPressedChange={press.onPressedChange}
-                        drag={dragResponder ? {
-                            begin: (pageY) => dragHandlersRef.current?.begin(node, pageY),
-                            move: (pageY) => dragHandlersRef.current?.move(pageY),
-                            complete: () => dragHandlersRef.current?.complete(),
-                            cancel: () => dragHandlersRef.current?.cancel(),
-                        } : undefined}
-                        accessibilityLabel={l(`${displayName} destesini çalış`, `Study ${displayName} deck`)}
-                        accessibilityHint={dragResponder ? l('Taşımak için basılı tutup sürükleyin', 'Touch and hold, then drag to move') : undefined}
-                        {...webTitle(l(`${displayName}: çalış`, `${displayName}: study`))}
-                    >
+                <DeckNameButton
+                    style={styles.deckMain}
+                    onPress={() => handleStudyDeck(deck.name)}
+                    onPressedChange={press.onPressedChange}
+                    onHold={() => movement.allow(deck)}
+                    drag={dragResponder ? {
+                        begin: (pageY) => dragHandlersRef.current?.begin(node, pageY),
+                        move: (pageY) => dragHandlersRef.current?.move(pageY),
+                        complete: () => dragHandlersRef.current?.complete(),
+                        cancel: () => dragHandlersRef.current?.cancel(),
+                    } : undefined}
+                    accessibilityLabel={l(`${displayName} destesini çalış`, `Study ${displayName} deck`)}
+                    accessibilityHint={dragResponder ? l('Taşımak için basılı tutup sürükleyin', 'Touch and hold, then drag to move') : undefined}
+                    {...webTitle(l(`${displayName}: çalış`, `${displayName}: study`))}
+                >
+                    <View style={styles.deckNameTouchable}>
                         <View style={styles.deckNameRow}>
                             <Text
                                 style={[
@@ -1323,7 +1347,7 @@ export default function DecksScreen() {
                                 {displayName}
                             </Text>
                         </View>
-                    </DeckNameButton>
+                    </View>
 
                     <DeckListCounts
                         newCount={node.newCount}
@@ -1335,11 +1359,11 @@ export default function DecksScreen() {
                             {l('Deste seçmeden eklediğiniz kartlar buraya gelir.', 'Cards you add without choosing a deck go here.')}
                         </Text>
                     ) : null}
-                </View>
+                </DeckNameButton>
 
                 {dragResponder && (
                     <DeckDragHandle
-                        style={[styles.dragHandle, isDragging && styles.dragHandleActive]}
+                        style={[styles.dragHandle, isDragging && !reduceMotion && styles.dragHandleActive]}
                         displayName={displayName}
                         panHandlers={dragResponder.panHandlers}
                         onStep={(direction) => stepDeck(deck, direction)}
@@ -1348,15 +1372,14 @@ export default function DecksScreen() {
                     </DeckDragHandle>
                 )}
                 {!dragResponder && (
-                    <View
+                    <DeckNameButton
                         style={[styles.dragHandle, styles.dragHandleDisabled]}
-                        accessible
-                        accessibilityLabel={deck.isFiltered
-                            ? l('Filtrelenmiş desteler alt deste olarak taşınamaz', 'Filtered decks cannot be moved into the deck tree')
-                            : l('Hazır paket desteleri taşınamaz', 'Ready-made pack decks cannot be moved')}
+                        onPress={() => movement.allow(deck)}
+                        onHold={() => movement.allow(deck)}
+                        accessibilityLabel={l(`${displayName} destesini taşı`, `Move ${displayName} deck`)}
                     >
                         <DragHandleIcon color={colors.textMuted} />
-                    </View>
+                    </DeckNameButton>
                 )}
 
                 <IconButton
@@ -1375,6 +1398,9 @@ export default function DecksScreen() {
         dragDropFeedback,
         draggingDeck,
         getDragResponder,
+        settings.deckMovementEnabled,
+        movement.allow,
+        reduceMotion,
         handleStudyDeck,
         isCompact,
         l,
@@ -1840,6 +1866,7 @@ export default function DecksScreen() {
             )}
 
             {/* Kept mounted with the deck it was opened for, so the sheet can slide away. */}
+            {movement.picker}
             <DeckRowMenu
                 visible={modal?.kind === 'menu'}
                 deckName={deckMenu?.deck.name ?? ''}

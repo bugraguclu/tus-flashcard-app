@@ -111,6 +111,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     ninePointTouchEnabled: true,
     questionTapActions: DEFAULT_QUESTION_TAP_ACTIONS,
     answerTapActions: DEFAULT_ANSWER_TAP_ACTIONS,
+    deckMovementEnabled: false,
     gesturesEnabled: false,
     swipeSensitivity: 100,
     swipeLeftAction: 'tools',
@@ -507,6 +508,7 @@ function loadAppSettingsMeta(): Partial<AppSettings> {
             ninePointTouchEnabled: parsed.ninePointTouchEnabled !== false,
             questionTapActions: normalizeReviewTapActions(parsed.questionTapActions, DEFAULT_QUESTION_TAP_ACTIONS),
             answerTapActions: normalizeReviewTapActions(parsed.answerTapActions, DEFAULT_ANSWER_TAP_ACTIONS),
+            deckMovementEnabled: parsed.deckMovementEnabled === true,
             gesturesEnabled: Boolean(parsed.gesturesEnabled),
             swipeSensitivity: normalizeSwipeSensitivity(parsed.swipeSensitivity),
             swipeLeftAction: normalizeReviewSwipeAction(parsed.swipeLeftAction, 'tools'),
@@ -588,6 +590,7 @@ function persistAppSettingsMeta(settings: AppSettings): void {
         ninePointTouchEnabled: settings.ninePointTouchEnabled,
         questionTapActions: settings.questionTapActions,
         answerTapActions: settings.answerTapActions,
+        deckMovementEnabled: settings.deckMovementEnabled === true,
         gesturesEnabled: settings.gesturesEnabled,
         swipeSensitivity: settings.swipeSensitivity,
         swipeLeftAction: settings.swipeLeftAction,
@@ -837,6 +840,7 @@ export function validateSettings(settings: Record<string, unknown>): AppSettings
     validated.ninePointTouchEnabled = validated.ninePointTouchEnabled !== false;
     validated.questionTapActions = normalizeReviewTapActions(validated.questionTapActions, DEFAULT_QUESTION_TAP_ACTIONS);
     validated.answerTapActions = normalizeReviewTapActions(validated.answerTapActions, DEFAULT_ANSWER_TAP_ACTIONS);
+    validated.deckMovementEnabled = validated.deckMovementEnabled === true;
     validated.gesturesEnabled = Boolean(validated.gesturesEnabled);
     validated.swipeSensitivity = normalizeSwipeSensitivity(validated.swipeSensitivity);
     validated.swipeLeftAction = normalizeReviewSwipeAction(validated.swipeLeftAction, 'tools');

@@ -148,6 +148,19 @@ describe('deck name tap and hold', () => {
         expect(normalButton.props.onLongPress).toBeUndefined();
     });
 
+    it('warns on a blocked hold without studying when the finger lifts', () => {
+        const onHold = vi.fn();
+        act(() => { renderer = TestRenderer.create(React.createElement(DeckNameButton, { ...props(), drag: undefined, onHold })); });
+        const normal = renderer!.root.findByType('Pressable' as unknown as typeof DeckNameButton);
+        act(() => normal.props.onPressIn());
+        act(() => normal.props.onLongPress());
+        act(() => normal.props.onPressOut());
+        act(() => normal.props.onPress());
+        expect(onHold).toHaveBeenCalledOnce();
+        expect(onPress).not.toHaveBeenCalled();
+        expect(drag.begin).not.toHaveBeenCalled();
+    });
+
     it('supports web keyboard and assistive activation without a duplicate pointer click', () => {
         Object.assign(Platform, { OS: 'web' });
         render();

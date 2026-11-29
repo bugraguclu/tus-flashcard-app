@@ -285,6 +285,8 @@ export interface AppSettings {
     ninePointTouchEnabled?: boolean;
     questionTapActions?: ReviewTapActionMap;
     answerTapActions?: ReviewTapActionMap;
+    /** Opt-in for deck-list drag and the equivalent Move deck menu action; default off. */
+    deckMovementEnabled?: boolean;
     gesturesEnabled?: boolean;
     swipeSensitivity?: number;
     swipeLeftAction?: ReviewGestureAction;

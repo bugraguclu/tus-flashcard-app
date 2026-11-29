@@ -1,4 +1,5 @@
 import type { DemoDeckChoice } from './demoControls';
+import { projectDemoDeckMoves } from './demoDeckMoveState';
 import { demoButton, demoElement, demoIcon } from './demoDeckViews';
 
 /** The home sandbox uses the same deck-list rows and columns as the larger tablet demo. */
@@ -9,7 +10,8 @@ export function renderDemoDeckList(options: {
   counts: (id: string) => { new: number; learning: number; review: number };
   select: (id: string) => void;
 }) {
-  const { root, decks, expanded, counts, select } = options;
+  const { root, expanded, counts, select } = options;
+  const decks = projectDemoDeckMoves(root, options.decks);
   const list = root.querySelector<HTMLElement>('[data-demo-deck-rows]')!;
   list.replaceChildren();
   for (const deck of decks.filter((deck) => !deck.isAll)) {
@@ -22,6 +24,8 @@ export function renderDemoDeckList(options: {
     if (!visible) continue;
     const row = demoElement('div', '', 'demo-deck-row');
     row.dataset.deckRow = deck.id;
+    row.dataset.parent = deck.parentId ?? '';
+    row.dataset.depth = String(deck.depth ?? 0);
     row.style.setProperty('--depth', String(deck.depth ?? 0));
     if (decks.some((item) => item.parentId === deck.id)) {
       const toggle = demoButton('', () => {

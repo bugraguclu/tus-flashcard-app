@@ -17,6 +17,7 @@ interface DeckNameButtonProps {
     title?: string;
     onPress: () => void;
     drag?: DeckNameDragHandlers;
+    onHold?: () => void;
     /**
      * Web with a mouse only: whether the button is held on the name. The row then draws the
      * feedback across its whole width, as a desktop list does, instead of the name fading. A
@@ -79,6 +80,7 @@ export default function DeckNameButton(props: DeckNameButtonProps) {
         setPressed(true);
         setPressed(false, TAP_FLASH_MS);
     };
+    const blockedHold = useRef(false);
     const gesture = useRef({
         timer: null as ReturnType<typeof setTimeout> | null,
         active: false,
@@ -167,8 +169,10 @@ export default function DeckNameButton(props: DeckNameButtonProps) {
     } : {};
 
     if (!drag) return (
-        <Pressable style={[style, faded && { opacity: PRESSED_OPACITY }]} onPress={() => { flashIfUnseen(); onPress(); }} accessibilityRole="button"
-            onPressIn={() => setPressed(true, HIGHLIGHT_DELAY_MS)}
+        <Pressable style={[style, faded && { opacity: PRESSED_OPACITY }]} onPress={() => { if (!blockedHold.current) { flashIfUnseen(); onPress(); } }} accessibilityRole="button"
+            onPressIn={() => { blockedHold.current = false; setPressed(true, HIGHLIGHT_DELAY_MS); }}
+            delayLongPress={HOLD_DELAY_MS}
+            onLongPress={props.onHold ? () => { blockedHold.current = true; release(); props.onHold?.(); } : undefined}
             onPressOut={release}
             accessibilityLabel={accessibilityLabel}
             {...(Platform.OS === 'web' ? { title, dataSet: ROW_PRIMARY_DATA } : {})}>

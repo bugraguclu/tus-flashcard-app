@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastVerified": "2026-11-27",
+  "lastVerified": "2026-11-29",
   "product": "TusAnkiM",
   "sources": [
     {
@@ -291,7 +291,7 @@
       "priority": 1,
       "platform": "iOS and iPadOS deck list",
       "url": "https://docs.ankiweb.net/ankimobile/deck-list",
-      "useFor": ["tapping a deck switches to study mode", "deck actions kept off the tap target", "deck count categories; TusAnkiM column layout is product-specific", "short tap remains study; a 450 ms deck-name hold reuses TusAnkiM drag/reorder, a product-specific gesture; lib/deckNameButton.test.ts and lib/deckDropTarget.test.ts"]
+      "useFor": ["tapping a deck switches to study mode", "deck actions kept off the tap target", "deck count categories; TusAnkiM column layout is product-specific", "short tap remains study; TusAnkiM product-specific 450 ms row hold is opt-in (default off), with a direct Settings link, locked catalog notice and accessible Move deck picker; existing move/reorder persistence, not an Anki gesture claim; lib/deckNameButton.test.ts, lib/deckMovementSafety.test.ts, lib/deckMovementUi.test.ts and lib/deckDropTarget.test.ts"]
     },
     {
       "id": "ankimobile-study-screen",

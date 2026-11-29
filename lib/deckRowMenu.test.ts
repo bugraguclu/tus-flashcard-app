@@ -4,11 +4,11 @@ import { deckRowMenuActions, deckRowMenuLabel, type DeckRowMenuAction } from './
 const regular = { isFiltered: false, isCatalog: false, buriedCount: 0 };
 
 describe('deck list ••• menu', () => {
-    it('lists a regular deck’s actions in AnkiDroid’s order, after Overview', () => {
+    it('keeps the regular tools in order with an accessible Move action after Rename', () => {
         // AnkiDroid DeckPickerMenuContentProvider: Add, Browse, Rename, Create subdeck, Options,
         // Custom study, Export, [Unbury], Create shortcut, Edit description, Delete.
         expect(deckRowMenuActions(regular)).toEqual([
-            'overview', 'add', 'browse', 'rename', 'createSubdeck', 'options', 'customStudy', 'export',
+            'overview', 'add', 'browse', 'rename', 'move', 'createSubdeck', 'options', 'customStudy', 'export',
             'shortcut', 'description', 'delete',
         ]);
     });
@@ -37,7 +37,7 @@ describe('deck list ••• menu', () => {
 
     it('labels every action in both languages', () => {
         const all: DeckRowMenuAction[] = [
-            'overview', 'add', 'browse', 'rename', 'createSubdeck', 'options', 'customStudy', 'export',
+            'overview', 'add', 'browse', 'rename', 'move', 'createSubdeck', 'options', 'customStudy', 'export',
             'filterOptions', 'rebuild', 'empty', 'unbury', 'shortcut', 'description', 'delete',
         ];
         const turkish = all.map((action) => deckRowMenuLabel(action, (tr) => tr));

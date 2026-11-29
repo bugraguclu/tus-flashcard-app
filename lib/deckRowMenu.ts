@@ -6,13 +6,15 @@
  * options; Unbury appears only while the deck holds buried cards; Edit Description belongs to
  * regular decks, because a filtered deck's overview always shows Anki's fixed explanation instead
  * (`Overview._desc`), so a description typed there would never be seen. Overview leads because
- * tapping a deck here starts study straight away, as in AnkiMobile. Catalog decks keep their name,
+ * tapping a deck here starts study straight away, as in AnkiMobile. TusAnkiM's Move action follows
+ * Rename so hierarchy changes also work without a drag. Catalog decks keep their name,
  * place, description and contents fixed, so the actions that would change them are left out.
  */
 export type DeckRowMenuAction =
     | 'overview'
     | 'add'
     | 'browse'
+    | 'move'
     | 'rename'
     | 'createSubdeck'
     | 'options'
@@ -41,7 +43,7 @@ export function deckRowMenuActions({ isFiltered, isCatalog, buriedCount }: DeckR
     if (isFiltered) {
         actions.push('filterOptions', 'rebuild', 'empty');
     } else {
-        if (!isCatalog) actions.push('createSubdeck');
+        if (!isCatalog) actions.push('move', 'createSubdeck');
         actions.push('options', 'customStudy');
         if (!isCatalog) actions.push('export');
     }
@@ -57,6 +59,7 @@ export function deckRowMenuLabel(action: DeckRowMenuAction, l: (turkish: string,
         case 'overview': return l('Genel bakış', 'Overview');
         case 'add': return l('Kart ekle', 'Add note');
         case 'browse': return l('Kartlara göz at', 'Browse cards');
+        case 'move': return l('Desteyi taşı', 'Move deck');
         case 'rename': return l('Desteyi yeniden adlandır', 'Rename deck');
         case 'createSubdeck': return l('Alt deste oluştur', 'Create subdeck');
         case 'options': return l('Deste seçenekleri', 'Deck options');

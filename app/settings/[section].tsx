@@ -13,7 +13,7 @@ export function generateStaticParams(): { section: string }[] {
 
 /** One Settings category, pushed over the list so the back swipe returns to it. */
 export default function SettingsSectionScreen() {
-    const { section } = useLocalSearchParams<{ section?: string }>();
+    const { section, setting } = useLocalSearchParams<{ section?: string; setting?: string }>();
     if (!isSettingsSectionId(section)) return <Redirect href="/settings" />;
-    return <SettingsScreen section={section} />;
+    return <SettingsScreen section={section} focusSetting={setting} />;
 }
