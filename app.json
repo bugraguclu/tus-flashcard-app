@@ -18,6 +18,7 @@
         "com.apple.developer.default-data-protection": "NSFileProtectionComplete"
       },
       "infoPlist": {
+        "CFBundleDisplayName": "TusAnkim",
         "NSUserActivityTypes": [
           "$(PRODUCT_BUNDLE_IDENTIFIER).expo.index_route",
           "com.tusankim.deck-shortcut"
