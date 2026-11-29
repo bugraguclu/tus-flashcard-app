@@ -1,9 +1,18 @@
 ---
+import HelpSearch from './HelpSearch.astro';
 import faqs from '../data/faqs.json';
 import { answerHtml } from '../lib/richtext';
-import { websiteFaqAnchor } from '../lib/websiteSearchIndex';
+import { websiteFaqAnchor, type WebsiteSearchEntry } from '../lib/websiteSearchIndex';
+
+interface Props { searchable?: boolean }
+const { searchable = false } = Astro.props;
+const entries: WebsiteSearchEntry[] = faqs.items.map((item) => ({
+  type: 'SSS', title: item.q, sub: faqs.tabs.find((tab) => tab.key === item.cat)!.label,
+  url: `#${websiteFaqAnchor(item.q)}`, terms: `${item.q} ${item.a}`,
+}));
 ---
-<div id="faq-root">
+{searchable && <HelpSearch entries={entries} id="faq" label="Sorularda ara" />}
+<div id="faq-root" class:list={{ 'mt-10': searchable }}>
   {faqs.tabs.map((category) => (
     <section data-faq-group class="faq-group" aria-labelledby={`faq-${category.key}`}>
       <h2 id={`faq-${category.key}`} class="display text-subsection text-ink">{category.label}</h2>
@@ -18,7 +27,30 @@ import { websiteFaqAnchor } from '../lib/websiteSearchIndex';
     </section>
   ))}
 </div>
+<script>
+  function openLinkedQuestion(moveFocus = false) {
+    let id: string;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const summary = document.getElementById(id);
+    const detail = summary?.closest<HTMLDetailsElement>('details[data-faq-item]');
+    if (!summary || !detail) return;
+    detail.open = true;
+    requestAnimationFrame(() => {
+      if (moveFocus) summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+  }
+  window.addEventListener('hashchange', () => openLinkedQuestion(true));
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
+    if (location.hash && link?.href === location.href) openLinkedQuestion(true);
+  });
+  openLinkedQuestion();
+</script>
 <style>
+  .faq :global(summary) { font-weight: 500; scroll-margin-top: calc(var(--site-header-height, 4.5rem) + 1rem); }
+  .faq :global(summary:focus-visible) { outline: 3px solid #0e7469; outline-offset: 2px; border-radius: .375rem; }
   .faq-group { margin-top: 2.5rem; }
   .faq-group:first-child { margin-top: 0; }
 </style>

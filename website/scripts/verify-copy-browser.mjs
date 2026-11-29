@@ -1,6 +1,7 @@
 // Verify that reviewed FAQ/About copy reaches actual rendered pages and FAQ schema.
 // This checks content transfer, links and interactions; it does not decide truth.
 import assert from 'node:assert/strict';
+import { SOCIAL } from '../src/config.ts';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import http from 'node:http';
@@ -14,7 +15,7 @@ const playwright = await import(process.env.PLAYWRIGHT_MODULE_PATH
   ? pathToFileURL(process.env.PLAYWRIGHT_MODULE_PATH).href : 'playwright');
 const sha = (value) => createHash('sha256').update(value).digest('hex');
 const snapshots = {};
-for (const file of ['src/data/faqs.json', 'src/data/founder.json', 'dist/sss/index.html', 'dist/kurucu/index.html']) {
+for (const file of ['src/config.ts', 'src/data/faqs.json', 'src/data/founder.json', 'dist/sss/index.html', 'dist/kurucu/index.html', 'dist/yardim/index.html', 'dist/yardim/hizli-baslangic/index.html', 'dist/destek/index.html']) {
   snapshots[file] = await fs.readFile(path.join(website, file), 'utf8');
 }
 const faqs = JSON.parse(snapshots['src/data/faqs.json']);
@@ -41,7 +42,7 @@ try {
   for (const engine of ['chromium', 'webkit']) {
     const browser = await playwright[engine].launch({ headless: true });
     try {
-      for (const width of [320, 390, 1440]) {
+      for (const width of [320, 375, 1440]) {
         const page = await browser.newPage({ viewport: { width, height: 1000 } });
         const errors = [];
         page.on('pageerror', (error) => errors.push(error.message));
@@ -80,10 +81,81 @@ try {
         }
         assert.deepEqual(brokenLinks, []);
         await page.locator('#faq-q').fill('kimliği ve türü');
-        assert.equal(await page.locator('[data-faq-item]:visible').count(), 1);
-        assert.equal(normalize(await page.locator('[data-faq-item]:visible summary').innerText()), faqs.items[7].q);
+        assert.equal(await page.locator('[data-faq-item]:visible').count(), faqs.items.length);
+        const suggestion = page.locator('[data-search-results] [role="option"]');
+        assert.equal(await suggestion.count(), 1);
+        assert.equal(normalize(await suggestion.locator('strong').innerText()), faqs.items[7].q);
+        await page.locator('#faq-q').press('ArrowDown');
+        await page.locator('#faq-q').press('Enter');
+        const chosen = page.locator('[data-faq-item][open] summary:focus');
+        assert.equal(await chosen.innerText(), faqs.items[7].q);
+        await chosen.press('Enter');
+        assert.equal(await page.locator('[data-faq-item] summary:focus').innerText(), faqs.items[7].q);
+        assert.equal(await page.locator('[data-faq-item] summary:focus').evaluate((node) => node.parentElement.open), false);
         await page.locator('#faq-clear').click();
         assert.equal(await page.locator('[data-faq-item]:visible').count(), faqs.items.length);
+        await page.locator('#faq-q').fill('kart');
+        assert.equal(await page.locator('[data-search-results] [role="option"]').count(), 8);
+        await page.locator('#faq-q').press('ArrowUp');
+        assert.equal(await page.locator('#faq-q').getAttribute('aria-activedescendant'), 'faq-q-option-7');
+        await page.locator('#faq-q').press('Tab');
+        assert.equal(await page.locator('#faq-q').getAttribute('aria-activedescendant'), 'faq-q-option-0');
+        await page.locator('#faq-q').press('Shift+Tab');
+        assert.equal(await page.locator('#faq-q').getAttribute('aria-activedescendant'), 'faq-q-option-7');
+        assert.equal(await page.locator('#faq-q').evaluate((node) => getComputedStyle(node).outlineStyle), 'none');
+        await page.screenshot({ path: path.join(path.dirname(target), `faq-${engine}-${width}.png`) });
+        await page.locator('#faq-q').press('Escape');
+        assert.equal(await page.locator('#faq-q').getAttribute('aria-expanded'), 'false');
+        await page.locator('#faq-q').press('Tab');
+        // WebKit follows macOS's native preference and may skip buttons on plain Tab.
+        assert.equal(await page.locator('#faq-q').evaluate((node) => node === document.activeElement), false);
+        await page.locator('#faq-clear').click();
+        assert.equal(await page.locator('#faq-q').evaluate((node) => node === document.activeElement), true);
+        await page.locator('#faq-q').fill('zzzxxyy');
+        assert.equal(await page.locator('[data-search-empty]').isVisible(), true);
+        await page.locator('h1').click();
+        assert.equal(await page.locator('#faq-q').getAttribute('aria-expanded'), 'false');
+
+        await page.goto(origin + '/yardim/');
+        assert.equal(await page.locator('h1').innerText(), 'Sıkça sorulan sorular');
+        assert.equal(await page.locator('[data-faq-item]').count(), faqs.items.length);
+        assert.equal(await page.evaluate(() => scrollY), 0);
+        await page.locator('#help-filter').fill('yedekler ve bakım');
+        assert.equal(await page.locator('#help-results [role="option"]').count(), 1);
+        assert.equal(await page.locator('[data-help-browse]').first().isVisible(), true);
+        await page.screenshot({ path: path.join(path.dirname(target), `guide-search-${engine}-${width}.png`) });
+        await page.locator('#help-filter').press('ArrowDown');
+        await page.locator('#help-filter').press('Enter');
+        await page.waitForURL(origin + '/yardim/yedekler/');
+
+        await page.goto(origin + '/yardim/hizli-baslangic/');
+        const images = page.locator('[data-help-steps] img');
+        assert.equal(await images.count(), 3);
+        for (const image of await images.all()) {
+          await image.scrollIntoViewIfNeeded();
+          await image.evaluate((node) => node.decode());
+          assert.equal(await image.getAttribute('loading'), 'lazy');
+          assert.equal(await image.evaluate((node) => node.naturalWidth), 402);
+          assert.equal(await image.evaluate((node) => node.naturalHeight), 786);
+          assert((await image.getAttribute('alt')).length > 20);
+        }
+        assert.equal(await page.locator('.help-related').count(), 1);
+        assert.equal(await page.locator('.help-contact').count(), 1);
+        const relatedLinks = await page.locator('.help-related a').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
+        assert.equal(new Set(relatedLinks).size, relatedLinks.length);
+        assert.equal(await page.locator('#ilgili-konular').count(), 1);
+        await page.locator('[data-help-steps]').scrollIntoViewIfNeeded();
+        await page.screenshot({ path: path.join(path.dirname(target), `quick-start-${engine}-${width}.png`) });
+        assert(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth <= 1));
+
+        await page.goto(origin + '/destek/');
+        assert.equal(await page.locator('h1').innerText(), 'Bize Ulaşın');
+        assert.equal(await page.locator('.support-contact').count(), 1);
+        assert((await page.locator('.support-contact').innerText()).includes('Pazartesi–Cuma 09:00–18:00'));
+        assert.equal(await page.locator('.support-contact a[href="mailto:destek@tusankim.com"]').count(), 1);
+        assert.deepEqual(await page.locator('.support-contact nav a').evaluateAll((nodes) => nodes.map((node) => node.href)), SOCIAL.map((account) => account.url));
+        assert(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth <= 1));
+        await page.screenshot({ path: path.join(path.dirname(target), `support-${engine}-${width}.png`) });
         await page.goto(origin + '/kurucu/');
         const paragraphs = await page.locator('.about-letter > p').allTextContents();
         assert.deepEqual(paragraphs, founder.letterParagraphs);
@@ -92,7 +164,7 @@ try {
         const aboutOverflowPx = await page.evaluate(() => Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) - innerWidth);
         assert(aboutOverflowPx <= 1);
         assert.deepEqual(errors, []);
-        results.push({ engine, width, faqChecks: checks, internalAnswerLinks: [...new Set(links)].length, brokenLinks, filterAndClearPassed: true, aboutParagraphs: paragraphs.length, aboutPillars: pillars.length, aboutOverflowPx, pageErrors: errors });
+        results.push({ engine, width, faqChecks: checks, internalAnswerLinks: [...new Set(links)].length, brokenLinks, suggestionsAndClearPassed: true, helpAndSupportPassed: true, aboutParagraphs: paragraphs.length, aboutPillars: pillars.length, aboutOverflowPx, pageErrors: errors });
         await page.close();
       }
     } finally { await browser.close(); }

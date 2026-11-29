@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createGuideSearch, guideSearchWords } from '../src/lib/guideSearch.ts';
+import { createGuideSearch, createSuggestionSearch, guideSearchWords } from '../src/lib/guideSearch.ts';
 
 const find = createGuideSearch([
   { type: 'Kılavuz', title: 'Kullanım ayarları', sub: '', url: '/yardim/ayarlar/', terms: 'yedek ayarları ve puan ekranı' },
@@ -24,4 +24,17 @@ test('finds tools alongside guides, prioritizes title hits and requires each ter
   assert.equal(find('yedek')[0]?.url, '/yardim/yedekler/');
   assert.deepEqual(find('fsrs hesapla'), []);
   assert.deepEqual(find('...'), []);
+});
+
+
+test('inline suggestions match answers, preserve source order and cap at eight', () => {
+  const entries = Array.from({ length: 12 }, (_, index) => ({
+    type: 'SSS' as const, title: `Soru ${index}`, sub: 'Başlangıç', url: `#soru-${index}`, terms: 'Kartın KİMLİĞİ ve türü korunur.',
+  }));
+  const suggest = createSuggestionSearch(entries);
+  assert.deepEqual(suggest('kimligi turu').map(({ url }) => url), entries.slice(0, 8).map(({ url }) => url));
+  assert.deepEqual(suggest('soru 11').map(({ url }) => url), ['#soru-11']);
+  assert.deepEqual(suggest('zzzxxyy'), []);
+  assert.deepEqual(suggest(' ... '), []);
+  assert.equal(suggest('k').length, 8);
 });

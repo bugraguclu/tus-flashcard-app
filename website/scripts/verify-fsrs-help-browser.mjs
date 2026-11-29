@@ -51,7 +51,7 @@ try {
           await detail.locator('summary').click();
           await detail.locator('.help-detail-body').waitFor({ state: 'visible' });
         }
-        const body = normalize(await page.locator('.help-detail-list').innerText());
+        const body = normalize((await page.locator('.help-detail-list, .help-related').allInnerTexts()).join(' '));
         const matched = [];
         for (const row of units) {
           const html = await marked.parse(row.text);
@@ -64,7 +64,7 @@ try {
         }
         assert.equal(matched.length, 59);
         assert((await page.locator('.help-intro').innerText()).includes('gerçekleşecek hatırlamayı garanti etmez'));
-        const links = await page.locator('.help-prose a').evaluateAll((nodes) => [...new Set(nodes.map((n) => n.getAttribute('href')))]);
+        const links = await page.locator('.help-prose a, .help-related a').evaluateAll((nodes) => [...new Set(nodes.map((n) => n.getAttribute('href')))]);
         const localLinks = [];
         for (const href of links) {
           const url = new URL(href, origin + '/yardim/fsrs/');

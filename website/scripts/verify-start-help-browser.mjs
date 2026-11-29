@@ -65,7 +65,7 @@ try {
             await detail.locator('summary').click();
             await detail.locator('.help-detail-body').waitFor({ state: 'visible' });
           }
-          const body = normalize(await page.locator('.help-detail-list').innerText());
+          const body = normalize((await page.locator('.help-detail-list, .help-related').allInnerTexts()).join(' '));
           const matched = [];
           for (const row of units) {
             // A single table row needs inline parsing; it has no header/separator.
@@ -79,7 +79,7 @@ try {
             assert(body.includes(expected), `${row.id}: reviewed text missing: ${expected}`);
             matched.push({ id: row.id, textSha256: sha(expected) });
           }
-          const links = await page.locator('.help-prose a').evaluateAll((nodes) => [...new Set(nodes.map((n) => n.getAttribute('href')))]);
+          const links = await page.locator('.help-prose a, .help-related a').evaluateAll((nodes) => [...new Set(nodes.map((n) => n.getAttribute('href')))]);
           const localLinks = [];
           for (const href of links) {
             const url = new URL(href, origin + route);

@@ -2,6 +2,7 @@
 import AppScreenshot from '../../components/AppScreenshot.astro';
 import Layout from '../../layouts/Layout.astro';
 import { getHelpArticles, helpCategoryId, type HelpArticle } from '../../lib/helpDocs';
+import type { appScreens } from '../../data/appScreens';
 import { HELP_INTROS } from '../../data/help-intros';
 import { readingSections, groupReading } from '../../lib/helpReading';
 import { breadcrumbList } from '../../lib/schema';
@@ -15,16 +16,23 @@ const { article } = Astro.props;
 const intro = HELP_INTROS[article.slug];
 if (!intro) throw new Error(`Missing introduction: ${article.slug}`);
 const reading = readingSections(article.html);
-const groups = groupReading(reading.sections, intro.groups);
-const related = intro.related.map((slug) => getHelpArticles().find((item) => item.slug === slug)!);
+const groups = groupReading(reading.sections.filter((section) => section.title !== 'İlgili konular'), intro.groups);
+const relatedSection = reading.sections.find((section) => section.title === 'İlgili konular');
+// Move source cross-links to the one footer instead of rendering a second related block.
+const sourceLinks = [...(relatedSection?.html ?? '').matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
+  .map((match) => ({ webPath: match[1], title: match[2] }));
+const related = [...new Map([
+  ...intro.related.map((slug) => getHelpArticles().find((item) => item.slug === slug)!), ...sourceLinks,
+].map((item) => [item.webPath, item])).values()];
+const quickScreens: (keyof typeof appScreens)[] = ['quickCatalog', 'quickQuestion', 'quickAnswer'];
 const origin = new URL(Astro.site!).origin;
 const dates = publicationDates(article.sourceRelPath, helpSources(article.sourceRelPath));
 const title = article.slug === 'sss' ? 'Sorun giderme' : article.title;
 const quickStartTitle = article.slug === 'sozluk' ? 'Terim bulmak için' : article.slug === 'sss' ? 'Önce bunları dene' : 'Başlamak için';
-const fullTitle = `${title} — Yardım Merkezi | TusAnkiM`;
-const metaTitle = fullTitle.length <= 58 ? fullTitle : `${title} | TusAnkiM`;
+const fullTitle = `${title} — Yardım Merkezi | TusAnkim`;
+const metaTitle = fullTitle.length <= 58 ? fullTitle : `${title} | TusAnkim`;
 const description = article.slug === 'temel-kavramlar'
-  ? 'Aralıklı tekrar, not, kart, deste ve not türü kavramlarını öğren. Kart durumlarını ve cevap düğmelerini TusAnkiM örnekleriyle tanı.'
+  ? 'Aralıklı tekrar, not, kart, deste ve not türü kavramlarını öğren. Kart durumlarını ve cevap düğmelerini TusAnkim örnekleriyle tanı.'
   : article.summary;
 const crumbs = breadcrumbList(origin, [
   { name: 'Ana Sayfa', path: '/' }, { name: 'Yardım Merkezi', path: '/yardim' }, { name: title, path: article.webPath },
@@ -62,7 +70,13 @@ const docSchema = {
 
     <section aria-labelledby="quick-start-heading" class="help-start">
       <h2 id="quick-start-heading" tabindex="-1">{quickStartTitle}</h2>
-      <ol data-help-steps>{intro.steps.map((step) => <li>{step}</li>)}</ol>
+      <ol data-help-steps>{intro.steps.map((step, index) => <li>
+        <p>{step}</p>
+        {article.slug === 'hizli-baslangic' && <figure class="quick-step-screen">
+          <AppScreenshot screen={quickScreens[index]} loading="lazy" />
+          <figcaption>{['Hazır paketi aç: Kartları ücretsiz aç düğmesi.', 'Deste seçip soruyu oku: Cevabı göster düğmesi.', 'Cevabı kontrol et ve hatırlama durumunu değerlendir.'][index]}</figcaption>
+        </figure>}
+      </li>)}</ol>
       {intro.note && <p class="help-note">{intro.note}</p>}
     </section>
 
@@ -90,9 +104,10 @@ const docSchema = {
     </section>
 
     <nav aria-labelledby="related-heading" class="help-related">
+      {relatedSection && <span id="ilgili-konular" class="block scroll-mt-24" aria-hidden="true"></span>}
       <h2 id="related-heading" tabindex="-1">İlgili rehberler</h2>
       <ul>{related.map((item) => <li><a href={item.webPath}>{item.title}</a></li>)}</ul>
-      <a class="text-link" href="/yardim/">Tüm rehberler</a>
+      <a class="text-link" href="/yardim/#rehberler">Tüm rehberler</a>
     </nav>
     <p class="help-contact">Sorunun çözülmediyse <a class="text-link" href="/destek/">destek sayfasından yazabilirsin</a>.</p>
   </article>
@@ -184,6 +199,9 @@ const docSchema = {
   .help-start ol { list-style: decimal; padding-left: 1.5rem; margin-top: 1rem; line-height: 1.85; }
   .help-start li { padding-left: .35rem; margin-top: .65rem; }
   .help-start li::marker { color: #0e7469; font-weight: 600; }
+  .quick-step-screen { margin-block: 1rem 2rem; }
+  .quick-step-screen :global(img) { width: 18rem; max-width: 100%; height: auto; border: 1px solid #dde1e4; border-radius: .75rem; }
+  .quick-step-screen figcaption { color: #596166; font-size: .875rem; line-height: 1.7; margin-top: .75rem; max-width: 32rem; }
   .help-note { border-left: 3px solid #0e7469; padding: .875rem 1rem; margin-top: 1.5rem; background: #f3f5f6; line-height: 1.8; color: #24292c; }
   .help-detail-list { margin-top: 2.75rem; }
   .help-detail-hint { color: #596166; margin: .5rem 0 1.25rem; }

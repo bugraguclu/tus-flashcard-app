@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { SITE } from '../config';
+import { SITE, SOCIAL } from '../config';
 import { breadcrumbList } from '../lib/schema';
 import { dateModified, pageSources } from '../lib/lastmod';
 const origin = new URL(Astro.site!).origin;
@@ -17,22 +17,26 @@ const pageSchema = {
   ...dateModified(pageSources('destek')),
 };
 ---
-<Layout title="Destek ve İletişim | TusAnkiM" description="TusAnkiM’de kurulumda takıldıysan, bir kartta hata gördüysen veya teknik bir sorun yaşıyorsan bize e-postayla yaz. Yardım bağlantıları da burada." schema={[crumbs, pageSchema]}>
+<Layout title="Destek ve İletişim | TusAnkim" description="TusAnkim için teknik destek al veya kart düzeltmesi öner. Önce sık sorulan sorulara bak; başka konularda destek@tusankim.com adresine yaz." schema={[crumbs, pageSchema]}>
   <section class="site-container support-page">
-    <a href="/yardim/" class="text-link">Kullanım kılavuzu</a>
-    <h1>Nasıl yardımcı olabiliriz?</h1>
-    <p class="support-lead">Kurulumda, bir kartta ya da kullanımda takıldığın her şeyi yazabilirsin. Kart düzeltmesi öneriyorsan kartın kimliğini ve neyin yanlış olduğunu ekle.</p>
-    <div class="support-options">
+    <h1>Bize Ulaşın</h1>
+    <p class="support-lead">Önce <a href="/sss/" class="text-link">sık sorulan sorulara bak</a>. Başka bir konuda aşağıdaki adresten bize yaz.</p>
+    <div class="support-contact" aria-label="İletişim bilgileri">
       <div>
-        <h2>E-posta yaz</h2>
-        <p>Sorunu birkaç cümleyle anlat. Teknik bir sorunsa cihazını ve uygulama sürümünü de yaz; daha hızlı çözeriz.</p>
+        <h2>E-posta</h2>
         <a class="text-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <p>Teknik sorunsa cihazını ve uygulama sürümünü; kart düzeltmesiyse dersi, kart kimliğini ve düzeltilecek bilgiyi yaz.</p>
       </div>
       <div>
-        <h2>Hata veya kart düzeltmesi bildir</h2>
-        <p>Kartın dersini, kimliğini ve düzeltilmesini istediğin bilgiyi yaz; kontrol edip güncelleyelim.</p>
-        <a class="text-link" href={`mailto:${SITE.email}?subject=${encodeURIComponent('TusAnkiM kart düzeltmesi')}`}>Kart düzeltmesi bildir</a>
+        <h2>Çalışma saatleri</h2>
+        <p>Pazartesi–Cuma 09:00–18:00</p>
       </div>
+      {SOCIAL.length > 0 && <div>
+        <h2>Bizi takip et</h2>
+        <nav aria-label="Sosyal medya hesapları">
+          {SOCIAL.map((account) => <a class="text-link" href={account.url} target="_blank" rel="noopener noreferrer">{account.name} · {account.handle}</a>)}
+        </nav>
+      </div>}
     </div>
     <div class="support-help">
       <h2>Fakültende birlikte tanıtalım</h2>
@@ -55,13 +59,13 @@ const pageSchema = {
   .support-page { padding-block: 3rem 5rem; }
   h1 { font-size: clamp(2rem, 1.4rem + 2vw, 2.875rem); line-height: 1.2; letter-spacing: -.035em; font-weight: 600; margin-top: 1.5rem; }
   .support-lead { color: #596166; margin-top: 1rem; line-height: 1.8; max-width: 48ch; }
-  .support-options { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; padding-block: 2rem; border-top: 1px solid #dde1e4; }
-  .support-options > div { display: flex; flex-direction: column; align-items: flex-start; }
+  .support-contact { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem 3rem; margin-top: 3rem; padding-block: 2rem; border-top: 1px solid #dde1e4; }
   h2 { font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; }
-  .support-options p { color: #596166; line-height: 1.8; margin-block: .75rem; max-width: 48ch; }
-  .support-options .text-link { margin-top: auto; }
+  .support-contact h2 { text-transform: uppercase; font-size: .8125rem; letter-spacing: .06em; }
+  .support-contact nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  .support-contact p { color: #596166; line-height: 1.8; margin-block: .75rem; max-width: 48ch; }
   .support-help { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #dde1e4; }
   .support-help > p { color: #596166; line-height: 1.8; margin-block: 1rem; max-width: 65ch; }
   .support-help nav { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin-top: 1rem; }
-  @media (max-width: 640px) { .support-options { grid-template-columns: 1fr; gap: 2rem; } .support-page { padding-top: 2rem; } }
+  @media (max-width: 640px) { .support-contact { grid-template-columns: 1fr; gap: 2rem; } .support-page { padding-top: 2rem; } }
 </style>

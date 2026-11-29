@@ -120,6 +120,35 @@ export function verifySearchOutput({ dist, htmlFiles, check }) {
   check(faqs.items[8]?.a.includes('FSRS-6’yı açtığında'), 'sss: FSRS activation qualification lost');
   check(faqs.items[13]?.a.includes('uyumlu bir tarayıcıyla') && faqs.items[13]?.a.includes('Android sürümü sunmuyoruz'), 'sss: preview compatibility or Android release scope lost');
   check(!byType(schemas(home, 'home'), 'FAQPage'), 'home: full FAQ schema must remain on /sss/');
+  const helpHtml = read('yardim/index.html');
+  const helpMarkup = markup(helpHtml);
+  check(helpMarkup.indexOf('id="faq-root"') < helpMarkup.indexOf('id="rehberler"'), 'yardim: FAQ must precede the guide directory');
+  check(!byType(schemas(helpHtml, 'yardim'), 'FAQPage'), 'yardim: do not duplicate the FAQ schema from /sss/');
+  check(/rel="canonical" href="https:\/\/tusankim.com\/yardim\/"/.test(helpHtml), 'yardim: self canonical missing');
+  check(/rel="canonical" href="https:\/\/tusankim.com\/sss\/"/.test(faqHtml), 'sss: self canonical missing');
+  check(markup(faqHtml).includes('href="/yardim/#rehberler"'), 'sss: guide directory link missing');
+  for (const file of htmlFiles.filter((file) => /yardim\/[^/]+\/index.html$/.test(file))) {
+    const html = markup(fs.readFileSync(file, 'utf8'));
+    const name = path.relative(dist, file);
+    check((html.match(/id="related-heading"/g) ?? []).length === 1, `${name}: expected one related-guides block`);
+    check(!/<h[2-6][^>]*id="ilgili-konular"/.test(html), `${name}: source related block duplicated the footer`);
+    check((html.match(/class="help-contact"/g) ?? []).length === 1, `${name}: expected one support sentence`);
+    const relatedHtml = html.match(/<nav[^>]*class="help-related"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
+    const links = [...relatedHtml.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+    check(links.length >= 4 && new Set(links).size === links.length, `${name}: related links missing or duplicated`);
+  }
+  const quickHtml = markup(read('yardim/hizli-baslangic/index.html'));
+  const steps = quickHtml.match(/<ol[^>]*data-help-steps[^>]*>([\s\S]*?)<\/ol>/)?.[1] ?? '';
+  const stepImages = steps.match(/<img\b[^>]*>/g) ?? [];
+  check(stepImages.length === 3 && stepImages.every((image) => /loading="lazy"/.test(image) && /width="402"/.test(image) && /height="786"/.test(image)), 'quick-start: each of the three steps needs a dimensioned lazy screenshot');
+  for (const image of stepImages) {
+    const src = image.match(/src="([^"]+)"/)?.[1];
+    check(Boolean(src && fs.existsSync(path.join(dist, src))), 'quick-start: screenshot file missing');
+  }
+  const support = markup(read('destek/index.html'));
+  check(support.includes('Bize Ulaşın') && support.includes('Pazartesi–Cuma 09:00–18:00') && support.includes('href="mailto:destek@tusankim.com"'), 'destek: contact details missing');
+  check(!support.includes('Hata veya kart düzeltmesi bildir'), 'destek: separate report block returned');
+
   for (const tab of faqs.tabs) {
     check(faqs.items.filter((item) => item.cat === tab.key && homeMarkup.includes(item.q)).length <= 2,
       `home: more than two FAQ questions duplicated from ${tab.key}`);

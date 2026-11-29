@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import FaqList from '../../components/FaqList.astro';
 import HelpSearch from '../../components/HelpSearch.astro';
-import { SITE } from '../../config';
 import { HELP_INTROS } from '../../data/help-intros';
 import { getHelpArticles, helpCategoryId } from '../../lib/helpDocs';
 import { websiteGuideEntries, websitePageEntries } from '../../lib/websiteSearchIndex';
@@ -10,7 +10,7 @@ import { newest, pageSources } from '../../lib/lastmod';
 
 const articles = getHelpArticles();
 const categories = [...new Set(articles.map((a) => a.category))];
-const entries = [...websiteGuideEntries(articles), ...websitePageEntries(['calisma-rehberi', 'calisma-plani', 'puan', 'cikmis-sorular', 'sss', 'destek'])];
+const entries = [...websiteGuideEntries(articles).map((entry, index) => ({ ...entry, sub: articles[index].category })), ...websitePageEntries(['calisma-rehberi', 'calisma-plani', 'puan', 'cikmis-sorular', 'sss', 'destek'])];
 
 const origin = new URL(Astro.site!).origin;
 const crumbs = breadcrumbList(origin, [
@@ -20,40 +20,36 @@ const crumbs = breadcrumbList(origin, [
 
 const colSchema = collectionPage(origin, {
   path: '/yardim',
-  name: 'TusAnkiM Türkçe Yardım Merkezi ve Kullanım Kılavuzu',
+  name: 'TusAnkim Yardım Merkezi: SSS ve kullanım rehberleri',
   description: 'TUS kartlarıyla ücretsiz başlangıç, aralıklı tekrar ve çalışma takibi için adım adım Türkçe kullanım rehberleri.',
   items: articles.map((a) => ({ name: a.title, path: a.webPath })),
   dateModified: newest(pageSources('yardim')),
 });
 ---
 <Layout
-  title="TUS Kartları ve Aralıklı Tekrar Rehberi | TusAnkiM"
-  description="TusAnkiM ile ücretsiz başla: TUS kartlarını aç, aralıklı tekrar düzenini kur, çalışma süreni ve ilerlemeni takip et. Adım adım Türkçe kullanım rehberleri."
+  title="Yardım Merkezi: SSS ve Kullanım Rehberleri | TusAnkim"
+  description="TusAnkim hakkında sık sorulan soruların yanıtlarını bul. 21 Türkçe rehberle kartlarını aç, günlük tekrarını planla ve çalışma verilerini koru."
   schema={[crumbs, colSchema]}
 >
   <section class="page-intro bg-white border-b border-line py-10 sm:py-14">
-    <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 lg:px-6">
       <nav aria-label="Sayfa konumu" class="flex flex-wrap items-center gap-y-1 text-sm text-inkMuted mb-3">
         <a href="/" class="inline-flex items-center min-h-[2.75rem] py-2 hover:text-teal transition">Ana Sayfa</a>
         <span aria-hidden="true" class="mx-2">/</span>
         <span class="text-ink font-semibold">Yardım Merkezi</span>
       </nav>
-      <h1 class="display text-page-title tracking-tightest text-ink max-w-3xl">
-        Yardım Merkezi
-      </h1>
-      <p class="text-inkMuted mt-3 max-w-2xl leading-relaxed">
-        Kurulum, kart çalışması ve veri aktarımı için kısa adımlarla başla. Her rehberin ayrıntılarını ihtiyacın olduğunda aç.
+      <h1 class="display text-page-title tracking-tightest text-ink">Sıkça sorulan sorular</h1>
+      <FaqList searchable />
+      <p class="mt-10 border-t border-line pt-6 text-inkMuted">
+        Aradığını bulamadın mı? <a href="#rehberler" class="text-link">Rehberlere göz at</a>.
       </p>
-
-      <HelpSearch entries={entries} guideCount={articles.length} />
-
-      <div class="mt-6" data-help-browse>
-        <div class="flex flex-wrap gap-3">
-          <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="button-primary">Ücretsiz dene</a>
-          <a href="/sss/" class="button-secondary">Sık sorulanları incele</a>
-        </div>
-      </div>
     </div>
+  </section>
+
+  <section id="rehberler" aria-labelledby="help-guides-heading" class="max-w-content mx-auto px-5 sm:px-6 pt-10 scroll-mt-24">
+    <h2 id="help-guides-heading" class="display text-subsection text-ink">Kullanım rehberleri</h2>
+    <p class="text-inkMuted mt-3">Kurulum, kart çalışması ve veri aktarımı için adım adım ilerle.</p>
+    <HelpSearch entries={entries} guideCount={articles.length} />
   </section>
 
   <section data-help-browse aria-labelledby="help-start-heading" class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 pt-10">

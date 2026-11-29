@@ -54,3 +54,124 @@ export function createGuideSearch(entries: readonly WebsiteSearchEntry[]) {
     return hits.sort((a, b) => b.score - a.score).map(({ entry }) => entry);
   };
 }
+
+/** Inline suggestions keep authored order and search both the title and answer/context. */
+export function createSuggestionSearch(entries: readonly WebsiteSearchEntry[]) {
+  const normalized = entries.map((entry) => ({ entry, text: guideSearchWords(`${entry.title} ${entry.terms}`).join(' ') }));
+  return (value: string): WebsiteSearchEntry[] => {
+    const query = guideSearchWords(value);
+    return query.length ? normalized.filter(({ text }) => query.every((word) => text.includes(word)))
+      .slice(0, 8).map(({ entry }) => entry) : [];
+  };
+}
+
+/** Shared by the FAQ and guide pickers. Suggestions never hide the reading content. */
+export function bindSuggestionSearch({ root, input, clear, drop, results, empty, status, find }: {
+  root: HTMLElement;
+  input: HTMLInputElement;
+  clear: HTMLButtonElement;
+  drop: HTMLElement;
+  results: HTMLElement;
+  empty: HTMLElement;
+  status: HTMLElement;
+  find: (query: string) => WebsiteSearchEntry[];
+}) {
+  let hits: WebsiteSearchEntry[] = [];
+  let active = -1;
+  const close = () => {
+    drop.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    active = -1;
+    results.querySelectorAll('[aria-selected]').forEach((option) => option.setAttribute('aria-selected', 'false'));
+  };
+  const select = (index: number) => {
+    const hit = hits[index];
+    if (!hit) return;
+    close();
+    const url = new URL(hit.url, location.href);
+    if (url.origin === location.origin && url.pathname === location.pathname && url.hash) {
+      let target: HTMLElement | null;
+      try { target = document.getElementById(decodeURIComponent(url.hash.slice(1))); } catch { return; }
+      if (!target) return;
+      let parent: HTMLElement | null = target;
+      while (parent) {
+        if (parent instanceof HTMLDetailsElement) parent.open = true;
+        parent = parent.parentElement;
+      }
+      requestAnimationFrame(() => {
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      });
+    } else location.assign(url.href);
+  };
+  const render = () => {
+    hits = find(input.value);
+    close();
+    clear.hidden = !input.value;
+    const querying = guideSearchWords(input.value).length > 0;
+    drop.hidden = !querying;
+    input.setAttribute('aria-expanded', String(querying));
+    empty.hidden = !querying || hits.length > 0;
+    status.textContent = !querying ? '' : hits.length ? 'Eşleşen sonuçlar hazır. Ok veya Tab tuşlarıyla seç; Escape ile listeyi kapat.' : 'Sonuç bulunamadı';
+    results.replaceChildren(...hits.map((item, index) => {
+      const option = document.createElement('button');
+      option.type = 'button';
+      option.id = `${input.id}-option-${index}`;
+      option.setAttribute('role', 'option');
+      option.setAttribute('aria-selected', 'false');
+      option.tabIndex = -1;
+      const title = document.createElement('strong');
+      const context = document.createElement('span');
+      title.textContent = item.title;
+      context.textContent = item.sub;
+      option.append(title, context);
+      option.addEventListener('mousedown', (event) => event.preventDefault());
+      option.addEventListener('click', () => select(index));
+      return option;
+    }));
+  };
+  const move = (direction: number) => {
+    if (drop.hidden) render();
+    if (!hits.length) return;
+    active = active < 0 ? (direction > 0 ? 0 : hits.length - 1) : (active + direction + hits.length) % hits.length;
+    const options = [...results.children] as HTMLElement[];
+    options.forEach((option, index) => option.setAttribute('aria-selected', String(index === active)));
+    input.setAttribute('aria-activedescendant', options[active].id);
+    // Scroll only the suggestion viewport; keep focus and the page on the input.
+    const option = options[active];
+    const top = option.offsetTop;
+    if (top < results.scrollTop) results.scrollTop = top;
+    else if (top + option.offsetHeight > results.scrollTop + results.clientHeight) {
+      results.scrollTop = top + option.offsetHeight - results.clientHeight;
+    }
+  };
+  input.addEventListener('input', render);
+  input.addEventListener('focus', render);
+  input.addEventListener('click', () => { if (drop.hidden) render(); });
+  clear.addEventListener('click', () => {
+    input.value = '';
+    input.focus({ preventScroll: true });
+    render();
+  });
+  input.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || (event.shiftKey && event.key !== 'Tab')) return;
+    if (event.key === 'Escape') { event.preventDefault(); close(); }
+    else if (event.key === 'Tab' && !drop.hidden && hits.length) {
+      event.preventDefault(); move(event.shiftKey ? -1 : 1);
+    }
+    else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault(); move(event.key === 'ArrowDown' ? 1 : -1);
+    } else if (event.key === 'Enter' && !drop.hidden && hits.length) {
+      event.preventDefault(); select(active < 0 ? 0 : active);
+    }
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (event.target instanceof Node && !root.contains(event.target)) close();
+  });
+  root.addEventListener('focusout', (event) => {
+    if (!(event.relatedTarget instanceof Node) || !root.contains(event.relatedTarget)) close();
+  });
+  // Restore a browser-preserved query without opening a popup over an unfocused page.
+  window.addEventListener('pageshow', () => { clear.hidden = !input.value; close(); });
+}

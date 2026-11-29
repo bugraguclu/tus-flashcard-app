@@ -14,7 +14,15 @@ export const heroDevicesImage = {
   alt: 'TusAnkiM telefon ve bilgisayar ekranları. Solda iPhone’da Desteler ekranı, sağda MacBook Pro’da Farmakoloji çalışma kartı ve FSRS tekrar düğmeleri.',
 } as const;
 
+// Quick-start captures: live web app, 2026-11-29, 402 × 786 CSS px (1×).
+// Captured with browser screenshot(), without changing the rendered UI or card content.
+const quickScreenshot = (file: string, alt: string) => ({
+  src: `/images/uygulama/${file}.webp`, width: 402, height: 786, alt,
+});
 export const appScreens = {
+  quickCatalog: quickScreenshot('hizli-paket', 'TusAnkim hazır TUS kart paketi ekranı: 9.575 kart, 12 ders ve Kartları ücretsiz aç düğmesi.'),
+  quickQuestion: quickScreenshot('hizli-soru', 'TusAnkim Farmakoloji destesindeki gerçek soru kartı ve Cevabı göster düğmesi.'),
+  quickAnswer: quickScreenshot('hizli-cevap', 'TusAnkim soru kartının açık cevabı ve tekrar aralıklarıyla Tekrar, Zor, İyi, Kolay düğmeleri.'),
   decks: screenshot('desteler', 'Desteler ekranı. Temel ve Klinik Bilimler desteleri, yeni kart ve tekrar sayıları.'),
   answer: screenshot('kart-cevap', 'Çalışma ekranı. Farmakoloji kartının yanıtı ve tekrar aralıklarıyla birlikte Tekrar, Zor, İyi ve Kolay düğmeleri.'),
   question: screenshot('kart-soru', 'Çalışma ekranı. Farmakoloji sorusu, Cevabı göster düğmesi ve alt araç çubuğu.'),
