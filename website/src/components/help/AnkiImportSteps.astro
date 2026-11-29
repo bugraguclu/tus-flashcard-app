@@ -1,0 +1,146 @@
+---
+// Anki'den aktarmayı görsellerle anlatan bölüm. Görseller gerçek ekranlardan alındı ve dokunulacak
+// yer kırmızıyla işaretlendi: Anki 26.09 (macOS) Dışa Aktar penceresi ve uygulamanın web sürümü
+// (402 pt iPhone genişliği). Yeniden üretmek için: scripts/help-screenshots/anki-import.mjs.
+//
+// Düzen: her adım bir satır. Solda numara ve yazı (görsele göre dikeyde ortalı), sağda o adımın
+// ekranı; hep aynı tarafta, gözün zikzak çizmemesi için. Dar ekranda görsel yazının altına iner.
+// Geniş Anki penceresi yazının altında tam genişlikte durur.
+const dir = '/images/yardim/anki-aktarma';
+// Görseller dokunulacak yerin çevresine kırpıldı; boyutlar kırpılmış dosyalarınki.
+const size = (h: number) => ({ width: 804, height: h });
+---
+<section aria-labelledby="anki-steps-heading" class="anki-steps">
+  <h2 id="anki-steps-heading" tabindex="-1">Adım adım, ekran görüntüleriyle</h2>
+  <p class="anki-steps-lead">7 adım. Her görselde dokunacağın yer kırmızıyla işaretli.</p>
+
+  <h3 class="anki-steps-place"><span>Bilgisayarda</span> Anki’de</h3>
+  <ol class="anki-steps-list">
+    <li class="anki-step">
+      <div class="anki-step-text">
+        <p class="anki-step-title">Dışa aktarmayı aç</p>
+        <p>Anki’de üstteki menüden <strong>File › Export…</strong> seç. Anki Türkçeyse <strong>Dosya › Dışa Aktar…</strong> yazar.</p>
+      </div>
+    </li>
+    <li class="anki-step anki-step-wide">
+      <div class="anki-step-text">
+        <p class="anki-step-title">Üç şeye bak ve kaydet</p>
+        <p class="anki-steps-marks"><span>1</span> Biçim <strong>Anki Deck Package (.apkg)</strong> olsun.</p>
+        <p class="anki-steps-marks"><span>2</span> Üç kutu işaretli olsun. Böylece çalışma ilerlemen, deste ayarların ve görseller de gelir.</p>
+        <p class="anki-steps-marks"><span>3</span> <strong>Export…</strong> ile dosyayı kaydet.</p>
+      </div>
+      <figure class="anki-step-shot">
+        <a href={`${dir}/anki-1-disa-aktar.webp`}><img src={`${dir}/anki-1-disa-aktar.webp`} width="1132" height="417" loading="lazy" decoding="async" alt="Anki’nin Export penceresi. Kırmızı 1: Export format alanında Anki Deck Package (.apkg). Kırmızı 2: Include scheduling information, Include deck presets ve Include media kutuları işaretli. Kırmızı 3: Export düğmesi." /></a>
+      </figure>
+    </li>
+    <li class="anki-step">
+      <div class="anki-step-text">
+        <p class="anki-step-title">Dosyayı iPhone’una gönder</p>
+        <p>Kaydettiğin <strong>.apkg</strong> dosyasını AirDrop ya da iCloud Drive ile gönder.</p>
+      </div>
+    </li>
+  </ol>
+
+  <h3 class="anki-steps-place"><span>iPhone’da</span> TusAnkiM’de</h3>
+  <ol class="anki-steps-list" start="4" style="counter-reset: anki-step 3">
+    <li class="anki-step">
+      <div class="anki-step-text">
+        <p class="anki-step-title">İçe aktarmayı aç</p>
+        <p>Uygulamayı ilk kez açıyorsan <strong>Anki’den deste getir</strong>’e dokun.</p>
+      </div>
+      <figure class="anki-step-shot">
+        <a href={`${dir}/app-1-hosgeldiniz.webp`}><img src={`${dir}/app-1-hosgeldiniz.webp`} {...size(860)} loading="lazy" decoding="async" alt="TusAnkiM Hoş geldiniz ekranı. Anki’den deste getir satırı kırmızıyla çerçevelenmiş." /></a>
+      </figure>
+      <div class="anki-step-text anki-step-or">
+        <p>Uygulamayı zaten kullanıyorsan <strong>Desteler</strong> ekranında sağ üstteki <strong>•••</strong> düğmesine, sonra <strong>İçe aktar</strong>’a dokun.</p>
+      </div>
+      <figure class="anki-step-shot">
+        <a href={`${dir}/app-1b-desteler-menusu.webp`}><img src={`${dir}/app-1b-desteler-menusu.webp`} {...size(820)} loading="lazy" decoding="async" alt="Desteler ekranı. Kırmızı 1: sağ üstteki üç nokta düğmesi. Kırmızı 2: açılan menüde İçe aktar." /></a>
+      </figure>
+    </li>
+    <li class="anki-step">
+      <div class="anki-step-text">
+        <p class="anki-step-title">Dosyayı seç</p>
+        <p><strong>Dosya seç</strong>’e dokun ve gönderdiğin <strong>.apkg</strong> dosyasını bul.</p>
+      </div>
+      <figure class="anki-step-shot">
+        <a href={`${dir}/app-2-dosya-sec.webp`}><img src={`${dir}/app-2-dosya-sec.webp`} {...size(440)} loading="lazy" decoding="async" alt="İçe aktar ekranı. Dosya seç düğmesi kırmızıyla çerçevelenmiş." /></a>
+      </figure>
+    </li>
+    <li class="anki-step">
+      <div class="anki-step-text">
+        <p class="anki-step-title">İçe aktar</p>
+        <p>Seçeneklere dokunma, hazır gelen ayarlar doğru. <strong>İçe aktar</strong>’a dokun.</p>
+      </div>
+      <figure class="anki-step-shot">
+        <a href={`${dir}/app-3-ice-aktar.webp`}><img src={`${dir}/app-3-ice-aktar.webp`} {...size(1150)} loading="lazy" decoding="async" alt="Dosya seçildikten sonraki İçe aktar ekranı. Çalışma ilerlemesi ve deste ayarları kutuları işaretli; alttaki İçe aktar düğmesi kırmızıyla çerçevelenmiş." /></a>
+      </figure>
+    </li>
+    <li class="anki-step">
+      <div class="anki-step-text">
+        <p class="anki-step-title">Bitti</p>
+        <p>Kaç kartın geldiğini gör ve <strong>Tamamlandı</strong>’ya dokun. Kartların artık Desteler ekranında.</p>
+      </div>
+      <figure class="anki-step-shot">
+        <a href={`${dir}/app-4-tamamlandi.webp`}><img src={`${dir}/app-4-tamamlandi.webp`} {...size(1000)} loading="lazy" decoding="async" alt="İçe aktarma günlüğü: 74 yeni not, 74 kart ve 368 tekrar kaydı geldi. Tamamlandı düğmesi kırmızıyla çerçevelenmiş." /></a>
+      </figure>
+    </li>
+  </ol>
+
+  <p class="anki-steps-tip"><strong>Kısa yol:</strong> iPhone’daki <strong>Dosyalar</strong> uygulamasında .apkg dosyasına dokunup TusAnkiM’i seçersen 4. ve 5. adımı atlarsın.</p>
+</section>
+
+<style>
+  .anki-steps { margin-top: 2.75rem; border-top: 1px solid #dde1e4; padding-top: 2rem; }
+  .anki-steps h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.4; }
+  .anki-steps-lead { color: #596166; margin-top: .5rem; line-height: 1.8; }
+
+  .anki-steps-place { margin-top: 2.25rem; font-size: 1.0625rem; font-weight: 600; color: #24292c; }
+  .anki-steps-place span { display: block; font-size: .8125rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #596166; margin-bottom: .125rem; }
+
+  .anki-steps-list { list-style: none; padding: 0; margin-top: 1.25rem; counter-reset: anki-step; }
+  .anki-step {
+    counter-increment: anki-step;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid #eceff1;
+    line-height: 1.75;
+  }
+  .anki-step:first-child { border-top: 0; padding-top: .5rem; }
+
+  /* Numara başlığın solunda; yazı numaranın hizasından devam eder. */
+  .anki-step-text { padding-left: 2.75rem; }
+  .anki-step-title { position: relative; font-weight: 600; color: #15191b; font-size: 1.0625rem; line-height: 2rem; }
+  .anki-step-title::before {
+    content: counter(anki-step);
+    position: absolute; left: -2.75rem; top: 0;
+    width: 2rem; height: 2rem;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid #0e7469; border-radius: 999px;
+    color: #0e7469; font-size: .9375rem; font-weight: 700; line-height: 1;
+  }
+  .anki-step-text p + p { margin-top: .375rem; }
+
+  .anki-steps-marks { position: relative; padding-left: 1.875rem; }
+  .anki-steps-marks span { position: absolute; left: 0; top: .2rem; display: flex; align-items: center; justify-content: center; width: 1.375rem; height: 1.375rem; border-radius: 999px; background: #c81e23; color: #fff; font-size: .75rem; font-weight: 700; line-height: 1; }
+
+  .anki-step-shot { margin: 0; padding-left: 2.75rem; }
+  .anki-step-shot a { display: inline-block; border-radius: .75rem; }
+  .anki-step-shot img { display: block; width: 12rem; max-width: 100%; height: auto; border: 1px solid #dde1e4; border-radius: .75rem; box-shadow: 0 1px 2px rgb(21 25 27 / .06), 0 8px 24px rgb(21 25 27 / .06); }
+  .anki-step-wide .anki-step-shot img { width: 100%; max-width: 34rem; border-radius: .5rem; }
+
+  /* Geniş ekranda: yazı solda ve görsele göre ortalı, ekran sağda. */
+  @media (min-width: 40rem) {
+    .anki-step { grid-template-columns: minmax(0, 1fr) 12rem; column-gap: 3rem; row-gap: 2rem; padding: 2rem 0; }
+    .anki-step-text { grid-column: 1; align-self: center; }
+    .anki-step-shot { grid-column: 2; padding-left: 0; }
+    .anki-step > .anki-step-text:only-child { grid-column: 1 / -1; }
+    .anki-step-wide { grid-template-columns: 1fr; }
+    .anki-step-wide .anki-step-text { grid-column: 1; }
+    .anki-step-wide .anki-step-shot { grid-column: 1; padding-left: 2.75rem; }
+  }
+
+  .anki-steps-tip { margin-top: 1.5rem; padding: .25rem 0 .25rem 1.125rem; border-left: 3px solid #0e7469; line-height: 1.75; color: #24292c; }
+</style>
