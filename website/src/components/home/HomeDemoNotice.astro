@@ -1,6 +1,6 @@
 ---
 // A one-time notice for a first visit: the first time the learner works the home demo, a note
-// drops in from the top and leaves on its own. Lives on the home side so the demo stays untouched.
+// drops in under the site header (never over its links) and leaves on its own. Lives on the home side so the demo stays untouched.
 ---
 <div class="demo-notice" data-demo-notice role="status" aria-live="polite" hidden>
   <p data-demo-notice-text></p>
@@ -9,7 +9,7 @@
 <style>
   .demo-notice {
     position: fixed;
-    inset-block-start: max(0.75rem, env(safe-area-inset-top));
+    inset-block-start: calc(var(--site-header-height, 4.5rem) + 0.75rem);
     inset-inline: 1rem;
     z-index: 1000;
     display: flex;

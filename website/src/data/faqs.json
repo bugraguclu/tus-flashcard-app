@@ -62,11 +62,6 @@
     },
     {
       "cat": "referanslar",
-      "q": "Referans kayıtlarında ne görürüm?",
-      "a": "Sınavı ve soru numarasını, sorunun ölçtüğü bilginin kısa özetini, ilgili kartı ve neden eşleştirdiğimizi görürsün. Soru metni ve şıklar yok; onların yerine kendi özetimiz ve resmî ÖSYM arşivinin bağlantısı var. Hangi kartın hangi bilgiye yaradığını tek tek kontrol edebilirsin."
-    },
-    {
-      "cat": "referanslar",
       "q": "Kartlar güncelleniyor mu? Kendi notlarıma ne olur?",
       "a": "Evet, koleksiyonun yeni sürümleri uygulamaya geliyor. Paket güncellenince tekrar geçmişin ve çalışma durumun yerinde kalır. Metnini kendin değiştirdiğin notlara dokunmuyoruz; bu yüzden o notlar yeni sürümdeki düzeltmeyi almaz. Hazır paket kartlarında yaptığın kişisel metin değişiklikleri yedeklere ve dışa aktarılan dosyalara girmez. Ayrıntısı [TUS Kartları rehberinde](/yardim/tus-kartlari/)."
     },
