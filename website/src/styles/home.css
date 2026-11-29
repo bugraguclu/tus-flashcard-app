@@ -43,11 +43,7 @@
 }
 
 /* ── Final call-to-action band ──────────────────────────────────────────── */
-.cta-band { background: #0e7469; }
-.cta-band .button-primary { background: #fff; color: #0e7469; }
-.cta-band .button-primary:hover { background: #e4f4f1; }
-.cta-band .button-secondary { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.6); }
-.cta-band .button-secondary:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+/* A light band: the text and buttons keep their ordinary colours. */
 /* Remove the footer gap without pulling it over the band's bottom padding. */
 main:has(> .cta-band:last-child) + footer {
   margin-block-start: 0;
