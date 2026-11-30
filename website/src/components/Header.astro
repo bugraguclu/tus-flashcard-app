@@ -86,11 +86,12 @@ const links = NAV_LINK_IDS.map(page);
 </dialog>
 <SiteSearch />
 <style>
+  .header-query { container-type: inline-size; }
   .site-header { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid #e9ecee; }
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: clamp(.75rem, 2vw, 2rem); height: var(--site-header-height); }
   .brand { display: inline-flex; align-items: center; gap: .625rem; min-height: 2.75rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -.035em; }
   /* Yatay logo: 40 px yükseklik; dar ekranda 32 px. Altına inmez (ANKİM ~7 px'in altında okunmaz) */
-  .brand img { width: auto; height: 2.5rem; }
+  .brand img { width: 122px; height: auto; }
   .desktop-nav { margin-left: auto; }
   .nav-list { display: flex; align-items: center; gap: clamp(.25rem, 1vw, .75rem); }
   .nav-group { position: relative; }
@@ -131,7 +132,7 @@ const links = NAV_LINK_IDS.map(page);
   @keyframes nav-panel-fade { from { opacity: 0; } }
   .header-actions { display: flex; align-items: center; gap: .5rem; }
   .header-actions .button-primary { white-space: nowrap; }
-  .header-actions button, .drawer-heading button { display: grid; place-items: center; flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem; border-radius: .5rem; }
+  .header-actions button, .drawer-heading button { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border-radius: .5rem; }
   #mobile-nav-open { display: none; }
   #site-search-open { color: #344344; }
   #site-search-open:focus-visible { color: #0e7469; }
@@ -173,8 +174,12 @@ const links = NAV_LINK_IDS.map(page);
     .desktop-nav { display: none; }
     #mobile-nav-open { display: grid; margin-right: -.5rem; }
     .brand { gap: .375rem; font-size: 1rem; }
-    .brand img { height: 2rem; }
+    .brand img { width: 97.6px; height: auto; }
     .header-actions .button-primary { padding-inline: .875rem; font-size: .875rem; }
+  }
+  @container (max-width: 60rem) {
+    .desktop-nav { display: none; }
+    #mobile-nav-open { display: grid; }
   }
   @container (max-width: 24rem) {
     .header-inner { gap: .5rem; padding-inline: 1rem; }
@@ -187,7 +192,7 @@ const links = NAV_LINK_IDS.map(page);
       .desktop-nav { display: none; }
       #mobile-nav-open { display: grid; }
       .header-inner { gap: .5rem; }
-      .brand img { height: 2rem; }
+      .brand img { width: 97.6px; height: auto; }
     }
     @media (max-width: 384px) {
       .header-actions .button-primary { display: none; }

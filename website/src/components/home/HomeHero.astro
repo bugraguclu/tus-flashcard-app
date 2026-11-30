@@ -17,59 +17,62 @@ const img = (name: string) => ({
   srcset: `/images/vitrin/${name}-960.webp 960w, /images/vitrin/${name}-1920.webp 1920w`,
 });
 
-type Slide = { src: string; srcset: string; tone: string; focus: number; align: 'start' | 'end'; alt: string; title: string; text: string; href: string; cta: string; external?: boolean };
+// focus: how far right the phone crop sits (%); ratio: the phone crop's shape, tight around the
+// devices so their screens stay large; copy: the widest the words may run on wide windows before
+// they reach a device.
+type Slide = { src: string; srcset: string; tone: string; focus: number; ratio: string; copy: string; align: 'start' | 'end'; alt: string; title: string; text: string; href: string; cta: string; external?: boolean };
 
 const slides: Slide[] = [
   {
-    ...img('slayt-1'), tone: '#0b4a43', focus: 80, align: 'start',
-    alt: 'Beyaz masada açık bir dizüstü bilgisayar ve yanında telefon; bilgisayarda TusAnkim Desteler ekranı (TUS Kartları açık), telefonda bir Deneme ve Soru kartı.',
+    ...img('slayt-1'), tone: '#0b4a43', focus: 90, ratio: '1', copy: '38vw', align: 'start',
+    alt: 'Bilgisayarda TusAnkim Desteler, yanındaki telefonda Deneme ve Soru kartı.',
     title: '', text: '',
     href: '', cta: '',
   },
   {
-    ...img('slayt-2'), tone: '#8a3409', focus: 85, align: 'start',
-    alt: 'Turuncu zemin önünde dizüstü bilgisayar, tablet ve telefon; bilgisayarda Anatomi kartı, tablette Desteler, telefonda çalışan Kronometre.',
+    ...img('slayt-2'), tone: '#8a3409', focus: 95, ratio: '4 / 3', copy: '31vw', align: 'start',
+    alt: 'Turuncu zeminde bilgisayarda Anatomi kartı, tablette Desteler, telefonda Kronometre.',
     title: 'Telefonda, tablette, bilgisayarda',
     text: 'iPhone uygulamasını geliştiriyoruz. Bugün Mac, Windows, iPad ve Android’de tarayıcıdan ücretsiz kullanabilirsin; internet yokken de açılır.',
     href: SITE.webAppUrl, cta: 'Tarayıcıda aç', external: true,
   },
   {
-    ...img('slayt-3'), tone: '#3a2a78', focus: 100, align: 'start',
-    alt: 'Mor zemin önünde elde tutulan telefon; ekranda TusAnkim Desteler ekranı: TUS Kartları açık, altında Temel Bilimler, Klinik Bilimler ve Deneme ve Soru.',
+    ...img('slayt-3'), tone: '#3a2a78', focus: 90, ratio: '.8', copy: '38vw', align: 'start',
+    alt: 'Mor zeminde elde tutulan telefonda TusAnkim Desteler ekranı ve TUS Kartları.',
     title: `${t.courses} ders, ${num(t.topicSubdecks)} konu destesi hazır`,
     text: `${cards} kart konularına göre ayrılmış. Kendi Anki destelerini de görselleri ve tekrar geçmişiyle getirebilirsin.`,
     href: '/ozellikler/', cta: 'Özelliklere bak',
   },
   {
-    ...img('slayt-4'), tone: '#132238', focus: 100, align: 'start',
-    alt: 'Lacivert masada dizüstü bilgisayar, yanında kapalı bir kitap ve steteskop; ekranda cevabı açık bir Mikrobiyoloji kartı ve FSRS’in önerdiği tekrar aralıkları.',
+    ...img('slayt-4'), tone: '#132238', focus: 100, ratio: '1', copy: '36vw', align: 'start',
+    alt: 'Lacivert masadaki bilgisayarda Mikrobiyoloji kartı ve FSRS tekrar aralıkları.',
     title: 'Ne zaman tekrar edeceğini FSRS-6 söyler',
     text: 'Kartı ne kadar kolay hatırladığını işaretle. Bir sonraki tekrar gününü cevaplarına bakarak hesaplar.',
     href: '/yardim/fsrs/', cta: 'FSRS nasıl çalışır?',
   },
   {
-    ...img('slayt-5'), tone: '#111820', focus: 100, align: 'start',
-    alt: 'Akşam ahşap masada iki elle tutulan iPhone; ekranda TusAnkim Çalışma Takvimi, arkada açık bir anatomi kitabı.',
+    ...img('slayt-5'), tone: '#111820', focus: 80, ratio: '.8', copy: '38vw', align: 'start',
+    alt: 'Akşam masasında elde tutulan iPhone’da TusAnkim Çalışma Takvimi.',
     title: 'Ne kadar çalıştığını takvimde gör',
     text: 'Kronometreyle tuttuğun süreler ve kart tekrarların aynı takvime düşer. Hangi gün neye ne kadar zaman verdiğin ortada.',
     href: '/yardim/kronometre/', cta: 'Kronometreye bak',
   },
   {
-    ...img('slayt-6'), tone: '#3b2a1a', focus: 5, align: 'end',
-    alt: 'Ahşap masaya üstten bakış: dizüstü bilgisayarda TusAnkim İstatistikleri, telefonda Kronometre; yanında steteskop, kahve, açık anatomi kitabı ve not defteri.',
+    ...img('slayt-6'), tone: '#3b2a1a', focus: 0, ratio: '4 / 3', copy: '30vw', align: 'end',
+    alt: 'Ahşap masada bilgisayarda İstatistikler, telefonda Kronometre; yanında kitap ve notlar.',
     title: 'Sınava kadar her gün ne kadar?',
     text: 'Sınav tarihini, derslerini ve çalışma günlerini seç; günlük yeni kart, tekrar ve süreyi gör.',
     href: '/calisma-plani/', cta: 'Çalışma planını hesapla',
   },
 ];
 ---
-<section class="hero-slider border-b border-line" aria-labelledby="hero-title" aria-roledescription="carousel" data-hero-slider>
+<section class="hero-slider border-b border-line" role="region" aria-label="TusAnkim tanıtımı" aria-roledescription="slayt gösterisi" data-hero-slider>
   <div class="hero-track" data-track>
     {slides.map((slide, i) => (
       <div
         class="hero-slide"
-        style={`--tone:${slide.tone};--focus:${slide.focus}%`}
-        data-align={slide.align}
+        style={`--tone:${slide.tone};--focus:${slide.focus}%${slide.ratio === '4 / 3' ? '' : `;--ratio:${slide.ratio}`}${slide.copy === '38vw' ? '' : `;--copy:${slide.copy}`}`}
+        data-align={slide.align === 'end' ? 'end' : undefined}
         role="group"
         aria-roledescription="slide"
         aria-label={`${i + 1} / ${slides.length}`}
@@ -79,7 +82,6 @@ const slides: Slide[] = [
           class="hero-slide-img"
           src={slide.src}
           srcset={slide.srcset}
-          sizes="100vw"
           width="1920"
           height="1080"
           alt={slide.alt}
@@ -87,7 +89,7 @@ const slides: Slide[] = [
           fetchpriority={i === 0 ? 'high' : undefined}
           decoding="async"
         />
-        <div class="hero-slide-inner max-w-content mx-auto px-5 sm:px-6 lg:px-6">
+        <div class="hero-slide-inner max-w-content mx-auto px-5 sm:px-6">
           <div class="hero-slide-copy">
             {i === 0 ? (
               <>
@@ -143,6 +145,7 @@ const slides: Slide[] = [
 
 <style>
   .hero-slider {
+    container-type: inline-size;
     position: relative;
     background: #111820;
     color: #fff;
@@ -165,19 +168,41 @@ const slides: Slide[] = [
     display: flex;
     flex-direction: column;
   }
-  /* Phones: the photo sits under the words, cut to 4:3 around its devices (--focus is how far
-     right the cut sits), so the screens stay large and never lose an edge. */
+  /* Phones: one full-height banner, like the reference's mobile slides. The words sit at the top
+     on the slide's colour; the photo fills the bottom, cut tight around its devices (--ratio,
+     --focus) so the screens stay large, and its top edge fades into the colour so there is no
+     seam. Every slide is as tall as the tallest, and the photo always meets the bottom edge, so
+     no empty band is left under a short slide. */
   .hero-slide-img {
     display: block;
     inline-size: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: var(--ratio, 4 / 3);
+    /* A tablet held upright would make a 4:5 photo taller than the screen; cap it so the whole
+       banner still fits in one view. */
+    max-block-size: 58svh;
     object-fit: cover;
     object-position: var(--focus, 50%) 50%;
+    margin-block-start: auto;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
   }
-  .hero-slide-inner { inline-size: 100%; padding-block: 2rem 1.25rem; order: -1; }
+  .hero-slide-inner { inline-size: 100%; padding-block: 1.75rem 0.5rem; order: -1; }
   .hero-slide-copy { max-inline-size: 34rem; margin-inline: auto; text-align: center; }
   .hero-slide-actions { justify-content: center; }
-  .hero-slide-img { margin-block-end: 3.5rem; }
+  /* A shade along the bottom keeps the white bars readable on the lightest photo. */
+  .hero-slide::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 4.5rem;
+    background: linear-gradient(to top, rgba(8, 12, 16, 0.45), rgba(8, 12, 16, 0));
+    pointer-events: none;
+  }
+  @container (max-width: 56.24rem) {
+    .hero-title { font-size: clamp(2rem, 9vw, 2.5rem); line-height: 1.05; }
+    .hero-slide-title { font-size: clamp(1.875rem, 8.4vw, 2.375rem); }
+    .hero-slide-text { margin-block-start: 0.75rem; font-size: 0.9375rem; line-height: 1.55; }
+  }
 
   .hero-title, .hero-slide-title { color: #fff; text-wrap: balance; }
   .hero-slide-title {
@@ -197,7 +222,10 @@ const slides: Slide[] = [
     align-items: center;
     justify-content: center;
     min-block-size: 3.25rem;
-    padding-inline: 1.75rem;
+    max-inline-size: 100%;
+    text-align: center;
+    overflow-wrap: anywhere;
+    padding-inline: clamp(1rem, 4vw, 1.75rem);
     border-radius: 999px;
     font-size: 0.9375rem;
     font-weight: 600;
@@ -213,7 +241,7 @@ const slides: Slide[] = [
 
   /* Wide windows: the photo fills the slide and the words sit on its empty side, over a shade
      that keeps white text readable on the brightest photo. */
-  @media (min-width: 900px) {
+  @container (min-width: 56.25rem) {
     /* The slide keeps the photo's own 16:9 shape, so nothing above or below the devices is cut;
        only a window shorter than that trims a little off the top and bottom equally. */
     .hero-slide {
@@ -227,8 +255,12 @@ const slides: Slide[] = [
       inset: 0;
       block-size: 100%;
       aspect-ratio: auto;
+      max-block-size: none;
       object-position: 50% 50%;
+      margin-block-start: 0;
+      mask-image: none;
     }
+    .hero-slide::after { display: none; }
     .hero-slide::before {
       content: '';
       position: absolute;
@@ -239,10 +271,11 @@ const slides: Slide[] = [
     .hero-slide[data-align='end']::before {
       background: linear-gradient(270deg, rgba(8, 12, 16, 0.82) 0%, rgba(8, 12, 16, 0.6) 40%, rgba(8, 12, 16, 0) 66%);
     }
-    .hero-slide-inner { position: relative; z-index: 2; padding-block: 3rem 5rem; padding-inline: 4.5rem; order: 0; }
-    .hero-slide-copy { max-inline-size: min(34rem, 38vw); margin-inline: 0; text-align: start; }
+    /* The words start from the photo's own edge (not a centred column), so on a very wide window
+       they never drift right into the devices; --copy stops each slide's words before them. */
+    .hero-slide-inner { position: relative; z-index: 2; max-inline-size: none; margin-inline: 0; padding-block: 3rem 5rem; padding-inline: 4.5rem; order: 0; }
+    .hero-slide-copy { max-inline-size: min(34rem, var(--copy, 38vw)); margin-inline: 0; text-align: start; }
     .hero-slide-actions { justify-content: flex-start; }
-    .hero-slide-img { margin-block-end: 0; }
     .hero-slide[data-align='end'] .hero-slide-copy { margin-inline-start: auto; }
     .hero-slide-text { font-size: 1.125rem; }
   }
@@ -260,11 +293,11 @@ const slides: Slide[] = [
     gap: 0.25rem;
   }
   .hero-dots { display: flex; }
-  .hero-dot { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; }
+  .hero-dot { display: grid; place-items: center; inline-size: 44px; block-size: 44px; }
   .hero-dot span {
     position: relative;
     overflow: hidden;
-    inline-size: 2.25rem;
+    inline-size: 36px;
     block-size: 0.25rem;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.4);
@@ -286,7 +319,7 @@ const slides: Slide[] = [
   .hero-arrow { display: none; }
   .hero-dot:focus-visible, .hero-arrow:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-  @media (min-width: 900px) {
+  @container (min-width: 56.25rem) {
     .hero-arrow {
       display: grid;
       position: absolute;
@@ -313,54 +346,5 @@ const slides: Slide[] = [
 </style>
 
 <script>
-  const root = document.querySelector<HTMLElement>('[data-hero-slider]');
-  const track = root?.querySelector<HTMLElement>('[data-track]');
-  if (root && track) {
-    const slides = [...track.querySelectorAll<HTMLElement>('[data-slide]')];
-    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let index = 0;
-    let stopped = reduce.matches;
-    let held = false;
-    let timer: number | undefined;
-
-    // Scrolls only the slider's own track sideways; the page itself never moves.
-    const go = (to: number) => {
-      const next = (to + slides.length) % slides.length;
-      track.scrollTo({ left: slides[next].offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' });
-    };
-    const schedule = () => {
-      window.clearTimeout(timer);
-      root.removeAttribute('data-playing');
-      if (stopped || held || document.hidden) return;
-      void root.offsetWidth; // restart the current bar's fill
-      root.setAttribute('data-playing', '');
-      timer = window.setTimeout(() => go(index + 1), 7000);
-    };
-    const mark = () => {
-      const now = Math.round(track.scrollLeft / track.clientWidth);
-      if (now === index) return;
-      index = Math.max(0, Math.min(slides.length - 1, now));
-      dots.forEach((dot, i) => (i === index ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
-      schedule();
-    };
-
-    let raf = 0;
-    track.addEventListener('scroll', () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(mark);
-    }, { passive: true });
-    root.querySelector('[data-prev]')!.addEventListener('click', () => go(index - 1));
-    root.querySelector('[data-next]')!.addEventListener('click', () => go(index + 1));
-    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
-    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { held = true; schedule(); } });
-    root.addEventListener('pointerleave', () => { held = false; schedule(); });
-    root.addEventListener('focusin', () => { held = true; schedule(); });
-    root.addEventListener('focusout', (e) => {
-      if (!root.contains(e.relatedTarget as Node | null)) { held = false; schedule(); }
-    });
-    document.addEventListener('visibilitychange', schedule);
-    reduce.addEventListener('change', () => { stopped = reduce.matches; schedule(); });
-    schedule();
-  }
+  import "../../scripts/heroCarousel";
 </script>

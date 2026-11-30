@@ -62,6 +62,7 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
       </li>
     ))}
   </ul>
+  <div class="tier-dots" aria-hidden="true">{offer.tiers.map(() => <i></i>)}</div>
 
   {showFaq && (
     <div class="pricing-faq mt-12 max-w-3xl" id="fiyat-sss">
@@ -160,8 +161,27 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
       margin-inline: -1.25rem;
       padding: 0.5rem 1.25rem 1rem;
       scroll-padding-inline: 1.25rem;
+      scrollbar-width: none;
     }
+    .tiers::-webkit-scrollbar { display: none; }
     .tier { flex: 0 0 min(19.5rem, 82vw); scroll-snap-align: start; }
+  }
+
+  /* Bars under the swiped row, as under the home slider: the card in view is the long one. */
+  .tier-dots { display: none; }
+  @media (max-width: 1023.98px) {
+    .tier-dots { display: flex; justify-content: center; }
+  }
+  .tier-dots i {
+    inline-size: 1.25rem;
+    block-size: 0.25rem;
+    margin: 1rem 0.25rem 0.5rem;
+    border-radius: 999px;
+    background: #c9cfd3;
+  }
+  .tier-dots i[data-on] { inline-size: 2.25rem; background: #0e7469; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tier-dots i { transition: inline-size 0.25s ease, background-color 0.25s ease; }
   }
 
   .tier-price { color: #24292c; }
@@ -224,5 +244,19 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
       tier.addEventListener('focusin', () => select(tier));
       tier.addEventListener('click', () => select(tier));
     }
+
+    // In the swiped row (narrow windows) the card that comes to rest in view is the chosen one,
+    // and the bars under the row follow it. At the far end the last card wins.
+    const bars = [...document.querySelectorAll('.tier-dots i')];
+    const mark = () => {
+      const max = list.scrollWidth - list.clientWidth;
+      if (max < 2) return;
+      const now = list.scrollLeft >= max - 2 ? tiers.length - 1 : Math.round(list.scrollLeft / (tiers[1].offsetLeft - tiers[0].offsetLeft));
+      bars.forEach((bar, i) => bar.toggleAttribute('data-on', i === now));
+      select(tiers[now]);
+    };
+    let raf = 0;
+    list.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
+    mark();
   }
 </script>
