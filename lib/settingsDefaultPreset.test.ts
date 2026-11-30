@@ -111,7 +111,7 @@ describe('saving settings with the default preset', () => {
 });
 
 describe('the audio speed of the default preset', () => {
-    /** What Deck Options does when it saves the default preset (app/deck-options.tsx). */
+    /** What Deck Options does when it saves the default preset (`writeDeckOptions`). */
     function saveFromDeckOptions(audioPlaybackRate: number) {
         saveDeckConfig({ ...getDeckConfig(1), audioPlaybackRate });
         saveCollectionDeckOptions({ newCardsIgnoreReviewLimit: true, limitsStartFromTop: false });
