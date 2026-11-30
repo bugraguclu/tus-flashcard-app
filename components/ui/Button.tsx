@@ -14,6 +14,7 @@ import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import PressableScale from '../PressableScale';
 import { CloseIcon } from './icons';
+import { useInDialogActionRow } from './actionRow';
 import { DISABLED_OPACITY, HIT_TARGET, Radius, Type } from './tokens';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'destructive' | 'plain';
@@ -73,6 +74,7 @@ export const Button = forwardRef<View, ButtonProps>(function Button({
 }, ref) {
     const colors = useThemeColors();
     const compact = size === 'compact';
+    const inDialogActions = useInDialogActionRow();
     const plainColor = tone === 'danger' ? colors.danger : tone === 'muted' ? colors.textSecondary : colors.accent;
     const surface: ViewStyle = variant === 'primary'
         ? { backgroundColor: colors.accent }
@@ -97,6 +99,7 @@ export const Button = forwardRef<View, ButtonProps>(function Button({
                 styles.base,
                 compact ? styles.compact : styles.regular,
                 variant === 'plain' && styles.plain,
+                variant === 'plain' && inDialogActions && styles.plainInDialogActions,
                 surface,
                 disabled && styles.disabled,
                 style,
@@ -236,6 +239,9 @@ const styles = StyleSheet.create({
     regular: { minHeight: 50, paddingHorizontal: Spacing.lg, paddingVertical: Spacing.sm },
     compact: { minHeight: 40, paddingHorizontal: Spacing.md, paddingVertical: Spacing.xs },
     plain: { minHeight: HIT_TARGET, minWidth: HIT_TARGET, paddingHorizontal: Spacing.md },
+    // In a dialog's action row the boxless hit area overlaps the dialog's spacing instead of
+    // adding to it (`components/ui/actionRow.ts`).
+    plainInDialogActions: { marginVertical: -Spacing.md },
     content: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.sm, maxWidth: '100%' },
     label: { textAlign: 'center', flexShrink: 1 },
     compactLabel: { fontSize: FontSize.sm },

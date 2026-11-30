@@ -3,6 +3,7 @@ import { KeyboardAvoidingView, Modal, Platform, Pressable, type StyleProp, Style
 import { Text } from '../AppText';
 import { Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
+import { DialogActionRowProvider } from './actionRow';
 import { CloseButton } from './Button';
 import { Radius, Type, Shadow } from './tokens';
 
@@ -90,7 +91,11 @@ export function AppDialog({
                     </View>
                     {message ? <Text style={[Type.body, styles.message, { color: colors.textSecondary }]}>{message}</Text> : null}
                     {children}
-                    {actions ? <View style={styles.actions}>{actions}</View> : null}
+                    {actions ? (
+                        <View style={styles.actions}>
+                            <DialogActionRowProvider value>{actions}</DialogActionRowProvider>
+                        </View>
+                    ) : null}
                 </View>
             </KeyboardAvoidingView>
         </Modal>
@@ -113,5 +118,5 @@ const styles = StyleSheet.create({
     close: { marginVertical: -Spacing.sm, marginRight: -Spacing.sm },
     accessory: { flexDirection: 'row', alignItems: 'center', marginVertical: -Spacing.sm },
     message: { lineHeight: 20 },
-    actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', alignItems: 'center', gap: Spacing.sm, marginTop: Spacing.xs },
+    actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', alignItems: 'center', gap: Spacing.sm },
 });
