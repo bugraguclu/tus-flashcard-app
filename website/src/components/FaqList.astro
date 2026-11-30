@@ -37,7 +37,10 @@ const entries: WebsiteSearchEntry[] = faqs.items.map((item) => ({
     detail.open = true;
     requestAnimationFrame(() => {
       if (moveFocus) summary.focus({ preventScroll: true });
-      summary.scrollIntoView({ block: 'start', behavior: 'instant' });
+      // A question picked on the page (search result, in-page link) glides into place; a page that
+      // opens on a question starts there.
+      const glide = moveFocus && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      summary.scrollIntoView({ block: 'start', behavior: glide ? 'smooth' : 'instant' });
     });
   }
   window.addEventListener('hashchange', () => openLinkedQuestion(true));

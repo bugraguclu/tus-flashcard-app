@@ -38,6 +38,7 @@ import { AppProvider, useAppSettings, useStartupStatus } from '../contexts/AppCo
 import { AccountProvider, useAccount } from '../contexts/AccountContext';
 import { SyncProvider } from '../contexts/SyncContext';
 import AccountFirstRunGate from '../components/account/AccountFirstRunGate';
+import SignedOutNotice from '../components/account/SignedOutNotice';
 import WelcomeGate from '../components/welcome/WelcomeGate';
 import { useI18n, useSystemI18n } from '../hooks/useI18n';
 import { onStudyReminderOpened } from '../lib/studyNotifications';
@@ -764,6 +765,7 @@ function AppStack() {
                 />
             </Stack>
             </View>
+            <SignedOutNotice />
             <DialogHost />
         </>
     );
