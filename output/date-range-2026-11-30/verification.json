@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "simplePlanApply": true,
+      "cancelKeepsDates": true,
+      "endFieldOpensEnd": true,
+      "clearAndWizard": true,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "width": 916,
+      "simplePlanApply": true,
+      "cancelKeepsDates": true,
+      "endFieldOpensEnd": true,
+      "clearAndWizard": true,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "simplePlanApply": true,
+      "cancelKeepsDates": true,
+      "endFieldOpensEnd": true,
+      "clearAndWizard": true,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 916,
+      "simplePlanApply": true,
+      "cancelKeepsDates": true,
+      "endFieldOpensEnd": true,
+      "clearAndWizard": true,
+      "errors": []
+    }
+  ],
+  "nativeIPhone": "Not run; browser phone widths do not prove native gestures or VoiceOver."
+}

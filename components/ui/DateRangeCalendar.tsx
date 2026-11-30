@@ -16,6 +16,7 @@ export interface CalendarDateRange {
 
 interface DateRangeCalendarProps {
     range: CalendarDateRange;
+    initialEndpoint?: Endpoint;
     todayDayNumber: number;
     onApply: (range: CalendarDateRange) => void;
 }
@@ -34,22 +35,22 @@ function anchorFor(dayNumber: number): [number, number] {
 }
 
 /** A draft range picker: choosing dates never commits until the learner presses Apply. */
-export function DateRangeCalendar({ range, todayDayNumber, onApply }: DateRangeCalendarProps) {
+export function DateRangeCalendar({ range, todayDayNumber, onApply, initialEndpoint }: DateRangeCalendarProps) {
     const colors = useThemeColors();
     const { l, localeTag } = useI18n();
-    const [[year, month], setAnchor] = useState(() => anchorFor(range.endDayNumber));
+    const [[year, month], setAnchor] = useState(() => anchorFor(initialEndpoint === 'start' ? range.startDayNumber : range.endDayNumber));
     const [view, setView] = useState<CalendarView>('days');
     const [start, setStart] = useState(range.startDayNumber);
     const [end, setEnd] = useState<number | null>(range.endDayNumber);
-    const [endpoint, setEndpoint] = useState<Endpoint>('start');
+    const [endpoint, setEndpoint] = useState<Endpoint>(initialEndpoint ?? 'start');
 
     useEffect(() => {
         setStart(range.startDayNumber);
         setEnd(range.endDayNumber);
-        setAnchor(anchorFor(range.endDayNumber));
-        setEndpoint('start');
+        setAnchor(anchorFor(initialEndpoint === 'start' ? range.startDayNumber : range.endDayNumber));
+        setEndpoint(initialEndpoint ?? 'start');
         setView('days');
-    }, [range.startDayNumber, range.endDayNumber]);
+    }, [range.startDayNumber, range.endDayNumber, initialEndpoint]);
 
     const months = useMemo(() => Array.from({ length: 12 }, (_, index) => (
         new Intl.DateTimeFormat(localeTag, { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2000, index, 1)))

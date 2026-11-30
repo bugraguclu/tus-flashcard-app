@@ -205,3 +205,33 @@ describe('a menu that hands off on iOS', () => {
         }
     });
 });
+
+it('returns from a pulled-down calendar to its form in the same native modal and resets its drag', () => {
+    function Pages() {
+        const [page, setPage] = useState('dates');
+        const [visible, setVisible] = useState(true);
+        return React.createElement(BottomSheetModal, {
+            visible, pageKey: page, children: null,
+            onClose: () => page === 'dates' ? setPage('form') : setVisible(false),
+        });
+    }
+    act(() => { renderer = TestRenderer.create(React.createElement(Pages)); });
+    finishAnimations();
+    const nativeModal = menuModal();
+    const calendar = renderer!.root.findByType('SwipeDismissSheet' as any);
+    // The native pull-down has moved the entire surface away before requesting dismissal.
+    act(() => {
+        calendar.props.position.setValue(844);
+        calendar.props.onDismiss();
+    });
+    const form = renderer!.root.findByType('SwipeDismissSheet' as any);
+    expect(form).not.toBe(calendar);
+    expect(form.props.position.value).toBe(0);
+    expect(menuModal()).toBe(nativeModal);
+    expect(nativeModal.props.visible).toBe(true);
+    motion.targets = [];
+    act(() => form.props.onClose());
+    expect(motion.targets).toEqual([844]);
+    finishAnimations();
+    expect(menuModal().props.visible).toBe(false);
+});

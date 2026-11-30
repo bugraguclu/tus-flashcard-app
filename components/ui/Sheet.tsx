@@ -10,6 +10,8 @@ import { Radius, Shadow } from './tokens';
 
 interface AppSheetProps {
     visible: boolean;
+    /** Identifies an in-place page; changing it resets a completed pull-down before showing the next page. */
+    pageKey?: string;
     onClose: () => void;
     /**
      * Centred under the grabber; leave it out when the content draws its own heading. A sheet has
@@ -83,6 +85,7 @@ interface AppSheetProps {
  */
 export function AppSheet({
     visible,
+    pageKey,
     onClose,
     title,
     subtitle,
@@ -114,6 +117,7 @@ export function AppSheet({
     return (
         <BottomSheetModal
             visible={visible}
+            pageKey={pageKey}
             onClose={onClose}
             // Esc over a picker closes the picker: closing the sheet would throw away what was
             // typed into it, and the picker covering it is all the learner is looking at.

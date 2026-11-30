@@ -6,7 +6,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import ScreenHeader from '../ScreenHeader';
 import { CapacityStep, CoursesStep } from './DetailedPlanSteps';
 import { weekdayShortName } from './StudyPlanEditorSheet';
-import { DateField } from './StudyToolControls';
+import { useStudyDateRangeFields } from './StudyToolControls';
 import { STUDY_PLAN_WIZARD_STEPS, useStudyPlanWizardDraft } from './StudyPlanWizardDraft';
 import { ReadErrorBanner } from '../ReadErrorBanner';
 import { Button } from '../ui/Button';
@@ -40,6 +40,11 @@ export default function StudyPlanWizardScreen({ step }: { step: number }) {
     const router = useRouter();
     const insets = useSafeAreaInsets();
     const { draft, update, result, leave, create, showingStep, busy, readFailed, persistFailed, resumeStep, discarded, retryRead, resume, discard } = useStudyPlanWizardDraft();
+    const dates = useStudyDateRangeFields({
+        fromYmd: draft.startYmd, throughYmd: draft.deadlineYmd,
+        startLabel: l('Başlangıç', 'Start'), endLabel: l('Hedef tarihi', 'Target date'),
+        onChange: (startYmd, deadlineYmd) => update({ startYmd, deadlineYmd }),
+    });
     useFocusEffect(useCallback(() => { showingStep(step); }, [showingStep, step]));
     const nextStep = () => router.push(`/study-plan-wizard/${STUDY_PLAN_WIZARD_STEPS[step + 1]}` as any);
     const problemText = result.ok ? null : {
@@ -82,8 +87,8 @@ export default function StudyPlanWizardScreen({ step }: { step: number }) {
                                 accessibilityLabel={l('Hedef sınav adı', 'Target exam')}
                             />
                         </View>
-                        <DateField label={l('Başlangıç', 'Start')} ymd={draft.startYmd} onChange={(startYmd) => update({ startYmd })} />
-                        <DateField label={l('Hedef tarihi', 'Target date')} ymd={draft.deadlineYmd} onChange={(deadlineYmd) => update({ deadlineYmd })} />
+                        {dates.startField}
+                        {dates.endField}
                     </Section>
                 ) : step === 1 ? (
                     <CoursesStep courses={draft.courses} onChange={(courses) => update({ courses })} />
@@ -101,6 +106,7 @@ export default function StudyPlanWizardScreen({ step }: { step: number }) {
                 )}
             </View>
             </>}
+            {dates.picker}
         </SafeAreaView>
     );
 }

@@ -4,7 +4,7 @@ import { Text } from '../components/AppText';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
 import ScreenHeader from '../components/ScreenHeader';
-import { DateField } from '../components/stopwatch/StudyToolControls';
+import { useStudyDateRangeFields } from '../components/stopwatch/StudyToolControls';
 import { Button } from '../components/ui/Button';
 import { Section } from '../components/ui/Card';
 import { Notice } from '../components/ui/Feedback';
@@ -46,6 +46,10 @@ export default function StudyClearScreen() {
     const todayYmd = studyDayYmd(Date.now(), rolloverHour);
     const [fromYmd, setFromYmd] = useState(todayYmd);
     const [throughYmd, setThroughYmd] = useState(todayYmd);
+    const dates = useStudyDateRangeFields({
+        fromYmd, throughYmd, startLabel: l('Başlangıç', 'From'), endLabel: l('Bitiş', 'Through'),
+        onChange: (from, through) => { setFromYmd(from); setThroughYmd(through); },
+    });
     const [revision, setRevision] = useState(0);
 
     useFocusEffect(useCallback(() => setRevision((value) => value + 1), []));
@@ -125,8 +129,8 @@ export default function StudyClearScreen() {
             />
             <ScrollView style={styles.scroll} contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.xxl }]}>
                 <Section label={l('Tarih Aralığı', 'Date Range')}>
-                    <DateField label={l('Başlangıç', 'From')} ymd={fromYmd} onChange={setFromYmd} />
-                    <DateField label={l('Bitiş', 'Through')} ymd={throughYmd} onChange={setThroughYmd} />
+                    {dates.startField}
+                    {dates.endField}
                 </Section>
 
                 {!valid ? (
@@ -191,6 +195,7 @@ export default function StudyClearScreen() {
                     ) : null}
                 </Section>
             </ScrollView>
+            {dates.picker}
         </SafeAreaView>
     );
 }

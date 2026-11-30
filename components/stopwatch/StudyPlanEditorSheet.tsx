@@ -22,7 +22,7 @@ import { ListRow, ValueRow } from '../ui/Rows';
 import { AppSheet } from '../ui/Sheet';
 import { Stepper } from '../ui/Stepper';
 import { Type } from '../ui/tokens';
-import { DateField } from './StudyToolControls';
+import { useStudyDateRangeFields } from './StudyToolControls';
 import StudyTypeChips, { studyTypeLabel } from './StudyTypeChips';
 import { SheetNoDrag, SheetScrollView } from '../SwipeDismissSheet';
 import SubjectList from './SubjectList';
@@ -63,6 +63,12 @@ export default function StudyPlanEditorSheet({ plan, isNew, recentSubjects, onCl
         setStep('form');
     }, [plan]);
 
+    const dates = useStudyDateRangeFields({
+        fromYmd: draft?.fromYmd ?? '', throughYmd: draft?.throughYmd ?? '',
+        startLabel: l('Başlangıç', 'From'), endLabel: l('Bitiş', 'Through'),
+        onChange: (fromYmd, throughYmd) => setDraft((current) => current ? { ...current, fromYmd, throughYmd } : current),
+    });
+
     if (!draft) return null;
 
     const update = (patch: Partial<StudyPlanBlock>) => setDraft((current) => (current ? { ...current, ...patch } : current));
@@ -82,11 +88,14 @@ export default function StudyPlanEditorSheet({ plan, isNew, recentSubjects, onCl
     return (
         <AppSheet
             visible={plan !== null}
-            onClose={onClose}
-            title={step === 'subject' ? l('Ders seçin', 'Choose a subject') : isNew ? l('Sade Plan', 'Simple Plan') : l('Çalışma Planı', 'Study Plan')}
+            pageKey={dates.visible ? 'dates' : 'form'}
+            onClose={dates.visible ? dates.close : onClose}
+            title={dates.visible ? l('Tarih aralığı', 'Date range') : step === 'subject' ? l('Ders seçin', 'Choose a subject') : isNew ? l('Sade Plan', 'Simple Plan') : l('Çalışma Planı', 'Study Plan')}
             avoidKeyboard
         >
-            {step === 'subject' ? (
+            {dates.visible ? (
+                <SheetScrollView>{dates.calendar}</SheetScrollView>
+            ) : step === 'subject' ? (
                 <>
                     <SubjectList
                         recentSubjects={recentSubjects}
@@ -140,8 +149,8 @@ export default function StudyPlanEditorSheet({ plan, isNew, recentSubjects, onCl
                                 />
                             </ValueRow>
                         ) : null}
-                        <DateField label={l('Başlangıç', 'From')} ymd={draft.fromYmd} onChange={(fromYmd) => update({ fromYmd })} />
-                        <DateField label={l('Bitiş', 'Through')} ymd={draft.throughYmd} onChange={(throughYmd) => update({ throughYmd })} />
+                        {dates.startField}
+                        {dates.endField}
                     </Card>
 
                     <Card padded>

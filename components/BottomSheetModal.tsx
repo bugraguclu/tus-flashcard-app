@@ -31,6 +31,8 @@ const DIALOG_EXIT_MS = exitDuration(DIALOG_ENTER_MS);
 
 interface BottomSheetModalProps {
     visible: boolean;
+    /** Resets the drag and position when a sheet changes pages without closing its native modal. */
+    pageKey?: string;
     /** Asked to close: backdrop tap, grabber, pull-down, the dialog's close button or the system back action. */
     onClose: () => void;
     /**
@@ -89,6 +91,7 @@ interface BottomSheetModalProps {
  */
 export default function BottomSheetModal({
     visible,
+    pageKey,
     onClose,
     onRequestClose,
     children,
@@ -168,7 +171,7 @@ export default function BottomSheetModal({
             finish();
         });
         return () => clearTimeout(fallback);
-    }, [position, visible]);
+    }, [position, visible, pageKey]);
 
     const handlePulledAway = () => {
         pulledAway.current = true;
@@ -228,6 +231,7 @@ export default function BottomSheetModal({
                     accessibilityElementsHidden={backdropHidden}
                 />
                 <SwipeDismissSheet
+                    key={pageKey}
                     active={visible}
                     enabled={swipeEnabled}
                     presentation={presentation}

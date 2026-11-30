@@ -7,6 +7,7 @@ import { SheetScrollView } from '../SwipeDismissSheet';
 
 interface StudyCalendarRangePickerProps {
     visible: boolean;
+    initialEndpoint?: 'start' | 'end';
     range: StudyCalendarRange;
     todayDayNumber: number;
     onApply: (range: StudyCalendarRange) => void;
@@ -14,13 +15,13 @@ interface StudyCalendarRangePickerProps {
 }
 
 /** Reopening starts a fresh draft; dismissing the sheet leaves the visible period alone. */
-export default function StudyCalendarRangePicker({ visible, range, todayDayNumber, onApply, onClose }: StudyCalendarRangePickerProps) {
+export default function StudyCalendarRangePicker({ visible, range, todayDayNumber, onApply, onClose, initialEndpoint }: StudyCalendarRangePickerProps) {
     const { l } = useI18n();
     return (
         <AppSheet visible={visible} onClose={onClose} title={l('Tarih aralığı', 'Date range')}>
             <SheetScrollView>
                 <View style={styles.calendar}>
-                    {visible ? <DateRangeCalendar range={range} todayDayNumber={todayDayNumber} onApply={onApply} /> : null}
+                    {visible ? <DateRangeCalendar initialEndpoint={initialEndpoint} range={range} todayDayNumber={todayDayNumber} onApply={onApply} /> : null}
                 </View>
             </SheetScrollView>
         </AppSheet>

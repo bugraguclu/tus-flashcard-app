@@ -33,8 +33,8 @@ const todayDayNumber = day('2026-11-24');
 const onApply = vi.fn();
 let renderer: TestRenderer.ReactTestRenderer | undefined;
 
-function render() {
-    act(() => { renderer = TestRenderer.create(React.createElement(DateRangeCalendar, { range, todayDayNumber, onApply })); });
+function render(initialEndpoint?: 'start' | 'end') {
+    act(() => { renderer = TestRenderer.create(React.createElement(DateRangeCalendar, { range, todayDayNumber, onApply, initialEndpoint })); });
 }
 function button(label: string): ReactTestInstance {
     return renderer!.root.find((node) => node.type as unknown === 'TouchableOpacity' && node.props.accessibilityLabel === label);
@@ -58,6 +58,14 @@ afterEach(() => {
 });
 
 describe('DateRangeCalendar', () => {
+    it('opens on the requested end date and preserves the start when editing only the end', () => {
+        render('end');
+        expect(button('Bitiş tarihi seç').props['aria-pressed']).toBe(true);
+        choose('2026-10-15');
+        press('Uygula');
+        expect(onApply).toHaveBeenCalledExactlyOnceWith({ startDayNumber: day('2026-10-05'), endDayNumber: day('2026-10-15') });
+    });
+
     it('keeps partial and complete draft choices local until Apply', () => {
         render();
         expect(onApply).not.toHaveBeenCalled();

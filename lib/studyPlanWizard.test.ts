@@ -62,7 +62,7 @@ vi.mock('../components/ScreenHeader', () => ({
         React.createElement('Button', { label: backAccessibilityLabel, onPress: onBack })
     ),
 }));
-vi.mock('../components/stopwatch/StudyToolControls', () => ({ DateField: () => null }));
+vi.mock('../components/stopwatch/StudyToolControls', () => ({ useStudyDateRangeFields: () => ({ startField: null, endField: null, picker: null }) }));
 // The design-system parts render as plain hosts carrying the props this screen gives them.
 vi.mock('../components/ui/Button', () => ({
     Button: ({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) => (
