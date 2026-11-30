@@ -14,8 +14,7 @@ const links = NAV_LINK_IDS.map(page);
   <div class="header-query">
   <div class="site-container header-inner">
     <a href="/" class="brand" aria-label="TusAnkim — Ana sayfa">
-      <img src="/images/app-mark.png" alt="" width="36" height="36" />
-      <span>TusAnkim</span>
+      <img src="/images/logo-yatay.svg" alt="TUS ANKİM" width="122" height="40" />
     </a>
     <nav aria-label="Ana menü" class="desktop-nav">
       <ul role="list" class="nav-list">
@@ -90,7 +89,8 @@ const links = NAV_LINK_IDS.map(page);
   .site-header { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid #e9ecee; }
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: clamp(.75rem, 2vw, 2rem); height: var(--site-header-height); }
   .brand { display: inline-flex; align-items: center; gap: .625rem; min-height: 2.75rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -.035em; }
-  .brand img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
+  /* Yatay logo: 40 px yükseklik; dar ekranda 32 px. Altına inmez (ANKİM ~7 px'in altında okunmaz) */
+  .brand img { width: auto; height: 2.5rem; }
   .desktop-nav { margin-left: auto; }
   .nav-list { display: flex; align-items: center; gap: clamp(.25rem, 1vw, .75rem); }
   .nav-group { position: relative; }
@@ -173,12 +173,12 @@ const links = NAV_LINK_IDS.map(page);
     .desktop-nav { display: none; }
     #mobile-nav-open { display: grid; margin-right: -.5rem; }
     .brand { gap: .375rem; font-size: 1rem; }
-    .brand img { width: 1.875rem; height: 1.875rem; }
+    .brand img { height: 2rem; }
     .header-actions .button-primary { padding-inline: .875rem; font-size: .875rem; }
   }
   @container (max-width: 24rem) {
     .header-inner { gap: .5rem; padding-inline: 1rem; }
-    .brand img, .header-actions .button-primary { display: none; }
+    .header-actions .button-primary { display: none; }
     .header-actions { gap: .25rem; }
   }
   /* Progressive fallback for browsers without container queries. */
@@ -187,10 +187,10 @@ const links = NAV_LINK_IDS.map(page);
       .desktop-nav { display: none; }
       #mobile-nav-open { display: grid; }
       .header-inner { gap: .5rem; }
-      .brand img { width: 1.875rem; height: 1.875rem; }
+      .brand img { height: 2rem; }
     }
     @media (max-width: 384px) {
-      .header-actions .button-primary, .brand img { display: none; }
+      .header-actions .button-primary { display: none; }
     }
   }
   @media (max-height: 30em) { .site-header { position: relative; } }

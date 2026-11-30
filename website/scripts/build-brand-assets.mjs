@@ -15,13 +15,17 @@ import { REHBER_PART_7 } from '../src/data/rehber/part7.ts';
 // Technical derivatives of the existing brand assets; no generated imagery.
 const root = fileURLToPath(new URL('../', import.meta.url));
 const publicDir = path.join(root, 'public');
+// Marka kaynakları: docs/BRAND.md. Sembol ve App Store ikonu uygulamayla ortak (assets/).
 const mark = await fs.readFile(path.join(root, '../assets/app-mark.png'));
+const appIcon = await fs.readFile(path.join(root, '../assets/icon-appstore.png'));
+const lockup = await fs.readFile(path.join(publicDir, 'images/logo-yatay.svg'));
 const favicon = await fs.readFile(path.join(publicDir, 'favicon.svg'));
 const png = (input, size) => sharp(input).resize(size, size).png({ palette: true, colours: 256 }).toBuffer();
 await fs.writeFile(path.join(publicDir, 'images/app-mark.png'), await png(mark, 128));
 await fs.writeFile(path.join(publicDir, 'favicon-32.png'), await png(favicon, 32));
 await fs.writeFile(path.join(publicDir, 'favicon.png'), await png(favicon, 48));
-await sharp(mark).resize(180, 180).flatten({ background: '#ffffff' }).png({ palette: true, colours: 256 })
+// iOS ana ekranı köşeleri kendisi yuvarlar: kare, zemini dolu App Store ikonu
+await sharp(appIcon).resize(180, 180).png({ palette: true, colours: 256 })
   .toFile(path.join(publicDir, 'apple-touch-icon.png'));
 
 const icons = await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await png(favicon, size) })));
@@ -84,13 +88,15 @@ for (const article of getHelpArticles()) {
 for (const article of [...REHBER_PART_1, ...REHBER_PART_2, ...REHBER_PART_3, ...REHBER_PART_4, ...REHBER_PART_5, ...REHBER_PART_6, ...REHBER_PART_7]) {
   covers[`rehber/${article.slug}`] = await fitTitle(article.seoTitle.replace(/\s*\|\s*TusAnkim$/, ''));
 }
-const markData = (await sharp(mark).resize(108, 108).png().toBuffer()).toString('base64');
+// Kapakta yatay logo: 72 px yükseklik, metinle aynı sol hizada (x = 80)
+const lockupPng = await sharp(lockup, { density: 300 }).resize({ height: 72 }).png().toBuffer();
+const lockupWidth = (await sharp(lockupPng).metadata()).width;
+const lockupData = lockupPng.toString('base64');
 const manifest = {};
 for (const [slug, lines] of Object.entries(covers)) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
     <rect width="1200" height="630" fill="#ffffff"/>
-    <image href="data:image/png;base64,${markData}" x="64" y="44" width="108" height="108"/>
-    <text x="190" y="112" font-family="Arial, sans-serif" font-size="30" font-weight="600" fill="#24292c">TusAnkim</text>
+    <image href="data:image/png;base64,${lockupData}" x="80" y="60" width="${lockupWidth}" height="72"/>
     ${lines.map((line, index) => `<text x="80" y="${(lines.length > 2 ? 242 : 280) + index * 82}" font-family="Arial, sans-serif" font-size="62" font-weight="600" letter-spacing="-1.5" fill="#24292c">${escape(line)}</text>`).join('')}
     <path d="M80 506H1120" stroke="#dde1e4"/>
     <text x="80" y="565" font-family="Arial, sans-serif" font-size="24" fill="#0e7469">TUS için aralıklı tekrar</text>

@@ -11,6 +11,11 @@
     "icon": "./assets/icon-appstore.png",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "icon": {
+        "light": "./assets/icon-appstore.png",
+        "dark": "./assets/icon-dark.png",
+        "tinted": "./assets/icon-tinted.png"
+      },
       "supportsTablet": false,
       "buildNumber": "2",
       "bundleIdentifier": "com.tusankim.app",
@@ -139,7 +144,7 @@
           "resizeMode": "contain",
           "backgroundColor": "#e8f5f0",
           "dark": {
-            "image": "./assets/app-mark.png",
+            "image": "./assets/app-mark-dark.png",
             "backgroundColor": "#000000"
           }
         }
