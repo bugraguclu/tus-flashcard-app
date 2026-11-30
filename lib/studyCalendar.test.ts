@@ -57,16 +57,18 @@ describe('liveStudyMsToday', () => {
         expect(liveStudyMsToday(at('2026-10-03T14:00:00'), 50 * 60_000, at('2026-10-03T15:00:00'), ROLLOVER)).toBe(50 * 60_000);
     });
 
-    it('is only the time since the day turned for a stopwatch started before it', () => {
-        // Started 03:30, still running at 04:20 with a 04:00 rollover: 20 minutes are today's.
-        expect(liveStudyMsToday(at('2026-10-03T03:30:00'), 50 * 60_000, at('2026-10-03T04:20:00'), 4)).toBe(20 * 60_000);
-        // Left on since 23:00 the evening before, read at 10:00: six hours of today, not eleven.
-        expect(liveStudyMsToday(at('2026-10-02T23:00:00'), 11 * HOUR, at('2026-10-03T10:00:00'), 4)).toBe(6 * HOUR);
+    it('adds nothing to Today for a stopwatch started before the day turned, as its session is filed then', () => {
+        // Started 03:30, still running at 04:20 with a 04:00 rollover: the session belongs to yesterday.
+        expect(liveStudyMsToday(at('2026-10-03T03:30:00'), 50 * 60_000, at('2026-10-03T04:20:00'), 4)).toBe(0);
+        // Left on since 23:00 the evening before, read at 10:00: saved under that evening, so Today
+        // does not show six hours that would vanish when it is finished.
+        expect(liveStudyMsToday(at('2026-10-02T23:00:00'), 11 * HOUR, at('2026-10-03T10:00:00'), 4)).toBe(0);
+        // Past midnight but before the rollover, it is still the same study day.
+        expect(liveStudyMsToday(at('2026-10-02T23:00:00'), 2 * HOUR, at('2026-10-03T01:00:00'), 4)).toBe(2 * HOUR);
     });
 
-    it('never exceeds the study time, whatever the breaks were', () => {
-        expect(liveStudyMsToday(at('2026-10-02T23:00:00'), 30 * 60_000, at('2026-10-03T10:00:00'), 4)).toBe(30 * 60_000);
-        expect(liveStudyMsToday(at('2026-10-03T14:00:00'), 0, at('2026-10-03T13:00:00'), 4)).toBe(0);
+    it('never counts negative study time', () => {
+        expect(liveStudyMsToday(at('2026-10-03T14:00:00'), 0, at('2026-10-03T15:00:00'), 4)).toBe(0);
     });
 });
 

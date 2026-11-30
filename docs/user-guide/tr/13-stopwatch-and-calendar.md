@@ -241,8 +241,8 @@ işlemeye devam eder.
   bir çalışmada süreyi düzeltme seçeneği kendiliğinden gelir, daha kısasında oturumu bitirip
   **•••** › **Düzenle** ile düzeltin.
 - Bir oturum başladığı çalışma gününe yazılır. Gün dönümünden önce başlayıp hâlâ çalışan
-  kronometre **Bugün**'ün en üstünde görünmeye devam eder; **Bugün** toplamına gün dönümünden
-  sonraki süresi eklenir.
+  kronometre **Bugün**'ün en üstünde görünmeye devam eder, ama süresi başladığı güne sayılır:
+  **Bugün** toplamına eklenmez, böylece oturumu bitirince bugünün süresi azalmaz.
 - Kaydedilmiş oturumlarınız ve Kronometre ayarlarınız TusAnkim yedeklerine girer; çalışmakta
   olan kronometre girmez. Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md).
 

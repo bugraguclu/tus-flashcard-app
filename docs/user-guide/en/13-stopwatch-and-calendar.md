@@ -76,7 +76,7 @@ Choosing a subject continues its pass from that subject's latest "Pass N" sessio
   clock. **Resume** takes you back to studying.
 - The running session has its own card at the top of **Today**: its **Study** and **Break** times,
   **Session time** and how far the study block has gone, for example **60% · 20 min left**. Once
-  the block is over it says by how much (**15 min over**). On a break the card shows **Break
+  the block is over it says by how much (**15 min over**, or **1 h 15 min over** past an hour). On a break the card shows **Break
   time**, "Enjoy your break" and how far the break has gone; past its length it says, for example,
   **Break over by 3 min**. The stopwatch never stops or pauses by itself.
 - **Study note:** The book button left of the running session's card opens **Study Note**; save a
@@ -235,8 +235,8 @@ counting too.
   you forgot to finish, tap **Finish**: after six unbroken hours it offers to correct the time by
   itself; for a shorter one, finish the session and correct its time with **•••** › **Edit**.
 - A session belongs to the study day it started on. A stopwatch started before the day turned and
-  still running stays at the top of **Today**, and **Today**'s total takes its time since the
-  day turned.
+  still running stays at the top of **Today**, but its time counts on the day it started: it is
+  not added to **Today**'s total, so finishing it never takes time off today.
 - Saved sessions and your stopwatch settings are included in TusAnkim backups; a stopwatch that is
   still running is not. See [Backups and maintenance](15-backups-and-maintenance.md).
 

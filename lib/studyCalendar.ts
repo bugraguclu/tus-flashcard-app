@@ -112,17 +112,16 @@ export interface StudyCalendarAggregate {
 }
 
 /**
- * The part of a running stopwatch's study time that falls in the study day `nowMs` is in.
+ * The part of a running stopwatch's study time that Today's total counts.
  *
  * A running stopwatch is what the learner is doing now, so its card sits at the top of Today even
- * when it was started before the day turned (its session is then filed under the day it began,
- * as every session is). Today's total takes only the time since the day began: the stopwatch
- * keeps phase totals rather than a timeline, so that is its study time, at most the time elapsed
- * since the later of its start and the rollover.
+ * when it was started before the day turned. Its time counts where its session will be filed: on
+ * the day it began, as every session is. One started today adds its study time to Today; one
+ * started before the day turned adds nothing, so finishing it never takes time back off Today.
  */
 export function liveStudyMsToday(startedAtMs: number, studyMs: number, nowMs: number, rolloverHour: number): number {
     const dayStartMs = nextRolloverMs(nowMs, rolloverHour) - DAY_MS;
-    return Math.max(0, Math.min(studyMs, nowMs - Math.max(startedAtMs, dayStartMs)));
+    return startedAtMs >= dayStartMs ? Math.max(0, studyMs) : 0;
 }
 
 /**

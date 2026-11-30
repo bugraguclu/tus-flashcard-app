@@ -56,12 +56,16 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
     const barColor = live.onBreak ? colors.streak : colors.success;
 
     const overMinutes = progress ? Math.floor(progress.overMs / MINUTE_MS) : 0;
+    // Past an hour the overrun reads in hours ("3 sa 5 dk aşıldı"), not as "185 dk".
+    const overHours = Math.floor(overMinutes / 60);
+    const overTr = overHours > 0 ? `${overHours} sa${overMinutes % 60 ? ` ${overMinutes % 60} dk` : ''}` : `${overMinutes} dk`;
+    const overEn = overHours > 0 ? `${overHours} h${overMinutes % 60 ? ` ${overMinutes % 60} min` : ''}` : `${overMinutes} min`;
     const status = !progress
         ? null
         : overMinutes >= 1
             ? live.onBreak
-                ? l(`Mola aşımı: ${overMinutes} dk`, `Break over by ${overMinutes} min`)
-                : l(`${overMinutes} dk aşıldı`, `${overMinutes} min over`)
+                ? l(`Mola aşımı: ${overTr}`, `Break over by ${overEn}`)
+                : l(`${overTr} aşıldı`, `${overEn} over`)
             : progress.remainingMs <= 0
                 ? l('Süresi doldu', "Time's up")
                 : l(`${Math.ceil(progress.remainingMs / MINUTE_MS)} dk kaldı`, `${Math.ceil(progress.remainingMs / MINUTE_MS)} min left`);
