@@ -200,6 +200,8 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
   .tier[data-selected] .tier-cta:hover { background: #0b5e55; border-color: #0b5e55; }
 
   @media (min-width: 1024px) {
+    /* Room above the row, so the grown, lifted card keeps clear of the heading over it. */
+    .tiers { padding-block-start: 1.25rem; }
     .tier { scale: 0.97; }
     .tier[data-selected] { scale: 1.045; translate: 0 -6px; }
   }
