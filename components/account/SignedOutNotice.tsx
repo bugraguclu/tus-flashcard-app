@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Platform, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { exitDuration, MotionDuration, MotionEasing, NATIVE_DRIVER } from '../../constants/motion';
 import { Spacing, useThemeColors } from '../../constants/theme';
 import { useAccount } from '../../contexts/AccountContext';
@@ -13,18 +12,18 @@ import { Radius, Shadow, Type } from '../ui/tokens';
 /** Once per app launch; a module flag so a remounted navigator does not show it again. */
 let shownThisLaunch = false;
 
-const TRAVEL = 24;
+const TRAVEL = 12;
 
 /**
  * Tells a learner who uses the app without an account what that means for their progress. It
- * drops in under the status bar once per launch and leaves on its own; touches pass through it.
+ * rises into the middle of the screen once per launch, where it covers no header or dock, and leaves
+ * on its own; touches pass through it.
  * A build without accounts (status 'disabled') never shows it, and it never blocks study.
  */
 export default function SignedOutNotice() {
     const { status } = useAccount();
     const { l } = useI18n();
     const colors = useThemeColors();
-    const insets = useSafeAreaInsets();
     const reduceMotion = useReduceMotion();
     const [mounted, setMounted] = useState(false);
     const progress = useRef(new Animated.Value(0)).current;
@@ -55,13 +54,13 @@ export default function SignedOutNotice() {
 
     const message = signedOutNoticeText(Platform.OS, l);
     return (
-        <View pointerEvents="none" style={[styles.host, { top: insets.top + Spacing.sm }]}>
+        <View pointerEvents="none" style={styles.host}>
             <Animated.View
                 style={{
                     opacity: progress,
                     transform: reduceMotion
                         ? []
-                        : [{ translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [-TRAVEL, 0] }) }],
+                        : [{ translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [TRAVEL, 0] }) }],
                 }}
             >
                 <View
@@ -79,9 +78,13 @@ export default function SignedOutNotice() {
 const styles = StyleSheet.create({
     host: {
         position: 'absolute',
-        left: Spacing.md,
-        right: Spacing.md,
+        top: 0,
+        right: 0,
+        bottom: 0,
+        left: 0,
+        paddingHorizontal: Spacing.md,
         alignItems: 'center',
+        justifyContent: 'center',
     },
     card: {
         maxWidth: 420,
