@@ -23,3 +23,20 @@ export function studyTimelineDayNumbers(cells: CalendarCell[], selectedDayNumber
         .filter((cell) => cell.inRange && (selectedDayNumber === null || cell.dayNumber === selectedDayNumber))
         .map((cell) => cell.dayNumber));
 }
+
+/**
+ * What a day of the calendar's timeline says when it is empty, as TUSBuddy's calendar does: a day
+ * up to today without a session says "Hiç çalışmanız yok!", and a day from today on without a
+ * plan says "Planlanmış çalışma yok!" — today can say both.
+ */
+export function emptyDayMarks(
+    dayNumber: number,
+    todayDayNumber: number,
+    sessionCount: number,
+    planCount: number,
+): { noStudy: boolean; noPlan: boolean } {
+    return {
+        noStudy: sessionCount === 0 && dayNumber <= todayDayNumber,
+        noPlan: planCount === 0 && dayNumber >= todayDayNumber,
+    };
+}

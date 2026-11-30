@@ -154,7 +154,20 @@ export default function StudyPlanEditorSheet({ plan, isNew, recentSubjects, onCl
                     </Card>
 
                     <Card padded>
-                        <Text style={[Type.rowTitle, { color: colors.textPrimary }]}>{l('Çalışma günleri', 'Study days')}</Text>
+                        <View style={styles.daysHeader}>
+                            <Text style={[Type.rowTitle, { color: colors.textPrimary }]}>{l('Çalışma günleri', 'Study days')}</Text>
+                            {draft.weekdays.length > 0 ? (
+                                <Button
+                                    label={l('Temizle', 'Clear')}
+                                    variant="plain"
+                                    tone="danger"
+                                    size="compact"
+                                    onPress={() => update({ weekdays: [] })}
+                                    accessibilityLabel={l('Seçili çalışma günlerini temizle', 'Clear the chosen study days')}
+                                    style={styles.clearDays}
+                                />
+                            ) : null}
+                        </View>
                         <View style={styles.days}>
                             {WEEKDAYS_MONDAY_FIRST.map((weekday) => {
                                 const selected = draft.weekdays.includes(weekday);
@@ -232,6 +245,9 @@ const styles = StyleSheet.create({
     form: { flexShrink: 1 },
     formContent: { gap: Spacing.md, paddingBottom: Spacing.xs },
     stepper: { alignSelf: 'center' },
+    daysHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 24 },
+    // A small red word in the corner, as the plan form's other headings carry no buttons.
+    clearDays: { marginVertical: -Spacing.sm, marginRight: -Spacing.sm },
     days: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xs },
     count: { alignSelf: 'flex-end', fontSize: FontSize.sm, fontVariant: ['tabular-nums'] },
     footer: { paddingTop: Spacing.md, paddingBottom: Spacing.xs, gap: Spacing.sm },

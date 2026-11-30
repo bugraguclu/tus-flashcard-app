@@ -51,7 +51,7 @@ interface StudyDayBoxProps extends Omit<ViewProps, 'style' | 'children'> {
     isToday: boolean;
     /** Faded: a day still to come, or a neighbouring month's day in a month grid. */
     dimmed?: boolean;
-    /** The day selected in the calendar. Today keeps its own outline. */
+    /** The day the calendar's list is at; its outline replaces today's own. */
     selected?: boolean;
     isCompact: boolean;
     /** Full-contrast date numbers. */
@@ -80,8 +80,9 @@ export default function StudyDayBox({
                 styles.box,
                 studied && styles.boxStudied,
                 isToday && !studied && styles.boxToday,
-                selected && !isToday && styles.boxSelected,
                 dimmed && styles.boxDimmed,
+                // The day the calendar's list is at, today and days still to come included.
+                selected && styles.boxSelected,
             ]}
         >
             <Text style={[styles.date, studied && !dimmed && styles.dateStudied, dimmed && styles.dateDimmed]}>

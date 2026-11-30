@@ -324,6 +324,8 @@ describe('preferences', () => {
             breakMinutes: 5,
             alertsEnabled: false,
             plan: { subject: 'Biyokimya', kind: 'pass', pass: 4 },
+            customKinds: [],
+            examHidden: false,
         });
     });
 

@@ -58,8 +58,9 @@ girmez; **Çalışma serisi**'ni ise etkiler. Bkz. [Çalışma serisi](12-statis
    ve Genetik** ve daha önce kullandığınız başka dersler vardır. Listede olmayan bir ders için adını
    ızgaranın altındaki kutuya yazıp **Seç**'e dokunun.
 3. **Tür Seçin**'e dokunup türü seçin: **1. Tekrar**–**8. Tekrar**, **Çıkmış TUS Soruları**,
-   **Soru Çözümü**, **Dershane**, **Video Ders** veya **Deneme Sınavı**. Üstteki **Ara** kutusu
-   listeyi süzer.
+   **Soru Çözümü**, **Dershane**, **Video Ders**, **Deneme Sınavı** ya da kendi eklediğiniz bir tür.
+   Üstteki **Ara** kutusu listeyi süzer. Kendi türünüzü bir planın **Tür** satırındaki **＋ Ekle**
+   ile eklersiniz; türün **×** işareti onu listelerden kaldırır (o türle kaydedilenler değişmez).
 4. Çalışma modunu seçin: **Serbest** süre sınırı koymaz. **Sabit süreli**, seçtiğiniz çalışma ve
    mola sürelerini tekrar kullanır. **Oturumlu**, ayrı çalışma ve mola blokları oluşturur;
    **Oturum ekle** ile uzatabilir, son oturumu kaldırabilirsiniz. Çalışma 15–150 dakika arasında 5'er dakika değişir. Molada 1, 3, 5 dakika;
@@ -141,7 +142,7 @@ Kronometre'yi açmayı unuttuğunuz bir çalışmayı sonradan ekleyebilirsiniz:
 5. **Çalışma Ekle**'ye dokunun.
 
 Çalışma süresi, başlangıç ile bitiş arasındaki süreden toplam mola çıkarılarak hesaplanır. Oturum
-gelecekte bitemez, son 24 saat içinde başlamış olmalı ve 24 saatten uzun olamaz; molalar bu aralığı aşamaz ve geriye en az 5 dakika
+gelecekte bitemez, son 24 saat içinde başlamış olmalı (tarih çarkında yalnızca dün ve bugün vardır) ve 24 saatten uzun olamaz; molalar bu aralığı aşamaz ve geriye en az 5 dakika
 çalışma kalmalıdır. **Toplam Mola Süresi** girdiyseniz **Mola Sayısı** sıfır olamaz. Bir sorun varsa
 düğmenin altında yazar. Oturumun zaman aralığı başka bir Kronometre oturumuyla veya çalışan
 kronometreyle çakışıyorsa **Çalışmalar çakışıyor** uyarısı çakışan çalışmayı gösterir ve oturum
@@ -193,11 +194,12 @@ der ve **Planlar** planlarınızı açar.
 <a id="exam-date"></a>
 ## Sınav tarihi
 
-**Bugün** başlığının sağındaki kum saati etiketi sınavınıza kaç gün kaldığını gösterir. Tarih
-seçilmemişse **Sınav tarihi ekle** yazar; dokununca **Kronometre ayarları** açılır ve
-**Sınav tarihi**'ni seçersiniz. Sonra etikette **45 gün kaldı** veya sınav günü **Sınav bugün**
-yazar. Günler takvime göre sayılır. **Kaldır** tarihi siler; sınav tarihi geçince etiket yeniden
-**Sınav tarihi ekle** olur.
+**Bugün** başlığının sağındaki kum saati etiketi hedeflediğiniz TUS'a kaç gün kaldığını gösterir:
+**45 gün kaldı**, sınav günü **Sınav bugün**. Siz seçmeden önce en yakın TUS (ÖSYM takvimine göre)
+seçilidir. Etikete dokununca **Hedeflediğiniz TUS** açılır: listedeki TUS tarihlerinden birini
+seçebilir ya da **Başka bir tarih** ile kendi tarihinizi girebilirsiniz. Günler takvime göre sayılır.
+**Gizle**'ye basınca etiketin yerinde yalnızca kum saati kalır; ona dokununca kalan gün yeniden
+görünür.
 
 <a id="reminders"></a>
 ## Ders ve mola hatırlatmaları
@@ -251,11 +253,17 @@ işlemeye devam eder.
 Kronometre başlığındaki takvim düğmesiyle, zaman çizelgesinin altındaki **Çalışma Takviminiz**
 kartıyla veya turuncu araçlar düğmesindeki **Çalışma Takvimi** kartıyla açılır.
 
-- Üstte **Haftalık** / **Aylık** görünüm ve önceki-sonraki oklar vardır. Bir güne dokunmak
-  aşağıdaki listeyi o güne kaydırır; soluk görünen komşu ay günlerine dokunmak o aya geçer.
+- Üstte **Haftalık** / **Aylık** görünüm ve önceki-sonraki oklar vardır; takvim **Haftalık**
+  açılır ve liste bugünden başlar. Bir güne dokunmak aşağıdaki listeyi o güne kaydırır; soluk
+  görünen komşu ay günlerine dokunmak o aya geçer.
+- **Haftalık** görünümde günlerin altında her günün çalışma saatlerini gösteren bir grafik vardır.
 - Her günün altında o günün toplam çalışma süresi `S:DD` biçiminde yazar; bkz.
   [Gün toplamları](#day-totals).
-- Takvimin altında görünen ayın veya haftanın oturumları, eski günden yeniye sıralanır.
+- Takvimin altında görünen ayın veya haftanın her günü, eski günden yeniye sıralanır: önce o günün
+  oturumları, sonra planları. Bugüne kadar çalışılmayan günde **Hiç çalışmanız yok!**, bugünden
+  sonra planı olmayan günde **Planlanmış çalışma yok!** yazar. Bugün **Bugün**, dün **Dün** diye
+  görünür. Listeyi
+  kaydırdıkça en üstteki gün takvimde işaretlenir; **Aralık** görünümünde gün şeridi o güne kayar.
 - **•••** menüsü: kart oturumlarında **Bu desteye git** (destenin genel bakışını açar); bütün
   oturumlarda **Oturum ayrıntıları** ve **Bu günü haftalık görünümde aç**; Kronometre
   oturumlarında **Düzenle** ve **Oturumu sil**.

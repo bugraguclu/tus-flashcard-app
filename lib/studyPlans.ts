@@ -9,6 +9,7 @@
  * here is pure; storing plans is `studyToolsStore.ts`.
  */
 
+import { nearestTusExam } from './tusExamDates';
 import { clampPass, normalizeStudyKind, normalizeStudyNote, normalizeSubjectName, studySubjectKey, type StudyKind } from './stopwatch';
 
 const DAY_MS = 86_400_000;
@@ -309,11 +310,16 @@ export interface DetailedPlanDraft {
     dayOverrides: Record<string, number>;
 }
 
+/**
+ * A new Detailed Plan aims at the nearest TUS, as the Kronometre's countdown does: it is named
+ * after it and runs until the day before it. With no TUS date known, it runs for 90 days.
+ */
 export function defaultDetailedPlanDraft(todayYmd: string): DetailedPlanDraft {
+    const exam = nearestTusExam(addDaysYmd(todayYmd, 1));
     return {
         startYmd: todayYmd,
-        deadlineYmd: addDaysYmd(todayYmd, 90),
-        targetExam: '',
+        deadlineYmd: exam ? addDaysYmd(exam.ymd, -1) : addDaysYmd(todayYmd, 90),
+        targetExam: exam?.name ?? '',
         courses: DEFAULT_STUDY_WORKLOADS.map((course) => ({ ...course })),
         weeklyMinutes: [480, 480, 480, 480, 480, 480, 480],
         dayOverrides: {},

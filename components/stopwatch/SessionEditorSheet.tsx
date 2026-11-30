@@ -90,6 +90,15 @@ const startOfMinute = (ms: number) => Math.floor(ms / MINUTE_MS) * MINUTE_MS;
  * study time is the span less the breaks. Times the learner does not touch keep their exact
  * stored value, so correcting only a note never rounds a measured session to the minute.
  */
+/** Midnight of yesterday, or of `editedStartMs`'s day if that is earlier. */
+export function wheelStartMs(editedStartMs: number | null, nowMs: number = Date.now()): number {
+    const now = new Date(nowMs);
+    const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).getTime();
+    if (editedStartMs === null) return yesterday;
+    const edited = new Date(editedStartMs);
+    return Math.min(yesterday, new Date(edited.getFullYear(), edited.getMonth(), edited.getDate()).getTime());
+}
+
 export default function SessionEditorSheet({
     visible,
     initial,
@@ -267,6 +276,9 @@ export default function SessionEditorSheet({
     ) : openField ? (
         <TimePickerPanel
             value={openField === 'start' ? startMs : endMs}
+            // As in TUSBuddy, the date wheel holds only yesterday and today — or, for a session
+            // being corrected, every day from its own on.
+            minimumMs={wheelStartMs(original?.startMs ?? null)}
             label={openField === 'start' ? l('Çalışma başlangıcı', 'Start') : l('Çalışma bitişi', 'End')}
             onCancel={() => setOpenField(null)}
             onConfirm={(ms) => {
@@ -332,6 +344,14 @@ export default function SessionEditorSheet({
                     {timeRow('end', l('Çalışma bitişi', 'End'), endMs)}
                 </Card>
                 <Notice tone="info">
+                    {recordId === null ? (
+                        <Text style={[Type.caption, { color: colors.textSecondary }]}>
+                            {l(
+                                'Yalnızca son 24 saat içinde başladığınız bir çalışmayı ekleyebilirsiniz.',
+                                'You can add a session that started within the last 24 hours.',
+                            )}
+                        </Text>
+                    ) : null}
                     <Text style={[Type.caption, { color: colors.textSecondary }]}>
                         {l(
                             'Çalışma süreniz, başlangıç ile bitiş arasındaki süreden toplam mola çıkarılarak hesaplanır.',

@@ -8,6 +8,7 @@
  */
 
 import type { SupportedLocale } from './i18n';
+import { isStudyKind, normalizeCustomKinds, normalizeStudyKind, type CustomStudyKind, type StudyKind } from './studyKinds';
 import { normalizeStopwatchProgram, programPhasePosition, stopwatchBlockMinutes, type StopwatchProgram } from './stopwatchProgram';
 
 const MINUTE_MS = 60_000;
@@ -30,24 +31,14 @@ export const MAX_STUDY_NOTE_LENGTH = 100;
 /** Most breaks ("Mola Sayısı") one session records. */
 export const MAX_BREAK_COUNT = 99;
 
-/**
- * What a session was spent on ("Tür"). `pass` is a pass through the subject ("N. Tekrar") and
- * keeps its number in the session's `pass`; the others are the kinds of TUS study that are not a
- * pass: past exam questions, question practice, a prep course, a video lesson and a mock exam.
- */
-export type StudyKind = 'pass' | 'pastQuestions' | 'questions' | 'course' | 'video' | 'mockExam';
-
-/** Every kind, in the order the type pickers list them. */
-export const STUDY_KINDS: readonly StudyKind[] = ['pass', 'pastQuestions', 'questions', 'course', 'video', 'mockExam'];
-
-export function isStudyKind(value: unknown): value is StudyKind {
-    return typeof value === 'string' && (STUDY_KINDS as readonly string[]).includes(value);
-}
-
-/** A stored kind, or `pass` for a session saved before kinds existed. */
-export function normalizeStudyKind(value: unknown): StudyKind {
-    return isStudyKind(value) ? value : 'pass';
-}
+export {
+    STUDY_KINDS,
+    isStudyKind,
+    normalizeStudyKind,
+    type BuiltinStudyKind,
+    type CustomStudyKind,
+    type StudyKind,
+} from './studyKinds';
 
 export type StopwatchPhase = 'study' | 'break';
 
@@ -472,6 +463,10 @@ export interface StopwatchPrefs {
      * hand-entry form offer first. Stored under its old name, from when it was today's plan.
      */
     plan: StudyPlan | null;
+    /** The learner's own study types, added from a "Tür" list's ＋; absent in older backups. */
+    customKinds: CustomStudyKind[];
+    /** "Gizle": the timeline shows only an hourglass instead of the days left to the exam. */
+    examHidden: boolean;
 }
 
 const GOAL_STEP_MINUTES = 30;
@@ -488,6 +483,8 @@ export const DEFAULT_STOPWATCH_PREFS: StopwatchPrefs = {
     breakMinutes: 10,
     alertsEnabled: true,
     plan: null,
+    customKinds: [],
+    examHidden: false,
 };
 
 function boundedMinutes(value: unknown, fallback: number, min: number, max: number, allowZero: boolean): number {
@@ -528,6 +525,8 @@ export function normalizeStopwatchPrefs(value: unknown): StopwatchPrefs {
         breakMinutes: boundedMinutes(raw.breakMinutes, defaults.breakMinutes, BLOCK_STEP_MINUTES, MAX_BREAK_MINUTES, true),
         alertsEnabled: raw.alertsEnabled !== false,
         plan: normalizePlan(raw.plan),
+        customKinds: normalizeCustomKinds(raw.customKinds),
+        examHidden: raw.examHidden === true,
     };
 }
 

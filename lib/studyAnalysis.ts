@@ -10,7 +10,8 @@
  */
 
 import { localDayNumber } from './ankiState';
-import { STUDY_KINDS, TUS_STUDY_SUBJECTS, type StudyKind, type StudySessionRecord } from './stopwatch';
+import { TUS_STUDY_SUBJECTS, type StudyKind, type StudySessionRecord } from './stopwatch';
+import { studyKindOrder } from './studyKinds';
 import { addDaysYmd, plannedMinutes, ymdFromDayIndex, ymdRange, ymdWeekday, type StudyPlanBlock } from './studyPlans';
 
 const MINUTE_MS = 60_000;
@@ -187,7 +188,7 @@ export function repetitionGroups(sessions: readonly StudySessionRecord[], rollov
         groups.set(key, group);
     }
     return [...groups.values()]
-        .sort((left, right) => STUDY_KINDS.indexOf(left.kind) - STUDY_KINDS.indexOf(right.kind) || left.pass - right.pass)
+        .sort((left, right) => studyKindOrder(left.kind) - studyKindOrder(right.kind) || left.kind.localeCompare(right.kind, 'tr') || left.pass - right.pass)
         .map((group) => ({
             kind: group.kind,
             pass: group.pass,
@@ -197,4 +198,58 @@ export function repetitionGroups(sessions: readonly StudySessionRecord[], rollov
                 .map(([subject, course]) => ({ subject, studyMs: course.studyMs, days: course.days.size, lastStartMs: course.lastStartMs }))
                 .sort((left, right) => subjectOrder(left.subject) - subjectOrder(right.subject) || left.subject.localeCompare(right.subject, 'tr')),
         }));
+}
+
+/**
+ * The groups as TUSBuddy's "Tekrarlar" lists them: "1. Tekrar" is there before any session, and
+ * every pass names each TUS course, a course not studied yet at 0 hours.
+ */
+export function withEveryCourse(groups: readonly RepetitionGroup[]): RepetitionGroup[] {
+    const all = groups.some((group) => group.kind === 'pass' && group.pass === 1)
+        ? [...groups]
+        : [{ kind: 'pass' as const, pass: 1, days: 0, studyMs: 0, subjects: [] }, ...groups];
+    return all.map((group) => {
+        if (group.kind !== 'pass') return group;
+        const studied = new Set(group.subjects.map((course) => fold(course.subject)));
+        const missing = TUS_STUDY_SUBJECTS
+            .filter((subject) => !studied.has(fold(subject)))
+            .map((subject) => ({ subject, studyMs: 0, days: 0, lastStartMs: 0 }));
+        return {
+            ...group,
+            subjects: [...group.subjects, ...missing]
+                .sort((left, right) => subjectOrder(left.subject) - subjectOrder(right.subject) || left.subject.localeCompare(right.subject, 'tr')),
+        };
+    });
+}
+
+export interface ScienceCourses {
+    group: StudyScienceGroup;
+    studyMs: number;
+    courses: { subject: string; studyMs: number }[];
+}
+
+/**
+ * The period's courses as TUSBuddy's weekly and monthly analysis lists them: under Temel Bilimler,
+ * Klinik Bilimler and Diğer, every TUS course of the group — at 0 until it is studied — and any
+ * other subject studied, the most studied first. With `onlySubject`, just that course.
+ */
+export function coursesByScience(
+    subjects: readonly { subject: string; studyMs: number }[],
+    onlySubject: string | null = null,
+): ScienceCourses[] {
+    const studied = new Map(subjects.map((entry) => [fold(entry.subject), entry]));
+    const listed = onlySubject !== null
+        ? [{ subject: onlySubject, studyMs: studied.get(fold(onlySubject))?.studyMs ?? 0 }]
+        : [
+            ...TUS_STUDY_SUBJECTS.map((subject) => ({ subject, studyMs: studied.get(fold(subject))?.studyMs ?? 0 })),
+            ...subjects.filter((entry) => !TUS_STUDY_SUBJECTS.some((subject) => fold(subject) === fold(entry.subject))),
+        ];
+    return (['basic', 'clinical', 'other'] as const)
+        .map((group) => {
+            const courses = listed
+                .filter((entry) => studyScienceGroup(entry.subject) === group)
+                .sort((left, right) => right.studyMs - left.studyMs || subjectOrder(left.subject) - subjectOrder(right.subject));
+            return { group, studyMs: courses.reduce((sum, entry) => sum + entry.studyMs, 0), courses };
+        })
+        .filter((entry) => entry.courses.length > 0);
 }

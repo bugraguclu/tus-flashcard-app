@@ -18,6 +18,8 @@ import SessionActionsMenu, { type SessionMenuItem } from '../components/stopwatc
 import SessionEditorSheet, { editorInitialFor, type SessionEditorInitial } from '../components/stopwatch/SessionEditorSheet';
 import type { StudyChoice } from '../components/stopwatch/StudyStartSheet';
 import { AnalyticsIcon, CalendarIcon, StopwatchIcon } from '../components/stopwatch/StopwatchIcons';
+import EmptyDayCard from '../components/stopwatch/EmptyDayCard';
+import WeekHoursChart from '../components/stopwatch/WeekHoursChart';
 import PlannedStudyCard from '../components/stopwatch/PlannedStudyCard';
 import StudySessionCard from '../components/stopwatch/StudySessionCard';
 import StudyToolsMenu from '../components/stopwatch/StudyToolsMenu';
@@ -40,6 +42,7 @@ import { useDeferredScreenSnapshot } from '../hooks/useDeferredScreenSnapshot';
 import { centeredInset } from '../hooks/useCenteredInset';
 import { useI18n } from '../hooks/useI18n';
 import { useStudySubjects } from '../hooks/useStudySubjects';
+import { useTimelineFollowedDay } from '../hooks/useTimelineFollowedDay';
 import { goBackOr, openOrReturnTo } from '../lib/backNavigation';
 import { alert, confirm } from '../lib/confirm';
 import { dayNumberToYmd, localDayNumber, ymdToLocalDayNumber } from '../lib/ankiState';
@@ -59,7 +62,7 @@ import {
     type StudyCalendarAggregate,
     type StudySession,
 } from '../lib/studyCalendar';
-import { buildStudyRangeCells, studyTimelineDayNumbers, type StudyCalendarRange } from '../lib/studyCalendarView';
+import { buildStudyRangeCells, emptyDayMarks, studyTimelineDayNumbers, type StudyCalendarRange } from '../lib/studyCalendarView';
 
 type ViewMode = 'month' | 'week' | 'range';
 
@@ -120,13 +123,18 @@ export default function StudyCalendarScreen() {
 
     const todayDayNumber = localDayNumber(Date.now(), rolloverHour);
     const requestedDayNumber = typeof dayParam === 'string' ? ymdToLocalDayNumber(dayParam, -1) : -1;
-    const [mode, setMode] = useState<ViewMode>(() => (requestedDayNumber >= 0 ? 'week' : 'month'));
+    // Weekly first, as TUSBuddy's calendar opens.
+    const [mode, setMode] = useState<ViewMode>('week');
     const [anchor, setAnchor] = useState<AnchorDate>(() => (requestedDayNumber >= 0
         ? anchorFromDayNumber(requestedDayNumber)
         // The study day, not the wall clock: before the rollover on the 1st, today is still the
         // last day of the previous month, and that is the page holding tonight's study.
         : anchorFromDayNumber(todayDayNumber)));
-    const [selectedDayNumber, setSelectedDayNumber] = useState<number | null>(() => (requestedDayNumber >= 0 ? requestedDayNumber : null));
+    // The day the timeline still has to scroll to: the requested day or today on opening, a day
+    // tapped in the calendar afterwards. Tapping a day scrolls to it; it never hides the others.
+    const [scrollTarget, setScrollTarget] = useState<{ dayNumber: number; animated: boolean } | null>(
+        () => ({ dayNumber: requestedDayNumber >= 0 ? requestedDayNumber : todayDayNumber, animated: false }),
+    );
     const [customRange, setCustomRange] = useState<StudyCalendarRange | null>(null);
     const [rangePickerOpen, setRangePickerOpen] = useState(false);
 
@@ -136,7 +144,7 @@ export default function StudyCalendarScreen() {
         if (dayParam === appliedDayParam.current) return;
         appliedDayParam.current = dayParam;
         if (requestedDayNumber < 0) return;
-        setSelectedDayNumber(requestedDayNumber);
+        setScrollTarget({ dayNumber: requestedDayNumber, animated: false });
         setAnchor(anchorFromDayNumber(requestedDayNumber));
         setMode('week');
         setCustomRange(null);
@@ -198,10 +206,7 @@ export default function StudyCalendarScreen() {
     const studiedDays: ReadonlySet<string> = snapshot?.studiedDays ?? EMPTY_STUDIED_DAYS;
 
     // Keep the whole period's totals on the grid while filtering sessions and plans together.
-    const visibleDayNumbers = useMemo(
-        () => studyTimelineDayNumbers(cells, selectedDayNumber),
-        [cells, selectedDayNumber],
-    );
+    const visibleDayNumbers = useMemo(() => studyTimelineDayNumbers(cells, null), [cells]);
     const pickerRange = useMemo<StudyCalendarRange>(() => {
         const inRange = cells.filter((cell) => cell.inRange);
         return {
@@ -210,37 +215,67 @@ export default function StudyCalendarScreen() {
         };
     }, [cells, todayDayNumber]);
 
-    // Days with sessions, and the visible days a plan falls on, each with its plans after the
-    // sessions — as TUSBuddy's calendar lists them.
+    // Every day of the period, as TUSBuddy's calendar lists them: its sessions, then its plans,
+    // and for an empty day what it lacks — no study up to today, nothing planned from today on.
     const sections = useMemo<StudyDaySection[]>(() => {
-        const byDay = new Map(aggregate.days
-            .filter((day) => visibleDayNumbers.has(day.dayNumber))
-            .map((day) => [day.dayNumber, { ymd: day.ymd, sessions: day.sessions }]));
-        const planned = new Map<number, StudyPlanBlock[]>();
-        if (plans.length > 0) {
-            for (const dayNumber of visibleDayNumbers) {
-                const onDay = plansOnDay(plans, dayNumberToYmd(dayNumber));
-                if (onDay.length > 0) planned.set(dayNumber, onDay);
-            }
-        }
-        const dayNumbers = [...new Set([...byDay.keys(), ...planned.keys()])].sort((a, b) => a - b);
-        return dayNumbers.map((dayNumber) => {
-            const ymd = byDay.get(dayNumber)?.ymd ?? dayNumberToYmd(dayNumber);
-            return {
-                dayNumber,
-                title: new Date(`${ymd}T12:00:00`).toLocaleDateString(localeTag, {
-                    day: 'numeric',
-                    month: 'short',
-                }),
-                data: byDay.get(dayNumber)?.sessions ?? [],
-                plans: planned.get(dayNumber) ?? [],
-            };
+        if (!snapshot) return [];
+        const byDay = new Map(aggregate.days.map((day) => [day.dayNumber, day.sessions]));
+        return [...visibleDayNumbers].sort((a, b) => a - b).map((dayNumber) => {
+            const data = byDay.get(dayNumber) ?? [];
+            const dayPlans = plans.length > 0 ? plansOnDay(plans, dayNumberToYmd(dayNumber)) : [];
+            const title = dayNumber === todayDayNumber
+                ? l('Bugün', 'Today')
+                : dayNumber === todayDayNumber - 1
+                    ? l('Dün', 'Yesterday')
+                    : new Date(`${dayNumberToYmd(dayNumber)}T12:00:00`).toLocaleDateString(localeTag, { day: 'numeric', month: 'short' });
+            return { dayNumber, title, data, plans: dayPlans, ...emptyDayMarks(dayNumber, todayDayNumber, data.length, dayPlans.length) };
         });
-    }, [aggregate.days, visibleDayNumbers, plans, localeTag]);
+    }, [snapshot, aggregate.days, visibleDayNumbers, plans, localeTag, todayDayNumber, l]);
 
+    // As the timeline scrolls, the day at its top is marked on the month or week above it.
+    const { followedDay, setFollowedDay, timelineViewability } = useTimelineFollowedDay(
+        `${cells[0]?.dayNumber}-${cells[cells.length - 1]?.dayNumber}`,
+    );
+    const markedDay = followedDay;
+
+    // Another period starts at its top, unless a day of it is waiting to be scrolled to.
+    const scrollTargetRef = useRef(scrollTarget);
+    scrollTargetRef.current = scrollTarget;
     useEffect(() => {
-        listRef.current?.getScrollResponder()?.scrollTo({ y: 0, animated: false });
-    }, [cells, selectedDayNumber]);
+        if (scrollTargetRef.current === null) listRef.current?.getScrollResponder()?.scrollTo({ y: 0, animated: false });
+    }, [cells]);
+    const pendingLocation = useRef<{ sectionIndex: number; animated: boolean } | null>(null);
+    const scrollToSection = useCallback((sectionIndex: number, animated: boolean) => {
+        pendingLocation.current = { sectionIndex, animated };
+        listRef.current?.scrollToLocation({ sectionIndex, itemIndex: 0, viewOffset: 0, animated });
+    }, []);
+    useEffect(() => {
+        if (scrollTarget === null || loading || sections.length === 0) return;
+        const sectionIndex = sections.findIndex((section) => section.dayNumber === scrollTarget.dayNumber);
+        setScrollTarget(null);
+        if (sectionIndex < 0) return;
+        setFollowedDay(scrollTarget.dayNumber);
+        // After this render lays the sections out. Clearing the target re-runs this effect, so the
+        // scroll is not tied to its cleanup.
+        setTimeout(() => scrollToSection(sectionIndex, scrollTarget.animated), 0);
+    }, [scrollTarget, loading, sections, setFollowedDay, scrollToSection]);
+    // A day not drawn yet is reached in two steps: near it by the average row height, then onto it.
+    const handleScrollToIndexFailed = useCallback((info: { index: number; averageItemLength: number }) => {
+        listRef.current?.getScrollResponder()?.scrollTo({ y: info.index * info.averageItemLength, animated: false });
+        setTimeout(() => {
+            const pending = pendingLocation.current;
+            if (pending) listRef.current?.scrollToLocation({ sectionIndex: pending.sectionIndex, itemIndex: 0, viewOffset: 0, animated: pending.animated });
+        }, 80);
+    }, []);
+    // Room under the last day, so that it too can reach the top of the list and be marked.
+    const [timelineHeight, setTimelineHeight] = useState(0);
+
+    const rangeStripRef = useRef<FlatList<CalendarCell>>(null);
+    useEffect(() => {
+        if (mode !== 'range' || markedDay === null) return;
+        const index = cells.findIndex((cell) => cell.dayNumber === markedDay);
+        if (index >= 0) rangeStripRef.current?.scrollToIndex({ index, viewPosition: 0.5, animated: true });
+    }, [mode, cells, markedDay]);
 
     const weekdayLabels = useMemo(() => studyWeekdayLabels(l), [l]);
     const todayColumn = cells.some((cell) => cell.dayNumber === todayDayNumber) ? mondayIndex(todayDayNumber) : -1;
@@ -262,14 +297,12 @@ export default function StudyCalendarScreen() {
     }, [mode, anchor, cells, localeTag]);
 
     const handleSelectDay = useCallback((cell: CalendarCell) => {
-        setSelectedDayNumber((current) => current === cell.dayNumber ? null : cell.dayNumber);
-        if (!cell.inRange) {
-            setAnchor({ year: cell.year, month: cell.month, day: cell.day });
-        }
+        if (!cell.inRange) setAnchor({ year: cell.year, month: cell.month, day: cell.day });
+        setScrollTarget({ dayNumber: cell.dayNumber, animated: cell.inRange });
     }, []);
 
     const handleStep = useCallback((direction: 1 | -1) => {
-        setSelectedDayNumber(null);
+        setScrollTarget(null);
         if (mode === 'range' && customRange) {
             const offset = direction * (customRange.endDayNumber - customRange.startDayNumber + 1);
             setCustomRange({ startDayNumber: customRange.startDayNumber + offset, endDayNumber: customRange.endDayNumber + offset });
@@ -285,16 +318,19 @@ export default function StudyCalendarScreen() {
             return;
         }
         if (mode === next) return;
-        // With no selected day, keep the period being viewed rather than jumping back to today.
-        if (selectedDayNumber !== null) setAnchor(anchorFromDayNumber(selectedDayNumber));
+        // The new view opens on the day the list is at.
+        if (markedDay !== null) {
+            setAnchor(anchorFromDayNumber(markedDay));
+            setScrollTarget({ dayNumber: markedDay, animated: false });
+        }
         setCustomRange(null);
         setMode(next);
-    }, [mode, selectedDayNumber]);
+    }, [mode, markedDay]);
 
     const handleApplyRange = useCallback((range: StudyCalendarRange) => {
         setCustomRange(range);
         setAnchor(anchorFromDayNumber(range.startDayNumber));
-        setSelectedDayNumber(null);
+        setScrollTarget(null);
         setMode('range');
         setRangePickerOpen(false);
     }, []);
@@ -391,7 +427,7 @@ export default function StudyCalendarScreen() {
                 label: l('Bu günü haftalık görünümde aç', 'Open this day in the weekly view'),
                 onPress: () => {
                     close();
-                    setSelectedDayNumber(session.dayNumber);
+                    setScrollTarget({ dayNumber: session.dayNumber, animated: false });
                     setAnchor(anchorFromDayNumber(session.dayNumber));
                     setMode('week');
                     setCustomRange(null);
@@ -432,11 +468,11 @@ export default function StudyCalendarScreen() {
 
     const openPlans = useCallback(() => router.push('/study-plans' as any), [router]);
     const renderSectionFooter = useCallback(({ section }: { section: StudyDaySection }) => (
-        section.plans.length > 0 ? (
-            <View>
-                {section.plans.map((plan) => <PlannedStudyCard key={plan.id} plan={plan} onOpen={openPlans} />)}
-            </View>
-        ) : null
+        <View>
+            {section.noStudy ? <EmptyDayCard kind="noStudy" /> : null}
+            {section.plans.map((plan) => <PlannedStudyCard key={plan.id} plan={plan} onOpen={openPlans} />)}
+            {section.noPlan ? <EmptyDayCard kind="noPlan" /> : null}
+        </View>
     ), [openPlans]);
 
     const renderSectionHeader = useCallback(({ section }: { section: StudyDaySection }) => {
@@ -455,7 +491,7 @@ export default function StudyCalendarScreen() {
     const renderCalendarDay = (cell: CalendarCell, strip = false) => {
         const dateLabel = new Date(`${dayNumberToYmd(cell.dayNumber)}T12:00:00`)
             .toLocaleDateString(localeTag, { day: 'numeric', month: 'long', year: 'numeric' });
-        const selected = cell.dayNumber === selectedDayNumber;
+        const followed = cell.dayNumber === markedDay;
         const isToday = cell.dayNumber === todayDayNumber;
         const studied = studiedDays.has(dayNumberToYmd(cell.dayNumber, rolloverHour));
         const totalLabel = cell.inRange
@@ -467,9 +503,9 @@ export default function StudyCalendarScreen() {
                 style={strip ? styles.stripCell : styles.cell}
                 onPress={() => handleSelectDay(cell)}
                 accessibilityRole="button"
-                accessibilityState={{ selected }}
-                aria-selected={selected}
-                accessibilityHint={selected ? l('Tüm aralığı göstermek için tekrar dokunun.', 'Tap again to show the whole period.') : undefined}
+                accessibilityState={{ selected: followed }}
+                aria-selected={followed}
+                accessibilityHint={l('Listeyi bu güne kaydırır.', 'Scrolls the list to this day.')}
                 accessibilityLabel={totalLabel
                     ? l(`${dateLabel}: ${totalLabel} çalışma`, `${dateLabel}: ${totalLabel} studied`)
                     : `${dateLabel}, ${studied ? l('çalışıldı', 'studied') : l('çalışılmadı', 'not studied')}`}
@@ -480,7 +516,7 @@ export default function StudyCalendarScreen() {
                     studied={studied}
                     isToday={isToday}
                     dimmed={!cell.inRange || cell.dayNumber > todayDayNumber}
-                    selected={selected}
+                    selected={followed}
                     isCompact={isCompact}
                 />
                 <Text style={styles.dayTotal} numberOfLines={1}>{totalLabel}</Text>
@@ -488,17 +524,9 @@ export default function StudyCalendarScreen() {
         );
     };
 
-    const emptyMessage = loading
-        ? l('Yükleniyor…', 'Loading…')
-        : error
-            ? l('Çalışma geçmişi yüklenemedi.', 'Study history could not be loaded.')
-            : selectedDayNumber !== null
-                ? l('Bu günde kayıtlı çalışma yok.', 'No study recorded on this day.')
-                : mode === 'range'
-                    ? l('Bu aralıkta kayıtlı çalışma yok.', 'No study recorded in this range.')
-                    : mode === 'month'
-                        ? l('Bu ayda kayıtlı çalışma yok.', 'No study recorded this month.')
-                        : l('Bu haftada kayıtlı çalışma yok.', 'No study recorded this week.');
+    const emptyMessage = error
+        ? l('Çalışma geçmişi yüklenemedi.', 'Study history could not be loaded.')
+        : l('Yükleniyor…', 'Loading…');
 
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
@@ -571,7 +599,10 @@ export default function StudyCalendarScreen() {
 
             {mode === 'range' ? (
                 <FlatList
+                    ref={rangeStripRef}
                     key={`${pickerRange.startDayNumber}-${pickerRange.endDayNumber}`}
+                    getItemLayout={(_data, index) => ({ length: STRIP_CELL_WIDTH, offset: STRIP_CELL_WIDTH * index, index })}
+                    onScrollToIndexFailed={() => undefined}
                     horizontal
                     data={cells}
                     keyExtractor={(cell) => String(cell.dayNumber)}
@@ -584,15 +615,23 @@ export default function StudyCalendarScreen() {
             ) : <View style={styles.grid}>
                 {cells.map((cell) => renderCalendarDay(cell))}
             </View>}
+            {mode === 'week' ? (
+                <View style={styles.weekChart}>
+                    <WeekHoursChart
+                        days={cells.map((cell) => ({ dayNumber: cell.dayNumber, studyMs: aggregate.totalsByDay.get(cell.dayNumber) ?? 0 }))}
+                        markedDay={markedDay}
+                    />
+                </View>
+            ) : null}
 
-            <View style={styles.timelineFrame}>
+            <View style={styles.timelineFrame} onLayout={(event) => setTimelineHeight(event.nativeEvent.layout.height)}>
             <Animated.SectionList
                 ref={listRef}
                 {...pull.scrollProps}
                 style={styles.timeline}
                 contentContainerStyle={[
                     styles.timelineContent,
-                    { paddingBottom: insets.bottom + STOPWATCH_BUTTON_CLEARANCE },
+                    { paddingBottom: Math.max(insets.bottom + STOPWATCH_BUTTON_CLEARANCE, timelineHeight - LAST_DAY_TOP_ROOM) },
                 ]}
                 sections={sections}
                 keyExtractor={(item) => item.key}
@@ -601,20 +640,14 @@ export default function StudyCalendarScreen() {
                 renderSectionFooter={renderSectionFooter}
                 stickySectionHeadersEnabled={false}
                 showsVerticalScrollIndicator={false}
-                initialNumToRender={8}
-                windowSize={7}
-                onScrollToIndexFailed={() => undefined}
-                ListEmptyComponent={loading ? (
-                    <LoadingState label={emptyMessage} />
+                initialNumToRender={40}
+                windowSize={11}
+                onScrollToIndexFailed={handleScrollToIndexFailed}
+                {...timelineViewability}
+                ListEmptyComponent={error ? (
+                    <EmptyState icon={<CalendarIcon color={colors.textMuted} size={34} />} title={emptyMessage} />
                 ) : (
-                    <EmptyState
-                        icon={<CalendarIcon color={colors.textMuted} size={34} />}
-                        title={emptyMessage}
-                        body={error ? undefined : l(
-                            'Kart yanıtladığınızda ya da Kronometre ile çalıştığınızda oturumlarınız burada listelenir.',
-                            'Your sessions appear here once you answer cards or study with the stopwatch.',
-                        )}
-                    />
+                    <LoadingState label={emptyMessage} />
                 )}
             />
             <PullToRefreshIndicator binding={pull} />
@@ -665,10 +698,18 @@ interface StudyDaySection {
     title: string;
     data: StudySession[];
     plans: StudyPlanBlock[];
+    /** Up to today with no session: "Hiç çalışmanız yok!". */
+    noStudy: boolean;
+    /** From today on with nothing planned: "Planlanmış çalışma yok!". */
+    noPlan: boolean;
 }
 
 /** The calendar only edits sessions; a new one would start as TUSBuddy's form does. */
 const NEW_SESSION_CHOICE: StudyChoice = { subject: 'Karışık', kind: 'pass', pass: 1 };
+/** How much of the last day shows at the top once the list is scrolled to its end. */
+const LAST_DAY_TOP_ROOM = 160;
+/** Width of a day in the range view's strip. */
+const STRIP_CELL_WIDTH = 56;
 /** Tail padding that keeps the last card out from under the floating stopwatch and tools buttons. */
 const STOPWATCH_BUTTON_CLEARANCE = 2 * FAB_SIZE + Spacing.md + 2 * Spacing.lg;
 
@@ -690,7 +731,7 @@ function createStyles(colors: ColorScheme, stackedToolbar: boolean, inset: numbe
         modeSwitch: { marginLeft: stackedToolbar ? 0 : 'auto', width: stackedToolbar ? '100%' : undefined },
         rangeStrip: { flexGrow: 0, flexShrink: 0 },
         rangeStripContent: { paddingHorizontal: Spacing.sm + inset },
-        stripCell: { width: 56, alignItems: 'center', paddingVertical: Spacing.xs, gap: Spacing.xs },
+        stripCell: { width: STRIP_CELL_WIDTH, alignItems: 'center', paddingVertical: Spacing.xs, gap: Spacing.xs },
 
         weekdayRow: { flexDirection: 'row', paddingHorizontal: Spacing.sm + inset, paddingBottom: Spacing.xs },
         weekdayLabel: {
@@ -703,6 +744,7 @@ function createStyles(colors: ColorScheme, stackedToolbar: boolean, inset: numbe
         weekdayLabelToday: { color: colors.streak, fontWeight: '600' },
 
         grid: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: Spacing.sm + inset },
+        weekChart: { paddingHorizontal: Spacing.sm + inset },
         cell: {
             width: `${100 / 7}%`,
             alignItems: 'center',

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ymdToLocalDayNumber } from './ankiState';
 import { buildMonthGrid } from './studyCalendar';
-import { buildStudyRangeCells, studyTimelineDayNumbers } from './studyCalendarView';
+import { buildStudyRangeCells, emptyDayMarks, studyTimelineDayNumbers } from './studyCalendarView';
 
 const day = (ymd: string) => ymdToLocalDayNumber(ymd, -1);
 
@@ -29,5 +29,14 @@ describe('study calendar display scope', () => {
         expect(wholeMonth.has(day('2026-12-01'))).toBe(false);
         expect([...studyTimelineDayNumbers(cells, day('2026-11-24'))]).toEqual([day('2026-11-24')]);
         expect(studyTimelineDayNumbers(cells, day('2026-10-31')).size).toBe(0);
+    });
+
+    it('says a past day had no study and a coming day has no plan, and today can say both', () => {
+        const today = day('2026-12-01');
+        expect(emptyDayMarks(today - 1, today, 0, 0)).toEqual({ noStudy: true, noPlan: false });
+        expect(emptyDayMarks(today, today, 0, 0)).toEqual({ noStudy: true, noPlan: true });
+        expect(emptyDayMarks(today, today, 2, 1)).toEqual({ noStudy: false, noPlan: false });
+        expect(emptyDayMarks(today + 3, today, 0, 0)).toEqual({ noStudy: false, noPlan: true });
+        expect(emptyDayMarks(today + 3, today, 0, 1)).toEqual({ noStudy: false, noPlan: false });
     });
 });

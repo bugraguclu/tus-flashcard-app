@@ -28,6 +28,8 @@ const MIN_YEAR = 1000;
 const MAX_YEAR = 9999;
 const DAY_MS = 86_400_000;
 const WEEKDAY_HEIGHT = 28;
+/** The most weeks a month spans on a Monday-first grid. */
+const MAX_WEEKS = 6;
 
 function anchorFor(dayNumber: number): [number, number] {
     const [year, month] = dayNumberToYmd(dayNumber).split('-').map(Number);
@@ -99,7 +101,9 @@ export function DateRangeCalendar({ range, todayDayNumber, onApply, initialEndpo
 
     const canPrevious = view === 'years' ? yearStart > MIN_YEAR : year > MIN_YEAR || (view === 'days' && month > 0);
     const canNext = view === 'years' ? yearStart + 11 < MAX_YEAR : year < MAX_YEAR || (view === 'days' && month < 11);
-    const gridHeight = cells.length / 7 * HIT_TARGET + WEEKDAY_HEIGHT;
+    // Always six weeks tall: a month of four or five weeks would otherwise shrink the sheet and
+    // move Apply as the learner pages through the months.
+    const gridHeight = MAX_WEEKS * HIT_TARGET + WEEKDAY_HEIGHT;
 
     return (
         <View style={styles.root}>
@@ -148,7 +152,7 @@ export function DateRangeCalendar({ range, todayDayNumber, onApply, initialEndpo
                     );
                 })}
             </View>
-            <View style={{ minHeight: gridHeight }}>
+            <View style={{ height: gridHeight }}>
                 {view === 'days' ? (
                     <>
                         <View style={styles.weekdays} accessibilityElementsHidden aria-hidden>

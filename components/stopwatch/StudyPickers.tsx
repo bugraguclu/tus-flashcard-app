@@ -9,14 +9,14 @@ import { useKeyboardVisible } from '../../hooks/useKeyboardVisible';
 import {
     LISTED_STUDY_PASSES,
     MAX_SUBJECT_LENGTH,
-    STUDY_KINDS,
     TUS_STUDY_SUBJECTS,
     normalizeSubjectName,
     studySubjectKey,
     type StudyKind,
 } from '../../lib/stopwatch';
 import { CheckIcon, SearchIcon } from './StopwatchIcons';
-import { studyTypeLabel } from './StudyTypeChips';
+import { listedStudyKinds, studyTypeLabel } from './StudyTypeChips';
+import { useCustomStudyKinds } from '../../hooks/useCustomStudyKinds';
 import { subjectArtName } from '../../lib/subjectArt';
 import { SubjectArt } from './SubjectArt';
 
@@ -214,14 +214,16 @@ export function StudyTypePicker({ kind, pass, onSelect, onClose }: StudyTypePick
     const colors = useThemeColors();
     const { height } = useWindowDimensions();
     const [query, setQuery] = useState('');
+    // The learner's own types follow the built-in ones; they are named from a plan form's ＋.
+    const own = useCustomStudyKinds().kinds;
 
     const options = useMemo(() => {
         const passes = Math.max(LISTED_STUDY_PASSES, kind === 'pass' ? pass : 0);
         return [
             ...Array.from({ length: passes }, (_, index) => ({ kind: 'pass' as StudyKind, pass: index + 1 })),
-            ...STUDY_KINDS.filter((item) => item !== 'pass').map((item) => ({ kind: item, pass: null as number | null })),
+            ...listedStudyKinds(own, kind).filter((item) => item !== 'pass').map((item) => ({ kind: item, pass: null as number | null })),
         ].map((option) => ({ ...option, label: studyTypeLabel(l, option.kind, option.pass ?? 1) }));
-    }, [kind, pass, l]);
+    }, [kind, pass, l, own]);
 
     const needle = foldQuery(query);
     const visible = needle ? options.filter((option) => foldQuery(option.label).includes(needle)) : options;

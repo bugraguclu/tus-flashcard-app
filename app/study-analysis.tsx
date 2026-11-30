@@ -8,7 +8,7 @@ import { studyTypeLabel } from '../components/stopwatch/StudyTypeChips';
 import { Button, IconButton } from '../components/ui/Button';
 import { Card, Section, SectionFootnote } from '../components/ui/Card';
 import { Chip, SegmentedControl } from '../components/ui/Choice';
-import { EmptyState, LoadingState, ProgressBar } from '../components/ui/Feedback';
+import { LoadingState, ProgressBar } from '../components/ui/Feedback';
 import { BackIcon, ForwardIcon } from '../components/ui/icons';
 import { Type, READABLE_WIDTH } from '../components/ui/tokens';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../constants/theme';
@@ -20,6 +20,8 @@ import { fetchStudySessionsBetween } from '../lib/stopwatchStore';
 import {
     analyzeStudyPeriod,
     repetitionGroups,
+    withEveryCourse,
+    coursesByScience,
     shiftAnalysisAnchor,
     sharePercent,
     studyDayYmd,
@@ -87,15 +89,8 @@ export default function StudyAnalysisScreen() {
     const daysLabel = (count: number) => l(`${count} Gün`, count === 1 ? '1 day' : `${count} days`);
 
     const renderRepetitions = () => {
-        const groups = repetitionGroups(data.sessions, rolloverHour);
-        if (groups.length === 0) {
-            return (
-                <EmptyState
-                    title={l('Henüz tekrar kaydınız yok', 'No sessions yet')}
-                    body={l('Kaydettiğiniz çalışmalar ders ve tekrar türüne göre burada görünür.', 'Your sessions appear here by course and type.')}
-                />
-            );
-        }
+        // Every course is listed under each pass, at 0 hours until it is studied, as TUSBuddy does.
+        const groups = withEveryCourse(repetitionGroups(data.sessions, rolloverHour));
         return groups.map((group) => (
             <Card
                 key={`${group.kind}-${group.pass}`}
@@ -108,11 +103,13 @@ export default function StudyAnalysisScreen() {
                         key={course.subject}
                         style={styles.courseRow}
                         accessible
-                        accessibilityLabel={`${course.subject}: ${duration(course.studyMs)}, ${daysLabel(course.days)}, ${lastLabel(course.lastStartMs)}`}
+                        accessibilityLabel={course.lastStartMs > 0
+                            ? `${course.subject}: ${duration(course.studyMs)}, ${daysLabel(course.days)}, ${lastLabel(course.lastStartMs)}`
+                            : `${course.subject}: ${duration(course.studyMs)}`}
                     >
                         <View style={styles.courseCopy}>
                             <Text style={styles.courseName} numberOfLines={1}>{course.subject}</Text>
-                            <Text style={styles.courseMeta}>{lastLabel(course.lastStartMs)}</Text>
+                            {course.lastStartMs > 0 ? <Text style={styles.courseMeta}>{lastLabel(course.lastStartMs)}</Text> : null}
                         </View>
                         <View style={styles.courseNumbers}>
                             <Text style={styles.courseTime}>{duration(course.studyMs)}</Text>
@@ -240,11 +237,16 @@ export default function StudyAnalysisScreen() {
                     {analysis.sciences.map((entry) => bar(scienceLabel[entry.group], entry.studyMs, entry.group))}
                 </Section>
 
-                <Section label={l('Derslere Göre Çalışma', 'Study by Course')} padded>
-                    {analysis.subjects.length === 0
-                        ? <Text style={styles.chartEmpty}>{l('Henüz ders yok.', 'No courses yet.')}</Text>
-                        : analysis.subjects.map((entry) => bar(entry.subject, entry.studyMs, entry.subject))}
-                </Section>
+                {/* Every course of each group, at 0 until studied, as TUSBuddy lists them. */}
+                {coursesByScience(analysis.subjects, displayedSubject).map((science) => (
+                    <Section
+                        key={science.group}
+                        label={`${scienceLabel[science.group]} · ${duration(science.studyMs)}`}
+                        padded
+                    >
+                        {science.courses.map((entry) => bar(entry.subject, entry.studyMs, entry.subject))}
+                    </Section>
+                ))}
 
                 <SectionFootnote>
                     {l(

@@ -19,7 +19,7 @@ import {
     restoreClearedStudySessions,
     studySessionsStartedBetween,
 } from './stopwatchStore';
-import { analysisDays, analyzeStudyPeriod, repetitionGroups, shiftAnalysisAnchor, studyScienceGroup } from './studyAnalysis';
+import { analysisDays, analyzeStudyPeriod, repetitionGroups, shiftAnalysisAnchor, studyScienceGroup, withEveryCourse, coursesByScience } from './studyAnalysis';
 import { loadStudyPlans, removeStudyPlans, replaceStudyPlans, saveStudyPlans } from './studyPlanStore';
 import {
     DEFAULT_STUDY_WORKLOADS,
@@ -232,6 +232,29 @@ describe('study analysis', () => {
         expect(studyScienceGroup('Soru Çözümü')).toBe('other');
         expect(studyScienceGroup('FHE')).toBe('basic');
         expect(studyScienceGroup('Deneme ve Soru')).toBe('other');
+    });
+
+    it('lists every course of each science group, studied ones first', () => {
+        const groups = coursesByScience([{ subject: 'Fizyoloji', studyMs: 30 * MINUTE }, { subject: 'Kendi Dersim', studyMs: 5 * MINUTE }]);
+        expect(groups.map((group) => group.group)).toEqual(['basic', 'clinical', 'other']);
+        expect(groups[0].courses[0]).toEqual({ subject: 'Fizyoloji', studyMs: 30 * MINUTE });
+        expect(groups[0].courses.some((course) => course.subject === 'Anatomi' && course.studyMs === 0)).toBe(true);
+        expect(groups[1].courses.every((course) => course.studyMs === 0)).toBe(true);
+        expect(groups[2].courses.map((course) => course.subject)).toContain('Kendi Dersim');
+        expect(coursesByScience([], 'Patoloji')).toEqual([{ group: 'basic', studyMs: 0, courses: [{ subject: 'Patoloji', studyMs: 0 }] }]);
+    });
+
+    it('lists every course under each pass and shows the first pass before any session', () => {
+        const empty = withEveryCourse([]);
+        expect(empty.map((group) => [group.kind, group.pass])).toEqual([['pass', 1]]);
+        expect(empty[0].subjects.every((course) => course.studyMs === 0)).toBe(true);
+        expect(empty[0].subjects.length).toBeGreaterThanOrEqual(12);
+        const filled = withEveryCourse(repetitionGroups(sessions, 0));
+        expect(filled[0].subjects.find((course) => course.subject === 'Anatomi')).toMatchObject({ studyMs: 90 * MINUTE });
+        expect(filled[0].subjects.filter((course) => course.subject === 'Anatomi')).toHaveLength(1);
+        expect(filled.find((group) => group.kind === 'questions')!.subjects.map((course) => course.subject)).toEqual(
+            repetitionGroups(sessions, 0).find((group) => group.kind === 'questions')!.subjects.map((course) => course.subject),
+        );
     });
 });
 

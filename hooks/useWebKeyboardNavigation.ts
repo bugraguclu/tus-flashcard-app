@@ -433,16 +433,23 @@ function focusInitial(modal: HTMLElement): void {
     const menu = modal.querySelector<HTMLElement>('[role="menu"]') ?? modal;
     const firstItem = menuItems(menu)[0];
     if (firstItem) {
-        firstItem.focus();
+        firstItem.focus({ preventScroll: true });
         return;
     }
-    const field = items.find((element) => element.tagName === 'INPUT' || element.tagName === 'TEXTAREA');
+    // A field is taken only while it is in sight: a note at the foot of a long form would scroll
+    // the sheet down past its first rows as it opens. Nothing here scrolls the dialog.
+    const bounds = modal.getBoundingClientRect();
+    const inSight = (element: HTMLElement) => {
+        const rect = element.getBoundingClientRect();
+        return rect.top >= bounds.top && rect.bottom <= Math.min(bounds.bottom, window.innerHeight);
+    };
+    const field = items.find((element) => (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') && inSight(element));
     const target = field ?? items[0];
     if (target) {
-        target.focus();
+        target.focus({ preventScroll: true });
         return;
     }
     // Nothing to operate: the dialog itself takes focus, so Escape and screen readers reach it.
     if (modal.tabIndex < 0) modal.tabIndex = -1;
-    modal.focus();
+    modal.focus({ preventScroll: true });
 }
