@@ -17,9 +17,9 @@ const FaqHeading = level;
 
 // Photo above each plan (real app screens composited onto AI-made scenes, design-sources/).
 const photos: Record<string, { src: string; alt: string; ribbon?: string; labels: string[] }> = {
-  free: { src: '/images/vitrin/plan-ucretsiz.webp', alt: 'Akşam masada iki elle tutulan iPhone’da TusAnkim Çalışma Takvimi, arkada açık bir anatomi kitabı.', labels: ['Kendi destelerin'] },
-  gold: { src: '/images/vitrin/plan-reklamsiz.webp', alt: 'Masada çalışan biri: telefonda Çalışma Takvimi, dizüstü bilgisayarda TusAnkim kartı.', labels: ['Reklamsız', 'Kart limiti yok'] },
-  'study-cards': { src: '/images/vitrin/plan-tum-kartlar.webp', alt: 'Kütüphane masasında dizüstü bilgisayarda TusAnkim kart çalışması, tablette Kronometre.', ribbon: 'Tüm kartlar', labels: [`${num(catalog.totals.cards)} kart`, 'Ömür boyu'] },
+  free: { src: '/images/vitrin/plan-ucretsiz.webp', alt: 'Masada oturan bir öğrenci elindeki telefonda TusAnkim İstatistiklerini gösteriyor.', labels: ['Kendi destelerin'] },
+  gold: { src: '/images/vitrin/plan-reklamsiz.webp', alt: 'Beyaz önlüklü bir hekim masada çalışıyor: dizüstü bilgisayarda TusAnkim Çalışma Takvimi, masadaki telefonda Desteler.', labels: ['Reklamsız', 'Kart limiti yok'] },
+  'study-cards': { src: '/images/vitrin/plan-tum-kartlar.webp', alt: 'Kütüphane masasında dizüstü bilgisayarda TusAnkim Patoloji kartı, tablette çalışan Kronometre.', ribbon: 'Tüm kartlar', labels: [`${num(catalog.totals.cards)} kart`, 'Ömür boyu'] },
 };
 ---
 <div class="pricing">
@@ -113,7 +113,6 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
     background: #e4f0ed;
   }
   .tier-photo img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
-  .tier[data-tier='free'] .tier-photo img { object-position: 70% 50%; }
   .tier-ribbon {
     position: absolute;
     inset-block-start: 1.1rem;
