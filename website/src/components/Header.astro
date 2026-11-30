@@ -1,7 +1,10 @@
 ---
-import { SITE } from '../config';
+import { SITE, SOCIAL } from '../config';
+import SiteIcon from './SiteIcon.astro';
 import { NAV_GROUPS, NAV_LINK_IDS, page, link } from '../data/pages';
 import SiteSearch from './SiteSearch.astro';
+import examData from '../data/exams.json';
+import { daysUntil } from '../lib/examCountdown';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isCurrent = (path: string) => currentPath === path || currentPath.startsWith(path + '/');
 const groups = NAV_GROUPS.map((group) => {
@@ -9,8 +12,42 @@ const groups = NAV_GROUPS.map((group) => {
   return { ...group, items, active: items.some((item) => isCurrent(item.path)) };
 });
 const links = NAV_LINK_IDS.map(page);
+// The strip above the menu: days to the nearest TUS. Counted again in the browser (examCountdown.ts).
+const exams = examData.exams.map((exam) => ({ ...exam, days: daysUntil(exam.examDate) }));
+const nextExam = exams.find((exam) => exam.days >= 0);
 ---
 <header class="site-header">
+  <div class="top-bar">
+    <div class="site-container top-bar-inner">
+      <p class="top-bar-note" data-exam-group="next">
+        {exams.map((exam) => (
+          <a href="/calisma-plani/" data-exam-date={exam.examDate} hidden={exam !== nextExam}>
+            <span>{exam.shortName}’a <strong><span data-exam-days>{Math.max(exam.days, 0)}</span> gün</strong> kaldı</span>
+            <span class="top-bar-cta">Planını çıkar</span>
+          </a>
+        ))}
+        <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" data-exam-fallback hidden={Boolean(nextExam)}>
+          <span>Günde 100 kart ücretsiz ve reklamsız</span>
+          <span class="top-bar-cta">Hemen dene<span class="sr-only"> (yeni sekmede açılır)</span></span>
+        </a>
+      </p>
+      <ul role="list" class="top-bar-links">
+        <li>
+          <a href={`mailto:${SITE.email}`}>
+            <SiteIcon name="mail" size={16} />
+            {SITE.email}
+          </a>
+        </li>
+        {SOCIAL.map((social) => (
+          <li>
+            <a href={social.url} target="_blank" rel="noopener noreferrer" class="top-bar-icon" aria-label={`${social.name} (yeni sekmede açılır)`}>
+              <SiteIcon name={social.icon} size={17} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
   <div class="header-query">
   <div class="site-container header-inner">
     <a href="/" class="brand" aria-label="TusAnkim — Ana sayfa">
@@ -88,7 +125,23 @@ const links = NAV_LINK_IDS.map(page);
 <style>
   .header-query { container-type: inline-size; }
   .site-header { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid #e9ecee; }
-  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: clamp(.75rem, 2vw, 2rem); height: var(--site-header-height); }
+  /* Strip above the menu: the countdown stays on every width, the contact links only on wide windows. */
+  .top-bar { background: #0b5e55; color: #fff; font-size: .8125rem; line-height: 1.3; }
+  .top-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: var(--site-topbar-height); }
+  .top-bar-note { min-width: 0; }
+  .top-bar-note a { display: inline-flex; align-items: center; gap: .625rem; min-height: var(--site-topbar-height); }
+  .top-bar-note a[hidden] { display: none; }
+  .top-bar-note strong { font-weight: 700; }
+  .top-bar-cta { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+  .top-bar-links { display: flex; align-items: center; gap: .25rem; flex: 0 0 auto; }
+  .top-bar-links a { display: inline-flex; align-items: center; gap: .4rem; min-height: var(--site-topbar-height); padding-inline: .5rem; color: #e3f3f0; }
+  .top-bar-icon { justify-content: center; min-width: 2.25rem; }
+  .top-bar a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; border-radius: .25rem; }
+  @media (hover: hover) and (pointer: fine) {
+    .top-bar-links a:hover { color: #fff; }
+    .top-bar-note a:hover .top-bar-cta { text-decoration-thickness: 2px; }
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: clamp(.75rem, 2vw, 2rem); height: var(--site-nav-height); }
   .brand { display: inline-flex; align-items: center; gap: .625rem; min-height: 2.75rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -.035em; }
   /* Yatay logo: 40 px yükseklik; dar ekranda 32 px. Altına inmez (ANKİM ~7 px'in altında okunmaz) */
   .brand img { width: 122px; height: auto; }
@@ -169,6 +222,8 @@ const links = NAV_LINK_IDS.map(page);
   .mobile-drawer [aria-current="page"] { color: #0e7469; font-weight: 600; }
   .drawer-action { width: 100%; }
   @media (max-width: 860px) {
+    .top-bar-links { display: none; }
+    .top-bar-inner { justify-content: center; text-align: center; }
     .header-inner { gap: .5rem; }
     .header-actions { gap: .25rem; }
     .desktop-nav { display: none; }
@@ -202,6 +257,7 @@ const links = NAV_LINK_IDS.map(page);
 </style>
 <script>
   import { dialogMotion } from '../lib/dialogMotion';
+  import '../scripts/examCountdown';
 
   // Desktop menu groups: a click opens one panel, Escape, a click elsewhere or
   // moving focus out of the group closes it.

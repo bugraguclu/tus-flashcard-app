@@ -1,0 +1,6 @@
+---
+// One drawing per id in public/icons/site.svg; the icon takes the text colour around it.
+interface Props { name: string; size?: number }
+const { name, size = 20 } = Astro.props;
+---
+<svg width={size} height={size} aria-hidden="true"><use href={`/icons/site.svg#${name}`} /></svg>

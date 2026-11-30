@@ -2,7 +2,10 @@
 
 * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 html {
-  --site-header-height: 4.5rem;
+  /* Sticky header = the countdown strip + the menu row. */
+  --site-topbar-height: 2.25rem;
+  --site-nav-height: 4.5rem;
+  --site-header-height: calc(var(--site-topbar-height) + var(--site-nav-height));
   --action: #24292c;
   --action-hover: #111719;
   --action-radius: .5rem;
@@ -50,7 +53,12 @@ select {
   padding-right: 2.25rem !important;
 }
 @media (max-width: 960px) {
-  html { --site-header-height: 4rem; }
+  html { --site-nav-height: 4rem; }
+}
+
+/* A strip the finger can hit: 44 px where the contact links are gone. */
+@media (max-width: 860px) {
+  html { --site-topbar-height: 2.75rem; }
 }
 
 @media (max-width: 960px) {

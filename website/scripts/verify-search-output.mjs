@@ -62,9 +62,10 @@ export function verifySearchOutput({ dist, htmlFiles, check }) {
   const bytes = Buffer.byteLength(home);
   check(elements < 1300, `home: ${elements} elements exceeds the 1,300 element budget`);
   // The landing page (hero, tablet demo, reasons, evidence, plan, access and FAQ)
-  // shares an 80 KB static HTML budget. The tablet demo's deck tree is about 24 KB of it;
-  // its cards load from /data/demo-decks.json, never inside the page.
-  check(bytes < 80000, `home: ${bytes} bytes exceeds the 80 KB HTML budget`);
+  // shares an 88 KB static HTML budget. The tablet demo's deck tree is about 24 KB of it;
+  // its cards load from /data/demo-decks.json, never inside the page. The budget was 80 KB until
+  // the countdown strip, the exam countdown, the tool tiles and the patterned footer added 5.7 KB.
+  check(bytes < 88000, `home: ${bytes} bytes exceeds the 88 KB HTML budget`);
   check(!/\bdata-cards=|\bdata-fsrs=/.test(home), 'home: bulk demo/simulation JSON was embedded again');
   check(home.includes('data-cards-url="/data/demo-cards.json"') && home.includes('data-live-demo'), 'home: missing the interactive tablet demo and its external card data URL');
   check(home.includes('data-demo-retry'), 'home: external demo failure needs a retry action');
