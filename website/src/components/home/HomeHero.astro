@@ -1,55 +1,370 @@
 ---
+// The home page opens on a photo slider: six full-width slides, each with one message and one
+// button. The first slide carries the page's h1. Real app screenshots sit on the photos' screens
+// (website/design-sources/). Slides advance on their own every 7 s unless Reduce Motion is on;
+// the pause button, hover and keyboard focus stop them.
 import catalog from '../../data/generated/catalog.json';
-import { heroDevicesImage } from '../../data/appScreens';
 import { SITE } from '../../config';
 import { num } from '../../lib/format';
 import ref from '../../data/generated/references-summary.json';
 
-const cards = num(catalog.totals.cards);
+const t = catalog.totals;
+const cards = num(t.cards);
 const topicCoverage = ref.overall.konuKapsamiOran.toLocaleString('tr-TR', { minimumFractionDigits: 1 });
+
+const img = (name: string) => ({
+  src: `/images/vitrin/${name}-1920.webp`,
+  srcset: `/images/vitrin/${name}-960.webp 960w, /images/vitrin/${name}-1920.webp 1920w`,
+});
+
+type Slide = { src: string; srcset: string; tone: string; align: 'start' | 'end'; alt: string; title: string; text: string; href: string; cta: string; external?: boolean };
+
+const slides: Slide[] = [
+  {
+    ...img('slayt-1'), tone: '#0b4a43', align: 'start',
+    alt: 'Beyaz masada açık bir dizüstü bilgisayar ve yanında telefon; ikisinde de TusAnkim çalışma kartı açık.',
+    title: '', text: '',
+    href: '', cta: '',
+  },
+  {
+    ...img('slayt-2'), tone: '#8a3409', align: 'start',
+    alt: 'Turuncu zemin önünde dizüstü bilgisayar, tablet ve telefon; ekranlarda TusAnkim kartı ve Desteler ekranı.',
+    title: 'Telefonda, tablette, bilgisayarda',
+    text: 'iPhone uygulamasını geliştiriyoruz. Bugün Mac, Windows, iPad ve Android’de tarayıcıdan ücretsiz kullanabilirsin; internet yokken de açılır.',
+    href: SITE.webAppUrl, cta: 'Tarayıcıda aç', external: true,
+  },
+  {
+    ...img('slayt-3'), tone: '#3a2a78', align: 'start',
+    alt: 'Mor zemin önünde elde tutulan telefon; ekranda TusAnkim Desteler ekranı, Temel ve Klinik Bilimler desteleri.',
+    title: `${t.courses} ders, ${num(t.topicSubdecks)} konu destesi hazır`,
+    text: `${cards} kart konularına göre ayrılmış. Kendi Anki destelerini de görselleri ve tekrar geçmişiyle getirebilirsin.`,
+    href: '/ozellikler/', cta: 'Özelliklere bak',
+  },
+  {
+    ...img('slayt-4'), tone: '#132238', align: 'start',
+    alt: 'Lacivert masada dizüstü bilgisayar, yanında kapalı bir kitap ve steteskop; ekranda TusAnkim Farmakoloji kartı.',
+    title: 'Ne zaman tekrar edeceğini FSRS-6 söyler',
+    text: 'Kartı ne kadar kolay hatırladığını işaretle. Bir sonraki tekrar gününü cevaplarına bakarak hesaplar.',
+    href: '/yardim/fsrs/', cta: 'FSRS nasıl çalışır?',
+  },
+  {
+    ...img('slayt-5'), tone: '#111820', align: 'start',
+    alt: 'Akşam ahşap masada iki elle tutulan iPhone; ekranda TusAnkim Çalışma Takvimi, arkada açık bir anatomi kitabı.',
+    title: 'Ne kadar çalıştığını takvimde gör',
+    text: 'Kronometreyle tuttuğun süreler ve kart tekrarların aynı takvime düşer. Hangi gün neye ne kadar zaman verdiğin ortada.',
+    href: '/yardim/kronometre/', cta: 'Kronometreye bak',
+  },
+  {
+    ...img('slayt-6'), tone: '#3b2a1a', align: 'end',
+    alt: 'Ahşap masaya üstten bakış: dizüstü bilgisayarda ve telefonda TusAnkim, yanında steteskop, kahve, açık anatomi kitabı ve not defteri.',
+    title: 'Sınava kadar her gün ne kadar?',
+    text: 'Sınav tarihini, derslerini ve çalışma günlerini seç; günlük yeni kart, tekrar ve süreyi gör.',
+    href: '/calisma-plani/', cta: 'Çalışma planını hesapla',
+  },
+];
 ---
-<section class="home-product-hero border-b border-line" aria-labelledby="hero-title">
-  <div class="hero-layout max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-    <div class="hero-copy-group min-w-0">
-      <div>
-        <h1 id="hero-title" class="hero-title display tracking-tightest text-ink">
-          {cards} TUS kartı. <em>Unutmadan önce tekrar</em>
-        </h1>
-        <p data-speakable class="mt-5 text-base sm:text-lg text-inkMuted leading-relaxed max-w-xl">
-          Bugün hangi kartı tekrar edeceğini sen düşünme. TusAnkim cevaplarına bakar,
-          <span lang="en" class="whitespace-nowrap">FSRS-6</span> ile hesaplar. Kartlar, son 6 TUS’ta çıkan konuların %{topicCoverage}’sini karşılıyor.
-        </p>
-
-        <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <a
-            href={SITE.webAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="button-primary home-cta"
-          >
-            Ücretsiz başla<span class="sr-only"> (yeni sekmede açılır)</span>
-          </a>
-          <a
-            href="#demo-bolumu"
-            class="button-secondary home-cta"
-          >
-            Kartları burada dene
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <figure class="hero-product">
-      <div class="hero-product-stage">
+<section class="hero-slider border-b border-line" aria-labelledby="hero-title" aria-roledescription="carousel" data-hero-slider>
+  <div class="hero-track" data-track>
+    {slides.map((slide, i) => (
+      <div
+        class="hero-slide"
+        style={`--tone:${slide.tone}`}
+        data-align={slide.align}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${i + 1} / ${slides.length}`}
+        data-slide
+      >
         <img
-          src={heroDevicesImage.src}
-          width={heroDevicesImage.width}
-          height={heroDevicesImage.height}
-          alt={heroDevicesImage.alt}
-          fetchpriority="high"
+          class="hero-slide-img"
+          src={slide.src}
+          srcset={slide.srcset}
+          sizes="100vw"
+          width="1920"
+          height="1080"
+          alt={slide.alt}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : undefined}
           decoding="async"
         />
+        <div class="hero-slide-inner max-w-content mx-auto px-5 sm:px-6 lg:px-6">
+          <div class="hero-slide-copy">
+            {i === 0 ? (
+              <>
+                <h1 id="hero-title" class="hero-title display tracking-tightest">
+                  {cards} TUS kartı. <em>Unutmadan önce tekrar</em>
+                </h1>
+                <p data-speakable class="hero-slide-text">
+                  Bugün hangi kartı tekrar edeceğini sen düşünme. TusAnkim cevaplarına bakar,
+                  <span lang="en" class="whitespace-nowrap">FSRS-6</span> ile hesaplar. Kartlar, son 6 TUS’ta çıkan konuların %{topicCoverage}’sini karşılıyor.
+                </p>
+                <div class="hero-slide-actions">
+                  <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-primary">
+                    Ücretsiz başla<span class="sr-only"> (yeni sekmede açılır)</span>
+                  </a>
+                  <a href="#demo-bolumu" class="hero-btn hero-btn-ghost">Kartları burada dene</a>
+                </div>
+              </>
+            ) : (
+              <>
+                <p class="hero-slide-title display tracking-tightest">{slide.title}</p>
+                <p class="hero-slide-text">{slide.text}</p>
+                <div class="hero-slide-actions">
+                  {slide.external ? (
+                    <a href={slide.href} target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-primary">
+                      {slide.cta}<span class="sr-only"> (yeni sekmede açılır)</span>
+                    </a>
+                  ) : (
+                    <a href={slide.href} class="hero-btn hero-btn-primary">{slide.cta}</a>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
       </div>
-    </figure>
+    ))}
+  </div>
+
+  <button type="button" class="hero-arrow" data-side="prev" data-prev aria-label="Önceki slayt">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+  </button>
+  <button type="button" class="hero-arrow" data-side="next" data-next aria-label="Sonraki slayt">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+  </button>
+  <div class="hero-controls">
+    <div class="hero-dots" role="group" aria-label="Slayt seç">
+      {slides.map((_, i) => (
+        <button type="button" class="hero-dot" data-dot={i} aria-label={`${i + 1}. slayt`} aria-current={i === 0 ? 'true' : undefined}><span></span></button>
+      ))}
+    </div>
+    <button type="button" class="hero-pause" data-pause aria-label="Slaytları durdur" aria-pressed="false">
+      <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+      <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
+    </button>
   </div>
 </section>
+
+<style>
+  .hero-slider {
+    position: relative;
+    background: #111820;
+    color: #fff;
+  }
+  .hero-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .hero-track::-webkit-scrollbar { display: none; }
+
+  .hero-slide {
+    position: relative;
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    background: var(--tone);
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-slide-img {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .hero-slide-inner { inline-size: 100%; padding-block: 2rem 1.25rem; order: -1; }
+  .hero-slide-copy { max-inline-size: 34rem; margin-inline: auto; text-align: center; }
+  .hero-slide-actions { justify-content: center; }
+  .hero-slide-img { margin-block-end: 3.5rem; }
+
+  .hero-title, .hero-slide-title { color: #fff; text-wrap: balance; }
+  .hero-slide-title {
+    font-size: clamp(1.875rem, 4.2vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.05em;
+  }
+  .hero-slide-text {
+    margin-block-start: 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .hero-slide-actions { margin-block-start: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 3.25rem;
+    padding-inline: 1.75rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .hero-btn-primary { background: #fff; color: #0b4a43; }
+  .hero-btn-primary:hover { background: #e9f4f2; }
+  .hero-btn-ghost { border: 1px solid rgba(255, 255, 255, 0.7); color: #fff; }
+  .hero-btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+  .hero-btn:focus-visible, .hero-ctl:focus-visible, .hero-dot:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+
+  /* Wide windows: the photo fills the slide and the words sit on its empty side, over a shade
+     that keeps white text readable on the brightest photo. */
+  @media (min-width: 900px) {
+    .hero-slide { min-block-size: clamp(30rem, 44vw, 40rem); justify-content: center; }
+    .hero-slide-img {
+      position: absolute;
+      inset: 0;
+      block-size: 100%;
+      aspect-ratio: auto;
+    }
+    .hero-slide::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(8, 12, 16, 0.7) 0%, rgba(8, 12, 16, 0.45) 38%, rgba(8, 12, 16, 0) 62%);
+    }
+    .hero-slide[data-align='end']::before {
+      background: linear-gradient(270deg, rgba(8, 12, 16, 0.82) 0%, rgba(8, 12, 16, 0.6) 40%, rgba(8, 12, 16, 0) 66%);
+    }
+    .hero-slide-inner { position: relative; z-index: 2; padding-block: 3rem 5rem; padding-inline: 4.5rem; order: 0; }
+    .hero-slide-copy { max-inline-size: min(34rem, 38vw); margin-inline: 0; text-align: start; }
+    .hero-slide-actions { justify-content: flex-start; }
+    .hero-slide-img { margin-block-end: 0; }
+    .hero-slide[data-align='end'] .hero-slide-copy { margin-inline-start: auto; }
+    .hero-slide-text { font-size: 1.125rem; }
+  }
+
+  /* Like the reference banners: thin bars along the bottom centre (the current one fills while
+     its 7 s run), round arrows on the banner's two edges on wide windows. */
+  .hero-controls {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0.5rem;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .hero-dots { display: flex; }
+  .hero-dot { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; }
+  .hero-dot span {
+    position: relative;
+    overflow: hidden;
+    inline-size: 2.25rem;
+    block-size: 0.25rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.4);
+  }
+  .hero-dot[aria-current='true'] span::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fff;
+  }
+  .hero-pause, .hero-arrow {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .hero-pause:hover { background: rgba(255, 255, 255, 0.14); }
+  .hero-pause .icon-play, .hero-pause[aria-pressed='true'] .icon-pause { display: none; }
+  .hero-pause[aria-pressed='true'] .icon-play { display: block; }
+  .hero-arrow { display: none; }
+  .hero-dot:focus-visible, .hero-pause:focus-visible, .hero-arrow:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+  @media (min-width: 900px) {
+    .hero-arrow {
+      display: grid;
+      position: absolute;
+      z-index: 3;
+      inset-block-start: 50%;
+      translate: 0 -50%;
+      inline-size: 3rem;
+      block-size: 3rem;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .hero-arrow:hover { background: rgba(255, 255, 255, 0.28); }
+    .hero-arrow[data-side='prev'] { inset-inline-start: 1rem; }
+    .hero-arrow[data-side='next'] { inset-inline-end: 1rem; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-slider[data-playing] .hero-dot[aria-current='true'] span::after {
+      transform-origin: left;
+      animation: hero-fill 7s linear both;
+    }
+  }
+  @keyframes hero-fill { from { transform: scaleX(0); } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-hero-slider]');
+  const track = root?.querySelector<HTMLElement>('[data-track]');
+  if (root && track) {
+    const slides = [...track.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let userPaused = reduce.matches;
+    let held = false;
+    let timer: number | undefined;
+
+    const setPaused = (paused: boolean) => {
+      userPaused = paused;
+      pauseBtn.setAttribute('aria-pressed', String(paused));
+      pauseBtn.setAttribute('aria-label', paused ? 'Slaytları oynat' : 'Slaytları durdur');
+      schedule();
+    };
+    // Scrolls only the slider's own track sideways; the page itself never moves.
+    const go = (to: number) => {
+      const next = (to + slides.length) % slides.length;
+      track.scrollTo({ left: slides[next].offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' });
+    };
+    const schedule = () => {
+      window.clearTimeout(timer);
+      root.removeAttribute('data-playing');
+      if (userPaused || held || document.hidden) return;
+      void root.offsetWidth; // restart the current bar's fill
+      root.setAttribute('data-playing', '');
+      timer = window.setTimeout(() => go(index + 1), 7000);
+    };
+    const mark = () => {
+      const now = Math.round(track.scrollLeft / track.clientWidth);
+      if (now === index) return;
+      index = Math.max(0, Math.min(slides.length - 1, now));
+      dots.forEach((dot, i) => (i === index ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+      schedule();
+    };
+
+    let raf = 0;
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(mark);
+    }, { passive: true });
+    root.querySelector('[data-prev]')!.addEventListener('click', () => go(index - 1));
+    root.querySelector('[data-next]')!.addEventListener('click', () => go(index + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+    pauseBtn.addEventListener('click', () => setPaused(!userPaused));
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { held = true; schedule(); } });
+    root.addEventListener('pointerleave', () => { held = false; schedule(); });
+    root.addEventListener('focusin', () => { held = true; schedule(); });
+    root.addEventListener('focusout', (e) => {
+      if (!root.contains(e.relatedTarget as Node | null)) { held = false; schedule(); }
+    });
+    document.addEventListener('visibilitychange', schedule);
+    reduce.addEventListener('change', () => { if (reduce.matches) setPaused(true); });
+    setPaused(userPaused);
+  }
+</script>

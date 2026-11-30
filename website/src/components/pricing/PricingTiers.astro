@@ -3,6 +3,8 @@
 // /fiyatlar/ also lists the pricing questions under them.
 import { SITE } from '../../config';
 import offer from '../../data/offer.json';
+import catalog from '../../data/generated/catalog.json';
+import { num } from '../../lib/format';
 
 interface Props {
   /** Heading level of each plan name: h2 on /fiyatlar/, h3 under the home section heading. */
@@ -12,11 +14,28 @@ interface Props {
 const { level = 'h2', showFaq = false } = Astro.props;
 const Heading = level;
 const FaqHeading = level;
+
+// Photo above each plan (real app screens composited onto AI-made scenes, design-sources/).
+const photos: Record<string, { src: string; alt: string; ribbon?: string; labels: string[] }> = {
+  free: { src: '/images/vitrin/plan-ucretsiz.webp', alt: 'Akşam masada iki elle tutulan iPhone’da TusAnkim Çalışma Takvimi, arkada açık bir anatomi kitabı.', labels: ['Kendi destelerin'] },
+  gold: { src: '/images/vitrin/plan-reklamsiz.webp', alt: 'Masada çalışan biri: telefonda Çalışma Takvimi, dizüstü bilgisayarda TusAnkim kartı.', labels: ['Reklamsız', 'Kart limiti yok'] },
+  'study-cards': { src: '/images/vitrin/plan-tum-kartlar.webp', alt: 'Kütüphane masasında dizüstü bilgisayarda TusAnkim kart çalışması, tablette Kronometre.', ribbon: 'Tüm kartlar', labels: [`${num(catalog.totals.cards)} kart`, 'Ömür boyu'] },
+};
 ---
 <div class="pricing">
   <ul role="list" class="tiers grid lg:grid-cols-3 gap-6 items-stretch" data-tiers>
     {offer.tiers.map((tier, index) => (
-      <li class="tier rounded-2xl p-6 sm:p-8 flex flex-col" style={`--n:${index}`} data-tier={tier.id} data-selected={tier.highlight ? '' : undefined}>
+      <li class="tier rounded-2xl flex flex-col" style={`--n:${index}`} data-tier={tier.id} data-selected={tier.highlight ? '' : undefined}>
+        {photos[tier.id] && (
+          <div class="tier-photo">
+            <img src={photos[tier.id].src} width="800" height="450" alt={photos[tier.id].alt} loading="lazy" decoding="async" />
+            <span class="tier-labels" aria-hidden="true">
+              {photos[tier.id].labels.map((label, k) => <span class="tier-label" data-k={k}>{label}</span>)}
+            </span>
+            {photos[tier.id].ribbon && <span class="tier-ribbon" aria-hidden="true">{photos[tier.id].ribbon}</span>}
+          </div>
+        )}
+        <div class="tier-body p-6 sm:p-8 pt-5 sm:pt-6 flex flex-col flex-1">
         <Heading class="display text-xl text-ink">{tier.name}</Heading>
         <p class="mt-4 flex flex-wrap items-baseline gap-x-2.5">
           <span class="tier-price display text-4xl tabular-nums">{tier.price}</span>
@@ -39,6 +58,7 @@ const FaqHeading = level;
         >
           {tier.ctaLabel}<span class="sr-only"> ({tier.name}, yeni sekmede açılır)</span>
         </a>
+        </div>
       </li>
     ))}
   </ul>
@@ -81,6 +101,68 @@ const FaqHeading = level;
       0 0 0 1px #0e7469,
       0 28px 56px -24px rgba(14, 116, 105, 0.42),
       0 10px 24px -14px rgba(36, 41, 44, 0.2);
+  }
+
+  /* The photo fills the card's top edge; the chosen card's corner ribbon names what it adds. */
+  .tier-photo {
+    position: relative;
+    overflow: hidden;
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+    aspect-ratio: 16 / 9;
+    background: #e4f0ed;
+  }
+  .tier-photo img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .tier[data-tier='free'] .tier-photo img { object-position: 70% 50%; }
+  .tier-ribbon {
+    position: absolute;
+    inset-block-start: 1.1rem;
+    inset-inline-end: -2.6rem;
+    inline-size: 10rem;
+    padding-block: 0.3rem;
+    rotate: 40deg;
+    background: #a3430a;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(36, 41, 44, 0.3);
+  }
+
+  .tier-labels {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  .tier-label {
+    padding: 0.15rem 0.45rem;
+    border-radius: 0.25rem;
+    background: #0e7469;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .tier-label[data-k='1'] { background: #a3430a; }
+
+  /* Narrow windows: the cards stand side by side in a row you swipe, each about a phone's
+     width with the next one peeking in, instead of one tall card per screen. */
+  @media (max-width: 1023.98px) {
+    .tiers {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      margin-inline: -1.25rem;
+      padding: 0.5rem 1.25rem 1rem;
+      scroll-padding-inline: 1.25rem;
+    }
+    .tier { flex: 0 0 min(19.5rem, 82vw); scroll-snap-align: start; }
   }
 
   .tier-price { color: #24292c; }

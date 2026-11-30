@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import FeatureScene from '../components/features/FeatureScene.astro';
 import FeatureSummary from '../components/features/FeatureSummary.astro';
 import FeatureTools from '../components/features/FeatureTools.astro';
 import '../styles/home.css';
@@ -30,6 +31,7 @@ const pageSchema = {
   >
     <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="button-primary mt-5">Ücretsiz dene<span class="sr-only"> (yeni sekmede açılır)</span></a>
   </PageIntro>
+  <FeatureScene />
   <FeatureSummary />
   <FeatureTools />
 </Layout>
