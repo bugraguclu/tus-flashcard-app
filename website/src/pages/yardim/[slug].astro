@@ -50,6 +50,7 @@ const docSchema = {
     </nav>
     <h1 class="display text-page-title tracking-tightest text-ink">{title}</h1>
     <p class="help-intro">{intro.intro}</p>
+    {article.slug === 'anki-ile-kullanma' && <p class="help-product-faq">Ekran görüntüleriyle adım adım anlatım için <a class="text-link" href="/hizli-baslangic/">hızlı başlangıç rehberine bak</a>.</p>}
     {article.slug === 'sss' && <p class="help-product-faq">Fiyat, erişim ve ürün hakkında <a class="text-link" href="/sss/">sık sorulan sorulara bak</a>.</p>}
 
     <div class="help-section-bar">

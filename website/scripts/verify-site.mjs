@@ -53,6 +53,7 @@ const requiredFiles = [
   'puan-hesapla/index.html',
   'hakkimizda/index.html',
   'ozellikler/index.html',
+  'hizli-baslangic/index.html',
   'fiyatlar/index.html',
   'sss/index.html',
   'yardim/index.html',
@@ -91,7 +92,7 @@ for (const svgFile of files.filter((f) => f.endsWith('.svg'))) {
 
 // 4. Audit every HTML page
 const htmlFiles = files.filter((f) => f.endsWith('.html'));
-check(htmlFiles.length === 59, `Expected 59 HTML pages (18 core + 20 rehber + 21 help guides), got ${htmlFiles.length}`);
+check(htmlFiles.length === 60, `Expected 60 HTML pages (19 core + 20 rehber + 21 help guides), got ${htmlFiles.length}`);
 
 const forbiddenText = [
   { re: /7\s*gün[^<.]{0,80}iade|koşulsuz\s+iade|iade\s+garantisi/i, label: 'Removed refund promise' },
@@ -204,7 +205,7 @@ for (const hf of htmlFiles) {
 // 5. Verify sitemap.xml
 const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-check(locs.length === 58, `sitemap.xml expected 58 URLs (17 pages + 20 rehber + 21 help guides), found ${locs.length}`);
+check(locs.length === 59, `sitemap.xml expected 59 URLs (18 pages + 20 rehber + 21 help guides), found ${locs.length}`);
 check(!locs.some((u) => /\/(referanslar|kart-denemesi)\//.test(u)), 'sitemap.xml lists a retired page');
 check(!locs.some((u) => u.includes('/404')), 'sitemap.xml must not include 404');
 check(locs.every((u) => u.startsWith('https://tusankim.com/') && u.endsWith('/')), 'All sitemap URLs must use https://tusankim.com/ and trailing slash');
