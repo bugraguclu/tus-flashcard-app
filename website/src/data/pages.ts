@@ -220,6 +220,16 @@ export const PAGES: PageEntry[] = [
     ],
   },
   {
+    id: 'hizli-baslangic',
+    path: '/hizli-baslangic',
+    title: 'Hızlı Başlangıç Rehberi',
+    navLabel: 'Hızlı Başlangıç',
+    footerLabel: 'Hızlı Başlangıç Rehberi',
+    published: true,
+    sitemap: true,
+    sources: ['website/src/pages/hizli-baslangic.astro', 'website/src/components/help/AnkiImportSteps.astro'],
+  },
+  {
     id: 'fiyatlar',
     path: '/fiyatlar',
     title: 'Fiyatlar ve Erişim',
@@ -306,6 +316,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: 'ozellikler', hint: 'FSRS-6, Kronometre, Anki aktarımı' },
       { id: 'kart-denemesi', hint: 'Gerçek kartları tablette çöz' },
+      { id: 'hizli-baslangic', hint: 'Anki destelerini 7 adımda getir' },
       { id: 'referanslar', hint: 'Kartların çıkmış sorulara karşılığı' },
       { id: 'fiyatlar', hint: 'Betada ücretsiz, planlanan model' },
       { id: 'ankimobile-alternatifi', hint: 'AnkiMobile ile karşılaştırma' },

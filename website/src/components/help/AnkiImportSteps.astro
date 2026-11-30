@@ -1,5 +1,5 @@
 ---
-// Anki'den aktarmayı görsellerle anlatan bölüm. Görseller gerçek ekranlardan alındı ve dokunulacak
+// Hızlı başlangıç sayfasının adımları: Anki'den aktarmayı görsellerle anlatır. Görseller gerçek ekranlardan alındı ve dokunulacak
 // yer kırmızıyla işaretlendi: Anki 26.09 (macOS) Dışa Aktar penceresi ve uygulamanın web sürümü
 // (402 pt iPhone genişliği). Yeniden üretmek için: scripts/help-screenshots/anki-import.mjs.
 //
@@ -10,11 +10,8 @@ const dir = '/images/yardim/anki-aktarma';
 // Görseller dokunulacak yerin çevresine kırpıldı; boyutlar kırpılmış dosyalarınki.
 const size = (h: number) => ({ width: 804, height: h });
 ---
-<section aria-labelledby="anki-steps-heading" class="anki-steps">
-  <h2 id="anki-steps-heading" tabindex="-1">Adım adım, ekran görüntüleriyle</h2>
-  <p class="anki-steps-lead">7 adım. Her görselde dokunacağın yer kırmızıyla işaretli.</p>
-
-  <h3 class="anki-steps-place"><span>Bilgisayarda</span> Anki’de</h3>
+<div class="anki-steps">
+  <h2 class="anki-steps-place"><span>Bilgisayarda</span> Anki’de</h2>
   <ol class="anki-steps-list">
     <li class="anki-step">
       <div class="anki-step-text">
@@ -41,7 +38,7 @@ const size = (h: number) => ({ width: 804, height: h });
     </li>
   </ol>
 
-  <h3 class="anki-steps-place"><span>iPhone’da</span> TusAnkiM’de</h3>
+  <h2 class="anki-steps-place"><span>iPhone’da</span> TusAnkiM’de</h2>
   <ol class="anki-steps-list" start="4" style="counter-reset: anki-step 3">
     <li class="anki-step">
       <div class="anki-step-text">
@@ -109,7 +106,7 @@ const size = (h: number) => ({ width: 804, height: h });
       </button>
     </div>
   </dialog>
-</section>
+</div>
 
 <script>
   const root = document.querySelector<HTMLElement>('.anki-steps');
@@ -184,11 +181,8 @@ const size = (h: number) => ({ width: 804, height: h });
 </script>
 
 <style>
-  .anki-steps { margin-top: 2.75rem; border-top: 1px solid #dde1e4; padding-top: 2rem; }
-  .anki-steps h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.4; }
-  .anki-steps-lead { color: #596166; margin-top: .5rem; line-height: 1.8; }
-
-  .anki-steps-place { margin-top: 2.25rem; font-size: 1.0625rem; font-weight: 600; color: #24292c; }
+  .anki-steps-place { margin-top: 2.5rem; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; color: #24292c; }
+  .anki-steps-place:first-child { margin-top: 0; }
   .anki-steps-place span { display: block; font-size: .8125rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #596166; margin-bottom: .125rem; }
 
   .anki-steps-list { list-style: none; padding: 0; margin-top: 1.25rem; counter-reset: anki-step; }

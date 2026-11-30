@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import AnkiImportSteps from '../components/help/AnkiImportSteps.astro';
+import { breadcrumbList } from '../lib/schema';
+import { dateModified, pageSources } from '../lib/lastmod';
+
+const origin = new URL(Astro.site!).origin;
+const title = 'Hızlı başlangıç rehberi';
+const lead = 'Anki’deki destelerini 7 adımda TusAnkiM’e getir. Kartların, çalışma geçmişin ve görsellerin birlikte gelir. Her görselde dokunacağın yer kırmızıyla işaretli.';
+const steps = ['Dışa aktarmayı aç', 'Üç şeye bak ve kaydet', 'Dosyayı iPhone’una gönder', 'İçe aktarmayı aç', 'Dosyayı seç', 'İçe aktar', 'Bitti'];
+const crumbs = breadcrumbList(origin, [{ name: 'Ana Sayfa', path: '/' }, { name: 'Hızlı Başlangıç Rehberi', path: '/hizli-baslangic' }]);
+const howTo = {
+  '@context': 'https://schema.org', '@type': 'HowTo', name: 'Anki destelerini TusAnkiM’e aktarma', description: lead,
+  url: origin + '/hizli-baslangic/', inLanguage: 'tr-TR', ...dateModified(pageSources('hizli-baslangic')),
+  step: steps.map((name, i) => ({ '@type': 'HowToStep', position: i + 1, name })),
+};
+---
+<Layout title="Hızlı Başlangıç: Anki Destelerini 7 Adımda Al | TusAnkiM" description="Anki destelerini iPhone’da TusAnkiM’e 7 adımda aktar: dışa aktar, gönder, içe aktar. Her adım işaretli ekran görüntüsüyle." schema={[crumbs, howTo]}>
+  <PageIntro crumb="Hızlı Başlangıç" title={title} lead={lead} />
+  <div class="quick-start max-w-content mx-auto px-5 sm:px-6 lg:px-6">
+    <AnkiImportSteps />
+    <p class="quick-start-more">Nelerin aktarıldığını ve bilinen farkları <a class="text-link" href="/yardim/anki-ile-kullanma/">Anki ile birlikte kullanma</a> rehberinde bulabilirsin.</p>
+  </div>
+</Layout>
+<style>
+  .quick-start { padding-top: 2.5rem; padding-bottom: 4rem; }
+  .quick-start > :global(*) { max-width: 48rem; }
+  .quick-start-more { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #dde1e4; color: #596166; line-height: 1.8; }
+</style>

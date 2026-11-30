@@ -1,6 +1,5 @@
 ---
 import AppScreenshot from '../../components/AppScreenshot.astro';
-import AnkiImportSteps from '../../components/help/AnkiImportSteps.astro';
 import Layout from '../../layouts/Layout.astro';
 import { getHelpArticles, helpCategoryId, type HelpArticle } from '../../lib/helpDocs';
 import { HELP_INTROS } from '../../data/help-intros';
@@ -43,6 +42,7 @@ const docSchema = {
     </nav>
     <h1 class="display text-page-title tracking-tightest text-ink">{title}</h1>
     <p class="help-intro">{intro.intro}</p>
+    {article.slug === 'anki-ile-kullanma' && <p class="help-product-faq">Ekran görüntüleriyle adım adım anlatım için <a class="text-link" href="/hizli-baslangic/">hızlı başlangıç rehberine bak</a>.</p>}
     {article.slug === 'sss' && <p class="help-product-faq">Fiyat, erişim ve ürün hakkında <a class="text-link" href="/sss/">sık sorulan sorulara bak</a>.</p>}
 
     <div class="help-section-bar">
@@ -54,7 +54,6 @@ const docSchema = {
         <nav aria-label="Rehber bölümleri" class="help-section-panel">
           <ul>
             <li><a href="#quick-start-heading">{quickStartTitle}</a></li>
-            {article.slug === 'anki-ile-kullanma' && <li><a href="#anki-steps-heading">Adım adım, ekran görüntüleriyle</a></li>}
             {groups.map((group, index) => <li><a href={`#rehber-bolum-${index + 1}`}>{group.title}</a></li>)}
             <li><a href="#related-heading">İlgili rehberler</a></li>
           </ul>
@@ -67,8 +66,6 @@ const docSchema = {
       <ol data-help-steps>{intro.steps.map((step) => <li>{step}</li>)}</ol>
       {intro.note && <p class="help-note">{intro.note}</p>}
     </section>
-
-    {article.slug === 'anki-ile-kullanma' && <AnkiImportSteps />}
 
     {article.slug === 'calisma-ekrani' && (
       <details class="help-screenshot">

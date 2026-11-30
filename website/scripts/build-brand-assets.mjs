@@ -51,6 +51,7 @@ const covers = {
   yardim: ['Yardım Merkezi'],
   sss: ['Sıkça sorulan sorular'],
   ozellikler: ['TusAnkiM neler yapar?'],
+  'hizli-baslangic': ['Hızlı başlangıç:', 'Anki destelerini 7 adımda getir'],
   fiyatlar: ['Şimdi ücretsiz.', 'Sonrası için üç seçenek'],
   hakkimizda: ['Neden TusAnkiM’i kurduk?'],
   destek: ['Nasıl yardımcı olabiliriz?'],
