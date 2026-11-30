@@ -4,13 +4,12 @@ import { num } from '../../lib/format';
 
 const t = catalog.totals;
 const ankiFsrs = 'https://docs.ankiweb.net/deck-options.html#fsrs';
-const benchmark = 'https://github.com/open-spaced-repetition/srs-benchmark';
 const external = (href: string, label: string) =>
   `<a href="${href}" target="_blank" rel="noopener noreferrer" class="why-inline">${label}<span class="sr-only"> (yeni sekmede açılır)</span></a>`;
 
 // Every claim here has a source in the repository or a linked public page:
 // card totals from catalog.json; the update rhythm from offer.json; the FSRS sentence from the
-// Anki manual's FSRS section; the 9,999 collections from the srs-benchmark README (29 Nov 2026).
+// Anki manual's FSRS section.
 const reasons = [
   {
     title: 'Hazır kartlar, her dönem güncel',
@@ -20,7 +19,7 @@ const reasons = [
   },
   {
     title: 'FSRS ile aralıklı tekrarın gücü',
-    html: `FSRS, kartı tam unutmadan önce önüne getirir. ${external(ankiFsrs, 'Anki kılavuzuna göre')} eski SM-2 algoritmasına kıyasla aynı sürede daha fazla bilgiyi hatırlamana yardım edebilir. Algoritma ${external(benchmark, '9.999 Anki koleksiyonunun')} tekrar geçmişiyle açıkça sınanıyor.`,
+    html: `FSRS, kartı tam unutmadan önce önüne getirir. ${external(ankiFsrs, 'Anki kılavuzuna göre')} eski SM-2 algoritmasına kıyasla aynı sürede daha fazla bilgiyi hatırlamana yardım edebilir.`,
     href: '/ozellikler/#fsrs',
     link: 'FSRS-6 nasıl çalışır',
   },

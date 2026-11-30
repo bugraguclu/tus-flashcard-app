@@ -234,7 +234,7 @@ const indexHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 // Home keeps the working demo and separates pre-exam/current reference evidence.
 // The performance section shows topic coverage (Konu Kapsamı) only, never as solution support.
 check(indexHtml.includes('1.195') && indexHtml.includes('1.108') && indexHtml.includes('%92,7'), 'index.html: missing topic-coverage totals');
-check(indexHtml.includes('konu kapsamıdır') && indexHtml.includes('ön değerlendirme'), 'index.html: topic coverage must be labelled and marked preliminary');
+check(indexHtml.includes('Yapay zekâ desteğiyle son 6 TUS sınavı baz alınarak hesaplanmıştır.'), 'index.html: topic coverage must say how it was calculated');
 check(indexHtml.includes('data-live-demo') && indexHtml.includes('data-demo-scope') && !indexHtml.includes('data-demo-payload'), 'index.html: missing the interactive deck/card demo, or its card JSON was embedded in the page');
 check(indexHtml.includes('href="/calisma-plani/"') && indexHtml.includes('href="/tus-calisma-rehberi/"') && indexHtml.includes('href="/puan-hesapla/"'), 'index.html: missing links to the study planner, TUS study guide and score calculator');
 check(indexHtml.includes('data-demo-notice') && indexHtml.includes('Bu demodaki ilerlemen kaydedilmez'), 'index.html: missing the one-time demo progress notice');
@@ -334,7 +334,7 @@ check(puanHtml.includes('Klinik puanı: %40 Temel + %60 Klinik; Temel puanı: %6
 
 const referenceSummary = JSON.parse(fs.readFileSync(path.join(WEBSITE_ROOT, 'src/data/generated/references-summary.json'), 'utf8'));
 if (catalogData.catalogShaShort !== referenceSummary.katalogShaShort) {
-  for (const [name, html] of [['home', indexHtml], ['guide', guideHtml]]) {
+  for (const [name, html] of [['guide', guideHtml]]) {
     check(html.includes('Dağıtılan paketin içerik özeti bu analizden farklıdır.'), `${name}: missing reference/catalog version boundary`);
   }
 }

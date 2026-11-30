@@ -1,5 +1,4 @@
 ---
-import catalog from '../../data/generated/catalog.json';
 import ref from '../../data/generated/references-summary.json';
 import { num } from '../../lib/format';
 
@@ -9,7 +8,6 @@ import { num } from '../../lib/format';
 const o = ref.overall;
 const value = o.konuKapsamiOran;
 const shown = `%${value.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`;
-const differs = catalog.catalogShaShort !== ref.katalogShaShort;
 ---
 <section id="cikmis-soru-performansi" class="scroll-mt-24 py-14 sm:py-20 bg-surfaceSoft border-b border-line" aria-labelledby="evidence-heading">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
@@ -22,8 +20,8 @@ const differs = catalog.catalogShaShort !== ref.katalogShaShort;
       TUS çıkmış sorularında çıkan konuların ortalama {shown}’sini karşılıyoruz
     </p>
     <p class="mt-4 text-xs text-inkMuted leading-relaxed max-w-3xl">
-      Son 6 TUS (2024/1–2026/2): {num(o.soru)} sorunun {num(o.konuKapsami)} tanesinin konusu kartlarda geçiyor. Bu, konu kapsamıdır; kartın soruyu doğrudan çözdürdüğü anlamına gelmez.
-      Sınıflandırma yapay zekâ destekli bir ön değerlendirme; bağımsız hekim editör onayı tamamlanmadı.{differs && ' Dağıtılan paketin içerik özeti bu analizden farklıdır.'}
+      Yapay zekâ desteğiyle son 6 TUS sınavı baz alınarak hesaplanmıştır.
+      Son 6 TUS (2024/1–2026/2): {num(o.soru)} sorunun {num(o.konuKapsami)} tanesinin konusu kartlarda geçiyor.
     </p>
   </div>
 </section>
@@ -40,17 +38,16 @@ const differs = catalog.catalogShaShort !== ref.katalogShaShort;
 </style>
 
 <script>
-  // Counts up once when the figure first comes into view. The final value is in the HTML, so
-  // no-JS readers, crawlers and Reduce Motion see it at once; screen readers read the sr-only copy.
+  // Counts up from zero on every page load, as soon as the figure is in view. The final value is in
+  // the HTML, so no-JS readers, crawlers and Reduce Motion see it at once; screen readers read the
+  // sr-only copy.
   const figure = document.querySelector<HTMLElement>('[data-count-to]');
   const text = figure?.querySelector<HTMLElement>('[data-count-text]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (figure && text && !reduce && 'IntersectionObserver' in window) {
     const target = Number(figure.dataset.countTo);
     const format = (n: number) => `%${n.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`;
-    const rect = figure.getBoundingClientRect();
-    const alreadyVisible = rect.top < window.innerHeight && rect.bottom > 0;
-    if (Number.isFinite(target) && !alreadyVisible) {
+    if (Number.isFinite(target)) {
       text.textContent = format(0);
       const observer = new IntersectionObserver((entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
