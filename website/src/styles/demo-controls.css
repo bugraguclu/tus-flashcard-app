@@ -66,7 +66,7 @@
 .demo-dialog[data-demo-view=picker] .demo-tool-muted { padding-inline:1rem; }
 .demo-dialog[data-demo-view=picker] form .demo-tool-muted { padding-inline:0; }
 .home-demo .demo .demo-toolbar { flex-shrink:0; margin:0; padding:.5rem; border:0; border-bottom:1px solid #dde1e4; border-radius:0; }
-.home-demo .demo .demo-card-scroll { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:1rem; background:#f3f5f6; }
+.home-demo .demo .demo-card-scroll { flex:1; min-height:0; overflow-y:auto; padding:1rem; background:#f3f5f6; }
 .home-demo .demo .demo-paper { padding:1.25rem; border-radius:20px; }
 .home-demo .demo .demo-question { min-height:8rem; padding-block:1.25rem; }
 .home-demo .demo .demo-answer { min-height:0; padding:.75rem 1rem .25rem; flex-shrink:0; background:#fff; }
@@ -86,7 +86,7 @@
 .demo-sidebar-brand { display:flex; flex-direction:column; align-items:flex-start; padding:16px; border-bottom:1px solid #dde1e4; text-align:left; }
 .demo-sidebar-brand strong { color:#a3430a; font-size:1.125rem; font-weight:650; }
 .demo-sidebar-brand span, .demo-sidebar-subtitle { color:#596166; font-size:.875rem; }
-.demo-sidebar-tree { flex:1; min-height:70px; overflow-y:auto; overscroll-behavior:contain; padding:8px 0; }
+.demo-sidebar-tree { flex:1; min-height:70px; overflow-y:auto; padding:8px 0; }
 .demo-sidebar-row { display:flex; align-items:center; min-height:44px; margin:1px 8px; margin-left:calc(8px + min(var(--deck-depth, 0), 4) * 10px); border-radius:8px; color:#596166; }
 .demo-sidebar-root { background:#f8f9fa; border:1px solid #e9ecee; }
 .demo-sidebar-row.is-active { background:#f9e8dc; color:#a3430a; }
