@@ -26,8 +26,9 @@
         "value": " vertebra düzeyi (bireysel değişkenlik vardır)"
       }
     ],
-    "extra": "",
-    "osymUrl": "https://www.osym.gov.tr/",
+    "extra": "Erişkin MR çalışmalarında sonlanma seviyesi değişkendir; S2 tipik düzeydir.",
+    "editorialCorrection": true,
+    "osymUrl": "https://www.osym.gov.tr/SinavGrubu/Index/6",
     "intervals": {
       "again": "10 dk",
       "hard": "1 gün",
@@ -50,7 +51,7 @@
     "parts": [
       {
         "type": "text",
-        "value": "Deri bazal membranına karşı IgG antikor "
+        "value": "Deri bazal membranına (hemidesmozomlara) karşı lineer IgG antikor "
       },
       {
         "type": "cloze",
@@ -63,7 +64,7 @@
       }
     ],
     "extra": "",
-    "osymUrl": "https://www.osym.gov.tr/",
+    "osymUrl": "https://www.osym.gov.tr/SinavGrubu/Index/6",
     "intervals": {
       "again": "10 dk",
       "hard": "1 gün",
@@ -103,8 +104,9 @@
         "answer": "Beta-aminoizobütirat"
       }
     ],
-    "extra": "",
-    "osymUrl": "https://www.osym.gov.tr/",
+    "extra": "Çok basamaklı yıkım yolunun ürün özeti; tek bir enzim reaksiyonu değildir. Sitozinli nükleotitler sitidin/üridin yolu üzerinden urasil yıkımına katılır.",
+    "editorialCorrection": true,
+    "osymUrl": "https://www.osym.gov.tr/SinavGrubu/Index/6",
     "intervals": {
       "again": "10 dk",
       "hard": "1 gün",
@@ -153,8 +155,9 @@
         "answer": "CAMP pozitifliği"
       }
     ],
-    "extra": "",
-    "osymUrl": "https://www.osym.gov.tr/",
+    "extra": "Tipik laboratuvar özellikleridir; suş ve test koşullarına göre değişebilir. Bu özelliklerden biri tek başına kesin tür tanısı sağlamaz.",
+    "editorialCorrection": true,
+    "osymUrl": "https://www.osym.gov.tr/SinavGrubu/Index/6",
     "intervals": {
       "again": "10 dk",
       "hard": "1 gün",
@@ -203,8 +206,9 @@
         "answer": "teratom"
       }
     ],
-    "extra": "",
-    "osymUrl": "https://www.osym.gov.tr/",
+    "extra": "Üç örnek, grubun tamamı değildir. WHO sınıflamasında prepubertal tip testiküler nöroendokrin tümör ve mikst teratom/yolk sac tümörü de bu gruptadır.",
+    "editorialCorrection": true,
+    "osymUrl": "https://www.osym.gov.tr/SinavGrubu/Index/6",
     "intervals": {
       "again": "10 dk",
       "hard": "1 gün",
@@ -235,8 +239,9 @@
         "answer": "aztreonam, polimiksin, aminoglikozidler"
       }
     ],
-    "extra": "",
-    "osymUrl": "https://www.osym.gov.tr/",
+    "extra": "Liste bütün seçenekleri kapsamaz; etki mikroorganizma ve duyarlılığa bağlıdır. Aminoglikozidlerin spektrumu Gram negatiflerle sınırlı değildir; örneğin gentamisin bazı stafilokoklara da etkilidir. Polimiksin B için Proteus grubu gibi dirençli etkenler vardır.",
+    "editorialCorrection": true,
+    "osymUrl": "https://www.osym.gov.tr/SinavGrubu/Index/6",
     "intervals": {
       "again": "10 dk",
       "hard": "1 gün",
@@ -271,8 +276,9 @@
         "value": " riski artar"
       }
     ],
-    "extra": "",
-    "osymUrl": "https://www.osym.gov.tr/",
+    "extra": "Silika maruziyeti ve silikozis tüberküloz riskini artırır. OSHA, özellikle akut ve hızlanmış silikoziste fungal süperenfeksiyon riskini de belirtir; bütün mantar enfeksiyonları için tek bir sıklık artışı oranı verilmez.",
+    "editorialCorrection": true,
+    "osymUrl": "https://www.osym.gov.tr/SinavGrubu/Index/6",
     "intervals": {
       "again": "10 dk",
       "hard": "1 gün",
@@ -330,8 +336,9 @@
         "answer": "azalmış"
       }
     ],
-    "extra": "",
-    "osymUrl": "https://www.osym.gov.tr/",
+    "extra": "Bu bulgular tek başına kesin tanı koydurmaz. İmmünoglobulinler, B hücreleri ve uygun moleküler inceleme birlikte değerlendirilir; BTK varyantı tanıyı destekler. Mutlak LAP/splenomegali yokluğu tanı koşulu değildir.",
+    "editorialCorrection": true,
+    "osymUrl": "https://www.osym.gov.tr/SinavGrubu/Index/6",
     "intervals": {
       "again": "10 dk",
       "hard": "1 gün",
@@ -362,8 +369,9 @@
         "answer": "Eozinofilik özofajit"
       }
     ],
-    "extra": "",
-    "osymUrl": "https://www.osym.gov.tr/",
+    "extra": "Halkalanma tek başına tanı koydurmaz. Tanı; özofagus işlev bozukluğu belirtileri, biyopside en az 15 eozinofil/büyük büyütme alanı ve diğer nedenlerin değerlendirilmesine dayanır. PPI tedavisine yanıtsızlık tanı şartı değildir.",
+    "editorialCorrection": true,
+    "osymUrl": "https://www.osym.gov.tr/SinavGrubu/Index/6",
     "intervals": {
       "again": "10 dk",
       "hard": "1 gün",
@@ -398,8 +406,9 @@
         "value": " mIU/mL iken transvajinal USG'de intrauterin kese görülmüyorsa → ektopik gebelik düşünülür"
       }
     ],
-    "extra": "",
-    "osymUrl": "https://www.osym.gov.tr/",
+    "extra": "Connolly ve ark. (2013) çalışmasında 3510 mIU/mL, canlı intrauterin gebelikte kesenin transvajinal USG'de görülmesi için %99 olasılık eşiğidir; %100 kesinlik sınırı değildir. Bu düzeyin üzerinde kese görülmemesi tek başına gebeliğin canlılığını veya yerini kesinleştirmez; klinik değerlendirme, seri β-hCG ve tekrar USG gerekir. Eşik çalışmaya ve uygulama koşullarına göre değişebilir. İzlem klinik duruma göre planlanır; kötüleşen belirtiler acil değerlendirme gerektirir.",
+    "editorialCorrection": true,
+    "osymUrl": "https://www.osym.gov.tr/SinavGrubu/Index/6",
     "intervals": {
       "again": "10 dk",
       "hard": "1 gün",
@@ -452,8 +461,9 @@
         "value": " akciğer enfeksiyonlarına yol açabilir"
       }
     ],
-    "extra": "",
-    "osymUrl": "https://www.osym.gov.tr/",
+    "extra": "Besleyici damar aorta dışında başka sistemik arterlerden de çıkabilir. Tekrarlayan enfeksiyon özellikle intralobar tipte görülür; olgular belirtisiz de olabilir. Klinik bulgular tek başına tanı koydurmaz.",
+    "editorialCorrection": true,
+    "osymUrl": "https://www.osym.gov.tr/SinavGrubu/Index/6",
     "intervals": {
       "again": "10 dk",
       "hard": "1 gün",
