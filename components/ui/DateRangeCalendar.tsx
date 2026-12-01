@@ -104,6 +104,10 @@ export function DateRangeCalendar({ range, todayDayNumber, onApply, initialEndpo
     // Always six weeks tall: a month of four or five weeks would otherwise shrink the sheet and
     // move Apply as the learner pages through the months.
     const gridHeight = MAX_WEEKS * HIT_TARGET + WEEKDAY_HEIGHT;
+    // A month of four or five weeks spreads its rows over the same height (each day stays one
+    // touch target tall), so no empty band is left under its last week.
+    const rowGap = (MAX_WEEKS * HIT_TARGET) / Math.max(1, cells.length / 7) - HIT_TARGET;
+    const rowStyle = { marginVertical: rowGap / 2 };
 
     return (
         <View style={styles.root}>
@@ -160,13 +164,13 @@ export function DateRangeCalendar({ range, todayDayNumber, onApply, initialEndpo
                         </View>
                         <View style={styles.grid} accessibilityRole="none">
                             {cells.map((cell, index) => {
-                                if (!cell.inRange) return <View key={cell.dayNumber} style={styles.day} />;
+                                if (!cell.inRange) return <View key={cell.dayNumber} style={[styles.day, rowStyle]} />;
                                 const selected = cell.dayNumber >= start && end !== null && cell.dayNumber <= end;
                                 const edge = cell.dayNumber === start || cell.dayNumber === end;
                                 const today = cell.dayNumber === todayDayNumber;
                                 return (
                                     <TouchableOpacity key={cell.dayNumber}
-                                        style={[styles.day, selected && { backgroundColor: colors.accentLight },
+                                        style={[styles.day, rowStyle, selected && { backgroundColor: colors.accentLight },
                                             selected && index % 7 === 0 && styles.rangeLeft,
                                             selected && index % 7 === 6 && styles.rangeRight,
                                             edge && { backgroundColor: colors.accent, borderRadius: Radius.control }]}

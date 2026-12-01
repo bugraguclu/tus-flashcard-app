@@ -121,6 +121,15 @@ describe('DateRangeCalendar', () => {
         }
     });
 
+    it('spreads a shorter month\'s weeks over the six-week height, each day still a touch target', () => {
+        render();
+        const days = () => renderer!.root.findAll((node) => node.type as unknown === 'TouchableOpacity' && /2026|2027/.test(String(node.props.accessibilityLabel ?? '')));
+        // October 2026 spans five weeks: 264 points over five rows leaves 8.8 points between them.
+        const style = flat(days()[0]!.props.style);
+        expect(style.height).toBe(44);
+        expect((style.marginVertical as number) * 2 + 44).toBeCloseTo((6 * 44) / 5);
+    });
+
     it('navigates month and year grids without committing or changing the starting footprint', () => {
         render();
         const height = footprint();
