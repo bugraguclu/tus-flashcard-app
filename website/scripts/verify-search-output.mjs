@@ -117,9 +117,13 @@ export function verifySearchOutput({ dist, htmlFiles, check }) {
     check(faq?.mainEntity?.[index]?.name === item.q && faq.mainEntity[index]?.acceptedAnswer?.text === answer,
       `sss: FAQ schema changed question or answer ${index}`);
   }
-  check(faqs.items[7]?.a.includes('kimliği ve türü aynı kalmışsa') && faqs.items[7]?.a.includes('Tam paket güncellemesinde'), 'sss: catalogue update identity/type qualification lost');
-  check(faqs.items[8]?.a.includes('FSRS-6’yı açtığında'), 'sss: FSRS activation qualification lost');
-  check(faqs.items[13]?.a.includes('uyumlu bir tarayıcıyla') && faqs.items[13]?.a.includes('Android sürümü sunmuyoruz'), 'sss: preview compatibility or Android release scope lost');
+  // Find the answers by their question, so reordering the FAQ cannot point a check at another answer.
+  const faqAnswer = (question) => faqs.items.find((item) => item.q.includes(question))?.a ?? '';
+  const updates = faqAnswer('Kartlar güncelleniyor mu');
+  check(updates.includes('kimliği ve türü aynı kalmışsa') && updates.includes('Tam paket güncellemesinde'), 'sss: catalogue update identity/type qualification lost');
+  check(faqAnswer('günlük çalışmamı nasıl planlar').includes('FSRS-6’yı açtığında'), 'sss: FSRS activation qualification lost');
+  const devices = faqAnswer('Hangi cihazlarda çalışır');
+  check(devices.includes('uyumlu bir tarayıcıyla') && devices.includes('Android sürümü sunmuyoruz'), 'sss: preview compatibility or Android release scope lost');
   check(!byType(schemas(home, 'home'), 'FAQPage'), 'home: full FAQ schema must remain on /sss/');
   const helpHtml = read('yardim/index.html');
   const helpMarkup = markup(helpHtml);

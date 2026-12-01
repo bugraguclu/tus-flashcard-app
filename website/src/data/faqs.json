@@ -33,7 +33,7 @@
     {
       "cat": "genel",
       "q": "TusAnkim ile TUS’a hazırlanırken ne yapabilirim?",
-      "a": "9.575 hazır kartla tekrar yapar, kendi kartlarını yazar ve ne kadar çalıştığını takip edersin. Hangi kartı hangi gün tekrar edeceğini FSRS-6 cevaplarına bakarak hesaplar. Kronometre ve Çalışma Takvimi de o gün ne kadar çalıştığını gösterir. TusAnkim bağımsız bir uygulamadır; Anki veya Ankitects ile resmî bağlantısı yoktur."
+      "a": "9.575 hazır kartla tekrar yapar, kendi kartlarını yazar ve ne kadar çalıştığını takip edersin. FSRS-6’yı açarsan hangi kartı hangi gün tekrar edeceğini cevaplarına bakarak hesaplar. Kronometre ve Çalışma Takvimi de o gün ne kadar çalıştığını gösterir. TusAnkim bağımsız bir uygulamadır; Anki veya Ankitects ile resmî bağlantısı yoktur."
     },
     {
       "cat": "genel",
@@ -63,12 +63,12 @@
     {
       "cat": "referanslar",
       "q": "Kartlar güncelleniyor mu? Kendi notlarıma ne olur?",
-      "a": "Evet, koleksiyonun yeni sürümleri uygulamaya geliyor. Paket güncellenince tekrar geçmişin ve çalışma durumun yerinde kalır. Metnini kendin değiştirdiğin notlara dokunmuyoruz; bu yüzden o notlar yeni sürümdeki düzeltmeyi almaz. Hazır paket kartlarında yaptığın kişisel metin değişiklikleri yedeklere ve dışa aktarılan dosyalara girmez. Ayrıntısı [TUS Kartları rehberinde](/yardim/tus-kartlari/)."
+      "a": "Evet, koleksiyonun yeni sürümleri uygulamaya geliyor. Yeni paket kurulurken aynı karta denk gelen kartların çalışma durumu yerinde kalır. Tam paket güncellemesinde notun kimliği ve türü aynı kalmışsa, metnini kendin değiştirdiğin notlara dokunmuyoruz; bu yüzden o notlar yeni sürümdeki düzeltmeyi almaz. Hazır paket kartlarında yaptığın kişisel metin değişiklikleri yedeklere ve dışa aktarılan dosyalara girmez. Ayrıntısı [TUS Kartları rehberinde](/yardim/tus-kartlari/)."
     },
     {
       "cat": "fsrs",
       "q": "Aralıklı tekrar günlük çalışmamı nasıl planlar?",
-      "a": "Her gün uygulamayı açtığında o gün zamanı gelen kartlar seni bekler. FSRS-6 bu günleri verdiğin cevaplara göre belirler: kolay hatırladığın kart uzun süre gelmez, zorlandığın kart yakında tekrar gelir. Yeni kartları kendi hızında eklersin. Hedef hatırlama oranı ve öğrenme adımları [FSRS rehberinde](/yardim/fsrs/) anlatılıyor."
+      "a": "Her gün uygulamayı açtığında o gün zamanı gelen kartlar seni bekler. Deste seçeneklerinden FSRS-6’yı açtığında bu günleri verdiğin cevaplara göre belirler: kolay hatırladığın kart uzun süre gelmez, zorlandığın kart yakında tekrar gelir. Yeni kartları kendi hızında eklersin. Hedef hatırlama oranı ve öğrenme adımları [FSRS rehberinde](/yardim/fsrs/) anlatılıyor."
     },
     {
       "cat": "fsrs",
@@ -93,7 +93,7 @@
     {
       "cat": "platform",
       "q": "Hangi cihazlarda çalışır?",
-      "a": "TusAnkim’i iPhone için geliştiriyoruz. Bugün Mac, Windows, iPad ve Android’de tarayıcıdan kullanabilirsin. Android uygulaması ve cihazlar arası otomatik eşitleme şu anda yok; her cihazdaki veri ayrı durur. Cihaz değiştirmeden önce [nelerin taşınıp nelerin taşınmadığına](/yardim/tus-kartlari/#new-device) bak."
+      "a": "TusAnkim’i iPhone için geliştiriyoruz. Bugün Mac, Windows, iPad ve Android’de uyumlu bir tarayıcıyla kullanabilirsin. Android sürümü sunmuyoruz; cihazlar arası otomatik eşitleme de şu anda yok, her cihazdaki veri ayrı durur. Cihaz değiştirmeden önce [nelerin taşınıp nelerin taşınmadığına](/yardim/tus-kartlari/#new-device) bak."
     },
     {
       "cat": "platform",
