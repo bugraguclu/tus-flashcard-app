@@ -51,7 +51,7 @@ const nextExam = exams.find((exam) => exam.days >= 0);
   <div class="header-query">
   <div class="site-container header-inner">
     <a href="/" class="brand" aria-label="TusAnkim — Ana sayfa">
-      <img src="/images/logo-yatay.svg" alt="TUS ANKİM" width="122" height="40" />
+      <img src="/images/logo-yatay.svg" alt="TUS ANKİM" width="122" height="40" draggable="false" />
     </a>
     <nav aria-label="Ana menü" class="desktop-nav">
       <ul role="list" class="nav-list">
@@ -156,12 +156,27 @@ const nextExam = exams.find((exam) => exam.days >= 0);
     :global(html[data-hero-header]) .site-header:not([data-solid]) .header-actions .button-primary:hover { background: #e9f4f2; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    :global(html[data-hero-header]) .site-header { transition: background-color 200ms ease-out, border-color 200ms ease-out; }
+    :global(html[data-hero-header]) .site-header { transition: background-color 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out; }
   }
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: clamp(.75rem, 2vw, 2rem); height: var(--site-nav-height); }
   .brand { display: inline-flex; align-items: center; gap: .625rem; min-height: 2.75rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -.035em; }
   /* Yatay logo: 40 px yükseklik; dar ekranda 32 px. Altına inmez (ANKİM ~7 px'in altında okunmaz) */
   .brand img { width: 122px; height: auto; }
+  /* The logo is the way home: it answers the pointer like any other control. */
+  .brand { border-radius: .5rem; -webkit-touch-callout: none; }
+  .brand:focus-visible { outline: 2px solid #0e7469; outline-offset: 4px; }
+  @media (hover: hover) and (pointer: fine) {
+    .brand img { transition: opacity var(--motion-press) ease; }
+    .brand:hover img { opacity: .82; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .brand { transition: scale var(--motion-press) var(--motion-ease-out); }
+    .brand:active { scale: var(--motion-press-scale); opacity: 1; }
+  }
+  /* Once the page moves, a soft shadow separates the sticky header from the text under it. */
+  .site-header { transition: box-shadow 200ms ease-out; }
+  .site-header[data-scrolled] { box-shadow: 0 1px 0 #e9ecee, 0 .5rem 1.5rem -1rem #16332e40; }
+  :global(html[data-hero-header]) .site-header:not([data-solid]) { box-shadow: none; }
   .desktop-nav { margin-left: auto; }
   .nav-list { display: flex; align-items: center; gap: clamp(.25rem, 1vw, .75rem); }
   .nav-group { position: relative; }
@@ -333,10 +348,16 @@ const nextExam = exams.find((exam) => exam.days >= 0);
     if (!(event.target as Element).closest('[data-nav-group]')) closeAll();
   });
 
-  // Over a photo hero the header starts see-through; it turns solid once the page has moved.
-  if ('heroHeader' in document.documentElement.dataset) {
+  // Once the page has moved, the header lifts off the text (data-scrolled); over a photo hero
+  // it also turns from see-through to solid (data-solid).
+  {
     const header = document.querySelector<HTMLElement>('.site-header')!;
-    const sync = () => header.toggleAttribute('data-solid', scrollY > 8);
+    const hero = 'heroHeader' in document.documentElement.dataset;
+    const sync = () => {
+      const moved = scrollY > 8;
+      header.toggleAttribute('data-scrolled', moved);
+      if (hero) header.toggleAttribute('data-solid', moved);
+    };
     addEventListener('scroll', sync, { passive: true });
     sync();
   }

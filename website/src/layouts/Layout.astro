@@ -120,6 +120,8 @@ const jsonLd = (o: unknown) =>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
     <style is:inline set:html={motionVariables} />
     {/* Set by script, so a browser without scripts keeps the ordinary solid header. */}
     {heroHeader && <script is:inline>document.documentElement.dataset.heroHeader=''</script>}
@@ -137,6 +139,20 @@ const jsonLd = (o: unknown) =>
     <link rel="icon" href="/favicon.png" sizes="48x48" type="image/png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {/* Chrome loads a page the reader is about to open while the pointer rests on its link,
+        so the next page appears at once. The app (/uygulama) and file downloads are left out. */}
+    <script type="speculationrules" is:inline set:html={JSON.stringify({
+      prerender: [{
+        where: { and: [
+          { href_matches: '/*' },
+          { not: { href_matches: '/uygulama*' } },
+          { not: { href_matches: '/*.(json|xml|txt|png|jpg|webp|pdf)' } },
+          { not: { selector_matches: '[target=_blank], [download], [rel~=nofollow]' } },
+        ] },
+        eagerness: 'moderate',
+      }],
+    })} />
 
     {preloadImage && (
       <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
@@ -175,5 +191,13 @@ const jsonLd = (o: unknown) =>
       <slot />
     </main>
     <Footer />
+    <script>
+      // Printing a guide or an FAQ prints every answer, not only the ones that were open.
+      const reopen: HTMLDetailsElement[] = [];
+      addEventListener('beforeprint', () => {
+        document.querySelectorAll<HTMLDetailsElement>('main details:not([open])').forEach((d) => { d.open = true; reopen.push(d); });
+      });
+      addEventListener('afterprint', () => { reopen.splice(0).forEach((d) => { d.open = false; }); });
+    </script>
   </body>
 </html>

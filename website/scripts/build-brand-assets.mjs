@@ -27,6 +27,11 @@ await fs.writeFile(path.join(publicDir, 'favicon.png'), await png(favicon, 48));
 // iOS ana ekranı köşeleri kendisi yuvarlar: kare, zemini dolu App Store ikonu
 await sharp(appIcon).resize(180, 180).png({ palette: true, colours: 256 })
   .toFile(path.join(publicDir, 'apple-touch-icon.png'));
+// site.webmanifest: Android'in ana ekran ve sekme ikonları
+for (const size of [192, 512]) {
+  await sharp(appIcon).resize(size, size).png({ palette: true, colours: 256 })
+    .toFile(path.join(publicDir, `icons/icon-${size}.png`));
+}
 
 const icons = await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await png(favicon, size) })));
 const ico = Buffer.alloc(6 + icons.length * 16);

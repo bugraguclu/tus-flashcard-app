@@ -110,7 +110,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
           </h2>
           <p class="text-sm text-inkMuted mt-2 leading-relaxed">
             11 kartın hepsini biz hazırladık; telifli ÖSYM soru metni veya şıkkı içermez.
-            Önce boşluğu aklından yanıtla, sonra “Cevabı Göster” ile kontrol et.
+            Önce boşluğu aklından yanıtla, sonra “Cevabı göster” ile kontrol et.
           </p>
         </div>
         <div class="flex flex-wrap gap-2" role="group" aria-label="Temel veya Klinik kartları filtrele">
@@ -196,7 +196,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
                   aria-label={`${idx + 1}. ${card.ders} spot kartı cevabını göster`}
                   class="min-h-[2.75rem] px-4 rounded-lg bg-teal text-white text-xs font-semibold hover:bg-tealDark transition cursor-pointer"
                 >
-                  Cevabı Göster
+                  Cevabı göster
                 </button>
               </div>
             </article>
@@ -302,7 +302,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
         const nextOpen = !isOpen;
         const spotLabel = toggleBtn.dataset.spotLabel || '';
         toggleBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-        toggleBtn.textContent = nextOpen ? 'Cevabı Gizle' : 'Cevabı Göster';
+        toggleBtn.textContent = nextOpen ? 'Cevabı gizle' : 'Cevabı göster';
         if (spotLabel) {
           toggleBtn.setAttribute(
             'aria-label',

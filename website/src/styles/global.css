@@ -309,3 +309,44 @@ input:is([type="date"], [type="time"], [type="datetime-local"]):focus-within {
   [data-dragging], [data-dragging] * { cursor: grabbing; }
 }
 [data-dragging] { user-select: none; -webkit-user-select: none; }
+
+/* ── Product feel: chrome behaves like an app, content stays copyable ─────────
+   Selecting text is for what a reader wants to keep (guides, numbers, e-mail). Logos, menus,
+   buttons and toggles are controls: a double-click or a long press must not paint them blue,
+   and dragging one must not lift a ghost image off the page. */
+::selection { background: #c9e8e2; color: #0b2e2a; }
+:where(button, .button-primary, .button-secondary, summary, [role="tab"], label:has(> input[type="radio"], > input[type="checkbox"]), .brand, .footer-brand, .nav-trigger, .nav-panel a, .drawer-link, .drawer-group summary) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+img, svg { -webkit-user-drag: none; }
+:where(.brand, .footer-brand) img { pointer-events: none; }
+
+/* A link answers a press the way a button does: it dims at once and comes back when the
+   finger lifts. Buttons keep their own fill and scale (motion.css). */
+:where(a:not(.button-primary, .button-secondary)) { transition: opacity var(--motion-press) ease, color var(--motion-press) ease; }
+:where(a:not(.button-primary, .button-secondary)):active { opacity: .64; transition-duration: 0s; }
+
+/* Pages hand over with a short cross-fade instead of a white flash; the header stays put. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; animation-timing-function: ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
+/* ── Print: a guide comes out as a clean handout ──────────────────────────── */
+@media print {
+  @page { margin: 16mm 14mm; }
+  html { scroll-padding-top: 0; }
+  body { background: #fff; color: #000; font-size: 11pt; line-height: 1.5; }
+  .site-header, .site-footer, .skip-link, dialog, .guide-toc-bar, [data-print="hide"],
+  .button-primary, .button-secondary, #site-search { display: none !important; }
+  main { padding: 0 !important; }
+  section { padding-block: 10pt !important; border: 0 !important; background: #fff !important; }
+  h1, h2, h3 { break-after: avoid; color: #000 !important; }
+  table, figure, li, details, dl > div { break-inside: avoid; }
+  .faq summary::before { display: none; }
+  main a[href^="http"]:not(:has(img))::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; overflow-wrap: anywhere; }
+  * { box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; }
+}
