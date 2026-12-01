@@ -186,6 +186,9 @@ const slides: Slide[] = [
     mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
   }
   .hero-slide-inner { inline-size: 100%; padding-block: 1.75rem 0.5rem; order: -1; }
+  /* The see-through menu row lies over the slider's top edge: slide up under it, keep the words clear. */
+  :global(html[data-hero-header]) .hero-slider { margin-block-start: calc(-1 * var(--site-nav-height)); }
+  :global(html[data-hero-header]) .hero-slide-inner { padding-block-start: calc(var(--site-nav-height) + 1.25rem); }
   .hero-slide-copy { max-inline-size: 34rem; margin-inline: auto; text-align: center; }
   .hero-slide-actions { justify-content: center; }
   /* A shade along the bottom keeps the white bars readable on the lightest photo. */
@@ -274,6 +277,8 @@ const slides: Slide[] = [
     /* The words start from the photo's own edge (not a centred column), so on a very wide window
        they never drift right into the devices; --copy stops each slide's words before them. */
     .hero-slide-inner { position: relative; z-index: 2; max-inline-size: none; margin-inline: 0; padding-block: 3rem 5rem; padding-inline: 4.5rem; order: 0; }
+    :global(html[data-hero-header]) .hero-slide-inner { padding-block-start: calc(var(--site-nav-height) + 1rem); }
+    :global(html[data-hero-header]) .hero-slide { max-block-size: calc(100svh - var(--site-topbar-height)); }
     .hero-slide-copy { max-inline-size: min(34rem, var(--copy, 38vw)); margin-inline: 0; text-align: start; }
     .hero-slide-actions { justify-content: flex-start; }
     .hero-slide[data-align='end'] .hero-slide-copy { margin-inline-start: auto; }

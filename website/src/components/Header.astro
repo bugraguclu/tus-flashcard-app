@@ -141,6 +141,22 @@ const nextExam = exams.find((exam) => exam.days >= 0);
     .top-bar-links a:hover { color: #fff; }
     .top-bar-note a:hover .top-bar-cta { text-decoration-thickness: 2px; }
   }
+  /* Home: the menu row lies over the photo hero in white until the page scrolls (data-solid). */
+  :global(html[data-hero-header]) .site-header:not([data-solid]) {
+    background: linear-gradient(to bottom, #080c1066, #080c1000); border-bottom-color: transparent;
+  }
+  :global(html[data-hero-header]) .site-header:not([data-solid]) .top-bar { background: #0b5e55; }
+  :global(html[data-hero-header]) .site-header:not([data-solid]) .brand img { filter: brightness(0) invert(1); }
+  :global(html[data-hero-header]) .site-header:not([data-solid]) :is(.nav-trigger, #site-search-open, #mobile-nav-open) { color: #fff; }
+  :global(html[data-hero-header]) .site-header:not([data-solid]) .header-actions .button-primary { background: #fff; color: #24292c; }
+  :global(html[data-hero-header]) .site-header:not([data-solid]) :is(.nav-trigger, .header-actions > *):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    :global(html[data-hero-header]) .site-header:not([data-solid]) .nav-trigger:hover { color: #fff; background: #ffffff24; }
+    :global(html[data-hero-header]) .site-header:not([data-solid]) .header-actions .button-primary:hover { background: #e9f4f2; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-hero-header]) .site-header { transition: background-color 200ms ease-out, border-color 200ms ease-out; }
+  }
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: clamp(.75rem, 2vw, 2rem); height: var(--site-nav-height); }
   .brand { display: inline-flex; align-items: center; gap: .625rem; min-height: 2.75rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -.035em; }
   /* Yatay logo: 40 px yükseklik; dar ekranda 32 px. Altına inmez (ANKİM ~7 px'in altında okunmaz) */
@@ -290,6 +306,14 @@ const nextExam = exams.find((exam) => exam.days >= 0);
   document.addEventListener('click', (event) => {
     if (!(event.target as Element).closest('[data-nav-group]')) closeAll();
   });
+
+  // Over a photo hero the header starts see-through; it turns solid once the page has moved.
+  if ('heroHeader' in document.documentElement.dataset) {
+    const header = document.querySelector<HTMLElement>('.site-header')!;
+    const sync = () => header.toggleAttribute('data-solid', scrollY > 8);
+    addEventListener('scroll', sync, { passive: true });
+    sync();
+  }
 
   const navOpen = document.getElementById('mobile-nav-open') as HTMLButtonElement;
   const navClose = document.getElementById('mobile-nav-close') as HTMLButtonElement;

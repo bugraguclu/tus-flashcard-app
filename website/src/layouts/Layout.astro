@@ -46,6 +46,8 @@ interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   preloadImage?: string;
+  /** The page opens on a dark photo hero: the menu row lies over it, see-through, until the page scrolls. */
+  heroHeader?: boolean;
 }
 
 const {
@@ -58,6 +60,7 @@ const {
   publishedTime,
   modifiedTime,
   preloadImage,
+  heroHeader = false,
 } = Astro.props;
 
 const pageSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
@@ -118,6 +121,8 @@ const jsonLd = (o: unknown) =>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
     <style is:inline set:html={motionVariables} />
+    {/* Set by script, so a browser without scripts keeps the ordinary solid header. */}
+    {heroHeader && <script is:inline>document.documentElement.dataset.heroHeader=''</script>}
     <title>{title}</title>
     <meta name="description" content={description} />
     {!noindex && (
