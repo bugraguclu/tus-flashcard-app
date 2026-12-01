@@ -49,7 +49,7 @@ export default function FsrsEvaluateButton({ presetId, settings, paramsText, ign
         'Insufficient review history: the cards of this preset have no reviews to evaluate on yet.',
     );
     const failedText = l(
-        'Değerlendirme yapılamadı: bu parametreler geçmişiniz için geçerli bir tahmin üretmedi.',
+        'Değerlendirme yapılamadı: bu parametreler geçmişin için geçerli bir tahmin üretmedi.',
         'Could not evaluate: these parameters do not give a valid prediction for your history.',
     );
 
@@ -68,7 +68,7 @@ export default function FsrsEvaluateButton({ presetId, settings, paramsText, ign
         const parameters = parseFsrsParameterText(paramsText);
         if (parameters === null) {
             const text = l(
-                'Önce FSRS parametrelerini düzeltin: 17, 19 veya 21 sayı olmalıdır.',
+                'Önce FSRS parametrelerini düzelt: 17, 19 veya 21 sayı olmalıdır.',
                 'Fix the FSRS parameters first: they must be a list of 17, 19 or 21 numbers.',
             );
             finish(text);
@@ -97,7 +97,7 @@ export default function FsrsEvaluateButton({ presetId, settings, paramsText, ign
             const turkish = fsrsEvaluationFigures(result.evaluation, ',');
             const english = fsrsEvaluationFigures(result.evaluation);
             const text = l(
-                `Log loss: ${turkish.logLoss}, RMSE(bins): %${turkish.rmsePercent}. ${result.reviews} tekrar üzerinde; küçük değerler parametrelerin tekrar geçmişinize daha iyi uyduğunu gösterir.`,
+                `Log loss: ${turkish.logLoss}, RMSE(bins): %${turkish.rmsePercent}. ${result.reviews} tekrar üzerinde; küçük değerler parametrelerin tekrar geçmişine daha iyi uyduğunu gösterir.`,
                 `Log loss: ${english.logLoss}, RMSE(bins): ${english.rmsePercent}%. Over ${result.reviews} reviews; smaller numbers indicate a better fit to your review history.`,
             );
             finish(text);
@@ -126,7 +126,7 @@ export default function FsrsEvaluateButton({ presetId, settings, paramsText, ign
                     ? l(`Değerlendiriliyor, yüzde ${percent}`, `Evaluating, ${percent} percent`)
                     : l('Parametreleri değerlendir', 'Evaluate parameters')}
                 accessibilityHint={running
-                    ? l('Durdurmak için dokunun', 'Tap to stop')
+                    ? l('Durdurmak için dokun', 'Tap to stop')
                     : l('Log loss ve RMSE(bins) değerlerini hesaplar; hiçbir şeyi değiştirmez', 'Computes log loss and RMSE(bins); changes nothing')}
             />
             {shown ? (

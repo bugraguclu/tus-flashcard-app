@@ -330,8 +330,8 @@ export default function DecksScreen() {
         busy: snapshotLoading,
         enabled: !draggingDeck,
         labels: {
-            refreshing: l('Desteleriniz yenileniyor…', 'Refreshing your decks…'),
-            done: l('Desteleriniz güncel', 'Your decks are up to date'),
+            refreshing: l('Destelerin yenileniyor…', 'Refreshing your decks…'),
+            done: l('Destelerin güncel', 'Your decks are up to date'),
         },
         onScroll: (event) => {
             scrollOffsetRef.current = event.nativeEvent.contentOffset.y;
@@ -658,7 +658,7 @@ export default function DecksScreen() {
             console.warn('[Decks] create subdeck failed:', e);
             alert(t('common.error'), userFacingErrorMessage(
                 e,
-                l('Alt deste oluşturulamadı. Lütfen tekrar deneyin.', 'Could not create the subdeck. Please try again.'),
+                l('Alt deste oluşturulamadı. Lütfen tekrar dene.', 'Could not create the subdeck. Please try again.'),
             ));
         }
     };
@@ -701,7 +701,7 @@ export default function DecksScreen() {
                     setTimeout(() => alert(
                         l('Kısayol isteği gönderildi', 'Shortcut requested'),
                         l(
-                            `Ana ekran başlatıcınız onay istediğinde kabul edin. Kısayol “${visibleDeckName}” destesini doğrudan açar.`,
+                            `Ana ekran başlatıcın onay istediğinde kabul et. Kısayol “${visibleDeckName}” destesini doğrudan açar.`,
                             `Accept the request when your Home Screen launcher asks. The shortcut opens “${visibleDeckName}” directly.`,
                         ),
                     ), 0);
@@ -712,7 +712,7 @@ export default function DecksScreen() {
                 setTimeout(() => alert(
                     l('Kısayol bağlantısı hazır', 'Shortcut link ready'),
                     l(
-                        `Ana ekran başlatıcınız otomatik kısayol eklemeyi desteklemiyor. “${visibleDeckName}” destesini açan bağlantı panoya kopyalandı.`,
+                        `Ana ekran başlatıcın otomatik kısayol eklemeyi desteklemiyor. “${visibleDeckName}” destesini açan bağlantı panoya kopyalandı.`,
                         `Your Home Screen launcher does not support automatic shortcut creation. A link that opens “${visibleDeckName}” was copied to the clipboard.`,
                     ),
                 ), 0);
@@ -728,7 +728,7 @@ export default function DecksScreen() {
                     setTimeout(() => alert(
                         l('Kestirme eklendi', 'Shortcut added'),
                         l(
-                            `“${visibleDeckName}” kestirmesi Apple Kestirmeler’e eklendi. Çalıştırdığınızda bu deste doğrudan açılır.`,
+                            `“${visibleDeckName}” kestirmesi Apple Kestirmeler’e eklendi. Çalıştırdığında bu deste doğrudan açılır.`,
                             `The “${visibleDeckName}” shortcut was added to Apple Shortcuts. Running it opens this deck directly.`,
                         ),
                     ), 300);
@@ -743,10 +743,10 @@ export default function DecksScreen() {
                     l('Kestirme eklenemedi', 'Could not add shortcut'),
                     __DEV__ && status === 'unavailable'
                         ? l(
-                            'Bu özellik Expo Go yerine TusAnkim uygulama yapısında çalışır. Uygulamayı yeniden derleyip tekrar deneyin.',
+                            'Bu özellik Expo Go yerine TusAnkim uygulama yapısında çalışır. Uygulamayı yeniden derleyip tekrar dene.',
                             'This feature works in a TusAnkim app build rather than Expo Go. Rebuild the app and try again.',
                         )
-                        : l('Kestirme eklenemedi. Lütfen tekrar deneyin.', 'The shortcut could not be added. Please try again.'),
+                        : l('Kestirme eklenemedi. Lütfen tekrar dene.', 'The shortcut could not be added. Please try again.'),
                 ), 300);
                 return;
             }
@@ -811,7 +811,7 @@ export default function DecksScreen() {
             console.warn('[Decks] rename failed:', e);
             alert(t('common.error'), userFacingErrorMessage(
                 e,
-                l('Deste yeniden adlandırılamadı. Lütfen tekrar deneyin.', 'Could not rename the deck. Please try again.'),
+                l('Deste yeniden adlandırılamadı. Lütfen tekrar dene.', 'Could not rename the deck. Please try again.'),
             ));
         }
     };
@@ -823,7 +823,7 @@ export default function DecksScreen() {
             l('Desteyi sil', 'Delete Deck'),
             deck.isFiltered
                 ? l(`"${getDeckDisplayName(deck.name)}" silinecek; kartlar ait oldukları destelere dönecek.`, `"${getDeckDisplayName(deck.name)}" will be deleted; its cards will return to their original decks.`)
-                : l(`“${getDeckDisplayName(deck.name)}”, tüm alt desteleri ve içindeki kartlarla birlikte silinecek. Başka destelerde kartı olan notlar ve tekrar geçmişiniz korunur. Hemen sonra çıkan pencerede Geri al ile geri getirebilirsiniz.`, `“${getDeckDisplayName(deck.name)}” and all of its subdecks and cards will be deleted. Notes with cards in other decks and your review history are kept. You can bring it back with Undo in the window that follows.`),
+                : l(`“${getDeckDisplayName(deck.name)}”, tüm alt desteleri ve içindeki kartlarla birlikte silinecek. Başka destelerde kartı olan notlar ve tekrar geçmişin korunur. Hemen sonra çıkan pencerede Geri al ile geri getirebilirsin.`, `“${getDeckDisplayName(deck.name)}” and all of its subdecks and cards will be deleted. Notes with cards in other decks and your review history are kept. You can bring it back with Undo in the window that follows.`),
             () => {
                 try {
                     const deletion = deleteDeck(deck.id);
@@ -1126,7 +1126,7 @@ export default function DecksScreen() {
             console.warn('[Decks] keyboard reorder failed:', e);
             alert(t('common.error'), userFacingErrorMessage(
                 e,
-                l('Deste sıralanamadı. Lütfen tekrar deneyin.', 'Could not reorder the deck. Please try again.'),
+                l('Deste sıralanamadı. Lütfen tekrar dene.', 'Could not reorder the deck. Please try again.'),
             ));
             return false;
         }
@@ -1163,7 +1163,7 @@ export default function DecksScreen() {
                 void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => undefined);
                 alert(t('common.error'), userFacingErrorMessage(
                     e,
-                    l('Deste sıralanamadı. Lütfen tekrar deneyin.', 'Could not reorder the deck. Please try again.'),
+                    l('Deste sıralanamadı. Lütfen tekrar dene.', 'Could not reorder the deck. Please try again.'),
                 ));
             }
             return;
@@ -1196,7 +1196,7 @@ export default function DecksScreen() {
             void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => undefined);
             alert(t('common.error'), userFacingErrorMessage(
                 e,
-                l('Deste taşınamadı. Lütfen tekrar deneyin.', 'Could not move the deck. Please try again.'),
+                l('Deste taşınamadı. Lütfen tekrar dene.', 'Could not move the deck. Please try again.'),
             ));
         }
     };
@@ -1332,7 +1332,7 @@ export default function DecksScreen() {
                         cancel: () => dragHandlersRef.current?.cancel(),
                     } : undefined}
                     accessibilityLabel={l(`${displayName} destesini çalış`, `Study ${displayName} deck`)}
-                    accessibilityHint={dragResponder ? l('Taşımak için basılı tutup sürükleyin', 'Touch and hold, then drag to move') : undefined}
+                    accessibilityHint={dragResponder ? l('Taşımak için basılı tutup sürükle', 'Touch and hold, then drag to move') : undefined}
                     {...webTitle(l(`${displayName}: çalış`, `${displayName}: study`))}
                 >
                     <View style={styles.deckNameTouchable}>
@@ -1356,7 +1356,7 @@ export default function DecksScreen() {
                     />
                     {showDefaultDeckHint && deck.id === DEFAULT_DECK_ID ? (
                         <Text style={styles.deckHint}>
-                            {l('Deste seçmeden eklediğiniz kartlar buraya gelir.', 'Cards you add without choosing a deck go here.')}
+                            {l('Deste seçmeden eklediğin kartlar buraya gelir.', 'Cards you add without choosing a deck go here.')}
                         </Text>
                     ) : null}
                 </DeckNameButton>
@@ -1425,7 +1425,7 @@ export default function DecksScreen() {
             onPress={() => router.push('/catalog' as any)}
             accessibilityRole="button"
             accessibilityLabel={l(
-                `${BKA_CATALOG_DEFAULT_ROOT_DECK} hazır kart paketi, ${formatCount(BKA_MANIFEST.totals.cards, 'tr')} kart. Ücretsiz kurmak için dokunun.`,
+                `${BKA_CATALOG_DEFAULT_ROOT_DECK} hazır kart paketi, ${formatCount(BKA_MANIFEST.totals.cards, 'tr')} kart. Ücretsiz kurmak için dokun.`,
                 `${BKA_CATALOG_DEFAULT_ROOT_DECK} ready-made card pack, ${formatCount(BKA_MANIFEST.totals.cards, 'en')} cards. Tap to install it for free.`,
             )}
         >
@@ -1613,8 +1613,8 @@ export default function DecksScreen() {
     const deckListEmpty = useMemo(() => (snapshotLoading ? <LoadingState /> : (
         <EmptyState
             icon={<PlusIcon color={colors.accent} size={36} />}
-            title={l('İlk destenizi oluşturun', 'Create your first deck')}
-            body={l('Alttaki ＋ ile bir deste oluşturun veya ⋮ › İçe aktar ile Anki’den bir deste getirin.', 'Create a deck with ＋ at the bottom, or bring one in from Anki with ⋮ › Import.')}
+            title={l('İlk desteni oluştur', 'Create your first deck')}
+            body={l('Alttaki ＋ ile bir deste oluştur veya ⋮ › İçe aktar ile Anki’den bir deste getir.', 'Create a deck with ＋ at the bottom, or bring one in from Anki with ⋮ › Import.')}
         />
     )), [colors.accent, l, snapshotLoading]);
 

@@ -91,7 +91,7 @@ export default function StatsScreen() {
         if (layoutSaveRef.current) return;
         layoutSaveRef.current = true; setLayoutSaving(true);
         try {
-            if (!await saveStatsLayoutDurably(draftLayout)) { setLayoutAnnouncement(l('Düzen kaydedilemedi. Tekrar deneyin.', 'Layout could not be saved. Try again.')); return; }
+            if (!await saveStatsLayoutDurably(draftLayout)) { setLayoutAnnouncement(l('Düzen kaydedilemedi. Tekrar dene.', 'Layout could not be saved. Try again.')); return; }
             setSavedLayout(draftLayout); setEditingLayout(false); setLayoutAnnouncement('');
         } finally { layoutSaveRef.current = false; setLayoutSaving(false); }
     };
@@ -173,8 +173,8 @@ export default function StatsScreen() {
         enabled: !scrollLocked,
         onScroll: priority.onScroll,
         labels: {
-            refreshing: l('İstatistikleriniz yenileniyor…', 'Refreshing your statistics…'),
-            done: l('İstatistikleriniz güncel', 'Your statistics are up to date'),
+            refreshing: l('İstatistiklerin yenileniyor…', 'Refreshing your statistics…'),
+            done: l('İstatistiklerin güncel', 'Your statistics are up to date'),
         },
         onRefresh: () => {
             setSchedulingRevision(getSchedulingRevision());
@@ -350,7 +350,7 @@ export default function StatsScreen() {
                 title={l('Deste seç', 'Select Deck')}
                 allDecksLabel={l('Tüm koleksiyon', 'Whole Collection')}
                 searchPlaceholder={l('Desteleri filtrele', 'Filter decks')}
-                emptySearchLabel={l('Aramanızla eşleşen deste yok. Kelimelerin başını yazın; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
+                emptySearchLabel={l('Aramanla eşleşen deste yok. Kelimelerin başını yaz; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
                 cancelLabel={t('common.cancel')}
                 closeAccessibilityLabel={l('Deste seçiciyi kapat', 'Close deck picker')}
                 searchAccessibilityLabel={l('Deste ara', 'Search decks')}

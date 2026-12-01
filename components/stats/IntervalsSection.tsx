@@ -44,7 +44,7 @@ export default function IntervalsSection({ stats, rangeTitle }: { stats: AnkiSta
             {stats.intervalsBeyondRange > 0 && (
                 <Text style={{ color: colors.textSecondary, fontSize: FontSize.sm }}>
                     {l(
-                        `${cards(stats.intervalsBeyondRange)} daha uzun aralıkta; tümünü görmek için “Tümü”nü seçin.`,
+                        `${cards(stats.intervalsBeyondRange)} daha uzun aralıkta; tümünü görmek için “Tümü”nü seç.`,
                         `${cards(stats.intervalsBeyondRange)} have a longer interval; choose “All” to see them.`,
                     )}
                 </Text>

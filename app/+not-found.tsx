@@ -28,7 +28,7 @@ export default function NotFoundScreen() {
                 <EmptyState
                     title={l('Sayfa bulunamadı', 'Page not found')}
                     body={l(
-                        'Bu adreste bir sayfa yok. Kartlarınız ve çalışma geçmişiniz etkilenmedi.',
+                        'Bu adreste bir sayfa yok. Kartların ve çalışma geçmişin etkilenmedi.',
                         'There is no page at this address. Your cards and review history are unaffected.',
                     )}
                     action={<Button label={l('Destelere dön', 'Back to Decks')} onPress={() => returnToDeckList(router)} />}

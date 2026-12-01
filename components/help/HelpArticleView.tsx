@@ -125,7 +125,7 @@ export default function HelpArticleView({
                     style={styles.inlineCode}
                     onPress={() => copyCode(inline.text)}
                     accessibilityRole="button"
-                    accessibilityHint={l('Kopyalamak için dokunun', 'Tap to copy')}
+                    accessibilityHint={l('Kopyalamak için dokun', 'Tap to copy')}
                 >
                     {` ${inline.text} `}
                 </Text>

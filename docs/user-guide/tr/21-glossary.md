@@ -12,9 +12,9 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 # Sözlük
 
-Bu sayfa uygulamada gördüğünüz terimleri, İngilizce arayüzdeki adlarıyla birlikte açıklar.
-İngilizce adlar çoğunlukla Anki'deki terimlerle aynıdır; Anki kaynaklarında aradığınız şeyi bulmak
-için de kullanabilirsiniz.
+Bu sayfa uygulamada gördüğün terimleri, İngilizce arayüzdeki adlarıyla birlikte açıklar.
+İngilizce adlar çoğunlukla Anki'deki terimlerle aynıdır; Anki kaynaklarında aradığın şeyi bulmak
+için de kullanabilirsin.
 
 <a id="basics"></a>
 ## Temel terimler
@@ -23,15 +23,15 @@ için de kullanabilirsiniz.
 | --- | --- | --- |
 | Not | Note | Bir bilginin kendisi; alanlardan oluşur. Bkz. [Temel kavramlar](02-key-concepts.md#notes-and-cards). |
 | Alan | Field | Notun bir parçası, örneğin **Ön** ve **Arka**. |
-| Kart | Card | Notun çalışırken gördüğünüz hâli. Bir not birden fazla kart üretebilir. |
+| Kart | Card | Notun çalışırken gördüğün hâli. Bir not birden fazla kart üretebilir. |
 | Kardeş kart | Sibling | Aynı nottan üretilen kartlar. |
 | Not türü | Note type | Notun alanlarını ve hangi kartların üretileceğini belirler. Bkz. [Not türleri](09-note-types.md). |
 | Kart türü, şablon | Card type, template | Bir not türünün kart üretme kalıbı; ön ve arka yüzün nasıl görüneceği. |
 | Deste | Deck | Kart grubu. |
 | Alt deste | Subdeck | Bir destenin içindeki deste; adında `::` bulunur. |
-| Koleksiyon | Collection | Cihazınızdaki bütün desteler, notlar, kartlar ve geçmiş. |
-| Etiket | Tag | Notlara verdiğiniz serbest etiket; `::` ile iç içe olabilir. |
-| Bayrak | Flag | Bir karta koyduğunuz renkli işaret (Kırmızı, Turuncu, Yeşil, Mavi, Pembe, Turkuaz, Mor). |
+| Koleksiyon | Collection | Cihazındaki bütün desteler, notlar, kartlar ve geçmiş. |
+| Etiket | Tag | Notlara verdiğin serbest etiket; `::` ile iç içe olabilir. |
+| Bayrak | Flag | Bir karta koyduğun renkli işaret (Kırmızı, Turuncu, Yeşil, Mavi, Pembe, Turkuaz, Mor). |
 | İşaret, Notu işaretle | Mark, Mark note | Notu öne çıkarır; `marked` etiketi olarak saklanır. |
 | Ayar grubu | Preset | Birden çok desteye aynı çalışma ayarlarını veren grup. Bkz. [Deste seçenekleri](06-deck-options.md#presets). |
 | Zamanlayıcı | Scheduler | Kartın ne zaman yeniden geleceğini hesaplayan yöntem: klasik veya FSRS. |
@@ -44,10 +44,10 @@ için de kullanabilirsiniz.
 | --- | --- | --- |
 | Yeni | New | Çalışılmamış veya sıfırlanarak yeni kuyruğa alınmış kart. **Görülmemiş** (Unseen) istatistik etiketidir; geçmişin mutlaka boş olduğu anlamına gelmez. |
 | Öğrenme | Learning, Learn | Kısa adımlarla öğrenilmekte olan kart. |
-| Tekrar (kart) | Review | Öğrenmeyi tamamlamış kart; vadesi henüz gelmemiş olabilir. Cevap düğmesi olan **Tekrar** ile karıştırmayın. |
+| Tekrar (kart) | Review | Öğrenmeyi tamamlamış kart; vadesi henüz gelmemiş olabilir. Cevap düğmesi olan **Tekrar** ile karıştırma. |
 | Yeniden öğrenme | Relearning | Tekrarda unutulup yeniden kısa adımlarla çalışılan kart. |
 | Genç / Olgun | Young / Mature | Aralığı 21 günden kısa / en az 21 gün olan tekrar kartı. |
-| Askıya alınmış, Askıda | Suspended | Siz geri açana kadar gösterilmeyen kart. |
+| Askıya alınmış, Askıda | Suspended | Sen geri açana kadar gösterilmeyen kart. |
 | Gömülü | Buried | Çalışma günü sonuna kadar kenara konmuş kart; gün değişiminde gömme kalkar. |
 | Unutma | Lapse | Tekrar kartında **Tekrar** düğmesine basılması. |
 | Sürekli Unutulan Kart | Leech | Çok kez unutulan kart. Bkz. [Deste seçenekleri](06-deck-options.md#lapses). |
@@ -57,7 +57,7 @@ için de kullanabilirsiniz.
 
 | Türkçe | İngilizce | Açıklama |
 | --- | --- | --- |
-| Çalış, çalışma ekranı | Study, study screen | Kartları cevapladığınız ekran. Bkz. [Çalışma ekranı](05-studying.md). |
+| Çalış, çalışma ekranı | Study, study screen | Kartları cevapladığın ekran. Bkz. [Çalışma ekranı](05-studying.md). |
 | Klasik / Yeni çalışma ekranı | Classic / New study screen | Çalışma ekranının iki görünümü. |
 | Cevabı göster | Show Answer | Kartın cevap yüzünü açar. |
 | Tekrar / Zor / İyi / Kolay | Again / Hard / Good / Easy | Cevap düğmeleri. Bkz. [Temel kavramlar](02-key-concepts.md#answer-buttons). |
@@ -82,7 +82,7 @@ için de kullanabilirsiniz.
 
 | Türkçe | İngilizce | Açıklama |
 | --- | --- | --- |
-| Deste seçenekleri | Deck Options | Destenin ayar grubunu düzenlediğiniz ekran. Bkz. [Deste seçenekleri](06-deck-options.md). |
+| Deste seçenekleri | Deck Options | Destenin ayar grubunu düzenlediğin ekran. Bkz. [Deste seçenekleri](06-deck-options.md). |
 | Bu deste / Yalnızca bugün | This deck / Today only | Tekrar limitini yalnızca bu desteye kalıcı olarak / yalnızca bugün için değiştirir. |
 | Günlük en fazla tekrar | Maximum reviews/day | Bir günde gösterilecek tekrar kartı sınırı. |
 | Limitler en üst desteden başlasın | Limits start from top | Alt desteyi çalışırken üst destelerin sınırlarını da uygular. |
@@ -94,12 +94,12 @@ için de kullanabilirsiniz.
 | Görüntüleme sırası | Display Order | Kartların hangi sırayla toplanıp gösterileceği. |
 | Yeni / tekrar sırası | New/review order | Yeni kartların tekrarlarla karışık mı, önce mi, sonra mı geleceği. |
 | Gömme | Burying | Kardeş kartların aynı gün gösterilmemesi. |
-| Kolay günler | Easy Days | Seçtiğiniz günlerde tekrar yükünü azaltır (Normal / Azaltılmış / Yok). |
+| Kolay günler | Easy Days | Seçtiğin günlerde tekrar yükünü azaltır (Normal / Azaltılmış / Yok). |
 | En fazla aralık | Maximum interval | Bir kartın alabileceği en uzun aralık. |
 | Başlangıç kolaylığı, Kolay bonusu, Zor aralık çarpanı, Aralık düzenleyici | Starting ease, Easy bonus, Hard interval multiplier, Interval modifier | Klasik zamanlayıcının çarpanları. |
 | Hedeflenen hatırlama oranı | Desired retention | FSRS'in hedeflediği hatırlama olasılığı, örneğin 0,90. Bkz. [FSRS](07-fsrs.md). |
 | Hafıza gücü, Zorluk, Hatırlanabilirlik | Stability, Difficulty, Retrievability | FSRS-6 kararlılık ve zorluğu saklar; hatırlanabilirliği kararlılık ve geçen süreden hesaplar. Bunlar model değerleridir. |
-| Parametreleri optimize et | Optimize parameters | FSRS'i kendi tekrar geçmişinize göre ayarlar. |
+| Parametreleri optimize et | Optimize parameters | FSRS'i kendi tekrar geçmişine göre ayarlar. |
 
 <a id="cards-terms"></a>
 ## Kartlar ve düzenleme
@@ -110,10 +110,10 @@ için de kullanabilirsiniz.
 | Temel | Basic | Ön ve arka alanlı, tek kart üreten not türü. |
 | Temel (ve ters kart) | Basic (and reversed card) | İki yönlü iki kart üretir. |
 | Temel (seçimli ters kart) | Basic (optional reversed card) | Ters kart yalnızca **Tersini Ekle** alanı doluysa üretilir. |
-| Temel (yanıtı yazarak) | Basic (type in the answer) | Cevabı klavyeyle yazdığınız kart. |
+| Temel (yanıtı yazarak) | Basic (type in the answer) | Cevabı klavyeyle yazdığın kart. |
 | Boşluklu, boşluk doldurma | Cloze | Metindeki boşluklardan kart üreten not türü. |
 | Sabitle | Pin (sticky field) | Yeni not eklerken alanın içeriğini korur. |
-| Kartlarım | Card Browser | Bütün kartları aradığınız ve düzenlediğiniz ekran. Bkz. [Kartlarım ve arama](10-browser-and-search.md). |
+| Kartlarım | Card Browser | Bütün kartları aradığın ve düzenlediğin ekran. Bkz. [Kartlarım ve arama](10-browser-and-search.md). |
 | Desteyi değiştir | Change deck | Seçili kartları başka desteye taşır. |
 | Not türünü değiştir | Change note type | Notları başka bir not türüne çevirir. |
 | Yeniden konumlandır | Reposition | Yeni kartların sırasını değiştirir. |
@@ -121,7 +121,7 @@ için de kullanabilirsiniz.
 | Şimdi derecelendir | Grade now | Kartı çalışma ekranını açmadan cevaplanmış sayar. |
 | Kartları sıfırla | Reset cards | Seçili kartları yeniden yeni duruma getirir. |
 | Boş kartlar | Empty Cards | Şablonu artık kart üretmeyen kartları bulup temizler. |
-| Not türleri | Note Types | Not türlerini yönettiğiniz ekran. |
+| Not türleri | Note Types | Not türlerini yönettiğin ekran. |
 
 <a id="data-terms"></a>
 ## Veriler
@@ -154,7 +154,7 @@ için de kullanabilirsiniz.
 | Özel çalışma | Custom Study | Bir desteden ek çalışma oturumu açar. |
 | İstatistik(ler) | Stats, Statistics | Bkz. [İstatistikler](12-statistics.md). |
 | Kronometre | Stopwatch | Ders çalışma süresini ölçer. Bkz. [Kronometre ve çalışma takvimi](13-stopwatch-and-calendar.md). |
-| Çalışma Takvimi | Study Calendar | Günlere göre çalışma oturumlarınız. |
+| Çalışma Takvimi | Study Calendar | Günlere göre çalışma oturumların. |
 | TUS Kartları | TUS Kartları (TUS Cards) | Hazır kart paketi. Bkz. [TUS Kartları paketi](17-tus-card-pack.md). |
 | Kısayol oluştur | Create shortcut | Bir desteyi Apple Kestirmeler'e ekler. Bkz. [Kısayollar ve otomasyon](18-shortcuts-and-automation.md). |
 | Ayarlar | Settings | Bkz. [Ayarlar](16-settings.md). |

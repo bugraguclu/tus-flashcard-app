@@ -149,7 +149,7 @@ export function ChangePasswordPanel({ user, onDone }: { user: AccountUser; onDon
             />
             <Text style={styles.note}>
                 {l(
-                    'Şifreniz değişince diğer cihazlardaki oturumlarınız kapanır.',
+                    'Şifren değişince diğer cihazlardaki oturumların kapanır.',
                     'Changing your password signs you out on your other devices.',
                 )}
             </Text>
@@ -198,7 +198,7 @@ export function DeleteAccountPanel({ user, onCancel, onDeleted }: { user: Accoun
         <PanelFrame>
             <Text style={styles.warning}>
                 {l(
-                    'Hesabınız sunucudan kalıcı olarak silinir; bu geri alınamaz. Kartlarınız bu cihazda kalır.',
+                    'Hesabın sunucudan kalıcı olarak silinir; bu geri alınamaz. Kartların bu cihazda kalır.',
                     'Your account is permanently deleted from the server; this can’t be undone. Your cards stay on this device.',
                 )}
             </Text>
@@ -207,7 +207,7 @@ export function DeleteAccountPanel({ user, onCancel, onDeleted }: { user: Accoun
                 <PasswordField
                     showLabel={l('Şifreyi göster', 'Show password')}
                     hideLabel={l('Şifreyi gizle', 'Hide password')}
-                    label={l('Onaylamak için şifrenizi yazın', 'Enter your password to confirm')}
+                    label={l('Onaylamak için şifreni yaz', 'Enter your password to confirm')}
                     value={password}
                     onChangeText={setPassword}
                     error={form.fieldError('password')}

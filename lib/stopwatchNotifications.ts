@@ -21,9 +21,9 @@ export type { StopwatchAlertCopy } from './stopwatch';
 
 /**
  * The Kronometre's block reminders on iPhone: a local notification when a study block is over
- * ("Çalışma süresi doldu, mola zamanı") or a break is over ("Mola süreniz bitti, çalışma
+ * ("Çalışma süresi doldu, mola zamanı") or a break is over ("Mola süren bitti, çalışma
  * zamanı"), and while a break runs on, one, three and five minutes past its end, as TUSBuddy
- * reminds ("Mola sürenizi 3 dakika aştınız"). The web build has its own module with the same
+ * reminds ("Mola süreni 3 dakika aştın"). The web build has its own module with the same
  * exports (`stopwatchNotifications.web.ts`).
  *
  * An ordered program may schedule its remaining study blocks ahead; a break uses at most four

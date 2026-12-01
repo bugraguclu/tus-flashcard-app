@@ -65,7 +65,7 @@ export function StudyPlanWizardProvider({ children }: { children: React.ReactNod
     const onFirstStep = useCallback(() => step === 0, [step]);
     useUnsavedChangesGuard(!created && (pending || persistFailed), {
         title: l('Taslak kaydedilemeden çıkılsın mı?', 'Leave without saving the draft?'),
-        message: l('Yerel depolamaya yazılamadığı için son değişiklikleriniz kaybolabilir.', 'The latest changes may be lost because local storage could not be written.'),
+        message: l('Yerel depolamaya yazılamadığı için son değişikliklerin kaybolabilir.', 'The latest changes may be lost because local storage could not be written.'),
         browserBackLeaves: onFirstStep, beforeLeave: canLeave,
     });
     const update = useCallback((patch: Partial<DetailedPlanDraft>) => {
@@ -110,7 +110,7 @@ export function StudyPlanWizardProvider({ children }: { children: React.ReactNod
         finally { operation.current = false; setBusy(false); }
     };
     const discard = () => confirm(l('Plan taslağı silinsin mi?', 'Discard the saved draft?'),
-        l('Kaldığınız adım ve bilgiler silinir; yeni planla başlanır.', 'The saved step and entries will be cleared to start a new plan.'), () => { void reset(); }, { destructive: true });
+        l('Kaldığın adım ve bilgiler silinir; yeni planla başlanır.', 'The saved step and entries will be cleared to start a new plan.'), () => { void reset(); }, { destructive: true });
     const create = async () => {
         if (operation.current || loaded.status === 'error') return;
         const fresh = generateDetailedPlan(draft); if (!fresh.ok) return;
@@ -123,7 +123,7 @@ export function StudyPlanWizardProvider({ children }: { children: React.ReactNod
             invalidateCollection({ keepsStudyQueue: true });
         } catch (error) {
             console.warn('[StudyPlanWizard] save failed:', error);
-            alert(l('Plan kaydedilemedi', 'The plan could not be saved'), l('Planlarınız değiştirilmedi. Taslağınız korunuyor.', 'Your plans were not changed. Your draft is preserved.'));
+            alert(l('Plan kaydedilemedi', 'The plan could not be saved'), l('Planların değiştirilmedi. Taslağın korunuyor.', 'Your plans were not changed. Your draft is preserved.'));
             latest.current = { step, draft }; setPending(true); setPersistFailed(true);
         } finally { operation.current = false; setBusy(false); }
     };

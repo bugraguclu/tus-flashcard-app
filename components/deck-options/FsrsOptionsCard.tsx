@@ -114,7 +114,7 @@ export function FsrsOptionsCard({
                                 : l('Parametreleri optimize et', 'Optimize parameters')}
                             onPress={onOptimize}
                             disabled={evaluatingFsrs}
-                            accessibilityHint={optimizing ? l('Durdurmak için dokunun', 'Tap to stop') : undefined}
+                            accessibilityHint={optimizing ? l('Durdurmak için dokun', 'Tap to stop') : undefined}
                         />
                         <SettingHint>
                             {l(

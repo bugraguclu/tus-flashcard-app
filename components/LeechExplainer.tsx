@@ -44,7 +44,7 @@ export default function LeechExplainer({ context }: LeechExplainerProps) {
                             'This card was marked as a Leech because it has been forgotten repeatedly.',
                         )
                         : l(
-                            'Bir kart, belirlediğiniz unutma sayısına ulaştığında “Sürekli Unutulan Kart” olarak işaretlenir.',
+                            'Bir kart, belirlediğin unutma sayısına ulaştığında “Sürekli Unutulan Kart” olarak işaretlenir.',
                             'A card is marked as a Leech when it reaches the number of lapses you set.',
                         )}
                 </Text>
@@ -60,7 +60,7 @@ export default function LeechExplainer({ context }: LeechExplainerProps) {
                 <View style={styles.recommendation}>
                     <Text style={styles.recommendationText}>
                         {l(
-                            'Öneri: Soruyu ve cevabı kısaltın, kartı tek bir bilgiye bölün veya konuyu yeniden çalışın. Düzeltene kadar kartı askıya alabilirsiniz.',
+                            'Öneri: Soruyu ve cevabı kısalt, kartı tek bir bilgiye böl veya konuyu yeniden çalış. Düzeltene kadar kartı askıya alabilirsin.',
                             'Suggestion: Shorten the question and answer, split the card into one fact per card, or revisit the topic. You can suspend the card until it is improved.',
                         )}
                     </Text>

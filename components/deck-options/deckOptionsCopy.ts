@@ -9,7 +9,7 @@ export function deckOptionsWarningText(id: DeckOptionsWarningId, l: Localize): s
     switch (id) {
         case 'reviewsTooLow':
             return l(
-                'Tekrar limiti yeni kart limitine göre düşük. Dengeli bir yük için tekrar limitini günlük yeni kart sayısının yaklaşık 10 katı tutun.',
+                'Tekrar limiti yeni kart limitine göre düşük. Dengeli bir yük için tekrar limitini günlük yeni kart sayısının yaklaşık 10 katı tut.',
                 'The review limit is low for this many new cards. For a balanced workload keep it around ten times the daily new-card count.',
             );
         case 'learningStepsAboveGraduating':
@@ -96,7 +96,7 @@ export function buildOptionHelp(l: Localize) {
                 l('Stability, modelde hatırlama olasılığının %90’a indiği süredir. 0,90 hedefinde temel aralık buna eşittir; yuvarlama, üst sınır ve gün dağıtımı gerçek vadeyi etkileyebilir.', 'Stability is the time until the model’s recall probability falls to 90%. At a 0.90 target the base interval equals it; rounding, maximum interval and day distribution can change the actual due date.'),
                 l('Yazılmış öğrenme adımları kullanılır. Adımlar boşsa ve parametreler destekliyorsa FSRS gün içi aralık da seçebilir.', 'Configured learning steps are used. With empty steps and supporting parameters, FSRS can also choose within-day intervals.'),
                 l('Hedeflenen hatırlama oranını yükseltmek tekrar yükünü hızla artırır: 0,90 yerine 0,97 seçmek günlük tekrar sayısını katlayabilir.', 'Raising the desired retention increases the workload quickly: 0.97 instead of 0.90 can multiply your daily reviews.'),
-                l('“Parametreleri optimize et”, modeli tekrar geçmişinize uydurur. Sonuçtaki hata değerlerini karşılaştırın; her çalıştırmada hata azalması garanti değildir. Uygulamak için Kaydet gerekir.', '“Optimize parameters” fits the model to your review history. Compare the reported errors; an error decrease is not guaranteed on every run. Save is required to apply it.'),
+                l('“Parametreleri optimize et”, modeli tekrar geçmişine uydurur. Sonuçtaki hata değerlerini karşılaştır; her çalıştırmada hata azalması garanti değildir. Uygulamak için Kaydet gerekir.', '“Optimize parameters” fits the model to your review history. Compare the reported errors; an error decrease is not guaranteed on every run. Save is required to apply it.'),
             ],
             note: l(
                 'FSRS açıldığında uygun kartların hafıza durumu geçmişten hesaplanır. Geçmişi eksik kartlarda aralık ve kolaylıktan tahmin gerekebilir. Model değerleri gerçekleşecek hatırlamayı garanti etmez.',
@@ -114,7 +114,7 @@ export function buildOptionHelp(l: Localize) {
             points: [
                 l('Ayar grubu, tüm bağlı destelerin temel değeridir. “Bu deste” kalıcı bir deste istisnası, “Yalnızca bugün” ise bir sonraki çalışma gününde sıfırlanan geçici istisnadır.', 'The preset is the base value for every linked deck. “This deck” is a permanent deck override; “Today only” resets on the next study day.'),
                 l('Yeni kartlar, tekrar limiti dolduğunda da çalışılabilir.', 'New cards remain available after the review limit is reached.'),
-                l('“Limitler en üst desteden başlasın” açıkken bir alt desteyi doğrudan çalışsanız bile üst destelerin tekrar sınırları uygulanır.', 'When “Limits start from top” is on, parent-deck review limits still apply when you study a subdeck directly.'),
+                l('“Limitler en üst desteden başlasın” açıkken bir alt desteyi doğrudan çalışsan bile üst destelerin tekrar sınırları uygulanır.', 'When “Limits start from top” is on, parent-deck review limits still apply when you study a subdeck directly.'),
             ],
             note: l('Gün sınırını aşmış öğrenme kartları tekrar limitine dahildir. Limitler bekleyen kartları silmez; yalnızca bugün gösterilecek miktarı sınırlar.', 'Interday learning cards count toward the review limit. Limits do not delete waiting cards; they only cap what is shown today.'),
             ...helpChrome,
@@ -124,9 +124,9 @@ export function buildOptionHelp(l: Localize) {
             title: l('Yeni kartların öğrenme akışı', 'New-card learning flow'),
             summary: l('Bu seçenekler yalnızca yeni ve öğrenme aşamasındaki kartları etkiler.', 'These options affect only new cards and cards still in learning.'),
             points: [
-                l('Adımları boşlukla yazın: “1m 10m”, İyi yanıtından sonra kartı önce 1, sonra 10 dakika içinde yeniden gösterir. s, m, h ve d birimleri desteklenir.', 'Enter space-separated steps: “1m 10m” shows the card after 1 minute, then 10 minutes after Good. s, m, h, and d units are supported.'),
+                l('Adımları boşlukla yaz: “1m 10m”, İyi yanıtından sonra kartı önce 1, sonra 10 dakika içinde yeniden gösterir. s, m, h ve d birimleri desteklenir.', 'Enter space-separated steps: “1m 10m” shows the card after 1 minute, then 10 minutes after Good. s, m, h, and d units are supported.'),
                 l('Tekrar ilk adıma döndürür. Son adımda İyi kartı mezun eder; Kolay ise kalan adımları atlayarak kolay aralığını kullanır.', 'Again returns to the first step. Good on the final step graduates the card; Easy skips the remaining steps and uses the Easy interval.'),
-                l('Ekleniş sırası kartların konum numaralarını değiştirmez. “Rastgele” seçiliyken ve yeni kart toplama sırası “Deste” iken yeni kartlar her gün karışık sırayla gelir. Diğer sıralar için “Görüntüleme sırası” bölümünü kullanın.', 'Insertion order does not change card position numbers. With “Random” and the new card gather order set to “Deck”, new cards come in a shuffled order each day. Use “Display Order” for other orders.'),
+                l('Ekleniş sırası kartların konum numaralarını değiştirmez. “Rastgele” seçiliyken ve yeni kart toplama sırası “Deste” iken yeni kartlar her gün karışık sırayla gelir. Diğer sıralar için “Görüntüleme sırası” bölümünü kullan.', 'Insertion order does not change card position numbers. With “Random” and the new card gather order set to “Deck”, new cards come in a shuffled order each day. Use “Display Order” for other orders.'),
             ],
             note: l('Bu değişiklikler daha önce oluşturulmuş öğrenme gecikmelerini geriye dönük değiştirmez.', 'These changes do not retroactively alter learning delays that were already scheduled.'),
             ...helpChrome,
@@ -136,9 +136,9 @@ export function buildOptionHelp(l: Localize) {
             title: l('Unutulan kartlara ne olur?', 'What happens to forgotten cards'),
             summary: l('Bir tekrar kartında Tekrar’a basılması “unutma” sayılır ve bu bölüm devreye girer.', 'Pressing Again on a review card counts as a lapse and activates this section.'),
             points: [
-                l('Yeniden öğrenme adımları, unutulan kartın kısa aralıklarla tekrar edilmesini sağlar. Alanı boş bırakırsanız kart yeniden öğrenmeye girmeden doğrudan yeni aralık alır.', 'Relearning steps repeat the forgotten card at short delays. Leave the field empty to assign a new interval without entering relearning.'),
+                l('Yeniden öğrenme adımları, unutulan kartın kısa aralıklarla tekrar edilmesini sağlar. Alanı boş bırakırsan kart yeniden öğrenmeye girmeden doğrudan yeni aralık alır.', 'Relearning steps repeat the forgotten card at short delays. Leave the field empty to assign a new interval without entering relearning.'),
                 l('En az aralık, yeniden öğrenme tamamlandıktan sonra verilebilecek en kısa gün aralığıdır.', 'Minimum interval is the shortest day-based delay allowed after relearning finishes.'),
-                l('Eşiğe ulaşan karta “leech” etiketi eklenir. İsterseniz kart aynı anda askıya alınarak çalışma kuyruğundan çıkarılır.', 'A card reaching the threshold receives the “leech” tag. It can also be suspended and removed from the study queue.'),
+                l('Eşiğe ulaşan karta “leech” etiketi eklenir. İstersen kart aynı anda askıya alınarak çalışma kuyruğundan çıkarılır.', 'A card reaching the threshold receives the “leech” tag. It can also be suspended and removed from the study queue.'),
             ],
             note: l('Sürekli unutulan kartları yalnızca daha sık göstermek yerine sadeleştirmek veya yeniden yazmak genellikle daha etkilidir.', 'Rewriting or simplifying a repeatedly forgotten card is often more effective than merely showing it more often.'),
             ...helpChrome,
@@ -152,7 +152,7 @@ export function buildOptionHelp(l: Localize) {
                 l('Yeni / tekrar sırası yeni kartların tekrarlarla karışmasını ya da önce/sonra gösterilmesini belirler. Gün aşan öğrenme / tekrar sırası aynı kararı gün sınırını aşan öğrenme kartları için verir.', 'New/review order mixes new cards with reviews or places them before/after. Interday learning/review order does the same for learning cards that crossed a day boundary.'),
                 l('Tekrar sıralaması yalnızca zamanı gelmiş kartların önceliğini değiştirir; kartların vade tarihlerini veya aralıklarını değiştirmez.', 'Review sort order only changes priority among due cards; it does not alter due dates or intervals.'),
             ],
-            note: l('Üst deste çalışılırken görüntüleme sırası seçtiğiniz üst destenin ayar grubundan alınır; alt destelerin görüntüleme ayarları kullanılmaz.', 'When studying a parent deck, display order comes from the selected parent deck’s preset, not its subdecks.'),
+            note: l('Üst deste çalışılırken görüntüleme sırası seçtiğin üst destenin ayar grubundan alınır; alt destelerin görüntüleme ayarları kullanılmaz.', 'When studying a parent deck, display order comes from the selected parent deck’s preset, not its subdecks.'),
             ...helpChrome,
         },
         burying: {
@@ -174,7 +174,7 @@ export function buildOptionHelp(l: Localize) {
             points: [
                 l('Otomatik oynatma açıkken ilgili yüzdeki ses kart yüzü görünür görünmez başlar.', 'With autoplay enabled, audio on the current side starts as soon as that side appears.'),
                 l('Otomatik oynatma kapalıysa ses yalnızca karttaki oynatma kontrolüyle başlatılır.', 'With autoplay disabled, audio starts only from the card’s play control.'),
-                l('“Cevabı yeniden oynatırken soruyu atla”, cevap tarafında yeniden oynat düğmesine bastığınızda soru yüzünün seslerini tekrar çalmaz.', '“Skip question when replaying answer” prevents question-side audio from replaying when Replay is used on the answer side.'),
+                l('“Cevabı yeniden oynatırken soruyu atla”, cevap tarafında yeniden oynat düğmesine bastığında soru yüzünün seslerini tekrar çalmaz.', '“Skip question when replaying answer” prevents question-side audio from replaying when Replay is used on the answer side.'),
             ],
             note: l('Soruyu atlama seçeneği otomatik oynatmayı etkilemez; yalnızca manuel yeniden oynatma davranışını değiştirir.', 'Skipping the question does not affect autoplay; it only changes manual replay behavior.'),
             ...helpChrome,
@@ -188,13 +188,13 @@ export function buildOptionHelp(l: Localize) {
                 l('Ekran zamanlayıcısı aynı sayacı çalışma ekranında gösterir ve üst sınıra ulaştığında durur.', 'The on-screen timer displays the same counter during study and stops at the maximum.'),
                 l('“Cevap gösterilince durdur” yalnızca görünen sayacı dondurur; istatistiklere kaydedilen toplam süre cevap düğmesine basılana kadar devam eder.', '“Stop on answer” freezes only the visible timer; the time recorded for statistics continues until a grade is pressed.'),
             ],
-            note: l('Sık sık üst sınırı aşıyorsanız süreyi yükseltmekten önce kartı daha kısa ve tek odaklı hâle getirmeyi düşünün.', 'If you often hit the cap, consider making the card shorter and more focused before raising the limit.'),
+            note: l('Sık sık üst sınırı aşıyorsan süreyi yükseltmekten önce kartı daha kısa ve tek odaklı hâle getirmeyi düşün.', 'If you often hit the cap, consider making the card shorter and more focused before raising the limit.'),
             ...helpChrome,
         },
         autoAdvance: {
             more: CONTEXTUAL_HELP_TARGETS.deckOptionsAutoAdvance,
             title: l('Otomatik ilerleme nasıl çalışır?', 'How Auto Advance works'),
-            summary: l('Otomatik ilerleme, belirlediğiniz süre dolunca cevabı gösterebilir ve ardından seçtiğiniz işlemi uygulayabilir.', 'Auto Advance can reveal the answer after a delay and then perform the selected action.'),
+            summary: l('Otomatik ilerleme, belirlediğin süre dolunca cevabı gösterebilir ve ardından seçtiğin işlemi uygulayabilir.', 'Auto Advance can reveal the answer after a delay and then perform the selected action.'),
             points: [
                 l('Soru veya cevap süresini 0 yapmak o aşamayı kapatır. Soru işlemi cevabı açabilir veya yalnızca süre uyarısı gösterebilir.', 'Setting the question or answer time to 0 disables that stage. The question action can reveal the answer or only show a time reminder.'),
                 l('Sesin bitmesini bekle açıkken geri sayım, o yüzdeki ses tamamlanana kadar işlemi uygulamaz.', 'When Wait for audio is on, the action is delayed until audio on that side finishes.'),
@@ -209,7 +209,7 @@ export function buildOptionHelp(l: Localize) {
             summary: l('Yeni bir aralık hesaplanırken vade günü küçük miktarda kaydırılarak belirli günlerdeki tekrar yükü azaltılır.', 'When a new interval is calculated, its due day is shifted slightly to reduce review load on selected weekdays.'),
             points: [
                 l('Normal günü değiştirmez; Azaltılmış o güne düşen tekrarların bir bölümünü, Yok ise mümkün olan tekrarların tamamını yakın günlere kaydırır.', 'Normal leaves the day unchanged; Reduced shifts some reviews away, and None shifts all eligible reviews to nearby days.'),
-                l('Bir güne dokunarak Normal → Azaltılmış → Yok sırasıyla geçebilirsiniz.', 'Tap a day to cycle Normal → Reduced → None.'),
+                l('Bir güne dokunarak Normal → Azaltılmış → Yok sırasıyla geçebilirsin.', 'Tap a day to cycle Normal → Reduced → None.'),
                 l('Değişiklik yalnızca bundan sonra hesaplanan aralıklara uygulanır; mevcut vadeler topluca taşınmaz.', 'The change applies only to intervals calculated from now on; existing due dates are not moved in bulk.'),
             ],
             note: l('Bütün günleri aynı seviyeye düşürmek toplam iş yükünü azaltmaz; yalnızca günler arasındaki dağılımı değiştirir.', 'Reducing every day equally does not lower total workload; it only changes distribution between days.'),
@@ -225,7 +225,7 @@ export function buildOptionHelp(l: Localize) {
                 l('Yeni aralık yüzdesi, Tekrar yanıtından sonra eski aralığın ne kadarının korunacağını belirler. 0, kartı en az aralığa döndürür.', 'New interval percentage controls how much of the old interval remains after Again. 0 resets the card to the minimum interval.'),
             ],
             note: l(
-                'Bu değerleri yalnızca FSRS kapalıyken görürsünüz; FSRS açıldığında aralıkları kartın hafıza durumu belirler ve bu çarpanlar kullanılmaz. Ne yaptığınızdan emin değilseniz varsayılanları koruyun.',
+                'Bu değerleri yalnızca FSRS kapalıyken görürsün; FSRS açıldığında aralıkları kartın hafıza durumu belirler ve bu çarpanlar kullanılmaz. Ne yaptığından emin değilsen varsayılanları koru.',
                 'These values are shown only while FSRS is off: with FSRS on, intervals come from each card’s memory state and the multipliers are unused. Keep the defaults unless you understand the scheduling impact.',
             ),
             ...helpChrome,

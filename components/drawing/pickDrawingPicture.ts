@@ -10,7 +10,7 @@ export async function pickDrawingPicture(l: Localize, cancelLabel: string): Prom
         await promptPermissionSettings({
             title: l('İzin gerekli', 'Permission Required'),
             message: l(
-                'Sayfaya görsel eklemek için galeri izni gerekiyor. Ayarlardan erişim iznini açabilirsiniz.',
+                'Sayfaya görsel eklemek için galeri izni gerekiyor. Ayarlardan erişim iznini açabilirsin.',
                 'Allow photo library access to add a picture to the page. You can enable access in Settings.',
             ),
             settingsLabel: l('Ayarları Aç', 'Open Settings'),

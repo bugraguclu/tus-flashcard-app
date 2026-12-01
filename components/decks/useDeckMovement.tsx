@@ -19,7 +19,7 @@ export function useDeckMovement(enabled: boolean, onMoved: (oldName: string, new
     const [moving, setMoving] = useState<Deck | null>(null);
     const allow = useCallback((deck: Deck) => {
         if (isCatalogDeck(deck)) {
-            alert(l('Bu deste taşınamaz', 'This deck cannot be moved'), l('TUS Kartları destelerini taşıyamazsınız.', 'TUS Cards decks cannot be moved.'));
+            alert(l('Bu deste taşınamaz', 'This deck cannot be moved'), l('TUS Kartları destelerini taşıyamazsın.', 'TUS Cards decks cannot be moved.'));
             return false;
         }
         if (!enabled) {
@@ -58,7 +58,7 @@ export function useDeckMovement(enabled: boolean, onMoved: (oldName: string, new
                 const name = moveDeckUnder(deck.id, parent);
                 if (name) onMoved(deck.name, name);
             } catch (error) {
-                alert(l('Deste taşınamadı', 'Could not move deck'), userFacingErrorMessage(error, l('Lütfen tekrar deneyin.', 'Please try again.')));
+                alert(l('Deste taşınamadı', 'Could not move deck'), userFacingErrorMessage(error, l('Lütfen tekrar dene.', 'Please try again.')));
             }
         }}
     />;

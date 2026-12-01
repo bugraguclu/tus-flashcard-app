@@ -271,7 +271,7 @@ export default function SwipeDismissSheet({
                     importantForAccessibility={enabled ? 'auto' : 'no-hide-descendants'}
                     accessibilityRole="button"
                     accessibilityLabel={l('Paneli kapat', 'Close sheet')}
-                    accessibilityHint={l('Dokunun veya aşağı sürükleyin', 'Tap or swipe down')}
+                    accessibilityHint={l('Dokun veya aşağı sürükle', 'Tap or swipe down')}
                 >
                     <View style={[styles.grabber, { backgroundColor: colors.textMuted }, !enabled && styles.grabberLocked]} />
                 </TouchableOpacity>

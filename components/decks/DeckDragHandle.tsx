@@ -27,7 +27,7 @@ export default function DeckDragHandle({ displayName, panHandlers, onStep, style
             accessibilityRole="button"
             accessibilityLabel={l(`${displayName} destesini taşı`, `Move ${displayName} deck`)}
             accessibilityHint={l(
-                'Satırın üstüne veya altına bırakarak sıralayın; ortasına bırakarak alt deste yapın',
+                'Satırın üstüne veya altına bırakarak sırala; ortasına bırakarak alt deste yap',
                 'Drop at a row edge to reorder, or at its center to make a subdeck',
             )}
             accessibilityActions={[

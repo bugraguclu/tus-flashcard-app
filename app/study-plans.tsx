@@ -72,8 +72,8 @@ export default function StudyPlansScreen() {
     const pull = usePullToRefresh({
         scrollRef,
         labels: {
-            refreshing: l('Çalışma planlarınız yenileniyor…', 'Refreshing your study plans…'),
-            done: l('Çalışma planlarınız güncel', 'Your study plans are up to date'),
+            refreshing: l('Çalışma planların yenileniyor…', 'Refreshing your study plans…'),
+            done: l('Çalışma planların güncel', 'Your study plans are up to date'),
         },
         onRefresh: reload,
     });
@@ -100,7 +100,7 @@ export default function StudyPlansScreen() {
     const dateLabel = (ymd: string) => ymdToLocalDate(ymd).toLocaleDateString(localeTag, { day: 'numeric', month: 'short', year: 'numeric' });
     const reportFailure = (error: unknown) => {
         console.warn('[StudyPlans] write failed:', error);
-        alert(l('Plan kaydedilemedi', 'The plan could not be saved'), l('Planlarınız değiştirilmedi.', 'Your plans were not changed.'));
+        alert(l('Plan kaydedilemedi', 'The plan could not be saved'), l('Planların değiştirilmedi.', 'Your plans were not changed.'));
     };
 
     const handleSave = (plan: StudyPlanBlock) => {
@@ -112,7 +112,7 @@ export default function StudyPlansScreen() {
         }
     };
     const remove = (ids: string[], title: string) => {
-        confirm(title, l('Tamamlanmış çalışma kayıtlarınız korunur.', 'Your finished sessions are kept.'), () => {
+        confirm(title, l('Tamamlanmış çalışma kayıtların korunur.', 'Your finished sessions are kept.'), () => {
             try {
                 setPlans(removeStudyPlans(ids));
                 setEditing(null);
@@ -154,7 +154,7 @@ export default function StudyPlansScreen() {
                         onPress={() => setEditing({ plan, isNew: false })}
                         onLongPress={() => { longPressHaptic(); remove([plan.id], l('Bu çalışma planı silinsin mi?', 'Delete this study plan?')); }}
                         accessibilityRole="button"
-                        accessibilityHint={l('Düzenlemek için dokunun, silmek için basılı tutun.', 'Tap to edit, hold to delete.')}
+                        accessibilityHint={l('Düzenlemek için dokun, silmek için basılı tut.', 'Tap to edit, hold to delete.')}
                     >
                         <Text style={styles.title}>{plan.title}</Text>
                         {planSummary(plan)}
@@ -240,7 +240,7 @@ export default function StudyPlansScreen() {
             >
                 <Section
                     footnote={l(
-                        'Ders, çalışma türü, tarih aralığı, haftanın günleri ve süreyi belirleyin. Planlarınız Kronometre’de ve çalışma takviminizde görünür.',
+                        'Ders, çalışma türü, tarih aralığı, haftanın günleri ve süreyi belirle. Planların Kronometre’de ve çalışma takviminde görünür.',
                         'Set the course, type, dates, weekdays and length. Your plans show in the stopwatch and the study calendar.',
                     )}
                 >
@@ -249,7 +249,7 @@ export default function StudyPlansScreen() {
                             key: 'simple',
                             icon: <PlusIcon color={colors.accent} />,
                             title: l('Sade Plan', 'Simple Plan'),
-                            summary: l('Tek bir dersi belirli günlerde tekrarlayın.', 'Repeat one course on chosen days.'),
+                            summary: l('Tek bir dersi belirli günlerde tekrarla.', 'Repeat one course on chosen days.'),
                             onPress: () => setEditing({ plan: emptyStudyPlan(studyDayYmd(Date.now(), settings.dayRolloverHour)), isNew: true }),
                         },
                         {
@@ -257,7 +257,7 @@ export default function StudyPlansScreen() {
                             // Three lines, the list a detailed plan builds.
                             icon: <DragHandleIcon color={colors.accent} size={22} />,
                             title: l('Detaylı Plan', 'Detailed Plan'),
-                            summary: draftStep === null ? l('Derslerinizi, sürelerinizi ve haftalık kapasitenizi girin; takvim hazırlansın.', 'Enter your courses, hours and weekly capacity to build a calendar.') : l(`Kaydedilmiş taslak · Adım ${draftStep + 1}`, `Saved draft · Step ${draftStep + 1}`),
+                            summary: draftStep === null ? l('Derslerini, sürelerini ve haftalık kapasiteni gir; takvim hazırlansın.', 'Enter your courses, hours and weekly capacity to build a calendar.') : l(`Kaydedilmiş taslak · Adım ${draftStep + 1}`, `Saved draft · Step ${draftStep + 1}`),
                             onPress: () => router.push('/study-plan-wizard' as any),
                         },
                     ].map((action) => (
@@ -279,12 +279,12 @@ export default function StudyPlansScreen() {
                     </Notice>
                 ) : entries.length === 0 ? (
                     <EmptyState
-                        title={l('Çalışma planınız yok', 'No study plans')}
-                        body={l('İlk planınızı oluşturup çalışma günlerinizi düzenleyin.', 'Create your first plan to organise your study days.')}
+                        title={l('Çalışma planın yok', 'No study plans')}
+                        body={l('İlk planını oluşturup çalışma günlerini düzenle.', 'Create your first plan to organise your study days.')}
                     />
                 ) : (
                     <View style={styles.list}>
-                        <SectionLabel>{l('Planlarınız', 'Your Plans')}</SectionLabel>
+                        <SectionLabel>{l('Planların', 'Your Plans')}</SectionLabel>
                         {entries.map(renderEntry)}
                     </View>
                 )}

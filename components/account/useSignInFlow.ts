@@ -220,10 +220,10 @@ export function useSignInFlow({
                         tone: 'info',
                         text: outcome.verification === 'sent'
                             ? l(
-                                'Hesabınız hazır. E-postanızı doğrularsanız şifrenizi unuttuğunuzda hesabınızı kurtarabilirsiniz.',
+                                'Hesabın hazır. E-postanı doğrularsan şifreni unuttuğunda hesabını kurtarabilirsin.',
                                 'Your account is ready. Verifying your email lets you recover it if you forget your password.',
                             )
-                            : l('Hesabınızı açmak için e-postanızı doğrulayın.', 'Verify your email to open your account.'),
+                            : l('Hesabını açmak için e-postanı doğrula.', 'Verify your email to open your account.'),
                     });
                     return;
                 }
@@ -289,7 +289,7 @@ export function useSignInFlow({
                     setNotice({
                         tone: 'info',
                         text: l(
-                            'Az önce bir kod gönderdik; e-postanızdaki son kod hâlâ geçerli. Yeni bir kod için biraz bekleyin.',
+                            'Az önce bir kod gönderdik; e-postandaki son kod hâlâ geçerli. Yeni bir kod için biraz bekle.',
                             'We just sent a code; the latest one in your email still works. Wait a moment before asking for another.',
                         ),
                     });
@@ -305,11 +305,11 @@ export function useSignInFlow({
                 ? {
                     tone: 'info',
                     text: l(
-                        'Yeni bir kod gönderdik. Gelen kutunuzu ve gereksiz klasörünüzü kontrol edin.',
+                        'Yeni bir kod gönderdik. Gelen kutunu ve gereksiz klasörünü kontrol et.',
                         'We sent a new code. Check your inbox and your junk folder.',
                     ),
                 }
-                : { tone: 'info', text: l('E-posta adresiniz zaten doğrulanmış.', 'Your email is already verified.') });
+                : { tone: 'info', text: l('E-posta adresin zaten doğrulanmış.', 'Your email is already verified.') });
             codeRef.current?.focus();
         });
     }, [account, l, mode, resendIn, run, setNotice, startCooldown, values.email]);

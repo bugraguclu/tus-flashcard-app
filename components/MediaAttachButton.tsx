@@ -194,7 +194,7 @@ const MediaAttachButton = forwardRef<MediaAttachButtonHandle, MediaAttachButtonP
                 await promptPermissionSettings({
                     title: l('İzin gerekli', 'Permission Required'),
                     message: l(
-                        'Kamerayı kullanmak için izin vermeniz gerekiyor. Ayarlardan kamera iznini açabilirsiniz.',
+                        'Kamerayı kullanmak için izin vermen gerekiyor. Ayarlardan kamera iznini açabilirsin.',
                         'Allow camera access to take a photo. You can enable camera access in Settings.',
                     ),
                     settingsLabel: l('Ayarları Aç', 'Open Settings'),

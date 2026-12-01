@@ -12,28 +12,28 @@ http://192.168.1.103:8081/node_modules/jszip/dist/jszip.min.bundle?platform=ios
 
         expect(isTechnicalErrorMessage(metroResponse)).toBe(true);
         expect(userFacingErrorMessage(metroResponse)).toBe(
-            'İşlem tamamlanamadı. Lütfen tekrar deneyin.',
+            'İşlem tamamlanamadı. Lütfen tekrar dene.',
         );
     });
 
     it('hides stack traces, database codes and runtime exception names', () => {
         expect(userFacingErrorMessage(new Error('SQLITE_CONSTRAINT_UNIQUE: notes.guid')))
-            .toBe('İşlem tamamlanamadı. Lütfen tekrar deneyin.');
+            .toBe('İşlem tamamlanamadı. Lütfen tekrar dene.');
         expect(userFacingErrorMessage('TypeError: undefined is not an object'))
-            .toBe('İşlem tamamlanamadı. Lütfen tekrar deneyin.');
+            .toBe('İşlem tamamlanamadı. Lütfen tekrar dene.');
         expect(userFacingErrorMessage('SQLite migration v4 failed'))
-            .toBe('İşlem tamamlanamadı. Lütfen tekrar deneyin.');
+            .toBe('İşlem tamamlanamadı. Lütfen tekrar dene.');
         expect(userFacingErrorMessage('Network request failed'))
-            .toBe('İşlem tamamlanamadı. Lütfen tekrar deneyin.');
+            .toBe('İşlem tamamlanamadı. Lütfen tekrar dene.');
         expect(userFacingErrorMessage('Error\n    at saveCard (/app/editor.tsx:12:4)'))
-            .toBe('İşlem tamamlanamadı. Lütfen tekrar deneyin.');
+            .toBe('İşlem tamamlanamadı. Lütfen tekrar dene.');
         expect(userFacingErrorMessage(
             'Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object. Check the render method of `EditorScreen`.',
-        )).toBe('İşlem tamamlanamadı. Lütfen tekrar deneyin.');
+        )).toBe('İşlem tamamlanamadı. Lütfen tekrar dene.');
         expect(userFacingErrorMessage('Objects are not valid as a React child (found: object with keys {id, name}).'))
-            .toBe('İşlem tamamlanamadı. Lütfen tekrar deneyin.');
+            .toBe('İşlem tamamlanamadı. Lütfen tekrar dene.');
         expect(userFacingErrorMessage('Rendered fewer hooks than during the previous render.'))
-            .toBe('İşlem tamamlanamadı. Lütfen tekrar deneyin.');
+            .toBe('İşlem tamamlanamadı. Lütfen tekrar dene.');
     });
 
     it('preserves short domain and validation messages', () => {
@@ -47,10 +47,10 @@ http://192.168.1.103:8081/node_modules/jszip/dist/jszip.min.bundle?platform=ios
         const findings = `Bulunanlar:\n${'Sahipsiz kart: 1\n'.repeat(40)}`.trim();
         expect(findings.length).toBeGreaterThan(600);
 
-        expect(userFacingErrorMessage(new Error(findings))).toBe('İşlem tamamlanamadı. Lütfen tekrar deneyin.');
+        expect(userFacingErrorMessage(new Error(findings))).toBe('İşlem tamamlanamadı. Lütfen tekrar dene.');
         expect(userFacingDialogText(findings)).toBe(findings);
-        expect(userFacingDialogText('SQLITE_BUSY: database is locked')).toBe('İşlem tamamlanamadı. Lütfen tekrar deneyin.');
-        expect(userFacingDialogText('  ')).toBe('İşlem tamamlanamadı. Lütfen tekrar deneyin.');
+        expect(userFacingDialogText('SQLITE_BUSY: database is locked')).toBe('İşlem tamamlanamadı. Lütfen tekrar dene.');
+        expect(userFacingDialogText('  ')).toBe('İşlem tamamlanamadı. Lütfen tekrar dene.');
     });
 
     it('uses a caller-provided contextual fallback', () => {

@@ -94,13 +94,13 @@ export default function TextImportOptions(props: {
                 )}
                 {renderTagRow(
                     l('Tüm notları etiketle', 'Tag all notes'),
-                    l('boşlukla ayırın', 'space separated'),
+                    l('boşlukla ayır', 'space separated'),
                     tagAllNotes,
                     setTagAllNotes,
                 )}
                 {renderTagRow(
                     l('Güncellenen notları etiketle', 'Tag updated notes'),
-                    l('boşlukla ayırın', 'space separated'),
+                    l('boşlukla ayır', 'space separated'),
                     tagUpdatedNotes,
                     setTagUpdatedNotes,
                 )}

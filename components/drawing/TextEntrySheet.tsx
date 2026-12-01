@@ -99,7 +99,7 @@ export function TextEntrySheet({
                         onChangeText={setDraft}
                         autoFocus
                         multiline
-                        placeholder={l('Yazın…', 'Type…')}
+                        placeholder={l('Yaz…', 'Type…')}
                         style={[styles.input, inkStyle]}
                         accessibilityLabel={l('Sayfaya eklenecek metin', 'Text to add to the page')}
                     />

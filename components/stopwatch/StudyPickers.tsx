@@ -54,7 +54,7 @@ interface SubjectGridPickerProps {
 }
 
 /**
- * "Ders Seçin": the TUS courses as a grid of tiles, the chosen one ticked, as TUSBuddy draws it.
+ * "Ders Seç": the TUS courses as a grid of tiles, the chosen one ticked, as TUSBuddy draws it.
  * A subject outside the list — one used before, or a new one typed under the grid — can be chosen
  * too, so a learner is never limited to the built-in courses.
  */
@@ -108,7 +108,7 @@ export function SubjectGridPicker({ selected, recentSubjects, onSelect, onClose 
                 {/* Two columns at the largest text sizes outgrow a small iPhone: the courses scroll
                     and Kapat stays pinned under them, so closing never needs a scroll first. */}
                 <ScrollView style={styles.gridScroll} contentContainerStyle={styles.gridContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-                    <Text style={[styles.title, { color: colors.textPrimary }]} accessibilityRole="header">{l('Ders seçin', 'Choose a subject')}</Text>
+                    <Text style={[styles.title, { color: colors.textPrimary }]} accessibilityRole="header">{l('Ders seç', 'Choose a subject')}</Text>
                     <View style={[styles.grid, typing && styles.hidden]} accessibilityRole="radiogroup" accessibilityLabel={l('Ders', 'Subject')}>
                         {subjects.map((subject) => {
                             const isSelected = studySubjectKey(subject) === selectedKey;
@@ -158,7 +158,7 @@ export function SubjectGridPicker({ selected, recentSubjects, onSelect, onClose 
                             style={[styles.customInput, { color: colors.textPrimary }]}
                             value={custom}
                             onChangeText={setCustom}
-                            placeholder={l('Listede olmayan bir ders yazın', 'Type a subject not in the list')}
+                            placeholder={l('Listede olmayan bir ders yaz', 'Type a subject not in the list')}
                             placeholderTextColor={colors.textMuted}
                             maxLength={MAX_SUBJECT_LENGTH}
                             autoCorrect={false}
@@ -206,7 +206,7 @@ interface StudyTypePickerProps {
 const foldQuery = (value: string) => value.toLocaleLowerCase('tr').trim();
 
 /**
- * "Tür Seçin": every type of study in one list with a search field above it — "1. Tekrar" to
+ * "Tür Seç": every type of study in one list with a search field above it — "1. Tekrar" to
  * "8. Tekrar" and the five other kinds — as TUSBuddy lists them. Choosing one closes the list.
  */
 export function StudyTypePicker({ kind, pass, onSelect, onClose }: StudyTypePickerProps) {

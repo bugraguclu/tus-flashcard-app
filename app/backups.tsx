@@ -91,8 +91,8 @@ export default function BackupsScreen() {
     const pull = usePullToRefresh({
         scrollRef,
         labels: {
-            refreshing: l('Yedekleriniz yenileniyor…', 'Refreshing your backups…'),
-            done: l('Yedekleriniz güncel', 'Your backups are up to date'),
+            refreshing: l('Yedeklerin yenileniyor…', 'Refreshing your backups…'),
+            done: l('Yedeklerin güncel', 'Your backups are up to date'),
         },
         onRefresh: async () => {
             try {
@@ -137,9 +137,9 @@ export default function BackupsScreen() {
             } catch (e) {
                 console.warn('[Backups] manual backup failed:', e);
                 const message = e instanceof BackupNameError && e.code === 'duplicate'
-                    ? l('Bu adla bir yedek zaten var. Başka bir ad seçin.', 'A backup with this name already exists. Choose another name.')
+                    ? l('Bu adla bir yedek zaten var. Başka bir ad seç.', 'A backup with this name already exists. Choose another name.')
                     : e instanceof BackupNameError && e.code === 'empty'
-                        ? l('Bir yedek adı girin.', 'Enter a backup name.')
+                        ? l('Bir yedek adı gir.', 'Enter a backup name.')
                         : e instanceof BackupNameError && e.code === 'invalid-extension'
                             ? l('Yedek adı .json uzantılı olmalı.', 'Backup names must use the .json extension.')
                             : e instanceof BackupNameError && e.code === 'too-long'
@@ -151,7 +151,7 @@ export default function BackupsScreen() {
             }
         });
 
-    const recoveryCopyMessage = () => l('Bu kurtarma kopyası hasarlı satırlar içerir. Paylaş ile ham dosyayı dışa aktarın; doğrudan geri yüklenemez.', 'This recovery copy contains damaged rows. Use Share to export its raw file; it cannot be restored directly.');
+    const recoveryCopyMessage = () => l('Bu kurtarma kopyası hasarlı satırlar içerir. Paylaş ile ham dosyayı dışa aktar; doğrudan geri yüklenemez.', 'This recovery copy contains damaged rows. Use Share to export its raw file; it cannot be restored directly.');
 
     const handleRestore = (name: string) => {
         const readOnly = readOnlyTabMessage();

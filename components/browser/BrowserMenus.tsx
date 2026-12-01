@@ -155,14 +155,14 @@ export function SelectionMenuModal({
         if (catalogProtected) {
             alert(
                 l('Katalog Korumalı', 'Catalog Protected'),
-                l('TUS Kartları paketindeki notlar silinemez. Çalışmak istemediğiniz kartları askıya alabilirsiniz.', 'Notes in the TUS Kartları pack cannot be deleted. You can suspend cards you don’t want to study.')
+                l('TUS Kartları paketindeki notlar silinemez. Çalışmak istemediğin kartları askıya alabilirsin.', 'Notes in the TUS Kartları pack cannot be deleted. You can suspend cards you don’t want to study.')
             );
             return;
         }
         close();
         confirm(
             l('Notları sil', 'Delete Notes'),
-            l(`${selectedNoteIds.length} not ve bu notlara bağlı tüm kartlar silinecek. Silme sonrasında geri alabilirsiniz.`, `${selectedNoteIds.length} notes and all cards belonging to them will be deleted. You can undo after deletion.`),
+            l(`${selectedNoteIds.length} not ve bu notlara bağlı tüm kartlar silinecek. Silme sonrasında geri alabilirsin.`, `${selectedNoteIds.length} notes and all cards belonging to them will be deleted. You can undo after deletion.`),
             () => {
                 try {
                     const deletion = deleteNotes(selectedNoteIds);
@@ -271,7 +271,7 @@ export function SelectionMenuModal({
                         icon={<InfoCircleGlyph color={iconColor} size={20} />}
                         label={selectedCardIds.size === 1
                             ? l('Kart bilgisi', 'Card info')
-                            : tableMode === 'notes' ? l('Kart bilgisi (tek not seçin)', 'Card info (select one note)') : l('Kart bilgisi (tek kart seçin)', 'Card info (select one card)')}
+                            : tableMode === 'notes' ? l('Kart bilgisi (tek not seç)', 'Card info (select one note)') : l('Kart bilgisi (tek kart seç)', 'Card info (select one card)')}
                         accessibilityLabel={tableMode === 'notes' ? l('Notun ilk kartının bilgisi', "Info for the note's first card") : l('Kart bilgisi', 'Card info')}
                         disabled={selectedCardIds.size !== 1}
                         onPress={() => {
@@ -689,7 +689,7 @@ export function BrowserOptionsModal({
                 <Divider />
                 <SwitchRow
                     title={l('Görsel önizlemeleri göster', 'Show image previews')}
-                    summary={l('Görsele dokunarak veya basılı tutarak Kartlarım içinde açın.', 'Tap or hold an image to open it within the Card Browser.')}
+                    summary={l('Görsele dokunarak veya basılı tutarak Kartlarım içinde aç.', 'Tap or hold an image to open it within the Card Browser.')}
                     value={showImageThumbnails}
                     onValueChange={(value) => updateBrowserOption('thumbnails', value)}
                     style={styles.dialogRow}

@@ -237,7 +237,7 @@ export function formatPlanClock(minutes: number): string {
 
 export interface StudyWorkload {
     subject: string;
-    /** Which pass through the course this is ("Kaçıncı tekrardasınız?"), 1–8. */
+    /** Which pass through the course this is ("Kaçıncı tekrardasın?"), 1–8. */
     pass: number;
     /** The learner's own rating of the course, 1–10. */
     proficiency: number;
@@ -300,7 +300,7 @@ export function recommendedCourseHours(subject: string, pass: number, proficienc
 export interface DetailedPlanDraft {
     startYmd: string;
     deadlineYmd: string;
-    /** "Hedeflediğiniz TUS", written into each block's note. */
+    /** "Hedeflediğin TUS", written into each block's note. */
     targetExam: string;
     /** Courses in the order they are studied. */
     courses: StudyWorkload[];

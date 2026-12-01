@@ -193,8 +193,8 @@ export default function StudyCalendarScreen() {
         scrollRef: listRef,
         busy: loading,
         labels: {
-            refreshing: l('Çalışmalarınız yenileniyor…', 'Refreshing your sessions…'),
-            done: l('Çalışmalarınız güncel', 'Your sessions are up to date'),
+            refreshing: l('Çalışmaların yenileniyor…', 'Refreshing your sessions…'),
+            done: l('Çalışmaların güncel', 'Your sessions are up to date'),
         },
         onRefresh: () => {
             setSchedulingRevision(getSchedulingRevision());
@@ -385,7 +385,7 @@ export default function StudyCalendarScreen() {
             invalidateCollection();
         } catch (saveError) {
             console.warn('[StudyCalendar] edit failed:', saveError);
-            alert(l('Kaydedilemedi', 'Could not save'), l('Oturum kaydedilemedi. Lütfen yeniden deneyin.', 'The session could not be saved. Please try again.'));
+            alert(l('Kaydedilemedi', 'Could not save'), l('Oturum kaydedilemedi. Lütfen yeniden dene.', 'The session could not be saved. Please try again.'));
         }
     }, [l, invalidateCollection]);
 
@@ -451,7 +451,7 @@ export default function StudyCalendarScreen() {
                                 invalidateCollection();
                             } catch (deleteError) {
                                 console.warn('[StudyCalendar] delete failed:', deleteError);
-                                alert(l('Silinemedi', 'Could not delete'), l('Oturum silinemedi. Lütfen yeniden deneyin.', 'The session could not be deleted. Please try again.'));
+                                alert(l('Silinemedi', 'Could not delete'), l('Oturum silinemedi. Lütfen yeniden dene.', 'The session could not be deleted. Please try again.'));
                             }
                         },
                         { destructive: true },
@@ -698,7 +698,7 @@ interface StudyDaySection {
     title: string;
     data: StudySession[];
     plans: StudyPlanBlock[];
-    /** Up to today with no session: "Hiç çalışmanız yok!". */
+    /** Up to today with no session: "Hiç çalışman yok!". */
     noStudy: boolean;
     /** From today on with nothing planned: "Planlanmış çalışma yok!". */
     noPlan: boolean;

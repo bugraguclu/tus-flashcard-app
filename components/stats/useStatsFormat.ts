@@ -27,6 +27,6 @@ export function useStatsFormat() {
         duration: (ms: number) => formatStudyDuration(ms, locale),
         seconds: (value: number) => formatSeconds(value, locale),
         /** The caption line under an idle chart. */
-        chartHint: l('Ayrıntı için bir sütuna dokunun ya da parmağınızı kaydırın', 'Tap a bar or slide across the chart for details'),
+        chartHint: l('Ayrıntı için bir sütuna dokun ya da parmağını kaydır', 'Tap a bar or slide across the chart for details'),
     }), [l, locale, localeTag]);
 }

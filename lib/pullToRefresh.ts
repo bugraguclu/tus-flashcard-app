@@ -1,7 +1,7 @@
 /**
  * Pull-to-refresh for the app's data views: pull the list down past a threshold, let go, and the
  * screen reads its data from the collection again. While pulling the indicator says "Yenilemek
- * için çekin", past the threshold "Yenilemek için bırakın", then "<subject> yenileniyor…" and
+ * için çek", past the threshold "Yenilemek için bırak", then "<subject> yenileniyor…" and
  * finally "<subject> güncel" before it folds away. This module holds the UI-free part: the
  * thresholds, the phase a pull is in and the refresh run with its timings.
  */
@@ -41,7 +41,7 @@ export function pullPhase(run: RefreshRunState, armed: boolean): PullPhase {
     return armed ? 'armed' : 'pulling';
 }
 
-/** Screen-specific words, e.g. "Çalışmalarınız yenileniyor…" and "Çalışmalarınız güncel". */
+/** Screen-specific words, e.g. "Çalışmaların yenileniyor…" and "Çalışmaların güncel". */
 export interface PullRefreshLabels {
     refreshing: string;
     done: string;
@@ -53,16 +53,16 @@ type Localize = (tr: string, en: string) => string;
 export function pullPhaseText(phase: PullPhase, labels: PullRefreshLabels, l: Localize): string {
     switch (phase) {
         case 'pulling':
-            return l('Yenilemek için çekin', 'Pull to refresh');
+            return l('Yenilemek için çek', 'Pull to refresh');
         case 'armed':
-            return l('Yenilemek için bırakın', 'Release to refresh');
+            return l('Yenilemek için bırak', 'Release to refresh');
         case 'refreshing':
             return labels.refreshing;
         case 'done':
             return labels.done;
         case 'failed':
         default:
-            return l('Yenilenemedi, yeniden deneyin', 'Could not refresh, try again');
+            return l('Yenilenemedi, yeniden dene', 'Could not refresh, try again');
     }
 }
 

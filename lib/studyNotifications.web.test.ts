@@ -63,7 +63,7 @@ describe('web study reminders', () => {
         await vi.advanceTimersByTimeAsync(60 * 1000);
         expect(FakeNotification.shown).toHaveLength(1);
         expect(FakeNotification.shown[0].title).toBe('Çalışma zamanı');
-        expect(FakeNotification.shown[0].options.body).toBe('12 tekrar kartı sizi bekliyor.');
+        expect(FakeNotification.shown[0].options.body).toBe('12 tekrar kartı seni bekliyor.');
     });
 
     it('stays quiet when the due reviews do not pass the threshold, and tries again the next day', async () => {

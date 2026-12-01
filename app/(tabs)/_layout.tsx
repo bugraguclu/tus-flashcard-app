@@ -123,8 +123,8 @@ export default function TabLayout() {
             lastAndroidBackPressRef.current = now;
             ToastAndroid.show(
                 pathname === '/'
-                    ? l('Çalışmadan çıkmak için tekrar geri basın', 'Press back again to leave study')
-                    : l('Uygulamadan çıkmak için tekrar geri basın', 'Press back again to exit'),
+                    ? l('Çalışmadan çıkmak için tekrar geri bas', 'Press back again to leave study')
+                    : l('Uygulamadan çıkmak için tekrar geri bas', 'Press back again to exit'),
                 ToastAndroid.SHORT,
             );
             return true;

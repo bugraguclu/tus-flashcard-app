@@ -1022,7 +1022,7 @@ export default function StudyScreen() {
                     buildQueue();
                 }
                 alert(l('Kayıt başarısız', 'Save failed'), userFacingErrorMessage(e,
-                    l('Yanıt kaydedilemedi. Lütfen tekrar deneyin.', 'Could not save the answer. Please try again.')));
+                    l('Yanıt kaydedilemedi. Lütfen tekrar dene.', 'Could not save the answer. Please try again.')));
                 return;
             }
             // The leech action may have suspended the card, which then leaves the session: say so.
@@ -1118,7 +1118,7 @@ export default function StudyScreen() {
                     return choose(
                         l('Zaman kutusu', 'Timebox'),
                         l(
-                            `${checkpoint.minutes} dakikada ${checkpoint.cards} kart çalıştınız. Devam yeni bir süre başlatır; Bitir sizi deste listesine götürür.`,
+                            `${checkpoint.minutes} dakikada ${checkpoint.cards} kart çalıştın. Devam yeni bir süre başlatır; Bitir seni deste listesine götürür.`,
                             `You studied ${checkpoint.cards} ${checkpoint.cards === 1 ? 'card' : 'cards'} in ${checkpoint.minutes} ${checkpoint.minutes === 1 ? 'minute' : 'minutes'}. Continue starts a new block; Finish takes you to the deck list.`,
                         ),
                         l('Devam', 'Continue'),
@@ -1338,7 +1338,7 @@ export default function StudyScreen() {
             buildQueue({ newCardsStudiedToday: restoredStats.newCardsToday, keepOrder: true });
         } catch (error) {
             alert(l('Kayıt başarısız', 'Save failed'), userFacingErrorMessage(error,
-                l('Geri alma kaydedilemedi. Lütfen tekrar deneyin.', 'Could not save undo. Please try again.')));
+                l('Geri alma kaydedilemedi. Lütfen tekrar dene.', 'Could not save undo. Please try again.')));
         } finally {
             isMutatingRef.current = false;
         }
@@ -1408,7 +1408,7 @@ export default function StudyScreen() {
             buildQueue({ newCardsStudiedToday: restoredStats.newCardsToday, keepOrder: true });
         } catch (error) {
             alert(l('Kayıt başarısız', 'Save failed'), userFacingErrorMessage(error,
-                l('Yineleme kaydedilemedi. Lütfen tekrar deneyin.', 'Could not save redo. Please try again.')));
+                l('Yineleme kaydedilemedi. Lütfen tekrar dene.', 'Could not save redo. Please try again.')));
         } finally {
             isMutatingRef.current = false;
         }
@@ -2772,16 +2772,16 @@ export default function StudyScreen() {
         && Boolean(selectedDeckName && getDeckByName(selectedDeckName)?.catalogPack === BKA_CATALOG_PACK);
     // A new learner's first deck is empty, and the free pack is the quickest way to cards: it
     // installs over this screen and opens on the pack (CatalogUnlockSheet's onUnlocked).
-    // Two short centred lines: the whole sentence wrapped on a phone and left "ekleyin" alone.
+    // Two short centred lines: the whole sentence wrapped on a phone and left "ekle" alone.
     const emptyDeckCatalogOffer = isCatalogPurchaseSimulationEnabled() && catalogTier !== 'full' ? (
         <View style={styles.catalogOffer}>
             <Button
                 variant="secondary"
                 style={styles.emptyActionWidth}
-                label={l('Hazır TUS kartlarını ekleyin', 'Add ready-made TUS cards')}
+                label={l('Hazır TUS kartlarını ekle', 'Add ready-made TUS cards')}
                 onPress={() => setCatalogUnlockVisible(true)}
                 accessibilityLabel={l(
-                    `Hazır ${formatCount(BKA_MANIFEST.totals.cards, 'tr')} TUS kartını ücretsiz ekleyin`,
+                    `Hazır ${formatCount(BKA_MANIFEST.totals.cards, 'tr')} TUS kartını ücretsiz ekle`,
                     `Add ${formatCount(BKA_MANIFEST.totals.cards, 'en')} ready-made TUS cards for free`,
                 )}
             />
@@ -2800,10 +2800,10 @@ export default function StudyScreen() {
             accessibilityRole="button"
             accessibilityLabel={l('TUS Kartları tam paketini ücretsiz aç', 'Unlock the full TUS Cards package for free')}
         >
-            <Text style={styles.catalogPurchaseBtnText}>{l('Tam paketi ücretsiz açın', 'Unlock the Full Pack for Free')}</Text>
+            <Text style={styles.catalogPurchaseBtnText}>{l('Tam paketi ücretsiz aç', 'Unlock the Full Pack for Free')}</Text>
             <Text style={styles.catalogPurchaseBtnHint}>
                 {l(
-                    `Ödeme olmadan ${formatCount(BKA_MANIFEST.totals.cards, locale)} kartın tamamına erişin`,
+                    `Ödeme olmadan ${formatCount(BKA_MANIFEST.totals.cards, locale)} kartın tamamına eriş`,
                     `Access all ${formatCount(BKA_MANIFEST.totals.cards, locale)} cards without payment`,
                 )}
             </Text>
@@ -3038,14 +3038,14 @@ export default function StudyScreen() {
                             typeAnswerFocusRef.current = { focused: false, blurredAt: lostFocus ? Date.now() : null };
                             setTypeAnswerFocused(false);
                         }}
-                        placeholder={l('Yanıtınızı yazın…', 'Type your answer…')}
+                        placeholder={l('Yanıtını yaz…', 'Type your answer…')}
                         placeholderTextColor={colors.textMuted}
                         autoCapitalize="none"
                         autoCorrect={false}
                         maxLength={MAX_TYPE_ANSWER_CHARS}
                         returnKeyType="done"
                         onSubmitEditing={() => submitTypedAnswer(typedAnswer)}
-                        accessibilityLabel={l('Yanıtınız', 'Your answer')}
+                        accessibilityLabel={l('Yanıtın', 'Your answer')}
                     />
                 ) : null}
                 {!showingAnswer ? (
@@ -3328,12 +3328,12 @@ export default function StudyScreen() {
                             <Text style={styles.emptyTitle}>{l('Şimdilik hepsi bu kadar', 'That’s All for Now')}</Text>
                             <Text style={styles.countdownText}>{countdown}</Text>
                             <Text style={styles.emptyDesc}>
-                                {l('Şu anda hazır olan tüm kartları tamamladınız. ', 'You’ve completed every card currently available. ')}
+                                {l('Şu anda hazır olan tüm kartları tamamladın. ', 'You’ve completed every card currently available. ')}
                                 {l(
                                     `${upcomingCardsCount > 0 ? upcomingCardsCount : (queueStats.learningCount > 0 ? queueStats.learningCount : 1)} kart süre dolunca gösterilecek.`,
                                     `${upcomingCardsCount > 0 ? upcomingCardsCount : (queueStats.learningCount > 0 ? queueStats.learningCount : 1)} ${(upcomingCardsCount || queueStats.learningCount) === 1 ? 'card' : 'cards'} will appear when time is up.`,
                                 )}
-                                {l(' İsterseniz beklemeden devam edebilirsiniz.', ' You can also continue without waiting.')}
+                                {l(' İstersen beklemeden devam edebilirsin.', ' You can also continue without waiting.')}
                             </Text>
                             <Button
                                 style={styles.primaryActionBtn}
@@ -3354,7 +3354,7 @@ export default function StudyScreen() {
                             />
                             {trialPurchaseAction}
                             <Text style={styles.emptySub}>
-                                {l('Bugün tüm destelerde', 'You gave')} <Text style={{ fontWeight: '600' }}>{sessionStats.reviewed}</Text> {l('cevap verdiniz.', sessionStats.reviewed === 1 ? 'answer today across all decks.' : 'answers today across all decks.')}
+                                {l('Bugün tüm destelerde', 'You gave')} <Text style={{ fontWeight: '600' }}>{sessionStats.reviewed}</Text> {l('cevap verdin.', sessionStats.reviewed === 1 ? 'answer today across all decks.' : 'answers today across all decks.')}
                             </Text>
                         </View>
                     ) : emptyStateDeck?.isFiltered && emptyStateDeck.filteredDeckEmpty ? (
@@ -3387,7 +3387,7 @@ export default function StudyScreen() {
                             title={l('Bu Deste Henüz Boş', 'This Deck is Empty')}
                             body={selectedDeckName
                                 ? l(
-                                    `“${reviewerDeckTitle}” destesinde henüz kart bulunmuyor. Yeni kart ekleyerek çalışmaya başlayabilirsiniz.`,
+                                    `“${reviewerDeckTitle}” destesinde henüz kart bulunmuyor. Yeni kart ekleyerek çalışmaya başlayabilirsin.`,
                                     `There are no cards in “${reviewerDeckTitle}” yet. Add cards to start studying.`,
                                 )
                                 : l('Bu kapsamda henüz kart bulunmuyor.', 'There are no cards in this scope yet.')}
@@ -3441,7 +3441,7 @@ export default function StudyScreen() {
                             {heldBackReviewCount > 0 ? (
                                 <Text style={styles.emptyInfo}>
                                     {l(
-                                        `Günlük tekrar limiti doldu — ${heldBackReviewCount} tekrar kartı süre dolunca gösterilecek. Devam etmek isterseniz limiti Deste Seçenekleri’nden artırabilirsiniz.`,
+                                        `Günlük tekrar limiti doldu — ${heldBackReviewCount} tekrar kartı süre dolunca gösterilecek. Devam etmek istersen limiti Deste Seçenekleri’nden artırabilirsin.`,
                                         `Today's review limit was reached — ${heldBackReviewCount} review cards will appear when time is up. To continue, increase the limit in Deck Options.`,
                                     )}
                                 </Text>
@@ -3472,7 +3472,7 @@ export default function StudyScreen() {
                                 accessibilityLabel={l('Destelere dön', 'Back to decks')}
                             />
                             <Text style={styles.emptySub}>
-                                {l('Bugün tüm destelerde', 'You gave')} <Text style={{ fontWeight: '600' }}>{sessionStats.reviewed}</Text> {l('cevap verdiniz.', sessionStats.reviewed === 1 ? 'answer today across all decks.' : 'answers today across all decks.')}
+                                {l('Bugün tüm destelerde', 'You gave')} <Text style={{ fontWeight: '600' }}>{sessionStats.reviewed}</Text> {l('cevap verdin.', sessionStats.reviewed === 1 ? 'answer today across all decks.' : 'answers today across all decks.')}
                             </Text>
                             {trialPurchaseAction}
                         </View>
@@ -3586,7 +3586,7 @@ export default function StudyScreen() {
                 title={l('Deste seç', 'Select Deck')}
                 allDecksLabel={l('Tüm desteler', 'All Decks')}
                 searchPlaceholder={l('Desteleri filtrele', 'Filter decks')}
-                emptySearchLabel={l('Aramanızla eşleşen deste yok. Kelimelerin başını yazın; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
+                emptySearchLabel={l('Aramanla eşleşen deste yok. Kelimelerin başını yaz; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
                 cancelLabel={t('common.cancel')}
                 closeAccessibilityLabel={l('Deste seçiciyi kapat', 'Close deck picker')}
                 searchAccessibilityLabel={l('Deste ara', 'Search decks')}

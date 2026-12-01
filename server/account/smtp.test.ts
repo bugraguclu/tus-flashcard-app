@@ -94,11 +94,11 @@ describe('SMTP delivery', () => {
 
         const [message] = relay.messages;
         const subject = /^Subject: =\?UTF-8\?B\?([^?]+)\?=/m.exec(message)?.[1];
-        expect(Buffer.from(subject!, 'base64').toString('utf8')).toBe('482913 · TusAnkim şifre yenileme kodunuz');
+        expect(Buffer.from(subject!, 'base64').toString('utf8')).toBe('482913 · TusAnkim şifre yenileme kodun');
         expect(message).toMatch(/^Message-ID: <[0-9a-f]+@tusankim\.app>$/m);
         expect(decodePart(message, 'text/plain')).toContain('482 913');
         expect(decodePart(message, 'text/plain')).toContain('Merhaba Ayşe Yılmaz,');
-        expect(decodePart(message, 'text/html')).toContain('Şifrenizi yenileyin');
+        expect(decodePart(message, 'text/html')).toContain('Şifreni yenile');
     });
 
     it('escapes the learner’s name in the HTML part', () => {

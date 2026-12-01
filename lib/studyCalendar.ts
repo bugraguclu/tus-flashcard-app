@@ -420,7 +420,7 @@ function timerSession(record: StudySessionRecord, dayNumber: number): StudySessi
 }
 
 /**
- * The Kronometre's "Son Çalışmalarınız": today and the days before it, newest day first, each
+ * The Kronometre's "Son Çalışmaların": today and the days before it, newest day first, each
  * with its latest session first, as TUSBuddy's stopwatch lists them. Days without study are kept,
  * so the timeline can say so instead of skipping them.
  */

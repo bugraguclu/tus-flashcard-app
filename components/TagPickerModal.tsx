@@ -252,7 +252,7 @@ export default function TagPickerModal({
                 />
                 {onRenameTag && (
                     <Text style={styles.renameHint}>
-                        {l('Yeniden adlandırmak için bir etikete basılı tutun.', 'Hold a tag to rename it.')}
+                        {l('Yeniden adlandırmak için bir etikete basılı tut.', 'Hold a tag to rename it.')}
                     </Text>
                 )}
             </View>
@@ -280,7 +280,7 @@ export default function TagPickerModal({
                         />
                     </View>
                     <Text style={[Type.caption, styles.addHelperText]}>
-                        {l('Birden fazla etiketi boşlukla ayırın. Alt etiket için :: kullanın (ör. farmakoloji::antibiyotik).', 'Separate several tags with spaces. Use :: for a sub-tag (e.g. pharmacology::antibiotics).')}
+                        {l('Birden fazla etiketi boşlukla ayır. Alt etiket için :: kullan (ör. farmakoloji::antibiyotik).', 'Separate several tags with spaces. Use :: for a sub-tag (e.g. pharmacology::antibiotics).')}
                     </Text>
                 </View>
             )}
@@ -312,7 +312,7 @@ export default function TagPickerModal({
                         <EmptyState
                             title={l('Etiket bulunamadı', 'No tags found')}
                             body={allowCreate
-                                ? l('Yeni bir etiket eklemek için arama kutusunu veya ＋ düğmesini kullanabilirsiniz.', 'Use search or ＋ to add a new tag.')
+                                ? l('Yeni bir etiket eklemek için arama kutusunu veya ＋ düğmesini kullanabilirsin.', 'Use search or ＋ to add a new tag.')
                                 : l('Koleksiyonda bu aramayla eşleşen etiket yok.', 'No collection tag matches this search.')}
                         />
                     )}

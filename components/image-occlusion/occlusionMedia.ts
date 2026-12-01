@@ -45,9 +45,9 @@ export async function pickOcclusionImage(source: 'library' | 'camera', l: Copy):
         await promptPermissionSettings({
             title: l('İzin gerekli', 'Permission Required'),
             message: source === 'camera'
-                ? l('Kamerayı kullanmak için izin vermeniz gerekiyor. Ayarlardan kamera iznini açabilirsiniz.',
+                ? l('Kamerayı kullanmak için izin vermen gerekiyor. Ayarlardan kamera iznini açabilirsin.',
                     'Allow camera access to take a photo. You can enable camera access in Settings.')
-                : l('Galeriye erişmek için izin vermeniz gerekiyor. Ayarlardan erişim iznini açabilirsiniz.',
+                : l('Galeriye erişmek için izin vermen gerekiyor. Ayarlardan erişim iznini açabilirsin.',
                     'Allow photo library access to choose a photo. You can enable access in Settings.'),
             settingsLabel: l('Ayarları Aç', 'Open Settings'),
             cancelLabel: translateActive('common.cancel'),

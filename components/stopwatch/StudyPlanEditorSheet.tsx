@@ -75,11 +75,11 @@ export default function StudyPlanEditorSheet({ plan, isNew, recentSubjects, onCl
     const problem = studyPlanProblem(draft);
     const messages: Record<StudyPlanProblem, string> = {
         title: l(`Plan adı 1–${MAX_PLAN_TITLE_LENGTH} karakter olmalıdır.`, `The plan name must be 1–${MAX_PLAN_TITLE_LENGTH} characters.`),
-        subject: l('Bir ders seçin.', 'Choose a subject.'),
-        range: l('En fazla iki yıllık geçerli bir tarih aralığı seçin.', 'Choose a valid date range of up to two years.'),
-        weekdays: l('En az bir çalışma günü seçin.', 'Choose at least one day.'),
+        subject: l('Bir ders seç.', 'Choose a subject.'),
+        range: l('En fazla iki yıllık geçerli bir tarih aralığı seç.', 'Choose a valid date range of up to two years.'),
+        weekdays: l('En az bir çalışma günü seç.', 'Choose at least one day.'),
         time: l('Çalışma aynı gün içinde bitmeli ve süresi sıfırdan büyük olmalıdır.', 'The block must end the same day and last more than zero minutes.'),
-        noOccurrence: l('Seçilen aralıkta çalışma gününüz bulunmuyor.', 'None of the chosen days falls in this range.'),
+        noOccurrence: l('Seçilen aralıkta çalışma günün bulunmuyor.', 'None of the chosen days falls in this range.'),
     };
     const startDate = new Date(2000, 0, 1, Math.floor(draft.startMinute / 60), draft.startMinute % 60);
     const hours = Math.floor(draft.durationMinutes / 60);
@@ -90,7 +90,7 @@ export default function StudyPlanEditorSheet({ plan, isNew, recentSubjects, onCl
             visible={plan !== null}
             pageKey={dates.visible ? 'dates' : 'form'}
             onClose={dates.visible ? dates.close : onClose}
-            title={dates.visible ? l('Tarih aralığı', 'Date range') : step === 'subject' ? l('Ders seçin', 'Choose a subject') : isNew ? l('Sade Plan', 'Simple Plan') : l('Çalışma Planı', 'Study Plan')}
+            title={dates.visible ? l('Tarih aralığı', 'Date range') : step === 'subject' ? l('Ders seç', 'Choose a subject') : isNew ? l('Sade Plan', 'Simple Plan') : l('Çalışma Planı', 'Study Plan')}
             avoidKeyboard
         >
             {dates.visible ? (
@@ -126,7 +126,7 @@ export default function StudyPlanEditorSheet({ plan, isNew, recentSubjects, onCl
                         <ListRow
                             title={draft.subject}
                             onPress={() => setStep('subject')}
-                            accessibilityLabel={l(`Ders: ${draft.subject}. Değiştirmek için dokunun.`, `Subject: ${draft.subject}. Tap to change.`)}
+                            accessibilityLabel={l(`Ders: ${draft.subject}. Değiştirmek için dokun.`, `Subject: ${draft.subject}. Tap to change.`)}
                         />
                     </Card>
 

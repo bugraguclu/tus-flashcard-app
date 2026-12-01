@@ -42,7 +42,7 @@ export default function AccountScreen() {
 
     const signOut = () => confirm(
         l('Oturum kapatılsın mı?', 'Sign out?'),
-        l('Kartlarınız bu cihazda kalır. İstediğiniz zaman yeniden giriş yapabilirsiniz.', 'Your cards stay on this device. You can sign in again at any time.'),
+        l('Kartların bu cihazda kalır. İstediğin zaman yeniden giriş yapabilirsin.', 'Your cards stay on this device. You can sign in again at any time.'),
         () => {
             void account.signOut();
             goBack();
@@ -60,7 +60,7 @@ export default function AccountScreen() {
                 {header}
                 <EmptyState
                     title={l('Oturum açık değil', 'You’re not signed in')}
-                    body={l('Kartlarınız bu cihazda kalır.', 'Your cards stay on this device.')}
+                    body={l('Kartların bu cihazda kalır.', 'Your cards stay on this device.')}
                     action={account.status !== 'disabled'
                         ? <Button label={l('Giriş yap', 'Sign in')} onPress={() => router.replace('/sign-in' as never)} style={styles.stretch} />
                         : undefined}
@@ -98,7 +98,7 @@ export default function AccountScreen() {
                             />
                         )}
                     >
-                        {l('E-postanız doğrulanmadı. Doğrularsanız şifrenizi unuttuğunuzda hesabınıza dönebilirsiniz.', 'Your email isn’t verified. Verifying it lets you get back in if you forget your password.')}
+                        {l('E-postan doğrulanmadı. Doğrularsan şifreni unuttuğunda hesabına dönebilirsin.', 'Your email isn’t verified. Verifying it lets you get back in if you forget your password.')}
                     </Notice>
                 ) : null}
                 {message ? <Notice tone="success">{message}</Notice> : null}
@@ -106,8 +106,8 @@ export default function AccountScreen() {
                 <AccountSyncSection />
 
                 <Section footnote={sync.status.enabled
-                    ? l('Hesabınız adınızı, e-postanızı ve eşitlenen çalışmanızı tutar. Oturumu kapatırsanız kartlarınız bu cihazda kalır.', 'Your account keeps your name, email and synced study. If you sign out, your cards stay on this device.')
-                    : l('Kartlarınız ve çalışma geçmişiniz yalnızca bu cihazda saklanır; eşitlemeyi açmadıkça hesap onlara dokunmaz.', 'Your cards and study history are kept only on this device; the account never touches them unless you turn on sync.')}>
+                    ? l('Hesabın adını, e-postanı ve eşitlenen çalışmanı tutar. Oturumu kapatırsan kartların bu cihazda kalır.', 'Your account keeps your name, email and synced study. If you sign out, your cards stay on this device.')
+                    : l('Kartların ve çalışma geçmişin yalnızca bu cihazda saklanır; eşitlemeyi açmadıkça hesap onlara dokunmaz.', 'Your cards and study history are kept only on this device; the account never touches them unless you turn on sync.')}>
                     <ListRow title={l('Ad', 'Name')} value={user.name} onPress={() => toggle('name')} expanded={panel === 'name'} />
                     {panel === 'name' ? (
                         <View style={styles.panel}>
@@ -123,7 +123,7 @@ export default function AccountScreen() {
                                 user={user}
                                 onDone={(changed) => {
                                     setPanel(null);
-                                    if (changed) setMessage(l('Şifreniz değiştirildi.', 'Your password was changed.'));
+                                    if (changed) setMessage(l('Şifren değiştirildi.', 'Your password was changed.'));
                                 }}
                             />
                         </View>

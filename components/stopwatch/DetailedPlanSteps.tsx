@@ -49,7 +49,7 @@ export function CoursesStep({ courses, onChange }: { courses: StudyWorkload[]; o
         <Section
             label={l(`Dersler · Toplam ${totalHours} saat`, `Courses · ${totalHours} hours in all`)}
             footnote={l(
-                'Dersler bu sırayla programa yerleşir; okla yerlerini değiştirin. Süresi 0 olan dersler programa alınmaz. Yeterlilik kendi değerlendirmenizdir; tavsiye edilen süre yalnızca ölçülmüş derslerde gösterilir.',
+                'Dersler bu sırayla programa yerleşir; okla yerlerini değiştir. Süresi 0 olan dersler programa alınmaz. Yeterlilik kendi değerlendirmendir; tavsiye edilen süre yalnızca ölçülmüş derslerde gösterilir.',
                 'Courses are scheduled in this order; use the arrows to reorder. Courses with 0 hours are left out. Proficiency is your own rating; a recommended time is shown only where it was measured.',
             )}
         >
@@ -74,7 +74,7 @@ export function CoursesStep({ courses, onChange }: { courses: StudyWorkload[]; o
                                 <ArrowDownIcon color={colors.textSecondary} />
                             </IconButton>
                         </View>
-                        <ValueRow label={l('Kaçıncı tekrardasınız?', 'Which pass?')}>
+                        <ValueRow label={l('Kaçıncı tekrardasın?', 'Which pass?')}>
                             <Stepper
                                 value={l(`${course.pass}. Tekrar`, `Pass ${course.pass}`)}
                                 onDecrement={() => update(index, { pass: Math.max(1, Math.min(MAX_PLAN_WORKLOAD_PASS, course.pass - 1)) })}
@@ -160,7 +160,7 @@ export function CapacityStep({ draft, onChange, preview, weekdayName }: Capacity
         <>
             <Section
                 label={l('Haftalık çalışma süresi', 'Weekly study time')}
-                footnote={l(`Haftalık toplam: ${formatStudyTotal(weekly * 60_000, 'tr')}. Dinlenme günü için süreyi 0 yapın.`, `Weekly total: ${formatStudyTotal(weekly * 60_000, 'en')}. Set 0 for a rest day.`)}
+                footnote={l(`Haftalık toplam: ${formatStudyTotal(weekly * 60_000, 'tr')}. Dinlenme günü için süreyi 0 yap.`, `Weekly total: ${formatStudyTotal(weekly * 60_000, 'en')}. Set 0 for a rest day.`)}
             >
                 {WEEKDAYS_MONDAY_FIRST.map((weekday) => (
                     <ValueRow key={weekday} label={weekdayName(weekday)}>

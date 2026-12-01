@@ -17,9 +17,9 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 # İçe ve dışa aktarma
 
 Bu bölüm, başka bir yerde hazırlanmış kartları TusAnkim'e almayı (içe aktarma) ve kendi
-destelerinizi bir dosyaya kaydetmeyi (dışa aktarma) anlatır. TusAnkim, Anki'nin `.apkg` ve
+destelerini bir dosyaya kaydetmeyi (dışa aktarma) anlatır. TusAnkim, Anki'nin `.apkg` ve
 `.colpkg` paketleriyle ve CSV/TSV/TXT metin dosyalarıyla çalışır. Cihazlar arasında otomatik
-eşitleme olmadığı için bir cihazdan diğerine geçerken de bu dosyaları kullanırsınız.
+eşitleme olmadığı için bir cihazdan diğerine geçerken de bu dosyaları kullanırsın.
 
 <a id="import"></a>
 ## İçe aktarma
@@ -29,22 +29,22 @@ eşitleme olmadığı için bir cihazdan diğerine geçerken de bu dosyaları ku
 
 - **Desteler** ekranında sağ üstteki **•••** düğmesi › **İçe aktar**
 - **Ayarlar › Veri yönetimi › Deste ve verileri içe aktar**
-- Ya da dosyayı başka bir uygulamadan TusAnkim'e gönderin (bkz. [aşağıda](#open-from-files)).
+- Ya da dosyayı başka bir uygulamadan TusAnkim'e gönder (bkz. [aşağıda](#open-from-files)).
 
-1. **Dosya seç**'e dokunun ve dosyayı seçin.
+1. **Dosya seç**'e dokun ve dosyayı seç.
 2. Uygulama dosyanın türünü uzantısından anlar ve o türün seçeneklerini gösterir. Başka bir
-   dosya seçmek için **Değiştir**'e dokunun.
-3. Seçenekleri gözden geçirip alttaki **İçe aktar** düğmesine dokunun.
-4. İşlem bitince **İçe aktarma günlüğü** açılır. **Tamamlandı** sizi önceki ekrana döndürür.
+   dosya seçmek için **Değiştir**'e dokun.
+3. Seçenekleri gözden geçirip alttaki **İçe aktar** düğmesine dokun.
+4. İşlem bitince **İçe aktarma günlüğü** açılır. **Tamamlandı** seni önceki ekrana döndürür.
 
 | Dosya | Ne olur? |
 | --- | --- |
-| `.apkg` | Deste paketi: desteler, not türleri, medya ve isteğe bağlı çalışma geçmişi koleksiyonunuza **eklenir**. Adı `.zip` olarak değişmiş paketler de böyle açılır. |
-| `.colpkg` | Koleksiyon paketi: bütün koleksiyonunuzun **yerine geçer**. |
+| `.apkg` | Deste paketi: desteler, not türleri, medya ve isteğe bağlı çalışma geçmişi koleksiyonuna **eklenir**. Adı `.zip` olarak değişmiş paketler de böyle açılır. |
+| `.colpkg` | Koleksiyon paketi: bütün koleksiyonunun **yerine geçer**. |
 | `.csv`, `.tsv`, `.txt` | Metin dosyası: her satır bir not olur. |
 
-Başka bir dosya seçerseniz **Bilinmeyen dosya biçimi** uyarısı çıkar. Büyük paketlerin içe
-aktarılması zaman alabilir; düğmedeki gösterge dönerken uygulamayı açık tutun. Her paket içe
+Başka bir dosya seçersen **Bilinmeyen dosya biçimi** uyarısı çıkar. Büyük paketlerin içe
+aktarılması zaman alabilir; düğmedeki gösterge dönerken uygulamayı açık tut. Her paket içe
 aktarmasından önce otomatik bir güvenlik yedeği alınır
 (bkz. [Yedekler ve bakım](15-backups-and-maintenance.md#backup-safety)).
 
@@ -53,64 +53,64 @@ aktarmasından önce otomatik bir güvenlik yedeği alınır
 <!-- Uygulamada: dosya devri app/_layout.tsx:596-620; iOS belge türleri app.json:25-75; web sürükle-bırak components/WebAppIntegrations.tsx:58-116 -->
 
 iPhone'da bir `.apkg`, `.colpkg`, `.csv`, `.tsv` veya `.txt` dosyasını doğrudan TusAnkim'e
-gönderebilirsiniz: **Dosyalar** uygulamasında dosyaya basılı tutun (Mail'de ekin, AirDrop'ta gelen
-dosyanın üzerinde de aynı) ve **Paylaş**'a dokunup listeden **TusAnkim**'i seçin. **İçe aktar**
+gönderebilirsin: **Dosyalar** uygulamasında dosyaya basılı tut (Mail'de ekin, AirDrop'ta gelen
+dosyanın üzerinde de aynı) ve **Paylaş**'a dokunup listeden **TusAnkim**'i seç. **İçe aktar**
 ekranı dosya seçilmiş olarak açılır. `.zip` uzantılı bir paketi uygulamanın içinden
-**Dosya seç** ile açın.
+**Dosya seç** ile aç.
 
-> **Web sürümünde:** Dosyayı tarayıcı penceresinin üzerine sürükleyip bırakın; **İçe aktarmak için
-> bırakın** yazısı görünür. Uygulamayı bilgisayarınıza yüklediyseniz desteklenen dosyaları dosya
-> yöneticinizin **Birlikte aç** menüsünden de açabilirsiniz.
+> **Web sürümünde:** Dosyayı tarayıcı penceresinin üzerine sürükleyip bırak; **İçe aktarmak için
+> bırak** yazısı görünür. Uygulamayı bilgisayarına yüklediysen desteklenen dosyaları dosya
+> yöneticinin **Birlikte aç** menüsünden de açabilirsin.
 
 <a id="import-apkg"></a>
 ## Deste paketi (.apkg)
 <!-- Uygulamada: İçe aktar › İÇE AKTARMA SEÇENEKLERİ (.apkg) app/import.tsx:878-915 -->
 
 Paylaşılan desteler ve Anki'den veya TusAnkim'den dışa aktarılan desteler bu biçimdedir. Paketin
-içeriği koleksiyonunuza eklenir; sizin kartlarınızdan hiçbiri silinmez. Seçenekler:
+içeriği koleksiyonuna eklenir; senin kartlarından hiçbiri silinmez. Seçenekler:
 
 - **Çalışma ilerlemesini içe aktar** (açık): Kartlar paketteki tarihleri, aralıkları ve tekrar
-  geçmişiyle gelir. Kapalıysa kartlar yeni kart olarak gelir ve yeni kartlarınızın sonuna eklenir;
+  geçmişiyle gelir. Kapalıysa kartlar yeni kart olarak gelir ve yeni kartlarının sonuna eklenir;
   bayraklar, `marked` ve `leech` etiketleri ve paketin tekrar geçmişi alınmaz. Başkasının
-  paylaştığı bir desteyi sıfırdan çalışmak istiyorsanız kapatın.
+  paylaştığı bir desteyi sıfırdan çalışmak istiyorsan kapat.
 - **Deste ayarlarını içe aktar** (açık): Paketteki [ayar gruplarını](02-key-concepts.md#presets)
-  getirir. Sizde aynı ayarlara sahip bir grup varsa o kullanılır. Kapalıysa yeni desteler
-  varsayılan ayar grubuyla açılır; zaten var olan destelerinizin ayarları değişmez.
+  getirir. Sende aynı ayarlara sahip bir grup varsa o kullanılır. Kapalıysa yeni desteler
+  varsayılan ayar grubuyla açılır; zaten var olan destelerinin ayarları değişmez.
 - **GÜNCELLEMELER › Notları güncelle** ve **Not türlerini güncelle**: Paketteki bir not veya not
-  türü sizde de varsa ne olacağını seçer. **Yeniyse** (varsayılan): yalnızca paketteki sürüm
-  sizinkinden sonra değiştirilmişse güncellenir. **Her zaman**: her durumda paketteki sürüm yazılır.
-  **Asla**: sizdeki sürüm olduğu gibi kalır.
+  türü sende de varsa ne olacağını seçer. **Yeniyse** (varsayılan): yalnızca paketteki sürüm
+  seninkinden sonra değiştirilmişse güncellenir. **Her zaman**: her durumda paketteki sürüm yazılır.
+  **Asla**: sendeki sürüm olduğu gibi kalır.
 
 | Paketteki öğe | Ne olur? |
 | --- | --- |
-| Koleksiyonunuzda olmayan not | Kartlarıyla birlikte paketteki deste yapısına eklenir. Eksik üst desteler oluşturulur. |
-| Sizde de olan not | **Notları güncelle** seçimine göre alanları ve etiketleri güncellenir. Var olan kartlarınızın çalışma durumu hiçbir seçimde değişmez; pakette yeni olan kartlar eklenir. |
-| Sizde de olan ama not türü değişmiş not | Güncellenmez; günlükte **Not türü değişmiş olanlar** grubunda görünür. |
-| Sizdekiyle aynı adlı deste | Kartlar sizin destenize eklenir (büyük/küçük harf fark etmez). |
+| Koleksiyonunda olmayan not | Kartlarıyla birlikte paketteki deste yapısına eklenir. Eksik üst desteler oluşturulur. |
+| Sende de olan not | **Notları güncelle** seçimine göre alanları ve etiketleri güncellenir. Var olan kartlarının çalışma durumu hiçbir seçimde değişmez; pakette yeni olan kartlar eklenir. |
+| Sende de olan ama not türü değişmiş not | Güncellenmez; günlükte **Not türü değişmiş olanlar** grubunda görünür. |
+| Sendekiyle aynı adlı deste | Kartlar senin destene eklenir (büyük/küçük harf fark etmez). |
 | Aynı adlı ama yapısı farklı not türü | Paketin türü ayrı bir kopya olarak, adının sonuna `(Imported)` eklenerek gelir. |
-| Medya dosyası | Kopyalanır. Aynı adlı ama içeriği farklı bir dosyanız varsa paketinki yeni bir adla eklenir ve notlar o dosyaya bağlanır. |
+| Medya dosyası | Kopyalanır. Aynı adlı ama içeriği farklı bir dosyan varsa paketinki yeni bir adla eklenir ve notlar o dosyaya bağlanır. |
 
 > **Anki'den farkı:** Not türlerini birleştirme seçeneği yoktur. Alanları veya kart şablonları
-> değişmiş bir not türü sizinkiyle birleştirilmez; ayrı bir kopya olarak eklenir ve sizdeki notlar
+> değişmiş bir not türü seninkiyle birleştirilmez; ayrı bir kopya olarak eklenir ve sendeki notlar
 > değişmeden kalır.
 
 <a id="import-colpkg"></a>
 ## Koleksiyon paketi (.colpkg)
 <!-- Uygulamada: İçe aktar › .colpkg uyarısı app/import.tsx:916-923; Koleksiyon değiştirilsin mi? onayı app/import.tsx:449-458 -->
 
-Koleksiyon paketi, [koleksiyonunuzun](02-key-concepts.md#collection) tamamının yerine geçer:
+Koleksiyon paketi, [koleksiyonunun](02-key-concepts.md#collection) tamamının yerine geçer:
 desteler, notlar, kartlar, not türleri, ayar grupları ve tekrar geçmişi paketteki hâline döner.
 Anki'de olduğu gibi koleksiyon kendi **Yeni gün başlangıcı**, ileriden öğrenme sınırı, zaman kutusu,
 FSRS anahtarı ve günlük sınır kurallarını da getirir. Bu cihazdaki medya dosyaları, diğer uygulama
-ayarlarınız, Kronometre kayıtlarınız ve yedekleriniz olduğu gibi kalır.
+ayarların, Kronometre kayıtların ve yedeklerin olduğu gibi kalır.
 
-1. Dosyayı seçin. Seçenekler yerine bir uyarı görürsünüz.
-2. **İçe aktar**'a dokunun; **Koleksiyon değiştirilsin mi?** sorusunu **Tamam** ile onaylayın.
-3. Başlamadan önce bir güvenlik yedeği alınır. Vazgeçerseniz o yedeği **Yedekler** ekranından geri
-   yükleyebilirsiniz (bkz. [Yedeği geri yükleme](15-backups-and-maintenance.md#restore)).
+1. Dosyayı seç. Seçenekler yerine bir uyarı görürsün.
+2. **İçe aktar**'a dokun; **Koleksiyon değiştirilsin mi?** sorusunu **Tamam** ile onayla.
+3. Başlamadan önce bir güvenlik yedeği alınır. Vazgeçersen o yedeği **Yedekler** ekranından geri
+   yükleyebilirsin (bkz. [Yedeği geri yükleme](15-backups-and-maintenance.md#restore)).
 
-Koleksiyonunuzda okunamayan satırlar varsa işlem başlamadan durur ve **Önce onarın** uyarısı
-çıkar. **Onar ve optimize et**'i çalıştırıp tekrar deneyin
+Koleksiyonunda okunamayan satırlar varsa işlem başlamadan durur ve **Önce onar** uyarısı
+çıkar. **Onar ve optimize et**'i çalıştırıp tekrar dene
 (bkz. [Onar ve optimize et](15-backups-and-maintenance.md#repair)).
 
 <a id="import-text"></a>
@@ -118,23 +118,23 @@ Koleksiyonunuzda okunamayan satırlar varsa işlem başlamadan durur ve **Önce 
 <!-- Uygulamada: İçe aktar › metin dosyası seçenekleri app/import.tsx:708-876 -->
 
 Metin dosyasında her satır bir not, her sütun bir alandır. Dosyayı Excel, Numbers veya Google
-E-Tablolar ile hazırlayabilirsiniz:
+E-Tablolar ile hazırlayabilirsin:
 
-- Türkçe karakterlerin doğru görünmesi için dosyayı **UTF-8** olarak kaydedin (Excel'de
+- Türkçe karakterlerin doğru görünmesi için dosyayı **UTF-8** olarak kaydet (Excel'de
   **CSV UTF-8** biçimi).
-- İlk satırdaki "Soru, Cevap" gibi sütun başlıkları da not olarak eklenir. O satırı silin ya da
-  başına `#` koyun; `#` ile başlayan satırlar not sayılmaz.
+- İlk satırdaki "Soru, Cevap" gibi sütun başlıkları da not olarak eklenir. O satırı sil ya da
+  başına `#` koy; `#` ile başlayan satırlar not sayılmaz.
 - `.tsv` dosyalarında sütunlar sekmeyle ayrılır. `.csv` ve `.txt` dosyalarında ayırıcıyı uygulama
   tahmin eder.
 
-Dosyanın başına `#` ile başlayan satırlar yazarak seçenekleri önceden belirleyebilirsiniz:
+Dosyanın başına `#` ile başlayan satırlar yazarak seçenekleri önceden belirleyebilirsin:
 
 | Satır | Ne yapar? |
 | --- | --- |
 | `#separator:tab` | Ayırıcıyı belirler: `tab`, `comma`, `semicolon`, `pipe`, `colon`, `space` veya karakterin kendisi. |
 | `#html:true` | Alanlar HTML olarak okunur (kalın yazı, resim gibi). |
-| `#deck:Farmakoloji` | **Deste** satırında bu deste seçili gelir. Böyle bir desteniz yoksa satırın altında **Yeni deste oluşturulacak: Farmakoloji** yazar; deste ancak **İçe aktar**'a dokunduğunuzda oluşturulur. İsterseniz başka bir deste seçebilirsiniz. |
-| `#notetype:Basic` | Bu adda bir not türünüz varsa seçili gelir (büyük/küçük harf fark etmez). **Temel** türünün dosyadaki adı `Basic`'tir. |
+| `#deck:Farmakoloji` | **Deste** satırında bu deste seçili gelir. Böyle bir desten yoksa satırın altında **Yeni deste oluşturulacak: Farmakoloji** yazar; deste ancak **İçe aktar**'a dokunduğunda oluşturulur. İstersen başka bir deste seçebilirsin. |
+| `#notetype:Basic` | Bu adda bir not türün varsa seçili gelir (büyük/küçük harf fark etmez). **Temel** türünün dosyadaki adı `Basic`'tir. |
 | `#tags:deneme-1` | Bütün notlara etiket ekler. |
 | `#tags column:3` | Etiketleri 3. sütundan okur. |
 | `#deck column:4`, `#notetype column:5` | Her satırın destesini veya not türünü o sütundan okur. Olmayan desteler oluşturulur. |
@@ -157,29 +157,29 @@ Atropinin etki mekanizması?	Muskarinik reseptör antagonisti	farmakoloji
 
 - **Alanları ayıran:** Uygulama ayırıcıyı tahmin eder ve satırda **(tahmin)** yazar. Önizlemede
   sütunlar yanlış bölünmüşse buradan **Virgül**, **Noktalı virgül**, **Sekme** gibi doğru ayırıcıyı
-  seçin. Metninizde iki nokta (`:`) veya noktalı virgül varsa tahmin yanılabilir.
+  seç. Metninde iki nokta (`:`) veya noktalı virgül varsa tahmin yanılabilir.
 - **Alanlarda HTML'e izin ver:** Kapalıyken metin yazıldığı gibi görünür, satır sonları korunur.
   Açıkken `<b>` gibi etiketler biçimlendirme olarak okunur. Dosyada HTML varsa kendiliğinden açılır.
 - **Not türü** ve **Deste:** Notların hangi türle ve hangi desteye ekleneceği. Dosyada `#notetype:`
-  ve `#deck:` satırları varsa bu seçimler onlarla başlar; değiştirebilirsiniz. Deste listesinden
-  yeni bir deste de oluşturabilirsiniz. Dosya bunları bir sütundan veriyorsa satırda **Dosyadan
+  ve `#deck:` satırları varsa bu seçimler onlarla başlar; değiştirebilirsin. Deste listesinden
+  yeni bir deste de oluşturabilirsin. Dosya bunları bir sütundan veriyorsa satırda **Dosyadan
   (sütun N)** yazar.
 - **Mevcut notlar:** Aynı not türünde ilk alanı aynı olan bir not (dosyada kimlik sütunu varsa aynı
-  kimlikli not) sizde zaten varsa: **Güncelle** (varsayılan) dosyadaki içeriği yazar; eşlenmemiş
-  alanlar ve etiket sütunu yoksa etiketleriniz korunur. **Koru** satırı atlar. **Kopyala** yine de
+  kimlikli not) sende zaten varsa: **Güncelle** (varsayılan) dosyadaki içeriği yazar; eşlenmemiş
+  alanlar ve etiket sütunu yoksa etiketlerin korunur. **Koru** satırı atlar. **Kopyala** yine de
   yeni not ekler.
 - **Eşleşme kapsamı:** **Not türü** bütün destelerde eşleşme arar; **Not türü ve deste** yalnızca
-  seçtiğiniz destede kartı olan notları eşleşmiş sayar.
-- **Tüm notları etiketle** ve **Güncellenen notları etiketle:** Etiketleri boşlukla ayırarak yazın.
+  seçtiğin destede kartı olan notları eşleşmiş sayar.
+- **Tüm notları etiketle** ve **Güncellenen notları etiketle:** Etiketleri boşlukla ayırarak yaz.
   İkincisi yalnızca güncellenen notlara eklenir; örneğin `guncellendi-ekim`.
-- **ALAN EŞLEMESİ:** Her sütunun hangi alana gideceğini seçin; **Etiketler** sütunu etiket olarak
+- **ALAN EŞLEMESİ:** Her sütunun hangi alana gideceğini seç; **Etiketler** sütunu etiket olarak
   okunur, **Yok sayıldı** sütunu alınmaz. İlk alan bir sütuna eşlenmelidir. Bir alan yalnızca bir
   sütundan gelebilir. En fazla 24 sütun gösterilir.
 - **ÖNİZLEME:** İlk 5 satırın nasıl bölündüğünü gösterir.
 
-**İçe aktar**'a dokunduğunuzda var olan notlardan bazıları güncellenecekse uygulama önce
+**İçe aktar**'a dokunduğunda var olan notlardan bazıları güncellenecekse uygulama önce
 **Mevcut notlar güncellensin mi?** sorusuyla kaç notun ekleneceğini, güncelleneceğini ve
-atlanacağını gösterir ve onayınızdan sonra bir güvenlik yedeği alır. Yalnızca yeni not ekleyen bir
+atlanacağını gösterir ve onayından sonra bir güvenlik yedeği alır. Yalnızca yeni not ekleyen bir
 içe aktarma yedek almaz.
 
 <a id="import-log"></a>
@@ -188,16 +188,16 @@ içe aktarma yedek almaz.
 
 İçe aktarma bitince dosyada kaç not bulunduğu, kaçının eklendiği ve kaçının atlandığı yazar. Her
 grup başlığına dokunarak açıklamasını ve metin dosyalarında o gruptaki notları (grup başına ilk
-200 not) görebilirsiniz.
+200 not) görebilirsin.
 
 | Grup | Anlamı |
 | --- | --- |
 | **Eklenen notlar** | Yeni not olarak eklendi. |
 | **Güncellenen notlar** | Var olan bir not dosyadaki içerikle güncellendi. |
-| **Zaten mevcut olanlar** | Koleksiyonunuzda zaten vardı; değiştirilmedi. |
+| **Zaten mevcut olanlar** | Koleksiyonunda zaten vardı; değiştirilmedi. |
 | **İlk alanı eşleşenler** | İlk alanı var olan bir notla aynıydı: **Koru** seçiliyken atlandı, **Kopyala** seçiliyken yine de eklendi. |
 | **Not türü değişmiş olanlar** | Eşleşen not başka bir not türünde olduğu için güncellenmedi. |
-| **Not türü bulunamayanlar** | Satırın istediği not türü koleksiyonunuzda yok; atlandı. |
+| **Not türü bulunamayanlar** | Satırın istediği not türü koleksiyonunda yok; atlandı. |
 | **İlk alanı boş olanlar** | İlk alan boş olduğu için kart üretilemedi; atlandı. |
 
 Paketlerde günlük yalnızca sayıları gösterir; tek tek notlar listelenmez. Ek satırlar kaç kartın
@@ -215,20 +215,20 @@ okunamadığı için notların basit not türleriyle içe aktarıldığı durum.
 - Bir destenin satırındaki **•••** › **Desteyi dışa aktar:** O deste ve alt desteleri seçili gelir.
 - **Ayarlar › Veri yönetimi › Verileri dışa aktar.**
 - **Kartlarım** ekranında kartları seçip **Diğer** › **Kartları dışa aktar** (notlar görünümünde
-  **Notları dışa aktar**). Seçtiğiniz kartların notlarındaki diğer kartlar da dosyaya eklenir.
+  **Notları dışa aktar**). Seçtiğin kartların notlarındaki diğer kartlar da dosyaya eklenir.
 
-1. **Dışa aktarma biçimi**ni seçin (aşağıda).
+1. **Dışa aktarma biçimi**ni seç (aşağıda).
 2. Deste paketi veya metin dosyası için **Dışa aktarılacak desteler** listesinde desteleri
-   işaretleyin. Bir üst desteye dokunmak alt destelerini de seçer; **Tümünü seç** ve **Temizle**
+   işaretle. Bir üst desteye dokunmak alt destelerini de seçer; **Tümünü seç** ve **Temizle**
    hepsini birden değiştirir. Koleksiyon paketi her zaman koleksiyonun tamamıdır, listesi yoktur.
-3. **Dahil et** seçeneklerini belirleyin (aşağıda) ve **Dışa aktar**'a dokunun. iPhone'da paylaşım sayfası açılır: dosyayı **Dosyalar'a Kaydet** ile
-   saklayabilir, AirDrop veya Mail ile gönderebilirsiniz. Ekranda kaç not, kart ve medya dosyasının
+3. **Dahil et** seçeneklerini belirle (aşağıda) ve **Dışa aktar**'a dokun. iPhone'da paylaşım sayfası açılır: dosyayı **Dosyalar'a Kaydet** ile
+   saklayabilir, AirDrop veya Mail ile gönderebilirsin. Ekranda kaç not, kart ve medya dosyasının
    dışa aktarıldığı yazar.
 
 TUS Kartları paketi ve filtrelenmiş desteler bu listede yer almaz. Dışa aktarılan dosya
-şifrelenmez; yalnızca güvendiğiniz kişilere ve yerlere gönderin.
+şifrelenmez; yalnızca güvendiğin kişilere ve yerlere gönder.
 
-> **Web sürümünde:** Dosya bilgisayarınıza indirilir. Telefon veya tablet tarayıcısında paylaşım
+> **Web sürümünde:** Dosya bilgisayarına indirilir. Telefon veya tablet tarayıcısında paylaşım
 > sayfası açılabilir.
 
 <a id="export-formats"></a>
@@ -238,7 +238,7 @@ TUS Kartları paketi ve filtrelenmiş desteler bu listede yer almaz. Dışa akta
 | Biçim | İçinde ne var? | Ne zaman kullanılır? |
 | --- | --- | --- |
 | **Anki Koleksiyon Paketi (.colpkg)** | Bütün koleksiyon; çalışma ilerlemesi, tekrar geçmişi, ayar grupları, koleksiyon ayarları ve bütün medya dosyalarıyla. | Yeni cihaza geçerken. **Kartlarım** ekranından açıldığında yoktur. |
-| **Anki Deste Paketi (.apkg)** | Seçtiğiniz desteler veya kartlar, kullandıkları not türleri ve medya. | Bir desteyi paylaşırken veya bir bölümünü taşırken. |
+| **Anki Deste Paketi (.apkg)** | Seçtiğin desteler veya kartlar, kullandıkları not türleri ve medya. | Bir desteyi paylaşırken veya bir bölümünü taşırken. |
 | **Düz Metin Notları (.txt)** | Her not bir satırda, alanlar sekmeyle ayrılmış, başta `#` satırları. | Tabloda düzenleyip geri içe aktarmak için. |
 | **Düz Metin Kartları (.txt)** | Her kart bir satırda: soru ve cevap, kartta göründüğü hâliyle. | Okumak veya yazdırmak için; not türü bilgisi taşımaz. |
 
@@ -252,13 +252,13 @@ adı, **Kartlarım** seçimi için `secili-kartlar.apkg`; metin dosyalarında ad
 
 Paketlerde:
 
-- **Medyayı dahil et** (açık): Kartlarınızın kullandığı ve bu cihazda bulunan resim ve ses
+- **Medyayı dahil et** (açık): Kartlarının kullandığı ve bu cihazda bulunan resim ve ses
   dosyaları pakete eklenir.
 - **Çalışma programını dahil et** (yalnızca .apkg; açık, ekran tek bir desteden açıldığında
   kapalı): Açıkken kartlar ilerlemeleri, tekrar
   geçmişleri ve bayraklarıyla gider. Kapalıyken kartlar yeni kart olarak gider; geçmiş, bayraklar,
-  `marked` ve `leech` etiketleri çıkarılır. Kendi ilerlemenizi taşırken açın, desteyi başkasıyla
-  paylaşırken kapalı bırakın.
+  `marked` ve `leech` etiketleri çıkarılır. Kendi ilerlemeni taşırken aç, desteyi başkasıyla
+  paylaşırken kapalı bırak.
 - **Deste ayarlarını dahil et** (yalnızca .apkg, kapalı): Destelerin ayar grupları da pakete girer.
 - **Eski Anki sürümlerini destekle** (kapalı): Paketi, 2.1.50'den eski Anki sürümlerinin de
   açabileceği biçimde yazar.
@@ -270,34 +270,34 @@ Metin dosyalarında:
   ve ses referansları çıkarılır.
 - **Düz Metin Notları** için ayrıca **Etiketleri dahil et** (açık), **Deste adını dahil et**, **Not
   türü adını dahil et** ve **Benzersiz kimliği dahil et** (kapalı). Benzersiz kimlik açıkken dosyayı
-  sonradan geri içe aktardığınızda aynı notlar güncellenir, kopyaları oluşmaz.
+  sonradan geri içe aktardığında aynı notlar güncellenir, kopyaları oluşmaz.
 
 Dışa aktarılan dosyalar Anki'nin yazdığı gibi yazılır; bir dosya TusAnkim ile Anki arasında
-istediğiniz kadar gidip gelse de içindeki hiçbir şey değişmez.
+istediğin kadar gidip gelse de içindeki hiçbir şey değişmez.
 
 <a id="move-to-new-device"></a>
 ## Koleksiyonu yeni bir cihaza taşıma
 <!-- Uygulamada: Dışa aktar (colpkg) app/export.tsx; İçe aktar (colpkg) app/import.tsx:449-458 -->
 
-TusAnkim cihazlar arasında eşitleme yapmaz; koleksiyonu bir dosyayla taşırsınız.
+TusAnkim cihazlar arasında eşitleme yapmaz; koleksiyonu bir dosyayla taşırsın.
 
-1. Eski cihazda **Desteler › ••• › Dışa aktar**'ı açın. Bütün desteler seçili kalsın, biçim
+1. Eski cihazda **Desteler › ••• › Dışa aktar**'ı aç. Bütün desteler seçili kalsın, biçim
    **Anki Koleksiyon Paketi (.colpkg)** ve **Medyayı dahil et** açık olsun.
-2. **Dışa aktar**'a dokunun. Paylaşım sayfasında AirDrop ile yeni cihaza gönderin ya da
-   **Dosyalar'a Kaydet** ile iCloud Drive'a kaydedin.
-3. Yeni cihazda TusAnkim'i kurun, dosyayı **Paylaş › TusAnkim** ile açın, **İçe aktar**'a
-   dokunun ve **Koleksiyon değiştirilsin mi?** sorusunu onaylayın.
-4. Destelerinizi ve birkaç kartı kontrol edin. Eski cihazdaki koleksiyonu ancak bundan sonra silin.
+2. **Dışa aktar**'a dokun. Paylaşım sayfasında AirDrop ile yeni cihaza gönder ya da
+   **Dosyalar'a Kaydet** ile iCloud Drive'a kaydet.
+3. Yeni cihazda TusAnkim'i kur, dosyayı **Paylaş › TusAnkim** ile aç, **İçe aktar**'a
+   dokun ve **Koleksiyon değiştirilsin mi?** sorusunu onayla.
+4. Destelerini ve birkaç kartı kontrol et. Eski cihazdaki koleksiyonu ancak bundan sonra sil.
 
-Taşınanlar: desteler, notlar, kartlar, not türleri, ayar grupları, medya, çalışma ilerlemeniz ve
-tekrar geçmişiniz. Taşınmayanlar: uygulama ayarları (dil, tema, bildirimler), Kronometre kayıtları,
-yedekler ve TUS Kartları paketi. Paketi yeni cihazda yeniden kurarsınız; paketteki kartların
+Taşınanlar: desteler, notlar, kartlar, not türleri, ayar grupları, medya, çalışma ilerlemen ve
+tekrar geçmişin. Taşınmayanlar: uygulama ayarları (dil, tema, bildirimler), Kronometre kayıtları,
+yedekler ve TUS Kartları paketi. Paketi yeni cihazda yeniden kurarsın; paketteki kartların
 çalışma durumu bu yolla taşınmaz.
 
-Yeni cihazda daha önce kart eklediyseniz onlar silinir. Önce o desteleri **.apkg** olarak dışa
-aktarın, taşımadan sonra geri içe aktarın. Eski cihazdaki bir yedeği taşımak için de aynı yolu
-kullanırsınız (bkz. [Yedeği paylaşma](15-backups-and-maintenance.md#share-backup)). Anki'den
-geçiyorsanız [Anki ile birlikte kullanma](19-using-with-anki.md) bölümüne bakın.
+Yeni cihazda daha önce kart eklediysen onlar silinir. Önce o desteleri **.apkg** olarak dışa
+aktar, taşımadan sonra geri içe aktar. Eski cihazdaki bir yedeği taşımak için de aynı yolu
+kullanırsın (bkz. [Yedeği paylaşma](15-backups-and-maintenance.md#share-backup)). Anki'den
+geçiyorsan [Anki ile birlikte kullanma](19-using-with-anki.md) bölümüne bak.
 
 > **Anki'den farkı:** AnkiWeb hesabıyla eşitleme yoktur. Taşıma her zaman bir dosyayla yapılır ve
 > hedef cihazdaki koleksiyonun yerine geçer.
@@ -305,14 +305,14 @@ geçiyorsanız [Anki ile birlikte kullanma](19-using-with-anki.md) bölümüne b
 <a id="share-with-others"></a>
 ## Bir desteyi başkasıyla paylaşma
 
-1. Destenin satırındaki **•••** › **Desteyi dışa aktar**'a dokunun. Biçim **Anki Deste Paketi
+1. Destenin satırındaki **•••** › **Desteyi dışa aktar**'a dokun. Biçim **Anki Deste Paketi
    (.apkg)** olarak gelir.
 2. **Çalışma programını dahil et** kapalı kalsın; alıcı desteyi sıfırdan çalışır. **Medyayı dahil
    et** açık olsun.
-3. **Dışa aktar**'a dokunun ve dosyayı gönderin.
+3. **Dışa aktar**'a dokun ve dosyayı gönder.
 
 Alıcı dosyayı TusAnkim'de **İçe aktar** ile açabilir; Anki de bu paketleri açar. Kişisel not
-veya etiket içeren desteleri paylaşmadan önce gözden geçirin. TUS Kartları paketindeki desteler
+veya etiket içeren desteleri paylaşmadan önce gözden geçir. TUS Kartları paketindeki desteler
 paylaşılamaz.
 
 <a id="limits"></a>
@@ -330,7 +330,7 @@ paylaşılamaz.
 
 Dosyanın kendisi sınırı aşıyorsa **Dosya çok büyük. Paketler en fazla 400 MB, metin dosyaları en
 fazla 50 MB olabilir.** uyarısı çıkar; paketin içindeki bir sınır aşılırsa uyarı **Paket veya
-içindeki bir dosya güvenli boyut sınırını aşıyor.** der. İki durumda da koleksiyonunuz değişmez. TUS Kartları paketinden kart içeren bir dosya içe aktarılamaz; paket
+içindeki bir dosya güvenli boyut sınırını aşıyor.** der. İki durumda da koleksiyonun değişmez. TUS Kartları paketinden kart içeren bir dosya içe aktarılamaz; paket
 yalnızca uygulamanın içinden kurulur (bkz. [TUS Kartları paketi](17-tus-card-pack.md)). **Yedekler**
 ekranındaki yedekler bu ekrandan değil, kendi ekranlarından geri yüklenir.
 

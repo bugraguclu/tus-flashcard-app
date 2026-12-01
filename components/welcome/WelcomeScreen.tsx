@@ -47,11 +47,11 @@ export default function WelcomeScreen({ onChoose, offerSignIn }: {
                 <View style={styles.hero}>
                     <Image source={APP_MARK} style={styles.mark} accessibilityIgnoresInvertColors />
                     <Text style={[styles.title, { color: colors.textPrimary }]} accessibilityRole="header">
-                        {l('Hoş geldiniz', 'Welcome')}
+                        {l('Hoş geldin', 'Welcome')}
                     </Text>
                     <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
                         {l(
-                            'TUS’a kartlarla çalışın. Her kart, tam unutmak üzereyken yeniden karşınıza çıkar.',
+                            'TUS’a kartlarla çalış. Her kart, tam unutmak üzereyken yeniden karşına çıkar.',
                             'Study for TUS with flashcards. Each card comes back just before you would forget it.',
                         )}
                     </Text>
@@ -59,7 +59,7 @@ export default function WelcomeScreen({ onChoose, offerSignIn }: {
 
                 <View style={styles.choices}>
                     <Text style={[Type.caption, styles.choicesLabel, { color: colors.textSecondary }]} accessibilityRole="header">
-                        {l('Nasıl başlamak istersiniz?', 'How would you like to start?')}
+                        {l('Nasıl başlamak istersin?', 'How would you like to start?')}
                     </Text>
                     <View style={[styles.group, { backgroundColor: colors.bgCard, borderColor: colors.border }]}>
                         <ListRow
@@ -71,7 +71,7 @@ export default function WelcomeScreen({ onChoose, offerSignIn }: {
                         <ListRow
                             icon={<PencilGlyph color={colors.accent} size={22} />}
                             title={l('Kendi kartımı yazayım', 'Write my own card')}
-                            summary={l('Soru ve cevabı siz girin', 'Type in a question and its answer')}
+                            summary={l('Soru ve cevabı sen gir', 'Type in a question and its answer')}
                             onPress={() => onChoose('editor')}
                         />
                         <ListRow
@@ -89,7 +89,7 @@ export default function WelcomeScreen({ onChoose, offerSignIn }: {
                         <Button
                             variant="plain"
                             size="compact"
-                            label={l('Hesabınız var mı? Giriş yapın', 'Have an account? Sign in')}
+                            label={l('Hesabın var mı? Giriş yap', 'Have an account? Sign in')}
                             onPress={() => onChoose('signIn')}
                         />
                     ) : null}

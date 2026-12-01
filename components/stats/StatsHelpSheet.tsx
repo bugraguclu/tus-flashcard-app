@@ -19,11 +19,11 @@ export default function StatsHelpSheet({ visible, onClose }: { visible: boolean;
             'Choose a deck and period at the top; a deck includes its subdecks. Today, the study streak, card counts and the deck rows do not depend on the period. The study streak always covers the whole collection.',
         )],
         [l('Gelecek vadeler', 'Future Due'), l(
-            'Yeni kart öğrenmediğiniz ve kart unutmadığınız varsayımıyla beklenen tekrarlar; seçilen dönem kadar ileriye bakar. Gecikenlerle vadesi geçmiş kartları da gösterir. Genç kartların aralığı 21 günden kısadır, olgunlarınki 21 gün veya daha uzundur. Günlük yük, her gün ortalama kaç tekrar geleceğinin tahminidir.',
+            'Yeni kart öğrenmediğin ve kart unutmadığın varsayımıyla beklenen tekrarlar; seçilen dönem kadar ileriye bakar. Gecikenlerle vadesi geçmiş kartları da gösterir. Genç kartların aralığı 21 günden kısadır, olgunlarınki 21 gün veya daha uzundur. Günlük yük, her gün ortalama kaç tekrar geleceğinin tahminidir.',
             'Expected reviews assuming no new cards are learned and none are forgotten; looks as far ahead as the selected period. With backlog also shows overdue cards. Young cards have intervals under 21 days, mature cards 21 days or more. Daily load estimates how many reviews come up per day.',
         )],
         [l('Tekrarlar', 'Reviews'), l(
-            'Verdiğiniz cevapları veya cevaplara harcadığınız süreyi kart türüne göre gösterir; her sütun bir gün, hafta, ay veya yıldır. Filtreli, filtrelenmiş destelerde ve özel çalışmada vadesinden önce tekrarlanan ya da önizlenen kartların cevaplarıdır. Günlük ortalama bütün günlere, Çalışılan günlerde yalnızca çalıştığınız günlere bölünür.',
+            'Verdiğin cevapları veya cevaplara harcadığın süreyi kart türüne göre gösterir; her sütun bir gün, hafta, ay veya yıldır. Filtreli, filtrelenmiş destelerde ve özel çalışmada vadesinden önce tekrarlanan ya da önizlenen kartların cevaplarıdır. Günlük ortalama bütün günlere, Çalışılan günlerde yalnızca çalıştığın günlere bölünür.',
             'Shows the answers you gave, or the time spent on them, by card type, one bar per day, week, month or year. Filtered means answers in filtered decks and Custom Study to cards that were not yet due or were previewed. Daily average divides by every day; On days studied by the days you studied only.',
         )],
         [l('Saatlik dağılım', 'Hourly Breakdown'), l(
@@ -35,11 +35,11 @@ export default function StatsHelpSheet({ visible, onClose }: { visible: boolean;
             'Shows how many memory tests passed: Again counts as failed, Hard/Good/Easy as passed. Young cards had an interval under 21 days when answered; Mature cards 21 days or more. First learning steps of new cards and manual rescheduling are not counted. Today, yesterday and the last 7, 30 and 365 days follow the study-day rollover and ignore the period above. An empty cell shows —.',
         )],
         [l('Tekrar aralıkları', 'Review Intervals'), l(
-            'Tekrar kartlarınızın şu anki aralıkları. Grafik seçilen dönemden uzun aralıkları göstermez, onların sayısını altına yazar; Ortalama aralık ve En uzun aralık ise bütün tekrar kartlarını sayar.',
+            'Tekrar kartlarının şu anki aralıkları. Grafik seçilen dönemden uzun aralıkları göstermez, onların sayısını altına yazar; Ortalama aralık ve En uzun aralık ise bütün tekrar kartlarını sayar.',
             'The current intervals of your review cards. The chart leaves out intervals longer than the period and gives their count beneath it; Average interval and Longest interval count every review card.',
         )],
         [l('Grafikleri kullanma', 'Using charts'), l(
-            'Ayrıntı için sütuna dokunun; kapatmak için yeniden dokunun. Parmağınızı yana kaydırarak sütundan sütuna geçebilirsiniz. Eklenenler’de bir sütuna dokunmak o günlerde eklenen kartları Kartlarım’da açar; ayrıntısını görmek için üzerinde kaydırın.',
+            'Ayrıntı için sütuna dokun; kapatmak için yeniden dokun. Parmağını yana kaydırarak sütundan sütuna geçebilirsin. Eklenenler’de bir sütuna dokunmak o günlerde eklenen kartları Kartlarım’da açar; ayrıntısını görmek için üzerinde kaydır.',
             'Tap a bar for details and again to dismiss, or slide sideways to move from bar to bar. On Added, tapping a bar opens the cards added then in the Card Browser; slide across it for details.',
         )],
     ];

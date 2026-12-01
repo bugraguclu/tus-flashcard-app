@@ -37,16 +37,16 @@ export default function FilteredDeckHelpSheet({ visible, onClose, onNavigate }: 
                 </Text>
                 <HelpStep
                     number="1"
-                    title={l('Kartları belirleyin', 'Choose the cards')}
+                    title={l('Kartları belirle', 'Choose the cards')}
                     body={l(
-                        'Arama alanı, Kartlarım ile aynı sorgu dilini kullanır. Deste, etiket ve kart durumunu birlikte yazabilirsiniz. Örnek: deck:"TUS Kartları" is:due -is:suspended',
+                        'Arama alanı, Kartlarım ile aynı sorgu dilini kullanır. Deste, etiket ve kart durumunu birlikte yazabilirsin. Örnek: deck:"TUS Kartları" is:due -is:suspended',
                         'Search uses the same query language as Browse. You can combine deck, tag, and card-state terms. Example: deck:"TUS Kartları" is:due -is:suspended',
                     )}
                     styles={styles}
                 />
                 <HelpStep
                     number="2"
-                    title={l('Limit ve sırayı ayarlayın', 'Set the limit and order')}
+                    title={l('Limit ve sırayı ayarla', 'Set the limit and order')}
                     body={l(
                         'Limit, desteye alınacak en yüksek kart sayısıdır. Seçim sırası hem hangi kartların limite gireceğini hem de çalışma sırasını belirler.',
                         'The limit is the maximum number of cards gathered. The selected order controls both which cards fit the limit and their study order.',
@@ -55,25 +55,25 @@ export default function FilteredDeckHelpSheet({ visible, onClose, onNavigate }: 
                 />
                 <HelpStep
                     number="3"
-                    title={l('İsterseniz ikinci filtre ekleyin', 'Optionally add a second filter')}
+                    title={l('İstersen ikinci filtre ekle', 'Optionally add a second filter')}
                     body={l(
-                        'İki ayrı arama, limit ve sıralama grubunu tek destede birleştirir; örneğin vadesi gelmiş kartlarla az sayıda yeni kartı birlikte çalışabilirsiniz.',
+                        'İki ayrı arama, limit ve sıralama grubunu tek destede birleştirir; örneğin vadesi gelmiş kartlarla az sayıda yeni kartı birlikte çalışabilirsin.',
                         'Combine two groups with separate searches, limits, and orders; for example, due cards plus a small number of new cards.',
                     )}
                     styles={styles}
                 />
                 <HelpStep
                     number="4"
-                    title={l('Zamanlamayı seçin', 'Choose scheduling behavior')}
+                    title={l('Zamanlamayı seç', 'Choose scheduling behavior')}
                     body={l(
-                        'Yeniden zamanlama açıksa verdiğiniz yanıtlar kartın programını günceller. Kapalıysa deste önizleme modunda çalışır ve kartlar önceki zamanlamalarıyla ana destelerine döner.',
+                        'Yeniden zamanlama açıksa verdiğin yanıtlar kartın programını günceller. Kapalıysa deste önizleme modunda çalışır ve kartlar önceki zamanlamalarıyla ana destelerine döner.',
                         'With rescheduling on, your answers update each card’s schedule. With it off, the deck acts as a preview and cards return home with their prior schedule.',
                     )}
                     styles={styles}
                 />
-                <Notice tone="info" title={l('Bilmeniz gerekenler', 'Good to know')}>
+                <Notice tone="info" title={l('Bilmen gerekenler', 'Good to know')}>
                     {l(
-                        'Askıdaki, gömülü veya başka bir filtrelenmiş destede bulunan kartlar eklenemez. Kartlar silinmez; ana desteleriyle bağlantılarını korur. Aynı ayarlarla kartları yeniden toplamak için desteyi yeniden oluşturabilirsiniz.',
+                        'Askıdaki, gömülü veya başka bir filtrelenmiş destede bulunan kartlar eklenemez. Kartlar silinmez; ana desteleriyle bağlantılarını korur. Aynı ayarlarla kartları yeniden toplamak için desteyi yeniden oluşturabilirsin.',
                         'Suspended, buried, or already-filtered cards cannot be gathered. Cards are never deleted and keep their home-deck link. Rebuild the deck to gather cards again with the same settings.',
                     )}
                 </Notice>

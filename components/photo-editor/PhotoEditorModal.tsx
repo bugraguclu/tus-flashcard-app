@@ -308,7 +308,7 @@ export default function PhotoEditorModal({ visible, photo, onClose, onSaved }: P
         confirm(
             l('Orijinal fotoğrafa dönülsün mü?', 'Go back to the original photo?'),
             l(
-                'Kırpma, döndürme, ayarlar ve çizimler kaldırılacak. Fikrinizi değiştirirseniz geri alabilirsiniz.',
+                'Kırpma, döndürme, ayarlar ve çizimler kaldırılacak. Fikrini değiştirirsen geri alabilirsin.',
                 'The crop, rotation, adjustments and drawings will be removed. You can undo this if you change your mind.',
             ),
             () => {
@@ -328,7 +328,7 @@ export default function PhotoEditorModal({ visible, photo, onClose, onSaved }: P
         }
         confirm(
             l('Düzenlemeyi bırak?', 'Discard edits?'),
-            l('Bu fotoğrafta yaptığınız değişiklikler karta eklenmeden silinecek.', 'Your changes to this photo will be lost without being added to the card.'),
+            l('Bu fotoğrafta yaptığın değişiklikler karta eklenmeden silinecek.', 'Your changes to this photo will be lost without being added to the card.'),
             onClose,
             { destructive: true },
         );
@@ -527,8 +527,8 @@ export default function PhotoEditorModal({ visible, photo, onClose, onSaved }: P
                     accessible
                     accessibilityLabel={mode === 'draw' ? l('Fotoğraf, çizim alanı', 'Photo, drawing area') : l('Fotoğraf', 'Photo')}
                     accessibilityHint={mode === 'draw'
-                        ? l('Çizmek için parmağınızı sürükleyin', 'Drag a finger to draw')
-                        : l('Orijinalini görmek için basılı tutun', 'Press and hold to see the original')}
+                        ? l('Çizmek için parmağını sürükle', 'Drag a finger to draw')
+                        : l('Orijinalini görmek için basılı tut', 'Press and hold to see the original')}
                     {...(mode === 'draw' ? null : compareResponder.panHandlers)}
                 >
                     <View style={[StyleSheet.absoluteFill, { pointerEvents: 'none' }]}>
@@ -612,7 +612,7 @@ export default function PhotoEditorModal({ visible, photo, onClose, onSaved }: P
                     accessible={mode === 'crop' && working !== null}
                     accessibilityLabel={mode === 'crop' ? l('Kırpma çerçevesi', 'Crop frame') : undefined}
                     accessibilityHint={mode === 'crop'
-                        ? l('Bir köşeyi ya da kenarı sürükleyerek boyutlandırın, içinden sürükleyerek taşıyın', 'Drag a corner or an edge to resize it, drag inside to move it')
+                        ? l('Bir köşeyi ya da kenarı sürükleyerek boyutlandır, içinden sürükleyerek taşı', 'Drag a corner or an edge to resize it, drag inside to move it')
                         : undefined}
                 >
                     {!working || !stage

@@ -49,7 +49,7 @@ export default function CatalogUnlockSheet({ visible, onClose, onUnlocked }: Pro
             if (result.cancelled) return;
             if (!result.hasAccess) {
                 setError(l(
-                    'Kartlar açılamadı. Lütfen yeniden deneyin.',
+                    'Kartlar açılamadı. Lütfen yeniden dene.',
                     'The cards could not be unlocked. Please try again.',
                 ));
                 return;
@@ -58,7 +58,7 @@ export default function CatalogUnlockSheet({ visible, onClose, onUnlocked }: Pro
         } catch (purchaseError) {
             console.warn('[CatalogUnlockSheet] unlock failed:', purchaseError);
             setError(l(
-                'Kartlar açılamadı. Lütfen yeniden deneyin.',
+                'Kartlar açılamadı. Lütfen yeniden dene.',
                 'The cards could not be unlocked. Please try again.',
             ));
         } finally {
@@ -82,7 +82,7 @@ export default function CatalogUnlockSheet({ visible, onClose, onUnlocked }: Pro
                 <Text style={[Type.title, styles.title]} accessibilityRole="header">{BKA_CATALOG_DEFAULT_ROOT_DECK}</Text>
                 <Text style={[Type.body, styles.description]}>
                     {l(
-                        `${formatCount(BKA_MANIFEST.totals.cards, 'tr')} kartın tamamını ücretsiz açın. Çalışma ekranından ayrılmadan paket kurulacak ve bu deste seçilecek.`,
+                        `${formatCount(BKA_MANIFEST.totals.cards, 'tr')} kartın tamamını ücretsiz aç. Çalışma ekranından ayrılmadan paket kurulacak ve bu deste seçilecek.`,
                         `Unlock all ${formatCount(BKA_MANIFEST.totals.cards, locale)} cards for free. The pack will be installed and selected without leaving the study screen.`,
                     )}
                 </Text>

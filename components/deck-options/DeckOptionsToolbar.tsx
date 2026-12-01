@@ -89,7 +89,7 @@ export function DeckOptionsTargetCard({
                 value={presetName}
                 onPress={() => { Keyboard.dismiss(); onOpenPresetPicker(); }}
                 accessibilityLabel={l(
-                    `Ayar grubu: ${presetName}, ${usedBy} destede kullanılıyor. Değiştirmek için dokunun.`,
+                    `Ayar grubu: ${presetName}, ${usedBy} destede kullanılıyor. Değiştirmek için dokun.`,
                     `Preset: ${presetName}, used by ${usedBy} decks. Tap to change.`,
                 )}
             />
@@ -115,7 +115,7 @@ export function DeckOptionsSaveStatus({
     const hasValidationErrors = errorCount > 0;
     const currentStatusMessage = hasValidationErrors && isDirty
         ? l(
-            `${errorCount} alanı düzeltmeniz gerekiyor.`,
+            `${errorCount} alanı düzeltmen gerekiyor.`,
             `${errorCount} fields need attention.`,
         )
         : saveMessage || (isDirty ? l('Kaydedilmemiş değişiklikler var.', 'There are unsaved changes.') : '');
@@ -163,7 +163,7 @@ export function DeckOptionsDeckPicker({
             title={l('Deste seç', 'Choose Deck')}
             allDecksLabel={null}
             searchPlaceholder={l('Desteleri filtrele', 'Filter decks')}
-            emptySearchLabel={l('Aramanızla eşleşen deste yok. Kelimelerin başını yazın; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
+            emptySearchLabel={l('Aramanla eşleşen deste yok. Kelimelerin başını yaz; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
             cancelLabel={cancelLabel}
             closeAccessibilityLabel={l('Deste seçiciyi kapat', 'Close deck picker')}
             searchAccessibilityLabel={l('Deste ara', 'Search decks')}

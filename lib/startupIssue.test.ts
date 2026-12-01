@@ -68,7 +68,7 @@ describe('startup screen', () => {
     it('offers a retry when startup failed', () => {
         const actions = mount('failed');
         expect(texts()).toContain('Beklenmeyen Bir Hata Oluştu');
-        expect(texts().join(' ')).toContain('Verileriniz silinmedi.');
+        expect(texts().join(' ')).toContain('Verilerin silinmedi.');
         expect(buttons().map((button) => button.props.accessibilityLabel)).toEqual(['Tekrar dene']);
 
         press(buttons()[0]);

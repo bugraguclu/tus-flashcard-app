@@ -177,7 +177,7 @@ function selectCatalogPackage(packages: readonly PurchasesPackage[]): PurchasesP
 function withTimeout<T>(operation: Promise<T>, label: string): Promise<T> {
     return new Promise<T>((resolve, reject) => {
         const timeout = setTimeout(
-            () => reject(new Error(`${label} zaman aşımına uğradı. Bağlantınızı kontrol edip yeniden deneyin.`)),
+            () => reject(new Error(`${label} zaman aşımına uğradı. Bağlantını kontrol edip yeniden dene.`)),
             STORE_REFRESH_TIMEOUT_MS,
         );
         operation.then(

@@ -37,7 +37,7 @@ export default function NoteTypesScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <ScrollView contentContainerStyle={styles.content}>
-                <Text style={styles.help}>{l('Not türlerini, alanlarını ve kart şablonlarını düzenleyin. Yeni not türü hazır bir türle başlar ya da kendi türlerinizden birinin kopyasıdır.', 'Edit note types, their fields and card templates. A new note type starts from a stock type or as a copy of one of yours.')}</Text>
+                <Text style={styles.help}>{l('Not türlerini, alanlarını ve kart şablonlarını düzenle. Yeni not türü hazır bir türle başlar ya da kendi türlerinden birinin kopyasıdır.', 'Edit note types, their fields and card templates. A new note type starts from a stock type or as a copy of one of yours.')}</Text>
 
                 <Card divided>
                     {noteTypes.map((nt) => {

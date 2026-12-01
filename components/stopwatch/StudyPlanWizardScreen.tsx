@@ -51,10 +51,10 @@ export default function StudyPlanWizardScreen({ step }: { step: number }) {
     useFocusEffect(useCallback(() => { showingStep(step); }, [showingStep, step]));
     const nextStep = () => router.push(`/study-plan-wizard/${STUDY_PLAN_WIZARD_STEPS[step + 1]}` as any);
     const problemText = result.ok ? null : {
-        range: l('En fazla iki yıllık geçerli bir tarih aralığı seçin.', 'Choose a valid date range of up to two years.'),
-        workload: l('Ders süreleri ve günlük kapasite geçerli olmalı; en az bir derse süre ayırın.', 'Course hours and daily capacity must be valid, with time for at least one course.'),
+        range: l('En fazla iki yıllık geçerli bir tarih aralığı seç.', 'Choose a valid date range of up to two years.'),
+        workload: l('Ders süreleri ve günlük kapasite geçerli olmalı; en az bir derse süre ayır.', 'Course hours and daily capacity must be valid, with time for at least one course.'),
         capacity: l(
-            'Seçilen tarihe kadar yeterli çalışma süresi yok. Bitişi uzatın, günlük kapasiteyi artırın veya ders sürelerini azaltın.',
+            'Seçilen tarihe kadar yeterli çalışma süresi yok. Bitişi uzat, günlük kapasiteyi artır veya ders sürelerini azalt.',
             'There is not enough study time before the target date. Move it later, raise the daily capacity or lower the course hours.',
         ),
     }[result.problem];
@@ -66,20 +66,20 @@ export default function StudyPlanWizardScreen({ step }: { step: number }) {
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']} pointerEvents={busy ? 'none' : 'auto'} accessibilityState={{ busy }}>
             <ScreenHeader title={l('Detaylı Çalışma Planı', 'Detailed Study Plan')} backAccessibilityLabel={l('Vazgeç', 'Cancel')} onBack={leave} />
-            {readFailed ? <View style={styles.content}><ReadErrorBanner title={l('Plan taslağı okunamadı.', 'The plan draft could not be read.')} detail={l('Kaydedilmiş taslağınız korunuyor.', 'Your saved draft is preserved.')} retryLabel={l('Tekrar dene', 'Try again')} onRetry={retryRead} /></View> : <>
+            {readFailed ? <View style={styles.content}><ReadErrorBanner title={l('Plan taslağı okunamadı.', 'The plan draft could not be read.')} detail={l('Kaydedilmiş taslağın korunuyor.', 'Your saved draft is preserved.')} retryLabel={l('Tekrar dene', 'Try again')} onRetry={retryRead} /></View> : <>
             <View style={styles.progressRow} accessible accessibilityLabel={l(`Adım ${step + 1} / ${STEPS}`, `Step ${step + 1} of ${STEPS}`)}>
                 <ProgressBar value={(step + 1) / STEPS} style={styles.progressTrack} />
                 <Text style={styles.progressText}>{`${step + 1} / ${STEPS}`}</Text>
             </View>
             <ScrollView style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
                 {resumeStep !== null ? <ReadErrorBanner tone="info" title={l(`Kaydedilmiş taslak · Adım ${resumeStep + 1}`, `Saved draft · Step ${resumeStep + 1}`)} retryLabel={l('Devam et', 'Continue')} onRetry={resume} secondaryLabel={l('Yeni plan / Taslağı sil', 'New plan / Discard draft')} onSecondary={discard} /> : null}
-                {discarded ? <ReadErrorBanner tone="info" title={l('Önceki taslak geçersiz veya süresi geçmiş.', 'The previous draft is invalid or expired.')} detail={l('Yeni planla devam edebilir veya kayıtlı taslağı silebilirsiniz.', 'Continue with a new plan or delete the stored draft.')} secondaryLabel={l('Taslağı sil', 'Delete draft')} onSecondary={discard} /> : null}
-                {persistFailed ? <ReadErrorBanner title={l('Taslak kaydedilemedi.', 'The draft could not be saved.')} detail={l('Son bilgileriniz bu ekranda korunuyor. Çıkışta yeniden kayıt denenecek.', 'Your latest entries remain on this screen. Saving will be retried when leaving.')} /> : null}
+                {discarded ? <ReadErrorBanner tone="info" title={l('Önceki taslak geçersiz veya süresi geçmiş.', 'The previous draft is invalid or expired.')} detail={l('Yeni planla devam edebilir veya kayıtlı taslağı silebilirsin.', 'Continue with a new plan or delete the stored draft.')} secondaryLabel={l('Taslağı sil', 'Delete draft')} onSecondary={discard} /> : null}
+                {persistFailed ? <ReadErrorBanner title={l('Taslak kaydedilemedi.', 'The draft could not be saved.')} detail={l('Son bilgilerin bu ekranda korunuyor. Çıkışta yeniden kayıt denenecek.', 'Your latest entries remain on this screen. Saving will be retried when leaving.')} /> : null}
                 {step === 0 ? (
                     <Section
-                        label={l('Hedeflediğiniz TUS', 'Your Target TUS')}
+                        label={l('Hedeflediğin TUS', 'Your Target TUS')}
                         footnote={l(
-                            'Ders sırasını, tekrarınızı, yeterlilik seviyenizi ve planladığınız süreleri belirleyin. Son adımda takvimi inceleyip kaydedebilirsiniz.',
+                            'Ders sırasını, tekrarını, yeterlilik seviyeni ve planladığın süreleri belirle. Son adımda takvimi inceleyip kaydedebilirsin.',
                             'Set the course order, your pass, proficiency and planned hours. You can review the calendar before saving.',
                         )}
                     >

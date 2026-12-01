@@ -24,7 +24,7 @@ function dateFromYmd(ymd: string): Date {
 }
 
 /**
- * "Hedeflediğiniz TUS": the exam the timeline counts down to. The coming TUS sessions are listed
+ * "Hedeflediğin TUS": the exam the timeline counts down to. The coming TUS sessions are listed
  * with the soonest chosen until the learner picks another; any other date can be set below them.
  * "Gizle" leaves only the hourglass on the timeline, as TUSBuddy's chip does.
  */
@@ -41,7 +41,7 @@ export default function ExamTargetSheet({ visible, prefs, nowMs, onChange, onClo
     };
 
     return (
-        <AppSheet visible={visible} onClose={onClose} title={l('Hedeflediğiniz TUS', 'Your target TUS')}>
+        <AppSheet visible={visible} onClose={onClose} title={l('Hedeflediğin TUS', 'Your target TUS')}>
             <SheetScrollView style={styles.body} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
                 {exams.length > 0 ? (
                     <Section label={l('TUS tarihleri', 'TUS dates')} footnote={l('ÖSYM sınav takvimine göre.', 'From ÖSYM\'s exam calendar.')}>

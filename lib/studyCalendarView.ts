@@ -26,7 +26,7 @@ export function studyTimelineDayNumbers(cells: CalendarCell[], selectedDayNumber
 
 /**
  * What a day of the calendar's timeline says when it is empty, as TUSBuddy's calendar does: a day
- * up to today without a session says "Hiç çalışmanız yok!", and a day from today on without a
+ * up to today without a session says "Hiç çalışman yok!", and a day from today on without a
  * plan says "Planlanmış çalışma yok!" — today can say both.
  */
 export function emptyDayMarks(

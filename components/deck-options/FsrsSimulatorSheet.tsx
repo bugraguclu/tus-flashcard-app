@@ -84,7 +84,7 @@ export default function FsrsSimulatorSheet({ presetId, settings, preset, storedP
         if (!issue || !showErrors) return undefined;
         const [min, max] = SIMULATOR_BOUNDS[field];
         const comma = (value: number) => String(value).replace('.', ',');
-        return l(`${comma(min)}–${comma(max)} arasında bir sayı girin.`, `Enter a number from ${min} to ${max}.`);
+        return l(`${comma(min)}–${comma(max)} arasında bir sayı gir.`, `Enter a number from ${min} to ${max}.`);
     };
 
     const openSheet = () => {
@@ -115,13 +115,13 @@ export default function FsrsSimulatorSheet({ presetId, settings, preset, storedP
         setShowErrors(true);
         const values = parsed.settings;
         if (!values) {
-            announce(l('Önce işaretli alanları düzeltin.', 'Fix the marked fields first.'));
+            announce(l('Önce işaretli alanları düzelt.', 'Fix the marked fields first.'));
             return;
         }
         const params = parseFsrsParameterText(preset.fsrsParams);
         if (params === null) {
             announce(l(
-                'Önce FSRS parametrelerini düzeltin: 17, 19 veya 21 sayı olmalıdır.',
+                'Önce FSRS parametrelerini düzelt: 17, 19 veya 21 sayı olmalıdır.',
                 'Fix the FSRS parameters first: they must be a list of 17, 19 or 21 numbers.',
             ));
             return;
@@ -147,7 +147,7 @@ export default function FsrsSimulatorSheet({ presetId, settings, preset, storedP
             const newCards = source.newCards + values.additionalNewCards;
             if (source.existing.length === 0 && (newCards === 0 || values.newPerDay === 0)) {
                 announce(l(
-                    'Simüle edilecek kart yok: bu ayar grubunda çalışılmış ya da yeni kart bulunmuyor. Ek yeni kart sayısı girebilirsiniz.',
+                    'Simüle edilecek kart yok: bu ayar grubunda çalışılmış ya da yeni kart bulunmuyor. Ek yeni kart sayısı girebilirsin.',
                     'Nothing to simulate: this preset has no studied or new cards. You can add new cards to simulate.',
                 ));
                 return;
@@ -243,7 +243,7 @@ export default function FsrsSimulatorSheet({ presetId, settings, preset, storedP
                         {numberRow('additionalNewCards', l('Simüle edilecek ek yeni kart', 'Additional new cards to simulate'))}
                         {numberRow('desiredRetention', l('Hedeflenen hatırlama oranı', 'Desired retention'), 'decimal')}
                         {numberRow('newPerDay', l('Günlük yeni kart', 'New cards/day'), 'integer', l(
-                            'Uygulamada yeni kartlar için günlük sınır yok; burada günde kaç yeni kart öğrenmeyi düşündüğünüzü girin.',
+                            'Uygulamada yeni kartlar için günlük sınır yok; burada günde kaç yeni kart öğrenmeyi düşündüğünü gir.',
                             'The app sets no daily limit on new cards; enter how many new cards a day you plan to learn.',
                         ))}
                         {numberRow('reviewsPerDay', l('Günlük en fazla tekrar', 'Maximum reviews/day'))}
@@ -284,7 +284,7 @@ export default function FsrsSimulatorSheet({ presetId, settings, preset, storedP
                         accessibilityLabel={running
                             ? l(`Simüle ediliyor, yüzde ${percent}`, `Simulating, ${percent} percent`)
                             : l('Simüle et', 'Simulate')}
-                        accessibilityHint={running ? l('Durdurmak için dokunun', 'Tap to stop') : undefined}
+                        accessibilityHint={running ? l('Durdurmak için dokun', 'Tap to stop') : undefined}
                     />
                     {message ? <Notice>{message}</Notice> : null}
 
@@ -305,7 +305,7 @@ export default function FsrsSimulatorSheet({ presetId, settings, preset, storedP
                     ) : null}
                     <SettingHint>
                         {l(
-                            'Tahmin, ayar grubunun parametreleri ve geçmişinizdeki cevap alışkanlıklarıyla her gün çalıştığınızı varsayar. Aynı ayarlar her seferinde aynı sonucu verir; hiçbir kart ya da ayar değişmez.',
+                            'Tahmin, ayar grubunun parametreleri ve geçmişindeki cevap alışkanlıklarıyla her gün çalıştığını varsayar. Aynı ayarlar her seferinde aynı sonucu verir; hiçbir kart ya da ayar değişmez.',
                             'The estimate assumes you study every day, with this preset\'s parameters and the answer habits in your history. The same inputs always give the same result; no card or setting changes.',
                         )}
                     </SettingHint>

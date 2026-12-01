@@ -17,31 +17,31 @@ verified_against: master c6108e6 (2026-10-25)
 
 Bir **not türü**, notun hangi alanlardan oluştuğunu ve bu alanlardan hangi kartların, nasıl bir
 görünümle üretileceğini belirler (bkz. [Temel kavramlar](02-key-concepts.md#note-types)). Not
-türlerini **Not türleri** ekranında yönetirsiniz.
+türlerini **Not türleri** ekranında yönetirsin.
 
 <a id="note-types-list"></a>
 ## Not türleri ekranı
 <!-- Uygulamada: Not türleri başlığının sağındaki ⓘ (yeni, app/_layout.tsx:765-776 headerRight) bilgi sayfasının "Daha fazla bilgi" bağlantısı → bu bölüm -->
 
-Ekranı açmak için kart ekleme ekranında **Tür:** satırına dokunun ve **Not türlerini yönet…**'i
-seçin. Seçili türün kendi düzenleyicisine doğrudan gitmek için aynı ekrandaki **Kartlar:** satırına
-dokunun.
+Ekranı açmak için kart ekleme ekranında **Tür:** satırına dokun ve **Not türlerini yönet…**'i
+seç. Seçili türün kendi düzenleyicisine doğrudan gitmek için aynı ekrandaki **Kartlar:** satırına
+dokun.
 
 Her satırda türün adı, not sayısı, alan sayısı, şablon sayısı ve türü (standart veya boşluk
-doldurma) yazar. Bir satıra dokunarak **Not türünü düzenle** ekranını açarsınız. iPhone'da ekranı
-aşağı kaydırarak kapatırsınız.
+doldurma) yazar. Bir satıra dokunarak **Not türünü düzenle** ekranını açarsın. iPhone'da ekranı
+aşağı kaydırarak kapatırsın.
 
 <a id="add-note-type"></a>
-**+ Yeni not türü**, Anki'deki gibi neyden başlayacağınızı sorar: **Ekle: Temel**, **Ekle:
+**+ Yeni not türü**, Anki'deki gibi neyden başlayacağını sorar: **Ekle: Temel**, **Ekle:
 Boşluklu** gibi hazır bir tür (uygulamayla geldiği hâliyle) ya da **Kopyala: …** ile kendi
-türlerinizden biri (alanları, şablonları ve stiliyle). Ardından yeni türe bir ad verin ve
-**Oluştur**'a dokunun; aynı adda bir tür varsa ad kabul edilmez. Yeni tür hemen düzenlemeye açılır.
+türlerinden biri (alanları, şablonları ve stiliyle). Ardından yeni türe bir ad ver ve
+**Oluştur**'a dokun; aynı adda bir tür varsa ad kabul edilmez. Yeni tür hemen düzenlemeye açılır.
 
 <a id="delete-note-type"></a>
-Kendi oluşturduğunuz veya içe aktardığınız bir türü, düzenleyicinin en altındaki **Not türünü sil**
-ile silersiniz. Onay penceresi türle birlikte kaç notun ve kartın silineceğini söyler; tekrar
+Kendi oluşturduğun veya içe aktardığın bir türü, düzenleyicinin en altındaki **Not türünü sil**
+ile silersin. Onay penceresi türle birlikte kaç notun ve kartın silineceğini söyler; tekrar
 geçmişi korunur. Silmeden önce geri yüklenebilir bir güvenlik yedeği alınır; geri almak için onu
-**Yedekler**'den geri yükleyin. Hazır türler ve TUS Kartları paketinin türleri silinemez.
+**Yedekler**'den geri yükle. Hazır türler ve TUS Kartları paketinin türleri silinemez.
 
 <a id="stock-types"></a>
 ## Hazır not türleri
@@ -51,7 +51,7 @@ geçmişi korunur. Silmeden önce geri yüklenebilir bir güvenlik yedeği alın
 | **Temel** | Ön, Arka | 1 kart: ön → arka |
 | **Temel (ve ters kart)** | Ön, Arka | 2 kart: ön → arka ve arka → ön |
 | **Temel (seçimli ters kart)** | Ön, Arka, Tersini Ekle | Ön → arka; **Tersini Ekle** doluysa ters kart da |
-| **Temel (yanıtı yazarak)** | Ön, Arka | 1 kart; çalışırken **Arka**'yı yazarak cevaplarsınız |
+| **Temel (yanıtı yazarak)** | Ön, Arka | 1 kart; çalışırken **Arka**'yı yazarak cevaplarsın |
 | **Boşluklu** | Metin, Arka Ek | Her boşluk numarası (`c1`, `c2`…) için 1 kart |
 
 Türkçe arayüzde alan adları çevrilmiş görünür (**Ön**, **Arka**, **Metin**). Şablonlarda ise
@@ -63,7 +63,7 @@ düzenleyicisi bu gerçek adları gösterir.
 
 **ALANLAR** bölümünde her alanın adı, ↑ ↓ ile sırası ve ✕ ile silme düğmesi vardır.
 
-- **Ad değiştirmek:** Adı yazın ve kutudan çıkın veya Return'e dokunun. Şablonlardaki bütün
+- **Ad değiştirmek:** Adı yaz ve kutudan çık veya Return'e dokun. Şablonlardaki bütün
   başvurular yeni ada çevrilir. Değişiklik **Kaydet** ile saklanır.
 - **Eklemek, taşımak, silmek:** **+ Alan ekle**, ↑ ↓ ve ✕ **hemen** uygulanır: bu türdeki bütün
   notlar o anda güncellenir. **Kapat** bunu geri almaz ve geri alma yoktur. Silinen alanın her
@@ -71,19 +71,19 @@ düzenleyicisi bu gerçek adları gösterir.
 - **Kurallar:** Ad `#`, `^` veya `/` ile başlayamaz; `:`, `{`, `}` veya `"` içeremez. İki alan
   (büyük/küçük harf farkı gözetilmeden) aynı adı taşıyamaz. Her türde en az bir alan bulunur.
 - **Boşluklu türler:** Anki'deki gibi alan eklenir, taşınır ve silinir. Kartlar, şablonun `cloze:`
-  ile okuduğu alandaki boşluklardan oluşur; o alanı silerseniz onay penceresi kartların boş
+  ile okuduğu alandaki boşluklardan oluşur; o alanı silersen onay penceresi kartların boş
   kalacağını söyler.
 - **Görüntü Örtme ve TUS Kartları paketinin türleri:** Alan eklenemez, taşınamaz, silinemez.
 
-Bir alanın her yeni notta son değerini korumasını istiyorsanız kart ekleme ekranındaki 📌 düğmesini
-kullanın (bkz. [Sabitlenen alanlar](08-adding-and-editing.md#sticky-fields)).
+Bir alanın her yeni notta son değerini korumasını istiyorsan kart ekleme ekranındaki 📌 düğmesini
+kullan (bkz. [Sabitlenen alanlar](08-adding-and-editing.md#sticky-fields)).
 
 <a id="card-types"></a>
 ## Kart türleri
 
 Bir türün her **kart türü** (şablonu) nottan ayrı bir kart üretir. Birden fazla şablon varsa
 **KART TÜRLERİ** başlığının altında `1: Card 1`, `2: Card 2` gibi düğmeler görünür; düzenlemek
-istediğinizi seçin. Bir şablon, ön yüzünde en az bir dolu alan gösterdiğinde kart üretir.
+istediğini seç. Bir şablon, ön yüzünde en az bir dolu alan gösterdiğinde kart üretir.
 Boşluk doldurma türlerinde tek şablon vardır; kart sayısını metindeki boşluk numaraları belirler.
 
 <a id="templates"></a>
@@ -91,7 +91,7 @@ Boşluk doldurma türlerinde tek şablon vardır; kart sayısını metindeki bo�
 <!-- Uygulamada: Not türünü düzenle başlığının sağındaki ⓘ (yeni, app/_layout.tsx:777-785 headerRight) bilgi sayfasının "Daha fazla bilgi" bağlantısı → bu bölüm -->
 
 **ÖN YÜZ (SORU)** kartın soru tarafını, **ARKA YÜZ (CEVAP)** cevap tarafını tanımlar. İkisi de HTML
-ve süslü parantezli yer tutuculardan oluşur. **ÖNİZLEME** yaptığınız değişikliği örnek metinle
+ve süslü parantezli yer tutuculardan oluşur. **ÖNİZLEME** yaptığın değişikliği örnek metinle
 hemen gösterir. **Temel** türün şablonları şöyledir:
 
 ```
@@ -119,7 +119,7 @@ notları** etkiler ve **Kaydet** ile saklanır.
 | `{{CardFlag}}` | Kartın bayrağı (`flag0`…`flag7`); stil için kullanılır |
 | `{{CardID}}` | Kartın numarası |
 
-Alanın önüne bir süzgeç yazabilirsiniz:
+Alanın önüne bir süzgeç yazabilirsin:
 
 - `{{text:Front}}` HTML biçimini atar, düz metni gösterir.
 - `{{hint:Back}}` alanı bir bağlantının arkasına saklar; dokununca açılır.
@@ -147,13 +147,13 @@ Boşluklu türün şablonları `{{cloze:Text}}` (ön yüz) ve `{{cloze:Text}}<br
 yüz) biçimindedir. `cloze:` süzgeci, o kartın numarasındaki boşluğu soru yüzünde `[...]` (veya
 ipucu) olarak gizler, cevap yüzünde gösterir. `{{cloze-only:Text}}` yalnızca gizlenen kısımları
 gösterir. Bir türde birden fazla alan `cloze:` ile kullanılabilir; kartlar bütün bu alanlardaki
-numaralardan üretilir. Gizlenen kısmın görünümünü stilde `.cloze` sınıfıyla değiştirirsiniz.
+numaralardan üretilir. Gizlenen kısmın görünümünü stilde `.cloze` sınıfıyla değiştirirsin.
 
 <a id="typed-answer"></a>
 ## Yazarak cevap
 
-Ön yüze `{{type:Back}}` eklerseniz çalışırken bir yazı kutusu çıkar; arka yüzde aynı
-`{{type:Back}}` yazdığınızla doğru cevabın karşılaştırmasını gösterir. **Temel (yanıtı yazarak)**
+Ön yüze `{{type:Back}}` eklersen çalışırken bir yazı kutusu çıkar; arka yüzde aynı
+`{{type:Back}}` yazdığınla doğru cevabın karşılaştırmasını gösterir. **Temel (yanıtı yazarak)**
 türü buna örnektir. Diğer biçimler:
 
 - `{{type:cloze:Text}}`: boşluk doldurma kartında gizlenen kısmı yazdırır.
@@ -166,9 +166,9 @@ Bir kartta tek yazı kutusu olur. Çalışırken nasıl göründüğü ve ilgili
 ## Sesli okuma (TTS)
 
 `{{tts tr_TR:Front}}` alanı karta yazmadan sesli okutur. Dil kodu `tr_TR`, `en_US` gibi yazılır;
-`{{tts en_US speed=1.2:Back}}` hızı ayarlar, `voices=` tercih ettiğiniz sesleri sıralar.
+`{{tts en_US speed=1.2:Back}}` hızı ayarlar, `voices=` tercih ettiğin sesleri sıralar.
 Birden fazla alanı ve sabit metni birlikte okutmak için
-`[anki:tts lang=tr_TR]{{Front}} — {{Back}}[/anki:tts]` yazabilirsiniz. Okuma, iPhone'unuzda yüklü
+`[anki:tts lang=tr_TR]{{Front}} — {{Back}}[/anki:tts]` yazabilirsin. Okuma, iPhone'unda yüklü
 seslerle yapılır. Çalışırken nasıl çalıştığı: [Çalışma ekranı](05-studying.md#audio-and-tts).
 
 <a id="styling"></a>
@@ -181,7 +181,7 @@ seslerle yapılır. Çalışırken nasıl çalıştığı: [Çalışma ekranı](
 - `.nightMode`: uygulama karanlık temadayken. Örnek: `.nightMode .cloze { color: lightblue; }`
 - `.iphone`: kart iPhone'da gösterilirken.
 
-Şablonun içine `<style>` bloğu da yazabilirsiniz. Güvenlik için internetten yüklenen dosyalar
+Şablonun içine `<style>` bloğu da yazabilirsin. Güvenlik için internetten yüklenen dosyalar
 (`@import`, uzak `url(...)`) kaldırılır; arka plan resmi gibi dosyalar koleksiyondaki medyadan
 gelmelidir.
 
@@ -197,18 +197,18 @@ gösterir. Örneğin:
 - Ön yüzün hiçbir alan kullanmaması (bu şablondan kart üretilemez).
 - Boşluk doldurma türünde ön yüzde `{{cloze:...}}` olmaması.
 
-Yazım hatasını düzeltip yeniden **Kaydet**'e dokunun. Kaydetmeden çıkarsanız
+Yazım hatasını düzeltip yeniden **Kaydet**'e dokun. Kaydetmeden çıkarsan
 **Değişiklikler atılsın mı?** diye sorulur.
 
 <a id="change-note-type"></a>
 ## Bir notun türünü değiştirme
 
 Var olan bir notun türü kart ekleme ekranından değiştirilmez. Bunu **Kartlarım** ekranında
-yaparsınız (seçim için bkz. [Kartlarım ve arama](10-browser-and-search.md)):
+yaparsın (seçim için bkz. [Kartlarım ve arama](10-browser-and-search.md)):
 
-1. Bir satıra basılı tutarak seçim yapın ve değiştirmek istediğiniz notları seçin.
-2. Alttaki **Diğer** düğmesine, sonra **Not türünü değiştir**'e dokunun.
-3. Yeni türü seçin.
+1. Bir satıra basılı tutarak seçim yap ve değiştirmek istediğin notları seç.
+2. Alttaki **Diğer** düğmesine, sonra **Not türünü değiştir**'e dokun.
+3. Yeni türü seç.
 
 Alanlar önce adlarına, sonra sıralarına göre eşleştirilir; şablonlar da öyle. Yeni türde karşılığı
 olan kartlar çalışma geçmişini ve zamanlamasını korur. Karşılığı olmayan kartlar varsa
@@ -222,7 +222,7 @@ Boşluk doldurma türüne geçerken bütün kartlar korunur. Bitince gelen pence
 - Bir türe kart türü (şablon) eklemek, silmek veya adını değiştirmek.
 - Sıralama alanını ve alan seçeneklerini (yazı tipi, boyut, sağdan sola, açıklama) değiştirmek.
   İçe aktarılan türlerin yazı tipi, boyut ve sağdan sola ayarı kart ekleme ekranında kullanılır.
-- Şablona tanımlanmış farklı deste (deste geçersiz kılma): yeni kartlar seçtiğiniz desteye gider.
+- Şablona tanımlanmış farklı deste (deste geçersiz kılma): yeni kartlar seçtiğin desteye gider.
 
 > **Anki'den farkı:** Şablonlardaki betikler (JavaScript) güvenlik için çalıştırılmaz; bu tür
 > kartlar sade görünebilir; MathJax'i kart içi betikle özelleştirmek de bu yüzden çalışmaz.

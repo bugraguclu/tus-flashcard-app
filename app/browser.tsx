@@ -453,9 +453,9 @@ export default function BrowserScreen() {
         setAllCards([]);
         setHasMoreCards(false);
         setSelectedCardIds(new Set());
-        setLoadingError(browserSnapshotError instanceof SearchSyntaxError ? l('Geçersiz arama. Terimleri, tırnakları ve parantezleri kontrol edin.', 'Invalid search. Check the terms, quotes and parentheses.') : userFacingErrorMessage(
+        setLoadingError(browserSnapshotError instanceof SearchSyntaxError ? l('Geçersiz arama. Terimleri, tırnakları ve parantezleri kontrol et.', 'Invalid search. Check the terms, quotes and parentheses.') : userFacingErrorMessage(
             browserSnapshotError,
-            l('Kartlar yüklenemedi. Lütfen tekrar deneyin.', 'Cards could not be loaded. Please try again.'),
+            l('Kartlar yüklenemedi. Lütfen tekrar dene.', 'Cards could not be loaded. Please try again.'),
         ));
     }, [browserSnapshotError, l]);
 
@@ -465,8 +465,8 @@ export default function BrowserScreen() {
         scrollRef: listRef,
         busy: loading,
         labels: tableMode === 'notes'
-            ? { refreshing: l('Notlarınız yenileniyor…', 'Refreshing your notes…'), done: l('Notlarınız güncel', 'Your notes are up to date') }
-            : { refreshing: l('Kartlarınız yenileniyor…', 'Refreshing your cards…'), done: l('Kartlarınız güncel', 'Your cards are up to date') },
+            ? { refreshing: l('Notların yenileniyor…', 'Refreshing your notes…'), done: l('Notların güncel', 'Your notes are up to date') }
+            : { refreshing: l('Kartların yenileniyor…', 'Refreshing your cards…'), done: l('Kartların güncel', 'Your cards are up to date') },
         onRefresh: () => {
             setSchedulingRevision(getSchedulingRevision());
             reload();
@@ -504,7 +504,7 @@ export default function BrowserScreen() {
             pageGenerationRef.current.commit(token, () => {
                 setLoadingError(userFacingErrorMessage(
                     error,
-                    l('Kartlar yüklenemedi. Lütfen tekrar deneyin.', 'Cards could not be loaded. Please try again.'),
+                    l('Kartlar yüklenemedi. Lütfen tekrar dene.', 'Cards could not be loaded. Please try again.'),
                 ));
             });
         } finally {
@@ -717,7 +717,7 @@ export default function BrowserScreen() {
             console.warn('[Browser] selection action failed:', error);
             alert(t('common.error'), userFacingErrorMessage(
                 error,
-                l('İşlem tamamlanamadı. Lütfen tekrar deneyin.', 'The action could not be completed. Please try again.'),
+                l('İşlem tamamlanamadı. Lütfen tekrar dene.', 'The action could not be completed. Please try again.'),
             ));
         }
     }, [refreshSelection, t, l]);
@@ -1022,7 +1022,7 @@ export default function BrowserScreen() {
                 </View>
                 {searchDraftInvalid && rawQuery.trim().length > 0 && (
                     <Text style={styles.searchDraftHint} accessibilityLiveRegion="polite">
-                        {l('Son geçerli sonuçlar gösteriliyor. Sorgudaki terimleri, tırnakları ve parantezleri kontrol edin.', 'Showing the last valid results. Check the search terms, quotes, and parentheses.')}
+                        {l('Son geçerli sonuçlar gösteriliyor. Sorgudaki terimleri, tırnakları ve parantezleri kontrol et.', 'Showing the last valid results. Check the search terms, quotes, and parentheses.')}
                     </Text>
                 )}
             </View>
@@ -1088,11 +1088,11 @@ export default function BrowserScreen() {
                                     ? l('Bu filtrelenmiş destede şu anda kart yok.', 'This filtered deck has no cards right now.')
                                 : deckName
                                     ? tableMode === 'notes'
-                                        ? l('Bu destede henüz not yok. İlk notunuzu eklemek için Yeni not düğmesini kullanın.', 'This deck has no notes yet. Use New Note to add the first one.')
-                                        : l('Bu destede henüz kart yok. İlk kartınızı eklemek için Yeni kart düğmesini kullanın.', 'This deck has no cards yet. Use New Card to add the first one.')
+                                        ? l('Bu destede henüz not yok. İlk notunu eklemek için Yeni not düğmesini kullan.', 'This deck has no notes yet. Use New Note to add the first one.')
+                                        : l('Bu destede henüz kart yok. İlk kartını eklemek için Yeni kart düğmesini kullan.', 'This deck has no cards yet. Use New Card to add the first one.')
                                     : tableMode === 'notes'
-                                        ? l('Koleksiyonda henüz not yok. İlk notunuzu eklemek için Yeni not düğmesini kullanın.', 'There are no notes in the collection yet. Use New Note to add the first one.')
-                                        : l('Koleksiyonda henüz kart yok. İlk kartınızı eklemek için Yeni kart düğmesini kullanın.', 'There are no cards in the collection yet. Use New Card to add the first one.')}
+                                        ? l('Koleksiyonda henüz not yok. İlk notunu eklemek için Yeni not düğmesini kullan.', 'There are no notes in the collection yet. Use New Note to add the first one.')
+                                        : l('Koleksiyonda henüz kart yok. İlk kartını eklemek için Yeni kart düğmesini kullan.', 'There are no cards in the collection yet. Use New Card to add the first one.')}
                     />
                 ) : null}
             />
@@ -1126,7 +1126,7 @@ export default function BrowserScreen() {
                 title={l('Deste seç', 'Select Deck')}
                 allDecksLabel={l('Tüm koleksiyon', 'Whole Collection')}
                 searchPlaceholder={l('Desteleri filtrele', 'Filter decks')}
-                emptySearchLabel={l('Aramanızla eşleşen deste yok. Kelimelerin başını yazın; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
+                emptySearchLabel={l('Aramanla eşleşen deste yok. Kelimelerin başını yaz; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
                 cancelLabel={t('common.cancel')}
                 closeAccessibilityLabel={l('Deste seçiciyi kapat', 'Close deck picker')}
                 searchAccessibilityLabel={l('Deste ara', 'Search decks')}
@@ -1408,7 +1408,7 @@ export default function BrowserScreen() {
                 title={l('Seçili Kartların Destesi', 'Deck for Selected Cards')}
                 allDecksLabel={null}
                 searchPlaceholder={l('Desteleri filtrele', 'Filter decks')}
-                emptySearchLabel={l('Aramanızla eşleşen deste yok. Kelimelerin başını yazın; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
+                emptySearchLabel={l('Aramanla eşleşen deste yok. Kelimelerin başını yaz; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
                 cancelLabel={t('common.cancel')}
                 closeAccessibilityLabel={l('Deste seçiciyi kapat', 'Close deck picker')}
                 searchAccessibilityLabel={l('Deste ara', 'Search decks')}

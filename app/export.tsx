@@ -168,7 +168,7 @@ export default function ExportScreen() {
             return;
         }
         if (nothingSelected) {
-            alert(t('common.error'), l('Dışa aktarılacak en az bir deste seçin.', 'Select at least one deck to export.'));
+            alert(t('common.error'), l('Dışa aktarılacak en az bir deste seç.', 'Select at least one deck to export.'));
             return;
         }
         const unchangedDeckScope = Boolean(deckName)
@@ -223,7 +223,7 @@ export default function ExportScreen() {
             console.warn('[Export] failed:', error);
             alert(t('common.error'), userFacingErrorMessage(
                 error,
-                l('Dışa aktarma tamamlanamadı. Lütfen tekrar deneyin.', 'Export could not be completed. Please try again.'),
+                l('Dışa aktarma tamamlanamadı. Lütfen tekrar dene.', 'Export could not be completed. Please try again.'),
             ));
         } finally {
             setBusy(false);
@@ -242,7 +242,7 @@ export default function ExportScreen() {
                     <Notice tone="info" title={l('Seçilen yedekten hazırlanıyor', 'Prepared from selected backup')}>
                         <Text style={styles.backupName} numberOfLines={2}>{backupName ? displayBackupName(backupName) : null}</Text>
                         <Text style={styles.noticeText}>{l(
-                            'Seçenekler yalnızca bu anlık görüntüye uygulanır; mevcut koleksiyonunuz değiştirilmez. Oluşturulan dosya şifreli değildir, yalnızca güvendiğiniz yerlere gönderin.',
+                            'Seçenekler yalnızca bu anlık görüntüye uygulanır; mevcut koleksiyonun değiştirilmez. Oluşturulan dosya şifreli değildir, yalnızca güvendiğin yerlere gönder.',
                             'The options apply only to this snapshot; your current collection is not changed. The generated file is not encrypted, so send it only to locations you trust.',
                         )}</Text>
                     </Notice>
@@ -250,7 +250,7 @@ export default function ExportScreen() {
                 {sourceLoading ? <LoadingState /> : null}
                 {sourceError ? <Notice tone="danger">{sourceError}</Notice> : null}
                 {!sourceLoading && !sourceError ? <>
-                {recoveryArtifact ? <Notice tone="info">{l('Bu kopya hasarlı satırları kurtarma için saklar. Ham JSON dosyasını paylaşabilirsiniz; doğrudan geri yüklenemez.', 'This copy preserves damaged rows for recovery. You can share the raw JSON file; it cannot be restored directly.')}</Notice> : <>
+                {recoveryArtifact ? <Notice tone="info">{l('Bu kopya hasarlı satırları kurtarma için saklar. Ham JSON dosyasını paylaşabilirsin; doğrudan geri yüklenemez.', 'This copy preserves damaged rows for recovery. You can share the raw JSON file; it cannot be restored directly.')}</Notice> : <>
                 <Section
                     label={l('Dışa aktarma biçimi', 'Export format')}
                     footnote={selectionExport && !choosesDecks

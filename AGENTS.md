@@ -30,7 +30,7 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
   `lib/studyCalendar.ts` merges its sessions with card sessions for the timeline and the calendar.
   Its study tools (the orange button on the Kronometre and the calendar): `lib/studyPlans.ts` and
   `lib/studyPlanStore.ts` (Çalışma Planlama, routes `study-plans`, `study-plan-wizard`),
-  `lib/studyAnalysis.ts` (Çalışma Analiziniz, `study-analysis`) and `clearStudySessions` in
+  `lib/studyAnalysis.ts` (Çalışma Analizin, `study-analysis`) and `clearStudySessions` in
   `lib/stopwatchStore.ts` (Çalışmaları Temizle, `study-clear`).
 - Scheduling: `lib/scheduler.ts` (classic), `lib/fsrs*.ts` (FSRS), `lib/ankiState.ts` (card state,
   day numbers). Reviewer behaviour: `lib/reviewer*.ts`; card rendering `components/CardWebView.tsx`

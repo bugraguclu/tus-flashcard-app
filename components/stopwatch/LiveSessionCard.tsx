@@ -42,9 +42,9 @@ interface LiveSessionCardProps {
 
 /**
  * The session the stopwatch is timing, at the top of today as TUSBuddy shows it: the book beside
- * it for the session's note, the course's picture, its study and break so far, "Oturum süreniz"
- * (on a break, "Mola süreniz"), the note (or "İyi çalışmalar"; on a break, "Molanın keyfini
- * çıkarın") and how far the current study block or break has gone against its length — "%60 · 20
+ * it for the session's note, the course's picture, its study and break so far, "Oturum süren"
+ * (on a break, "Mola süren"), the note (or "İyi çalışmalar"; on a break, "Molanın keyfini
+ * çıkar") and how far the current study block or break has gone against its length — "%60 · 20
  * dk kaldı", "%100 · 15 dk aşıldı", "Mola aşımı: 3 dk" — with the start of its time range.
  */
 export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEditNote, onProgramChange }: LiveSessionCardProps) {
@@ -73,7 +73,7 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
         ? live.onBreak ? colors.danger : colors.success
         : colors.textSecondary;
     const message = live.onBreak
-        ? l('Molanın keyfini çıkarın', 'Enjoy your break')
+        ? l('Molanın keyfini çıkar', 'Enjoy your break')
         : live.note || l('İyi çalışmalar', 'Happy studying');
 
     return (
@@ -102,11 +102,11 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
                     accessible={live.program?.mode !== 'sessions'}
                     accessibilityLabel={live.onBreak
                         ? l(
-                            `Şu an ${live.subject}, ${type}, molada. Mola süreniz ${formatStopwatchClock(live.phaseMs)}.${status ? ` ${status}.` : ''}`,
+                            `Şu an ${live.subject}, ${type}, molada. Mola süren ${formatStopwatchClock(live.phaseMs)}.${status ? ` ${status}.` : ''}`,
                             `Now ${live.subject}, ${type}, on a break. Break time ${formatStopwatchClock(live.phaseMs)}.${status ? ` ${status}.` : ''}`,
                         )
                         : l(
-                            `Şu an ${live.subject}, ${type}. Oturum süreniz ${formatStopwatchClock(live.studyMs)}.${status ? ` ${status}.` : ''}`,
+                            `Şu an ${live.subject}, ${type}. Oturum süren ${formatStopwatchClock(live.studyMs)}.${status ? ` ${status}.` : ''}`,
                             `Now ${live.subject}, ${type}. Session time ${formatStopwatchClock(live.studyMs)}.${status ? ` ${status}.` : ''}`,
                         )}
                 >
@@ -133,7 +133,7 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
                     </View>
                     <View style={local.sessionPill}>
                         <Text style={[local.sessionText, { color: colors.textSecondary }]}>
-                            {live.onBreak ? l('Mola süreniz: ', 'Break time: ') : l('Oturum süreniz: ', 'Session time: ')}
+                            {live.onBreak ? l('Mola süren: ', 'Break time: ') : l('Oturum süren: ', 'Session time: ')}
                             {/* A break shows in the clock's colour; nothing sits behind the line. */}
                             <Text style={[local.sessionClock, { color: live.onBreak ? colors.streak : colors.textPrimary }]}>{formatStopwatchClock(live.phaseMs)}</Text>
                         </Text>

@@ -67,7 +67,7 @@ export default function CatalogScreen() {
     const trialDeckName = getBkaCatalogRootDeckName();
     const trialAvailable = !owned && Boolean(getDeckByName(trialDeckName));
     const installFailedText = purchaseSimulationEnabled
-        ? l('Kartlar kurulamadı. Kurulumu yeniden deneyebilirsiniz.', 'The cards could not be installed. You can retry the installation.')
+        ? l('Kartlar kurulamadı. Kurulumu yeniden deneyebilirsin.', 'The cards could not be installed. You can retry the installation.')
         : l(
             'Satın alma tamamlandı ama kartlar kurulamadı. Kurulumu yeniden denemek ücretsizdir.',
             'Your purchase went through, but the cards could not be installed. Retrying the installation is free.',
@@ -78,7 +78,7 @@ export default function CatalogScreen() {
     const announceUnlocked = () => alert(
         l('Paket açıldı', 'Package unlocked'),
         l(
-            `${number(BKA_MANIFEST.totals.cards)} kartın tamamı deste listenize eklendi.`,
+            `${number(BKA_MANIFEST.totals.cards)} kartın tamamı deste listene eklendi.`,
             `All ${number(BKA_MANIFEST.totals.cards)} cards were added to your deck list.`,
         ),
         () => goBackOr(router),
@@ -102,7 +102,7 @@ export default function CatalogScreen() {
                 alert(
                     l('Onay bekleniyor', 'Waiting for approval'),
                     l(
-                        'Satın alma onay bekliyor. Onaylandıktan sonra uygulamayı yeniden açın ya da Satın almayı geri yükle’ye dokunun.',
+                        'Satın alma onay bekliyor. Onaylandıktan sonra uygulamayı yeniden aç ya da Satın almayı geri yükle’ye dokun.',
                         'The purchase is waiting for approval. Once it is approved, reopen the app or tap Restore purchase.',
                     ),
                 );
@@ -115,11 +115,11 @@ export default function CatalogScreen() {
                         : l('Satın alma tamamlanamadı', 'Purchase could not be completed'),
                     purchaseSimulationEnabled
                         ? l(
-                            'Kartlar kurulamadı. Kendi desteleriniz ve kartlarınız değiştirilmedi. Uygulamayı kapatıp yeniden açın; kurulum kendiliğinden yeniden denenir.',
+                            'Kartlar kurulamadı. Kendi destelerin ve kartların değiştirilmedi. Uygulamayı kapatıp yeniden aç; kurulum kendiliğinden yeniden denenir.',
                             'The cards could not be installed. Your own decks and cards were not changed. Close and reopen the app; the installation is tried again automatically.',
                         )
                         : outcome === 'storeError'
-                            ? l('Mağazaya bağlanılamadı. Bağlantınızı kontrol edip yeniden deneyin.', 'Could not connect to the store. Check your connection and try again.')
+                            ? l('Mağazaya bağlanılamadı. Bağlantını kontrol edip yeniden dene.', 'Could not connect to the store. Check your connection and try again.')
                             : l('Mağaza yanıtı doğrulanamadı.', 'The store response could not be verified.'),
                 );
             }
@@ -144,7 +144,7 @@ export default function CatalogScreen() {
                 alert(
                     l('Kartlar kurulamadı', 'Cards could not be installed'),
                     l(
-                        'Kurulum yine tamamlanamadı. Cihazda boş yer olduğundan emin olup tekrar deneyin.',
+                        'Kurulum yine tamamlanamadı. Cihazda boş yer olduğundan emin olup tekrar dene.',
                         'The installation failed again. Make sure the device has free space and try again.',
                     ),
                 );
@@ -152,7 +152,7 @@ export default function CatalogScreen() {
                 alert(
                     l('Kartlar kurulamadı', 'Cards could not be installed'),
                     next.status === 'error'
-                        ? l('Mağazaya bağlanılamadı. Bağlantınızı kontrol edip yeniden deneyin.', 'Could not connect to the store. Check your connection and try again.')
+                        ? l('Mağazaya bağlanılamadı. Bağlantını kontrol edip yeniden dene.', 'Could not connect to the store. Check your connection and try again.')
                         : l('Bu Apple hesabında uygun bir satın alma bulunamadı.', 'No eligible purchase was found for this Apple account.'),
                 );
             }
@@ -171,7 +171,7 @@ export default function CatalogScreen() {
                 alert(
                     l('Kartlar kurulamadı', 'Cards could not be installed'),
                     l(
-                        'Satın almanız bulundu ama kartlar kurulamadı. Kurulumu yeniden deneyin.',
+                        'Satın alman bulundu ama kartlar kurulamadı. Kurulumu yeniden dene.',
                         'Your purchase was found, but the cards could not be installed. Retry the installation.',
                     ),
                 );
@@ -180,9 +180,9 @@ export default function CatalogScreen() {
             alert(
                 outcome === 'unlocked' ? l('Satın alma geri yüklendi', 'Purchase restored') : l('Satın alma bulunamadı', 'No purchase found'),
                 outcome === 'unlocked'
-                    ? l('Kartlara erişiminiz yeniden açıldı.', 'Your access to the cards has been restored.')
+                    ? l('Kartlara erişimin yeniden açıldı.', 'Your access to the cards has been restored.')
                     : (outcome === 'storeError'
-                        ? l('Satın alma bilgileri alınamadı. Lütfen yeniden deneyin.', 'Could not retrieve purchase information. Please try again.')
+                        ? l('Satın alma bilgileri alınamadı. Lütfen yeniden dene.', 'Could not retrieve purchase information. Please try again.')
                         : l('Bu Apple hesabında uygun bir satın alma bulunamadı.', 'No eligible purchase was found for this Apple account.')),
             );
         } finally {
@@ -238,7 +238,7 @@ export default function CatalogScreen() {
                     </Text>
                     <Text style={styles.heroSubtitle}>
                         {l(
-                            `Uygulamanın tamamı ücretsizdir. Bu paket, ${BKA_MANIFEST.totals.courses} dersin tamamını kapsayan hazır soru ve bilgi kartlarını deste listenize ekler.`,
+                            `Uygulamanın tamamı ücretsizdir. Bu paket, ${BKA_MANIFEST.totals.courses} dersin tamamını kapsayan hazır soru ve bilgi kartlarını deste listene ekler.`,
                             `The app itself is free. This pack adds ready-made question and knowledge cards covering all ${BKA_MANIFEST.totals.courses} courses to your deck list.`,
                         )}
                     </Text>
@@ -274,8 +274,8 @@ export default function CatalogScreen() {
                         ? l('Desteler koleksiyonuna eklendi.', 'These decks are in your collection.')
                         : l(
                             purchaseSimulationEnabled
-                                ? 'Kartları ücretsiz aç düğmesine dokunduğunuzda tüm kartlar deste listenize eklenir.'
-                                : 'Ücretsiz denemede her alt başlığın en iyi 30 gerçek kartını çözebilirsiniz; satın alma sonrasında tüm kartlar açılır.',
+                                ? 'Kartları ücretsiz aç düğmesine dokunduğunda tüm kartlar deste listene eklenir.'
+                                : 'Ücretsiz denemede her alt başlığın en iyi 30 gerçek kartını çözebilirsin; satın alma sonrasında tüm kartlar açılır.',
                             purchaseSimulationEnabled
                                 ? 'Tap Unlock cards for free to add every card to your deck list.'
                                 : 'The free trial includes the best 30 real cards from every subtopic; purchasing the pack unlocks every card.',
@@ -337,22 +337,22 @@ export default function CatalogScreen() {
                     {[
                         ...(purchaseSimulationEnabled ? [{
                             title: l('Ücretsiz erişim', 'Free access'),
-                            text: l('Ödeme veya mağaza kontrolü yapılmadan tam paket cihazınıza kurulur.', 'The complete package is installed without a payment or store check.'),
+                            text: l('Ödeme veya mağaza kontrolü yapılmadan tam paket cihazına kurulur.', 'The complete package is installed without a payment or store check.'),
                         }] : [{
                             title: l('Tek seferlik ödeme', 'One-time payment'),
-                            text: l('Abonelik veya yenileme yoktur. Bir kez ödeyerek süresiz kullanabilirsiniz.', 'No subscription or renewal. Pay once and use it forever.'),
+                            text: l('Abonelik veya yenileme yoktur. Bir kez ödeyerek süresiz kullanabilirsin.', 'No subscription or renewal. Pay once and use it forever.'),
                         },
                         {
                             title: l('Apple hesabına bağlı', 'Tied to your Apple account'),
-                            text: l('Telefonunuzu değiştirseniz de satın alma işlemini geri yükleyebilirsiniz.', 'You can restore the purchase even if you change your phone.'),
+                            text: l('Telefonunu değiştirsen de satın alma işlemini geri yükleyebilirsin.', 'You can restore the purchase even if you change your phone.'),
                         }]),
                         {
-                            title: l('Kendi kartlarınız ayrı kalır', 'Your own cards stay separate'),
-                            text: l('Kendi desteleriniz, notlarınız ve çalışma geçmişiniz aynen korunur.', 'Your own decks, notes, and review history are left untouched.'),
+                            title: l('Kendi kartların ayrı kalır', 'Your own cards stay separate'),
+                            text: l('Kendi destelerin, notların ve çalışma geçmişin aynen korunur.', 'Your own decks, notes, and review history are left untouched.'),
                         },
                         {
                             title: l('Çevrimdışı çalışır', 'Works offline'),
-                            text: l('Kartlar cihazınıza kurulur; internet bağlantısı olmadan da çalışabilirsiniz.', 'Cards are installed on your device and work without an internet connection.'),
+                            text: l('Kartlar cihazına kurulur; internet bağlantısı olmadan da çalışabilirsin.', 'Cards are installed on your device and work without an internet connection.'),
                         },
                     ].map((item) => (
                         <View key={item.title} style={styles.infoRow}>
@@ -386,7 +386,7 @@ export default function CatalogScreen() {
                 )}
                 {!purchaseSimulationEnabled && catalogAccess.status === 'error' && !!catalogAccess.error && (
                     <Notice tone="danger" style={styles.footerNotice}>{l(
-                        'Mağazaya bağlanılamadı. Bağlantınızı kontrol edip yeniden deneyin.',
+                        'Mağazaya bağlanılamadı. Bağlantını kontrol edip yeniden dene.',
                         'Could not connect to the store. Check your connection and try again.',
                     )}</Notice>
                 )}
@@ -437,7 +437,7 @@ export default function CatalogScreen() {
                 dismissOnBackdrop={false}
                 title={l('Kartlar kuruluyor', 'Installing cards')}
                 message={l(
-                    'TUS Kartları deste listeniz için hazırlanıyor. Bu işlem birkaç saniye sürebilir.',
+                    'TUS Kartları deste listen için hazırlanıyor. Bu işlem birkaç saniye sürebilir.',
                     'Preparing TUS Cards for your deck list. This can take a few seconds.',
                 )}
             >

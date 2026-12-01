@@ -333,7 +333,7 @@ export default function ImportScreen() {
     });
 
     const importInFlightRef = useRef(false);
-    const importFailed = l('İçe aktarma tamamlanamadı. Dosyanızı kontrol edip tekrar deneyin.', 'Import could not be completed. Check your file and try again.');
+    const importFailed = l('İçe aktarma tamamlanamadı. Dosyanı kontrol edip tekrar dene.', 'Import could not be completed. Check your file and try again.');
 
     const runImport = async (textOptions: ImportOptions | null, backupFirst: boolean) => {
         if (!file || importInFlightRef.current) return;
@@ -434,7 +434,7 @@ export default function ImportScreen() {
                 const accepted = await confirmAsync(
                     l('Koleksiyon değiştirilsin mi?', 'Replace Collection?'),
                     l(
-                        'Bu işlem tüm kartlarınızı, destelerinizi ve çalışma geçmişinizi paketteki koleksiyonla değiştirecek. İşlem başlamadan önce güvenlik yedeği alınacaktır.',
+                        'Bu işlem tüm kartlarını, destelerini ve çalışma geçmişini paketteki koleksiyonla değiştirecek. İşlem başlamadan önce güvenlik yedeği alınacaktır.',
                         'This will replace all cards, decks, and review history with the collection in the package. A safety backup will be created before it starts.',
                     ),
                     { destructive: true },
@@ -607,7 +607,7 @@ export default function ImportScreen() {
                     title={l('Hedef deste', 'Target Deck')}
                     allDecksLabel={null}
                     searchPlaceholder={l('Desteleri filtrele', 'Filter decks')}
-                    emptySearchLabel={l('Aramanızla eşleşen deste yok. Kelimelerin başını yazın; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
+                    emptySearchLabel={l('Aramanla eşleşen deste yok. Kelimelerin başını yaz; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
                     cancelLabel={t('common.cancel')}
                     closeAccessibilityLabel={l('Deste seçiciyi kapat', 'Close deck picker')}
                     searchAccessibilityLabel={l('Deste ara', 'Search decks')}

@@ -38,7 +38,7 @@ export function externalLinkRejectionText(
             return {
                 title,
                 message: l(
-                    `“${rejection.noteTypeName}” not türü bulunamadı. Adı kontrol edin; hazır not türlerinde İngilizce adı da kullanabilirsiniz (örneğin Basic, Cloze).`,
+                    `“${rejection.noteTypeName}” not türü bulunamadı. Adı kontrol et; hazır not türlerinde İngilizce adı da kullanabilirsin (örneğin Basic, Cloze).`,
                     `The note type “${rejection.noteTypeName}” could not be found. Check the name; built-in note types also take their English name (for example Basic, Cloze).`,
                 ),
             };
@@ -46,7 +46,7 @@ export function externalLinkRejectionText(
             return {
                 title,
                 message: l(
-                    `“${rejection.deckName}” destesi bulunamadı. Adı kontrol edin; alt deste için :: kullanın.`,
+                    `“${rejection.deckName}” destesi bulunamadı. Adı kontrol et; alt deste için :: kullan.`,
                     `The deck “${rejection.deckName}” could not be found. Check the name; use :: for a subdeck.`,
                 ),
             };
@@ -59,7 +59,7 @@ export function externalLinkRejectionText(
             return {
                 title,
                 message: l(
-                    `“${rejection.deckName}” TUS kataloğunun destesi; bağlantıyla oraya not eklenemez. Kendi destelerinizden birini yazın.`,
+                    `“${rejection.deckName}” TUS kataloğunun destesi; bağlantıyla oraya not eklenemez. Kendi destelerinden birini yaz.`,
                     `“${rejection.deckName}” is a TUS catalog deck, so a link can’t add notes to it. Name one of your own decks.`,
                 ),
             };
@@ -72,7 +72,7 @@ export function externalLinkRejectionText(
             return {
                 title,
                 message: l(
-                    `Bağlantıdaki alanların hiçbiri “${rejection.noteTypeName}” not türünde yok. Bu türün alanları: ${names}. Alanın adını fld’nin arkasına yazın, örneğin fld${first}.`,
+                    `Bağlantıdaki alanların hiçbiri “${rejection.noteTypeName}” not türünde yok. Bu türün alanları: ${names}. Alanın adını fld’nin arkasına yaz, örneğin fld${first}.`,
                     `None of the link’s fields are in the note type “${rejection.noteTypeName}”. Its fields are: ${names}. Write a field’s name after fld, for example fld${first}.`,
                 ),
             };

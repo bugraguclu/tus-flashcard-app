@@ -112,7 +112,7 @@ export default function ReviewsSection({ reviewDays, firstDay, lastDay, rangeTit
                 formatAxisValue={asTime ? f.minutes : undefined}
                 integerAxis={!asTime}
                 emptyTitle={l('Bu dönemde cevap yok.', 'No answers in this period.')}
-                emptyHint={l('Daha uzun bir dönem ya da başka bir deste seçin.', 'Try a longer period or another deck.')}
+                emptyHint={l('Daha uzun bir dönem ya da başka bir deste seç.', 'Try a longer period or another deck.')}
                 accessibilityLabel={l('Tekrarlar grafiği', 'Reviews chart')}
             />
             <StatsTiles tiles={tiles} />

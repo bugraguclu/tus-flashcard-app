@@ -180,7 +180,7 @@ describe('Empty Cards', () => {
         expect(h.legacyDeletes).toEqual([]);
         expect(h.alerts).toEqual([[
             'common.completed',
-            '2 boş kart silindi. 1 kart, notu kartsız kalmasın diye bırakıldı. Geri almak için Yedekler’den tus-backup-2026-11-08-120000000.json yedeğini geri yükleyin.',
+            '2 boş kart silindi. 1 kart, notu kartsız kalmasın diye bırakıldı. Geri almak için Yedekler’den tus-backup-2026-11-08-120000000.json yedeğini geri yükle.',
         ]]);
         // One scan on opening and one after the deletion, not two.
         expect(h.findEmptyCards).toHaveBeenCalledTimes(2);
@@ -210,7 +210,7 @@ describe('Empty Cards', () => {
         await settle();
 
         expect(h.deleteWithBackup).toHaveBeenCalledWith([20], { preserveNotes: true });
-        expect(h.alerts).toEqual([['common.error', 'Güvenlik yedeği alınamadığı için hiçbir kart silinmedi. Yedekler ekranını kontrol edip tekrar deneyin.']]);
+        expect(h.alerts).toEqual([['common.error', 'Güvenlik yedeği alınamadığı için hiçbir kart silinmedi. Yedekler ekranını kontrol edip tekrar dene.']]);
         expect(h.findEmptyCards).toHaveBeenCalledTimes(1);
     });
 });

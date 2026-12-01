@@ -70,10 +70,10 @@ export default function StopwatchAlertsSheet({ visible, prefs, onChange, onClose
         ? l('Bu cihazda bildirim gösterilemiyor; süreler kronometre ekranında gösterilir.', 'This device cannot show notifications; the times still appear on the stopwatch screen.')
         : blocked
             ? Platform.OS === 'web'
-                ? l('Bu tarayıcıda bildirim izni kapalı. Hatırlatmalar için izni tarayıcı ayarlarından açın.', 'This browser blocks notifications from the app. Allow them in the browser settings to get the reminders.')
-                : l('Bildirim izni kapalı. Hatırlatmaları almak için izni Ayarlar\'dan açın.', 'Notifications are turned off for this app. Turn them on in Settings to get the reminders.')
+                ? l('Bu tarayıcıda bildirim izni kapalı. Hatırlatmalar için izni tarayıcı ayarlarından aç.', 'This browser blocks notifications from the app. Allow them in the browser settings to get the reminders.')
+                : l('Bildirim izni kapalı. Hatırlatmaları almak için izni Ayarlar\'dan aç.', 'Notifications are turned off for this app. Turn them on in Settings to get the reminders.')
             : quiet
-                ? l('Bildirimler şu anda sessiz geliyor. Sesli uyarı ve bildirim afişleri için bildirimlere izin verin veya Ayarlar’ı açın.', 'Notifications currently arrive quietly. Allow notifications or open Settings to enable sounds and banners.')
+                ? l('Bildirimler şu anda sessiz geliyor. Sesli uyarı ve bildirim afişleri için bildirimlere izin ver veya Ayarlar’ı aç.', 'Notifications currently arrive quietly. Allow notifications or open Settings to enable sounds and banners.')
                 : Platform.OS === 'web'
                 ? l('Tarayıcıda hatırlatmalar yalnızca uygulama bir sekmede açıkken gelir.', 'In a browser, reminders arrive only while the app is open in a tab.')
                 : null;
@@ -85,7 +85,7 @@ export default function StopwatchAlertsSheet({ visible, prefs, onChange, onClose
                     <SwitchRow
                         title={l('Ders ve mola hatırlatmaları', 'Study and break reminders')}
                         summary={l(
-                            'Seçtiğiniz çalışma süresi dolunca mola, mola süresi dolunca derse dönüş bildirimi gelir; moladan dönmezseniz 1, 3 ve 5 dakika sonra yeniden hatırlatılır. Serbest modda süre hatırlatması yoktur.',
+                            'Seçtiğin çalışma süresi dolunca mola, mola süresi dolunca derse dönüş bildirimi gelir; moladan dönmezsen 1, 3 ve 5 dakika sonra yeniden hatırlatılır. Serbest modda süre hatırlatması yoktur.',
                             'A notification when your chosen study block or break is over; if you stay on the break, again 1, 3 and 5 minutes later. Free mode has no timed reminders.',
                         )}
                         value={prefs.alertsEnabled}

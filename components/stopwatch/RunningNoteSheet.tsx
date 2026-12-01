@@ -37,7 +37,7 @@ export default function RunningNoteSheet({ visible, subject, note, onClose, onSa
         <AppSheet visible={visible} onClose={onClose} title={l('Çalışma notu', 'Study note')} avoidKeyboard>
             <View style={styles.body}>
                 <Text style={[Type.body, styles.hint, { color: colors.textSecondary }]}>
-                    {l(`${subject} çalışmanıza not ekleyin; kronometreyi bitirdiğinizde çalışmayla birlikte kaydedilir.`,
+                    {l(`${subject} çalışmana not ekle; kronometreyi bitirdiğinde çalışmayla birlikte kaydedilir.`,
                         `Add a note to your ${subject} session; it is saved with the session when you finish.`)}
                 </Text>
                 <SheetNoDrag>

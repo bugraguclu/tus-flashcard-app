@@ -46,7 +46,7 @@ export default function AddedSection({ addedDays, firstDay, lastDay, rangeTitle,
                 summary={{
                     title: rangeTitle,
                     value: cards(total),
-                    note: l('Kartları görmek için bir sütuna dokunun', 'Tap a bar to see its cards'),
+                    note: l('Kartları görmek için bir sütuna dokun', 'Tap a bar to see its cards'),
                 }}
                 readout={(index) => ({
                     title: points[index].detail,
@@ -59,7 +59,7 @@ export default function AddedSection({ addedDays, firstDay, lastDay, rangeTitle,
                 accessibilityLabel={l('Eklenenler grafiği', 'Added cards chart')}
                 onPressBar={(index) => onOpenCards(buckets[index].firstDay, buckets[index].lastDay)}
                 pressHint={l(
-                    'Yukarı ya da aşağı kaydırarak bir sütun seçin, o günlerde eklenen kartları Kartlarım’da açmak için iki kez dokunun.',
+                    'Yukarı ya da aşağı kaydırarak bir sütun seç, o günlerde eklenen kartları Kartlarım’da açmak için iki kez dokun.',
                     'Swipe up or down to pick a bar, then double-tap to open the cards added then in the Card Browser.',
                 )}
             />

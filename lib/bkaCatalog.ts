@@ -295,7 +295,7 @@ function assertOnlyCatalogRowsReplaced(table: 'note_types' | 'deck_configs' | 'd
     for (const id of ids) {
         const row = getDB().getFirstSync<{ data: string }>(`SELECT data FROM ${table} WHERE id = ?`, id);
         if (row && !isCatalogPackRow(row.data)) {
-            throw new Error(`BKA kurulumu kendi kaydınızın (${table} ${id}) üzerine yazacaktı. Koleksiyon değiştirilmedi.`);
+            throw new Error(`BKA kurulumu kendi kaydının (${table} ${id}) üzerine yazacaktı. Koleksiyon değiştirilmedi.`);
         }
     }
 }

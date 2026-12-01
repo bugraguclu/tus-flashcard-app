@@ -215,7 +215,7 @@ export function PullToRefreshIndicator({ binding, top = 0 }: { binding: PullToRe
 
 /**
  * For a ScrollView whose top part stays put while the rest is pulled (the Kronometre's hero and
- * "Son Çalışmalarınız" heading): wrap that part in this, inside the scroll content. The gap, and
+ * "Son Çalışmaların" heading): wrap that part in this, inside the scroll content. The gap, and
  * the indicator, open beneath it.
  */
 export function PullToRefreshPinnedHeader({ binding, children }: { binding: PullToRefreshBinding; children: React.ReactNode }) {

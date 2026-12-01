@@ -93,7 +93,7 @@ export const BrowserThumbnail = memo(function BrowserThumbnail({ filename, onOpe
         <IconButton
             style={styles.button}
             accessibilityLabel={l('Kartı önizle', 'Preview card')}
-            accessibilityHint={l('Soru ve cevabı görmek için dokunun veya basılı tutun', 'Tap or hold to preview the question and answer')}
+            accessibilityHint={l('Soru ve cevabı görmek için dokun veya basılı tut', 'Tap or hold to preview the question and answer')}
             onPress={event => open(event, false)}
             onLongPress={event => open(event, true)}
             onContextMenu={event => { event.preventDefault(); open(event, true); }}

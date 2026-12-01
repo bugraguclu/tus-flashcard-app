@@ -38,7 +38,7 @@ function NoStudyPlanCard({ hasPlans, onPress }: NoStudyPlanCardProps) {
                 <View style={[styles.card, local.card]}>
                     <View style={local.titleRow}>
                         <Text style={[local.title, { color: colors.textPrimary }]} accessibilityRole="header">
-                            {hasPlans ? l('Bugün için planınız yok', 'Nothing planned for today') : l('Çalışma planınız yok', 'You have no study plan')}
+                            {hasPlans ? l('Bugün için planın yok', 'Nothing planned for today') : l('Çalışma planın yok', 'You have no study plan')}
                         </Text>
                         <TouchableOpacity
                             style={local.button}
@@ -53,9 +53,9 @@ function NoStudyPlanCard({ hasPlans, onPress }: NoStudyPlanCardProps) {
                     </View>
                     <Text style={[local.hint, { color: colors.textSecondary }]}>
                         {hasPlans
-                            ? l('Planlarınıza bugün için bir çalışma ekleyebilirsiniz.', 'You can add a session for today to your plans.')
+                            ? l('Planlarına bugün için bir çalışma ekleyebilirsin.', 'You can add a session for today to your plans.')
                             : l(
-                                'Çalışma planı oluşturun, hangi gün ne çalışacağınızı TusAnkim söylesin.',
+                                'Çalışma planı oluştur, hangi gün ne çalışacağını TusAnkim söylesin.',
                                 'Create a study plan and let TusAnkim tell you what to study each day.',
                             )}
                     </Text>

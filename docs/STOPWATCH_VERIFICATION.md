@@ -91,7 +91,7 @@ Release build, a fresh iPhone 17 Pro simulator on iOS 26.5, without injected not
 1. Open the reminder panel and request full notification permission; accept the iOS prompt.
 2. Select Sabit Süreli and step the break through 15, 10, 5, 3 and 1 minute.
 3. Start, pause and send the app to the background with the Home button.
-4. Wait for iOS to show “Mola süreniz bitti, çalışma zamanı”.
+4. Wait for iOS to show “Mola süren bitti, çalışma zamanı”.
 5. Tap the actual notification. The app returns to the running stopwatch's break.
 6. Finish and delete only this short test; the screen returns to idle.
 

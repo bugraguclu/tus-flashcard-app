@@ -223,7 +223,7 @@ export default function DrawingPadModal({ visible, onClose, onSaved }: DrawingPa
         confirm(
             l('Sayfa temizlensin mi?', 'Clear the page?'),
             l(
-                'Sayfadaki çizimler, metinler ve görseller kaldırılacak. Fikrinizi değiştirirseniz geri alabilirsiniz.',
+                'Sayfadaki çizimler, metinler ve görseller kaldırılacak. Fikrini değiştirirsen geri alabilirsin.',
                 'Every drawing, label and picture on the page will be removed. You can undo this if you change your mind.',
             ),
             () => {
@@ -541,7 +541,7 @@ export default function DrawingPadModal({ visible, onClose, onSaved }: DrawingPa
                                     style={[styles.page, { width: canvasSize.width, height: canvasSize.height }]}
                                     accessible
                                     accessibilityLabel={l('Çizim sayfası', 'Drawing page')}
-                                    accessibilityHint={l('Çizmek için parmağınızı sürükleyin', 'Drag a finger to draw')}
+                                    accessibilityHint={l('Çizmek için parmağını sürükle', 'Drag a finger to draw')}
                                 >
                                     <View style={[StyleSheet.absoluteFill, { pointerEvents: 'none' }]}>
                                         <PaperSwatch

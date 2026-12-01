@@ -40,7 +40,7 @@ export default function KeyboardShortcutsDialog({ visible, onClose }: { visible:
             rows: [
                 { keys: 'Tab / Shift + Tab', label: l('Sonraki / önceki denetim', 'Next / previous control') },
                 { keys: 'Enter / Space', label: l('Seçili düğmeyi kullan', 'Use the focused button') },
-                { keys: '↑ ↓', label: l('Menüde gezin', 'Move through a menu') },
+                { keys: '↑ ↓', label: l('Menüde gez', 'Move through a menu') },
                 { keys: '← →', label: l('Sekmeler arasında geç', 'Switch between tabs') },
                 { keys: 'Esc', label: l('Menüyü, pencereyi kapat', 'Close a menu or dialog') },
             ],

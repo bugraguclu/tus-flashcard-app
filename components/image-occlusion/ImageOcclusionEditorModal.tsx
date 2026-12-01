@@ -224,7 +224,7 @@ export default function ImageOcclusionEditorModal({ visible, uri, natural, occlu
         if (serializeOcclusionField(shapes) !== initialRef.current) {
             const discard = await confirmAsync(
                 l('Değişiklikler atılsın mı?', 'Discard changes?'),
-                l('Maskelerde yaptığınız değişiklikler kaydedilmeyecek.', 'The changes you made to the masks will not be kept.'),
+                l('Maskelerde yaptığın değişiklikler kaydedilmeyecek.', 'The changes you made to the masks will not be kept.'),
             );
             if (!discard) return;
         }
@@ -239,12 +239,12 @@ export default function ImageOcclusionEditorModal({ visible, uri, natural, occlu
         text: l('Metin', 'Text'),
     };
     const hint = tool === 'rect' || tool === 'ellipse'
-        ? l('Örtmek için resmin üzerinde sürükleyin.', 'Drag over the picture to cover it.')
+        ? l('Örtmek için resmin üzerinde sürükle.', 'Drag over the picture to cover it.')
         : tool === 'polygon'
-            ? l('Köşelere dokunun; ilk noktaya dokunarak kapatın.', 'Tap each corner; tap the first point to close.')
+            ? l('Köşelere dokun; ilk noktaya dokunarak kapat.', 'Tap each corner; tap the first point to close.')
             : tool === 'text'
-                ? l('Etiketin yerine dokunun.', 'Tap where the label goes.')
-                : l('Bir maskeye dokunup sürükleyin; köşedeki kareden boyutlandırın, üstteki tutamaçla döndürün.',
+                ? l('Etiketin yerine dokun.', 'Tap where the label goes.')
+                : l('Bir maskeye dokunup sürükle; köşedeki kareden boyutlandır, üstteki tutamaçla döndür.',
                     'Tap a mask and drag it; resize it from the square at its corner, turn it with the handle above it.');
 
     return (

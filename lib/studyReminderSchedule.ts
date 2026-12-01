@@ -62,7 +62,7 @@ export function studyReminderCopy(
     if (locale === 'tr') {
         return {
             title: 'Çalışma zamanı',
-            body: count === 1 ? '1 tekrar kartı sizi bekliyor.' : `${count} tekrar kartı sizi bekliyor.`,
+            body: count === 1 ? '1 tekrar kartı seni bekliyor.' : `${count} tekrar kartı seni bekliyor.`,
         };
     }
     return {

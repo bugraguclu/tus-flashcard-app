@@ -352,7 +352,7 @@ export function CardOptionsMenu(props: CardOptionsMenuProps) {
                                         label={l('Notu sil', 'Delete note')}
                                         onPress={() => confirmAndClose(
                                             l('Notu sil', 'Delete note'),
-                                            l('Bu not ve bütün kartları silinecek. Hemen ardından açılan pencerede Geri al ile geri getirebilirsiniz.', 'This note and all its cards will be deleted. You can bring it back with Undo in the dialog that follows.'),
+                                            l('Bu not ve bütün kartları silinecek. Hemen ardından açılan pencerede Geri al ile geri getirebilirsin.', 'This note and all its cards will be deleted. You can bring it back with Undo in the dialog that follows.'),
                                             props.onDeleteNote,
                                             true,
                                         )}
@@ -419,7 +419,7 @@ export function CardOptionsMenu(props: CardOptionsMenuProps) {
 
                         {view === 'tags' && (
                             <View style={styles.formContent}>
-                                <Text style={styles.subDesc}>{l('Etiketleri boşlukla ayırın. Etiketler notun bütün kartlarına uygulanır.', 'Separate tags with spaces. Tags apply to every card of the note.')}</Text>
+                                <Text style={styles.subDesc}>{l('Etiketleri boşlukla ayır. Etiketler notun bütün kartlarına uygulanır.', 'Separate tags with spaces. Tags apply to every card of the note.')}</Text>
                                 <TextField
                                     style={styles.field}
                                     value={tagsInput}
@@ -463,7 +463,7 @@ export function CardOptionsMenu(props: CardOptionsMenuProps) {
                             <View style={styles.formContent}>
                                 <Text style={styles.subDesc}>{l('Kart kaç gün sonra yeniden gösterilsin?', 'Show this card again in how many days?')}</Text>
                                 <Text style={styles.subDesc}>
-                                    {l('0 = bugün, 1 = yarın, 3-7 = aralıktan rastgele. Sonuna ! eklerseniz aralık da bu değere ayarlanır.',
+                                    {l('0 = bugün, 1 = yarın, 3-7 = aralıktan rastgele. Sonuna ! eklersen aralık da bu değere ayarlanır.',
                                        '0 = today, 1 = tomorrow, 3-7 = random in range. Append ! to also set the interval to that value.')}
                                 </Text>
                                 <TextField

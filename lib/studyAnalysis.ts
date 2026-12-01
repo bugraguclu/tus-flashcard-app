@@ -1,5 +1,5 @@
 /**
- * "Çalışma Analiziniz": the Kronometre's sessions summed by pass and type ("Tekrarlar"), and by
+ * "Çalışma Analizin": the Kronometre's sessions summed by pass and type ("Tekrarlar"), and by
  * week or month — study and break time, the daily average, active days, the plan's minutes, each
  * day's study and the share of each course and of the basic and clinical sciences.
  *

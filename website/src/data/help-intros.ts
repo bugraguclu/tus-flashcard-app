@@ -12,7 +12,7 @@ export const HELP_INTROS: Record<string, HelpIntro> = {
     steps: ['Desteler ekranından hazır paketi, kendi kartlarını veya bir Anki dosyasını seç.', 'Bir desteye dokun; soruyu yanıtla ve ne kadar iyi hatırladığını değerlendir.', 'Zamanı gelen kartlara dön; konu çalışmanı Kronometre ile kaydet.'],
     note: 'Verilerin cihazında tutulur. Otomatik bulut eşitleme yok; cihaz dışına yedek almak senin kontrolünde.',
     related: ['hizli-baslangic', 'temel-kavramlar', 'yedekler'],
-    groups: [{ title: 'Uygulama ve verilerin', from: 'Neler yapabilirsiniz?' }, { title: 'Paket ve kullanım sınırları', from: 'Hazır TUS kart paketi' }, { title: 'Rehberleri kullanma', from: 'Bu kılavuzu kullanma' }],
+    groups: [{ title: 'Uygulama ve verilerin', from: 'Neler yapabilirsin?' }, { title: 'Paket ve kullanım sınırları', from: 'Hazır TUS kart paketi' }, { title: 'Rehberleri kullanma', from: 'Bu kılavuzu kullanma' }],
   },
   'temel-kavramlar': {
     intro: 'Not, bilgiyi yazdığın kayıttır; kart ise o bilgiden üretilen sorudur. Desteler kartlarını, etiketler de notlarını düzenlemene yardım eder.',
@@ -25,7 +25,7 @@ export const HELP_INTROS: Record<string, HelpIntro> = {
     steps: ['Desteler ekranında TUS Kartları → Kartları ücretsiz aç yolunu kullan. Kendi kartın için ＋ → Kart ekle seç.', 'Bir deste adına dokun; soruyu oku ve Cevabı göster düğmesine dokun.', 'Cevabını değerlendir. Yanlış hatırladıysan Tekrar seç; yanlış düğmeye bastıysan son cevabı geri al.'],
     note: 'Hazır paket iPhone uygulamasında internet olmadan açılabilir.',
     related: ['calisma-ekrani', 'tus-kartlari', 'yedekler'],
-    groups: [{ title: 'Kurulum ve kart edinme', from: '1. İlk ekran: Desteler' }, { title: 'İlk tekrar ve günlük düzen', from: '3. Çalışın' }, { title: 'Verilerini koruma', from: '5. Verilerinizi koruyun' }],
+    groups: [{ title: 'Kurulum ve kart edinme', from: '1. İlk ekran: Desteler' }, { title: 'İlk tekrar ve günlük düzen', from: '3. Çalış' }, { title: 'Verilerini koruma', from: '5. Verilerini koru' }],
   },
   'desteler': {
     intro: 'Desteler ekranından çalışmaya başla, yeni deste oluştur veya bir destenin ayarlarına ulaş. Deste adına dokunmak doğrudan çalışmayı açar.',
@@ -95,7 +95,7 @@ export const HELP_INTROS: Record<string, HelpIntro> = {
     steps: ['Desteler ekranından Kronometre’yi aç ve Başla seç.', 'Ders ve çalışma türünü belirleyip Başla düğmesine dokun.', 'Mola Ver ile ara ver, Devam Et ile dön. Bitince Sonlandır seç ve kaydı onayla.'],
     note: 'Kronometre kendiliğinden mola vermez veya durmaz. Sonlandırılan oturum devam ettirilemez; yeni oturum başlatabilirsin.',
     related: ['istatistikler', 'ayarlar', 'yedekler'],
-    groups: [{ title: 'Başlatma, mola ve bitirme', from: 'Kronometre ekranı' }, { title: 'Oturumlar, günlük hedef ve planlar', from: 'Son Çalışmalarınız ve oturumlar' }, { title: 'Hatırlatmalar ve arka plan', from: 'Sınav tarihi' }, { title: 'Çalışma Takvimi ve toplamlar', from: 'Çalışma Takvimi' }],
+    groups: [{ title: 'Başlatma, mola ve bitirme', from: 'Kronometre ekranı' }, { title: 'Oturumlar, günlük hedef ve planlar', from: 'Son Çalışmaların ve oturumlar' }, { title: 'Hatırlatmalar ve arka plan', from: 'Sınav tarihi' }, { title: 'Çalışma Takvimi ve toplamlar', from: 'Çalışma Takvimi' }],
   },
   'ice-disa-aktarma': {
     intro: 'Kişisel destelerini Anki paketleriyle, notlarını metin dosyalarıyla taşı. İçe aktarmadan önce dosya türünün mevcut kartlarına ne yapacağını kontrol et.',
@@ -142,7 +142,7 @@ export const HELP_INTROS: Record<string, HelpIntro> = {
     intro: 'Kart gelmemesi, yanlış cevap düğmesi veya dosya açılmaması gibi kullanım sorunlarını burada çözebilirsin. Fiyat ve ürün soruları ayrı SSS sayfasında.',
     steps: ['Aşağıdan sorununla ilgili bölümü aç.', 'Önerilen kontrolü uygula; veri silme veya geri yükleme adımından önce yedek al.', 'Sorun sürüyorsa cihazını, uygulama sürümünü ve izlediğin adımları destek talebine ekle.'],
     related: ['yedekler', 'ayarlar', 'hizli-baslangic'],
-    groups: [{ title: 'Çalışma ve kart görünümü sorunları', from: 'Çalışma' }, { title: 'Veri ve TUS paketi sorunları', from: 'Verileriniz' }, { title: 'Uygulama sorunları ve destek', from: 'Uygulama sorunları' }],
+    groups: [{ title: 'Çalışma ve kart görünümü sorunları', from: 'Çalışma' }, { title: 'Veri ve TUS paketi sorunları', from: 'Verilerin' }, { title: 'Uygulama sorunları ve destek', from: 'Uygulama sorunları' }],
   },
   'sozluk': {
     intro: 'Uygulamadaki bir terimin ne anlama geldiğine ve İngilizce karşılığına bak. Terimleri konu başlıkları altında bulabilirsin.',

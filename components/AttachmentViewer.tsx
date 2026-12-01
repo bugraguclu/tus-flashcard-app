@@ -134,7 +134,7 @@ function AttachmentViewer({ filename, onClose }: AttachmentViewerProps) {
             <EmptyState
                 icon={<DocumentIcon color={colors.accent} size={44} />}
                 title={name}
-                body={l('Bu dosya burada gösterilemiyor; başka bir uygulamada açabilirsiniz.', 'This file cannot be shown here; you can open it in another app.')}
+                body={l('Bu dosya burada gösterilemiyor; başka bir uygulamada açabilirsin.', 'This file cannot be shown here; you can open it in another app.')}
                 action={<Button label={l('Başka uygulamada aç', 'Open in Another App')} onPress={share} disabled={sharing} />}
                 style={styles.notice}
             />
@@ -158,7 +158,7 @@ function AttachmentViewer({ filename, onClose }: AttachmentViewerProps) {
                         onPress={onClose}
                         accessibilityRole="button"
                         accessibilityLabel={l('Kapat', 'Close')}
-                        accessibilityHint={l('Dokunun veya aşağı sürükleyin', 'Tap or swipe down')}
+                        accessibilityHint={l('Dokun veya aşağı sürükle', 'Tap or swipe down')}
                     >
                         <View style={styles.grabber} />
                     </TouchableOpacity>

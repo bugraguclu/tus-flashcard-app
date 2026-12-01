@@ -177,7 +177,7 @@ export default function CardWebView({
         clozeOrd: card.ord + 1,
         typedAnswer,
         typeAnswerInput: side === 'question' && typeAnswerInCard
-            ? { token: typeAnswerToken, placeholder: l('Yanıtınızı yazın…', 'Type your answer…') }
+            ? { token: typeAnswerToken, placeholder: l('Yanıtını yaz…', 'Type your answer…') }
             : undefined,
         omitFrontSide,
         cardFlag: card.flags & 0b111,

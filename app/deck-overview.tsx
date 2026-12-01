@@ -160,7 +160,7 @@ export default function DeckOverviewScreen() {
             alert(
                 l('Eşleşen kart yok', 'No matching cards'),
                 l(
-                    'Kayıtlı filtre şu an hiçbir kartla eşleşmiyor; deste olduğu gibi bırakıldı. Aramayı deste seçeneklerinden değiştirebilirsiniz.',
+                    'Kayıtlı filtre şu an hiçbir kartla eşleşmiyor; deste olduğu gibi bırakıldı. Aramayı deste seçeneklerinden değiştirebilirsin.',
                     'The saved filter matches no cards right now, so the deck was left as it is. You can change the search in the deck options.',
                 ),
             );
@@ -310,7 +310,7 @@ export default function DeckOverviewScreen() {
 
                 <Button
                     label={studyDisabled
-                        ? l('Deste boş — yeniden oluşturun', 'Deck is empty — rebuild it')
+                        ? l('Deste boş — yeniden oluştur', 'Deck is empty — rebuild it')
                         : totalReady > 0
                             ? l(`Şimdi çalış · ${studyNowCount} kart`, `Study Now · ${studyNowCount} ${studyNowCount === 1 ? 'card' : 'cards'}`)
                             : l('Çalışma ekranını aç', 'Open Study Screen')}
@@ -325,7 +325,7 @@ export default function DeckOverviewScreen() {
                 {totalReady === 0 && (
                     <Text style={[Type.caption, styles.doneNote]}>
                         {deck.filteredDeckEmpty
-                            ? l('Filtre korunuyor. Kartları geri getirmek için “Yeniden oluştur”u kullanın.', 'The filter is preserved. Use Rebuild to gather the cards again.')
+                            ? l('Filtre korunuyor. Kartları geri getirmek için “Yeniden oluştur”u kullan.', 'The filter is preserved. Use Rebuild to gather the cards again.')
                             : l('Bugün için hazır kart yok. Sayaç ve limit ayrıntıları çalışma ekranında.', 'No cards are ready today. Open the study screen for timer and limit details.')}
                     </Text>
                 )}
@@ -367,8 +367,8 @@ export default function DeckOverviewScreen() {
                     <Card>
                         <ListRow
                             title={t('anki.customStudy')}
-                            summary={l('Limit artırın, unutulanları seçin veya ileriye çalışın', 'Increase limits, review forgotten cards, or study ahead')}
-                            accessibilityHint={l('Limit artırın, unutulanları seçin veya ileriye çalışın', 'Increase limits, review forgotten cards, or study ahead')}
+                            summary={l('Limit artır, unutulanları seç veya ileriye çalış', 'Increase limits, review forgotten cards, or study ahead')}
+                            accessibilityHint={l('Limit artır, unutulanları seç veya ileriye çalış', 'Increase limits, review forgotten cards, or study ahead')}
                             onPress={() => setCustomStudyOpen(true)}
                         />
                     </Card>
@@ -386,8 +386,8 @@ export default function DeckOverviewScreen() {
                 <Card>
                     <ListRow
                         title={l('Deste istatistikleri', 'Deck Statistics')}
-                        summary={l('İlerlemeyi ve tekrar yükünü görüntüleyin', 'View progress and review workload')}
-                        accessibilityHint={l('İlerlemeyi ve tekrar yükünü görüntüleyin', 'View progress and review workload')}
+                        summary={l('İlerlemeyi ve tekrar yükünü görüntüle', 'View progress and review workload')}
+                        accessibilityHint={l('İlerlemeyi ve tekrar yükünü görüntüle', 'View progress and review workload')}
                         onPress={() => router.push(`/stats?deck=${encodeURIComponent(deck.name)}` as any)}
                     />
                 </Card>

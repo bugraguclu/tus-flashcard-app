@@ -178,7 +178,7 @@ export default function DeckPickerModal({
             console.warn('[DeckPicker] create deck failed:', error);
             setCreateError(userFacingErrorMessage(
                 error,
-                l('Deste oluşturulamadı. Lütfen tekrar deneyin.', 'Could not create the deck. Please try again.'),
+                l('Deste oluşturulamadı. Lütfen tekrar dene.', 'Could not create the deck. Please try again.'),
             ));
         }
     };
@@ -261,7 +261,7 @@ export default function DeckPickerModal({
                             <Text style={[Type.title, { color: colors.textPrimary }]}>{l('Yeni deste oluştur', 'Create a new deck')}</Text>
                             <Text style={[Type.body, styles.createDescription]}>
                                 {l(
-                                    'Deste burada oluşturulur ve mevcut işleminiz için otomatik seçilir. Bu ekrandan ayrılmazsınız.',
+                                    'Deste burada oluşturulur ve mevcut işlemin için otomatik seçilir. Bu ekrandan ayrılmazsın.',
                                     'The deck is created here and automatically selected for your current task. You will not leave this screen.',
                                 )}
                             </Text>

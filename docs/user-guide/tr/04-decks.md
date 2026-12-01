@@ -17,15 +17,15 @@ verified_against: local d6b3cf3 (2026-11-27; copy audit docs/claims/decks-help-c
 # Desteler
 
 Uygulamanın normal başlangıç ekranı **Desteler**'dir. Hesap sunucusu tanımlı bir derlemenin ilk
-açılışında önce isteğe bağlı giriş ekranı çıkabilir; **Hesapsız devam et** ile geçebilirsiniz.
+açılışında önce isteğe bağlı giriş ekranı çıkabilir; **Hesapsız devam et** ile geçebilirsin.
 Deste açan bir bağlantı veya kestirme farklı bir ekranla başlayabilir. Desteler'de kart sayılarını
-görür, bir deste adına dokunarak çalışmaya geçersiniz. Deste oluşturma, adlandırma, taşıma ve silme
+görür, bir deste adına dokunarak çalışmaya geçersin. Deste oluşturma, adlandırma, taşıma ve silme
 de buradan yapılır.
 
 <a id="deck-list"></a>
 ## Deste listesi
 
-Ekranı yukarıdan aşağıya şöyle okursunuz:
+Ekranı yukarıdan aşağıya şöyle okursun:
 
 - **Başlık:** **Desteler** yazısı, sayıları yeniden hesaplayan **↻** düğmesi ve sağ üstte
   **⋮** (Diğer seçenekler) düğmesi.
@@ -38,7 +38,7 @@ Ekranı yukarıdan aşağıya şöyle okursunuz:
   - **•••** deste menüsü.
 - **Alt çubuk:** ekranın altında yüzen araç çubuğu. Solda **Kartlarım** ve **Kronometre**, sağda **İstatistik** ve
   **Ayarlar**; ortadaki **Ekle** düğmesi deste, filtrelenmiş deste veya kart ekler.
-  Dar ekranda uzun listeyi aşağı kaydırdığınızda çubuk gizlenebilir. Biraz yukarı kaydırınca, listenin
+  Dar ekranda uzun listeyi aşağı kaydırdığında çubuk gizlenebilir. Biraz yukarı kaydırınca, listenin
   başına veya sonuna yaklaşınca ve bu ekrana dönüşte geri gelir; süre dolunca kendiliğinden açılmaz.
   Ekran okuyucu açıkken gizlenmez.
 
@@ -55,9 +55,9 @@ görünür; mevcut deste veya yeni kart hedefi ayarı kullanılabilir. Boş Vars
 yoksa ve başka bir üst düzey deste varsa liste onu gizler. İçine kart gelince görünür; kart ekleme
 seçicisinde hedef olarak sunulmaya devam eder.
 
-Koleksiyonunuzda TUS paketi dışında hiç kart yokken **Varsayılan**'ın altında kısa bir not, deste
-seçmeden eklediğiniz kartların oraya gideceğini söyler. Kart edinmenin üç yolunu sunan **Hoş
-geldiniz** sayfası ise yalnızca ilk açılışta, listeden önce bir kez gelir.
+Koleksiyonunda TUS paketi dışında hiç kart yokken **Varsayılan**'ın altında kısa bir not, deste
+seçmeden eklediğin kartların oraya gideceğini söyler. Kart edinmenin üç yolunu sunan **Hoş
+geldin** sayfası ise yalnızca ilk açılışta, listeden önce bir kez gelir.
 
 <a id="deck-counts"></a>
 ## Sayılar ne anlama gelir?
@@ -73,7 +73,7 @@ geldiniz** sayfası ise yalnızca ilk açılışta, listeden önce bir kez gelir
 - Filtrelenmiş destenin ayırdığı kartlar kendi destesinin uygun sayısından çıkarılır. Filtre
   satırı kendi oturum/kuyruk kurallarıyla sayar; önizleme modu kartları tekrar olarak sayabilir.
 - Sayılar ekran her açıldığında yeniden hesaplanır. Liste açıkken bir öğrenme kartının sırası
-  gelirse **↻** ile yenileyin.
+  gelirse **↻** ile yenile.
 - "Birkaç dakika", **Ayarlar**'daki **Önceden öğrenme sınırı** kadardır (varsayılan 20 dakika).
 
 > **Anki'den farkı:** TusAnkim normal destelerde uygun yeni kartlara günlük kota uygulamaz;
@@ -84,12 +84,12 @@ geldiniz** sayfası ise yalnızca ilk açılışta, listeden önce bir kez gelir
 <a id="open-and-study"></a>
 ## Bir desteyi açmak ve çalışmak
 
-Deste adına dokunun: çalışma ekranı o desteyle açılır; uygun alt deste kartları da kapsama girer.
+Deste adına dokun: çalışma ekranı o desteyle açılır; uygun alt deste kartları da kapsama girer.
 Hazır kart yoksa bekleme veya tamamlanma ekranı çıkabilir. Normal deste listesi akışında geri
 düğmesi veya iOS geri hareketi listeye döner; açık dallar ve liste konumu korunur.
 
-Destenin açıklamasını, bugünkü sayılarını ve gömülü kartlarını görmek isterseniz önce
-**••• › Genel bakış**'ı açın (bkz. [Genel bakış](#deck-overview)).
+Destenin açıklamasını, bugünkü sayılarını ve gömülü kartlarını görmek istersen önce
+**••• › Genel bakış**'ı aç (bkz. [Genel bakış](#deck-overview)).
 
 > **Anki'den farkı:** Anki masaüstü önce Genel bakış ve **Şimdi çalış** düğmesini gösterir.
 > TusAnkim'de AnkiMobile'daki gibi deste adına dokunmak çalışma ekranını açar; hazır kart varsa
@@ -100,11 +100,11 @@ Destenin açıklamasını, bugünkü sayılarını ve gömülü kartlarını gö
 <a id="create-deck"></a>
 ## Deste oluşturmak
 
-1. Alt çubuğun ortasındaki **＋** düğmesine dokunun.
-2. **Deste oluştur**'u seçin.
-3. **Deste adı** alanına adı yazın ve **Oluştur**'a dokunun.
+1. Alt çubuğun ortasındaki **＋** düğmesine dokun.
+2. **Deste oluştur**'u seç.
+3. **Deste adı** alanına adı yaz ve **Oluştur**'a dokun.
 
-- Adın içine `::` yazarsanız alt deste oluşur: `Farmakoloji::Antibiyotikler`, **Farmakoloji**'nin
+- Adın içine `::` yazarsan alt deste oluşur: `Farmakoloji::Antibiyotikler`, **Farmakoloji**'nin
   altında açılır. Henüz olmayan üst desteler de birlikte oluşturulur.
 - Aynı adda bir deste zaten varsa (büyük/küçük harf farkı gözetilmez) yeni deste açılmaz; mevcut
   deste kullanılır.
@@ -112,12 +112,12 @@ Destenin açıklamasını, bugünkü sayılarını ve gömülü kartlarını gö
   adımlar için bkz. [Deste seçenekleri](06-deck-options.md#presets).
 
 Kart eklerken, içe aktarırken veya kart taşırken açılan deste seçicilerden de yeni deste
-oluşturabilirsiniz (bkz. [Deste seçici](#deck-picker)).
+oluşturabilirsin (bkz. [Deste seçici](#deck-picker)).
 
 <a id="subdecks"></a>
 ## Alt desteler
 
-Bir desteyi başka bir destenin altına şu yollarla koyabilirsiniz:
+Bir desteyi başka bir destenin altına şu yollarla koyabilirsin:
 
 - Adına `::` yazarak (oluştururken veya yeniden adlandırırken),
 - **••• › Alt deste oluştur** ile,
@@ -128,19 +128,19 @@ Bir desteyi başka bir destenin altına şu yollarla koyabilirsiniz:
 grubunu otomatik almaz; normal oluşturma akışında varsayılan ayar grubuyla başlar.
 
 Filtrelenmiş desteler alt deste olamaz ve altlarına deste alamaz. TUS Kartları paketinin
-destelerinin altına kendi destenizi koyamazsınız.
+destelerinin altına kendi desteni koyamazsın.
 
 <a id="add-menu"></a>
 ## ＋ menüsü
 
-Alt çubuğun ortasındaki **＋** üç seçenek açar. Menüyü kapatmak için ekranın boş bir yerine dokunun.
+Alt çubuğun ortasındaki **＋** üç seçenek açar. Menüyü kapatmak için ekranın boş bir yerine dokun.
 
 - **Filtrelenmiş deste oluştur:** Bir aramaya uyan kartları geçici bir destede toplar.
   Bkz. [Filtrelenmiş deste oluşturmak](11-filtered-decks.md#create-filtered-deck).
 - **Deste oluştur:** Bkz. [Deste oluşturmak](#create-deck).
 - **Kart ekle:** Düzenleyiciyi açar. Hedef, yeni kart hedefi ayarı ve mevcut/hatırlanan desteye göre
   seçilir; uygun normal deste yoksa **Varsayılan** kullanılır. Filtrelenmiş ve korumalı TUS
-  destelerine yeni kişisel kart eklenmez. Ekranda hedefi değiştirebilirsiniz.
+  destelerine yeni kişisel kart eklenmez. Ekranda hedefi değiştirebilirsin.
   Bkz. [Kart ekleme ve düzenleme](08-adding-and-editing.md).
 
 <a id="more-menu"></a>
@@ -158,7 +158,7 @@ Sağ üstteki **⋮** düğmesi koleksiyonun tamamıyla ilgili işlemleri açar:
 - **Yedek oluştur:** Yerel yedek oluşturmayı başlatır. Başarılı olursa mesajdaki **Yedeklerimi yönet**,
   **Yedekler** ekranını açar; hata olursa başarı mesajı verilmez.
 - **Yedekten geri yükle:** **Yedekler** ekranını açar. Orada bir yedeği adlandırıp alır veya geri
-  yüklersiniz.
+  yüklersin.
   Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md).
 - **Klavye kısayolları:** Yalnız webde kısayol yardımını açar. Bu menüde genel **Yardım** maddesi
   mevcut değildir; bu rehber webdeki Yardım bölümündedir.
@@ -172,16 +172,16 @@ yazar (örneğin "Farmakoloji › Antibiyotikler"). Hangi maddelerin görünece�
 | Madde | Ne yapar? | Nerede görünür? |
 | --- | --- | --- |
 | **Genel bakış** | Destenin özet ekranını açar. | Hepsi |
-| **Kart ekle** | Kendi normal destenizde hedef o destedir; TUS satırında kişisel hedefe yönelir. | Filtrelenmiş desteler hariç |
+| **Kart ekle** | Kendi normal destende hedef o destedir; TUS satırında kişisel hedefe yönelir. | Filtrelenmiş desteler hariç |
 | **Kartlara göz at** | **Kartlarım**'ı bu deste ve alt desteleriyle açar. | Hepsi |
 | **Desteyi yeniden adlandır** | Bkz. [Yeniden adlandırmak](#rename-and-move). | TUS Kartları hariç |
-| **Alt deste oluştur** | Bu destenin altına deste ekler. | Normal kendi desteleriniz |
+| **Alt deste oluştur** | Bu destenin altına deste ekler. | Normal kendi destelerin |
 | **Deste seçenekleri** | Limitler, adımlar, ayar grubu. Bkz. [Deste seçenekleri](06-deck-options.md). | Filtrelenmiş desteler hariç |
 | **Özel çalışma** | Bkz. [Özel çalışma](11-filtered-decks.md#custom-study). | Filtrelenmiş desteler hariç |
-| **Desteyi dışa aktar** | Dışa aktarma ekranını bu desteyle açar. | Normal kendi desteleriniz |
+| **Desteyi dışa aktar** | Dışa aktarma ekranını bu desteyle açar. | Normal kendi destelerin |
 | **Filtre seçenekleri**, **Yeniden oluştur**, **Desteyi boşalt** | Bkz. [Filtrelenmiş deste](11-filtered-decks.md#rebuild-and-empty). | Yalnızca filtrelenmiş desteler |
 | **Gömülüleri aç**, **Kısayol oluştur** | İlki gömülü kartları açma seçimi; ikincisi [Deste kısayolu](#deck-shortcut). | İlki gömülü kart varken; kısayol hepsinde |
-| **Açıklamayı düzenle** | Bkz. [Deste açıklaması](#deck-description). | Kendi normal desteleriniz; filtrelenmiş ve TUS desteleri hariç |
+| **Açıklamayı düzenle** | Bkz. [Deste açıklaması](#deck-description). | Kendi normal destelerin; filtrelenmiş ve TUS desteleri hariç |
 | **Desteyi sil** | Bkz. [Deste silmek](#delete-deck). | TUS Kartları hariç |
 
 TUS Kartları paketinin desteleri korunur: yeniden adlandırılamaz, taşınamaz, silinemez ve dışa
@@ -190,32 +190,32 @@ aktarılamaz.
 <a id="rename-and-move"></a>
 ## Yeniden adlandırmak ve taşımak
 
-**Yeniden adlandırmak:** **••• › Desteyi yeniden adlandır**'ı açın. **Yeni ad** alanında tam
-`Üst::Alt` yolu vardır; yolu değiştirerek deste ve alt ağacını başka bir üst desteye taşıyabilirsiniz.
+**Yeniden adlandırmak:** **••• › Desteyi yeniden adlandır**'ı aç. **Yeni ad** alanında tam
+`Üst::Alt` yolu vardır; yolu değiştirerek deste ve alt ağacını başka bir üst desteye taşıyabilirsin.
 Olmayan üst desteler oluşturulur. Hedef ad doluysa uygun olana kadar `+` eklenir; kendi altına,
-filtrelenmiş veya korumalı TUS destesinin altına taşıma reddedilir. **Yeniden adlandır** ile uygulayın.
+filtrelenmiş veya korumalı TUS destesinin altına taşıma reddedilir. **Yeniden adlandır** ile uygula.
 
-**Taşımak:** Başka bir üst desteye veya ana seviyeye taşımak için **⠿** tutamacını sürükleyin;
+**Taşımak:** Başka bir üst desteye veya ana seviyeye taşımak için **⠿** tutamacını sürükle;
 normal bir deste adını yaklaşık 450 ms basılı tutup sürüklemek de aynı işlemi başlatır:
 
-1. Satırın **⠿** tutamacına dokunun ve parmağınızı kaldırmadan sürükleyin.
-2. Bırakacağınız yeri seçin:
+1. Satırın **⠿** tutamacına dokun ve parmağını kaldırmadan sürükle.
+2. Bırakacağın yeri seç:
    - bir satırın **üst kenarı**: o destenin üstüne yerleşir,
    - **alt kenarı**: altına yerleşir,
    - **ortası**: o destenin alt destesi olur.
-3. Kapalı bir üst destenin ortasında bir an beklerseniz açılır; daha derindeki desteye
-   ulaşabilirsiniz.
+3. Kapalı bir üst destenin ortasında bir an beklersen açılır; daha derindeki desteye
+   ulaşabilirsin.
 4. Bir alt desteyi ana seviyeye çıkarmak için listenin üstünde beliren
-   **↑ Ana seviyeye bırak** şeridine bırakın.
+   **↑ Ana seviyeye bırak** şeridine bırak.
 
 Sürüklerken hedef ekranda yazılır. Üst veya alt kenara yaklaşınca liste kendiliğinden kayar.
 Deste alt desteleriyle birlikte gider; hedefte ad çakışırsa uygun olana kadar adına `+` eklenir.
 
 Filtrelenmiş desteler ve TUS Kartları desteleri sürüklenemez; tutamaçları soluk görünür. Taşımanın
-geri alma düğmesi yoktur: yanlış yere bıraktıysanız desteyi yeniden sürükleyin.
+geri alma düğmesi yoktur: yanlış yere bıraktıysan desteyi yeniden sürükle.
 
 > **Anki'den farkı:** Resmî Anki masaüstü kılavuzu deste listesini alfabetik anlatır. TusAnkim'de
-> aynı düzeydeki uygun desteleri sürükleyerek sıralayabilirsiniz; yeni desteler sona eklenir.
+> aynı düzeydeki uygun desteleri sürükleyerek sıralayabilirsin; yeni desteler sona eklenir.
 
 > **Web sürümünde:** Sürükleme fareyle de çalışır. Tutamacın üzerinde durunca bırakma kuralları
 > ipucu olarak görünür.
@@ -223,16 +223,16 @@ geri alma düğmesi yoktur: yanlış yere bıraktıysanız desteyi yeniden sür�
 <a id="delete-deck"></a>
 ## Deste silmek
 
-1. **••• › Desteyi sil**'i seçin.
-2. Uyarıyı okuyun ve **Tamam**'a dokunun.
+1. **••• › Desteyi sil**'i seç.
+2. Uyarıyı oku ve **Tamam**'a dokun.
 3. **Deste silindi** penceresi etkilenen kart sayısını gösterir. **Geri al** silmeyi geri getirmeyi
    dener; araya giren değişiklikler yüzünden reddedilebilir. **Bitti** sonrası bu tek kullanımlık
    geri alma sunulmaz; bu durum eski bir yedekten geri yükleme olanağını kaldırmaz.
 
 Silinenler: deste, bütün alt desteleri ve içlerindeki kartlar; kartı kalmayan notlar da silinir.
-Başka bir destede kardeş kartı olan notlar korunur. Tekrar geçmişiniz silinmez.
+Başka bir destede kardeş kartı olan notlar korunur. Tekrar geçmişin silinmez.
 
-- Filtrelenmiş bir desteyi silmek kartlarınızı silmez; kartlar kendi destelerine döner.
+- Filtrelenmiş bir desteyi silmek kartlarını silmez; kartlar kendi destelerine döner.
   Bkz. [Filtrelenmiş desteyi silmek](11-filtered-decks.md#delete-filtered-deck).
 - **Varsayılan** (ID 1) tamamen kaldırılamaz: kartları ve alt desteleri silinir, boş deste normalde
   **Default** adıyla kalır. Bu ad başka bir eski destede doluysa boş bir `+` eki kullanılır.
@@ -241,7 +241,7 @@ Başka bir destede kardeş kartı olan notlar korunur. Tekrar geçmişiniz silin
 
 > **Dikkat:** Deste silme işlemi kendi ön yedeğini oluşturmaz; dönemsel otomatik yedeğin o anı
 > kapsadığı varsayılmaz. Önemli bir silme öncesi **⋮ › Yedek oluştur** ile yedek alıp başarılı
-> olduğunu kontrol edin. Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md).
+> olduğunu kontrol et. Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md).
 
 <a id="deck-overview"></a>
 ## Genel bakış
@@ -256,10 +256,10 @@ Yukarıdan aşağıya:
 - Destenin adı ve (alt desteyse) tam yolu; varsa **DESTE AÇIKLAMASI**.
 - Bugünkü **Yeni**, **Öğrenme** ve **Tekrar** sayıları; destenin ayarları ve uygun limit kapsamıyla hesaplanır.
 - Gömülü kart varsa **… gömülü kartı şimdi aç**. Elle gömülen ve kardeş gömme birlikte varsa
-  hangisini açacağınız sorulur. Çalışma günü değişince gömme kalkar; kartın hemen sıraya girmesi
+  hangisini açacağın sorulur. Çalışma günü değişince gömme kalkar; kartın hemen sıraya girmesi
   vade, limit ve diğer uygunluk koşullarına da bağlıdır (bkz. [Temel kavramlar](02-key-concepts.md#study-day)).
 - **Şimdi çalış · … kart**; hazır kart yoksa **Çalışma ekranını aç**. Boşaltılmış filtrelenmiş
-  destede düğme **Deste boş — yeniden oluşturun** olarak pasiftir. Genel bakıştan başlatılan
+  destede düğme **Deste boş — yeniden oluştur** olarak pasiftir. Genel bakıştan başlatılan
   normal akışta çalışma ekranının geri düğmesi Desteler'e döner.
 - Normal destede **Özel çalışma** ve **Deste seçenekleri**; **Deste istatistikleri** filtrelenmiş
   destede de bulunur.
@@ -272,7 +272,7 @@ seçenekleri** düğmeleri vardır; bkz.
 <a id="deck-description"></a>
 ## Deste açıklaması
 
-**••• › Açıklamayı düzenle**, kendi normal destenizin açıklamasını düzenler. Genel bakış desteklenen
+**••• › Açıklamayı düzenle**, kendi normal destenin açıklamasını düzenler. Genel bakış desteklenen
 kalın/italik/altı çizili yazıyı, listeyi ve güvenli HTTP(S) bağlantılarını gösterebilir. Açıklama
 boşsa kutusu görünmez. Filtrelenmiş ve korumalı TUS destelerinde bu düzenleme sunulmaz.
 
@@ -287,16 +287,16 @@ stiller ve güvenli olmayan bağlantılar atılır. Düzenleme alanı kaynak met
 
 iPhone uygulamasında bir deste için Apple Kestirmeler kaydı oluşturmak için:
 
-1. **••• › Kısayol oluştur**'u seçin.
-2. Deste adıyla kestirme ekleme penceresi açılırsa onaylayın. Açılamazsa bir uyarı görebilirsiniz;
-   daha sonra yeniden deneyin.
+1. **••• › Kısayol oluştur**'u seç.
+2. Deste adıyla kestirme ekleme penceresi açılırsa onayla. Açılamazsa bir uyarı görebilirsin;
+   daha sonra yeniden dene.
 3. Başarılı ekleme sonrasında **Kestirme eklendi** mesajı çıkar; kestirme **Kestirmeler** uygulamasındadır.
 
 Kestirmeyi çalıştırmak ilgili deste bağlantısını TusAnkim'e iletir. Ekleme penceresini iptal
 etmek kestirme oluşturmaz. Siri/ana ekran kullanımı için bkz. [Kısayollar ve otomasyon](18-shortcuts-and-automation.md).
 
 > **Web sürümünde:** **Kısayol oluştur**, panoya yazma başarılıysa deste bağlantısını kopyalar.
-> Bağlantıyı yer imi olarak kaydedebilirsiniz; tarayıcı izinleri işlemi engelleyebilir.
+> Bağlantıyı yer imi olarak kaydedebilirsin; tarayıcı izinleri işlemi engelleyebilir.
 
 <a id="deck-picker"></a>
 ## Deste seçici
@@ -306,7 +306,7 @@ deste formu ortak deste seçiciyi kullanır. Gösterilen desteler ve seçimin et
 
 - Çağıran ekranın aktif/seçili deste dalı başa alınır ve açılır; hedef yoksa köklerin alt katmanı
   gösterilir. Diğer destelerin göreli sırası deste listesinden gelir.
-- **Büyüteç** ile arama yaparsınız. Arama kelimelerin başına bakar, büyük/küçük harf ve Türkçe
+- **Büyüteç** ile arama yaparsın. Arama kelimelerin başına bakar, büyük/küçük harf ve Türkçe
   karakter farkını önemsemez ve destenin tam yolunda arar: `tus anatomi` yazmak
   "TUS Kartları › Anatomi"yi bulur.
 - **＋**, geçerli bir adla oluşturma başarılıysa desteyi burada oluşturur ve mevcut işlem için
@@ -321,7 +321,7 @@ deste formu ortak deste seçiciyi kullanır. Gösterilen desteler ve seçimin et
   farklı başlayabilir. Geri düğmesi ve iOS geri hareketi gezinme yığınındaki önceki ekrana döner;
   her ekranın doğrudan Desteler'e döndüğü varsayılmaz.
 - Alt çubuktaki **Kartlarım** bütün koleksiyonu açar. Yalnızca bir desteye bakmak için
-  **••• › Kartlara göz at**'ı kullanın. Bkz. [Kartlarım ve arama](10-browser-and-search.md).
+  **••• › Kartlara göz at**'ı kullan. Bkz. [Kartlarım ve arama](10-browser-and-search.md).
 - **İstatistik** bütün koleksiyonun istatistiklerini açar; bir destenin istatistikleri için
   **Genel bakış › Deste istatistikleri**. **Kronometre** İstatistikler ekranındaki **Günlük seri**
   kartından, **Çalışma Takvimi** de Kronometre'den açılır. Bkz. [İstatistikler](12-statistics.md) ve

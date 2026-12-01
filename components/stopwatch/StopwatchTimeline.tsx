@@ -55,7 +55,7 @@ interface StopwatchTimelineProps {
 }
 
 /**
- * "Son Çalışmalarınız": today and yesterday as a vertical timeline, as TUSBuddy's stopwatch shows
+ * "Son Çalışmaların": today and yesterday as a vertical timeline, as TUSBuddy's stopwatch shows
  * them. Today lists the running session, the day's sessions latest first and its plans with the
  * time still to study; yesterday says so when it had no study, which is what makes a broken streak
  * visible. Every earlier day is in the Study Calendar, at the bottom.
@@ -110,7 +110,7 @@ export default function StopwatchTimeline({
             accessibilityLabel={examHidden
                 ? l('Sınava kalan günü göster', 'Show the days left to the exam')
                 : examDaysLeft !== null && examDaysLeft >= 0
-                    ? l(`Sınava ${examLabel}. Hedeflediğiniz TUS'u değiştirin.`, `${examLabel} until the exam. Change your target TUS.`)
+                    ? l(`Sınava ${examLabel}. Hedeflediğin TUS'u değiştir.`, `${examLabel} until the exam. Change your target TUS.`)
                     : examLabel}
         >
             <HourglassIcon color={colors.streak} sandColor={colors.streakBg} size={examHidden ? 18 : 16} />
@@ -137,7 +137,7 @@ export default function StopwatchTimeline({
                             <View style={shared.gutter}><View style={shared.line} /></View>
                             <View style={[shared.column, styles.todayEmpty]}>
                                 <SleepingPanda width={84} snoreColor={colors.info} />
-                                <Text style={styles.todayEmptyText}>{l('Henüz çalışmanız yok', 'No study yet today')}</Text>
+                                <Text style={styles.todayEmptyText}>{l('Henüz çalışman yok', 'No study yet today')}</Text>
                             </View>
                         </View>
                     ) : null}
@@ -176,10 +176,10 @@ export default function StopwatchTimeline({
             <Card style={styles.calendarCard}>
                 <ListRow
                     icon={<TimelineListIcon color={colors.streak} size={24} />}
-                    title={l('Çalışma takviminiz', 'Your study calendar')}
-                    summary={l('Tüm çalışmalarınızı takvimde görün', 'See all your sessions on the calendar')}
+                    title={l('Çalışma takvimin', 'Your study calendar')}
+                    summary={l('Tüm çalışmalarını takvimde gör', 'See all your sessions on the calendar')}
                     onPress={onOpenCalendar}
-                    accessibilityLabel={l('Çalışma takviminiz. Tüm çalışmalarınızı takvimde görün.', 'Your study calendar. See all your sessions on the calendar.')}
+                    accessibilityLabel={l('Çalışma takvimin. Tüm çalışmalarını takvimde gör.', 'Your study calendar. See all your sessions on the calendar.')}
                 />
             </Card>
         </View>

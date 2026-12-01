@@ -161,7 +161,7 @@ describe('Deck Options › FSRS › Evaluate', () => {
         });
         const figures = fsrsEvaluationFigures(expected!.evaluation!, ',');
         const line = texts().find((text) => text.startsWith('Log loss: '));
-        expect(line).toBe(`Log loss: ${figures.logLoss}, RMSE(bins): %${figures.rmsePercent}. ${expected!.reviews} tekrar üzerinde; küçük değerler parametrelerin tekrar geçmişinize daha iyi uyduğunu gösterir.`);
+        expect(line).toBe(`Log loss: ${figures.logLoss}, RMSE(bins): %${figures.rmsePercent}. ${expected!.reviews} tekrar üzerinde; küçük değerler parametrelerin tekrar geçmişine daha iyi uyduğunu gösterir.`);
         expect(h.announcements).toContain(line);
         expect(snapshot()).toEqual(before);
 
@@ -180,7 +180,7 @@ describe('Deck Options › FSRS › Evaluate', () => {
         mount();
         act(() => { field('FSRS parametreleri').props.onChangeText('1, 2, 3'); });
         await pressAndSettle(button('Parametreleri değerlendir'));
-        expect(texts()).toContain('Önce FSRS parametrelerini düzeltin: 17, 19 veya 21 sayı olmalıdır.');
+        expect(texts()).toContain('Önce FSRS parametrelerini düzelt: 17, 19 veya 21 sayı olmalıdır.');
     });
 });
 
@@ -232,7 +232,7 @@ describe('Deck Options › FSRS › Simulator', () => {
         press(control('FSRS simülatörü'));
         act(() => { field('Simüle edilecek gün').props.onChangeText('0'); });
         press(control('Simüle et'));
-        expect(texts()).toContain('1–3650 arasında bir sayı girin.');
+        expect(texts()).toContain('1–3650 arasında bir sayı gir.');
         expect(h.chart).toBeNull();
     });
 

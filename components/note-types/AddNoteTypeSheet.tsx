@@ -66,7 +66,7 @@ export default function AddNoteTypeSheet({ visible, onClose, onCreated }: AddNot
         if (!start) return;
         const problem = newNoteTypeNameProblem(name, takenNames);
         if (problem === 'empty') {
-            setError(l('Not türüne bir ad verin.', 'Give the note type a name.'));
+            setError(l('Not türüne bir ad ver.', 'Give the note type a name.'));
             return;
         }
         if (problem === 'duplicate') {

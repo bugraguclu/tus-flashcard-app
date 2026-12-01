@@ -51,7 +51,7 @@ export function SearchHelpModal({ l, onAdd, onClose, styles, visible }: SearchHe
             closeButton
             title={valueInput?.label ?? l('Arama nasıl çalışır?', 'How search works')}
             message={valueInput ? undefined : l(
-                'Kelimeler not alanlarında aranır. Türkçe harfleri metindeki gibi yazın veya nc:bobrek gibi bir sorguyla aksanları yok sayın. Bir terime dokunarak aramanıza ekleyin.',
+                'Kelimeler not alanlarında aranır. Türkçe harfleri metindeki gibi yaz veya nc:bobrek gibi bir sorguyla aksanları yok say. Bir terime dokunarak aramana ekle.',
                 'Words search the note fields. Match accented letters as written, or use a query like nc:bobrek to ignore accents. Tap a term to add it to your search.',
             )}
             actions={valueInput ? (

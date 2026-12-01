@@ -84,7 +84,7 @@ export function FindDuplicatesDialog({
     const run = (searchField: string, searchText: string) => {
         if (!searchField) return;
         if (searchText.trim() && !isValidSearchQuery(searchText)) {
-            setNotice({ tone: 'error', text: l('Arama geçersiz. Terimleri, tırnakları ve parantezleri kontrol edin.', 'Invalid search. Check the terms, quotes and parentheses.') });
+            setNotice({ tone: 'error', text: l('Arama geçersiz. Terimleri, tırnakları ve parantezleri kontrol et.', 'Invalid search. Check the terms, quotes and parentheses.') });
             return;
         }
         setNotice(null);

@@ -78,7 +78,7 @@ export default function AccountSyncSection() {
     const turnOn = () => {
         const preview = sync.preview();
         const body = l(
-            `Bu cihazdaki ${preview.studiedCards} kart ilerlemesi, ${preview.reviews} cevap ve ${preview.notes} not hesabınızla birleştirilecek. Diğer cihazlarınızdaki değişiklikler de buraya gelecek. Hiçbir şey silinmez; çevrimdışıyken çalışmaya devam edebilirsiniz.`,
+            `Bu cihazdaki ${preview.studiedCards} kart ilerlemesi, ${preview.reviews} cevap ve ${preview.notes} not hesabınla birleştirilecek. Diğer cihazlarındaki değişiklikler de buraya gelecek. Hiçbir şey silinmez; çevrimdışıyken çalışmaya devam edebilirsin.`,
             `This device’s progress on ${preview.studiedCards} cards, ${preview.reviews} reviews and ${preview.notes} notes will be merged with your account. Changes from your other devices will arrive here too. Nothing is deleted; you can keep studying offline.`,
         );
         confirm(l('iPhone ve web eşitlensin mi?', 'Sync iPhone and web?'), body, () => {
@@ -88,7 +88,7 @@ export default function AccountSyncSection() {
                 .catch((caught: unknown) => {
                     setError(isAccountRequestError(caught)
                         ? accountErrorMessage(caught.code, l, caught.retryAfter)
-                        : l('Eşitleme açılamadı. Biraz sonra yeniden deneyin.', 'Sync couldn’t be turned on. Try again in a little while.'));
+                        : l('Eşitleme açılamadı. Biraz sonra yeniden dene.', 'Sync couldn’t be turned on. Try again in a little while.'));
                 })
                 .finally(() => setBusy(false));
         }, { confirmLabel: l('Eşitlemeyi aç', 'Turn on sync') });
@@ -97,7 +97,7 @@ export default function AccountSyncSection() {
     const turnOff = () => confirm(
         l('Eşitleme kapatılsın mı?', 'Turn off sync?'),
         l(
-            'Bu cihazdaki kartlarınız olduğu gibi kalır; yaptığınız değişiklikler diğer cihazlarınıza gitmez. Yeniden açtığınızda kaldığı yerden devam eder.',
+            'Bu cihazdaki kartların olduğu gibi kalır; yaptığın değişiklikler diğer cihazlarına gitmez. Yeniden açtığında kaldığı yerden devam eder.',
             'Your cards on this device stay as they are; changes you make won’t reach your other devices. Turning it on again picks up where it left off.',
         ),
         () => sync.disable(),
@@ -124,7 +124,7 @@ export default function AccountSyncSection() {
                     action={<Button variant="plain" size="compact" label={l('Tamam', 'OK')} onPress={sync.dismissDeletionBackup} />}
                 >
                     {l(
-                        'Hesabınızda büyük bir silme ya da geri yükleme yapıldı; uygulamadan önce bu cihazın önceki hâli yedeklendi (Ayarlar › Yedekler).',
+                        'Hesabında büyük bir silme ya da geri yükleme yapıldı; uygulamadan önce bu cihazın önceki hâli yedeklendi (Ayarlar › Yedekler).',
                         'A large deletion or restore was made on your account; this device’s previous state was backed up first (Settings › Backups).',
                     )}
                 </Notice>
@@ -134,11 +134,11 @@ export default function AccountSyncSection() {
                 label={l('iPhone ve web eşitleme', 'iPhone and web sync')}
                 footnote={sync.status.enabled
                     ? l(
-                        'Kartlarınız, çalışma geçmişiniz, desteleriniz, öğrenme ayarlarınız ve Kronometre’niz hesabınızda saklanır ve cihazlarınız arasında kendiliğinden eşitlenir. Görünüm, hareket ve bildirim ayarları her cihazda ayrı kalır. Katalog içeriği hesaba gönderilmez; yalnızca ilerlemeniz eşitlenir.',
+                        'Kartların, çalışma geçmişin, destelerin, öğrenme ayarların ve Kronometre’n hesabında saklanır ve cihazların arasında kendiliğinden eşitlenir. Görünüm, hareket ve bildirim ayarları her cihazda ayrı kalır. Katalog içeriği hesaba gönderilmez; yalnızca ilerlemen eşitlenir.',
                         'Your cards, study history, decks, learning settings and Kronometre are kept in your account and sync between your devices on their own. Display, gesture and notification settings stay separate on each device. Catalog content is never sent; only your progress syncs.',
                     )
                     : l(
-                        'Açarsanız aynı hesapla giriş yaptığınız iPhone ve tarayıcı aynı kartları, ilerlemeyi ve Kronometre’yi gösterir. Kapalıyken kartlarınız yalnızca bu cihazda kalır.',
+                        'Açarsan aynı hesapla giriş yaptığın iPhone ve tarayıcı aynı kartları, ilerlemeyi ve Kronometre’yi gösterir. Kapalıyken kartların yalnızca bu cihazda kalır.',
                         'Turned on, the iPhone and browsers signed in to this account show the same cards, progress and Kronometre. Turned off, your cards stay only on this device.',
                     )}
             >

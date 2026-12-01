@@ -107,7 +107,7 @@ export function FindReplaceDialog({
 
     const inputMessage = (code: FindReplaceErrorCode) => {
         switch (code) {
-            case 'empty-find': return l('Bulunacak metni yazın.', 'Type the text to find.');
+            case 'empty-find': return l('Bulunacak metni yaz.', 'Type the text to find.');
             case 'invalid-regex': return l('Düzenli ifade geçersiz; hiçbir not değiştirilmedi.', 'The regular expression is not valid; no note was changed.');
             case 'tag-separator': return l('Etiketler boşluk içeremez, bu yüzden yeni metinde boşluk olamaz.', 'Tags cannot contain spaces, so the replacement cannot either.');
         }

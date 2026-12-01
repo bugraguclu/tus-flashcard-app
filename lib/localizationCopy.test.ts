@@ -58,15 +58,16 @@ describe('localized product copy', () => {
         expect(issues).toEqual([]);
     });
 
-    it('uses the formal Turkish voice in product copy', () => {
+    // The website speaks to the learner as "sen"; since 2026-12-01 the app does too.
+    it('speaks to the learner as "sen", not "siz", in product copy', () => {
         const informalPatterns = [
-            /\barayabilirsin\b/,
-            /\bbirleştirebilirsin\b/,
-            /\bçözebilirsin\b/,
-            /\bçalışabilirsin\b/,
-            /\bgeri alabilirsin\b/,
-            /Bağlantını(?!z)/u,
-            /deste listene(?!iz)/u,
+            /abilirsiniz(?!\p{L})/u,
+            /ebilirsiniz(?!\p{L})/u,
+            /(?<!\p{L})(deneyin|dokunun|seçin|ekleyin|yazın|basın)(?!\p{L})/u,
+            /(?<!\p{L})[Ss]iz(in|i|de|den)?(?!\p{L})/u,
+            /m[uüıi]s[uüıi]n[uüıi]z(?!\p{L})/u,
+            /Bağlantınız/u,
+            /(Kartlarınız|Çalışmalarınız|Verileriniz|Hesabınız)(?!\p{L})/u,
         ];
         const issues = files.flatMap((file) => {
             const source = fs.readFileSync(file, 'utf8');

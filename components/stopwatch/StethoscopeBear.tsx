@@ -31,7 +31,7 @@ function Sketch({ d, fill, width = 1.8 }: { d: string; fill: string; width?: num
 
 /**
  * A bear standing with a stethoscope round its neck, drawn as if by hand, for the Kronometre's
- * days without study ("Hiç çalışmanız yok!"). Its own colours and ink outline keep it readable on
+ * days without study ("Hiç çalışman yok!"). Its own colours and ink outline keep it readable on
  * a light background as well as on a dark one.
  */
 export default function StethoscopeBear({ width = 60 }: { width?: number }) {

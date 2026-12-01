@@ -84,7 +84,7 @@ type Field = 'start' | 'end';
 const startOfMinute = (ms: number) => Math.floor(ms / MINUTE_MS) * MINUTE_MS;
 
 /**
- * "Geçmiş Çalışmanızı Ekleyin": a session studied without the stopwatch, entered by hand as
+ * "Geçmiş Çalışmanı Ekle": a session studied without the stopwatch, entered by hand as
  * TUSBuddy takes it — the course and type, when it started and ended, how many breaks it had and
  * how long they were in all, and a note — or an existing session corrected after the fact. The
  * study time is the span less the breaks. Times the learner does not touch keep their exact
@@ -170,7 +170,7 @@ export default function SessionEditorSheet({
         : validationProblem;
     const problemText = (value: ManualSessionProblem) => {
         switch (value) {
-            case 'past': return l('Yalnızca son 24 saat içinde başlayan bir çalışma ekleyebilirsiniz.', 'A new session must have started within the last 24 hours.');
+            case 'past': return l('Yalnızca son 24 saat içinde başlayan bir çalışma ekleyebilirsin.', 'A new session must have started within the last 24 hours.');
             case 'order': return l('Çalışma bitişi, başlangıcından sonra olmalı.', 'The session must end after it starts.');
             case 'future': return l('Çalışma gelecekte bitemez.', 'A session cannot end in the future.');
             case 'tooLong': return l('Bir çalışma 24 saatten uzun olamaz.', 'A session cannot be longer than 24 hours.');
@@ -179,7 +179,7 @@ export default function SessionEditorSheet({
             default: return l('Molalar düşüldükten sonra en az 5 dakika çalışma kalmalı.', 'At least five minutes of study must be left after the breaks.');
         }
     };
-    const error = !subject ? l('Bir ders seçin.', 'Choose a subject.') : problem ? problemText(problem) : null;
+    const error = !subject ? l('Bir ders seç.', 'Choose a subject.') : problem ? problemText(problem) : null;
 
     const dateLabel = (ms: number) => {
         const date = new Date(ms);
@@ -224,7 +224,7 @@ export default function SessionEditorSheet({
             clash = spanUnchanged ? null : findOverlap();
         } catch (error) {
             console.warn('[Stopwatch] overlap check failed:', error);
-            alert(l('Kaydedilemedi', 'Could not save'), l('Diğer çalışmalar kontrol edilemedi. Lütfen yeniden deneyin.', 'Other sessions could not be checked. Please try again.'));
+            alert(l('Kaydedilemedi', 'Could not save'), l('Diğer çalışmalar kontrol edilemedi. Lütfen yeniden dene.', 'Other sessions could not be checked. Please try again.'));
             return;
         }
         if (clash) {
@@ -232,8 +232,8 @@ export default function SessionEditorSheet({
                 l('Çalışmalar çakışıyor', 'Sessions overlap'),
                 l(
                     `${recordId === null
-                        ? 'Eklemek istediğiniz çalışmanın zaman aralığı var olan başka bir çalışma ile çakışıyor!'
-                        : 'Belirttiğiniz çalışma aralığı var olan başka bir çalışma ile çakışıyor!'}\n\n${clash.subject}: ${formatClockHhMm(clash.startMs)} – ${clash.running ? 'devam ediyor' : formatClockHhMm(clash.endMs)}`,
+                        ? 'Eklemek istediğin çalışmanın zaman aralığı var olan başka bir çalışma ile çakışıyor!'
+                        : 'Belirttiğin çalışma aralığı var olan başka bir çalışma ile çakışıyor!'}\n\n${clash.subject}: ${formatClockHhMm(clash.startMs)} – ${clash.running ? 'devam ediyor' : formatClockHhMm(clash.endMs)}`,
                     `This session's time overlaps another session.\n\n${clash.subject}: ${formatClockHhMm(clash.startMs)} – ${clash.running ? 'running now' : formatClockHhMm(clash.endMs)}`,
                 ),
             );
@@ -313,7 +313,7 @@ export default function SessionEditorSheet({
                 setOpenField(null);
             }}
             overlayPlacement={openField ? 'bottom' : 'center'}
-            title={recordId !== null ? l('Çalışmanızı düzenleyin', 'Edit your session') : l('Geçmiş çalışmanızı ekleyin', 'Add a past session')}
+            title={recordId !== null ? l('Çalışmanı düzenle', 'Edit your session') : l('Geçmiş çalışmanı ekle', 'Add a past session')}
         >
             <SheetScrollView
                 style={styles.form}
@@ -323,15 +323,15 @@ export default function SessionEditorSheet({
             >
                 <Card divided>
                     <SelectRow
-                        label={l('Ders seçin', 'Subject')}
-                        value={subject || l('Seçin', 'Choose')}
+                        label={l('Ders seç', 'Subject')}
+                        value={subject || l('Seç', 'Choose')}
                         onPress={() => setPicker('subject')}
                         expanded={picker === 'subject'}
                         accessibilityLabel={l(`Ders: ${subject || 'seçilmedi'}`, `Subject: ${subject || 'none'}`)}
                         accessibilityHint={l('Ders listesini açar', 'Opens the subject list')}
                     />
                     <SelectRow
-                        label={l('Tür seçin', 'Type')}
+                        label={l('Tür seç', 'Type')}
                         value={typeLabel}
                         onPress={() => setPicker('type')}
                         expanded={picker === 'type'}
@@ -347,20 +347,20 @@ export default function SessionEditorSheet({
                     {recordId === null ? (
                         <Text style={[Type.caption, { color: colors.textSecondary }]}>
                             {l(
-                                'Yalnızca son 24 saat içinde başladığınız bir çalışmayı ekleyebilirsiniz.',
+                                'Yalnızca son 24 saat içinde başladığın bir çalışmayı ekleyebilirsin.',
                                 'You can add a session that started within the last 24 hours.',
                             )}
                         </Text>
                     ) : null}
                     <Text style={[Type.caption, { color: colors.textSecondary }]}>
                         {l(
-                            'Çalışma süreniz, başlangıç ile bitiş arasındaki süreden toplam mola çıkarılarak hesaplanır.',
+                            'Çalışma süren, başlangıç ile bitiş arasındaki süreden toplam mola çıkarılarak hesaplanır.',
                             'Your study time is the time from start to end less the total break.',
                         )}
                     </Text>
                     <Text style={[Type.caption, { color: colors.textSecondary }]}>
                         {l(
-                            'Elle eklediğiniz çalışmalar da günlük hedefinize, takviminize ve çalışma serinize sayılır.',
+                            'Elle eklediğin çalışmalar da günlük hedefine, takvimine ve çalışma serine sayılır.',
                             'Sessions you add by hand count towards your daily goal, calendar and streak too.',
                         )}
                     </Text>

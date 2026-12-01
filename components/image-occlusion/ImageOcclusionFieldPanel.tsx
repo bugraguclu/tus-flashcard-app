@@ -101,8 +101,8 @@ export default function ImageOcclusionFieldPanel({ occlusion, image, editable, o
             {/* The empty field keeps its dashed edge: it is where the picture will go. */}
             {!filename ? (
                 <EmptyState
-                    title={l('Örtülecek bir görsel seçin', 'Choose a picture to occlude')}
-                    body={l('Görselin üzerine maskeler çizin; her maske (ya da grup) bir kart olur.',
+                    title={l('Örtülecek bir görsel seç', 'Choose a picture to occlude')}
+                    body={l('Görselin üzerine maskeler çiz; her maske (ya da grup) bir kart olur.',
                         'Draw masks over the picture; each mask (or group) becomes one card.')}
                     action={busy ? <LoadingState /> : pickButtons}
                     style={styles.empty}

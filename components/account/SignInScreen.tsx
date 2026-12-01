@@ -77,29 +77,29 @@ export default function SignInScreen({ variant, initialMode, sendCodeOnOpen, onC
         Linking.openURL(url).catch(() => {
             alert(
                 l('Sayfa açılamadı', 'Could Not Open Page'),
-                l(`Bağlantı açılamadı. Tarayıcıda şu adresi açın: ${url}`, `The link could not be opened. Open this address in a browser: ${url}`),
+                l(`Bağlantı açılamadı. Tarayıcıda şu adresi aç: ${url}`, `The link could not be opened. Open this address in a browser: ${url}`),
             );
         });
     };
 
     const email = values.email.trim();
     const title: Record<SignInMode, string> = {
-        login: l('Giriş yapın', 'Sign in'),
-        register: welcome ? l('TusAnkim’e hoş geldiniz', 'Welcome to TusAnkim') : l('Hesap oluşturun', 'Create an account'),
-        forgot: l('Şifrenizi yenileyin', 'Reset your password'),
-        reset: l('Yeni şifre belirleyin', 'Choose a new password'),
-        verify: l('E-postanızı doğrulayın', 'Verify your email'),
+        login: l('Giriş yap', 'Sign in'),
+        register: welcome ? l('TusAnkim’e hoş geldin', 'Welcome to TusAnkim') : l('Hesap oluştur', 'Create an account'),
+        forgot: l('Şifreni yenile', 'Reset your password'),
+        reset: l('Yeni şifre belirle', 'Choose a new password'),
+        verify: l('E-postanı doğrula', 'Verify your email'),
     };
     const subtitle: Record<SignInMode, string> = {
-        login: l('Kartlarınız ve çalışma geçmişiniz bu cihazda kalır.', 'Your cards and study history stay on this device.'),
+        login: l('Kartların ve çalışma geçmişin bu cihazda kalır.', 'Your cards and study history stay on this device.'),
         register: welcome
             ? l(
-                'Hesap isteğe bağlıdır. Kartlarınız ve çalışma geçmişiniz her durumda bu cihazda kalır.',
+                'Hesap isteğe bağlıdır. Kartların ve çalışma geçmişin her durumda bu cihazda kalır.',
                 'An account is optional. Your cards and study history stay on this device either way.',
             )
-            : l('Kartlarınız ve çalışma geçmişiniz yine bu cihazda kalır.', 'Your cards and study history still stay on this device.'),
-        forgot: l('E-postanıza 6 haneli bir kod gönderelim.', 'We’ll email you a 6-digit code.'),
-        reset: l(`${email} adresine gönderdiğimiz kodu ve yeni şifrenizi girin.`, `Enter the code we sent to ${email} and your new password.`),
+            : l('Kartların ve çalışma geçmişin yine bu cihazda kalır.', 'Your cards and study history still stay on this device.'),
+        forgot: l('E-postana 6 haneli bir kod gönderelim.', 'We’ll email you a 6-digit code.'),
+        reset: l(`${email} adresine gönderdiğimiz kodu ve yeni şifreni gir.`, `Enter the code we sent to ${email} and your new password.`),
         verify: l(`${email} adresine 6 haneli bir kod gönderdik.`, `We sent a 6-digit code to ${email}.`),
     };
     const primaryLabel: Record<SignInMode, string> = {
@@ -166,7 +166,7 @@ export default function SignInScreen({ variant, initialMode, sendCodeOnOpen, onC
                 {registrationClosed ? (
                     <Notice tone="warning">
                         {l(
-                            'Yeni hesap oluşturma şu anda kapalı. Mevcut hesabınızla giriş yapabilirsiniz.',
+                            'Yeni hesap oluşturma şu anda kapalı. Mevcut hesabınla giriş yapabilirsin.',
                             'New accounts are closed right now. You can still sign in with an existing account.',
                         )}
                     </Notice>
@@ -297,7 +297,7 @@ export default function SignInScreen({ variant, initialMode, sendCodeOnOpen, onC
                     <Text style={[Type.caption, styles.centred, { color: colors.textSecondary }]}>
                         {locale === 'tr' ? (
                             <>
-                                {'Devam ederek '}{terms}{' ve '}{privacy}{' kabul etmiş olursunuz.'}
+                                {'Devam ederek '}{terms}{' ve '}{privacy}{' kabul etmiş olursun.'}
                             </>
                         ) : (
                             <>
@@ -311,8 +311,8 @@ export default function SignInScreen({ variant, initialMode, sendCodeOnOpen, onC
                     <Button
                         variant="plain"
                         label={mode === 'login'
-                            ? l('Hesabınız yok mu? Hesap oluşturun', 'No account? Create one')
-                            : l('Hesabınız var mı? Giriş yapın', 'Have an account? Sign in')}
+                            ? l('Hesabın yok mu? Hesap oluştur', 'No account? Create one')
+                            : l('Hesabın var mı? Giriş yap', 'Have an account? Sign in')}
                         onPress={() => flow.switchMode(mode === 'login' ? 'register' : 'login')}
                         disabled={busy}
                     />
@@ -358,7 +358,7 @@ export default function SignInScreen({ variant, initialMode, sendCodeOnOpen, onC
                             disabled={busy}
                         />
                         <Text style={[Type.caption, styles.centred, { color: colors.textSecondary }]}>
-                            {l('Hesabı daha sonra Ayarlar’dan açabilirsiniz.', 'You can create one later in Settings.')}
+                            {l('Hesabı daha sonra Ayarlar’dan açabilirsin.', 'You can create one later in Settings.')}
                         </Text>
                     </View>
                 ) : null}

@@ -13,7 +13,7 @@ import {
 } from './pullToRefresh';
 
 const tr = (turkish: string) => turkish;
-const labels = { refreshing: 'Çalışmalarınız yenileniyor…', done: 'Çalışmalarınız güncel' };
+const labels = { refreshing: 'Çalışmaların yenileniyor…', done: 'Çalışmaların güncel' };
 
 /** A clock that only moves when the run sleeps, so every wait is visible in `slept`. */
 function fakeClock() {
@@ -58,11 +58,11 @@ describe('pull-to-refresh copy', () => {
         const phases = ['pulling', 'armed', 'refreshing', 'done', 'failed'] as const;
         const texts = phases.map((phase) => pullPhaseText(phase, labels, tr));
         expect(texts).toEqual([
-            'Yenilemek için çekin',
-            'Yenilemek için bırakın',
-            'Çalışmalarınız yenileniyor…',
-            'Çalışmalarınız güncel',
-            'Yenilenemedi, yeniden deneyin',
+            'Yenilemek için çek',
+            'Yenilemek için bırak',
+            'Çalışmaların yenileniyor…',
+            'Çalışmaların güncel',
+            'Yenilenemedi, yeniden dene',
         ]);
         for (const text of texts) expect(text.toLocaleLowerCase('tr')).not.toContain('senkron');
     });

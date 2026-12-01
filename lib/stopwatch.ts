@@ -348,7 +348,7 @@ export function withStudySessionDefaults(row: StudySessionRow): StudySessionReco
     };
 }
 
-// --- Hand entry ("Geçmiş Çalışmanızı Ekleyin") ---
+// --- Hand entry ("Geçmiş Çalışmanı Ekle") ---
 
 /**
  * A session as the hand-entry form holds it: when it started and ended, and the total break
@@ -558,7 +558,7 @@ export function stepBlockMinutes(minutes: number, direction: 1 | -1, max: number
 export interface StopwatchAlert {
     /**
      * `focus`: the study block is over, take a break. `break`: the break is over. `breakOver`: the
-     * break has run `overMinutes` past its end ("Mola sürenizi 3 dakika aştınız").
+     * break has run `overMinutes` past its end ("Mola süreni 3 dakika aştın").
      */
     kind: 'focus' | 'break' | 'breakOver';
     atMs: number;
@@ -591,7 +591,7 @@ export interface StopwatchAlertCopy {
     focusBody: string;
     breakTitle: string;
     breakBody: string;
-    /** "Mola sürenizi 3 dakika aştınız" for a break `minutes` past its end. */
+    /** "Mola süreni 3 dakika aştın" for a break `minutes` past its end. */
     breakOverTitle: (minutes: number) => string;
     breakOverBody: string;
 }

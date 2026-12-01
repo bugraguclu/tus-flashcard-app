@@ -323,7 +323,7 @@ export function HtmlSourceModal({ visible, fieldName, value, onChangeValue, onSa
             onClose={onClose}
             title={l('HTML Kaynağını Düzenle', 'Edit HTML Source')}
             message={l(
-                `${fieldName} alanının HTML kaynağı. Yazdığınız kaynak olduğu gibi saklanır; betikler ve güvenli olmayan öğeler kartta gösterilmez.`,
+                `${fieldName} alanının HTML kaynağı. Yazdığın kaynak olduğu gibi saklanır; betikler ve güvenli olmayan öğeler kartta gösterilmez.`,
                 `HTML source of the ${fieldName} field. The source is stored as you write it; scripts and other unsafe parts are not shown on the card.`,
             )}
             actions={(

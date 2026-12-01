@@ -9,7 +9,7 @@ import { timelineStyles } from './timelineStyles';
 
 interface EmptyDayCardProps {
     /**
-     * `noStudy`: a day, today or before, with no session ("Hiç çalışmanız yok!", a red minus on
+     * `noStudy`: a day, today or before, with no session ("Hiç çalışman yok!", a red minus on
      * the line). `noPlan`: a day, today or after, with nothing planned ("Planlanmış çalışma yok!",
      * a red clock on the line).
      */
@@ -36,7 +36,7 @@ export default function EmptyDayCard({ kind }: EmptyDayCardProps) {
                 <View style={[shared.card, styles.card]}>
                     {noStudy ? <StethoscopeBear width={46} /> : <SleepingPanda width={50} snoreColor={colors.info} />}
                     <Text style={[styles.text, { color: colors.textSecondary }]}>
-                        {noStudy ? l('Hiç çalışmanız yok!', 'No study this day!') : l('Planlanmış çalışma yok!', 'Nothing planned!')}
+                        {noStudy ? l('Hiç çalışman yok!', 'No study this day!') : l('Planlanmış çalışma yok!', 'Nothing planned!')}
                     </Text>
                 </View>
             </View>

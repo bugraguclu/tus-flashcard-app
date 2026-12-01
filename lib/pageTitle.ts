@@ -21,7 +21,7 @@ const SCREEN_TITLES: Record<string, readonly [string, string]> = {
     '/help': ['Yardım Merkezi', 'Help Center'],
     '/stats': ['İstatistikler', 'Statistics'],
     '/stopwatch': ['Kronometre', 'Stopwatch'],
-    '/study-analysis': ['Çalışma Analiziniz', 'Your Study Analysis'],
+    '/study-analysis': ['Çalışma Analizin', 'Your Study Analysis'],
     '/study-calendar': ['Çalışma Takvimi', 'Study Calendar'],
     '/study-clear': ['Çalışmaları Temizle', 'Clear Sessions'],
     '/study-plans': ['Çalışma Planlama', 'Study Planning'],

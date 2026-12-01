@@ -487,7 +487,7 @@ export default function EditorScreen() {
         setTimeout(() => alert(
             l('Taslak geri yüklendi', 'Draft Restored'),
             l(
-                'Diğer sekme kapandığı için sayfa yenilendi; kaydedilmemiş notunuz geri getirildi. Artık kaydedebilirsiniz.',
+                'Diğer sekme kapandığı için sayfa yenilendi; kaydedilmemiş notun geri getirildi. Artık kaydedebilirsin.',
                 'The page reloaded because the other tab closed; your unsaved note was brought back. You can save it now.',
             ),
         ), 0);
@@ -793,7 +793,7 @@ export default function EditorScreen() {
             alert(
                 t('common.error'),
                 l(
-                    'Seçili metnin önüne veya arkasına eklenecek geçerli bir HTML değeri girin (ör. <span>, <mark>, <b>). Güvenlik nedeniyle komut dosyaları ve form etiketleri eklenemez.',
+                    'Seçili metnin önüne veya arkasına eklenecek geçerli bir HTML değeri gir (ör. <span>, <mark>, <b>). Güvenlik nedeniyle komut dosyaları ve form etiketleri eklenemez.',
                     'Enter at least one valid HTML value (e.g. <span>, <mark>, <b>). Script and form elements are blocked for security.',
                 ),
             );
@@ -991,7 +991,7 @@ export default function EditorScreen() {
         if (busyAttachmentsRef.current.size > 0) {
             alert(
                 l('Ek hazırlanıyor', 'Attachment in progress'),
-                l('Eklediğiniz dosya hâlâ hazırlanıyor. Alana yerleşince yeniden kaydedin.',
+                l('Eklediğin dosya hâlâ hazırlanıyor. Alana yerleşince yeniden kaydet.',
                     'The file you attached is still being prepared. Save again once it is in the field.'),
             );
             return;
@@ -1037,8 +1037,8 @@ export default function EditorScreen() {
             alert(
                 t('common.error'),
                 currentFields[occlusionFields.image]
-                    ? l('En az bir maske çizin. “Maskeleri düzenle”ye dokunun.', 'Draw at least one mask. Tap “Edit Masks”.')
-                    : l('Önce örtülecek bir görsel seçin.', 'Choose a picture to occlude first.'),
+                    ? l('En az bir maske çiz. “Maskeleri düzenle”ye dokun.', 'Draw at least one mask. Tap “Edit Masks”.')
+                    : l('Önce örtülecek bir görsel seç.', 'Choose a picture to occlude first.'),
             );
             return;
         }
@@ -1046,7 +1046,7 @@ export default function EditorScreen() {
             const firstFieldName = localizeFieldName(locale, selectedNoteType?.fields[0]?.name ?? '');
             alert(
                 t('common.error'),
-                l(`“${firstFieldName}” alanı boş. Not eklemek için bu alanı doldurun.`,
+                l(`“${firstFieldName}” alanı boş. Not eklemek için bu alanı doldur.`,
                     `The “${firstFieldName}” field is empty. Fill it in to add the note.`),
             );
             return;
@@ -1055,8 +1055,8 @@ export default function EditorScreen() {
             alert(
                 t('common.error'),
                 isCloze
-                    ? l('En az bir boşluk ekleyin. Metni seçip araç çubuğundaki […] düğmesine dokunun.', 'Add at least one cloze deletion. Select text, then tap […] in the toolbar.')
-                    : l('Girilen alanlar hiç kart oluşturmuyor. Lütfen kart oluşturacak en az bir alan doldurun.', 'The entered fields do not generate any cards. Please fill in at least one field that generates a card.'),
+                    ? l('En az bir boşluk ekle. Metni seçip araç çubuğundaki […] düğmesine dokun.', 'Add at least one cloze deletion. Select text, then tap […] in the toolbar.')
+                    : l('Girilen alanlar hiç kart oluşturmuyor. Lütfen kart oluşturacak en az bir alan doldur.', 'The entered fields do not generate any cards. Please fill in at least one field that generates a card.'),
             );
             return;
         }
@@ -1065,7 +1065,7 @@ export default function EditorScreen() {
         const staysInOwnDeck = isEditing && routeCardId != null && targetDeck != null
             && getAnkiCard(routeCardId)?.deckId === targetDeck.id;
         if (!targetDeck || (targetDeck.isFiltered && !staysInOwnDeck)) {
-            alert(t('common.error'), l('Lütfen not için bir deste seçin.', 'Please choose a deck for the note.'));
+            alert(t('common.error'), l('Lütfen not için bir deste seç.', 'Please choose a deck for the note.'));
             return;
         }
 
@@ -1074,7 +1074,7 @@ export default function EditorScreen() {
             if (selectedNoteType && needsClozeWarning(selectedNoteType, mockNote)) {
                 const keep = await confirmAsync(
                     l('Boşluk bulunamadı', 'No Cloze Deletion'),
-                    l('Bu notta boşluk yok. Metin ve ilk kartı yine de kaydedilsin mi? Boşluk eklemek için metni seçip […] düğmesine dokunun veya {{c1::…}} yazın.',
+                    l('Bu notta boşluk yok. Metin ve ilk kartı yine de kaydedilsin mi? Boşluk eklemek için metni seçip […] düğmesine dokun veya {{c1::…}} yaz.',
                         'This note has no cloze deletion. Save its text and first card anyway? To add one, select text and tap […], or type {{c1::…}}.'),
                 );
                 if (!keep) return;
@@ -1196,11 +1196,11 @@ export default function EditorScreen() {
             l('Notu sil', 'Delete Note'),
             siblingCount > 1
                 ? l(
-                    `Bu not ve ondan üretilen ${siblingCount} kart silinsin mi? Silme sonrasında geri alabilirsiniz.`,
+                    `Bu not ve ondan üretilen ${siblingCount} kart silinsin mi? Silme sonrasında geri alabilirsin.`,
                     `Delete this note and the ${siblingCount} cards it generates? You can undo after deletion.`,
                 )
                 : l(
-                    'Bu not silinsin mi? Silme sonrasında geri alabilirsiniz.',
+                    'Bu not silinsin mi? Silme sonrasında geri alabilirsin.',
                     'Delete this note? You can undo after deletion.',
                 ),
             () => {
@@ -1210,7 +1210,7 @@ export default function EditorScreen() {
                     // closing over a draft that no longer has anything to be saved into.
                     resetDraftBaseline(draftFromFields(fieldValuesRef.current));
                     bumpDataVersion();
-                    void choose(l('Silindi', 'Deleted'), l(`${deletion?.cardCount ?? siblingCount} kart silindi. Geri almak için şimdi Geri al'a dokunun; bu pencere kapanınca geri alınamaz.`, `${deletion?.cardCount ?? siblingCount} cards deleted. Tap Undo now to restore them; once this window closes, it cannot be undone.`), l('Geri al', 'Undo'), l('Bitti', 'Done')).then((undo) => {
+                    void choose(l('Silindi', 'Deleted'), l(`${deletion?.cardCount ?? siblingCount} kart silindi. Geri almak için şimdi Geri al'a dokun; bu pencere kapanınca geri alınamaz.`, `${deletion?.cardCount ?? siblingCount} cards deleted. Tap Undo now to restore them; once this window closes, it cannot be undone.`), l('Geri al', 'Undo'), l('Bitti', 'Done')).then((undo) => {
                         if (!undo) { goBackOr(router); return; }
                         try { deletion?.undo(); bumpDataVersion(); }
                         catch (error) { alert(t('common.error'), userFacingErrorMessage(error, l('Silme geri alınamadı.', 'Could not undo deletion.'))); }
@@ -1306,7 +1306,7 @@ export default function EditorScreen() {
                             alert(
                                 l('Not türü değiştirilemez', 'Note Type Is Fixed'),
                                 l(
-                                    "Var olan bir notun türü bu ekrandan değiştirilemez. Türü değiştirmek için Kartlarım'da notu seçip Diğer › Not türünü değiştir'i kullanın.",
+                                    "Var olan bir notun türü bu ekrandan değiştirilemez. Türü değiştirmek için Kartlarım'da notu seçip Diğer › Not türünü değiştir'i kullan.",
                                     'An existing note keeps its note type on this screen. To change it, select the note in the Card Browser and use More › Change note type.',
                                 ),
                             );
@@ -1350,14 +1350,14 @@ export default function EditorScreen() {
                     // rules for an unset or unusable value live in lib/editorFieldStyle.ts.
                     const fieldFontSize = editorFieldFontSize(field.fontSize, editorPreferences.fontSize);
                     const placeholder = isCloze && index === 0
-                        ? l('Metni yazın, sonra gizlenecek bölümü seçip […] düğmesine dokunun…', 'Enter text, then select the part to hide and tap […]…')
+                        ? l('Metni yaz, sonra gizlenecek bölümü seçip […] düğmesine dokun…', 'Enter text, then select the part to hide and tap […]…')
                         : isCloze && index === 1
                         ? l('İsteğe bağlı ek arka metni…', 'Optional extra text for the back…')
                         : editorFieldRole(selectedNoteType, field.name) === 'addReverse'
-                        ? l('Ters kart da istiyorsanız herhangi bir şey yazın…', 'Type anything to also make the reverse card…')
+                        ? l('Ters kart da istiyorsan herhangi bir şey yaz…', 'Type anything to also make the reverse card…')
                         : editorFieldRole(selectedNoteType, field.name) === 'typedAnswer'
-                        ? l('Çalışırken yazacağınız cevap…', 'The answer you will type when studying…')
-                        : l(`${localizedName} yazın…`, `Enter ${localizedName}…`);
+                        ? l('Çalışırken yazacağın cevap…', 'The answer you will type when studying…')
+                        : l(`${localizedName} yaz…`, `Enter ${localizedName}…`);
 
                     return (
                         <React.Fragment key={`${selectedNoteType?.id ?? cardTypeId}-field-${field.ord}-${index}`}>
@@ -1442,11 +1442,11 @@ export default function EditorScreen() {
                                     <Notice tone="warning" title={l('Yinelenen ilk alan bulundu', 'Duplicate first field found')}>
                                         {duplicateDeckName
                                             ? l(
-                                                `"${duplicateDeckName}" destesinde aynı ilk alana sahip bir not var. Kaydedebilirsiniz ancak kartlar yinelenmiş olabilir.`,
+                                                `"${duplicateDeckName}" destesinde aynı ilk alana sahip bir not var. Kaydedebilirsin ancak kartlar yinelenmiş olabilir.`,
                                                 `A note with the same first field exists in "${duplicateDeckName}". You can still save, but cards may be duplicated.`,
                                             )
                                             : l(
-                                                'Koleksiyonda aynı ilk alana sahip bir not var. Kaydedebilirsiniz ancak kartlar yinelenmiş olabilir.',
+                                                'Koleksiyonda aynı ilk alana sahip bir not var. Kaydedebilirsin ancak kartlar yinelenmiş olabilir.',
                                                 'A note with the same first field exists in the collection. You can still save, but cards may be duplicated.',
                                             )}
                                     </Notice>
@@ -1706,7 +1706,7 @@ export default function EditorScreen() {
                 title={l('Hedef deste', 'Target Deck')}
                 allDecksLabel={null}
                 searchPlaceholder={l('Desteleri filtrele', 'Filter decks')}
-                emptySearchLabel={l('Aramanızla eşleşen deste yok. Kelimelerin başını yazın; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
+                emptySearchLabel={l('Aramanla eşleşen deste yok. Kelimelerin başını yaz; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
                 cancelLabel={t('common.cancel')}
                 closeAccessibilityLabel={l('Deste seçiciyi kapat', 'Close deck picker')}
                 searchAccessibilityLabel={l('Deste ara', 'Search decks')}

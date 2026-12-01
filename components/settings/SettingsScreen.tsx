@@ -446,7 +446,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                     alert(
                         l('Bildirim izni gerekli', 'Notification permission required'),
                         l(
-                            'Günlük çalışma hatırlatması için tarayıcınızın site ayarlarından bu siteye bildirim izni verin.',
+                            'Günlük çalışma hatırlatması için tarayıcının site ayarlarından bu siteye bildirim izni ver.',
                             'Allow notifications for this site in your browser’s site settings to enable the daily study reminder.',
                         ),
                     );
@@ -455,7 +455,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                 await promptPermissionSettings({
                     title: l('Bildirim izni gerekli', 'Notification permission required'),
                     message: l(
-                        'Günlük çalışma hatırlatmasını açmak için iOS Ayarları’nda bildirimlere izin verin.',
+                        'Günlük çalışma hatırlatmasını açmak için iOS Ayarları’nda bildirimlere izin ver.',
                         'Allow notifications in iOS Settings to enable the daily study reminder.',
                     ),
                     settingsLabel: l('Ayarları Aç', 'Open Settings'),
@@ -472,7 +472,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
             await promptPermissionSettings({
                 title: l('Bildirim açılamadı', 'Could not enable notifications'),
                 message: l(
-                    'Bildirim izni alınamadı. Lütfen iOS Ayarları’nı kontrol edin.',
+                    'Bildirim izni alınamadı. Lütfen iOS Ayarları’nı kontrol et.',
                     'Notification permission could not be obtained. Check iOS Settings.',
                 ),
                 settingsLabel: l('Ayarları Aç', 'Open Settings'),
@@ -786,11 +786,11 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                         )
                     : retained
                         ? l(
-                            `Onarım başlatıldı ama tamamlanamadı. ${retained} güvenlik yedeği korundu; Yedekler ekranından geri yükleyebilirsiniz.`,
+                            `Onarım başlatıldı ama tamamlanamadı. ${retained} güvenlik yedeği korundu; Yedekler ekranından geri yükleyebilirsin.`,
                             `The repair started but did not finish. Safety backup ${retained} was retained; you can restore it from Backups.`,
                         )
                         : l(
-                            'Güvenlik yedeği alınamadığı için hiçbir satır değiştirilmedi. Yedekler ekranını kontrol edip tekrar deneyin.',
+                            'Güvenlik yedeği alınamadığı için hiçbir satır değiştirilmedi. Yedekler ekranını kontrol edip tekrar dene.',
                             'No row was changed because the safety backup could not be created. Check Backups and try again.',
                         ),
                 );
@@ -807,7 +807,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
         confirm(
             l('Varsayılan ayarlar', 'Default Settings'),
             l(
-                'Bütün sayfalardaki ayarlar ilk değerlerine döner: dil Türkçe, tema Açık, yazı boyutu Normal, klavye kısayolları varsayılan tuşlar. Deste seçenekleri, kartlarınız ve çalışma geçmişiniz değişmez.',
+                'Bütün sayfalardaki ayarlar ilk değerlerine döner: dil Türkçe, tema Açık, yazı boyutu Normal, klavye kısayolları varsayılan tuşlar. Deste seçenekleri, kartların ve çalışma geçmişin değişmez.',
                 'Settings on every page return to their starting values: language Türkçe, theme Light, text size Default, keyboard shortcuts on their default keys. Deck options, your cards and your study history are kept.',
             ),
             () => {
@@ -833,7 +833,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
     const handleResetProgress = useCallback(() => {
         if (maintenanceAction) return;
         confirm(l('Koleksiyonu sıfırla', 'Reset Collection'), l(
-            'Bütün desteler, notlar, kartlar, not türleri, ayar grupları, tekrar geçmişi, istatistikler ve Kronometre kayıtları silinecek; uygulama ayarları da ilk değerlerine dönecek. TUS Kartları paketi de kaldırılır; Desteler’deki TUS Kartları satırından yeniden kurabilirsiniz. Medya dosyaları ve yedekler kalır. Başlamadan önce geri yüklenebilir bir güvenlik yedeği alınır. Devam etmeden önce koleksiyonunuzu .colpkg olarak dışa aktarmanızı öneririz.',
+            'Bütün desteler, notlar, kartlar, not türleri, ayar grupları, tekrar geçmişi, istatistikler ve Kronometre kayıtları silinecek; uygulama ayarları da ilk değerlerine dönecek. TUS Kartları paketi de kaldırılır; Desteler’deki TUS Kartları satırından yeniden kurabilirsin. Medya dosyaları ve yedekler kalır. Başlamadan önce geri yüklenebilir bir güvenlik yedeği alınır. Devam etmeden önce koleksiyonunu .colpkg olarak dışa aktarmanı öneririz.',
             'All decks, notes, cards, note types, presets, review history, statistics and Stopwatch records will be deleted, and app settings will return to their starting values. The TUS Kartları pack is removed too; you can install it again from the TUS Kartları row in Decks. Media files and backups are kept. A restorable safety backup is made before it starts. We recommend exporting your collection as .colpkg before you continue.',
         ), () => {
             void (async () => {
@@ -881,7 +881,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
             }} nativeID="deckMovementEnabled">
                 <Card divided title={l('Desteler', 'Decks')}>
                     <SwitchRow title={l('Destelerini taşımaya izin ver', 'Allow moving decks')}
-                        summary={l('Deste adına basılı tutup sürükleyerek taşıyın. TUS Kartları desteleri taşınamaz.', 'Touch and hold a deck name to drag it. TUS Cards decks cannot be moved.')}
+                        summary={l('Deste adına basılı tutup sürükleyerek taşı. TUS Kartları desteleri taşınamaz.', 'Touch and hold a deck name to drag it. TUS Cards decks cannot be moved.')}
                         value={settings.deckMovementEnabled === true}
                         onValueChange={(value) => updateSetting('deckMovementEnabled', value)} />
                 </Card>
@@ -921,7 +921,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
             <Card divided title={l('Düzenleme', 'Editing')}>
                 <ChoiceRow
                     label={l('Yeni kartların destesi', 'Deck for new cards')}
-                    summary={l('Kart ekleme ekranı bir desteden açılmadığında başlangıç destesini seçer. Geçerli deste en son çalıştığınız destedir.', 'Picks the starting deck when the add-card screen is not opened from a deck. Current deck is the deck you studied last.')}
+                    summary={l('Kart ekleme ekranı bir desteden açılmadığında başlangıç destesini seçer. Geçerli deste en son çalıştığın destedir.', 'Picks the starting deck when the add-card screen is not opened from a deck. Current deck is the deck you studied last.')}
                     value={settings.newCardDeckMode ?? 'current'}
                     options={[
                         { value: 'current', label: l('Geçerli deste', 'Current deck') },
@@ -1017,7 +1017,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                 <SwitchRow title={l('Kalan süreyi göster', 'Show remaining time')} summary={l('Mevcut hızla tahmini bitiş süresini gösterir.', 'Shows an estimated time remaining at the current pace.')} value={Boolean(settings.showRemainingTime)} onValueChange={(value) => updateSetting('showRemainingTime', value)} />
             </Card>
             <Card divided title={l('Araç çubuğu', 'Toolbar')}>
-                <SwitchRow title={l('Araç çubuğunu göster', 'Show toolbar')} summary={l('Geri, deste kapsamı, sayaçlar ve kart işlemlerini gösterir. Kapalıyken menüleri kaydırma hareketleriyle veya Yüzen Araçlar düğmesiyle açarsınız; ikisini de Kontroller’de açabilirsiniz.', 'Shows back, deck scope, counts and card actions. When off, open the menus with swipe gestures or the floating Tools button; turn either on in Controls.')} value={settings.showStudyTopBar !== false} onValueChange={(value) => updateSetting('showStudyTopBar', value)} />
+                <SwitchRow title={l('Araç çubuğunu göster', 'Show toolbar')} summary={l('Geri, deste kapsamı, sayaçlar ve kart işlemlerini gösterir. Kapalıyken menüleri kaydırma hareketleriyle veya Yüzen Araçlar düğmesiyle açarsın; ikisini de Kontroller’de açabilirsin.', 'Shows back, deck scope, counts and card actions. When off, open the menus with swipe gestures or the floating Tools button; turn either on in Controls.')} value={settings.showStudyTopBar !== false} onValueChange={(value) => updateSetting('showStudyTopBar', value)} />
                 {settings.showStudyTopBar !== false && Boolean(settings.newStudyScreenEnabled) ? (
                     <ChoiceRow
                         label={l('Araç çubuğu konumu', 'Toolbar position')}
@@ -1039,9 +1039,9 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                     onValueChange={(value) => {
                         if (!value && !canGradeRevealedCard({ ...settings, showAnswerButtons: false })) {
                             alert(
-                                l('Dokunma veya kaydırmayı etkinleştirin', 'Enable taps or swipes'),
+                                l('Dokunma veya kaydırmayı etkinleştir', 'Enable taps or swipes'),
                                 l(
-                                    'Yanıt düğmelerini gizlemeden önce Kontroller bölümünde bir dokunma bölgesine veya kaydırma yönüne Tekrar, Zor, İyi ya da Kolay atayın.',
+                                    'Yanıt düğmelerini gizlemeden önce Kontroller bölümünde bir dokunma bölgesine veya kaydırma yönüne Tekrar, Zor, İyi ya da Kolay ata.',
                                     'Before hiding the answer buttons, assign Again, Hard, Good, or Easy to a tap zone or swipe direction in Controls.',
                                 ),
                             );
@@ -1052,7 +1052,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                 />
                 <SwitchRow title={l('Sonraki inceleme süresini göster', 'Show next review time above answer buttons')} value={settings.showNextReviewTimes} onValueChange={(value) => updateSetting('showNextReviewTimes', value)} />
                 <SwitchRow title={l('Zor ve Kolay düğmelerini gizle', 'Hide Hard and Easy buttons')} summary={l('Yalnızca Tekrar ve İyi gösterilir.', 'Only Again and Good are shown.')} value={Boolean(settings.hideHardAndEasy)} onValueChange={(value) => updateSetting('hideHardAndEasy', value)} />
-                <SwitchRow title={l('Otomatik ilerleme', 'Auto advance')} summary={l('Deste seçeneklerindeki Otomatik ilerleme sürelerini çalıştırır. Süreleri her deste için Deste seçenekleri › Otomatik ilerleme bölümünde verin; 0 saniye kapalı demektir.', 'Runs the Auto Advance times set in deck options. Set them per deck in Deck Options › Auto Advance; 0 seconds means off.')} value={settings.autoAdvance} onValueChange={(value) => updateSetting('autoAdvance', value)} />
+                <SwitchRow title={l('Otomatik ilerleme', 'Auto advance')} summary={l('Deste seçeneklerindeki Otomatik ilerleme sürelerini çalıştırır. Süreleri her deste için Deste seçenekleri › Otomatik ilerleme bölümünde ver; 0 saniye kapalı demektir.', 'Runs the Auto Advance times set in deck options. Set them per deck in Deck Options › Auto Advance; 0 seconds means off.')} value={settings.autoAdvance} onValueChange={(value) => updateSetting('autoAdvance', value)} />
             </Card>
         </>
     );
@@ -1062,7 +1062,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
             <Card divided title={l('Zamanlama', 'Scheduling')}>
                 <StepperRow label={l('Sonraki günün başlangıcı', 'Start of next day')} summary={l('Günlük istatistikler ve limitler bu saatte yenilenir.', 'Daily statistics and limits reset at this hour.')} value={settings.dayRolloverHour} suffix=":00" minimumDigits={2} step={1} min={0} max={23} wrap onChange={(value) => updateSetting('dayRolloverHour', value)} styles={styles} />
                 <StepperRow label={l('Önceden öğrenme sınırı', 'Learn ahead limit')} summary={l('Sırada başka kart kalmadığında öğrenme kartlarını erken gösterir.', 'Shows learning cards early when nothing else is queued.')} value={settings.learnAheadMinutes} suffix={l('dk.', 'mins')} step={5} min={0} max={120} onChange={(value) => updateSetting('learnAheadMinutes', value)} styles={styles} />
-                <StepperRow label={l('Zaman kutusu sınırı', 'Timebox time limit')} summary={l('Her zaman kutusu sona erdiğinde çalıştığınız kart sayısını gösterir; 0 özelliği kapatır.', 'Shows how many cards you studied when each timebox ends; 0 disables it.')} value={settings.timeboxMinutes ?? 0} suffix={l('dk.', 'mins')} step={1} min={0} max={9999} onChange={(value) => updateSetting('timeboxMinutes', value)} styles={styles} />
+                <StepperRow label={l('Zaman kutusu sınırı', 'Timebox time limit')} summary={l('Her zaman kutusu sona erdiğinde çalıştığın kart sayısını gösterir; 0 özelliği kapatır.', 'Shows how many cards you studied when each timebox ends; 0 disables it.')} value={settings.timeboxMinutes ?? 0} suffix={l('dk.', 'mins')} step={1} min={0} max={9999} onChange={(value) => updateSetting('timeboxMinutes', value)} styles={styles} />
             </Card>
             <Card divided title={l('Gelişmiş', 'Advanced')}>
                 <SwitchRow title={l('Ekranı açık tut', 'Keep screen on')} summary={l('Çalışma sırasında ekran zaman aşımını devre dışı bırakır.', 'Disables screen timeout while reviewing.')} value={Boolean(settings.keepScreenOn)} onValueChange={(value) => updateSetting('keepScreenOn', value)} />
@@ -1144,7 +1144,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                 divided
                 title={l('Dokunma ve kaydırma', 'Taps and swipes')}
                 description={l(
-                    'Kart yüzeyindeki dokuz bölgeye ve dört kaydırma yönüne ayrı eylemler atayın.',
+                    'Kart yüzeyindeki dokuz bölgeye ve dört kaydırma yönüne ayrı eylemler ata.',
                     'Assign separate actions to the nine card zones and four swipe directions.',
                 )}
                 accessory={(
@@ -1216,7 +1216,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                     <View key="presets" style={styles.block}>
                         <View style={styles.blockCopy}>
                             <Text style={styles.label}>{l('Hazır düzenler', 'Presets')}</Text>
-                            <Text style={styles.summary}>{l('Bir düzen seçin, ardından yönleri tek tek değiştirebilirsiniz.', 'Choose a preset, then fine-tune each direction.')}</Text>
+                            <Text style={styles.summary}>{l('Bir düzen seç, ardından yönleri tek tek değiştirebilirsin.', 'Choose a preset, then fine-tune each direction.')}</Text>
                         </View>
                         <SegmentedControl<SwipePresetId | typeof CUSTOM_SWIPE_LAYOUT>
                             fill
@@ -1272,7 +1272,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                             )}
                         >
                             {l(
-                                'Yanıt düğmeleri gizli ve etkin hiçbir dokunma bölgesi veya kaydırma yönü Tekrar, Zor, İyi ya da Kolay uygulamıyor. Bir bölgeye veya yöne bir yanıt eylemi atayın ya da yanıt düğmelerini geri açın.',
+                                'Yanıt düğmeleri gizli ve etkin hiçbir dokunma bölgesi veya kaydırma yönü Tekrar, Zor, İyi ya da Kolay uygulamıyor. Bir bölgeye veya yöne bir yanıt eylemi ata ya da yanıt düğmelerini geri aç.',
                                 'The answer buttons are hidden and no enabled tap zone or swipe direction answers Again, Hard, Good, or Easy. Assign an answer action to a zone or direction, or bring the answer buttons back.',
                             )}
                         </Notice>
@@ -1291,7 +1291,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                         <View style={styles.blockCopy}>
                             <Text style={styles.label}>{l('Düğme konumu', 'Button position')}</Text>
                             <Text style={styles.summary}>
-                                {l('Tek elle çalışma sırasında başparmağınızla en rahat ulaşabileceğiniz tarafı belirleyin.', 'Select the side easiest to reach with your thumb during one-handed review.')}
+                                {l('Tek elle çalışma sırasında başparmağınla en rahat ulaşabileceğin tarafı belirle.', 'Select the side easiest to reach with your thumb during one-handed review.')}
                             </Text>
                         </View>
 
@@ -1430,13 +1430,13 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
             console.warn('[Settings] could not open link:', error);
             alert(
                 l('Sayfa açılamadı', 'Could Not Open Page'),
-                l(`Bağlantı açılamadı. Tarayıcıda şu adresi açın: ${url}`, `The link could not be opened. Open this address in a browser: ${url}`),
+                l(`Bağlantı açılamadı. Tarayıcıda şu adresi aç: ${url}`, `The link could not be opened. Open this address in a browser: ${url}`),
             );
         });
     };
 
     const renderAbout = () => (
-        <Card divided title="TusAnkim" description={l(`Sürüm ${Constants.expoConfig?.version ?? '1.0.0'} • Anki paketleriyle çalışan, verilerini cihazınızda tutan bağımsız bir kart uygulaması. Anki veya Ankitects ile bağlantılı değildir.`, `Version ${Constants.expoConfig?.version ?? '1.0.0'} • An independent flashcard app that works with Anki packages and keeps its data on your device. Not affiliated with Anki or Ankitects.`)}>
+        <Card divided title="TusAnkim" description={l(`Sürüm ${Constants.expoConfig?.version ?? '1.0.0'} • Anki paketleriyle çalışan, verilerini cihazında tutan bağımsız bir kart uygulaması. Anki veya Ankitects ile bağlantılı değildir.`, `Version ${Constants.expoConfig?.version ?? '1.0.0'} • An independent flashcard app that works with Anki packages and keeps its data on your device. Not affiliated with Anki or Ankitects.`)}>
             <ListRow title={l('Yardım ve kullanım kılavuzu', 'Help and user guide')} onPress={() => router.push('/help')} />
             <ListRow title={l('Gizlilik politikası', 'Privacy Policy')} onPress={() => openExternalPage(PRIVACY_URL)} accessibilityRole="link" chevron={false} accessory={<ExternalLinkIcon color={colors.textMuted} />} />
             <ListRow title={l('Destek', 'Support')} onPress={() => openExternalPage(SUPPORT_URL)} accessibilityRole="link" chevron={false} accessory={<ExternalLinkIcon color={colors.textMuted} />} />
@@ -1534,7 +1534,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                         ) : (
                             <EmptyState
                                 body={l(
-                                    'Eşleşen ayar bulunamadı. Bir ayarın veya kategorinin adıyla arayın; örneğin “bildirim” veya “zaman kutusu”.',
+                                    'Eşleşen ayar bulunamadı. Bir ayarın veya kategorinin adıyla ara; örneğin “bildirim” veya “zaman kutusu”.',
                                     'No matching settings found. Search by the name of a setting or a category, for example “notification” or “timebox”.',
                                 )}
                             />
@@ -1546,7 +1546,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                 <AppDialog
                     visible
                     onClose={() => setControlsHelpVisible(false)}
-                    title={l('Dokunma ve kaydırmayı özelleştirin', 'Customize taps and swipes')}
+                    title={l('Dokunma ve kaydırmayı özelleştir', 'Customize taps and swipes')}
                     closeButton
                     closeLabel={l('Yardımı kapat', 'Close help')}
                     actions={<Button label={l('Anladım', 'Got it')} onPress={() => setControlsHelpVisible(false)} />}
@@ -1559,7 +1559,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                         <SectionLabel>{l('Çalışma kontrolleri', 'Reviewer controls')}</SectionLabel>
                         <Text style={styles.helpIntro}>
                             {l(
-                                'Kartın dokuz bölgesini ve dört kaydırma yönünü en sık kullandığınız işlemlere bağlayabilirsiniz. Seçimleriniz yalnızca çalışma ekranında geçerlidir.',
+                                'Kartın dokuz bölgesini ve dört kaydırma yönünü en sık kullandığın işlemlere bağlayabilirsin. Seçimlerin yalnızca çalışma ekranında geçerlidir.',
                                 'Connect the card’s nine tap zones and four swipe directions to the actions you use most. Your choices apply only while studying.',
                             )}
                         </Text>
@@ -1581,7 +1581,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                             </Text>
                         </View>
 
-                        <Text style={styles.helpSectionTitle} accessibilityRole="header">{l('Şu anki yönleriniz', 'Your current directions')}</Text>
+                        <Text style={styles.helpSectionTitle} accessibilityRole="header">{l('Şu anki yönlerin', 'Your current directions')}</Text>
                         <Card divided>
                             {([
                                 ['left', l('Sola kaydırma', 'Swipe left'), settings.swipeLeftAction ?? 'tools'],
@@ -1600,14 +1600,14 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
 
                         <Notice title={l('Yanıt hareketleri nasıl çalışır?', 'How do answer gestures work?')}>
                             {l(
-                                'Kartın sorusu açıksa bir yanıt eylemi önce cevabı gösterir. Cevap açıkken aynı dokunma veya kaydırma seçtiğiniz Tekrar, Zor, İyi ya da Kolay yanıtını uygular. Böylece görülmemiş bir cevap yanlışlıkla puanlanmaz.',
+                                'Kartın sorusu açıksa bir yanıt eylemi önce cevabı gösterir. Cevap açıkken aynı dokunma veya kaydırma seçtiğin Tekrar, Zor, İyi ya da Kolay yanıtını uygular. Böylece görülmemiş bir cevap yanlışlıkla puanlanmaz.',
                                 'When the question is showing, an answer action reveals it first. Once the answer is visible, the same tap or swipe applies your selected Again, Hard, Good, or Easy rating. This prevents an unseen answer from being graded accidentally.',
                             )}
                         </Notice>
 
                         <Notice title={l('Hassasiyet ayarı', 'Sensitivity')}>
                             {l(
-                                `Geçerli değeriniz %${settings.swipeSensitivity ?? 100}. Yüksek değer kısa hareketleri daha kolay algılar; düşük değer daha uzun ve belirgin bir kaydırma ister. Başlangıç için %100 dengeli bir seçimdir.`,
+                                `Geçerli değerin %${settings.swipeSensitivity ?? 100}. Yüksek değer kısa hareketleri daha kolay algılar; düşük değer daha uzun ve belirgin bir kaydırma ister. Başlangıç için %100 dengeli bir seçimdir.`,
                                 `Your current value is ${settings.swipeSensitivity ?? 100}%. A higher value recognizes shorter movements; a lower value requires a longer, more deliberate swipe. 100% is a balanced starting point.`,
                             )}
                         </Notice>
@@ -1625,7 +1625,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
 
                         <Notice title={l('Güvenli kullanım', 'Safe operation')}>
                             {l(
-                                'Kaydırmayı kapatırsanız kart hareketleri normal gezinmeye bırakılır. Yanıt düğmelerini gizlemek için 9 noktalı dokunma veya kaydırmadan en az biri etkin olmalıdır.',
+                                'Kaydırmayı kapatırsan kart hareketleri normal gezinmeye bırakılır. Yanıt düğmelerini gizlemek için 9 noktalı dokunma veya kaydırmadan en az biri etkin olmalıdır.',
                                 'When swipes are off, card movements are left to normal navigation. Before hiding answer buttons, keep either 9-point touch or swipes enabled.',
                             )}
                         </Notice>

@@ -53,7 +53,7 @@ interface StudyToolsMenuProps {
 
 /**
  * The study tools button: the kit's speed dial as a round orange button that opens the study tools
- * as orange cards — "Çalışma Takvimi" (on the Kronometre), "Çalışma Analiziniz", "Çalışma Planlama"
+ * as orange cards — "Çalışma Takvimi" (on the Kronometre), "Çalışma Analizin", "Çalışma Planlama"
  * and "Çalışmaları Temizle" — over a dimmed screen, as TUSBuddy does. Tapping outside the cards or
  * the button again closes them.
  */
@@ -72,13 +72,13 @@ export default function StudyToolsMenu({ bottom, onOpenCalendar }: StudyToolsMen
         ...(onOpenCalendar ? [{
             tool: 'calendar' as const,
             title: l('Çalışma Takvimi', 'Study Calendar'),
-            subtitle: l('Aylık ve haftalık çalışma takviminizi görüntüleyin.', 'See your monthly and weekly study calendar.'),
+            subtitle: l('Aylık ve haftalık çalışma takvimini görüntüle.', 'See your monthly and weekly study calendar.'),
         }] : []),
         {
             tool: 'analysis',
-            title: l('Çalışma Analiziniz', 'Your Study Analysis'),
+            title: l('Çalışma Analizin', 'Your Study Analysis'),
             subtitle: l(
-                'Çalışmalarınızın derslere göre aylık ve haftalık analizlerini inceleyin',
+                'Çalışmalarının derslere göre aylık ve haftalık analizlerini incele',
                 'Review your study by course, month and week',
             ),
         },
@@ -86,7 +86,7 @@ export default function StudyToolsMenu({ bottom, onOpenCalendar }: StudyToolsMen
             tool: 'planning',
             title: l('Çalışma Planlama', 'Study Planning'),
             subtitle: l(
-                'İhtiyaçlarınıza göre özelleştirilebilir çalışma planı ile çok daha verimli ve motive çalışın',
+                'İhtiyaçlarına göre özelleştirilebilir çalışma planı ile çok daha verimli ve motive çalış',
                 'Study more efficiently with a plan shaped to your needs',
             ),
         },
@@ -94,7 +94,7 @@ export default function StudyToolsMenu({ bottom, onOpenCalendar }: StudyToolsMen
             tool: 'clear',
             title: l('Çalışmaları Temizle', 'Clear Sessions'),
             subtitle: l(
-                'Dilediğiniz zaman aralığındaki çalışmalarınızı toplu olarak temizleyin.',
+                'Dilediğin zaman aralığındaki çalışmalarını toplu olarak temizle.',
                 'Clear your sessions in any date range at once.',
             ),
         },

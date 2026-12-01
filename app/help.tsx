@@ -183,7 +183,7 @@ export default function HelpCenterScreen() {
                         >
                             {trimmedQuery ? searchHits.length ? <Card divided>
                                 {searchHits.map((hit, index) => <ListRow key={hit.key} title={hit.title} summary={[hit.subtitle, hit.snippet].filter(Boolean).join(' · ')} onPress={() => openArticle(hit.articleId, hit.sectionId)} selected={index === activeHitIndex} />)}
-                            </Card> : <EmptyState body={l('Eşleşen bölüm yok. Daha kısa bir kelime deneyin.', 'No matching section. Try a shorter word.')} /> : grouped.map(({ group, articles }) => <View key={group.id} style={styles.groupBlock}>
+                            </Card> : <EmptyState body={l('Eşleşen bölüm yok. Daha kısa bir kelime dene.', 'No matching section. Try a shorter word.')} /> : grouped.map(({ group, articles }) => <View key={group.id} style={styles.groupBlock}>
                                 <SectionLabel>{group.title[locale]}</SectionLabel>
                                 <Card divided>{articles.map((article) => <ListRow key={article.id} title={article.title} summary={article.summary} onPress={() => openArticle(article.id)} />)}</Card>
                             </View>)}

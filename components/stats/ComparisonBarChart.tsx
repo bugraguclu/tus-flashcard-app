@@ -124,7 +124,7 @@ export default function ComparisonBarChart({
 
     const spokenValue = activeBucket
         ? `${primaryLabel} (${activeBucket.detailPrimary}): ${formatBucketSide(activeBucket.primaryAnswers, activeBucket.primaryPassed, activeBucket.primaryStudyTimeMs)}; ${baselineLabel} (${activeBucket.detailBaseline}): ${formatBucketSide(activeBucket.baselineAnswers, activeBucket.baselinePassed, activeBucket.baselineStudyTimeMs)}`
-        : l('Ayrıntı için bir aralık seçin', 'Select a bucket for details');
+        : l('Ayrıntı için bir aralık seç', 'Select a bucket for details');
 
     const onLayout = (event: LayoutChangeEvent) => {
         const nextWidth = Math.round(event.nativeEvent.layout.width);

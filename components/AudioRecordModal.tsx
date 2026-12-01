@@ -232,7 +232,7 @@ function RecorderSheet({ visible, onClose, onSaved, onDismissed }: RecorderSheet
         alert(
             t('common.error'),
             l(
-                'Kayıtta ses yok; mikrofon ses almamış olabilir. Lütfen yeniden kaydedin.',
+                'Kayıtta ses yok; mikrofon ses almamış olabilir. Lütfen yeniden kaydet.',
                 'The recording has no sound in it; the microphone may not have picked anything up. Please record again.',
             ),
         );
@@ -247,7 +247,7 @@ function RecorderSheet({ visible, onClose, onSaved, onDismissed }: RecorderSheet
                 await promptPermissionSettings({
                     title: l('İzin gerekli', 'Permission Required'),
                     message: l(
-                        'Ses kaydetmek için mikrofon izni vermeniz gerekiyor. Ayarlardan mikrofon iznini açabilirsiniz.',
+                        'Ses kaydetmek için mikrofon izni vermen gerekiyor. Ayarlardan mikrofon iznini açabilirsin.',
                         'Allow microphone access to record audio. You can enable microphone access in Settings.',
                     ),
                     settingsLabel: l('Ayarları Aç', 'Open Settings'),
@@ -285,7 +285,7 @@ function RecorderSheet({ visible, onClose, onSaved, onDismissed }: RecorderSheet
             alert(
                 t('common.error'),
                 l(
-                    'Kayıt başlatılamadı. Mikrofonu kullanan bir arama ya da başka bir uygulama varsa kapatıp yeniden deneyin.',
+                    'Kayıt başlatılamadı. Mikrofonu kullanan bir arama ya da başka bir uygulama varsa kapatıp yeniden dene.',
                     'Could not start recording. If a call or another app is using the microphone, end it and try again.',
                 ),
             );
@@ -346,7 +346,7 @@ function RecorderSheet({ visible, onClose, onSaved, onDismissed }: RecorderSheet
         if (status.hasError || status.mediaServicesDidReset) {
             changePhase('idle');
             keepTake(null);
-            alert(t('common.error'), l('Kayıt yarıda kesildi. Lütfen yeniden kaydedin.', 'The recording was cut off. Please record again.'));
+            alert(t('common.error'), l('Kayıt yarıda kesildi. Lütfen yeniden kaydet.', 'The recording was cut off. Please record again.'));
             return;
         }
         void finishTake().then((kept) => {
@@ -412,7 +412,7 @@ function RecorderSheet({ visible, onClose, onSaved, onDismissed }: RecorderSheet
         if (phase !== 'idle') {
             const discard = await confirmAsync(
                 l('Kayıt silinsin mi?', 'Discard the recording?'),
-                l('Kaydettiğiniz ses alana eklenmeden silinecek.', 'What you recorded will be deleted without being added.'),
+                l('Kaydettiğin ses alana eklenmeden silinecek.', 'What you recorded will be deleted without being added.'),
                 { destructive: true, confirmLabel: l('Sil', 'Delete') },
             );
             if (!discard) return;
@@ -442,14 +442,14 @@ function RecorderSheet({ visible, onClose, onSaved, onDismissed }: RecorderSheet
     const canAdd = !busy && ((phase === 'recorded' && take !== null) || ((phase === 'recording' || phase === 'paused') && recordedMs >= MIN_RECORDING_MS));
 
     const status = phase === 'idle'
-        ? l('Başlamak için dokunun. Bitirdiğinizde dinleyip ekleyebilirsiniz.', 'Tap to start. When you stop, you can listen back and add it.')
+        ? l('Başlamak için dokun. Bitirdiğinde dinleyip ekleyebilirsin.', 'Tap to start. When you stop, you can listen back and add it.')
         : phase === 'recording'
             ? l('Kaydediliyor', 'Recording')
             : phase === 'paused'
                 ? l('Duraklatıldı', 'Paused')
                 : playback.playing
                     ? l('Dinleniyor', 'Playing')
-                    : l('Dinleyip ekleyebilirsiniz', 'Listen back, then add');
+                    : l('Dinleyip ekleyebilirsin', 'Listen back, then add');
 
     const secondary = phase === 'recording' || phase === 'paused' || phase === 'recorded' ? (
         <TouchableOpacity

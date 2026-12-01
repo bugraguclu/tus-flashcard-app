@@ -16,7 +16,7 @@ export function StatsLayoutToolbar({ canChooseColumns, columns, onChangeColumns,
 }) {
     const { l } = useI18n(); const colors = useThemeColors();
     return <Card padded title={l('Bölüm düzenini özelleştir', 'Customize sections')}>
-        <Text style={[Type.caption, { color: colors.textSecondary }]}>{l('Bölümleri taşıyın veya gizleyin. Değişiklikler Kaydet ile uygulanır.', 'Move or hide sections. Save applies your changes.')}</Text>
+        <Text style={[Type.caption, { color: colors.textSecondary }]}>{l('Bölümleri taşı veya gizle. Değişiklikler Kaydet ile uygulanır.', 'Move or hide sections. Save applies your changes.')}</Text>
         {canChooseColumns ? <SegmentedControl options={[{ value: '1', label: l('1 sütun', '1 column') }, { value: '2', label: l('2 sütun', '2 columns') }]} value={String(columns)} onChange={(value) => onChangeColumns(value === '2' ? 2 : 1)} accessibilityLabel={l('Sütun düzeni', 'Column layout')} /> : null}
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm }}>
             <Button size="compact" variant="plain" label={l('Varsayılana dön', 'Reset defaults')} onPress={onReset} disabled={!canReset || saving} />

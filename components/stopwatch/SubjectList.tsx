@@ -61,7 +61,7 @@ export default function SubjectList({ recentSubjects, planned, onSelect }: Subje
             <SearchField
                 value={query}
                 onChangeText={setQuery}
-                placeholder={l('Ders arayın veya yeni bir ders yazın', 'Search or type a new subject')}
+                placeholder={l('Ders ara veya yeni bir ders yaz', 'Search or type a new subject')}
                 maxLength={MAX_SUBJECT_LENGTH}
                 returnKeyType="done"
                 onSubmitEditing={() => typed && onSelect(typed)}
@@ -78,7 +78,7 @@ export default function SubjectList({ recentSubjects, planned, onSelect }: Subje
                     <Card divided>{row(typed, l('Yeni ders olarak kullan', 'Use as a new subject'))}</Card>
                 ) : null}
                 {sections.plan.length > 0 && planned ? (
-                    <Section label={l('Planınız', 'Your plan')}>{row(planned.subject, planned.caption)}</Section>
+                    <Section label={l('Planın', 'Your plan')}>{row(planned.subject, planned.caption)}</Section>
                 ) : null}
                 {sections.recent.length > 0 ? (
                     <Section label={l('Son çalışılanlar', 'Recently studied')}>{sections.recent.map((subject) => row(subject))}</Section>

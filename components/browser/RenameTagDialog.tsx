@@ -50,8 +50,8 @@ export function RenameTagDialog({ colors, l, onClose, onRenamed, styles, t, tag,
     };
 
     const nameMessage = (code: TagNameErrorCode) => (code === 'separator'
-        ? l('Etiket adında boşluk olamaz. Alt etiketler için :: kullanın.', 'A tag name cannot contain spaces. Use :: for child tags.')
-        : l('Yeni etiket adını yazın.', 'Type the new tag name.'));
+        ? l('Etiket adında boşluk olamaz. Alt etiketler için :: kullan.', 'A tag name cannot contain spaces. Use :: for child tags.')
+        : l('Yeni etiket adını yaz.', 'Type the new tag name.'));
 
     const confirmMessage = (oldName: string, preview: TagRenamePreview) => [
         l(
@@ -138,7 +138,7 @@ export function RenameTagDialog({ colors, l, onClose, onRenamed, styles, t, tag,
             onClose={close}
             title={l('Etiketi yeniden adlandır', 'Rename Tag')}
             message={l(
-                'Etiket ve alt etiketleri (ad::alt) tüm notlarda yeniden adlandırılır. Var olan bir etiketin adını verirseniz ikisi birleşir.',
+                'Etiket ve alt etiketleri (ad::alt) tüm notlarda yeniden adlandırılır. Var olan bir etiketin adını verirsen ikisi birleşir.',
                 'The tag and its child tags (name::child) are renamed on every note. Giving the name of an existing tag merges the two.',
             )}
             closeLabel={l('Etiketi yeniden adlandırma penceresini kapat', 'Close Rename Tag')}

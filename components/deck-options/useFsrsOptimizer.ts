@@ -76,7 +76,7 @@ export function useFsrsOptimizer(l: Localize, t: Translate) {
             alert(
                 l('Parametreler güncellendi', 'Parameters updated'),
                 l(
-                    `${result.reviews} tekrar üzerinde tahmin hatası (log loss) ${before} → ${after}. Uygulamak için Kaydet'e basın.`,
+                    `${result.reviews} tekrar üzerinde tahmin hatası (log loss) ${before} → ${after}. Uygulamak için Kaydet'e bas.`,
                     `Log loss over ${result.reviews} reviews: ${before} → ${after}. Press Save to apply.`,
                 ),
             );

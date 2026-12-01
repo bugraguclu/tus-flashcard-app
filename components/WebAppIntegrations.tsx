@@ -154,7 +154,7 @@ export default function WebAppIntegrations() {
             {dragging ? (
                 <View style={[styles.overlay, { pointerEvents: 'none' }]} accessibilityLiveRegion="polite">
                     <View style={styles.card}>
-                        <Text style={styles.title}>{l('İçe aktarmak için bırakın', 'Drop to import')}</Text>
+                        <Text style={styles.title}>{l('İçe aktarmak için bırak', 'Drop to import')}</Text>
                         <Text style={styles.body}>.apkg / .zip · .colpkg · .csv · .tsv · .txt</Text>
                     </View>
                 </View>

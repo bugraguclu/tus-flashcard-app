@@ -31,7 +31,7 @@ it('offers one button directly to the opt-in row, without starting a move', () =
 });
 it.each([false, true])('catalog lock takes precedence with movement enabled=%s', (enabled) => {
     render(enabled); expect(api.allow(catalog)).toBe(false);
-    expect(h.alert).toHaveBeenCalledWith('Bu deste taşınamaz', 'TUS Kartları destelerini taşıyamazsınız.');
+    expect(h.alert).toHaveBeenCalledWith('Bu deste taşınamaz', 'TUS Kartları destelerini taşıyamazsın.');
     expect(h.confirm).not.toHaveBeenCalled(); expect(h.move).not.toHaveBeenCalled();
 });
 it('offers only safe parents and uses the existing repository path for a menu move', () => {

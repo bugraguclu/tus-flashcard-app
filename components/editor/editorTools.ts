@@ -212,7 +212,7 @@ export function buildEditorTools(l: EditorI18n['l'], actions: EditorToolActions)
         math: {
             icon: 'math',
             label: l('MathJax ekle', 'Insert MathJax'),
-            hint: l('Basılı tutarak diğer MathJax biçimlerini açın', 'Long press for other MathJax formats'),
+            hint: l('Basılı tutarak diğer MathJax biçimlerini aç', 'Long press for other MathJax formats'),
             onPress: () => actions.wrapSelection('\\(', '\\)'),
             onLongPress: actions.openMathPicker,
         },

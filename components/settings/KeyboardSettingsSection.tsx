@@ -106,7 +106,7 @@ export default function KeyboardSettingsSection({ bindings, onChange }: Props) {
             divided
             title={l('Klavye', 'Keyboard')}
             description={l(
-                'Bir satırda Değiştir’e dokunun, ardından bağlı fiziksel klavyede bir tuşa basın. Her tuşu yalnızca bir işleme atayın. Esc çalışmadan çıkar, Z veya U son işlemi geri alır. Değişiklikleri Kaydet ile saklayın.',
+                'Bir satırda Değiştir’e dokun, ardından bağlı fiziksel klavyede bir tuşa bas. Her tuşu yalnızca bir işleme ata. Esc çalışmadan çıkar, Z veya U son işlemi geri alır. Değişiklikleri Kaydet ile sakla.',
                 'Choose Change on a row, then press a key on a connected physical keyboard. Give each key to only one action. Esc leaves study, and Z or U undoes the last action. Use Save to keep your changes.',
             )}
         >
@@ -118,7 +118,7 @@ export default function KeyboardSettingsSection({ bindings, onChange }: Props) {
                         <View style={styles.keySlot} accessibilityLiveRegion="polite">
                             <Badge
                                 keycap
-                                label={recording ? l('Bir tuşa basın', 'Press a key') : formatKeyLabel(bindings[row.field])}
+                                label={recording ? l('Bir tuşa bas', 'Press a key') : formatKeyLabel(bindings[row.field])}
                             />
                             {recording && Platform.OS !== 'web' ? (
                                 <TextInput
@@ -152,7 +152,7 @@ export default function KeyboardSettingsSection({ bindings, onChange }: Props) {
                             accessibilityLabel={recording
                                 ? l(`${label} tuş atamasını iptal et`, `Cancel key assignment for ${label}`)
                                 : l(`${label} kısayolunu değiştir`, `Change shortcut for ${label}`)}
-                            accessibilityHint={l('Bağlı fiziksel klavyede bir tuşa basın', 'Press a key on a connected physical keyboard')}
+                            accessibilityHint={l('Bağlı fiziksel klavyede bir tuşa bas', 'Press a key on a connected physical keyboard')}
                             label={recording ? l('İptal', 'Cancel') : l('Değiştir', 'Change')}
                         />
                     </ValueRow>
@@ -163,7 +163,7 @@ export default function KeyboardSettingsSection({ bindings, onChange }: Props) {
                     <Notice tone="danger">
                         <Text style={styles.conflict} accessibilityRole="alert" accessibilityLiveRegion="assertive">
                             {l(
-                                `${formatKeyLabel(conflict.key)} zaten “${conflict.row.tr}” için kullanılıyor. Başka bir tuş seçin.`,
+                                `${formatKeyLabel(conflict.key)} zaten “${conflict.row.tr}” için kullanılıyor. Başka bir tuş seç.`,
                                 `${formatKeyLabel(conflict.key)} is already used for “${conflict.row.en}”. Choose another key.`,
                             )}
                         </Text>

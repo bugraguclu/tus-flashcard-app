@@ -87,7 +87,7 @@ export default function StudyClearScreen() {
         confirm(
             l(`${count(matching.length)} çalışma temizlensin mi?`, `Clear ${count(matching.length)} sessions?`),
             l(
-                `${dateLabel(fromYmd)} – ${dateLabel(throughYmd)} aralığındaki çalışma kayıtları takviminizden ve istatistiklerinizden kaldırılacak. İstediğiniz zaman bu ekrandan geri yükleyebilirsiniz.`,
+                `${dateLabel(fromYmd)} – ${dateLabel(throughYmd)} aralığındaki çalışma kayıtları takviminden ve istatistiklerinden kaldırılacak. İstediğin zaman bu ekrandan geri yükleyebilirsin.`,
                 `Sessions from ${dateLabel(fromYmd)} to ${dateLabel(throughYmd)} will be removed from your calendar and statistics. You can restore them from this screen at any time.`,
             ),
             () => {
@@ -97,11 +97,11 @@ export default function StudyClearScreen() {
                     setRevision((value) => value + 1);
                     alert(
                         l('Çalışmalar temizlendi', 'Sessions cleared'),
-                        l(`${count(removed)} çalışma temizlendi. İstediğiniz zaman geri yükleyebilirsiniz.`, `${count(removed)} sessions cleared. You can restore them at any time.`),
+                        l(`${count(removed)} çalışma temizlendi. İstediğin zaman geri yükleyebilirsin.`, `${count(removed)} sessions cleared. You can restore them at any time.`),
                     );
                 } catch (error) {
                     console.warn('[StudyClear] clear failed:', error);
-                    alert(l('Çalışmalar temizlenemedi', 'Sessions could not be cleared'), l('Kayıtlarınız değiştirilmedi.', 'Your sessions were not changed.'));
+                    alert(l('Çalışmalar temizlenemedi', 'Sessions could not be cleared'), l('Kayıtların değiştirilmedi.', 'Your sessions were not changed.'));
                 }
             },
             { destructive: true },
@@ -113,10 +113,10 @@ export default function StudyClearScreen() {
             const restored = restoreClearedStudySessions();
             invalidateCollection();
             setRevision((value) => value + 1);
-            alert(l('Çalışmalarınız geri yüklendi', 'Sessions restored'), l(`${count(restored)} çalışma geri yüklendi.`, `${count(restored)} sessions restored.`));
+            alert(l('Çalışmaların geri yüklendi', 'Sessions restored'), l(`${count(restored)} çalışma geri yüklendi.`, `${count(restored)} sessions restored.`));
         } catch (error) {
             console.warn('[StudyClear] restore failed:', error);
-            alert(l('Geri yüklenemedi', 'Could not restore'), l('Kayıtlarınız değiştirilmedi.', 'Your sessions were not changed.'));
+            alert(l('Geri yüklenemedi', 'Could not restore'), l('Kayıtların değiştirilmedi.', 'Your sessions were not changed.'));
         }
     };
 
@@ -140,7 +140,7 @@ export default function StudyClearScreen() {
                 <Section
                     label={l('Temizlenecek Çalışmalar', 'Sessions to Clear')}
                     footnote={l(
-                        'Başlangıç ve bitiş günleri dahildir. Kayıtlar başladıkları güne göre seçilir; gün, takvimdeki gibi gün dönüm saatinde başlar. Kart tekrarlarınız, planlarınız ve çalışan kronometre korunur. Temizlenen kayıtları aşağıdan geri yükleyebilirsiniz.',
+                        'Başlangıç ve bitiş günleri dahildir. Kayıtlar başladıkları güne göre seçilir; gün, takvimdeki gibi gün dönüm saatinde başlar. Kart tekrarların, planların ve çalışan kronometre korunur. Temizlenen kayıtları aşağıdan geri yükleyebilirsin.',
                         'Both days are included. Sessions are chosen by the day they started, which turns over at your rollover hour as in the calendar. Card reviews, plans and the running stopwatch are kept. You can restore cleared sessions below.',
                     )}
                 >
@@ -181,7 +181,7 @@ export default function StudyClearScreen() {
 
                 <Section label={l('Ön İzleme', 'Preview')}>
                     {matching.length === 0 ? (
-                        <ValueRow label={l('Bu aralıkta çalışma kaydınız yok.', 'No sessions in this range.')} />
+                        <ValueRow label={l('Bu aralıkta çalışma kaydın yok.', 'No sessions in this range.')} />
                     ) : matching.slice(0, PREVIEW_LIMIT).map((session) => (
                         <View key={session.id} style={styles.previewRow} accessible>
                             <Text style={styles.previewTitle} numberOfLines={1}>{session.subject}</Text>

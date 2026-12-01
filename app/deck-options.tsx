@@ -194,7 +194,7 @@ export default function DeckOptionsScreen() {
     useUnsavedChangesGuard(isDirty, {
         title: l('Kaydedilmemiş değişiklikler', 'Unsaved changes'),
         message: l(
-            'Bu sayfada kaydedilmemiş ayarlar var. Çıkarsanız değişiklikler kaybolacak.',
+            'Bu sayfada kaydedilmemiş ayarlar var. Çıkarsan değişiklikler kaybolacak.',
             'There are unsaved settings on this page. They will be lost if you leave.',
         ),
     });
@@ -262,7 +262,7 @@ export default function DeckOptionsScreen() {
         confirm(
             l('Kaydedilmemiş ayarlar', 'Unsaved settings'),
             l(
-                'Başka bir desteye geçerseniz bu formdaki kaydedilmemiş değişiklikler silinecek.',
+                'Başka bir desteye geçersen bu formdaki kaydedilmemiş değişiklikler silinecek.',
                 'Switching decks will discard the unsaved changes in this form.',
             ),
             () => applyDeckSelection(nextDeckId),
@@ -282,7 +282,7 @@ export default function DeckOptionsScreen() {
         confirm(
             l('Kaydedilmemiş ayarlar', 'Unsaved settings'),
             l(
-                'Başka bir ayar grubuna geçerseniz bu formdaki kaydedilmemiş değişiklikler silinecek.',
+                'Başka bir ayar grubuna geçersen bu formdaki kaydedilmemiş değişiklikler silinecek.',
                 'Switching presets will discard the unsaved changes in this form.',
             ),
             () => applyPresetSelection(nextId),
@@ -323,7 +323,7 @@ export default function DeckOptionsScreen() {
             setOptimizedAtMs(null);
             setSaveState('idle');
             setSaveMessage(l(
-                'Varsayılan değerler gösteriliyor; uygulamak için Kaydet’e basın.',
+                'Varsayılan değerler gösteriliyor; uygulamak için Kaydet’e bas.',
                 'The defaults are shown; press Save to apply them.',
             ));
         },
@@ -390,7 +390,7 @@ export default function DeckOptionsScreen() {
         if (hasValidationErrors || validation.learningSteps === null || validation.relearningSteps === null) {
             const firstError = Object.values(validation.errors)[0];
             alert(
-                l('Ayarları kontrol edin', 'Check the settings'),
+                l('Ayarları kontrol et', 'Check the settings'),
                 firstError ?? l('Bazı alanlar geçerli değil.', 'Some fields are invalid.'),
             );
             return false;

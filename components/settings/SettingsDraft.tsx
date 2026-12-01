@@ -79,7 +79,7 @@ export function SettingsDraftProvider({ children }: { children: React.ReactNode 
     useUnsavedChangesGuard(isDirty, {
         title: l('Kaydedilmemiş değişiklikler', 'Unsaved changes'),
         message: l(
-            'Ayarlarınız kaydedilmedi. Çıkarsanız değişiklikler kaybolacak.',
+            'Ayarların kaydedilmedi. Çıkarsan değişiklikler kaybolacak.',
             'Your settings have not been saved. They will be lost if you leave.',
         ),
         browserBackLeaves: onList,
@@ -160,7 +160,7 @@ export function SettingsDraftProvider({ children }: { children: React.ReactNode 
                 setSaved(false);
                 alert(
                     l('Ayarlar kaydedilemedi', 'Settings Not Saved'),
-                    l('Değişiklik cihaz depolamasına kaydedilemedi. Lütfen yeniden deneyin.', 'The change could not be saved to device storage. Please try again.'),
+                    l('Değişiklik cihaz depolamasına kaydedilemedi. Lütfen yeniden dene.', 'The change could not be saved to device storage. Please try again.'),
                 );
                 return;
             }

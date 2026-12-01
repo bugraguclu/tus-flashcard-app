@@ -84,7 +84,7 @@ export function DailyLimitsCard({
                 title={l('Limitler en üst desteden başlasın', 'Limits start from top')}
                 value={form.limitsStartFromTop}
                 onValueChange={(value) => set('limitsStartFromTop', value)}
-                summary={l('Açıkken bir alt desteyi tek başına çalışsanız da üst destelerin tekrar limitleri uygulanır. Tüm ayar grupları için geçerlidir.', 'When on, parent decks’ review limits also apply when you study a subdeck on its own. Applies to all presets.')}
+                summary={l('Açıkken bir alt desteyi tek başına çalışsan da üst destelerin tekrar limitleri uygulanır. Tüm ayar grupları için geçerlidir.', 'When on, parent decks’ review limits also apply when you study a subdeck on its own. Applies to all presets.')}
             />
         </OptionCard>
     );
@@ -99,7 +99,7 @@ export function NewCardsCard({ form, set, wide, help, l, cancelLabel }: OptionCa
             label={l('Öğrenme adımları', 'Learning steps')}
             value={form.learningSteps}
             onChange={(t) => set('learningSteps', t)}
-            hint={l('Boşlukla ayırın: 1m 10m · birimler: s, m, h, d · birimsiz sayı dakikadır', 'Separate with spaces: 1m 10m · units: s, m, h, d · a bare number is minutes')}
+            hint={l('Boşlukla ayır: 1m 10m · birimler: s, m, h, d · birimsiz sayı dakikadır', 'Separate with spaces: 1m 10m · units: s, m, h, d · a bare number is minutes')}
             kind="steps"
             advice="learningSteps"
         />
@@ -370,7 +370,7 @@ export function EasyDaysCard({ form, wide, help, l, onCycleDay }: Pick<OptionCar
     return (
         <OptionCard wide={wide} title={l('Kolay günler', 'Easy Days')} help={help}>
         <SettingBlock>
-            <SettingHint>{l('Değiştirmek için güne dokunun: Normal → Azaltılmış → Yok. Tekrarlar o günlerden kaydırılır.', 'Tap a day to cycle: Normal → Reduced → None. Reviews are shifted away from those days.')}</SettingHint>
+            <SettingHint>{l('Değiştirmek için güne dokun: Normal → Azaltılmış → Yok. Tekrarlar o günlerden kaydırılır.', 'Tap a day to cycle: Normal → Reduced → None. Reviews are shifted away from those days.')}</SettingHint>
             <View style={styles.easyDays}>
                 {dayLabels.map((label, index) => {
                     const factor = form.easyDays[index];

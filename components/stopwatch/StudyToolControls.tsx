@@ -30,7 +30,7 @@ export function useStudyDateRangeFields({ fromYmd, throughYmd, onChange, startLa
     const dateLabel = (ymd: string) => ymdToLocalDate(ymd).toLocaleDateString(localeTag, { day: 'numeric', month: 'short', year: 'numeric' });
     const field = (key: 'start' | 'end', label: string, ymd: string) => (
         <SelectRow label={label} value={dateLabel(ymd)} onPress={() => setEndpoint(key)}
-            accessibilityHint={l('Takvimden tarih aralığı seçin', 'Choose a date range from the calendar')} />
+            accessibilityHint={l('Takvimden tarih aralığı seç', 'Choose a date range from the calendar')} />
     );
     return {
         visible: endpoint !== null,

@@ -34,7 +34,7 @@ interface StudyStartSheetProps {
 }
 
 /**
- * "Çalışmaya Başla": the course ("Ders seçin") and the type ("Tür Seçin") the stopwatch starts
+ * "Çalışmaya Başla": the course ("Ders seç") and the type ("Tür Seç") the stopwatch starts
  * with, chosen with the same pickers as the hand-entry form, then "Başla".
  */
 export default function StudyStartSheet({ visible, initial, initialProgram, recentSubjects, passOf, onClose, onStart }: StudyStartSheetProps) {
@@ -95,7 +95,7 @@ export default function StudyStartSheet({ visible, initial, initialProgram, rece
             <SheetScrollView contentContainerStyle={styles.body} style={{ flexShrink: 1 }}>
                 <Card divided>
                     <SelectRow
-                        label={l('Ders seçin', 'Subject')}
+                        label={l('Ders seç', 'Subject')}
                         value={choice.subject}
                         onPress={() => setPicker('subject')}
                         expanded={picker === 'subject'}
@@ -103,7 +103,7 @@ export default function StudyStartSheet({ visible, initial, initialProgram, rece
                         accessibilityHint={l('Ders listesini açar', 'Opens the subject list')}
                     />
                     <SelectRow
-                        label={l('Tür seçin', 'Type')}
+                        label={l('Tür seç', 'Type')}
                         value={typeLabel}
                         onPress={() => setPicker('type')}
                         expanded={picker === 'type'}

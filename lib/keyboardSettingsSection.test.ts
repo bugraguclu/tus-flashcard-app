@@ -100,7 +100,7 @@ describe('keyboard settings on iPhone', () => {
         act(() => input().props.onKeyPress({ nativeEvent: { key: 'R' } }));
         expect(changed).not.toHaveBeenCalled();
         const message = renderer!.root.findByProps({ accessibilityRole: 'alert' });
-        expect(message.props.children).toBe('R zaten “Sesi yeniden oynat” için kullanılıyor. Başka bir tuş seçin.');
+        expect(message.props.children).toBe('R zaten “Sesi yeniden oynat” için kullanılıyor. Başka bir tuş seç.');
         act(() => button('Kartı göm kısayolunu değiştir').props.onPress());
         expect(renderer!.root.findAllByProps({ accessibilityRole: 'alert' })).toHaveLength(0);
         act(() => input().props.onKeyPress({ nativeEvent: { key: 'g' } }));

@@ -55,7 +55,7 @@ export function CustomToolbarEditorModal({
                 ? l('Araç çubuğu öğesini düzenle', 'Edit Toolbar Item')
                 : l('Araç çubuğu öğesi oluştur', 'Create Toolbar Item')}
             message={l(
-                'Seçili metnin önüne ve arkasına eklenecek HTML’yi girin. Bir öğeyi düzenlemek veya kaldırmak için öğeye basılı tutun.',
+                'Seçili metnin önüne ve arkasına eklenecek HTML’yi gir. Bir öğeyi düzenlemek veya kaldırmak için öğeye basılı tut.',
                 'Enter HTML to be inserted before and after the selected text. Long press a toolbar item to edit or remove it.',
             )}
             actions={(

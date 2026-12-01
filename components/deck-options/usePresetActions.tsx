@@ -100,7 +100,7 @@ export function usePresetActions({
         confirm(
             l('Varsayılana dön', 'Restore Defaults'),
             l(
-                `“${presetName}” ayar grubunun seçenekleri varsayılan değerlere dönecek ve Kaydet’e bastığınızda bu grubu kullanan ${usedBy} desteye uygulanacak. Ayar grubu adı, deste özel limitleri, yalnızca bugünkü limitler ve deste açıklaması korunur.`,
+                `“${presetName}” ayar grubunun seçenekleri varsayılan değerlere dönecek ve Kaydet’e bastığında bu grubu kullanan ${usedBy} desteye uygulanacak. Ayar grubu adı, deste özel limitleri, yalnızca bugünkü limitler ve deste açıklaması korunur.`,
                 `The options in “${presetName}” will return to their defaults and apply to the ${usedBy} decks using this preset when you save. The preset name, deck-specific limits, today-only limits, and deck description are kept.`,
             ),
             () => {
@@ -120,7 +120,7 @@ export function usePresetActions({
         confirm(
             l('Ayar grubunu kaldır', 'Remove Preset'),
             l(
-                `“${presetName}” kaydettiğinizde kaldırılacak; bu grubu kullanan ${usedBy} deste varsayılan ayar grubuna geçecek.`,
+                `“${presetName}” kaydettiğinde kaldırılacak; bu grubu kullanan ${usedBy} deste varsayılan ayar grubuna geçecek.`,
                 `“${presetName}” will be removed when you save; ${usedBy} decks using it will move to the default preset.`,
             ),
             () => {

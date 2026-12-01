@@ -194,11 +194,11 @@ export default function FilteredDeckOptionsModal({
                 l('Eşleşen kart yok', 'No matching cards'),
                 creating
                     ? l(
-                        'Bu filtrelerle deste oluşturulamadı. Aramayı değiştirin veya “Boş olsa bile oluştur” seçeneğini açın.',
+                        'Bu filtrelerle deste oluşturulamadı. Aramayı değiştir veya “Boş olsa bile oluştur” seçeneğini aç.',
                         'No deck could be built with these filters. Change the search or enable “Build even if empty”.',
                     )
                     : l(
-                        'Bu filtrelerle deste yeniden oluşturulamadı. Aramayı değiştirin veya “Boş olsa bile güncelle” seçeneğini açın.',
+                        'Bu filtrelerle deste yeniden oluşturulamadı. Aramayı değiştir veya “Boş olsa bile güncelle” seçeneğini aç.',
                         'The deck could not be rebuilt with these filters. Change the search or enable “Update even if empty”.',
                     ),
             );
@@ -238,7 +238,7 @@ export default function FilteredDeckOptionsModal({
             console.warn('[FilteredDeckOptionsModal] save failed:', error);
             alert(t('common.error'), userFacingErrorMessage(
                 error,
-                l('Filtre seçenekleri kaydedilemedi. Lütfen tekrar deneyin.', 'Could not save filtered deck options. Please try again.'),
+                l('Filtre seçenekleri kaydedilemedi. Lütfen tekrar dene.', 'Could not save filtered deck options. Please try again.'),
             ));
         }
     };
@@ -401,7 +401,7 @@ export default function FilteredDeckOptionsModal({
                             <TextField
                                 value={form.name}
                                 onChangeText={(value) => update('name', value)}
-                                placeholder={l('Deste adı girin', 'Enter deck name')}
+                                placeholder={l('Deste adı gir', 'Enter deck name')}
                                 accessibilityLabel={l('Deste adı', 'Deck name')}
                             />
                         </View>
@@ -414,7 +414,7 @@ export default function FilteredDeckOptionsModal({
                     <Section label={l('2. Filtre', 'Filter 2')}>
                         <SwitchRow
                             title={l('İkinci filtreyi etkinleştir', 'Enable second filter')}
-                            summary={l('Farklı arama ve sıralama ile ikinci bir grup ekleyin', 'Combine a second group with separate query and order')}
+                            summary={l('Farklı arama ve sıralama ile ikinci bir grup ekle', 'Combine a second group with separate query and order')}
                             value={form.secondEnabled}
                             onValueChange={(value) => update('secondEnabled', value)}
                         />
@@ -507,7 +507,7 @@ export default function FilteredDeckOptionsModal({
                         title={l('Hedef deste', 'Target Deck')}
                         allDecksLabel={l('Tüm desteler', 'All decks')}
                         searchPlaceholder={l('Desteleri filtrele', 'Filter decks')}
-                        emptySearchLabel={l('Aramanızla eşleşen deste yok. Kelimelerin başını yazın; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
+                        emptySearchLabel={l('Aramanla eşleşen deste yok. Kelimelerin başını yaz; örneğin “farm”.', 'No decks match your search. Type the start of a word, for example “anat”.')}
                         cancelLabel={t('common.cancel')}
                         closeAccessibilityLabel={l('Deste seçiciyi kapat', 'Close deck picker')}
                         searchAccessibilityLabel={l('Deste ara', 'Search decks')}

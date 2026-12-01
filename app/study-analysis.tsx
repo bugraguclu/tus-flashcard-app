@@ -38,7 +38,7 @@ type AnalysisView = 'repetitions' | StudyAnalysisPeriod;
 const MINUTE_MS = 60_000;
 
 /**
- * "Çalışma Analiziniz": the Kronometre's sessions by pass and type ("Tekrarlar"), and by week or
+ * "Çalışma Analizin": the Kronometre's sessions by pass and type ("Tekrarlar"), and by week or
  * month — totals, the daily average, active days, the plan's minutes, a bar for each day and the
  * share of each course and of the basic and clinical sciences, for all courses or one.
  */
@@ -229,7 +229,7 @@ export default function StudyAnalysisScreen() {
                         })}
                     </View>
                     {analysis.sessions.length === 0 ? (
-                        <Text style={styles.chartEmpty}>{l('Bu dönemde çalışma kaydınız yok.', 'No sessions in this period.')}</Text>
+                        <Text style={styles.chartEmpty}>{l('Bu dönemde çalışma kaydın yok.', 'No sessions in this period.')}</Text>
                     ) : null}
                 </Section>
 
@@ -250,7 +250,7 @@ export default function StudyAnalysisScreen() {
 
                 <SectionFootnote>
                     {l(
-                        'Günlük ortalama, dönemin bugüne kadar geçen günleri üzerinden hesaplanır. Molalar çalışma süresine dahil edilmez. Gece yarısını geçen kayıtlar başladıkları günde gösterilir. Analiz Kronometre kayıtlarını kapsar; kart tekrarlarınız İstatistikler’dedir.',
+                        'Günlük ortalama, dönemin bugüne kadar geçen günleri üzerinden hesaplanır. Molalar çalışma süresine dahil edilmez. Gece yarısını geçen kayıtlar başladıkları günde gösterilir. Analiz Kronometre kayıtlarını kapsar; kart tekrarların İstatistikler’dedir.',
                         'The daily average divides by the days of the period so far. Breaks are not study time. Sessions past midnight count on the day they started. The analysis covers Kronometre sessions; card reviews are in Statistics.',
                     )}
                 </SectionFootnote>
@@ -261,7 +261,7 @@ export default function StudyAnalysisScreen() {
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
             <ScreenHeader
-                title={l('Çalışma Analiziniz', 'Your Study Analysis')}
+                title={l('Çalışma Analizin', 'Your Study Analysis')}
                 backAccessibilityLabel={l('Geri dön', 'Go back')}
                 onBack={() => goBackOr(router)}
             />

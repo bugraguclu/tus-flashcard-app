@@ -77,20 +77,20 @@ export function createMailer(config: Pick<ServerConfig, 'smtp' | 'devOutbox'>, l
 const COPY = {
     tr: {
         verify: {
-            subject: (code: string) => `${code} · TusAnkim doğrulama kodunuz`,
-            heading: 'E-posta adresinizi doğrulayın',
-            lead: 'TusAnkim hesabınızı doğrulamak için bu kodu uygulamaya girin:',
-            ignore: 'Bu isteği siz yapmadıysanız bu e-postayı yok sayabilirsiniz; hesabınızda bir şey değişmez.',
+            subject: (code: string) => `${code} · TusAnkim doğrulama kodun`,
+            heading: 'E-posta adresini doğrula',
+            lead: 'TusAnkim hesabını doğrulamak için bu kodu uygulamaya gir:',
+            ignore: 'Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin; hesabında bir şey değişmez.',
         },
         reset: {
-            subject: (code: string) => `${code} · TusAnkim şifre yenileme kodunuz`,
-            heading: 'Şifrenizi yenileyin',
-            lead: 'TusAnkim şifrenizi yenilemek için bu kodu uygulamaya girin:',
-            ignore: 'Bu isteği siz yapmadıysanız bu e-postayı yok sayabilirsiniz; şifreniz değişmez.',
+            subject: (code: string) => `${code} · TusAnkim şifre yenileme kodun`,
+            heading: 'Şifreni yenile',
+            lead: 'TusAnkim şifreni yenilemek için bu kodu uygulamaya gir:',
+            ignore: 'Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin; şifren değişmez.',
         },
         greeting: (name: string) => (name ? `Merhaba ${name},` : 'Merhaba,'),
         validity: `Kod ${CODE_TTL_MINUTES} dakika geçerlidir ve yalnızca bir kez kullanılabilir.`,
-        footer: 'Kartlarınız ve çalışma geçmişiniz cihazınızda kalır; bu e-posta yalnızca hesabınızla ilgilidir.',
+        footer: 'Kartların ve çalışma geçmişin cihazında kalır; bu e-posta yalnızca hesabınla ilgilidir.',
     },
     en: {
         verify: {

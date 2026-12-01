@@ -136,7 +136,7 @@ export function EditorFormattingToolbar({
                     onLongPress={() => { longPressHaptic(); onCustomButtonLongPress(button); }}
                     delayLongPress={450}
                     accessibilityLabel={button.buttonText || String(index + 1)}
-                    accessibilityHint={l('Basılı tutarak düzenleyin veya kaldırın', 'Long press to edit or remove')}
+                    accessibilityHint={l('Basılı tutarak düzenle veya kaldır', 'Long press to edit or remove')}
                 >
                     <Text style={styles.customFormatButtonText} numberOfLines={1} adjustsFontSizeToFit>
                         {button.buttonText || String(index + 1)}

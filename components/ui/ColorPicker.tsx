@@ -137,7 +137,7 @@ export function ColorPicker({ value, onChange, accessibilityLabel, onDragChange 
                 accessible
                 accessibilityRole="adjustable"
                 accessibilityLabel={`${accessibilityLabel}: ${current.toUpperCase()}`}
-                accessibilityHint={l('Parlaklığı değiştirmek için yukarı veya aşağı kaydırın', 'Swipe up or down to change brightness')}
+                accessibilityHint={l('Parlaklığı değiştirmek için yukarı veya aşağı kaydır', 'Swipe up or down to change brightness')}
                 accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
                 onAccessibilityAction={(event) => brightnessStep(event.nativeEvent.actionName === 'increment' ? 0.1 : -0.1)}
             >
@@ -174,7 +174,7 @@ export function ColorPicker({ value, onChange, accessibilityLabel, onDragChange 
                 accessible
                 accessibilityRole="adjustable"
                 accessibilityLabel={`${accessibilityLabel}: ${l('ton', 'hue')} ${Math.round(hsv.h)}°`}
-                accessibilityHint={l('Tonu değiştirmek için yukarı veya aşağı kaydırın', 'Swipe up or down to change the hue')}
+                accessibilityHint={l('Tonu değiştirmek için yukarı veya aşağı kaydır', 'Swipe up or down to change the hue')}
                 accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
                 onAccessibilityAction={(event) => hueStep(event.nativeEvent.actionName === 'increment' ? 12 : -12)}
             >

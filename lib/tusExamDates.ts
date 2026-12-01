@@ -1,5 +1,5 @@
 /**
- * TUS dates the Kronometre's "Hedeflediğiniz TUS" sheet offers, from ÖSYM's published calendar
+ * TUS dates the Kronometre's "Hedeflediğin TUS" sheet offers, from ÖSYM's published calendar
  * (the same dates as the website's `website/src/data/exams.json`). Add a session here when ÖSYM
  * publishes the next year's calendar.
  */

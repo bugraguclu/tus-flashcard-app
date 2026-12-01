@@ -57,7 +57,7 @@ import {
     type StudySession,
 } from '../lib/studyCalendar';
 
-/** Days "Son Çalışmalarınız" covers, as TUSBuddy's stopwatch does: today and yesterday. */
+/** Days "Son Çalışmaların" covers, as TUSBuddy's stopwatch does: today and yesterday. */
 const RECENT_DAYS = 2;
 const EMPTY_AGGREGATE: StudyCalendarAggregate = { days: [], totalsByDay: new Map() };
 /** What "Çalışmaya Başla" offers before the stopwatch has ever run, as TUSBuddy does. */
@@ -102,16 +102,16 @@ export default function StopwatchScreen() {
     const buildAlertCopy = useCallback((state: RunningStopwatch, prefs: StopwatchPrefs) => ({
         focusTitle: l('Çalışma süresi doldu, mola zamanı', 'Study time is up, time for a break'),
         focusBody: l(
-            `${state.subject}: Çalışma bloğunuz doldu. Kısa bir mola verebilirsiniz.`,
+            `${state.subject}: Çalışma bloğun doldu. Kısa bir mola verebilirsin.`,
             `${state.subject}: your study block is complete. Time for a short break.`,
         ),
-        breakTitle: l('Mola süreniz bitti, çalışma zamanı', 'Your break is over, time to study'),
-        breakBody: l(`${state.subject} çalışmanıza dönebilirsiniz.`, `You can get back to ${state.subject}.`),
+        breakTitle: l('Mola süren bitti, çalışma zamanı', 'Your break is over, time to study'),
+        breakBody: l(`${state.subject} çalışmana dönebilirsin.`, `You can get back to ${state.subject}.`),
         breakOverTitle: (minutes: number) => l(
-            `Mola sürenizi ${minutes} dakika aştınız`,
+            `Mola süreni ${minutes} dakika aştın`,
             minutes === 1 ? 'Your break ran 1 minute over' : `Your break ran ${minutes} minutes over`,
         ),
-        breakOverBody: l(`${state.subject} çalışmanıza devam edin.`, `Get back to ${state.subject}.`),
+        breakOverBody: l(`${state.subject} çalışmana devam et.`, `Get back to ${state.subject}.`),
     }), [l]);
 
     const stopwatch = useStopwatch(buildAlertCopy);
@@ -186,7 +186,7 @@ export default function StopwatchScreen() {
 
     const reportFailure = (error: unknown) => {
         console.warn('[Stopwatch] save failed:', error);
-        alert(l('Kaydedilemedi', 'Could not save'), l('Çalışma kaydedilemedi. Lütfen yeniden deneyin.', 'The session could not be saved. Please try again.'));
+        alert(l('Kaydedilemedi', 'Could not save'), l('Çalışma kaydedilemedi. Lütfen yeniden dene.', 'The session could not be saved. Please try again.'));
     };
 
     const attempt = async (action: () => unknown): Promise<boolean> => {
@@ -217,7 +217,7 @@ export default function StopwatchScreen() {
             confirm(
                 l('Kısa çalışma', 'Short session'),
                 l(
-                    'Kronometreyle tutulan beş dakikadan kısa çalışmalar kaydedilmez. Çalışmayı silmek istiyor musunuz?',
+                    'Kronometreyle tutulan beş dakikadan kısa çalışmalar kaydedilmez. Çalışmayı silmek istiyor musun?',
                     'Stopwatch sessions shorter than five minutes are not saved. Delete this session?',
                 ),
                 () => { attempt(stopwatch.discard); },
@@ -231,7 +231,7 @@ export default function StopwatchScreen() {
             void chooseOption(
                 l('Kronometre uzun süredir açık', 'The stopwatch has been running for long'),
                 l(
-                    `${running.subject}: ${formatSessionDuration(draft.studyMs, locale)} çalışma ölçüldü. Kronometreyi kapatmayı unuttuysanız süreyi düzeltebilirsiniz.`,
+                    `${running.subject}: ${formatSessionDuration(draft.studyMs, locale)} çalışma ölçüldü. Kronometreyi kapatmayı unuttuysan süreyi düzeltebilirsin.`,
                     `${running.subject}: ${formatSessionDuration(draft.studyMs, locale)} of study was measured. If you forgot to stop the stopwatch, you can correct the time.`,
                 ),
                 [
@@ -263,7 +263,7 @@ export default function StopwatchScreen() {
         confirm(
             l('Çalışmayı sonlandır', 'Finish the session'),
             l(
-                `'${running.subject}' çalışmanız sonlandırılacak. Çalışmayı sonlandırdıktan sonra aynı çalışmayı devam ettiremezsiniz.\n\n${formatSessionDuration(draft.studyMs, locale)} çalışma ve ${formatSessionDuration(draft.breakMs, locale)} mola kaydedilecek.`,
+                `'${running.subject}' çalışman sonlandırılacak. Çalışmayı sonlandırdıktan sonra aynı çalışmayı devam ettiremezsin.\n\n${formatSessionDuration(draft.studyMs, locale)} çalışma ve ${formatSessionDuration(draft.breakMs, locale)} mola kaydedilecek.`,
                 `Your '${running.subject}' session will be finished. Once it is finished, it cannot be continued.\n\n${formatSessionDuration(draft.studyMs, locale)} of study and ${formatSessionDuration(draft.breakMs, locale)} of break will be saved.`,
             ),
             async () => {
@@ -399,8 +399,8 @@ export default function StopwatchScreen() {
         scrollRef,
         busy: snapshotLoading,
         labels: {
-            refreshing: l('Çalışmalarınız yenileniyor…', 'Refreshing your sessions…'),
-            done: l('Çalışmalarınız güncel', 'Your sessions are up to date'),
+            refreshing: l('Çalışmaların yenileniyor…', 'Refreshing your sessions…'),
+            done: l('Çalışmaların güncel', 'Your sessions are up to date'),
         },
         onRefresh: () => {
             stopwatch.reload();
@@ -460,7 +460,7 @@ export default function StopwatchScreen() {
                 />
 
                 <View style={styles.sectionHeader}>
-                    <Text style={styles.sectionTitle} accessibilityRole="header">{l('Son çalışmalarınız', 'Recent study')}</Text>
+                    <Text style={styles.sectionTitle} accessibilityRole="header">{l('Son çalışmaların', 'Recent study')}</Text>
                     <TouchableOpacity
                         style={styles.addButton}
                         onPress={() => openEditor(null)}

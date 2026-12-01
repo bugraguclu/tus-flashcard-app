@@ -103,7 +103,7 @@ export default function StopwatchProgramEditor({ program, onChange, startMs, all
             /> : null}
             {program.mode === 'free' ? (
                 <Card>
-                    <ValueRow label={l('Serbest çalışma', 'Free study')} summary={l('Süre sınırı yok. Siz sonlandırdığınızda biter.', 'No time limit. Ends when you finish it.')} />
+                    <ValueRow label={l('Serbest çalışma', 'Free study')} summary={l('Süre sınırı yok. Sen sonlandırdığında biter.', 'No time limit. Ends when you finish it.')} />
                 </Card>
             ) : <>
                 {rows}

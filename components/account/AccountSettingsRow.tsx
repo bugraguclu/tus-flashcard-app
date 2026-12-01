@@ -32,7 +32,7 @@ export default function AccountSettingsRow() {
         <Card>
             <ListRow
                 title={l('Giriş yap', 'Sign in')}
-                summary={l('İsteğe bağlı. Kartlarınız bu cihazda kalır.', 'Optional. Your cards stay on this device.')}
+                summary={l('İsteğe bağlı. Kartların bu cihazda kalır.', 'Optional. Your cards stay on this device.')}
                 onPress={() => router.push('/sign-in' as never)}
             />
         </Card>

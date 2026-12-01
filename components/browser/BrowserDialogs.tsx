@@ -60,7 +60,7 @@ export function ChangeNoteTypeModal({
             visible={showNoteTypePicker}
             onClose={close}
             title={l('Not türünü değiştir', 'Change Note Type')}
-            message={l('Alanlar ve şablonlar önce adına, sonra sırasına göre eşleştirilir. Yeni not türünde eşleşen bir şablonu olan kartlar zamanlamasını korur; diğer kartlar silinmeden önce onayınız istenir ve değişikliği sonra geri alabilirsiniz.', 'Fields and templates are matched by name, then by order. Cards with a matching template in the new note type keep their scheduling; you are asked before any other card is removed, and you can undo the change afterwards.')}
+            message={l('Alanlar ve şablonlar önce adına, sonra sırasına göre eşleştirilir. Yeni not türünde eşleşen bir şablonu olan kartlar zamanlamasını korur; diğer kartlar silinmeden önce onayın istenir ve değişikliği sonra geri alabilirsin.', 'Fields and templates are matched by name, then by order. Cards with a matching template in the new note type keep their scheduling; you are asked before any other card is removed, and you can undo the change afterwards.')}
             actions={<Button variant="plain" label={t('common.cancel')} onPress={close} />}
         >
             <ScrollView style={styles.pickerList}>
@@ -187,7 +187,7 @@ export function DueDateModal({
     const apply = () => {
         const range = parseDueRange(dueInput);
         if (!range) {
-            alert(l('Geçersiz vade', 'Invalid due date'), l('Tek bir gün veya 3-7 biçiminde bir aralık girin.', 'Enter one day or a range such as 3-7.'));
+            alert(l('Geçersiz vade', 'Invalid due date'), l('Tek bir gün veya 3-7 biçiminde bir aralık gir.', 'Enter one day or a range such as 3-7.'));
             return;
         }
         close();
@@ -328,7 +328,7 @@ export function CardPreviewModal({
                         onPress={() => setPreviewIndex(null)}
                         accessibilityRole="button"
                         accessibilityLabel={l('Önizlemeyi kapat', 'Close preview')}
-                        accessibilityHint={l('Dokunun veya aşağı sürükleyin', 'Tap or swipe down')}
+                        accessibilityHint={l('Dokun veya aşağı sürükle', 'Tap or swipe down')}
                     >
                         <View style={styles.previewGrabber} />
                     </TouchableOpacity>

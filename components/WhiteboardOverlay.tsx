@@ -295,7 +295,7 @@ export const WhiteboardProvider = forwardRef<WhiteboardHandle, WhiteboardProvide
             if (boardRef.current.strokes.length === 0) return;
             confirm(
                 l('Yazı tahtası temizlensin mi?', 'Clear the whiteboard?'),
-                l('Çizim kaldırılacak. İsterseniz işlemi geri alabilirsiniz.', 'The drawing will be removed. You can still undo it.'),
+                l('Çizim kaldırılacak. İstersen işlemi geri alabilirsin.', 'The drawing will be removed. You can still undo it.'),
                 () => dispatch({ type: 'commit', strokes: [] }),
                 { destructive: true },
             );
@@ -304,7 +304,7 @@ export const WhiteboardProvider = forwardRef<WhiteboardHandle, WhiteboardProvide
         const save = useCallback(async () => {
             const strokes = boardRef.current.strokes;
             if (strokes.length === 0) {
-                alert(l('Kaydedilecek bir şey yok', 'Nothing to save'), l('Önce yazı tahtasına bir şeyler çizin.', 'Draw something on the whiteboard first.'));
+                alert(l('Kaydedilecek bir şey yok', 'Nothing to save'), l('Önce yazı tahtasına bir şeyler çiz.', 'Draw something on the whiteboard first.'));
                 return;
             }
             if (saving) return;

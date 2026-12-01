@@ -314,7 +314,7 @@ export default function CustomStudyModal({
             if (matches === 0) {
                 alert(
                     t('anki.customStudy'),
-                    l('Verdiğiniz ölçütlere uyan kart bulunamadı.', 'No cards matched the criteria you provided.'),
+                    l('Verdiğin ölçütlere uyan kart bulunamadı.', 'No cards matched the criteria you provided.'),
                 );
                 return;
             }
@@ -324,7 +324,7 @@ export default function CustomStudyModal({
                 alert(
                     t('anki.customStudy'),
                     l(
-                        `Lütfen önce mevcut “${customStudyDeckName(locale)}” destesini yeniden adlandırın.`,
+                        `Lütfen önce mevcut “${customStudyDeckName(locale)}” destesini yeniden adlandır.`,
                         `Please rename the existing “${customStudyDeckName(locale)}” deck first.`,
                     ),
                 );
@@ -378,7 +378,7 @@ export default function CustomStudyModal({
             alert(
                 t('anki.customStudy'),
                 l(
-                    `En fazla ${CUSTOM_STUDY_MAX_TAGS} etiket seçilebilir. İstemediklerinizi değil istediklerinizi listelemek genellikle daha kolaydır; üst etiketi seçtiyseniz alt etiketlerini seçmeniz gerekmez.`,
+                    `En fazla ${CUSTOM_STUDY_MAX_TAGS} etiket seçilebilir. İstemediklerini değil istediklerini listelemek genellikle daha kolaydır; üst etiketi seçtiysen alt etiketlerini seçmen gerekmez.`,
                     `A maximum of ${CUSTOM_STUDY_MAX_TAGS} tags can be selected. Listing the tags you want instead of the ones you don’t want is usually simpler, and there is no need to select child tags if you have selected a parent tag.`,
                 ),
             );
@@ -504,7 +504,7 @@ export default function CustomStudyModal({
                         )}
                         <View style={styles.sectionSpacer} />
                         {renderTagSection(
-                            l('Hariç tutulacak etiketleri seçin:', 'Select tags to exclude:'),
+                            l('Hariç tutulacak etiketleri seç:', 'Select tags to exclude:'),
                             excludeTags,
                             setExcludeTags,
                             l('Hariç tutulan etiket', 'Excluded tag'),
@@ -565,7 +565,7 @@ export default function CustomStudyModal({
                         {buildsSession && (
                             <Text style={styles.note}>
                                 {l(
-                                    'Yeni bir işlem, mevcut “Özel Çalışma Oturumu” destesini yeniden oluşturur. Mevcut oturumu korumak istiyorsanız önce adını değiştirin.',
+                                    'Yeni bir işlem, mevcut “Özel Çalışma Oturumu” destesini yeniden oluşturur. Mevcut oturumu korumak istiyorsan önce adını değiştir.',
                                     'A new action rebuilds the existing Custom Study Session deck. Rename the current session first if you want to keep it.',
                                 )}
                             </Text>

@@ -54,7 +54,7 @@ export function catalogNotesOfType(noteTypeId: number): number {
 
 function assertNoCatalogNotes(noteTypeId: number): void {
     if (catalogNotesOfType(noteTypeId) > 0) {
-        throw new PaidCatalogProtectionError('Katalog kartları tek tek silinemez. Kataloğu Ayarlar ekranından kaldırabilirsiniz.');
+        throw new PaidCatalogProtectionError('Katalog kartları tek tek silinemez. Kataloğu Ayarlar ekranından kaldırabilirsin.');
     }
 }
 

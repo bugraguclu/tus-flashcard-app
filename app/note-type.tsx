@@ -163,7 +163,7 @@ export default function NoteTypeScreen() {
     const announceCardGenerationFailure = () => alert(
         l('Kartlar oluşturulamadı', 'Could Not Create Cards'),
         l(
-            'Değişiklik kaydedildi, ancak notların eksik kartları oluşturulamadı. Yeniden denemek için not türünü kaydedin.',
+            'Değişiklik kaydedildi, ancak notların eksik kartları oluşturulamadı. Yeniden denemek için not türünü kaydet.',
             'The change was saved, but the cards its notes are missing could not be created. Save the note type to try again.',
         ),
     );
@@ -239,7 +239,7 @@ export default function NoteTypeScreen() {
             alert(
                 t('common.completed'),
                 l(
-                    `Not türü ${outcome.notes} not ve ${outcome.cards} kartla birlikte silindi. Geri almak için Yedekler’den ${displayBackupName(outcome.backupFileName)} yedeğini geri yükleyin.`,
+                    `Not türü ${outcome.notes} not ve ${outcome.cards} kartla birlikte silindi. Geri almak için Yedekler’den ${displayBackupName(outcome.backupFileName)} yedeğini geri yükle.`,
                     `The note type was deleted with ${outcome.notes} ${outcome.notes === 1 ? 'note' : 'notes'} and ${outcome.cards} ${outcome.cards === 1 ? 'card' : 'cards'}. To undo, restore ${displayBackupName(outcome.backupFileName)} from Backups.`,
                 ),
                 () => goBackOr(router, '/note-types'),
@@ -253,7 +253,7 @@ export default function NoteTypeScreen() {
                 alert(t('backup.notRestorableTitle'), t('backup.notRestorableMessage'));
             } else if (e instanceof NoteTypeDeletionError && e.stage === 'backup') {
                 alert(t('common.error'), l(
-                    'Güvenlik yedeği alınamadığı için hiçbir şey silinmedi. Yedekler ekranını kontrol edip tekrar deneyin.',
+                    'Güvenlik yedeği alınamadığı için hiçbir şey silinmedi. Yedekler ekranını kontrol edip tekrar dene.',
                     'Nothing was deleted because the safety backup could not be created. Check Backups and try again.',
                 ));
             } else {
@@ -311,7 +311,7 @@ export default function NoteTypeScreen() {
         // The name is kept as typed, spaces included, and trimmed only here.
         const name = nt.name.trim();
         if (!name) {
-            alert(l('Ad gerekli', 'Name Required'), l('Not türüne bir ad verin.', 'Give the note type a name.'));
+            alert(l('Ad gerekli', 'Name Required'), l('Not türüne bir ad ver.', 'Give the note type a name.'));
             return;
         }
         const next = renameNoteType(nt, name);

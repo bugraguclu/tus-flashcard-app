@@ -86,7 +86,7 @@ export default function EmptyCardsScreen() {
             : '',
         stayed.length > 0 ? l(`${stayed.length} kart, notu kartsız kalmasın diye bırakıldı.`, `${stayed.length} were kept so their notes keep a card.`) : '',
         backupFileName
-            ? l(`Geri almak için Yedekler’den ${displayBackupName(backupFileName)} yedeğini geri yükleyin.`, `To undo, restore ${displayBackupName(backupFileName)} from Backups.`)
+            ? l(`Geri almak için Yedekler’den ${displayBackupName(backupFileName)} yedeğini geri yükle.`, `To undo, restore ${displayBackupName(backupFileName)} from Backups.`)
             : '',
     ].filter(Boolean).join(' ');
 
@@ -105,7 +105,7 @@ export default function EmptyCardsScreen() {
                 alert(t('backup.notRestorableTitle'), t('backup.notRestorableMessage'));
             } else if (e instanceof EmptyCardsWorkflowError && e.stage === 'backup') {
                 alert(t('common.error'), l(
-                    'Güvenlik yedeği alınamadığı için hiçbir kart silinmedi. Yedekler ekranını kontrol edip tekrar deneyin.',
+                    'Güvenlik yedeği alınamadığı için hiçbir kart silinmedi. Yedekler ekranını kontrol edip tekrar dene.',
                     'No card was deleted because the safety backup could not be created. Check Backups and try again.',
                 ));
             } else if (e instanceof EmptyCardsWorkflowError && e.backupFileName) {

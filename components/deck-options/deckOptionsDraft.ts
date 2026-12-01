@@ -121,9 +121,9 @@ export function cycleEasyDayFactor(easyDays: number[], index: number): number[] 
 function issueMessage(issue: NumericDraftIssue | null, min: number, max: number, l: Localize): string | undefined {
     if (!issue) return undefined;
     if (issue === 'required') return l('Bu alan zorunludur.', 'This field is required.');
-    if (issue === 'integer') return l('Yalnızca tam sayı yazın.', 'Enter a whole number.');
-    if (issue === 'number') return l('Geçerli bir sayı yazın.', 'Enter a valid number.');
-    return l(`${min} ile ${max} arasında bir değer yazın.`, `Enter a value between ${min} and ${max}.`);
+    if (issue === 'integer') return l('Yalnızca tam sayı yaz.', 'Enter a whole number.');
+    if (issue === 'number') return l('Geçerli bir sayı yaz.', 'Enter a valid number.');
+    return l(`${min} ile ${max} arasında bir değer yaz.`, `Enter a value between ${min} and ${max}.`);
 }
 
 /** What the validation reads beside the draft. */
@@ -254,7 +254,7 @@ export function validateDeckOptionsDraft(
     if (shows('ignoreRevlogsBefore')
         && draft.ignoreRevlogsBefore.trim() !== ''
         && !/^\d{4}-\d{2}-\d{2}$/.test(draft.ignoreRevlogsBefore.trim())) {
-        errors.ignoreRevlogsBefore = l('Tarihi YYYY-AA-GG olarak yazın.', 'Enter the date as YYYY-MM-DD.');
+        errors.ignoreRevlogsBefore = l('Tarihi YYYY-AA-GG olarak yaz.', 'Enter the date as YYYY-MM-DD.');
     }
 
     // Anki accepts an empty list here: new cards then graduate straight away, or under FSRS
@@ -262,14 +262,14 @@ export function validateDeckOptionsDraft(
     const learningSteps = parseAnkiStepText(draft.learningSteps, true);
     if (learningSteps === null) {
         errors.learningSteps = l(
-            'Adımları boşlukla ayırın: 30s, 10m, 2h veya 1d.',
+            'Adımları boşlukla ayır: 30s, 10m, 2h veya 1d.',
             'Separate steps with spaces: 30s, 10m, 2h, or 1d.',
         );
     }
     const relearningSteps = parseAnkiStepText(draft.relearningSteps, true);
     if (relearningSteps === null) {
         errors.relearningSteps = l(
-            'Adımları boşlukla ayırın: 30s, 10m, 2h veya 1d.',
+            'Adımları boşlukla ayır: 30s, 10m, 2h veya 1d.',
             'Separate steps with spaces: 30s, 10m, 2h, or 1d.',
         );
     }
