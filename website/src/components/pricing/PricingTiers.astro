@@ -23,6 +23,7 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
 };
 ---
 <div class="pricing">
+  <div class="tier-row">
   <ul role="list" class="tiers grid lg:grid-cols-3 gap-6 items-stretch" data-tiers>
     {offer.tiers.map((tier, index) => (
       <li class="tier rounded-2xl flex flex-col" style={`--n:${index}`} data-tier={tier.id} data-selected={tier.highlight ? '' : undefined}>
@@ -62,6 +63,13 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
       </li>
     ))}
   </ul>
+    <button type="button" class="tier-arrow" data-side="prev" data-tier-prev aria-label="Önceki plan">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+    </button>
+    <button type="button" class="tier-arrow" data-side="next" data-tier-next aria-label="Sonraki plan">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+    </button>
+  </div>
   <div class="tier-dots" aria-hidden="true">{offer.tiers.map(() => <i></i>)}</div>
 
   {showFaq && (
@@ -172,6 +180,37 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
   @media (max-width: 1023.98px) {
     .tier-dots { display: flex; justify-content: center; }
   }
+
+  /* With a mouse (no finger to swipe with) round arrows over the row's two edges step it one
+     card at a time, as on the home slider; an arrow fades out at its end of the row. */
+  .tier-row { position: relative; }
+  .tier-arrow { display: none; }
+  @media (max-width: 1023.98px) and (hover: hover) and (pointer: fine) {
+    .tier-arrow {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      z-index: 2;
+      inset-block-start: 50%;
+      translate: 0 -50%;
+      inline-size: 3rem;
+      block-size: 3rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(36, 41, 44, 0.42);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 6px 18px -6px rgba(36, 41, 44, 0.45);
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+    .tier-arrow:hover { background: rgba(14, 116, 105, 0.85); }
+    .tier-arrow:focus-visible { outline: 3px solid #0e7469; outline-offset: 2px; }
+    .tier-arrow:disabled { opacity: 0; pointer-events: none; }
+    .tier-arrow[data-side='prev'] { inset-inline-start: 0.25rem; }
+    .tier-arrow[data-side='next'] { inset-inline-end: 0.25rem; }
+  }
   .tier-dots i {
     inline-size: 1.25rem;
     block-size: 0.25rem;
@@ -253,15 +292,44 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
     // In the swiped row (narrow windows) the card that comes to rest in view is the chosen one,
     // and the bars under the row follow it. At the far end the last card wins.
     const bars = [...document.querySelectorAll('.tier-dots i')];
-    const mark = () => {
-      const max = list.scrollWidth - list.clientWidth;
-      if (max < 2) return;
-      const now = list.scrollLeft >= max - 2 ? tiers.length - 1 : Math.round(list.scrollLeft / (tiers[1].offsetLeft - tiers[0].offsetLeft));
+    const prev = document.querySelector<HTMLButtonElement>('[data-tier-prev]');
+    const next = document.querySelector<HTMLButtonElement>('[data-tier-next]');
+    let current = 0;
+    const show = (now: number) => {
+      current = now;
       bars.forEach((bar, i) => bar.toggleAttribute('data-on', i === now));
+      if (prev) prev.disabled = now === 0;
+      if (next) next.disabled = now === tiers.length - 1;
       select(tiers[now]);
     };
+    // While an arrow's scroll is under way its card stays chosen, even when the row is only a
+    // little wider than the window and the scroll stops short of that card's edge.
+    let stepping = false;
+    let settle = 0;
+    const mark = () => {
+      if (stepping) return;
+      const max = list.scrollWidth - list.clientWidth;
+      if (max < 2) return;
+      show(list.scrollLeft >= max - 2 ? tiers.length - 1 : Math.round(list.scrollLeft / (tiers[1].offsetLeft - tiers[0].offsetLeft)));
+    };
+
+    // Arrows, for a mouse (no finger to swipe with): one card per press, greyed out at either end.
+    const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const go = (now: number) => {
+      if (now < 0 || now >= tiers.length) return;
+      const max = list.scrollWidth - list.clientWidth;
+      stepping = true;
+      clearTimeout(settle);
+      settle = window.setTimeout(() => { stepping = false; }, 700);
+      list.scrollTo({ left: Math.min(tiers[now].offsetLeft - tiers[0].offsetLeft, max), behavior: smooth });
+      show(now);
+    };
+    prev?.addEventListener('click', () => go(current - 1));
+    next?.addEventListener('click', () => go(current + 1));
+
     let raf = 0;
     list.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
+    if (prev) prev.disabled = true;
     mark();
   }
 </script>
