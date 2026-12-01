@@ -305,10 +305,10 @@ function setupDemoSimulator(root: HTMLElement, payload: Payload): void {
           if (part.type === 'cloze' && part.index === card.activeCloze) {
             const span = document.createElement('span');
             if (revealed) {
-              span.className = 'inline bg-[#e6f4ec] text-[#156d3e] font-bold px-[0.25em] rounded-[0.35em] [box-decoration-break:clone]';
+              span.className = 'demo-cloze-revealed bg-[#e6f4ec] text-[#156d3e]';
               span.textContent = part.answer;
             } else {
-              span.className = 'inline bg-[rgba(29,95,166,0.12)] text-[#1d5fa6] font-bold px-[0.25em] rounded-[0.35em] [box-decoration-break:clone]';
+              span.className = 'demo-cloze bg-[rgba(29,95,166,0.12)] text-[#1d5fa6]';
               span.textContent = part.hint ? `[${part.hint}]` : '[…]';
             }
             cardBodyEl.appendChild(span);
@@ -592,7 +592,7 @@ function setupDemoSimulator(root: HTMLElement, payload: Payload): void {
         for (const node of nodes) {
           const meta = deckMetaMap.get(node.id)!;
           const counts = getCountsForLeafSet(new Set(meta.leafIds));
-          choices.push({ id: node.id, title: node.title, parentId: node.parentId, depth, counts: `${counts.new} yeni · ${counts.learning} öğrenme · ${counts.review} tekrar` });
+          choices.push({ id: node.id, title: node.title, parentId: node.parentId, depth, counts: `${counts.new} yeni · ${counts.learning} öğrenme · ${counts.review} tekrar`, cardCount: counts.new + counts.learning + counts.review });
           visit(node.children, depth + 1);
         }
       }

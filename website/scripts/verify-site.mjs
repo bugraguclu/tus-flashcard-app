@@ -238,7 +238,6 @@ check(indexHtml.includes('1.195') && indexHtml.includes('1.108') && indexHtml.in
 check(indexHtml.includes('Yapay zekâ desteğiyle son 6 TUS sınavı baz alınarak hesaplanmıştır.'), 'index.html: topic coverage must say how it was calculated');
 check(indexHtml.includes('data-live-demo') && indexHtml.includes('data-demo-scope') && !indexHtml.includes('data-demo-payload'), 'index.html: missing the interactive deck/card demo, or its card JSON was embedded in the page');
 check(indexHtml.includes('href="/calisma-plani/"') && indexHtml.includes('href="/tus-calisma-rehberi/"') && indexHtml.includes('href="/puan-hesapla/"'), 'index.html: missing links to the study planner, TUS study guide and score calculator');
-check(indexHtml.includes('data-demo-notice') && indexHtml.includes('Bu demodaki ilerlemen kaydedilmez'), 'index.html: missing the one-time demo progress notice');
 check(!indexHtml.includes('data-cd-announce'), 'index.html: removed countdown returned');
 
 const guideHtml = fs.readFileSync(path.join(DIST, 'tus-calisma-rehberi/index.html'), 'utf8');

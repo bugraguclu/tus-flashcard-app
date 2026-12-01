@@ -42,7 +42,7 @@ export const PAGES: PageEntry[] = [
       'website/src/components/home/HomeHero.astro', 'website/src/components/home/HomeWhy.astro',
       'website/src/components/home/HomeEvidence.astro', 'website/src/components/home/HomePlan.astro',
       'website/src/data/exams.json', 'website/src/lib/examCountdown.ts',
-      'website/src/components/home/HomeClose.astro', 'website/src/components/home/HomeDemoNotice.astro',
+      'website/src/components/home/HomeClose.astro',
       'website/src/components/pricing/PricingTiers.astro', 'website/src/data/offer.json', 'website/src/lib/schema.ts',
       'website/src/styles/home.css', 'website/src/data/faqs.json',
       'website/src/lib/studyPlanner.ts', 'website/src/lib/studyPlannerTypes.ts',

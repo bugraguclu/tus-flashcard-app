@@ -19,9 +19,9 @@ import DemoIcons from './DemoIcons.astro';
       data-demo-scope
       aria-label="Deste seç"
       aria-haspopup="dialog"
-      class="demo-scope-btn flex-1 min-w-0 min-h-[44px] flex flex-col items-start justify-center gap-0.5 px-1.5 rounded-lg hover:bg-black/[0.04] transition-colors cursor-pointer text-left"
+      class="demo-scope-btn flex-1 min-w-0 min-h-[44px] flex flex-col items-start justify-center gap-0 px-1.5 rounded-lg hover:bg-black/[0.04] transition-colors cursor-pointer text-left"
     >
-      <span data-demo-deck-title class="text-[12px] font-semibold text-inkMuted truncate max-w-full">
+      <span data-demo-deck-title class="text-[14px] font-semibold text-ink truncate max-w-full">
         TUS Deneme
       </span>
       <span class="flex items-center gap-[7px] text-[14px] font-semibold tabular-nums">
@@ -67,7 +67,7 @@ import DemoIcons from './DemoIcons.astro';
       >
         <div
           data-demo-card-body
-          class="text-[17px] sm:text-[19px] leading-[1.6] text-ink whitespace-pre-line break-words"
+          class="text-ink whitespace-pre-line break-words"
         ></div>
 
         <div data-demo-card-back hidden>
@@ -140,7 +140,7 @@ import DemoIcons from './DemoIcons.astro';
       </div>
 
       <div data-demo-grades hidden>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
+        <div class="demo-grade-grid grid grid-cols-4 gap-2 sm:gap-2.5">
           <button
             type="button"
             data-demo-grade="again"

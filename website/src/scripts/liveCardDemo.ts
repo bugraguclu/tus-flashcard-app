@@ -24,7 +24,8 @@ export function initLiveCardDemos() {
     let current = 0;
     let revealed = false;
     let page: 'decks' | 'study' = 'decks';
-    const expanded = new Set(['tus-cards']);
+    // Like the app's first open: the first branch shows its courses, so the screen is not three rows.
+    const expanded = new Set(['tus-cards', 'temel']);
     const reviewed = new Set<string>();
     const learning = new Set<string>();
     const customDecks: DemoDeckChoice[] = [];

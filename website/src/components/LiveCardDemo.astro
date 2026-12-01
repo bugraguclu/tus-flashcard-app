@@ -29,7 +29,6 @@ const first = demoCards[0];
   <div class="demo-card-scroll" data-demo-scroll>
   <div class="demo-context"><span data-demo-course>{first.ders}</span><DemoIcons name="chevron-right" size={15} /><span>Örnek kart</span></div>
   <div class="demo-paper">
-    <p class="demo-instruction">Boşluğu tahmin et, cevabı aç.</p>
     <div data-demo-body class="demo-question" tabindex="0" aria-label="Örnek çalışma kartı" aria-keyshortcuts="Space Enter ArrowLeft ArrowRight">
       {first.parts.map((part) => part.type === 'cloze' && part.index === (first.activeCloze ?? 1)
         ? <span class="demo-cloze">[…]</span>
@@ -40,6 +39,7 @@ const first = demoCards[0];
   </div>
     <div class="demo-answer">
       <div data-demo-reveal-wrap>
+        <p class="demo-instruction">Boşluğu tahmin et, cevabı aç.</p>
         <button type="button" data-demo-reveal disabled class="button-primary">Cevabı göster</button>
       </div>
       <div data-demo-grades hidden>
