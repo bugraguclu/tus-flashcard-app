@@ -94,6 +94,27 @@ export function buildStarterDemoNoteFields(card: StarterDemoCardInput): [string,
     return [finalText, extra];
 }
 
+/** The decks the seed writes, courses before their two parents, with the names it gives them. */
+export function starterDemoSeedDecks(): Array<{ id: number; name: string }> {
+    return [
+        ...STARTER_COURSES.map((course, index) => ({
+            id: STARTER_DECK_ID_BASE + 100 + index + 1,
+            name: `${course.group}::${course.name}`,
+        })),
+        { id: STARTER_DECK_ID_BASE + 1, name: STARTER_DEMO_BASIC_DECK },
+        { id: STARTER_DECK_ID_BASE + 2, name: STARTER_DEMO_CLINICAL_DECK },
+    ];
+}
+
+/** The notes the seed writes: ids and the fields each one starts with. */
+export function starterDemoSeedNotes(): Array<{ noteId: number; cardId: number; fields: [string, string] }> {
+    return STARTER_CARDS.map((card, index) => ({
+        noteId: STARTER_NOTE_ID_BASE + index + 1,
+        cardId: STARTER_CARD_ID_BASE + index + 1,
+        fields: buildStarterDemoNoteFields(card),
+    }));
+}
+
 export interface StarterDemoSeedResult {
     seeded: boolean;
     decksCreated: number;

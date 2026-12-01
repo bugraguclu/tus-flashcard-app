@@ -15,9 +15,32 @@ const cards: CardSearchContext[] = fixture.cards.map((card) => ({
     filteredDeckNames: card.filteredDeckNames ?? [],
 }));
 
-it.each(Object.entries(fixture.matches))('returns the same cards as Anki for %j', (query, expected) => {
+// Text searches fold the case of every letter here and read I, İ, ı and i as one (foldSearchCase);
+// Anki folds ASCII only. These recorded queries are the ones that difference reaches: each finds
+// what Anki finds plus the cards that differ only by the case of a non-ASCII letter.
+const WIDER_THAN_ANKI: Record<string, number[]> = {
+    'BÖBREK': [2, 3, 4],
+    'Çınar': [7, 8],
+    'çınar': [7, 8],
+    'IŞIK': [7, 8],
+    'ışık': [7, 8],
+    'CAFÉ': [9, 16],
+};
+
+const found = (query: string) => {
     const matches = compileCardMatcher(query, fixture.meta);
-    expect(cards.filter((card) => matches?.(card) ?? true).map((card) => card.cardId)).toEqual(expected);
+    return cards.filter((card) => matches?.(card) ?? true).map((card) => card.cardId);
+};
+
+it.each(Object.entries(fixture.matches).filter(([query]) => !(query in WIDER_THAN_ANKI)))(
+    'returns the same cards as Anki for %j',
+    (query, expected) => { expect(found(query)).toEqual(expected); },
+);
+
+it.each(Object.entries(WIDER_THAN_ANKI))('finds Anki\'s cards and their other-case twins for %j', (query, expected) => {
+    const anki = (fixture.matches as Record<string, number[]>)[query];
+    expect(found(query)).toEqual(expected);
+    expect(expected).toEqual(expect.arrayContaining(anki));
 });
 
 it.each(fixture.invalid)('rejects %j like Anki', (query) => {

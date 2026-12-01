@@ -27,6 +27,7 @@ import {
 import { getSearchIndexCards } from '../lib/noteManager';
 import { migrateLegacyCardStatesToAnki, migrateLegacyCustomCardsToAnki } from '../lib/legacyMigration';
 import { removeLegacyBkaInstall } from '../lib/bkaCatalog';
+import { enableFsrsForFreshCollection } from '../lib/freshCollectionDefaults';
 import { seedStarterDemoDecksIfFresh } from '../lib/starterDemoDecks';
 import { invalidateSubjectsCache } from '../lib/subjects';
 import {
@@ -124,6 +125,8 @@ async function runStartupCore(): Promise<void> {
     const starterSeed = seedStarterDemoDecksIfFresh();
     if (starterSeed.seeded) {
         console.log(`[App] Starter demo decks seeded: ${starterSeed.decksCreated} decks, ${starterSeed.cardsCreated} cards.`);
+        // Only a collection created by this start: an existing one keeps the scheduler it has.
+        if (enableFsrsForFreshCollection()) console.log('[App] FSRS enabled for the new collection.');
     }
 
     if (Platform.OS !== 'web') {

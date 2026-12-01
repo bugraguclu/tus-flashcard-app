@@ -309,7 +309,7 @@ Bkz. [Filtrelenmiş deste ve özel çalışma](11-filtered-decks.md).
 ## Arama: temel kullanım
 
 - Düz kelimeler notun **alanlarındaki metinde** aranır (soru, cevap ve diğer alanlar). Kelimenin
-  parçası da eşleşir: `kalp`, "kalpte"yi de bulur. Düz aramada ASCII harfler büyük/küçük harften bağımsız eşleşir.
+  parçası da eşleşir: `kalp`, "kalpte"yi de bulur. Düz arama büyük/küçük harfe bakmaz; Türkçe harflerde de: `ŞOK`, "şok"u bulur.
 - Etiketler, deste adları ve konu düz kelimeyle aranmaz; bunlar için `tag:` ve `deck:` kullanın.
 - Birden fazla kelime yazarsanız kartta hepsi bulunmalıdır. Kelimeleri yan yana aramak için tırnak
   kullanın: `"beta bloker"`.
@@ -386,7 +386,7 @@ alan adı sayılır ve uyarı vermeden sonuçsuz kalır.
 ## Türkçe harfler
 <!-- Uygulamada: Kartlarım boş sonuç ipucu help.browser.noResultsTip (yeni, app/browser.tsx:1050-1053) → bu bölüm -->
 
-- Düz aramada Türkçe karakterleri büyük/küçük harfiyle yazın. Örneğin `BÖBREK` ile `böbrek` farklıdır. `nc:bobrek` her ikisini de bulur.
+- Düz arama büyük/küçük harfe bakmaz: `BÖBREK` ile `böbrek` aynı kartları bulur; I, İ, ı ve i tek harf sayılır (`SIK`, "sık"ı bulur). Aksanları yok saymak için `nc:` kullanın: `nc:bobrek`, "böbrek"i de bulur.
 - **ç, ğ, ö, ş, ü** karttaki gibi yazılmalıdır: `cografya`, "Coğrafya"yı bulmaz. Harf farkını yok
   saymak için kelimenin başına `nc:` ekleyin: `nc:cografya`. Alan aramasında: `front:nc:*cografya*`.
 - Deste seçicideki **Desteleri filtrele** kutusu farklı çalışır: bu harfleri kendiliğinden yok sayar

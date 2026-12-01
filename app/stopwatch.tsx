@@ -217,8 +217,8 @@ export default function StopwatchScreen() {
             confirm(
                 l('Kısa çalışma', 'Short session'),
                 l(
-                    'Beş dakikadan kısa çalışmalar kayıt edilmemektedir. Çalışmayı silmek istiyor musunuz?',
-                    'Sessions shorter than five minutes are not saved. Delete this session?',
+                    'Kronometreyle tutulan beş dakikadan kısa çalışmalar kaydedilmez. Çalışmayı silmek istiyor musunuz?',
+                    'Stopwatch sessions shorter than five minutes are not saved. Delete this session?',
                 ),
                 () => { attempt(stopwatch.discard); },
                 { destructive: true, confirmLabel: l('Sil', 'Delete') },

@@ -7,8 +7,14 @@
 
 import { ankiRegex } from './ankiRegex';
 
-function foldAsciiCase(value: string): string {
-    return value.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
+/**
+ * Case folding for text searches. Anki's SQL LIKE folds only ASCII letters, which leaves a Turkish
+ * learner's "Şok" or "TİROİD" blind to "şok" and "tiroid"; a phone keyboard capitalises the first
+ * letter on its own. This folds every letter, and reads I, İ, ı and i as one letter, because an
+ * upper-case I cannot say whether it stands for "ı" (SIK → sık) or "i" (INSULIN → insulin).
+ */
+export function foldSearchCase(value: string): string {
+    return value.replace(/[Iİı]/g, 'i').toLowerCase();
 }
 
 // One-character and ligature equivalences observed in Anki's nc search beyond Unicode NFKD.
@@ -77,18 +83,18 @@ export interface GlobOptions {
     anchored: boolean;
     /** Compare without combining marks, for `nc:`. */
     noCombining?: boolean;
-    /** Anki's SQL LIKE folds only ASCII, unlike regex-backed name searches. */
-    asciiCase?: boolean;
+    /** Field text: fold case with `foldSearchCase` rather than the regex's own case matching. */
+    textCase?: boolean;
 }
 
 /** A folded `*`/`_` matcher over one value. The pattern keeps its escapes (see globRegexSource). */
 export function globMatcher(pattern: string, options: GlobOptions): (value: string) => boolean {
     const normalize = (text: string) => {
         const normalized = options.noCombining ? withoutCombining(text) : text.normalize('NFC');
-        return options.asciiCase ? foldAsciiCase(normalized) : normalized;
+        return options.textCase ? foldSearchCase(normalized) : normalized;
     };
     const source = globRegexSource(normalize(pattern));
-    const regex = new RegExp(options.anchored ? `^(?:${source})$` : source, options.asciiCase ? 'su' : 'isu');
+    const regex = new RegExp(options.anchored ? `^(?:${source})$` : source, options.textCase ? 'su' : 'isu');
     return (value) => regex.test(normalize(value));
 }
 

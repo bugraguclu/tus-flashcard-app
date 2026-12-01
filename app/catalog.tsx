@@ -223,9 +223,10 @@ export default function CatalogScreen() {
                     {/* Part of the hero artwork: its own colours on the dark green, sized to its text. */}
                     <View style={styles.heroBadge}>
                         <Text style={styles.heroBadgeText}>
-                            {/* Nothing is bought while the pack is free, so neither badge may say so. */}
+                            {/* Nothing is bought while the pack is free, so neither badge may say so; the header
+                                already says whether the pack is open. */}
                             {purchaseSimulationEnabled
-                                ? (owned ? l('Açık', 'Unlocked') : l('Hazır kart paketi', 'Ready-made card pack'))
+                                ? l('Hazır kart paketi', 'Ready-made card pack')
                                 : (owned ? l('Satın alındı', 'Purchased') : l('Premium kart paketi', 'Premium card pack'))}
                         </Text>
                     </View>

@@ -131,11 +131,18 @@ export function liveStudyMsToday(startedAtMs: number, studyMs: number, nowMs: nu
  * root holds the courses, it is not one of them: with it as the subject, a morning of Pediatri and
  * an afternoon of Anatomi were one session called "TUS Kartları", and a planned Pediatri block
  * never saw the cards studied for it. Below `containerRoot` the course is the subject.
+ *
+ * TUS's two tests are groups of courses too (`TUS Kartları::Temel Bilimler::Anatomi`, and the
+ * starter decks' `Temel Bilimler::Anatomi`): the deck under one of them is the course. Without
+ * this an hour of Anatomi was logged as "Temel Bilimler" and merged with Biyokimya's.
  */
+const COURSE_GROUPS = new Set(['Temel Bilimler', 'Klinik Bilimler']);
+
 export function subjectOfDeck(deckName: string, containerRoot?: string | null): string {
     const parts = (deckName ?? '').split('::').map((part) => part.trim());
-    const course = containerRoot && parts[0] === containerRoot.trim() ? parts[1] : undefined;
-    const head = course || parts[0];
+    let at = containerRoot && parts[0] === containerRoot.trim() && parts[1] ? 1 : 0;
+    if (COURSE_GROUPS.has(parts[at] ?? '') && parts[at + 1]) at += 1;
+    const head = parts[at];
     return head && head.length > 0 ? head : (deckName ?? '');
 }
 

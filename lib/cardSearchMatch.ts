@@ -163,7 +163,7 @@ function plainTextViews(card: CardSearchContext): string[] {
 
 function textPredicate(rawValue: string, view: 'plain' | 'nc' | 'sc' = 'plain'): TermTest {
     const value = stripSearchQuotes(rawValue);
-    const matches = globMatcher(value, { anchored: false, noCombining: view === 'nc', asciiCase: true });
+    const matches = globMatcher(value, { anchored: false, noCombining: view === 'nc', textCase: true });
     if (view === 'sc') {
         return (card) => {
             const fields = rawFields(card).map(withoutClozeMarkup);
@@ -404,9 +404,9 @@ function fieldPredicate(term: string, name: string, rawValue: string, needs: Car
         try { regex = ankiRegex(unescapeRegexValue(value.slice(3))); } catch { return invalidTerm(term); }
         test = (field) => regex.test(field);
     } else if (lower.startsWith('nc:')) {
-        test = globMatcher(value.slice(3), { anchored: true, noCombining: true, asciiCase: true });
+        test = globMatcher(value.slice(3), { anchored: true, noCombining: true, textCase: true });
     } else {
-        test = globMatcher(value, { anchored: true, asciiCase: name !== '*' && name !== '_*' && name !== '*_' });
+        test = globMatcher(value, { anchored: true, textCase: name !== '*' && name !== '_*' && name !== '*_' });
     }
     return (card) => {
         if (!card.fields) return undefined;

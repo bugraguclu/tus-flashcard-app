@@ -52,6 +52,9 @@ const DB_SETTINGS_KEYS = {
     LEGACY_SESSION_STATS_MIGRATED: 'tus_legacy_session_stats_migrated_v1',
 };
 
+/** Where the app-wide settings are stored; absent until something saves them. */
+export const APP_SETTINGS_META_KEY = DB_SETTINGS_KEYS.APP_SETTINGS_META;
+
 let legacySessionStatsMigrationPromise: Promise<void> | null = null;
 let settingsWriteGeneration = 0;
 
@@ -177,8 +180,9 @@ export const DEFAULT_SETTINGS: AppSettings = {
     // out within this window is shown early rather than making the learner wait it out.
     learnAheadMinutes: 20,
     algorithm: 'ANKI_V3' as AlgorithmType,
-    // FSRS is off until the learner turns it on, exactly as in Anki. The preset supplies the
-    // parameters and retention targets once it is enabled.
+    // The stored switch decides; without one FSRS is off, exactly as in Anki. A collection created
+    // today gets the switch written on at its first start (lib/freshCollectionDefaults.ts). The
+    // preset supplies the parameters and retention targets once it is enabled.
     fsrsEnabled: false,
     fsrsShortTermWithSteps: false,
     fsrsParameters: [...DEFAULT_FSRS_PARAMETERS],

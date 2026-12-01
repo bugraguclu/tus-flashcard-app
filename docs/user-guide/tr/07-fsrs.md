@@ -43,6 +43,9 @@ süreli zamanlamayı destekliyorsa FSRS gün içi aralık da seçebilir; her bo�
 <a id="turn-on-fsrs"></a>
 ## FSRS'i açmak ve kapatmak
 
+Yeni oluşturulan bir koleksiyonda FSRS açık gelir. Daha önce oluşturulmuş, içe aktarılmış ya da
+yedekten geri yüklenmiş bir koleksiyon kendi ayarını korur; orada FSRS'i siz açarsınız:
+
 1. Normal bir destenin **Deste seçenekleri** ekranını açın; filtrelenmiş destenin kendi ayarları farklıdır.
 2. **FSRS** kartında **FSRS zamanlayıcısını kullan** anahtarını açın.
 3. **Kaydet**'e dokunun.

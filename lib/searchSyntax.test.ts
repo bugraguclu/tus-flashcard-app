@@ -59,11 +59,32 @@ describe('case folding', () => {
         expect(matches('front:nc:cografya', card({ fields: { Front: 'Coğrafya' } }))).toBe(true);
     });
 
-    it('folds ASCII case in plain text and folds Turkish letters with nc:', () => {
+    it('folds case in plain text for every letter, Turkish ones included', () => {
         expect(matches('KALP', card({ fieldList: ['kalp kası'] }))).toBe(true);
-        expect(matches('ığdır', card({ fieldList: ['IĞDIR'] }))).toBe(false);
-        expect(matches('вода', card({ fieldList: ['ВОДА'] }))).toBe(false);
+        expect(matches('ığdır', card({ fieldList: ['IĞDIR'] }))).toBe(true);
+        expect(matches('вода', card({ fieldList: ['ВОДА'] }))).toBe(true);
         expect(matches('nc:igdir', card({ fieldList: ['IĞDIR'] }))).toBe(true);
+        // A phone keyboard capitalises the first letter; caps lock gives İ and I.
+        for (const query of ['şok', 'Şok', 'ŞOK']) {
+            expect(matches(query, card({ fieldList: ['Hipovolemik şok'] })), query).toBe(true);
+            expect(matches(query, card({ fieldList: ['ŞOK tablosu'] })), query).toBe(true);
+        }
+        for (const query of ['tiroid', 'TİROİD', 'TIROID', 'Tiroid']) {
+            expect(matches(query, card({ fieldList: ['Papiller tiroid karsinomu'] })), query).toBe(true);
+        }
+        // An upper-case I cannot say which i it is, so the four forms read as one letter.
+        for (const query of ['sık', 'SIK', 'sik']) {
+            expect(matches(query, card({ fieldList: ['En sık görülen'] })), query).toBe(true);
+        }
+        expect(matches('INSULIN', card({ fieldList: ['insülin'] }))).toBe(false);
+        expect(matches('İNSÜLİN', card({ fieldList: ['insülin'] }))).toBe(true);
+    });
+
+    it('folds case the same way in a named field search', () => {
+        const target = card({ fields: { Front: 'Çölyak', Back: '' }, fieldList: ['Çölyak', ''] });
+        expect(matches('front:çölyak', target)).toBe(true);
+        expect(matches('front:ÇÖLYAK', target)).toBe(true);
+        expect(matches('front:çöl', target)).toBe(false);
     });
 
     it('folds combining marks, compatibility characters and special letters with nc:', () => {

@@ -43,6 +43,9 @@ guarantee a short interval.
 <a id="turn-on-fsrs"></a>
 ## Turning FSRS on and off
 
+A newly created collection starts with FSRS on. A collection that was created earlier, imported or
+restored from a backup keeps its own setting; there you turn FSRS on yourself:
+
 1. Open **Deck Options** for a normal deck; filtered decks have different settings.
 2. In the **FSRS** card, turn on **Use the FSRS scheduler**.
 3. Tap **Save**.

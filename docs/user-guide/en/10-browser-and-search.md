@@ -309,7 +309,7 @@ new deck's **Overview**; closing the form with **×** leaves Card Browser as it 
 ## Search basics
 
 - Plain words are searched in the **text of the note's fields** (question, answer and any other
-  field). Part of a word matches too: `heart` also finds "hearts". Plain searches are case-insensitive for ASCII letters.
+  field). Part of a word matches too: `heart` also finds "hearts". Plain searches ignore case, for Turkish letters too: `ŞOK` finds "şok".
 - Tags, deck names and topics are not searched by plain words; use `tag:` and `deck:` for those.
 - With several words, a card must contain all of them. To find words side by side, use quotes:
   `"beta blocker"`.
@@ -384,7 +384,7 @@ and finds nothing, without a warning.
 ## Turkish letters
 <!-- In the app: Card Browser no-results tip help.browser.noResultsTip (new, app/browser.tsx:1050-1053) → this section -->
 
-- Plain searches distinguish the case of accented Turkish characters. For example, `BÖBREK` and `böbrek` differ, and `nc:bobrek` finds both.
+- Plain searches ignore case: `BÖBREK` and `böbrek` find the same cards, and I, İ, ı and i count as one letter (`SIK` finds "sık"). To ignore accents use `nc:`: `nc:bobrek` also finds "böbrek".
 - **ç, ğ, ö, ş, ü** must be typed as they are in the card: `cografya` does not find "Coğrafya". To
   ignore the difference, put `nc:` before the word: `nc:cografya`. In a field search:
   `front:nc:*cografya*`. The same goes for accents in other languages (`nc:resume` finds "résumé").

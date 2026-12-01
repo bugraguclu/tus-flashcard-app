@@ -191,14 +191,14 @@ export default function CardWebView({
     // into measurement, so media is capped against the stable screen/contained-frame budget.
     const mediaCap = Math.round((scrollMode === 'contained' ? frameHeight : windowHeight) * 0.7);
     const preferenceCss = `<style>
-        /* Imported note types are written for Anki's full-screen reviewer: the AnKing templates
-           stretch html/body/.card to the viewport height. In a frame that sizes itself to the
+        /* Imported note types are written for Anki's full-screen reviewer: some widely shared
+           templates stretch html/body/.card to the viewport height. In a frame that sizes itself to the
            card that would pin every card to the tallest possible box, so the stretch is undone
            and the card is allowed to be exactly as tall as its content. */
         html,body{height:auto!important;min-height:0!important;display:block!important;}
         .card{height:auto!important;flex-grow:0!important;}
         /* A template countdown is driven by script the reviewer never runs, so it renders as an
-           empty box — and the AnKing stylesheet gives that box a 12em top margin to park it at
+           empty box — and one widely shared stylesheet gives that box a 12em top margin to park it at
            the bottom of Anki's full-screen reviewer. Inside a frame that measures its content
            that is a screenful of blank space on every card. The deck's own "show answer timer"
            setting provides the same information natively. Other template widgets are left alone:
@@ -453,7 +453,7 @@ export default function CardWebView({
 
     if (Platform.OS === 'web') {
         const fullHtml = webCardDocument({
-            head: `${CARD_CONTENT_CSP_META}${viewportMeta}<style>html,body{margin:0;padding:0;background:transparent;color:${colors.textPrimary};font-size:16px;line-height:24px;font-family:system-ui,-apple-system,sans-serif;overflow:${scrollsInside ? 'auto' : 'hidden'};${onCardSwipe ? 'touch-action:pan-y pinch-zoom;' : ''}}</style>${themeTextCss}`,
+            head: `${CARD_CONTENT_CSP_META}${viewportMeta}<style>html,body{margin:0;padding:0;background:transparent;color:${colors.textPrimary};font-size:16px;line-height:1.5;font-family:system-ui,-apple-system,sans-serif;overflow:${scrollsInside ? 'auto' : 'hidden'};${onCardSwipe ? 'touch-action:pan-y pinch-zoom;' : ''}}</style>${themeTextCss}`,
             content: webHtml,
             nightMode: isDark,
         });

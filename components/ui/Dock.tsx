@@ -229,6 +229,13 @@ interface DockItemProps {
     onPress: () => void;
 }
 
+/**
+ * iPhone shrinks a caption that is wider than its slot (`adjustsFontSizeToFit`); a browser cannot,
+ * and one clipped line cut "Kronometre" to "Kronome…" on a 375 pt phone. There the caption keeps
+ * its one line and may reach a few points into the gaps beside its slot instead.
+ */
+const WEB_CAPTION = Platform.OS === 'web' ? ({ whiteSpace: 'nowrap' } as object) : null;
+
 /** One shortcut of a `Dock`: an icon over a one-line caption, sinking under the finger. */
 export function DockItem({ label, accessibilityLabel, icon, onPress }: DockItemProps) {
     const colors = useThemeColors();
@@ -243,8 +250,8 @@ export function DockItem({ label, accessibilityLabel, icon, onPress }: DockItemP
         >
             {icon}
             <Text
-                style={[styles.caption, { color: colors.textSecondary }]}
-                numberOfLines={1}
+                style={[styles.caption, WEB_CAPTION, { color: colors.textSecondary }]}
+                numberOfLines={Platform.OS === 'web' ? undefined : 1}
                 maxFontSizeMultiplier={1.15}
                 adjustsFontSizeToFit
                 minimumFontScale={0.8}

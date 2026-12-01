@@ -89,6 +89,16 @@ describe('subjectOfDeck', () => {
         expect(subjectOfDeck('TUS Kartları 2::Pediatri', 'TUS Kartları')).toBe('TUS Kartları 2');
     });
 
+    it('reads the course under a TUS test group, not the group', () => {
+        expect(subjectOfDeck('TUS Kartları::Temel Bilimler::Anatomi::Baş ve Boyun', 'TUS Kartları')).toBe('Anatomi');
+        expect(subjectOfDeck('TUS Kartları::Klinik Bilimler::Pediatri', 'TUS Kartları')).toBe('Pediatri');
+        expect(subjectOfDeck('Temel Bilimler::Anatomi')).toBe('Anatomi');
+        // A card that sits in the group deck itself has no course to name.
+        expect(subjectOfDeck('TUS Kartları::Temel Bilimler', 'TUS Kartları')).toBe('Temel Bilimler');
+        expect(subjectOfDeck('Klinik Bilimler')).toBe('Klinik Bilimler');
+        expect(subjectOfDeck('TUS Kartları::Deneme ve Soru::Genel', 'TUS Kartları')).toBe('Deneme ve Soru');
+    });
+
     it('splits a day of the package into one session per course', () => {
         const rows = [
             review('2026-10-03T09:00:00', 30, 'TUS Kartları::Pediatri::Yenidoğan', 1),

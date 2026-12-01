@@ -27,6 +27,7 @@ import {
     uninstallBkaCatalog,
 } from '../lib/bkaCatalog';
 import { dbIndexAllCards } from '../lib/db';
+import { removeUntouchedStarterDemoDecks } from '../lib/starterDemoCleanup';
 import { getSearchIndexCards } from '../lib/noteManager';
 import { invalidateSubjectsCache } from '../lib/subjects';
 import { rememberCurrentDeck } from '../lib/currentDeck';
@@ -200,6 +201,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
                 ? (await ensureBkaCatalogTier('full')).installed
                 : uninstallBkaCatalog().removed;
             if (changed) {
+                // The pack brings the sample cards' courses under the same names: drop the samples
+                // nobody touched rather than show every one of them twice.
+                if (hasAccess) removeUntouchedStarterDemoDecks();
                 invalidateSubjectsCache();
                 dbIndexAllCards(getSearchIndexCards());
                 invalidateCollection();
