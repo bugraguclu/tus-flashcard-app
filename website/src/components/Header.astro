@@ -143,7 +143,8 @@ const nextExam = exams.find((exam) => exam.days >= 0);
   }
   /* Home: the menu row lies over the photo hero in white until the page scrolls (data-solid). */
   :global(html[data-hero-header]) .site-header:not([data-solid]) {
-    background: linear-gradient(to bottom, #080c1066, #080c1000); border-bottom-color: transparent;
+    /* border-box: the shade must not repeat into the bottom border row, or its darkest line shows there. */
+    background: linear-gradient(to bottom, #080c1066, #080c1000) border-box; border-bottom-color: transparent;
   }
   :global(html[data-hero-header]) .site-header:not([data-solid]) .top-bar { background: #0b5e55; }
   :global(html[data-hero-header]) .site-header:not([data-solid]) .brand img { filter: brightness(0) invert(1); }

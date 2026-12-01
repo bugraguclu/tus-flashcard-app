@@ -187,7 +187,8 @@ const slides: Slide[] = [
   }
   .hero-slide-inner { inline-size: 100%; padding-block: 1.75rem 0.5rem; order: -1; }
   /* The see-through menu row lies over the slider's top edge: slide up under it, keep the words clear. */
-  :global(html[data-hero-header]) .hero-slider { margin-block-start: calc(-1 * var(--site-nav-height)); }
+  /* -1px: also slide under the header's 1px bottom border, or a page-coloured line shows under the strip. */
+  :global(html[data-hero-header]) .hero-slider { margin-block-start: calc(-1 * var(--site-nav-height) - 1px); }
   :global(html[data-hero-header]) .hero-slide-inner { padding-block-start: calc(var(--site-nav-height) + 1.25rem); }
   .hero-slide-copy { max-inline-size: 34rem; margin-inline: auto; text-align: center; }
   .hero-slide-actions { justify-content: center; }
