@@ -22,7 +22,7 @@
   cümlesi Roediger ve Karpicke (2006)’ya bağlandı; Cepeda ve ark. (2006) kaynaklara eklendi.
 - `verify-site.mjs`: mega deste başlığı, 7 zorluk (`<details>`) ve özet/profil/mega bitiş günü
   eşitliği yeni yapıya göre denetlenir. `verify-search-output.mjs` Özellikler bölüm kimliklerini,
-  `verify-hero-browser.mjs` `#kartlar` görüntüsünü bekler. OG kapakları yeniden üretilmedi.
+  `verify-hero-browser.mjs` `#kartlar` görüntüsünü bekler. OG kapakları yeni başlıklarla yeniden üretildi (`build-brand-assets.mjs`). Özellikler giriş düğmesi “Uygulamayı aç” oldu; üst menüdeki site geneli “Ücretsiz dene” değişmedi.
 
 ## 1 Aralık 2026 — Web klavye gezinmesi
 

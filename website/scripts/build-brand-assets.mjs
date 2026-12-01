@@ -48,11 +48,11 @@ await fs.writeFile(path.join(publicDir, 'favicon.ico'), Buffer.concat([ico, ...i
 const covers = {
   home: ['9.575 TUS kartı.', 'Unutmadan önce tekrar'],
   'puan-hesapla': ['TUS puan ve', 'hedef net hesaplayıcı'],
-  'tus-calisma-rehberi': ['TUS çalışma rehberi:', 'plan, 11 branş ve FSRS-6'],
+  'tus-calisma-rehberi': ['TUS’a nasıl çalışılır?', '2027 çalışma rehberi'],
   'calisma-plani': ['TUS çalışma planı', 've tempo hesaplayıcı'],
   yardim: ['Yardım Merkezi'],
   sss: ['Sıkça sorulan sorular'],
-  ozellikler: ['TusAnkim neler yapar?'],
+  ozellikler: ['TusAnkim’de neler var?'],
   'hizli-baslangic': ['Hızlı başlangıç:', 'Anki destelerini 7 adımda getir'],
   fiyatlar: ['Fiyatlar: Ücretsiz, Gold', 've Çalışma Kartları'],
   hakkimizda: ['Neden TusAnkim’i kurduk?'],
