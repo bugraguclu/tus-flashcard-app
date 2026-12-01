@@ -277,7 +277,9 @@ const nextExam = exams.find((exam) => exam.days >= 0);
   import '../scripts/examCountdown';
 
   // Desktop menu groups: a click opens one panel, Escape, a click elsewhere or
-  // moving focus out of the group closes it.
+  // moving focus out of the group closes it. From the keyboard, Down or Up on a
+  // group's button opens it on its first or last link, and Up, Down, Home and End
+  // move between its links (the disclosure navigation pattern of WAI-ARIA).
   const groups = [...document.querySelectorAll<HTMLElement>('[data-nav-group]')];
   const parts = groups.map((group) => ({
     group,
@@ -296,9 +298,32 @@ const nextExam = exams.find((exam) => exam.days >= 0);
       setOpen(part, open);
     });
     part.group.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || part.panel.hidden) return;
-      setOpen(part, false);
-      part.trigger.focus();
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'Escape') {
+        if (part.panel.hidden) return;
+        setOpen(part, false);
+        part.trigger.focus();
+        return;
+      }
+      const links = [...part.panel.querySelectorAll<HTMLAnchorElement>('a[href]')];
+      if (links.length === 0) return;
+      let next: HTMLAnchorElement | undefined;
+      if (event.target === part.trigger) {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        closeAll(part);
+        setOpen(part, true);
+        next = event.key === 'ArrowDown' ? links[0] : links[links.length - 1];
+      } else {
+        const current = links.indexOf(event.target as HTMLAnchorElement);
+        if (current < 0) return;
+        if (event.key === 'ArrowDown') next = links[(current + 1) % links.length];
+        else if (event.key === 'ArrowUp') next = links[(current - 1 + links.length) % links.length];
+        else if (event.key === 'Home') next = links[0];
+        else if (event.key === 'End') next = links[links.length - 1];
+      }
+      if (!next) return;
+      event.preventDefault();
+      next.focus();
     });
     part.group.addEventListener('focusout', (event) => {
       if (!part.group.contains(event.relatedTarget as Node | null)) setOpen(part, false);
