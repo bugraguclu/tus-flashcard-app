@@ -44,6 +44,14 @@
     .demo-viewport .demo-col-review {
       width: 36px;
     }
+    /* A narrow phone shows the whole deck name on two lines, broken between words, not cut off. */
+    .demo-viewport .demo-deck-title {
+      line-height: 1.25;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: break-word;
+    }
   }
   @container demo-screen (inline-size < 300px) {
     .demo-viewport .demo-deck-header {

@@ -7,6 +7,7 @@ import {
   PLANNER_PRESETS,
   buildShareSummaryText,
   buildSvgChartGeometry,
+  chartViewWidth,
   clampPlannerInput,
   daysBetweenUtc,
   daysUntilExamIso,
@@ -151,7 +152,8 @@ function mountPlanner(root: HTMLElement): void {
   const urlPatch = decodePlannerQuery(window.location.search);
   let state: PlannerInput = clampPlannerInput(urlPatch ? { ...DEFAULT_PLANNER_INPUT, ...urlPatch } : DEFAULT_PLANNER_INPUT);
   let currentResult: PlannerResult = runPlanner(state);
-  let currentGeom = buildSvgChartGeometry(currentResult);
+  const chartWidth = () => chartViewWidth(chartRefs.chartSvg?.clientWidth ?? 0);
+  let currentGeom = buildSvgChartGeometry(currentResult, chartWidth());
   let inspectDay = currentResult.target.finishDay ?? Math.round(state.days * 0.6);
   let activeFixPatch: Partial<PlannerInput> | undefined;
 
@@ -307,7 +309,7 @@ function mountPlanner(root: HTMLElement): void {
     }
 
     // Chart + inspector
-    currentGeom = renderChartSvg(chartRefs, res);
+    currentGeom = renderChartSvg(chartRefs, res, chartWidth());
     if (chartRefs.inspectSlider) {
       chartRefs.inspectSlider.max = String(res.input.days);
       inspectDay = Math.max(1, Math.min(res.input.days, inspectDay));
@@ -531,6 +533,15 @@ function mountPlanner(root: HTMLElement): void {
   chartRefs.inspectSlider?.addEventListener('input', () => {
     inspectDay = renderDayInspectorDom(chartRefs, currentResult, currentGeom, Number(chartRefs.inspectSlider!.value), baseUtc);
   });
+
+  if (chartRefs.chartSvg && 'ResizeObserver' in window) {
+    // Turning the phone or resizing the window redraws the chart for its new width.
+    new ResizeObserver(() => {
+      if (chartWidth() === currentGeom.width) return;
+      currentGeom = renderChartSvg(chartRefs, currentResult, chartWidth());
+      inspectDay = renderDayInspectorDom(chartRefs, currentResult, currentGeom, inspectDay, baseUtc);
+    }).observe(chartRefs.chartSvg);
+  }
 
   if (chartRefs.chartSvg) {
     const svg = chartRefs.chartSvg;

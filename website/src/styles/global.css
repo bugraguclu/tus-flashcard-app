@@ -26,6 +26,10 @@ body {
   line-height: 1.6;
 }
 
+/* Tables break between words only: `anywhere` above lets a table squeeze each column to one
+   letter on a phone. Every data table sits in an `overflow-x-auto` region, which scrolls instead. */
+table { overflow-wrap: normal; }
+
 /* Grid children and native fieldsets must be able to reflow with enlarged text. */
 .grid > *, fieldset { min-inline-size: 0; }
 

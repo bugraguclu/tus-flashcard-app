@@ -238,8 +238,22 @@ export function scopeDisplayLabel(scope: PlannerScope, courseCount: number): str
   return `Özel seçim (${courseCount} ders)`;
 }
 
-export function buildSvgChartGeometry(result: PlannerResult): ChartGeometry {
-  const width = 640;
+/** Widest viewBox: a chart drawn at least this wide keeps its 12.5-unit labels at full size. */
+export const CHART_MAX_WIDTH = 640;
+/** Narrowest viewBox; below it the x-axis labels would crowd each other. */
+export const CHART_MIN_WIDTH = 320;
+
+/**
+ * The viewBox width for a chart drawn `renderedWidth` CSS pixels wide. A phone draws the chart
+ * about half as wide as the 640-unit viewBox, which shrank the axis labels to 6 px; a narrower
+ * viewBox keeps them at about 10.5 px and makes the chart taller on a phone. Desktop is unchanged.
+ */
+export function chartViewWidth(renderedWidth: number): number {
+  if (!(renderedWidth > 0)) return CHART_MAX_WIDTH;
+  return Math.max(CHART_MIN_WIDTH, Math.min(CHART_MAX_WIDTH, Math.round((renderedWidth * 12.5) / 10.5)));
+}
+
+export function buildSvgChartGeometry(result: PlannerResult, width: number = CHART_MAX_WIDTH): ChartGeometry {
   const height = 256;
   const pad = { l: 56, r: 16, t: 20, b: 34 };
   const days = result.input.days;

@@ -95,6 +95,10 @@ const right = items.slice(4);
     font-size: 1.0625rem;
     color: #fff;
     text-decoration: none;
+    /* A 44 pt touch target without moving the title: the padding is taken back by the margin. */
+    display: inline-block;
+    padding-block: 0.55rem;
+    margin-block: -0.55rem;
   }
   .feature-scene-title:hover { text-decoration: underline; text-underline-offset: 3px; }
   .feature-scene-title:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 2px; }

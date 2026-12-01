@@ -63,8 +63,9 @@ export function queryChartRefs(root: HTMLElement): ChartDomRefs {
   };
 }
 
-export function renderChartSvg(refs: ChartDomRefs, res: PlannerResult): ChartGeometry {
-  const geom = buildSvgChartGeometry(res);
+export function renderChartSvg(refs: ChartDomRefs, res: PlannerResult, width?: number): ChartGeometry {
+  const geom = buildSvgChartGeometry(res, width);
+  refs.chartSvg?.setAttribute('viewBox', `0 0 ${geom.width} ${geom.height}`);
   const isMin = res.input.chartUnit === 'minutes';
 
   if (refs.chartTitle) {

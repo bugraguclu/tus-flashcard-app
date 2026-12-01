@@ -4,6 +4,24 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **İçerik & kanıt sözleşmesi:** `docs/WEBSITE_CONTENT_RULES.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 1 Aralık 2026 — Telefon görünümü düzeltmeleri
+
+- `body` üzerindeki `overflow-wrap: anywhere` tablolara da geçiyordu; telefonda puan, taban puan,
+  çıkmış soru, spot bilgi ve AnkiMobile karşılaştırma tabloları kelimeleri harf harf bölüyordu.
+  `global.css` artık tablolarda `overflow-wrap: normal` kullanır; tablolar kendi
+  `overflow-x-auto` alanında yatay kayar. Uzun metinli sütunlara `min-w-*` verildi.
+- Çalışma planı grafiği telefonda 640 birimlik viewBox'ı yarıya küçülttüğü için eksen yazıları
+  ~6 px kalıyordu. `chartViewWidth()` viewBox genişliğini çizilen genişliğe göre 320–640 arasında
+  seçer (yazılar ~10,5 px); `ResizeObserver` döndürme/yeniden boyutlanmada yeniden çizer.
+  Masaüstü 640 birimde kalır.
+- Ana sayfa demosu dar telefonda çerçeveyi kenarlara 12 px yaklaştırır ve deste adlarını kelime
+  sınırında iki satıra kaydırır (önce “Temel Bili…” / “Bilimle r”).
+- Özellikler sahnesindeki başlık bağlantıları 44 px dokunma alanı aldı; puan ve planlayıcıdaki
+  11 px yazılar 12 px oldu.
+- Doğrulama: 320/375/430 px × 60 sayfa Chromium taraması (yatay taşma yok, kelime içi bölünme
+  yalnız `/yardim/kisayollar/` içindeki uzun bağlantı örneklerinde). WebKit ve fiziksel iPhone
+  testi yapılmadı. `verify-site` içindeki 3 SSS hatası bu değişiklikten önce de vardı.
+
 ## 28 Kasım 2026 — Uygulamayla eşleşen kart demosu
 
 - Ana sayfanın genişletilmiş tableti Desteler ekranından başlar: TUS Kartları →

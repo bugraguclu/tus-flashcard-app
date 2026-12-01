@@ -249,10 +249,10 @@ const OSYM_2026_2_BRANCH_ROWS = [
                 <div class="grid grid-cols-12 gap-2 items-center rounded-xl border border-lineLight bg-white px-3 py-2">
                   <div class="col-span-12 sm:col-span-6">
                     <span class="block text-xs font-semibold text-ink">{b.name}</span>
-                    <span class="block text-[11px] text-inkMuted tabular-nums">{b.max} soru · Net: <strong data-subj-net={b.id} class="text-teal">{(b.defD - b.defY / 4).toFixed(2).replace('.', ',')}</strong></span>
+                    <span class="block text-xs text-inkMuted tabular-nums">{b.max} soru · Net: <strong data-subj-net={b.id} class="text-teal">{(b.defD - b.defY / 4).toFixed(2).replace('.', ',')}</strong></span>
                   </div>
                   <div class="col-span-6 sm:col-span-3">
-                    <label for={`subj-${b.id}-d`} class="block text-[11px] text-inkMuted mb-0.5">Doğru</label>
+                    <label for={`subj-${b.id}-d`} class="block text-xs text-inkMuted mb-0.5">Doğru</label>
                     <input
                       id={`subj-${b.id}-d`}
                       type="number"
@@ -270,7 +270,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
                     />
                   </div>
                   <div class="col-span-6 sm:col-span-3">
-                    <label for={`subj-${b.id}-y`} class="block text-[11px] text-inkMuted mb-0.5">Yanlış</label>
+                    <label for={`subj-${b.id}-y`} class="block text-xs text-inkMuted mb-0.5">Yanlış</label>
                     <input
                       id={`subj-${b.id}-y`}
                       type="number"
@@ -294,7 +294,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
 
           <fieldset class="border-t border-line pt-5 space-y-3">
             <legend class="pr-2 text-sm font-semibold text-teal">Klinik Bilimler · 5 ders (100 soru)</legend>
-            <p class="text-[11px] text-inkMuted leading-relaxed">
+            <p class="text-xs text-inkMuted leading-relaxed">
               Soru sayıları 2026/2 sınavına göredir. Klinik derslerde sayı sınavdan sınava 1 soru oynayabilir (Dahiliye 23–25, Pediatri 24–25, Genel Cerrahi 19–21, Küçük Stajlar 20–22).
             </p>
             <div class="space-y-2.5">
@@ -302,10 +302,10 @@ const OSYM_2026_2_BRANCH_ROWS = [
                 <div class="grid grid-cols-12 gap-2 items-center rounded-xl border border-lineLight bg-white px-3 py-2">
                   <div class="col-span-12 sm:col-span-6">
                     <span class="block text-xs font-semibold text-ink">{b.name}</span>
-                    <span class="block text-[11px] text-inkMuted tabular-nums">{b.max} soru · Net: <strong data-subj-net={b.id} class="text-teal">{(b.defD - b.defY / 4).toFixed(2).replace('.', ',')}</strong></span>
+                    <span class="block text-xs text-inkMuted tabular-nums">{b.max} soru · Net: <strong data-subj-net={b.id} class="text-teal">{(b.defD - b.defY / 4).toFixed(2).replace('.', ',')}</strong></span>
                   </div>
                   <div class="col-span-6 sm:col-span-3">
-                    <label for={`subj-${b.id}-d`} class="block text-[11px] text-inkMuted mb-0.5">Doğru</label>
+                    <label for={`subj-${b.id}-d`} class="block text-xs text-inkMuted mb-0.5">Doğru</label>
                     <input
                       id={`subj-${b.id}-d`}
                       type="number"
@@ -323,7 +323,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
                     />
                   </div>
                   <div class="col-span-6 sm:col-span-3">
-                    <label for={`subj-${b.id}-y`} class="block text-[11px] text-inkMuted mb-0.5">Yanlış</label>
+                    <label for={`subj-${b.id}-y`} class="block text-xs text-inkMuted mb-0.5">Yanlış</label>
                     <input
                       id={`subj-${b.id}-y`}
                       type="number"
@@ -376,17 +376,17 @@ const OSYM_2026_2_BRANCH_ROWS = [
             <div class="border-t-2 border-ink pt-4">
               <div class="text-xs font-semibold text-teal">Tahmini Klinik (K) puanı</div>
               <div class="display text-3xl text-ink mt-1 tabular-nums" data-out-k>63,3</div>
-              <div class="text-[11px] text-inkMuted mt-0.5" data-out-k-range>Aralık: 61,8 – 64,8</div>
+              <div class="text-xs text-inkMuted mt-0.5" data-out-k-range>Aralık: 61,8 – 64,8</div>
             </div>
             <div class="border-t border-line pt-4">
               <div class="text-xs font-semibold text-inkMuted">Tahmini Temel (T) puanı</div>
               <div class="display text-3xl text-ink mt-1 tabular-nums" data-out-t>62,9</div>
-              <div class="text-[11px] text-inkMuted mt-0.5" data-out-t-range>Aralık: 61,4 – 64,4</div>
+              <div class="text-xs text-inkMuted mt-0.5" data-out-t-range>Aralık: 61,4 – 64,4</div>
             </div>
             <div class="border-t border-line pt-4">
               <div class="text-xs font-semibold text-inkMuted">Toplam net</div>
               <div class="display text-3xl text-teal mt-1 tabular-nums" data-out-totnet>123,50</div>
-              <div class="text-[11px] text-inkMuted mt-0.5" data-out-baraj>K ve T 45 barajının üstünde</div>
+              <div class="text-xs text-inkMuted mt-0.5" data-out-baraj>K ve T 45 barajının üstünde</div>
             </div>
           </div>
 
@@ -435,7 +435,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
             value="65"
             class="mt-1 w-full min-h-[2.75rem] py-3 accent-[#0e7469] rounded-lg cursor-pointer"
           />
-          <div class="flex justify-between text-[11px] text-inkMuted tabular-nums">
+          <div class="flex justify-between text-xs text-inkMuted tabular-nums">
             <span>45 (baraj)</span>
             <span>60</span>
             <span>70</span>
@@ -490,10 +490,10 @@ const OSYM_2026_2_BRANCH_ROWS = [
             <thead>
               <tr class="border-b border-line text-xs font-semibold text-inkMuted">
                 <th scope="col" class="py-3.5 px-4 sm:px-5">Klinik puan</th>
-                <th scope="col" class="py-3.5 px-4 sm:px-5">Yaklaşık toplam net</th>
-                <th scope="col" class="py-3.5 px-4 sm:px-5">%5 kesinti varsa gereken ham puan</th>
-                <th scope="col" class="py-3.5 px-4 sm:px-5">Tahmini sıralama bandı</th>
-                <th scope="col" class="py-3.5 px-4 sm:px-5">2026/2’den örnekler</th>
+                <th scope="col" class="py-3.5 px-4 sm:px-5 min-w-[8.5rem]">Yaklaşık toplam net</th>
+                <th scope="col" class="py-3.5 px-4 sm:px-5 min-w-[9.5rem]">%5 kesinti varsa gereken ham puan</th>
+                <th scope="col" class="py-3.5 px-4 sm:px-5 min-w-[9.5rem]">Tahmini sıralama bandı</th>
+                <th scope="col" class="py-3.5 px-4 sm:px-5 min-w-[18rem]">2026/2’den örnekler</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-lineLight tabular-nums">
