@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'expo-router';
 import { Spacing, useThemeColors, type ColorScheme } from '../constants/theme';
 import { Radius, Type } from './ui/tokens';
 import { useI18n } from '../hooks/useI18n';
-import { useWebKeyboardNavigation } from '../hooks/useWebKeyboardNavigation';
+import { useWebKeyboardNavigation, visibleMain } from '../hooks/useWebKeyboardNavigation';
 import KeyboardShortcutsDialog from './KeyboardShortcutsDialog';
 import { onKeyboardShortcutsRequested } from '../lib/keyboardShortcutsHelp';
 import { isShowingRoute, type AppShortcut } from '../lib/webKeyboardNavigation';
@@ -148,8 +148,7 @@ export default function WebAppIntegrations() {
         <>
             <a id="tus-skip-link" href="#tus-main-content" onClick={(event) => {
                 event.preventDefault();
-                const target = Array.from(document.querySelectorAll<HTMLElement>('[role="main"]')).reverse().find((entry) => entry.getClientRects().length > 0 && !entry.closest('[aria-hidden="true"], [inert]'));
-                target?.focus();
+                visibleMain()?.focus();
             }}>{l('Ana içeriğe geç', 'Skip to main content')}</a>
             <KeyboardShortcutsDialog visible={shortcutsVisible} onClose={() => setShortcutsVisible(false)} />
             {dragging ? (

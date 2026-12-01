@@ -188,6 +188,12 @@ Boşluk seçili düğmeyi kullanır; klavyeyle gezerken seçili denetimin çevre
 Menülerde ↑ ↓, sekme gruplarında (örneğin İstatistikler'deki dönem seçimi) ← → ile ilerlersiniz;
 Esc menüyü veya pencereyi kapatır ve sizi açtığınız düğmeye geri götürür.
 
+Renk seçimi gibi seçenek grupları tek bir Tab durağıdır: Tab sizi seçili seçeneğe getirir, oklar
+seçenekler arasında gezer, Boşluk veya Enter seçer. Üstünde açık bir pencere yokken Esc bir önceki
+ekrana döner (başlıktaki geri düğmesi gibi). Döndüğünüz ekranda odak bıraktığınız düğmededir; yeni
+açılan bir ekranda ise ilk Tab o ekranın ilk düğmesine gider ve ↑ ↓, Page Up/Down, Boşluk, Home ve
+End ekranı kaydırır.
+
 Bir metin alanında yazmıyorken şu harfler her ekranda çalışır:
 
 | Tuş | Ne yapar |

@@ -697,6 +697,19 @@ ring on its 24-point face, inside the card and clear of the flag. A card field's
 hides its keys and focus from the page, so `frameFocusRing` follows focus into and out of it: the
 field row wears the ring after Tab, a click into a field drops it, and Tab out shows it.
 
+**Screen-level keyboard pass (2026-12-01):** A Tab walk of the deck list, study screen, card
+browser, Statistics, Kronometre, Settings and the Add screen at 1280 and 390 points wide, under
+the WAI-ARIA Authoring Practices (registry `w3c-aria-apg`), fixed what remained: the dock's raised
+＋ is reached between Kronometre and Statistics, where it shows, rather than last; the locked deck
+drag handle wears its own ring instead of the whole row's; a menu laid out in a row (the ＋ speed
+dial) also moves with Left/Right (`isRowLayout`); a full-screen form opens on its first field
+rather than its close button; a radio group (`radiogroup`: accent colours, deck pickers) is one
+Tab stop that enters on the chosen radio, with the arrows moving focus and Space/Enter choosing;
+Escape with nothing open goes back through the header's back control (`ScreenHeader`), after the
+study screen's own Escape; a screen returned to gets focus back on the control that left it, and
+a screen opened afresh focuses its main region, so Tab starts at its first control and the
+page-scrolling keys scroll its list.
+
 ## iPhone study notifications
 
 **Status:** Implemented

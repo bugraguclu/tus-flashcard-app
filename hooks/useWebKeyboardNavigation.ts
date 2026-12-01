@@ -6,6 +6,7 @@ import {
     coversLayer,
     frameFocusRing,
     isFocusNavigationKey,
+    isRowLayout,
     stepIndex,
     type AppShortcut,
 } from '../lib/webKeyboardNavigation';
@@ -21,9 +22,20 @@ import { preventIosFocusZoom } from '../lib/webFocusZoom';
  *   replaces. react-native-web's Modal already closes on Escape and returns focus to the opener.
  * - Arrow keys, Home and End move through a menu's items and a row of tabs (a segmented
  *   control); a tab is chosen as focus reaches it, as a segmented control is chosen by a tap.
+ * - A group of radios (`accessibilityRole="radiogroup"`: the accent colours, a deck picker's decks)
+ *   is one Tab stop that enters on the chosen radio; the arrows move between its radios and Space
+ *   or Enter chooses one, as choosing can close a picker or open a sheet.
+ * - With no control focused (a screen just opened, focus on its main region), the arrows, Page
+ *   Up/Down, Space, Home and End scroll the screen's list, as they scroll a web page.
  * - A control that Tab reaches is kept in sight with its ring: clear of the window's edge and of
  *   a floating button over the list (lib/webFocusReveal.ts).
  * - On iPhone and iPad Safari, a field taking focus no longer zooms the page (lib/webFocusZoom.ts).
+ * - Back on a screen (Escape out of a study session, the header's back button, browser Back), focus
+ *   returns to the control that left it, as a browser does on a page it restores, instead of
+ *   starting over from the top of the page.
+ * - Escape on a screen with nothing open over it goes back, through the header's back or close
+ *   control (`ScreenHeader`), unless the screen used the key itself (the study screen) or a field
+ *   has focus.
  * - App-wide shortcuts (see `appShortcutFor`), handed to `onShortcut`; without one (the welcome
  *   sign-in, which stands in for the navigator) the letters stay plain keys.
  *
@@ -79,12 +91,23 @@ export function useWebKeyboardNavigation({ ringColor, haloColor, onShortcut }: {
                 event.preventDefault();
                 return;
             }
+            if (!modal && scrollScreen(event)) {
+                event.preventDefault();
+                return;
+            }
             if (event.key === ' ' && pressWithSpace(event.target)) {
                 event.preventDefault();
                 return;
             }
             if (event.key === 'Enter' && pressTextLink(event.target)) {
                 event.preventDefault();
+                return;
+            }
+            if (event.key === 'Escape' && !modal && !isEditable(event.target) && !event.repeat) {
+                // After every other listener has had the key: one that went back itself marks it.
+                setTimeout(() => {
+                    if (!event.defaultPrevented && !topModal()) pressScreenBack();
+                }, 0);
                 return;
             }
             const runShortcut = onShortcutRef.current;
@@ -142,12 +165,40 @@ export function useWebKeyboardNavigation({ ringColor, haloColor, onShortcut }: {
                 leaveFrame();
                 if (frameFocusRing('leave', Date.now(), tabbedAt, pressedAt) === 'show') showRing();
             }
+            if (target instanceof HTMLElement && rovingRadio(target, event.relatedTarget)) return;
             if (target instanceof HTMLElement) markClippedRing(target);
             // Once the browser has scrolled it in, clear of the window's edge and anything floating over it.
             if (target instanceof HTMLElement && root.dataset.focusRing) {
                 setTimeout(() => { if (document.activeElement === target) revealFocusedControl(target); }, 0);
             }
-            if (target instanceof HTMLElement && !topModal() && !target.closest('[aria-modal="true"]')) lastOutside = target;
+            if (target instanceof HTMLElement && !topModal() && !target.closest('[aria-modal="true"]')) {
+                lastOutside = target;
+                focusByPath.set(location.pathname, target);
+            }
+        };
+        // The control each screen last had focus on, by path, and the path the page last showed.
+        const focusByPath = new Map<string, HTMLElement>();
+        let shownPath = location.pathname;
+        let pathTimer: ReturnType<typeof setTimeout> | 0 = 0;
+        // A new path: once the screen has been drawn, a screen that was already open (still
+        // mounted under the one that left) gets focus back where it had it.
+        const restoreOnPathChange = () => {
+            if (location.pathname === shownPath || pathTimer) return;
+            pathTimer = setTimeout(() => {
+                pathTimer = 0;
+                shownPath = location.pathname;
+                const previous = focusByPath.get(shownPath);
+                const active = document.activeElement;
+                if (topModal()) return;
+                if (active && active !== document.body && isShown(active as HTMLElement)) return;
+                if (previous?.isConnected && isShown(previous)) {
+                    previous.focus({ preventScroll: true });
+                    return;
+                }
+                // A screen opened afresh: Tab starts at its own first control, not after the
+                // control that opened it on the screen it replaced (nor in the sidebar).
+                visibleMain()?.focus({ preventScroll: true });
+            }, MODAL_SETTLE_MS * 4);
         };
         // Runs once the batch of DOM changes has settled and react-native-web's own focus trap has
         // run its effect; a timer rather than an animation frame, which a background tab holds back.
@@ -169,7 +220,10 @@ export function useWebKeyboardNavigation({ ringColor, haloColor, onShortcut }: {
                 opener = null;
             }, MODAL_SETTLE_MS);
         };
-        const observer = new MutationObserver(focusNewModal);
+        const observer = new MutationObserver(() => {
+            focusNewModal();
+            restoreOnPathChange();
+        });
         observer.observe(document.body, { childList: true, subtree: true });
         // A dialog that fades in is hidden until its animation starts and changes no DOM after.
         window.addEventListener('animationstart', focusNewModal, true);
@@ -193,6 +247,7 @@ export function useWebKeyboardNavigation({ ringColor, haloColor, onShortcut }: {
             window.removeEventListener('animationstart', focusNewModal, true);
             window.removeEventListener('animationend', focusNewModal, true);
             if (timer) clearTimeout(timer);
+            if (pathTimer) clearTimeout(pathTimer);
             style.remove();
             hideRing();
         };
@@ -283,6 +338,12 @@ function topModal(): HTMLElement | null {
     return null;
 }
 
+/** The page's main region that is showing: the innermost, for a screen over the tabs. */
+export function visibleMain(): HTMLElement | null {
+    const regions = Array.from(document.querySelectorAll<HTMLElement>('[role="main"]')).reverse();
+    return regions.find((entry) => entry.getClientRects().length > 0 && !entry.closest('[aria-hidden="true"], [inert]')) ?? null;
+}
+
 function isShown(element: HTMLElement): boolean {
     if (element.getClientRects().length === 0) return false;
     return getComputedStyle(element).visibility !== 'hidden';
@@ -362,6 +423,15 @@ function moveWithinGroup(key: string, modal: HTMLElement | null): boolean {
     if (isEditable(active)) return false;
     const role = active?.getAttribute('role') ?? null;
 
+    const radios = role === 'radio' && active ? groupRadios(active) : [];
+    if (active && radios.length >= 2) {
+        const current = radios.indexOf(active);
+        const next = stepIndex(current, radios.length, key, 'vertical') ?? stepIndex(current, radios.length, key, 'horizontal');
+        if (next === null) return false;
+        radios[next].focus();
+        return true;
+    }
+
     if (role === 'tab' && active) {
         const list = active.closest<HTMLElement>('[role="tablist"]');
         if (!list) return false;
@@ -381,10 +451,97 @@ function moveWithinGroup(key: string, modal: HTMLElement | null): boolean {
     const items = menuItems(menu);
     const current = active ? items.indexOf(active) : -1;
     if (current < 0 && active && active !== document.body && active.tabIndex >= 0 && modal?.contains(active)) return false;
-    const next = stepIndex(current, items.length, key, 'vertical');
+    // A menu laid out in a row (the deck list's ＋ speed dial) also moves with Left and Right.
+    const next = stepIndex(current, items.length, key, 'vertical')
+        ?? (laidOutInRow(items) ? stepIndex(current, items.length, key, 'horizontal') : null);
     if (next === null) return false;
     items[next].focus();
     return true;
+}
+
+/**
+ * Scrolls the showing screen's main list with the page-scrolling keys while nothing in it has
+ * focus: the screen's main region (focused as it opens) holds its scroll view rather than sitting
+ * inside it, so the browser would scroll nothing. Whether the key was used.
+ */
+function scrollScreen(event: KeyboardEvent): boolean {
+    if (event.ctrlKey || event.metaKey || event.altKey) return false;
+    const active = document.activeElement;
+    if (active && active !== document.body && active.getAttribute('role') !== 'main') return false;
+    const scroller = mainScroller();
+    if (!scroller) return false;
+    const page = Math.max(40, scroller.clientHeight * 0.85);
+    let top: number | null = null;
+    switch (event.key) {
+        case 'ArrowDown': top = scroller.scrollTop + 40; break;
+        case 'ArrowUp': top = scroller.scrollTop - 40; break;
+        case 'PageDown': top = scroller.scrollTop + page; break;
+        case 'PageUp': top = scroller.scrollTop - page; break;
+        case ' ': top = scroller.scrollTop + (event.shiftKey ? -page : page); break;
+        case 'Home': top = 0; break;
+        case 'End': top = scroller.scrollHeight; break;
+        default: return false;
+    }
+    scroller.scrollTop = Math.max(0, Math.min(top, scroller.scrollHeight - scroller.clientHeight));
+    return true;
+}
+
+/** The largest region that scrolls up and down in the showing screen's main region. */
+function mainScroller(): HTMLElement | null {
+    const main = visibleMain();
+    if (!main) return null;
+    let best: HTMLElement | null = null;
+    let bestArea = 0;
+    main.querySelectorAll<HTMLElement>('div').forEach((element) => {
+        if (element.scrollHeight <= element.clientHeight + 1) return;
+        const overflow = getComputedStyle(element).overflowY;
+        if (overflow !== 'auto' && overflow !== 'scroll') return;
+        const rect = element.getBoundingClientRect();
+        const area = rect.width * rect.height;
+        if (area > bestArea && isShown(element)) {
+            best = element;
+            bestArea = area;
+        }
+    });
+    return best;
+}
+
+/** Presses the back or close control in the header of the screen that is showing. */
+function pressScreenBack(): void {
+    const controls = Array.from(document.querySelectorAll<HTMLElement>('[data-screen-back] [role="button"], [data-screen-back] button'));
+    const control = controls.reverse().find((element) => isShown(element) && !isDisabled(element) && !element.closest('[aria-hidden="true"], [inert]'));
+    control?.click();
+}
+
+/** The radios of the radio group `radio` belongs to, in order; none outside a group. */
+function groupRadios(radio: HTMLElement): HTMLElement[] {
+    const group = radio.closest<HTMLElement>('[role="radiogroup"]');
+    if (!group) return [];
+    return Array.from(group.querySelectorAll<HTMLElement>('[role="radio"]'))
+        .filter((element) => element.closest('[role="radiogroup"]') === group && !isDisabled(element) && isShown(element));
+}
+
+/**
+ * Keeps a radio group a single Tab stop: Tab from outside lands on its chosen radio, and only the
+ * radio with focus stays in the Tab order. Whether focus moved on to the chosen radio instead.
+ */
+function rovingRadio(target: HTMLElement, from: EventTarget | null): boolean {
+    if (target.getAttribute('role') !== 'radio') return false;
+    const radios = groupRadios(target);
+    if (radios.length < 2 || !radios.includes(target)) return false;
+    const entering = !(from instanceof Node) || !radios.some((radio) => radio === from);
+    const chosen = radios.find((radio) => radio.getAttribute('aria-checked') === 'true');
+    if (entering && chosen && chosen !== target && document.documentElement.dataset.focusRing) {
+        chosen.focus();
+        return true;
+    }
+    for (const radio of radios) radio.tabIndex = radio === target ? 0 : -1;
+    return false;
+}
+
+/** Whether a group's items sit side by side rather than one under another. */
+function laidOutInRow(items: HTMLElement[]): boolean {
+    return items.length >= 2 && isRowLayout(items[0].getBoundingClientRect(), items[1].getBoundingClientRect());
 }
 
 /**
@@ -426,10 +583,12 @@ function nameModal(modal: HTMLElement): void {
 
 /** Puts focus inside a dialog, sheet or menu that has just opened. */
 function focusInitial(modal: HTMLElement): void {
-    // react-native-web's focus trap has already focused the first element, which is usually the
-    // backdrop; a field that focused itself (autoFocus) keeps focus.
+    // react-native-web's focus trap has already focused the first element: the backdrop, or the
+    // header's close button of a full-screen form. A field that focused itself (autoFocus), or a
+    // control further in, keeps focus.
     const items = tabbables(modal);
-    if (items.includes(document.activeElement as HTMLElement)) return;
+    const active = document.activeElement as HTMLElement;
+    if (items.includes(active) && (isEditable(active) || active !== items[0])) return;
     const menu = modal.querySelector<HTMLElement>('[role="menu"]') ?? modal;
     const firstItem = menuItems(menu)[0];
     if (firstItem) {

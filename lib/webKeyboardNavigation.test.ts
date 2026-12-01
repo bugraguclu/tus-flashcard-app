@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appShortcutFor, axisForRole, coversLayer, FRAME_HANDOFF_MS, frameFocusRing, isFocusNavigationKey, isShowingRoute, stepIndex } from './webKeyboardNavigation';
+import { appShortcutFor, axisForRole, coversLayer, FRAME_HANDOFF_MS, frameFocusRing, isFocusNavigationKey, isRowLayout, isShowingRoute, stepIndex } from './webKeyboardNavigation';
 
 const press = (key: string, extra: Partial<Parameters<typeof appShortcutFor>[0]> = {}) => ({
     key,
@@ -121,5 +121,12 @@ describe('frameFocusRing', () => {
     });
     it('leaves it to the press when a click in the page took focus from the frame', () => {
         expect(frameFocusRing('leave', now, 0, now - 10)).toBe('keep');
+    });
+});
+
+describe('isRowLayout', () => {
+    it('tells a row of menu items from a column', () => {
+        expect(isRowLayout({ left: 476, top: 590, height: 90 }, { left: 588, top: 590, height: 90 })).toBe(true);
+        expect(isRowLayout({ left: 865, top: 61, height: 48 }, { left: 865, top: 109, height: 48 })).toBe(false);
     });
 });

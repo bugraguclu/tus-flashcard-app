@@ -189,6 +189,12 @@ uses the focused one; a frame shows which control has focus while you move with 
 Up and Down move through a menu, Left and Right through a group of tabs (such as the period in
 Statistics); Esc closes a menu or dialog and takes you back to the button that opened it.
 
+A group of options, such as the accent colours, is a single Tab stop: Tab lands on the chosen
+option, the arrows move between options, and Space or Enter chooses one. With nothing open over
+it, Esc goes back to the previous screen, as the header's back button does. Back on a screen,
+focus is on the button you left it from; on a newly opened screen the first Tab goes to that
+screen's first control, and Up, Down, Page Up/Down, Space, Home and End scroll it.
+
 When you are not typing in a field, these keys work on every screen:
 
 | Key | Opens |

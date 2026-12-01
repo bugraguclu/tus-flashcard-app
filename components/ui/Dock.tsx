@@ -176,11 +176,16 @@ export function Dock({ children, action, hidden = false }: DockProps) {
                     </View>
                     <View style={styles.row}>
                         {hasAction ? items.slice(0, half) : items}
-                        {hasAction ? <View style={styles.actionSlot} /> : null}
+                        {/* The raised button sits in its slot, so Tab and VoiceOver meet it
+                            between the two halves, where it shows, not after them. */}
+                        {action ? (
+                            <View style={styles.actionSlot} pointerEvents="box-none">
+                                <RaisedAction action={action} />
+                            </View>
+                        ) : null}
                         {hasAction ? items.slice(half) : null}
                     </View>
                 </View>
-                {action ? <RaisedAction action={action} /> : null}
             </View>
         </Animated.View>
     );
@@ -269,7 +274,8 @@ const styles = StyleSheet.create({
     },
     caption: { ...Type.micro, textAlign: 'center' },
     actionSlot: { width: ACTION_SLOT },
-    raisedLayer: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center' },
+    // Rises out of its slot in the panel into the notch above it.
+    raisedLayer: { position: 'absolute', left: 0, right: 0, bottom: 0, height: DOCK.height + FAB_SIZE / 2, alignItems: 'center' },
     raised: {
         width: ACTION_WIDTH,
         height: '100%',

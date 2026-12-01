@@ -128,3 +128,14 @@ export function coversLayer(width: number, height: number, layerWidth: number, l
     if (layerWidth <= 0 || layerHeight <= 0) return false;
     return width >= layerWidth * 0.95 && height >= layerHeight * 0.95;
 }
+
+/** A box on the page, as `getBoundingClientRect` gives it. */
+export interface ItemBox { left: number; top: number; height: number }
+
+/**
+ * Whether a group whose first two items sit at `first` and `second` is laid out in a row (the deck
+ * list's ＋ speed dial) rather than a column: such a menu also moves with Left and Right.
+ */
+export function isRowLayout(first: ItemBox, second: ItemBox): boolean {
+    return Math.abs(first.top - second.top) < first.height / 2 && second.left !== first.left;
+}

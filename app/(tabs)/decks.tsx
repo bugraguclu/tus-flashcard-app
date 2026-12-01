@@ -1373,12 +1373,16 @@ export default function DecksScreen() {
                 )}
                 {!dragResponder && (
                     <DeckNameButton
-                        style={[styles.dragHandle, styles.dragHandleDisabled]}
+                        style={styles.dragHandle}
+                        secondary
                         onPress={() => movement.allow(deck)}
                         onHold={() => movement.allow(deck)}
                         accessibilityLabel={l(`${displayName} destesini taşı`, `Move ${displayName} deck`)}
                     >
-                        <DragHandleIcon color={colors.textMuted} />
+                        {/* Only the icon fades: the keyboard focus ring keeps its full colour. */}
+                        <View style={styles.dragHandleDisabled}>
+                            <DragHandleIcon color={colors.textMuted} />
+                        </View>
                     </DeckNameButton>
                 )}
 

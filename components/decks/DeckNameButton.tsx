@@ -24,6 +24,11 @@ interface DeckNameButtonProps {
      * phone (the app, or a browser on a touch screen) keeps the name's own fade.
      */
     onPressedChange?: (pressed: boolean) => void;
+    /**
+     * Not the row's main control (the locked drag handle beside the name): on the web it wears its
+     * own focus ring and hover instead of lending them to the whole row.
+     */
+    secondary?: boolean;
 }
 
 const HOLD_DELAY_MS = 450;
@@ -152,10 +157,11 @@ export default function DeckNameButton(props: DeckNameButtonProps) {
         if (gesture.current.active) latest.current.drag?.cancel();
     }, []);
 
-    const { children, style, accessibilityLabel, accessibilityHint, title, onPress, drag } = props;
+    const { children, style, accessibilityLabel, accessibilityHint, title, onPress, drag, secondary } = props;
+    const rowData = secondary ? undefined : ROW_PRIMARY_DATA;
     const webProps = Platform.OS === 'web' ? {
         title,
-        dataSet: ROW_PRIMARY_DATA,
+        dataSet: rowData,
         tabIndex: 0 as const,
         onKeyDown: (event: React.KeyboardEvent) => {
             if (event.repeat || (event.key !== 'Enter' && event.key !== ' ')) return;
@@ -175,7 +181,7 @@ export default function DeckNameButton(props: DeckNameButtonProps) {
             onLongPress={props.onHold ? () => { blockedHold.current = true; release(); props.onHold?.(); } : undefined}
             onPressOut={release}
             accessibilityLabel={accessibilityLabel}
-            {...(Platform.OS === 'web' ? { title, dataSet: ROW_PRIMARY_DATA } : {})}>
+            {...(Platform.OS === 'web' ? { title, dataSet: rowData } : {})}>
             {children}
         </Pressable>
     );
