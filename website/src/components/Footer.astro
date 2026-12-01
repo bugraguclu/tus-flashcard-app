@@ -24,12 +24,6 @@ const columns = [
 ];
 const legalLinks = FOOTER_LEGAL_IDS.map(page).filter((p) => p.published);
 
-// Each line is a product fact already stated on Özellikler; none is a badge or an award.
-const assurances = [
-  { icon: 'device', text: 'Kartların ve çalışma geçmişin cihazında durur' },
-  { icon: 'offline', text: 'İnternet yokken de çalışır' },
-  { icon: 'package', text: 'Anki desteleri (.apkg / .colpkg) içe ve dışa aktarılır' },
-] as const;
 ---
 <footer class="site-footer">
   <div class="footer-main">
@@ -78,14 +72,6 @@ const assurances = [
           </nav>
         ))}
       </div>
-      <ul role="list" class="footer-assurances">
-        {assurances.map((item) => (
-          <li>
-            <SiteIcon name={item.icon} size={20} />
-            {item.text}
-          </li>
-        ))}
-      </ul>
     </div>
   </div>
   <div class="footer-legal">
@@ -125,9 +111,6 @@ const assurances = [
   .footer-col h2 i::before { content: ""; display: block; width: .4rem; height: .4rem; margin: .34rem auto 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; rotate: 45deg; }
   .footer-col ul { display: grid; gap: .125rem; margin-top: .5rem; }
   .footer-col li a { display: inline-flex; align-items: center; min-height: 2.25rem; padding-block: .375rem; font-size: .9375rem; line-height: 1.4; }
-  .footer-assurances { display: flex; flex-wrap: wrap; gap: .75rem 2.25rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #ffffff2e; font-size: .875rem; line-height: 1.4; }
-  .footer-assurances li { display: inline-flex; align-items: center; gap: .5rem; color: #fff; }
-  .footer-assurances svg { flex: 0 0 auto; }
   .site-footer a:focus-visible, .footer-col h2 button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: .25rem; }
   .footer-legal a:focus-visible { outline-color: #0e7469; }
   @media (hover: hover) and (pointer: fine) {
@@ -161,7 +144,6 @@ const assurances = [
     .footer-col ul { margin-top: 0; padding-bottom: .75rem; }
     .footer-col li a { min-height: 2.75rem; }
     .footer-col[data-collapsed] ul { display: none; }
-    .footer-assurances { flex-direction: column; margin-top: 1.25rem; }
     .footer-legal-inner { align-items: flex-start; flex-direction: column; padding-block: 1rem .5rem; }
     .footer-disclaimer { display: block; }
     .footer-disclaimer::before { content: none; }
