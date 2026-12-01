@@ -1,0 +1,26 @@
+---
+// A deterrent for casual image saving, not access control or screenshot protection.
+// Add data-allow-media-copy to a media element or its container for an intentional download.
+---
+<style is:global>
+  :where(img, picture, video, canvas):not([data-allow-media-copy], [data-allow-media-copy] *) {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+  }
+</style>
+<script>
+  const mediaSelector = 'img, picture, video, canvas';
+
+  function preventMediaTransfer(event: Event) {
+    const target = event.target;
+    if (!(target instanceof Element) || target.closest('[data-allow-media-copy]')) return;
+    if (target.closest(mediaSelector)) event.preventDefault();
+  }
+
+  // Delegation also covers images inserted by a gallery or demo after page load.
+  // Do not stop propagation: existing demo menus and other interactions still receive events.
+  document.addEventListener('contextmenu', preventMediaTransfer, { capture: true });
+  document.addEventListener('dragstart', preventMediaTransfer, { capture: true });
+</script>

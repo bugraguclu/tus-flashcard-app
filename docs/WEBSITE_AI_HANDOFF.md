@@ -69,6 +69,31 @@
   eşitliği yeni yapıya göre denetlenir. `verify-search-output.mjs` Özellikler bölüm kimliklerini,
   `verify-hero-browser.mjs` `#kartlar` görüntüsünü bekler. OG kapakları yeni başlıklarla yeniden üretildi (`build-brand-assets.mjs`). Özellikler giriş düğmesi “Uygulamayı aç” oldu; üst menüdeki site geneli “Ücretsiz dene” değişmedi.
 
+## 1 Aralık 2026 — Görsel kopyalamayı zorlaştırma
+
+- Ortak `VisualProtection.astro`, `Layout.astro` üzerinden bütün tanıtım sayfalarında
+  görsel/logo/ekran görüntüsü sağ tık menüsünü ve medya sürüklemeyi iptal eder.
+  CSS medya seçimini ve destekleyen iOS Safari sürümlerinde uzun basma menüsünü sınırlar.
+  Olay delegasyonu sonradan eklenen görselleri de kapsar; `data-allow-media-copy`
+  bir medya öğesinde veya kapsayıcıda bilinçli bir indirme istisnası sağlar.
+- Metin, form, bağlantı, pano ve klavye olayları engellenmez. Demo deste işlemleri,
+  plan özeti/bağlantı kopyalama ve normal logo tıklaması korunur.
+- Kullanım koşullarındaki yeni marka/görsel maddesi (3 Aralık'ta kurumsal dile çevrilerek yayımlandı) açık kaynak ve üçüncü taraf
+  lisanslarını ve kanunen izin verilen kullanımları saklı tutar; MIT lisansı değişmez.
+- Bu bir erişim kontrolü değildir: ham dosya erişimi, tarayıcı araçları ve işletim
+  sistemi ekran görüntüsü/kaydı engellenmez. Zaten mevcut `display-capture=()` yalnız
+  sayfanın Screen Capture API çağrısını sınırlar; ekran görüntüsü engeli sayılmaz.
+- Website build başarılı (60 sayfa, 0 hata/uyarı, 4 mevcut kullanılmayan-kod ipucu).
+  Kök quality başarılı: 4.187 test geçti, 5 atlandı. Website verify, önceki kayıtlardaki
+  aynı üç SSS niteleme hatasında durur. Kanıtlar `output/visual-protection-2026-12-01/`.
+- Chromium/WebKit × 390/1440 px: 4/4 tarayıcı kontrolü geçti; JS hatası yok.
+  Medya olayları/CSS, istisnalar, metin/form/link, plan kopyalama ve iki demo doğrulandı.
+  Regresyon: `npm --prefix website run verify:visuals`; mevcut Playwright kurulumu
+  `PLAYWRIGHT_MODULE_PATH` ile seçilebilir. Fiziksel iPhone ve yayın yapılmadı.
+- Sınırların teknik kaynağı: [contextmenu](https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event),
+  [iOS callout](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/-webkit-touch-callout),
+  [display-capture](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/display-capture).
+
 ## 1 Aralık 2026 — Web klavye gezinmesi
 
 - Yardım ve SSS öneri araması Tab/Shift+Tab tuşlarını yakalamaz. Öneriler

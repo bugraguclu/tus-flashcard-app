@@ -34,6 +34,7 @@ const motionVariables = `:root, dialog::backdrop {
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import VisualProtection from '../components/VisualProtection.astro';
 import { PUBLIC, SITE, SOCIAL } from '../config';
 
 interface Props {
@@ -199,5 +200,6 @@ const jsonLd = (o: unknown) =>
       });
       addEventListener('afterprint', () => { reopen.splice(0).forEach((d) => { d.open = false; }); });
     </script>
+    <VisualProtection />
   </body>
 </html>
