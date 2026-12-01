@@ -85,8 +85,7 @@ export function renderDemoDeckTree(options: {
         icon.append(demoIcon(root, deck.parentId ? 'folder' : 'deck'));
         option.append(icon, demoElement('span', deck.title), demoElement('small', String(deck.cardCount ?? 0)));
       } else {
-        option.setAttribute('role', 'radio');
-        option.setAttribute('aria-checked', String(active));
+        option.setAttribute('aria-pressed', String(active));
         option.append(demoElement('span', deck.title));
         if (active) { const mark = demoIcon(root, 'check'); mark.classList.add('demo-picker-selected'); option.append(mark); }
       }
@@ -97,7 +96,7 @@ export function renderDemoDeckTree(options: {
   const all = decks.find((deck) => deck.isAll);
   if (all && !query && !sidebar) {
     const option = demoButton('', () => select(all.id), 'demo-picker-option demo-picker-all');
-    option.setAttribute('role', 'radio'); option.setAttribute('aria-checked', String(selected === all.id));
+    option.setAttribute('aria-pressed', String(selected === all.id));
     option.append(demoIcon(root, 'cards'), demoElement('span', all.title));
     if (selected === all.id) { const mark = demoIcon(root, 'check'); mark.classList.add('demo-picker-selected'); option.append(mark); }
     list.append(option);

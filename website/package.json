@@ -14,6 +14,7 @@
     "data": "npm run data:build",
     "build": "astro check && astro build",
     "verify": "node --experimental-strip-types --test scripts/gitDates.test.ts scripts/helpReading.test.ts scripts/guideSearch.test.ts && node scripts/test-study-planner.mjs && node --experimental-strip-types scripts/verify-site.mjs",
+    "verify:keyboard": "node scripts/verify-keyboard-browser.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "data:fsrs": "node scripts/precompute-fsrs.mjs",

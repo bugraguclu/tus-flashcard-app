@@ -4,6 +4,35 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **İçerik & kanıt sözleşmesi:** `docs/WEBSITE_CONTENT_RULES.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 1 Aralık 2026 — Web klavye gezinmesi
+
+- Yardım ve SSS öneri araması Tab/Shift+Tab tuşlarını yakalamaz. Öneriler
+  yukarı/aşağı oklarıyla seçilir, Enter ile açılır, Escape ile kapanır.
+- Masaüstü başlık menülerinde oklar, Home/End ve Escape çalışır; normal Tab sırası
+  korunur. Mobil/masaüstü geçişi gerçek container-query görünürlüğünü izler:
+  odak gizlenen bir menüde kalmaz, mobil pencere geniş ekrana geçince kapanır.
+- Demo penceresinden Desteler'e dönünce odak görünür liste başlığına döner.
+  Ortak kısayol koruması modal, düzenleme, IME, tuş tekrarı ve değiştirilmiş
+  tuşları reviewer dışında bırakır. Deste seçici, oklarla seçimi olmayan radio
+  rolü yerine seçili durumu açıklayan düğmelerden oluşur.
+- Tarih/saat alanlarının iç segmentleri ve takvim düğmesi odaktayken de alanın
+  çerçevesi görünür. Hızlı başlangıç görsel rehberinde ilk/son görsel düğmeleri
+  odağı korur; Home/End, oklar, Escape ve açan görsele odak dönüşü çalışır.
+- Regresyon komutu: ayrı bir üretim önizlemesini açtıktan sonra
+  `KEYBOARD_URL=http://127.0.0.1:4337 npm --prefix website run verify:keyboard`.
+  Playwright başka bir projede kuruluysa `PLAYWRIGHT_MODULE` ile modül yolunu ver.
+  Chromium/WebKit × 390/1440 px; dar ekranda Reduce Motion, genişte normal hareket;
+  iki demo, site/öneri aramaları, responsive menüler, görsel rehber ve altı sayfa
+  türünde toplam 720 Tab adımı geçti. macOS WebKit'in varsayılan bağlantı/düğme
+  gezinmesi için Option+Tab kullanılır; sitenin doğal Tab davranışı değiştirilmez.
+- Kök `npm run quality` başarılı: 4.187 test geçti, 5 atlandı; TypeScript ve
+  iOS/kaynak kayıt kontrolleri geçti. Üretim build başarılı (60 sayfa).
+  Website verify, değişmeyen SSS içeriğine ait
+  üç niteleme kontrolünde başarısız: katalog güncellemesi, FSRS aktivasyonu ve
+  tarayıcı/Android kapsamı. Bu iş içerik iddialarını veya bu denetimleri değiştirmez.
+  Kanıtlar `output/website-keyboard-2026-12-01/` altında. Fiziksel iPhone ve
+  VoiceOver testi yapılmadı; değişiklikler tanıtım sitesine aittir.
+
 ## 1 Aralık 2026 — Telefon görünümü düzeltmeleri
 
 - `body` üzerindeki `overflow-wrap: anywhere` tablolara da geçiyordu; telefonda puan, taban puan,

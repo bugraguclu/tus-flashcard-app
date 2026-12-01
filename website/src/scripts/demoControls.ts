@@ -93,7 +93,9 @@ export function setupDemoControls(root: HTMLElement, adapter: Adapter) {
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
     syncMenus();
-    const target = opener?.isConnected && opener.getClientRects().length ? opener : menus.find((menu) => menu.getClientRects().length);
+    const visible = (node: HTMLElement | null | undefined) => node?.isConnected && node.getClientRects().length;
+    const target = visible(opener) ? opener : menus.find(visible)
+      ?? root.querySelector<HTMLElement>('[data-demo-deck-heading]');
     target?.focus({ preventScroll: true });
   });
   // Modal keystrokes belong to the modal, never the reviewer behind it.
@@ -112,7 +114,7 @@ export function setupDemoControls(root: HTMLElement, adapter: Adapter) {
     search.placeholder = 'Deste ara';
     search.setAttribute('aria-label', 'Deste ara');
     const list = el('div', '', 'demo-picker-list');
-    list.setAttribute('role', 'radiogroup');
+    list.setAttribute('role', 'group');
     list.setAttribute('aria-label', 'Desteler');
     body.append(list);
     footer.hidden = false;

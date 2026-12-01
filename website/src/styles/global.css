@@ -267,7 +267,9 @@ dialog::backdrop {
 .skip-link:focus { left: 0; }
 #icerik:focus { outline: none; }
 
-:focus-visible {
+/* Native date/time fields also focus their internal calendar/segment controls. */
+:focus-visible,
+input:is([type="date"], [type="time"], [type="datetime-local"]):focus-within {
   outline: 3px solid #0e7469;
   outline-offset: 2px;
   border-radius: 4px;

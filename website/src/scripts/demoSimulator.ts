@@ -1,3 +1,4 @@
+import { isDemoShortcut } from './demoKeyboard';
 import { setupDemoControls, type DemoDeckChoice } from './demoControls';
 
 type Part =
@@ -545,7 +546,7 @@ function setupDemoSimulator(root: HTMLElement, payload: Payload): void {
     });
 
     root.addEventListener('keydown', (e) => {
-      if (currentScreen !== 'study' || e.defaultPrevented || e.repeat || e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (currentScreen !== 'study' || !isDemoShortcut(e)) return;
       const active = document.activeElement as HTMLElement | null;
       const tag = (active?.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;

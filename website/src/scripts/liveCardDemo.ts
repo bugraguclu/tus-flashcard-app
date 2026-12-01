@@ -1,3 +1,4 @@
+import { isDemoShortcut } from './demoKeyboard';
 import { setupDemoControls, type DemoGrade, type DemoDeckChoice } from './demoControls';
 import { homeDemoDecks, deckContains } from './demoDeckTree';
 import { renderDemoDeckList } from './demoDeckList';
@@ -126,7 +127,7 @@ export function initLiveCardDemos() {
     });
     root.querySelectorAll<HTMLButtonElement>('[data-demo-grade]').forEach((button) => button.addEventListener('click', () => grade(button.dataset.demoGrade as DemoGrade)));
     root.addEventListener('keydown', (event) => {
-      if (event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (!isDemoShortcut(event)) return;
       if (page !== 'study') return;
       if (event.key === 'Escape') { event.preventDefault(); showPage('decks', true); return; }
       if (event.target === body && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {

@@ -47,7 +47,7 @@ const first = demoCards[0];
         <div class="demo-grades">
           {[
             ['again', 'Tekrar'], ['hard', 'Zor'], ['good', 'İyi'], ['easy', 'Kolay'],
-          ].map(([value, label]) => <button type="button" data-demo-grade={value}><span data-demo-interval={value} class="demo-grade-interval">{INITIAL_FSRS_INTERVALS[value as keyof typeof INITIAL_FSRS_INTERVALS]}</span><span>{label}</span></button>)}
+          ].map(([value, label]) => <button type="button" data-demo-grade={value} aria-keyshortcuts={String(['again', 'hard', 'good', 'easy'].indexOf(value) + 1)}><span data-demo-interval={value} class="demo-grade-interval">{INITIAL_FSRS_INTERVALS[value as keyof typeof INITIAL_FSRS_INTERVALS]}</span><span>{label}</span></button>)}
         </div>
       </div>
     </div>

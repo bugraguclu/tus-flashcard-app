@@ -365,8 +365,17 @@ const nextExam = exams.find((exam) => exam.days >= 0);
     navDialog.addEventListener('pointerdown', (event) => { pressedOutside = outside(event); });
     navDialog.addEventListener('pointerup', (event) => { if (pressedOutside && outside(event)) navDialog.close(); });
   }
-  matchMedia('(min-width: 861px)').addEventListener('change', (event) => {
-    if (event.matches && navDialog.open) navDialog.close();
-    if (!event.matches) closeAll();
-  });
+  // The CSS uses container queries: observe the rendered control rather than a
+  // different viewport breakpoint, including when browser text size changes.
+  new ResizeObserver(() => {
+    const mobile = navOpen.getClientRects().length > 0;
+    const active = document.activeElement;
+    if (!mobile && navDialog.open) {
+      navDialog.close();
+      parts[0]?.trigger.focus({ preventScroll: true });
+    } else if (mobile) {
+      if (parts.some((part) => part.group.contains(active))) navOpen.focus({ preventScroll: true });
+      closeAll();
+    }
+  }).observe(document.querySelector('.header-query')!);
 </script>

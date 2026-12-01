@@ -151,13 +151,16 @@ const size = (h: number) => ({ width: 804, height: h });
       index = Math.max(0, Math.min(links.length - 1, i));
       pos.textContent = String(index + 1);
       caption.textContent = captions[index];
-      prev.disabled = index === 0;
-      next.disabled = index === links.length - 1;
+      // Keep the focused control available when reaching either end.
+      prev.setAttribute('aria-disabled', String(index === 0));
+      next.setAttribute('aria-disabled', String(index === links.length - 1));
     }
     function go(i: number) {
       track.scrollTo({ left: Math.max(0, Math.min(links.length - 1, i)) * track.clientWidth, behavior: smooth() });
     }
+    let returnIndex = 0;
     function open(i: number) {
+      returnIndex = i;
       document.documentElement.style.overflow = 'hidden';
       dialog!.showModal();
       track.scrollLeft = i * track.clientWidth;
@@ -171,11 +174,15 @@ const size = (h: number) => ({ width: 804, height: h });
     next.addEventListener('click', () => go(index + 1));
     dialog.querySelector('[data-viewer-close]')!.addEventListener('click', () => dialog.close());
     dialog.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); }
       if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); }
+      if (event.key === 'Home') { event.preventDefault(); go(0); }
+      if (event.key === 'End') { event.preventDefault(); go(links.length - 1); }
     });
     dialog.addEventListener('close', () => {
       document.documentElement.style.removeProperty('overflow');
+      links[returnIndex]?.focus({ preventScroll: true });
       if (history.state?.ankiViewer) history.back();
     });
     window.addEventListener('popstate', () => { if (dialog.open) dialog.close(); });
@@ -247,7 +254,7 @@ const size = (h: number) => ({ width: 804, height: h });
   .anki-viewer-foot { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; align-items: center; gap: .75rem; padding: .5rem 1rem calc(.75rem + env(safe-area-inset-bottom)); }
   .anki-viewer-caption { text-align: center; font-size: .9375rem; line-height: 1.4; color: #c9d0d4; }
   .anki-viewer-nav { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: rgb(255 255 255 / .12); color: #fff; }
-  .anki-viewer-nav:disabled { opacity: .3; }
+  .anki-viewer-nav[aria-disabled="true"] { opacity: .3; }
   .anki-viewer button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  @media (hover: hover) { .anki-viewer-nav:not(:disabled):hover, .anki-viewer-back:hover { background: rgb(255 255 255 / .2); } }
+  @media (hover: hover) { .anki-viewer-nav:not([aria-disabled="true"]):hover, .anki-viewer-back:hover { background: rgb(255 255 255 / .2); } }
 </style>

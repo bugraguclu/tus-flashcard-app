@@ -113,7 +113,7 @@ export function bindSuggestionSearch({ root, input, clear, drop, results, empty,
     drop.hidden = !querying;
     input.setAttribute('aria-expanded', String(querying));
     empty.hidden = !querying || hits.length > 0;
-    status.textContent = !querying ? '' : hits.length ? 'Eşleşen sonuçlar hazır. Ok veya Tab tuşlarıyla seç; Escape ile listeyi kapat.' : 'Sonuç bulunamadı';
+    status.textContent = !querying ? '' : hits.length ? 'Eşleşen sonuçlar hazır. Yukarı/aşağı oklarıyla seç; Enter ile aç, Escape ile listeyi kapat.' : 'Sonuç bulunamadı';
     results.replaceChildren(...hits.map((item, index) => {
       const option = document.createElement('button');
       option.type = 'button';
@@ -157,9 +157,6 @@ export function bindSuggestionSearch({ root, input, clear, drop, results, empty,
   input.addEventListener('keydown', (event) => {
     if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || (event.shiftKey && event.key !== 'Tab')) return;
     if (event.key === 'Escape') { event.preventDefault(); close(); }
-    else if (event.key === 'Tab' && !drop.hidden && hits.length) {
-      event.preventDefault(); move(event.shiftKey ? -1 : 1);
-    }
     else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault(); move(event.key === 'ArrowDown' ? 1 : -1);
     } else if (event.key === 'Enter' && !drop.hidden && hits.length) {
