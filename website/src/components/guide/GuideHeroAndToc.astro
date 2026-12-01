@@ -15,6 +15,7 @@ const mezunPreset = PLANNER_PRESETS.find((preset) => preset.id === 'mezun');
 if (!mezunPreset) throw new Error('Missing mezun preset in PLANNER_PRESETS');
 const mezunSim = runPlanner({ ...DEFAULT_PLANNER_INPUT, ...mezunPreset.patch });
 const retentionPct = mezunSim.input.retention;
+const o = refSummary.overall;
 ---
 <section class="page-intro bg-white border-b border-line py-10 sm:py-14">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
@@ -32,14 +33,12 @@ const retentionPct = mezunSim.input.retention;
     </p>
 
     <div class="mt-6 flex flex-wrap gap-3">
-      <a href="/calisma-plani/" class="button-primary">Kişisel FSRS-6 planını kur →</a>
-      <a href="/puan-hesapla/" class="button-secondary">TUS puanını ve hedef netini hesapla</a>
-      <a href="#kartlari-dene" class="button-secondary">Kartları tablette dene</a>
+      <a href="/calisma-plani/" class="button-primary">Planını çıkar</a>
+      <a href="/puan-hesapla/" class="button-secondary">Puanını hesapla</a>
     </div>
   </div>
 </section>
 
-<!-- Sticky Scrollspy Table of Contents -->
 <div class="guide-toc-bar">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
     <nav aria-label="Rehber bölümleri" class="guide-toc-list" data-guide-toc>
@@ -50,45 +49,43 @@ const retentionPct = mezunSim.input.retention;
   </div>
 </div>
 
-<!-- Direct-answer GEO summary block -->
 <section id="hizli-ozet" tabindex="-1" class="guide-section bg-white border-b border-line py-10 sm:py-14" aria-labelledby="tldr-heading">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 grid lg:grid-cols-12 gap-8 items-start">
     <div class="lg:col-span-5">
-      <h2 id="tldr-heading" class="display text-section tracking-tightest text-ink">
-        TUS’a nasıl çalışılır?
-      </h2>
+      <h2 id="tldr-heading" class="display text-section tracking-tightest text-ink">Kısa cevap</h2>
       <p data-speakable class="mt-3 text-inkMuted leading-relaxed">
-        TUS, 11 tıp branşını aynı gün iki oturumda ve toplam <strong>200 soruyla</strong> (100 Temel + 100 Klinik) ölçer.
-        4 yanlış 1 doğruyu götürür; Klinik puanının <strong>%40’ı Temel Bilimlerden</strong> gelir.
-        Bilginin kalması için kart tekrarını <strong>FSRS-6 (%{retentionPct} hedef hatırlama)</strong> ile günde 60–125 dakikada tut.
-        Her gün 2–4+ saati de konu okumaya, çıkmış soruya ve deneme analizine ayır.
+        TUS aynı gün iki oturumda <strong>200 soru</strong> sorar: 100 Temel, 100 Klinik. 4 yanlış 1 doğruyu götürür ve
+        Klinik puanının <strong>%40’ı Temel Bilimlerden</strong> gelir. Kart tekrarına günde 60–125 dakika ayır; tekrar
+        zamanını <span lang="en">FSRS-6</span> (%{retentionPct} hedef hatırlama) hesaplasın. Günün kalanını, en az 2–4 saati,
+        konuya, çıkmış soruya ve deneme analizine ver.
       </p>
     </div>
 
     <dl class="lg:col-span-7 grid sm:grid-cols-2 gap-px rounded-xl overflow-hidden border border-line bg-line">
       <div class="bg-white p-5">
-        <dt class="text-sm font-semibold text-inkMuted">Sınav yapısı, süre ve ağırlıklar</dt>
+        <dt class="text-sm font-semibold text-inkMuted">Sınav</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
-          200 soru (100 Temel · 135 dk + 100 Klinik · 135 dk) · Klinik Puanı <strong>%40 T + %60 K</strong> · Temel Puanı <strong>%60 T + %40 K</strong> · 45 baraj ve %5 kesinti kuralı.
+          100 Temel (135 dk) + 100 Klinik (135 dk). Klinik puanı <strong>%40 T + %60 K</strong>, Temel puanı <strong>%60 T + %40 K</strong>.
+          Tercih için en az 45 puan gerekir.
         </dd>
       </div>
       <div class="bg-white p-5">
-        <dt class="text-sm font-semibold text-inkMuted">Önerilen tempo</dt>
+        <dt class="text-sm font-semibold text-inkMuted">6 ayda günlük tempo</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
           {totalCards} kartta günde <strong>{mezunSim.activePace} yeni kart</strong> ile ilk tur <strong>{mezunSim.target.finishDay ?? mezunSim.input.days}. günde</strong> biter; {mezunSim.input.days} günde ortalama {num(mezunSim.target.avgCards)} kart (~{formatDurationTr(mezunSim.target.avgMinutes)}/gün).
         </dd>
       </div>
       <div class="bg-white p-5">
-        <dt class="text-sm font-semibold text-inkMuted">Son 6 TUS referans verisi</dt>
+        <dt class="text-sm font-semibold text-inkMuted">Kartların son 6 TUS’taki karşılığı</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
-          {num(refSummary.overall.soru)} soruda <strong>{refSummary.overall.destek} çözüm desteği ({pct(refSummary.overall.destekOran)})</strong>
-          ({refSummary.overall.dogrudan} doğrudan + {refSummary.overall.dolayli} dolaylı) ve <strong>{num(refSummary.overall.konuKapsami)} ({pct(refSummary.overall.konuKapsamiOran)}) konu kapsamı</strong>.
+          {num(o.soru)} sorunun <strong>{o.destek} tanesinde çözüm desteği ({pct(o.destekOran)})</strong>: {o.dogrudan} doğrudan, {o.dolayli} dolaylı.
+          Konu kapsamı ayrı bir ölçü: {num(o.konuKapsami)} sorunun ({pct(o.konuKapsamiOran)}) konusu destede var.
         </dd>
       </div>
       <div class="bg-white p-5">
-        <dt class="text-sm font-semibold text-inkMuted">Son 30 gün kuralı</dt>
+        <dt class="text-sm font-semibold text-inkMuted">Son ay</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
-          İlk turu sınavdan <strong>14–30 gün önce</strong> bitir. Son haftalarda yeni kart açma; deneme yanlışlarına ve olgun kartların tekrarına odaklan.
+          İlk turu sınavdan <strong>14–30 gün önce</strong> bitir. Bu sürede yeni kart açma; deneme yanlışlarına ve tekrarlara odaklan.
         </dd>
       </div>
     </dl>

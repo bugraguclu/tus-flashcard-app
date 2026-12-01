@@ -79,7 +79,7 @@ export function verifySearchOutput({ dist, htmlFiles, check }) {
   }
   check((homeMarkup.match(/<section\b/g) || []).length <= 9, 'home: too many sections; move detail to a sub-page');
   const features = markup(read('ozellikler/index.html'));
-  for (const id of ['fsrs', 'kronometre', 'anki', 'kisaca']) {
+  for (const id of ['kartlar', 'fsrs', 'kronometre', 'anki', 'araclar', 'kisaca']) {
     check(features.includes(`id="${id}"`), `ozellikler: missing feature section #${id}`);
   }
   const pricing = markup(read('fiyatlar/index.html'));

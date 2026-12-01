@@ -1,10 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageIntro from '../components/PageIntro.astro';
-import FeatureScene from '../components/features/FeatureScene.astro';
+import FeatureSections from '../components/features/FeatureSections.astro';
 import FeatureSummary from '../components/features/FeatureSummary.astro';
-import FeatureTools from '../components/features/FeatureTools.astro';
-import '../styles/home.css';
 import catalog from '../data/generated/catalog.json';
 import { SITE } from '../config';
 import { breadcrumbList } from '../lib/schema';
@@ -18,20 +16,37 @@ const pageSchema = {
   name: 'TusAnkim özellikleri', inLanguage: 'tr-TR', about: { '@id': origin + '/#application' },
   ...dateModified(pageSources('ozellikler')),
 };
+const jumps = [
+  { href: '#kartlar', label: 'Hazır kartlar' },
+  { href: '#fsrs', label: 'Tekrar takvimi' },
+  { href: '#kronometre', label: 'Kronometre' },
+  { href: '#anki', label: 'Anki desteleri' },
+  { href: '#araclar', label: 'Web araçları' },
+  { href: '#kisaca', label: 'Bilmen gerekenler' },
+];
 ---
 <Layout
-  title="Özellikler: FSRS-6, Kronometre, Anki | TusAnkim"
-  description={`TusAnkim’de ${num(catalog.totals.cards)} hazır TUS kartı, FSRS-6 tekrar takvimi, Kronometre, Çalışma Takvimi ve Anki desteleri için kayıpsız aktarım tek uygulamada.`}
+  title="Özellikler: hazır kartlar, FSRS-6, Kronometre | TusAnkim"
+  description={`TusAnkim’de ${num(catalog.totals.cards)} hazır TUS kartı, FSRS-6 tekrar takvimi, Kronometre ve Anki destesi aktarımı var. Tarayıcıda açılır, hesap istemez.`}
   schema={[crumbs, pageSchema]}
 >
   <PageIntro
     crumb="Özellikler"
-    title="TusAnkim neler yapar?"
-    lead="Hazır TUS kartları, hangi gün neyi tekrar edeceğini söyleyen takvim, çalışma süren ve kendi Anki destelerin. Hepsi aynı uygulamada."
+    title="TusAnkim’de neler var?"
+    lead="TUS için hazırlanmış kartlar, her kartın tekrar gününü hesaplayan FSRS-6, çalışma süreni tutan Kronometre ve kendi Anki destelerin. Uygulama tarayıcıda açılır; hesap açman gerekmez."
   >
-    <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="button-primary mt-5">Ücretsiz dene<span class="sr-only"> (yeni sekmede açılır)</span></a>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="button-primary">Ücretsiz dene<span class="sr-only"> (yeni sekmede açılır)</span></a>
+      <a href="/fiyatlar/" class="button-secondary">Planlar ve fiyatlar</a>
+    </div>
+    <nav aria-label="Bu sayfada" class="mt-8 pt-4 border-t border-lineLight">
+      <ul role="list" class="flex flex-wrap gap-x-6 text-sm">
+        {jumps.map((jump) => (
+          <li><a href={jump.href} class="inline-flex items-center min-h-[2.75rem] text-inkMuted underline underline-offset-4 decoration-line hover:text-teal hover:decoration-current">{jump.label}</a></li>
+        ))}
+      </ul>
+    </nav>
   </PageIntro>
-  <FeatureScene />
+  <FeatureSections />
   <FeatureSummary />
-  <FeatureTools />
 </Layout>

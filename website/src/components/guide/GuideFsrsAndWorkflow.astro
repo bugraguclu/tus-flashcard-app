@@ -4,122 +4,83 @@ import { WORKFLOW_STEPS } from '../../data/studyGuide';
 <section id="fsrs-ve-hacim" tabindex="-1" class="guide-section py-14 sm:py-20 bg-surfaceSoft border-b border-line" aria-labelledby="fsrs-workflow-heading">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 space-y-12">
     <div class="max-w-3xl">
-      <h2 id="fsrs-workflow-heading" class="display text-section tracking-tightest text-ink">
-        FSRS-6 ile aralıklı tekrar, günlük çalışma süresi ve deneme analizi
-      </h2>
+      <h2 id="fsrs-workflow-heading" class="display text-section tracking-tightest text-ink">Günlük düzen</h2>
       <p class="text-inkMuted mt-3 leading-relaxed">
-        TUS hazırlığında bütün günü karta gömmen gerekmez. Unutmayı önleyen tekrarlara günde <strong>60–125 dakika</strong> ayır;
-        her gün <strong>2–4+ saati</strong> konuyu anlamaya, çıkmış soruya ve deneme analizine bırak.
+        Kart tekrarına günde <strong>60–125 dakika</strong> ayır. Kalan zamanı, en az <strong>2–4 saati</strong>, konuyu anlamaya,
+        çıkmış soruya ve deneme analizine bırak.
       </p>
     </div>
 
-    <!-- FSRS-6 mechanics & Target Retention -->
-    <div class="grid lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-7 space-y-4">
-        <h3 class="display text-subsection tracking-tightest text-ink">
-          Pasif okuma neden yetmez? FSRS-6 ile SM-2’nin farkı
-        </h3>
-        <p class="text-inkMuted leading-relaxed">
-          Konu kitabını fosforlu kalemle yeniden okuyunca konu tanıdık gelir. Ama sınav sabahı birbirine benzeyen iki şık arasındaki
-          ince klinik ayrımı kendin hatırlaman gerekir; yeniden okumak bu gücü pek artırmaz. Cevabı görmeden hatırlamaya çalışmak
-          (aktif hatırlama) ve aralıklı tekrar birlikte çalışır: bilgiyi tam unutmak üzereyken tazelersin.
-        </p>
-        <p class="text-inkMuted leading-relaxed">
-          Klasik SM-2 algoritması sabit kolaylık çarpanlarıyla çalışır. <strong>FSRS-6</strong> ise her kart için üç değeri ayrı izler:
-          <strong>kararlılık</strong> (hatırlama olasılığının %100’den %90’a düşmesi için geçen süre), <strong>zorluk</strong> ve
-          <strong>hatırlanabilirlik</strong>. Yaklaşık 1.000 tekrar biriktirdiğinde TusAnkim’de <strong>Parametreleri optimize et</strong>
-          seçeneğiyle tekrar takvimini kendi hafızana göre ayarlayabilirsin.
-        </p>
-      </div>
+    <ol role="list" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
+      {WORKFLOW_STEPS.map((item, index) => (
+        <li class="border-t border-line pt-5">
+          <p class="text-sm font-semibold text-teal">{index + 1}. adım</p>
+          <h3 class="display text-base text-ink mt-1.5 leading-snug">{item.name}</h3>
+          <p class="text-sm font-semibold text-ink mt-2">{item.summary}</p>
+          <p class="text-sm text-inkMuted mt-2 leading-relaxed">{item.detail}</p>
+        </li>
+      ))}
+    </ol>
 
-      <div class="lg:col-span-5 border-t border-line pt-5 space-y-3">
-        <h3 class="display text-lg text-ink">Hangi hedef hatırlama oranını seçmeli?</h3>
-        <dl class="space-y-2.5 text-sm">
-          <div class="border-t border-lineLight pt-3">
-            <dt class="font-bold text-ink">%90 (0,90) · Varsayılan</dt>
-            <dd class="text-xs text-inkMuted mt-1 leading-relaxed">
-              Çoğu TUS adayı için kalıcılık ile günlük süre arasındaki en iyi denge. Günlük tekrar sayısı altından kalkılır düzeyde kalır.
-            </dd>
-          </div>
-          <div class="border-t border-lineLight pt-3">
-            <dt class="font-bold text-ink">%85 (0,85) · İntörnlük ve ağır nöbet</dt>
-            <dd class="text-xs text-inkMuted mt-1 leading-relaxed">
-              Günlük tekrarı belirgin biçimde azaltır. Zamanı dar olan intörnlere ve çalışan hekimlere uygundur.
-            </dd>
-          </div>
-          <div class="border-t border-lineLight pt-3">
-            <dt class="font-bold text-warm">%93–%95+ · Dikkat, tekrar çok artar</dt>
-            <dd class="text-xs text-inkMuted mt-1 leading-relaxed">
-              Hatırlamayı yalnız birkaç puan artırır ama tekrar aralıklarını kısaltır ve günlük süreyi hızla katlar.
-            </dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-
-    <!-- 4-step daily & weekly TusAnkim workflow -->
-    <div class="pt-10 border-t border-line space-y-5">
-      <div class="max-w-3xl">
-        <h3 class="display text-subsection tracking-tightest text-ink">
-          4 adımda TUS çalışma rutini ve zaman takibi
-        </h3>
-        <p class="text-inkMuted mt-2 leading-relaxed text-sm">
-          Kart tekrarını konu, soru ve deneme çalışmalarınla aynı takvimde görürsen ne kadar ilerlediğini anlarsın.
-        </p>
-      </div>
-
-      <ol role="list" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
-        {WORKFLOW_STEPS.map((item) => (
-          <li class="border-t border-line pt-5">
-            <p class="text-sm font-semibold text-teal">Adım {item.step}</p>
-            <h4 class="display text-base text-ink mt-1.5 leading-snug">{item.name}</h4>
-            <p class="text-xs font-semibold text-ink mt-2">{item.summary}</p>
-            <p class="text-xs text-inkMuted mt-2 leading-relaxed">{item.detail}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-
-    <!-- Deneme analysis matrix -->
     <div class="pt-10 border-t border-line grid lg:grid-cols-12 gap-8 items-start">
       <div class="lg:col-span-5 space-y-3">
-        <h3 class="display text-subsection tracking-tightest text-ink">
-          Deneme sınavını ne zaman çözmeli, nasıl analiz etmeli?
-        </h3>
+        <h3 class="display text-subsection tracking-tightest text-ink">Deneme ne zaman, nasıl analiz edilir?</h3>
         <p class="text-sm text-inkMuted leading-relaxed">
           İlk turun yarısından sonra 2 haftada bir, son 2 ayda haftada bir tam süreli (Temel + Klinik) deneme çöz.
-          Zamanı kullanmayı öğrenir, yorgunluğa alışırsın. Netin denemeyi çözerken artmaz; ertesi gün yaptığın
-          <strong>hata sınıflandırmasıyla</strong> artar.
-        </p>
-        <p class="text-xs text-inkMuted leading-relaxed">
-          <strong class="text-ink">Platform notu:</strong> TusAnkim iPhone için geliştiriliyor; bugün web tarayıcıda (Mac, Windows, iPad, Android tarayıcı)
-          ücretsiz beta olarak çalışır. Kendi destelerini <code>.apkg</code> / <code>.colpkg</code> dosyalarıyla taşırsın; hazır TUS paketi ve ilerlemesi dışa aktarılamaz.
-          Otomatik bulut eşitleme, Android uygulaması ve Tercih Simülasyonu henüz hazır değil; geliştiriyoruz.
+          Ertesi gün yanlış ve boşlarını aşağıdaki üç gruba ayır. Puanın en çok bu ayrımla artar.
         </p>
       </div>
+      <dl class="lg:col-span-7 grid sm:grid-cols-3 gap-x-10 gap-y-8">
+        <div class="border-t border-line pt-5">
+          <dt class="text-sm font-semibold text-ink">A · Konuyu hiç görmemişim</dt>
+          <dd class="text-sm text-inkMuted leading-relaxed mt-2">
+            Hemen yeni kaynağa atlama. Sorunun dersini ve alt konusunu not al; sırası gelince o alt desteyi aç.
+          </dd>
+        </div>
+        <div class="border-t border-line pt-5">
+          <dt class="text-sm font-semibold text-ink">B · Çalıştım ama karıştırdım</dt>
+          <dd class="text-sm text-inkMuted leading-relaxed mt-2">
+            Puanı en hızlı bu grup getirir. İki kavramı ayıran bulguyu kısa bir karta yaz ve “deneme-yanlis” etiketiyle topla.
+          </dd>
+        </div>
+        <div class="border-t border-line pt-5">
+          <dt class="text-sm font-semibold text-ink">C · Soru kökünü yanlış okudum</dt>
+          <dd class="text-sm text-inkMuted leading-relaxed mt-2">
+            Nedeni çoğu zaman olumsuz soru kökü (“değildir”, “en az olası”) ya da süre baskısıdır. Denemeyi Kronometre ile gerçek sınav süresinde çöz.
+          </dd>
+        </div>
+      </dl>
+    </div>
 
-      <div class="lg:col-span-7 grid sm:grid-cols-3 gap-x-10 gap-y-8">
-        <article class="border-t border-line pt-5 space-y-2">
-          <p class="text-sm font-semibold text-teal">Tip A · Bilgi eksiği</p>
-          <p class="text-sm font-semibold text-ink">Konuyu hiç görmemişim</p>
-          <p class="text-xs text-inkMuted leading-relaxed">
-            Hemen yeni kaynağa atlama. Sorunun hangi dersten ve alt konudan geldiğini not al; sırası gelince o alt desteyi aç.
-          </p>
-        </article>
-        <article class="border-t border-line pt-5 space-y-2">
-          <p class="text-sm font-semibold text-warm">Tip B · İki şıkta kalma</p>
-          <p class="text-sm font-semibold text-ink">Çalıştım ama karıştırdım</p>
-          <p class="text-xs text-inkMuted leading-relaxed">
-            <strong>En çok puan getiren hata grubu budur.</strong> İki kavramı ayıran tek bulguyu kısa bir karta yaz ve <code>deneme-yanlis</code> etiketiyle takip et.
-          </p>
-        </article>
-        <article class="border-t border-line pt-5 space-y-2">
-          <p class="text-sm font-semibold text-inkMuted">Tip C · Dikkat ve süre</p>
-          <p class="text-sm font-semibold text-ink">Soru kökünü yanlış okudum</p>
-          <p class="text-xs text-inkMuted leading-relaxed">
-            Nedeni olumsuz soru kökleri (“değildir”, “en az olası”) ve süre baskısıdır. Denemeleri Kronometre ile gerçek sınav saatinde ve süresinde çöz.
-          </p>
-        </article>
+    <div class="pt-10 border-t border-line grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 space-y-4">
+        <h3 class="display text-subsection tracking-tightest text-ink">Neden kart tekrarı?</h3>
+        <p class="text-inkMuted leading-relaxed">
+          Konu kitabını yeniden okuyunca konu tanıdık gelir. Sınavda ise iki benzer şık arasındaki ayrımı kendin hatırlaman gerekir.
+          Cevabı görmeden hatırlamaya çalışmak, aynı metni yeniden okumaktan daha kalıcı öğrenmeyle ilişkilidir
+          (<a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener noreferrer" class="text-teal underline underline-offset-2 hover:text-tealDark">Roediger ve Karpicke, 2006<span class="sr-only"> (yeni sekmede açılır)</span></a>).
+        </p>
+        <p class="text-inkMuted leading-relaxed">
+          <span lang="en">FSRS-6</span> her kart için kararlılık, zorluk ve hatırlanabilirliği ayrı izler ve kartı unutmaya yaklaştığında gösterir.
+          Yaklaşık 1.000 tekrar biriktirdiğinde <strong>Parametreleri optimize et</strong> ile takvimi kendi cevaplarına göre ayarlayabilirsin.
+        </p>
+      </div>
+      <div class="lg:col-span-5 border-t border-line pt-5 space-y-3">
+        <h3 class="display text-lg text-ink">Hedef hatırlama kaç olmalı?</h3>
+        <dl class="space-y-2.5 text-sm">
+          <div class="border-t border-lineLight pt-3">
+            <dt class="font-semibold text-ink">%90 (0,90) · varsayılan</dt>
+            <dd class="text-sm text-inkMuted mt-1 leading-relaxed">Çoğu aday için uygun. Günlük tekrar sayısı altından kalkılır düzeyde kalır.</dd>
+          </div>
+          <div class="border-t border-lineLight pt-3">
+            <dt class="font-semibold text-ink">%85 (0,85) · intörnlük ve yoğun nöbet</dt>
+            <dd class="text-sm text-inkMuted mt-1 leading-relaxed">Günlük tekrar belirgin biçimde azalır. Zamanı dar olan intörnlere ve çalışan hekimlere uyar.</dd>
+          </div>
+          <div class="border-t border-lineLight pt-3">
+            <dt class="font-semibold text-warm">%93–%95 ve üstü · tekrar çok artar</dt>
+            <dd class="text-sm text-inkMuted mt-1 leading-relaxed">Hatırlama birkaç puan artar ama aralıklar kısalır ve günlük süre hızla katlanır.</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </div>

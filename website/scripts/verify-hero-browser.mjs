@@ -45,7 +45,7 @@ for (const engine of ['chromium', 'webkit']) {
       await root.locator('[data-slide]').nth(3).locator('a').focus();
       await page.keyboard.press('Tab');
       assert(await page.evaluate(()=>!document.activeElement.closest('[data-slide][inert]')));
-      for(const [route,selector,name] of [['/fiyatlar/','[data-tiers]','fiyat'],['/ozellikler/','.feature-scene','ozellikler']]) {
+      for(const [route,selector,name] of [['/fiyatlar/','[data-tiers]','fiyat'],['/ozellikler/','#kartlar','ozellikler']]) {
         await page.goto(origin+route); await page.evaluate(()=>document.fonts.ready);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
         assert.equal(await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>i.complete && i.naturalWidth===0).length),0);

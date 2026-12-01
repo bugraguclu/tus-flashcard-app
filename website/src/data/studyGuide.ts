@@ -42,11 +42,11 @@ if (!exam1 || !exam2) throw new Error('Missing 2027 exams in exams.json');
 export const GUIDE_META = {
   title: 'TUS Çalışma Rehberi 2027: Plan ve FSRS-6 | TusAnkim',
   description:
-    '2027 TUS çalışma rehberi: günde kaç kart çalışmalı, 11 branşa nasıl zaman ayırmalı, puan nasıl hesaplanır, sınav ne zaman? Sık takılınan 7 soruna çözümler.',
+    '2027 TUS çalışma rehberi: sınav tarihleri, hazırlık süresine göre günlük kart sayısı, 11 dersin ağırlığı, puan hesabı ve sık takılınan 7 durum.',
   kicker: 'TUS çalışma rehberi · 2027',
-  h1: 'TUS çalışma rehberi: plan, 11 branş ve FSRS-6',
+  h1: 'TUS’a nasıl çalışılır? 2027 çalışma rehberi',
   lead:
-    'Sınava kaç gün kaldığına bak, günlük temponu ona göre kur. Bu rehber 2027 ÖSYM takvimini, son 30 günde ne yapacağını, 11 branşın puana etkisini ve TUS hazırlığında en çok takılınan 7 sorunun çözümünü anlatır.',
+    'Önce sınava kaç gün kaldığına bak ve günlük temponu ona göre seç. Her gün önce kart tekrarlarını bitir, kalan zamanı konuya, soruya ve denemeye ver. Bu sayfada bunun için gereken tarihler, sayılar ve kurallar var.',
 } as const;
 
 export interface GuideTocItem {
@@ -55,15 +55,15 @@ export interface GuideTocItem {
 }
 
 export const GUIDE_TOC: GuideTocItem[] = [
-  { id: 'hizli-ozet', label: 'Hızlı özet' },
-  { id: 'tempo-ve-profiller', label: 'Çalışma temposu' },
+  { id: 'hizli-ozet', label: 'Kısa cevap' },
   { id: 'tus-takvimi', label: '2027 takvimi' },
-  { id: 'brans-stratejisi', label: '11 Branş' },
-  { id: 'puan-ve-mevzuat', label: 'Puan ve mevzuat' },
-  { id: 'fsrs-ve-hacim', label: 'FSRS-6 ve rutin' },
+  { id: 'tempo-ve-profiller', label: 'Günlük tempo' },
+  { id: 'brans-stratejisi', label: 'Dersler' },
+  { id: 'puan-ve-mevzuat', label: 'Puan ve kurallar' },
+  { id: 'fsrs-ve-hacim', label: 'Günlük düzen' },
   { id: 'kartlari-dene', label: 'Kartları dene' },
-  { id: 'zorluklar', label: '7 zorluk ve çözüm' },
-  { id: 'rehber-sss', label: 'Sık Sorulanlar' },
+  { id: 'zorluklar', label: 'Takıldığında' },
+  { id: 'rehber-sss', label: 'Sık sorulanlar' },
   { id: 'kaynaklar', label: 'Kaynaklar' },
 ];
 
@@ -73,8 +73,6 @@ export interface BranchStudyNote {
   /** Matches `catalog.json` `courses[].id` exactly. */
   catalogId: string;
   group: 'Temel' | 'Klinik';
-  /** Official ÖSYM question count per TUS sitting (2024–2026 standard 100+100 format). */
-  examQuestionsLabel: string;
   /** Concise study guidance grounded in exam format & catalog coverage. */
   focus: string;
   priorityTag: 'Kart ağırlıklı' | 'Kart ve soru dengeli' | 'Atlas ve vaka da gerekir';
@@ -85,15 +83,13 @@ export const BRANCH_STUDY_NOTES: BranchStudyNote[] = [
     ders: 'Anatomi',
     catalogId: 'bka-anatomi',
     group: 'Temel',
-    examQuestionsLabel: '13 soru',
     priorityTag: 'Atlas ve vaka da gerekir',
-    focus: 'Baş-boyun, nöroanatomi ve komşuluklarda kartların yanına görsel atlas aç, Görsel Gizleme kartlarını kullan.',
+    focus: 'Baş-boyun, nöroanatomi ve komşuluklarda kartları görsel atlasla birlikte çalış.',
   },
   {
     ders: 'Fizyoloji-Histoloji-Embriyoloji',
     catalogId: 'bka-fhe',
     group: 'Temel',
-    examQuestionsLabel: '15 soru',
     priorityTag: 'Kart ve soru dengeli',
     focus: 'Hücre ve doku histolojisini, temel fizyoloji mekanizmalarını Dahiliye ve Farmakolojiyle bağlantı kurarak çalış.',
   },
@@ -101,7 +97,6 @@ export const BRANCH_STUDY_NOTES: BranchStudyNote[] = [
     ders: 'Biyokimya',
     catalogId: 'bka-biyokimya',
     group: 'Temel',
-    examQuestionsLabel: '18 soru',
     priorityTag: 'Kart ağırlıklı',
     focus: 'Enzim eksiklikleri, hız kısıtlayıcı basamaklar ve vitamin-kofaktörler kart tekrarıyla çabuk nete döner.',
   },
@@ -109,7 +104,6 @@ export const BRANCH_STUDY_NOTES: BranchStudyNote[] = [
     ders: 'Mikrobiyoloji',
     catalogId: 'bka-mikrobiyoloji',
     group: 'Temel',
-    examQuestionsLabel: '18 soru',
     priorityTag: 'Kart ağırlıklı',
     focus: 'Bakteriyoloji ve virolojide etken, virülans, tanı ve ilk tercih tedavi eşleştirmelerini her gün küçük bloklarla tekrar et.',
   },
@@ -117,7 +111,6 @@ export const BRANCH_STUDY_NOTES: BranchStudyNote[] = [
     ders: 'Patoloji',
     catalogId: 'bka-patoloji',
     group: 'Temel',
-    examQuestionsLabel: '18 soru',
     priorityTag: 'Kart ve soru dengeli',
     focus: 'Genel patoloji ve sistem morfolojisi. Histopatolojik ayırt edici bulguları klinik vakayla bağlayarak çalış.',
   },
@@ -125,15 +118,13 @@ export const BRANCH_STUDY_NOTES: BranchStudyNote[] = [
     ders: 'Farmakoloji',
     catalogId: 'bka-farmakoloji',
     group: 'Temel',
-    examQuestionsLabel: '18 soru',
     priorityTag: 'Kart ağırlıklı',
-    focus: 'Etki mekanizması, önemli yan etkiler ve kontrendikasyonlar. TUS dersleri içinde kart tekrarına en uygun ders budur.',
+    focus: 'Etki mekanizması, önemli yan etkiler ve kontrendikasyonlar. Son 6 TUS’ta kartların en çok karşılık bulduğu ders.',
   },
   {
     ders: 'Dahiliye',
     catalogId: 'bka-dahiliye',
     group: 'Klinik',
-    examQuestionsLabel: '24 soru',
     priorityTag: 'Kart ve soru dengeli',
     focus: 'Hematoloji, kardiyoloji ve endokrinolojide tanı kriterini ve ilk basamak yaklaşımı çalış; üstüne çıkmış vaka sorusu çöz.',
   },
@@ -141,7 +132,6 @@ export const BRANCH_STUDY_NOTES: BranchStudyNote[] = [
     ders: 'Pediatri',
     catalogId: 'bka-pediatri',
     group: 'Klinik',
-    examQuestionsLabel: '24–25 soru',
     priorityTag: 'Kart ağırlıklı',
     focus: 'Yenidoğan, aşı takvimi, döküntülü hastalıklar ve metabolizma. Soru sayısı yüksek, bu yüzden erken başla.',
   },
@@ -149,7 +139,6 @@ export const BRANCH_STUDY_NOTES: BranchStudyNote[] = [
     ders: 'Genel Cerrahi',
     catalogId: 'bka-genel-cerrahi',
     group: 'Klinik',
-    examQuestionsLabel: '20 soru',
     priorityTag: 'Atlas ve vaka da gerekir',
     focus: 'Sorular çoğunlukla algoritma ve acil cerrahi yönetimden gelir. Kart tekrarının üstüne travma ve GİS vaka sorusu çöz.',
   },
@@ -157,17 +146,15 @@ export const BRANCH_STUDY_NOTES: BranchStudyNote[] = [
     ders: 'Kadın Doğum',
     catalogId: 'bka-kadin-dogum',
     group: 'Klinik',
-    examQuestionsLabel: '10 soru',
     priorityTag: 'Kart ve soru dengeli',
-    focus: 'Obstetri, jinekolojik onkolojide evreleme ve acil gebelik yönetimi. Konu görece dar olduğu için netin istikrarlı kalır.',
+    focus: 'Obstetri, jinekolojik onkolojide evreleme ve acil gebelik yönetimi. Soru sayısı az; kartların yanına çıkmış vaka sorusu ekle.',
   },
   {
     ders: 'Küçük Stajlar',
     catalogId: 'bka-kucuk-stajlar',
     group: 'Klinik',
-    examQuestionsLabel: '21–22 soru',
     priorityTag: 'Atlas ve vaka da gerekir',
-    focus: 'Nöroloji, göz, dermatoloji, KBB, psikiyatri derken 15 alt branşa yayılır. Son haftaya bırakma, küçük parçalarla döndür.',
+    focus: 'Nöroloji, göz, dermatoloji, KBB ve psikiyatri gibi birçok küçük daldan gelir. Son haftaya bırakma, küçük parçalarla döndür.',
   },
 ];
 
@@ -179,9 +166,9 @@ export interface StruggleItem {
 
 export const TUS_STRUGGLES: StruggleItem[] = [
   {
-    title: 'Okuduğunu unutuyorsun, 11 branşı aynı anda aklında tutamıyorsun',
+    title: 'Okuduğunu unutuyorsun, 11 dersi aynı anda aklında tutamıyorsun',
     why:
-      'Fakültede komite sınavları 2–4 haftalık bilgiyi ölçer. TUS ise 6 Temel ve 5 Klinik branşın ince ayrıntılarını aynı gün, 200 soruda sorar. Kalın konu kitabını baştan sona yeniden okumak aylar alır; ilk çalıştığın dersi sınav ayında hiç çalışmamış gibi hissedersin.',
+      'Fakültede komite sınavları 2–4 haftalık bilgiyi ölçer. TUS ise 6 Temel ve 5 Klinik dersin ince ayrıntılarını aynı gün, 200 soruda sorar. Kalın konu kitabını baştan sona yeniden okumak aylar alır; ilk çalıştığın dersi sınav ayında hiç çalışmamış gibi hissedersin.',
     steps: [
       'Bir konuyu okuduğun gün o alt destenin boşluk doldurma kartlarını aç. Cevabı görmeden kendin hatırlamaya çalış.',
       'Hedef hatırlamayı %90’da (0,90) tut. Kartı ne zaman göstereceğine FSRS-6 karar versin; aralık kartın zorluğuna göre dakikalardan aylara kendiliğinden uzar.',
@@ -216,7 +203,7 @@ export const TUS_STRUGGLES: StruggleItem[] = [
     steps: [
       'Çalışma Planı aracında haftada 5 ya da 6 gün yeni kart aç. Nöbet ve dinlenme günlerinde yeni kart açma, yalnız tekrar yap.',
       'Kronometre’de 50 dakika çalışma, 10 dakika mola hatırlatıcısını kullan. Kendine günlük bir üst sınır koy ve onu aşma.',
-      'Nöbet ertesi yorgunken konu okumaya zorlanma; 15–20 dakikada vadesi gelen kartları bitir. Ritmi korumak, sıfırdan başlamaktan çok daha kolaydır.',
+      'Nöbet ertesi yorgunken konu okumaya zorlanma; 15–20 dakikada vadesi gelen kartları bitir. Ertesi gün kaldığın yerden devam edersin.',
     ],
   },
   {
@@ -226,7 +213,7 @@ export const TUS_STRUGGLES: StruggleItem[] = [
     steps: [
       `Her branş için tek bir ana konu kaynağı ve bitirebileceğin tek bir kart destesi seç (örneğin ${totalCards} kartlık BKA TUS paketi).`,
       `Son 6 TUS verisinde konu kapsamı ${pct(refSummary.overall.konuKapsamiOran)}, çözüm desteği ${pct(refSummary.overall.destekOran)}. Aradaki fark şunu gösterir: konuyu görmüş olmak yetmez, sorunun sorduğu ayırt edici bilgiyi kendin hatırlaman gerekir.`,
-      'Notlarında eksik gördüğün yerleri uzun paragraf yerine tek bilgi soran kısa kartlara çevir. Yanlış cevapladığın kartta Zor’a değil, her zaman Tekrar’a bas.',
+      'Notlarında eksik gördüğün yerleri uzun paragraf yerine tek bilgi soran kısa kartlara çevir.',
     ],
   },
   {
@@ -314,7 +301,7 @@ export const GUIDE_FAQS: GuideFaq[] = [
   },
   {
     q: 'TUS’ta %5 puan kesintisi kimlere uygulanır ve net hedefini nasıl değiştirir?',
-    a: 'Kesinti uzmanlık eğitimine devam ederken sınava girenlere, istifa edenlere ve yerleşip süresi içinde başlamayanlara uygulanır. Bu kişilerin takip eden ilk sınavdaki mesleki bilgi puanından %5 düşülür (× 0,95). Dayanağı Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliği ve oranı %2’den %5’e çıkaran 16 Mayıs 2024 değişikliğidir. Kesinti yokken 65 Klinik puanı yaklaşık 130 net eder. %5 kesinti varken kesinti sonrası aynı 65 puana ulaşmak için yaklaşık 68,4 ham puan (~143 net) gerekir. Güncel koşullar için ÖSYM kılavuzuna bak.',
+    a: 'Uzmanlık eğitimine devam ederken sınava girersen, girdiğin her sınavda puanından %5 düşülür (× 0,95). Eğitimdeyken istifa edersen ya da yerleşip eğitime başlamazsan kesinti, ÖSYM’nin yaptığı takip eden ilk sınavda uygulanır. Dayanağı Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliği md. 13/3 ve oranı %2’den %5’e çıkaran 16 Mayıs 2024 değişikliğidir. Kesinti yokken 65 Klinik puanı yaklaşık 130 net eder; %5 kesintiyle aynı 65 puan için yaklaşık 68,4 ham puan (~143 net) gerekir. Kesin kurallar için sınava gireceğin dönemin ÖSYM kılavuzuna bak.',
   },
   {
     q: 'FSRS-6 hedef hatırlama oranı TUS için %85 mi, %90 mı, %93 mü olmalı?',
@@ -330,7 +317,7 @@ export const GUIDE_FAQS: GuideFaq[] = [
   },
   {
     q: 'TusAnkim hangi cihazlarda çalışır ve BKA TUS paketi dışa aktarılır mı?',
-    a: 'TusAnkim iPhone için geliştiriliyor. Bugün web tarayıcısında (Mac, Windows, iPad, Android tarayıcı) ücretsiz beta olarak çalışır; kartların ve çalışma geçmişin cihazında kalır. Kendi .apkg ve .colpkg destelerini içe ve dışa aktarabilirsin. Hazır BKA TUS paketi ve ilerlemesi dışa aktarılamaz. Otomatik bulut eşitleme, Android uygulaması ve Tercih Simülasyonu henüz hazır değil; geliştiriyoruz.',
+    a: 'TusAnkim’in iPhone uygulamasını geliştiriyoruz. Bugün tarayıcıda (Mac, Windows, iPad, Android) çalışır; kartların ve çalışma geçmişin cihazında kalır. Kendi .apkg ve .colpkg destelerini içe ve dışa aktarabilirsin. Hazır BKA TUS paketi ve ilerlemesi dışa aktarılamaz. Cihazlar arası eşitleme ve Android uygulaması henüz yok.',
   },
 ];
 
@@ -349,6 +336,16 @@ export const OFFICIAL_SOURCES = [
     title: 'Resmî Gazete — Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliği',
     url: 'https://www.resmigazete.gov.tr/eskiler/2022/09/20220903-2.htm',
     note: 'Puan kesintisi (%5) ve yerleştirme hükümleri',
+  },
+  {
+    title: 'Roediger ve Karpicke (2006), Psychological Science — Test-Enhanced Learning',
+    url: 'https://doi.org/10.1111/j.1467-9280.2006.01693.x',
+    note: 'Kendini sınamanın yeniden okumaya göre daha kalıcı öğrenmeyle ilişkisi',
+  },
+  {
+    title: 'Cepeda ve ark. (2006), Psychological Bulletin — Distributed Practice',
+    url: 'https://doi.org/10.1037/0033-2909.132.3.354',
+    note: 'Aralıklı tekrar üzerine çalışmaların derlemesi',
   },
   {
     title: 'ACM KDD ’22 — A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling',
@@ -384,8 +381,8 @@ export const GUIDE_SEARCH_ENTRIES: WebsiteSearchEntry[] = [
   },
   {
     type: 'Sayfa',
-    title: 'TUS’ta 11 branşın soru dağılımı ve ders çalışma stratejisi',
-    sub: '6 Temel ve 5 Klinik branşta soru sayıları, BKA kart sayısı, son 6 TUS çözüm desteği ve her derste neye odaklanmalı.',
+    title: 'TUS’ta 11 dersin soru dağılımı ve neye odaklanmalı',
+    sub: '6 Temel ve 5 Klinik derste son 6 TUS’taki ortalama soru sayısı, BKA kart sayısı, çözüm desteği ve her derste neye odaklanmalı.',
     url: '/tus-calisma-rehberi/#brans-stratejisi',
     terms: 'tus dersleri hangi dersten kaç soru anatomi fizyoloji biyokimya mikrobiyoloji patoloji farmakoloji dahiliye pediatri genel cerrahi kadın doğum küçük stajlar',
   },
@@ -398,14 +395,14 @@ export const GUIDE_SEARCH_ENTRIES: WebsiteSearchEntry[] = [
   },
   {
     type: 'Sayfa',
-    title: 'TUS’ta FSRS-6 aralıklı tekrar ve günlük çalışma rutini',
-    sub: 'Pasif okuma ile aktif hatırlamanın farkı, FSRS-6’nın izlediği üç değer, %85/%90/%93 hedef hatırlama ve Kronometre ile günlük düzen.',
+    title: 'TUS’ta günlük çalışma düzeni, FSRS-6 ve deneme analizi',
+    sub: '4 adımlık günlük düzen, deneme analizi, aktif hatırlama, FSRS-6 ve %85/%90/%93 hedef hatırlama.',
     url: '/tus-calisma-rehberi/#fsrs-ve-hacim',
     terms: 'aralıklı tekrar fsrs-6 sm-2 hedef hatırlama aktif hatırlama active recall kronometre çalışma programı rutin',
   },
   {
     type: 'Sayfa',
-    title: 'TUS çalışırken en çok zorlanılan 7 alan ve çözümleri',
+    title: 'TUS çalışırken sık takılınan 7 durum ve ne yapmalı',
     sub: 'Okuduğunu unutma, biriken tekrarlar, Temel/Klinik dengesi, nöbet ve intörnlük, deneme platosu ve son ay paniği.',
     url: '/tus-calisma-rehberi/#zorluklar',
     terms: 'tus zorluklar unutma tekrar yığılması kart birikmesi tekrar borcu nöbet intörnlük tükenmişlik deneme platosu 55 65 puan son ay panik kaynak dağınıklığı leech',

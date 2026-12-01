@@ -4,17 +4,12 @@ import exams from '../../data/exams.json';
 <section id="tus-takvimi" tabindex="-1" class="guide-section py-12 sm:py-16 bg-white border-b border-line" aria-labelledby="calendar-heading">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 grid lg:grid-cols-12 gap-8 items-start">
     <div class="lg:col-span-4">
-      <h2 id="calendar-heading" class="display text-section tracking-tightest text-ink">
-        2027 TUS tarihleri ve takvime göre planlama
-      </h2>
-      <p class="text-inkMuted mt-3 leading-relaxed text-sm">{exams.sourceNote}</p>
-      <p class="text-inkMuted mt-2 leading-relaxed text-sm">
-        Sınav gününden geriye doğru sayarken ilk turun bitişini sınav sabahına koyma; <strong>14–30 gün öncesine</strong> koy.
-        Bu sürede yeni bilgi yığma, deneme analizi ve olgun kartların tekrarını yap.
+      <h2 id="calendar-heading" class="display text-section tracking-tightest text-ink">2027 TUS tarihleri</h2>
+      <p class="text-inkMuted mt-3 leading-relaxed text-sm">
+        Planını kurarken ilk turun bitişini sınavdan <strong>14–30 gün önceye</strong> koy. Kalan günler tekrar ve deneme içindir.
       </p>
-      <a href="/calisma-plani/" class="text-link mt-2">
-        2027 sınavını seç, planını kur →
-      </a>
+      <p class="text-inkMuted mt-2 leading-relaxed text-sm">{exams.sourceNote}</p>
+      <a href="/calisma-plani/" class="text-link mt-2">Bu tarihle planını çıkar</a>
     </div>
 
     <ul role="list" class="lg:col-span-8 grid sm:grid-cols-2 gap-x-10 gap-y-8">
@@ -53,7 +48,6 @@ import exams from '../../data/exams.json';
 
 <script>
   import { daysUntilExamIso, todayUtcMs } from '../../lib/studyPlannerTypes';
-
   // Use the exact same calendar-day calculation as /calisma-plani/ so counts match at every hour
   // and exam morning shows "Bugün" rather than "1 gün kaldı".
   const todayMs = todayUtcMs();

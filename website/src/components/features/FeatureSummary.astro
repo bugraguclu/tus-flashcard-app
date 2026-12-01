@@ -1,46 +1,90 @@
 ---
-import catalog from '../../data/generated/catalog.json';
-import ref from '../../data/generated/references-summary.json';
-import { num } from '../../lib/format';
+// The facts a learner checks before trying the app: who it is for, where it runs, where the data
+// lives, what it costs (offer.json) and how it relates to Anki. Then one way in.
+import { SITE } from '../../config';
+import offer from '../../data/offer.json';
 
-const t = catalog.totals;
-const o = ref.overall;
+const tier = (id: string) => {
+  const found = offer.tiers.find((item) => item.id === id);
+  if (!found) throw new Error(`Missing tier in offer.json: ${id}`);
+  return found;
+};
+const gold = tier('gold');
+const cards = tier('study-cards');
 ---
-<section id="kisaca" class="scroll-mt-24 bg-surfaceSoft border-b border-line" aria-labelledby="kisaca-heading">
-  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12 sm:py-16 grid lg:grid-cols-12 gap-8 lg:gap-12">
-    <div class="lg:col-span-5 reveal">
-      <h2 id="kisaca-heading" class="display text-section tracking-tightest text-ink">TusAnkim nedir?</h2>
-      <p data-speakable class="mt-4 text-inkMuted leading-relaxed">
-        TusAnkim, TUS’a (Tıpta Uzmanlık Sınavı) hazırlanan hekimler ve tıp öğrencileri için Türkçe bir aralıklı tekrar uygulamasıdır.
-        İçinde {num(t.cards)} hazır kart var; hangi kartı hangi gün tekrar edeceğini <span lang="en">FSRS-6</span> hesaplar.
-        Kartların, tekrar geçmişin ve yedeklerin cihazında kalır. Kartların işe yarayıp yaramadığını da son 6 TUS’un {num(o.soru)} sorusu üzerinden açıkça gösteriyoruz.
-      </p>
-    </div>
-    <dl class="lg:col-span-7 grid sm:grid-cols-2 gap-px rounded-xl overflow-hidden border border-line bg-line reveal" style="--d: 80ms">
-      <div class="bg-white p-5">
-        <dt class="text-sm font-semibold text-inkMuted">Kimin için</dt>
-        <dd class="mt-1.5 text-sm text-ink leading-relaxed">Stajyer ve intörn tıp öğrencileri ile TUS’a hazırlanan pratisyen hekimler.</dd>
+<section id="kisaca" class="scroll-mt-24 py-14 sm:py-20 bg-white border-b border-line" aria-labelledby="kisaca-heading">
+  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
+    <h2 id="kisaca-heading" class="display text-section tracking-tightest text-ink">Başlamadan önce bilmen gerekenler</h2>
+    <dl class="facts mt-8">
+      <div>
+        <dt>Kimin için</dt>
+        <dd>TUS’a hazırlanan tıp öğrencileri, intörnler ve pratisyen hekimler.</dd>
       </div>
-      <div class="bg-white p-5">
-        <dt class="text-sm font-semibold text-inkMuted">Nerede çalışır</dt>
-        <dd class="mt-1.5 text-sm text-ink leading-relaxed">iPhone uygulamasını geliştiriyoruz. Bugün Mac, Windows, iPad ve Android’de tarayıcıdan ücretsiz kullanabilirsin; internet yokken de açılır.</dd>
+      <div>
+        <dt>Nerede çalışır</dt>
+        <dd>Bugün tarayıcıda: Mac, Windows, iPad ve Android. iPhone uygulamasını geliştiriyoruz. Cihazlar arası eşitleme henüz yok.</dd>
       </div>
-      <div class="bg-white p-5">
-        <dt class="text-sm font-semibold text-inkMuted">İçerik</dt>
-        <dd class="mt-1.5 text-sm text-ink leading-relaxed">{num(t.cards)} kart, {t.courses} ders, {t.topicSubdecks} konu alt destesi. Kendi destelerini de ekleyebilirsin.</dd>
+      <div>
+        <dt>İnternet</dt>
+        <dd>Uygulamayı bir kez açtıktan sonra internet olmadan da açılır.</dd>
       </div>
-      <div class="bg-white p-5">
-        <dt class="text-sm font-semibold text-inkMuted">Araçlar</dt>
-        <dd class="mt-1.5 text-sm text-ink leading-relaxed">Kronometre, Çalışma Takvimi, Çalışma Planlama ve TUS puan hesaplayıcısı.</dd>
+      <div>
+        <dt>Verilerin</dt>
+        <dd>Kartların, tekrar geçmişin ve yedeklerin cihazında kalır; hesap açman gerekmez. Tarayıcı verilerini silersen koleksiyon da silinir, bu yüzden önemli çalışmanı dışa aktararak sakla.</dd>
       </div>
-      <div class="bg-white p-5">
-        <dt class="text-sm font-semibold text-inkMuted">Anki uyumu</dt>
-        <dd class="mt-1.5 text-sm text-ink leading-relaxed">Kişisel <code>.apkg</code> / <code>.colpkg</code> destelerini görselleri ve tekrar geçmişiyle birlikte alır, aynı şekilde geri verir.</dd>
+      <div>
+        <dt>Ücret</dt>
+        <dd>
+          Ücretsiz planda günde 100 karta kadar reklamsız çalışırsın. {gold.name} {gold.period} {gold.price}; reklamı ve kart limitini kaldırır.
+          Hazır kartların tamamı {cards.name} planında: {cards.period} {cards.price}.
+          <a href="/fiyatlar/">Planları karşılaştır</a>
+        </dd>
       </div>
-      <div class="bg-white p-5">
-        <dt class="text-sm font-semibold text-inkMuted">Kim hazırlıyor</dt>
-        <dd class="mt-1.5 text-sm text-ink leading-relaxed">TusAnkim ekibi. Bağımsız bir projeyiz; Anki veya Ankitects ile bağlantımız yok.</dd>
+      <div>
+        <dt>Anki ile ilişkisi</dt>
+        <dd>TusAnkim bağımsız bir projedir; Anki ya da Ankitects ile bağlantımız yok. Anki’nin deste dosyalarını okur ve yazar.</dd>
       </div>
     </dl>
   </div>
 </section>
+
+<section class="py-14 sm:py-16 bg-surfaceSoft" aria-labelledby="feature-start-heading">
+  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div class="max-w-2xl">
+      <h2 id="feature-start-heading" class="display text-section tracking-tightest text-ink">Denemek için hesap gerekmez</h2>
+      <p class="mt-3 text-inkMuted leading-relaxed">Uygulamayı tarayıcıda aç, bir deste seç ve ilk kartını çalış. Nereden başlayacağını hızlı başlangıç rehberi adım adım anlatır.</p>
+    </div>
+    <div class="flex flex-wrap gap-3 shrink-0">
+      <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="button-primary">Uygulamayı aç<span class="sr-only"> (yeni sekmede açılır)</span></a>
+      <a href="/hizli-baslangic/" class="button-secondary">Hızlı başlangıç</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .facts {
+    display: grid;
+    border-block-start: 1px solid #dde1e4;
+  }
+  .facts > div {
+    display: grid;
+    gap: 0.25rem 2rem;
+    padding-block: 1.125rem;
+    border-block-end: 1px solid #dde1e4;
+  }
+  .facts dt { font-weight: 600; color: #24292c; }
+  .facts dd { color: #596166; line-height: 1.65; max-inline-size: 44rem; }
+  .facts a {
+    display: flex;
+    inline-size: fit-content;
+    align-items: center;
+    min-block-size: 2.75rem;
+    color: #0e7469;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  @media (min-width: 768px) {
+    .facts > div { grid-template-columns: 12rem minmax(0, 1fr); }
+  }
+</style>

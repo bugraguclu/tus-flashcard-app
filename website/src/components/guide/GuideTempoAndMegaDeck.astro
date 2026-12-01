@@ -32,27 +32,6 @@ const sim180_60 = runPlanner({
   studyDaysPerWeek: 7,
   bufferDays: 0,
 });
-const sim270_60 = runPlanner({
-  ...DEFAULT_PLANNER_INPUT,
-  days: 270,
-  newPerDay: 60,
-  studyDaysPerWeek: 7,
-  bufferDays: 0,
-});
-const sim270_80 = runPlanner({
-  ...DEFAULT_PLANNER_INPUT,
-  days: 270,
-  newPerDay: 80,
-  studyDaysPerWeek: 7,
-  bufferDays: 0,
-});
-const sim365_80 = runPlanner({
-  ...DEFAULT_PLANNER_INPUT,
-  days: 365,
-  newPerDay: 80,
-  studyDaysPerWeek: 7,
-  bufferDays: 0,
-});
 
 const mine = sim180_60.target;
 const mega = sim180_60.mega;
@@ -94,16 +73,15 @@ const xTicks = [1, 60, 120, 180];
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
       <div class="max-w-2xl">
         <h2 id="tempo-heading" class="display text-section tracking-tightest text-ink">
-          Sınava kaç gün var? Temponu ona göre seç
+          Hazırlık süresine göre günlük tempo
         </h2>
         <p class="text-inkMuted mt-3 leading-relaxed">
-          Aşağıdaki sayıları elle yazmadık. {num(catalog.totals.cards)} kartın tamamını TusAnkim’in
-          <span lang="en">FSRS-6</span> simülatöründen (%{retention} hedef hatırlama) geçirdik. Her profil hazırlığı ikiye böler:
-          <strong>1. faz (yeni kart + tekrar)</strong> ve sınavdan önceki <strong>2. faz (yalnız tekrar + deneme)</strong>.
+          Kendine en yakın profili bul. Sayılar TusAnkim’in <span lang="en">FSRS-6</span> simülatöründen: {num(catalog.totals.cards)} kartın
+          tamamı, %{retention} hedef hatırlama. Her profilde önce yeni kart ve tekrar, sınavdan önceki son günlerde yalnız tekrar ve deneme var.
         </p>
       </div>
       <a href="/calisma-plani/" class="button-primary shrink-0 self-start lg:self-auto">
-        Kendi sınav tarihinle planla →
+        Kendi tarihinle hesapla
       </a>
     </div>
 
@@ -119,68 +97,29 @@ const xTicks = [1, 60, 120, 180];
           </p>
           <ul role="list" class="mt-3 space-y-1 text-sm text-ink tabular-nums">
             <li>İlk tur <strong>{sim.target.finishDay ?? sim.input.days}. günde</strong> biter</li>
-            <li>Ortalama <strong>{num(sim.target.avgCards)}</strong> kart/gün (<strong>~{formatDurationTr(sim.target.avgMinutes)}</strong>)</li>
+            <li>Günde ortalama {num(sim.target.avgCards)} kart (~{formatDurationTr(sim.target.avgMinutes)})</li>
+            <li>En yoğun gün ~{formatDurationTr(sim.target.peakMinutes)} ({num(sim.target.peakCards)} kart)</li>
             <li>Haftada <strong>{sim.input.studyDaysPerWeek} gün</strong> · son <strong>{sim.target.reviewOnlyTailDays} gün</strong> tampon</li>
           </ul>
           <p class="mt-4 text-sm text-inkMuted leading-relaxed flex-1">{preset.tip}</p>
           <div class="mt-4 pt-3 border-t border-lineLight">
             <a href={plannerUrl} class="inline-flex items-center min-h-[2.75rem] text-sm font-semibold text-teal hover:text-tealDark underline underline-offset-4">
-              Bu profili planlayıcıda aç →
+              Bu profille planla
             </a>
           </div>
         </li>
       ))}
     </ol>
 
-    <!-- Horizon comparison table (synced directly with PLANNER_PRESETS / runPlanner) -->
-    <div class="mt-12 space-y-4">
-      <h3 id="ufuk-tablo-baslik" class="display text-subsection tracking-tightest text-ink">
-        Hazırlık süresine göre günlük kart sayısı ve süre
-      </h3>
-      <div class="guide-table-wrap" tabindex="0" role="region" aria-labelledby="ufuk-tablo-baslik">
-        <table class="guide-table">
-          <caption class="sr-only">4 aday profili için 120, 180, 270 ve 365 günlük TUS hazırlığında FSRS-6 (%{retention}) ile günlük kart sayısı, en yoğun günün süresi ve tampon gün karşılaştırması</caption>
-          <thead>
-            <tr>
-              <th scope="col">Aday profili ve süre</th>
-              <th scope="col">Günlük yeni kart ve düzen</th>
-              <th scope="col">İlk tur bitişi</th>
-              <th scope="col">Günlük ortalama</th>
-              <th scope="col">En yoğun gün</th>
-              <th scope="col">Sınav öncesi tampon</th>
-            </tr>
-          </thead>
-          <tbody class="tabular-nums">
-            {presetCards.map(({ preset, sim }) => (
-              <tr>
-                <th scope="row">{preset.title} ({preset.horizonLabel})</th>
-                <td data-col="Günlük yeni kart ve düzen">
-                  {sim.activePace} yeni / gün · haftada {sim.input.studyDaysPerWeek} gün
-                </td>
-                <td data-col="İlk tur bitişi">{sim.target.finishDay ?? sim.input.days}. gün</td>
-                <td data-col="Günlük ortalama">
-                  {num(sim.target.avgCards)} kart (~{formatDurationTr(sim.target.avgMinutes)})
-                </td>
-                <td data-col="En yoğun gün">
-                  ~{formatDurationTr(sim.target.peakMinutes)} ({num(sim.target.peakCards)} kart)
-                </td>
-                <td data-col="Sınav öncesi tampon">Son {sim.target.reviewOnlyTailDays} gün yalnız tekrar</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Moved from HomePlan.astro: Bitirilebilir deste vs Mega deste SVG chart & comparison -->
     <div id="mega-deste-kiyasi" tabindex="-1" class="guide-subanchor mt-14 pt-12 border-t border-line grid lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-5">
         <h3 class="display text-subsection tracking-tightest text-ink">
-          Bitirilebilir deste, bitmeyen desteden önce gelir
+          Deste büyüklüğü neden önemli?
         </h3>
         <p class="text-inkMuted mt-3 leading-relaxed">
-          Günde {P} yeni kartla {H} gün çalıştığını düşün. İlk aylarda iki destede de günlük kart sayısı birbirine yakındır.
-          Fark sınav sabahı ortaya çıkar: destenin ne kadarını bitirdin, kartlar konu ve deneme zamanını yedi mi?
+          Günde {P} yeni kartla {H} gün çalıştığını düşün. {totalCardsLabel} kartlık paketin ilk turu {mine.finishDay ?? H}. günde biter;
+          kalan günler tekrar ve deneme için kalır. {megaCardsLabel} kartlık bir deste aynı hızla {H} günde bitmez ve sınava kadar yeni kart açarsın.
+          İlk aylarda iki destede günlük kart sayısı birbirine yakındır.
         </p>
         <dl class="mt-6 space-y-4">
           <div>
@@ -245,46 +184,6 @@ const xTicks = [1, 60, 120, 180];
         </p>
       </figure>
     </div>
-
-    <!-- Compact Mega Deck numeric proof table -->
-    <div class="mt-8">
-      <div class="guide-table-wrap" tabindex="0" role="region" aria-label={`${totalCardsLabel} kartlık BKA TUS paketi ile ${megaCardsLabel} kartlık mega destenin 270 ve 365 günlük karşılaştırması`}>
-        <table class="guide-table">
-          <caption class="sr-only">270 ve 365 günlük planlarda {totalCardsLabel} kartlık BKA TUS paketi ile {megaCardsLabel} kartlık mega destenin günlük kart ve süre karşılaştırması</caption>
-          <thead>
-            <tr>
-              <th scope="col">Deste</th>
-              <th scope="col">Günlük yeni kart</th>
-              <th scope="col">İlk tur (270 ve 365 gün)</th>
-              <th scope="col">270. günde</th>
-              <th scope="col">270 günde en yoğun gün</th>
-            </tr>
-          </thead>
-          <tbody class="tabular-nums">
-            <tr>
-              <th scope="row">BKA TUS paketi ({totalCardsLabel} kart)</th>
-              <td data-col="Günlük yeni kart">60 yeni / gün</td>
-              <td data-col="İlk tur (270 ve 365 gün)" class="font-semibold text-gradeGood">{sim270_60.target.finishDay}. günde biter (270. günde {pct(sim270_60.target.memorizedPct)} hafızada)</td>
-              <td data-col="270. günde">{num(sim270_60.target.endDayCards)} kart · ~{formatDurationTr(sim270_60.target.endDayMinutes)}/gün</td>
-              <td data-col="270 günde en yoğun gün">~{formatDurationTr(sim270_60.target.peakMinutes)} ({num(sim270_60.target.peakCards)} kart)</td>
-            </tr>
-            <tr>
-              <th scope="row">Mega deste ({megaCardsLabel} kart)</th>
-              <td data-col="Günlük yeni kart">60 yeni / gün</td>
-              <td data-col="İlk tur (270 ve 365 gün)" class="font-semibold text-gradeAgain">270 ve 365 günde bitmez (270. günde {pct(sim270_60.mega.memorizedPct)} hafızada)</td>
-              <td data-col="270. günde">{num(sim270_60.mega.endDayCards)} kart · ~{formatDurationTr(sim270_60.mega.endDayMinutes)}/gün</td>
-              <td data-col="270 günde en yoğun gün">~{formatDurationTr(sim270_60.mega.peakMinutes)} ({num(sim270_60.mega.peakCards)} kart)</td>
-            </tr>
-            <tr>
-              <th scope="row">Mega deste ({megaCardsLabel} kart)</th>
-              <td data-col="Günlük yeni kart">80 yeni / gün</td>
-              <td data-col="İlk tur (270 ve 365 gün)">270 günde bitmez; 365 günlük planda {sim365_80.mega.finishDay}. günde biter</td>
-              <td data-col="270. günde">{num(sim270_80.mega.endDayCards)} kart · ~{formatDurationTr(sim270_80.mega.endDayMinutes)}/gün</td>
-              <td data-col="270 günde en yoğun gün">~{formatDurationTr(sim270_80.mega.peakMinutes)} (365 günlük planda en yoğun gün: ~{formatDurationTr(sim365_80.mega.peakMinutes)})</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
   </div>
 </section>
+

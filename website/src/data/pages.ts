@@ -192,8 +192,8 @@ export const PAGES: PageEntry[] = [
     published: true,
     sitemap: true,
     sources: [
-      'website/src/pages/ozellikler.astro', 'website/src/components/features/FeatureTools.astro',
-      'website/src/components/features/FeatureSummary.astro',
+      'website/src/pages/ozellikler.astro', 'website/src/components/features/FeatureSections.astro',
+      'website/src/components/features/FeatureSummary.astro', 'website/src/data/offer.json', 'website/src/data/appScreens.ts',
       'website/src/data/generated/catalog.json', 'website/src/data/generated/references-summary.json',
     ],
   },
@@ -302,7 +302,7 @@ export const NAV_GROUPS: NavGroup[] = [
     id: 'tus-hazirlik',
     label: 'TUS Hazırlık',
     items: [
-      { id: 'calisma-rehberi', hint: '2027 takvimi, tempo ve branş stratejisi' },
+      { id: 'calisma-rehberi', hint: '2027 takvimi, günlük tempo ve dersler' },
       { id: 'calisma-plani', hint: 'Günlük kart ve süre hesabı' },
       { id: 'puan', hint: 'Netlerinden Temel ve Klinik puan' },
       { id: 'taban-puanlari', hint: 'Uzmanlık dallarının taban puanları' },

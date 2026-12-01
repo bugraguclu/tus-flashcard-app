@@ -247,10 +247,10 @@ for (const anchor of ['hizli-ozet', 'tempo-ve-profiller', 'mega-deste-kiyasi', '
   check(guideHtml.includes(`id="${anchor}"`), `tus-calisma-rehberi: missing required section #${anchor}`);
 }
 check(guideHtml.includes('data-demo-simulator') && guideHtml.includes('data-decks-url="/data/demo-decks.json"'), 'tus-calisma-rehberi: missing embedded tablet card demo');
-check(guideHtml.includes('Bitirilebilir deste, bitmeyen desteden önce gelir'), 'tus-calisma-rehberi: missing migrated mega-deck comparison');
+check(guideHtml.includes('Deste büyüklüğü neden önemli?'), 'tus-calisma-rehberi: missing mega-deck comparison');
 check(guideHtml.includes('27 Mart 2027') && guideHtml.includes('22 Ağustos 2027'), 'tus-calisma-rehberi: missing 2027 TUS exam dates');
 const guideStrugglesSection = guideVisible.match(/<section[^>]*id="zorluklar"[\s\S]*?<\/section>/)?.[0] ?? '';
-const struggleArticleCount = (guideStrugglesSection.match(/<article\b/g) ?? []).length;
+const struggleArticleCount = (guideStrugglesSection.match(/<details\b/g) ?? []).length;
 check(
   struggleArticleCount === 7 &&
     guideStrugglesSection.includes('Sınav yaklaşırken yeni kaynak açmak ve oturmuş bilgiyi kaybetmek') &&
@@ -283,17 +283,12 @@ if (guideSummaryPace) {
     guideProfilesPart.includes(`${summaryAvgCards} kart (${summaryAvgDur})`),
     `tus-calisma-rehberi: #hizli-ozet (${summaryAvgCards} kart, ${summaryAvgDur}) diverges from #tempo-ve-profiller`,
   );
-  const mezunRow = guideProfilesPart.match(
-    new RegExp(`Mezun[\\s\\S]*?${summaryPace} yeni / gün[\\s\\S]*?${summaryFinish}\\. gün[\\s\\S]*?${summaryAvgCards} kart \\(${summaryAvgDur.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\)[\\s\\S]*?(~[^<]+\\([\\d.]+ kart\\))`),
+  const mezunCard = guideProfilesPart.match(/<li\b[^>]*>(?:(?!<\/li>)[\s\S])*?Mezun[\s\S]*?<\/ul>/)?.[0] ?? '';
+  check(
+    mezunCard.includes(`>${summaryPace}<`) && mezunCard.includes(`${summaryFinish}. günde`),
+    'tus-calisma-rehberi: #tempo-ve-profiller Mezun card diverges from #hizli-ozet',
   );
-  check(Boolean(mezunRow), 'tus-calisma-rehberi: #tempo-ve-profiller Table 1 missing matching Mezun peak row');
-  if (mezunRow) {
-    const mezunPeak = mezunRow[1].trim();
-    check(
-      guideMegaPart.includes(mezunPeak),
-      `tus-calisma-rehberi: #mega-deste-kiyasi peak diverges from #tempo-ve-profiller Table 1 (${mezunPeak})`,
-    );
-  }
+  check(guideMegaPart.includes(`${summaryFinish}. günde`), 'tus-calisma-rehberi: #mega-deste-kiyasi finish day diverges from #hizli-ozet');
   check(
     guideVisible.includes(`${expectedCardsFormatted} kartlık BKA TUS paketinden`),
     `tus-calisma-rehberi: final CTA card count diverges from catalog.json (${expectedCardsFormatted})`,

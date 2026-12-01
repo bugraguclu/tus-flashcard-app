@@ -4,6 +4,26 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **İçerik & kanıt sözleşmesi:** `docs/WEBSITE_CONTENT_RULES.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 1 Aralık 2026 — Özellikler ve TUS Çalışma Rehberi sadeleştirmesi
+
+- `/ozellikler/`: Fotoğraflı numaralı vitrin (`FeatureScene`, `ozellikler-masa-*.webp`), aynı bilgiyi
+  üçüncü kez veren kutu ızgarası ve slogan kapanış kaldırıldı. Sayfa artık iş başına bir bölüm
+  (`FeatureSections.astro`): `#kartlar` (ders ders kart sayısı, çözüm desteği ve onay sınırı),
+  `#fsrs`, `#kronometre`, `#anki`, `#araclar`; ardından `#kisaca` “Başlamadan önce bilmen
+  gerekenler” (ücret `offer.json`’dan, tarayıcı verisi silinirse koleksiyonun silindiği) ve tek CTA.
+- `/tus-calisma-rehberi/`: Sıra adayın sorusuna göre: Kısa cevap → 2027 takvimi → Günlük tempo →
+  Dersler → Puan → Günlük düzen → Kartları dene → Takıldığında → SSS → Kaynaklar. Profil kartlarını
+  tekrarlayan tablo ve 270/365 günlük mega deste tablosu kaldırıldı; 7 zorluk `<details>` listesi oldu.
+- Düzeltilen içerik: %5 kesinti artık §4.2’deki üç durumu ayırır (eğitim sürerken her sınavda);
+  “45,000 puan barajı” → 45 puan; dil şartı kılavuz 1.4/5.3’e göre (sınava girmek için değil,
+  tercihte aranır); ders soru sayıları elle yazılmaz, `references-summary.json`’dan son 6 TUS
+  ortalaması olarak hesaplanır ve Küçük Stajların bizim ayrımımız olduğu yazılır; “15 alt branş”,
+  “Görsel Gizleme kartları” ve kaynaksız “netin istikrarlı kalır” cümleleri çıktı. Aktif hatırlama
+  cümlesi Roediger ve Karpicke (2006)’ya bağlandı; Cepeda ve ark. (2006) kaynaklara eklendi.
+- `verify-site.mjs`: mega deste başlığı, 7 zorluk (`<details>`) ve özet/profil/mega bitiş günü
+  eşitliği yeni yapıya göre denetlenir. `verify-search-output.mjs` Özellikler bölüm kimliklerini,
+  `verify-hero-browser.mjs` `#kartlar` görüntüsünü bekler. OG kapakları yeniden üretilmedi.
+
 ## 1 Aralık 2026 — Web klavye gezinmesi
 
 - Yardım ve SSS öneri araması Tab/Shift+Tab tuşlarını yakalamaz. Öneriler

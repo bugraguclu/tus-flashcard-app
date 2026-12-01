@@ -7,6 +7,7 @@ import { num, pct } from '../../lib/format';
 const courseById = new Map(catalog.courses.map((c) => [c.id, c]));
 const refBySubject = new Map(refSummary.bySubject.map((s) => [s.ders, s]));
 const karmaCourse = catalog.courses.find((c) => c.id === 'bka-deneme-ve-soru');
+const examCount = refSummary.sinavlar.length;
 
 const branchRows = BRANCH_STUDY_NOTES.map((note) => {
   const course = courseById.get(note.catalogId)!;
@@ -16,6 +17,7 @@ const branchRows = BRANCH_STUDY_NOTES.map((note) => {
     cards: course.cards,
     subdecks: course.topicSubdecks,
     soru: ref.soru,
+    perExam: Math.round(ref.soru / examCount),
     dogrudan: ref.dogrudan,
     dolayli: ref.dolayli,
     destek: ref.destek,
@@ -39,15 +41,14 @@ const scoreBenchmarks = [
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
       <div class="max-w-3xl">
         <h2 id="branches-heading" class="display text-section tracking-tightest text-ink">
-          11 TUS branşında kaç soru çıkar, neye odaklanmalı?
+          11 ders: kaç soru çıkıyor, neye odaklanmalı?
         </h2>
         <p class="text-inkMuted mt-3 leading-relaxed">
-          TUS iki oturumda toplam 200 sorudur: <strong>100 Temel Bilimler (6 ders) + 100 Klinik Bilimler (5 ders)</strong>.
-          Tabloda her ders için sınavda kaç soru çıktığını, BKA TUS paketindeki kart sayısını, son 6 TUS’taki (2024/1–2026/2 · {num(refSummary.overall.soru)} soru)
-          çözüm desteğini ve neye odaklanman gerektiğini bulursun.
+          Her satırda dersin son {examCount} TUS’taki ({refSummary.sinavlar.at(-1)}–{refSummary.sinavlar[0]}) ortalama soru sayısı, paketteki kart sayısı
+          ve kartların bu sorulardaki karşılığı var. Son sütun o derste neye ağırlık vereceğini söyler.
         </p>
       </div>
-      <a href="/tus-cikmis-sorular-ve-analiz/" class="text-link shrink-0">Branş branş soru dağılımı →</a>
+      <a href="/tus-cikmis-sorular-ve-analiz/" class="text-link shrink-0">Sınav sınav soru dağılımı</a>
     </div>
 
     <div class="guide-table-wrap" tabindex="0" role="region" aria-labelledby="branches-heading">
@@ -55,11 +56,11 @@ const scoreBenchmarks = [
         <caption class="sr-only">11 ÖSYM TUS branşında sınav soru sayısı, BKA kart sayısı, son 6 TUS çözüm desteği, konu kapsamı ve çalışma odağı</caption>
         <thead>
           <tr>
-            <th scope="col">Branş (grup)</th>
-            <th scope="col">Sınav sorusu</th>
+            <th scope="col">Ders</th>
+            <th scope="col">Soru / sınav</th>
             <th scope="col">BKA kart / alt deste</th>
             <th scope="col">Çözüm desteği (son 6 TUS)</th>
-            <th scope="col">Konu Kapsamı</th>
+            <th scope="col">Konu kapsamı</th>
             <th scope="col">Çalışma odağı</th>
           </tr>
         </thead>
@@ -70,7 +71,7 @@ const scoreBenchmarks = [
                 {b.ders}
                 <span class="block text-xs font-normal text-inkMuted mt-0.5">{b.group} · {b.priorityTag}</span>
               </th>
-              <td data-col="Sınav sorusu" class="tabular-nums whitespace-nowrap">{b.examQuestionsLabel}</td>
+              <td data-col="Soru / sınav" class="tabular-nums whitespace-nowrap">~{b.perExam}</td>
               <td data-col="BKA kart / alt deste" class="tabular-nums whitespace-nowrap">
                 {num(b.cards)} kart · {b.subdecks} alt deste
               </td>
@@ -78,7 +79,7 @@ const scoreBenchmarks = [
                 <strong class="text-ink">{pct(b.destekOran)}</strong>
                 <span class="block text-xs text-inkMuted">{b.dogrudan} doğrudan + {b.dolayli} dolaylı / {b.soru}</span>
               </td>
-              <td data-col="Konu Kapsamı" class="tabular-nums whitespace-nowrap">{pct(b.konuKapsamiOran)}</td>
+              <td data-col="Konu kapsamı" class="tabular-nums whitespace-nowrap">{pct(b.konuKapsamiOran)}</td>
               <td data-col="Çalışma odağı" class="guide-col-focus text-inkMuted leading-relaxed">{b.focus}</td>
             </tr>
           ))}
@@ -88,17 +89,21 @@ const scoreBenchmarks = [
 
     <div class="border-t border-line pt-5 grid lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-7 space-y-2">
-        <h3 class="display text-lg text-ink">Bu tabloyu çalışma planına nasıl çevirirsin?</h3>
+        <h3 class="display text-lg text-ink">Tabloyu planına nasıl çevirirsin?</h3>
         <p class="text-sm text-inkMuted leading-relaxed">
-          Son 6 TUS’ta kartların en yüksek doğrudan ve dolaylı çözüm desteğini verdiği dersler <strong>Farmakoloji ({destekPct('Farmakoloji')})</strong>, <strong>Biyokimya ({destekPct('Biyokimya')})</strong>,
-          <strong>Mikrobiyoloji ({destekPct('Mikrobiyoloji')})</strong> ve <strong>Pediatri ({destekPct('Pediatri')})</strong>. Bu derslere erken başlarsan netin çabuk oturur.
-          <strong>Anatomi ({destekPct('Anatomi')})</strong>, <strong>Küçük Stajlar ({destekPct('Küçük Stajlar')})</strong> ve <strong>Genel Cerrahi ({destekPct('Genel Cerrahi')})</strong> derslerinde ise
-          kart tekrarı tek başına yetmez; görsel atlas, klinik algoritma ve çıkmış vaka sorusu da gerekir.
+          Kartların en çok karşılık bulduğu dersler <strong>Farmakoloji ({destekPct('Farmakoloji')})</strong>, <strong>Biyokimya ({destekPct('Biyokimya')})</strong>,
+          <strong>Mikrobiyoloji ({destekPct('Mikrobiyoloji')})</strong> ve <strong>Pediatri ({destekPct('Pediatri')})</strong>. İlk turda bunlardan başlayabilirsin.
+          <strong>Anatomi ({destekPct('Anatomi')})</strong>, <strong>Küçük Stajlar ({destekPct('Küçük Stajlar')})</strong> ve <strong>Genel Cerrahi ({destekPct('Genel Cerrahi')})</strong>
+          derslerinde kartların yanına görsel atlas, klinik algoritma ve çıkmış vaka sorusu ekle.
+        </p>
+        <p class="text-xs text-inkMuted leading-relaxed">
+          Soru sayıları, son {examCount} TUS’un sorularını derslere bizim ayırmamızla bulunan ortalamadır. ÖSYM kılavuzu Klinik testte
+          Küçük Stajlara ayrı satır vermez; dahili ve cerrahi gruplardan ayırdığımız sorular bu satırda.
         </p>
       </div>
       <div class="lg:col-span-5 text-xs text-inkMuted leading-relaxed space-y-2 lg:border-l lg:border-lineLight lg:pl-6">
         <p>
-          <strong class="text-ink">Şeffaflık notu:</strong> Katalogda 12 ders var (11 ÖSYM branşı + {karmaCourse ? `${num(karmaCourse.cards)} kartlık karma Deneme ve Soru` : 'karma Deneme ve Soru'}).
+          <strong class="text-ink">Bu sayılar nereden geliyor:</strong> Katalogda 12 ders var (11 ÖSYM branşı + {karmaCourse ? `${num(karmaCourse.cards)} kartlık karma Deneme ve Soru` : 'karma Deneme ve Soru'}).
           Referans oranlarını 11 resmî TUS branşı üzerinden, <code>{refSummary.katalogCommit}</code> sürümünde hesapladık.
           Bu, yapay zekâ destekli bir ön değerlendirmedir; bağımsız hekim editör onayı henüz tamamlanmadı.
           {catalog.catalogShaShort !== refSummary.katalogShaShort && ' Dağıtılan paketin içerik özeti bu analizden farklıdır.'}
@@ -119,12 +124,11 @@ const scoreBenchmarks = [
     <div class="grid lg:grid-cols-12 gap-8 items-start">
       <div class="lg:col-span-7 space-y-4">
         <h2 id="scoring-heading" class="display text-section tracking-tightest text-ink">
-          TUS puanı nasıl hesaplanır? Süre, baraj, yabancı dil ve %5 kesinti
+          TUS puanı nasıl hesaplanır?
         </h2>
         <p class="text-inkMuted leading-relaxed">
-          Her oturum <strong>100 soru ve 135 dakikadır</strong> (Temel 135 dk + Klinik 135 dk = toplam 270 dk).
-          <strong>4 yanlış 1 doğruyu götürür</strong>. ÖSYM standart puanları o dönemin Türkiye ortalamasına ve
-          standart sapmasına göre hesaplar. Hangi derse öncelik vereceğini resmî ağırlıklar belirler:
+          Her oturum <strong>100 soru ve 135 dakikadır</strong>. <strong>4 yanlış 1 doğruyu götürür</strong>. ÖSYM netlerini
+          o dönemin ortalamasına ve standart sapmasına göre standart puana çevirir, sonra iki puan türünü şu ağırlıklarla hesaplar:
         </p>
 
         <dl class="grid sm:grid-cols-2 gap-x-10 gap-y-8">
@@ -132,30 +136,30 @@ const scoreBenchmarks = [
             <dt class="text-sm font-semibold text-teal">Klinik Tıp Puanı (K)</dt>
             <dd class="display text-2xl text-ink mt-1.5">%40 Temel + %60 Klinik</dd>
             <dd class="text-xs text-inkMuted mt-1.5 leading-relaxed">
-              Dahiliye, Pediatri, Cerrahi, Dermatoloji, Radyoloji gibi bütün klinik uzmanlıklarda puanının %40’ı Temel Bilimlerden gelir.
+              Klinik bir dal istiyorsan puanının %40’ı Temel netlerinden gelir.
             </dd>
           </div>
           <div class="border-t border-line pt-5">
             <dt class="text-sm font-semibold text-teal">Temel Tıp Puanı (T)</dt>
             <dd class="display text-2xl text-ink mt-1.5">%60 Temel + %40 Klinik</dd>
             <dd class="text-xs text-inkMuted mt-1.5 leading-relaxed">
-              Tıbbi Biyokimya, Mikrobiyoloji, Patoloji, Farmakoloji, Anatomi ya da Fizyoloji istiyorsan puanının çoğunu Temel netlerin belirler.
+              Temel bilim dalı istiyorsan puanının %60’ını Temel netlerin belirler.
             </dd>
           </div>
         </dl>
 
         <ul class="space-y-2 text-sm text-inkMuted leading-relaxed list-disc pl-5">
-          <li><strong class="text-ink">45,000 puan barajı:</strong> Tercih yapabilmek için ilgili puan türünde (T veya K) en az 45 puan alman gerekir.</li>
-          <li><strong class="text-ink">Yabancı dil şartı (erken hallet):</strong> Son 5 yıl içinde geçerli YDS, e-YDS veya TIPDİL sınavlarından en az <strong>50 puan</strong> (veya ÖSYM eşdeğerliği) gerekir. Dil puanının süresi dolduysa ya da bunu sona bıraktıysan TUS puanın yüksek olsa bile yerleşemeyebilirsin.</li>
-          <li><strong class="text-ink">%5 puan kesintisi (× 0,95):</strong> Uzmanlık eğitimine devam ederken sınava girenlerin, istifa edenlerin ve yerleşip süresi içinde başlamayanların takip eden ilk sınavdaki mesleki bilgi puanından %5 düşülür.</li>
+          <li><strong class="text-ink">Baraj:</strong> Tercih yapabilmek için istediğin puan türünde (T ya da K) en az 45 puan gerekir.</li>
+          <li><strong class="text-ink">Yabancı dil:</strong> Yerleşmek için YDS’den, Sağlık Bakanlığı ya da YÖK’ün yaptığı bir sınavdan (TIPDİL gibi) ya da ÖSYM’nin denk saydığı bir belgeden en az <strong>50 puan</strong> gerekir. Sonuç 5 yıl geçerlidir. Sınava girmek için aranmaz, tercihte kontrol edilir; yine de erken hallet.</li>
+          <li><strong class="text-ink">%5 kesinti (× 0,95):</strong> Uzmanlık eğitimine devam ederken girdiğin her sınavda uygulanır. Eğitimden istifa ettiysen ya da yerleşip başlamadıysan ÖSYM’nin yaptığı takip eden ilk sınavda uygulanır.</li>
         </ul>
       </div>
 
       <div class="lg:col-span-5 border-t border-line pt-5 space-y-4">
         <h3 class="display text-lg text-ink">%5 kesinti hedef neti nasıl değiştirir?</h3>
         <p class="text-sm text-inkMuted leading-relaxed">
-          Aşağıdaki satırlar son dönem dağılımlarına dayanan yaklaşık değerlerdir (±1,5 puan). Planlama içindir, resmî yerleştirme belgesinin yerini tutmaz.
-          Kendi doğru ve yanlışlarınla denemek için hesaplayıcıyı aç.
+          Satırlar son dönem dağılımlarına dayanan yaklaşık değerlerdir (±1,5 puan) ve yalnız planlama içindir.
+          Kendi doğru ve yanlışlarınla hesaplamak için hesaplayıcıyı aç.
         </p>
         <div class="guide-table-wrap" tabindex="0" role="region" aria-label="Hedef TUS Klinik puanına göre kesintisiz ve %5 kesintili yaklaşık net tablosu">
           <table class="guide-table guide-table-compact">
@@ -179,7 +183,7 @@ const scoreBenchmarks = [
           </table>
         </div>
         <a href="/puan-hesapla/" class="button-primary w-full">
-          TUS puan ve hedef net hesaplayıcıyı aç →
+          Puan hesaplayıcıyı aç
         </a>
       </div>
     </div>
