@@ -91,8 +91,9 @@ export default function StopwatchHero({
                     <View style={styles.goalTrack}>
                         <View style={[styles.goalFill, { width: `${progress * 100}%` }]} />
                     </View>
+                    {/* In capitals over the clock, as TUSBuddy shows it ("ANATOMİ"); Turkish rules keep the dotted İ. */}
                     <Text style={styles.runningSubject} numberOfLines={1}>
-                        {running.subject}
+                        {running.subject.toLocaleUpperCase(locale === 'tr' ? 'tr-TR' : 'en-US')}
                     </Text>
                     {/* Already large; capped so the largest text sizes still fit it on one line. */}
                     <Text style={styles.bigClock} numberOfLines={1} maxFontSizeMultiplier={1.25}>{sessionClock}</Text>

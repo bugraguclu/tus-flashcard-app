@@ -73,6 +73,7 @@ vi.mock('../components/ui/Card', () => ({
     Section: ({ children }: { children: React.ReactNode }) => React.createElement('View', null, children),
 }));
 vi.mock('../components/ui/Feedback', () => ({ Notice: () => null, ProgressBar: () => null }));
+vi.mock('../components/ui/Choice', () => ({ Chip: 'Chip' }));
 vi.mock('../components/ui/Fields', () => ({
     TextField: (props: Record<string, unknown>) => React.createElement('TextInput', props),
 }));

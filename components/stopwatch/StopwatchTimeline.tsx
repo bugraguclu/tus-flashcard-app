@@ -12,8 +12,9 @@ import LiveSessionCard, { type LiveSession } from './LiveSessionCard';
 import NoStudyPlanCard from './NoStudyPlanCard';
 import PlannedStudyCard from './PlannedStudyCard';
 import SleepingPanda from './SleepingPanda';
+import EmptyDayCard from './EmptyDayCard';
 import StudySessionCard from './StudySessionCard';
-import { HourglassIcon, MinusIcon, TimelineListIcon } from './StopwatchIcons';
+import { HourglassIcon, TimelineListIcon } from './StopwatchIcons';
 import { TIMELINE_LINE_X, timelineStyles } from './timelineStyles';
 import { Card } from '../ui/Card';
 import { ListRow } from '../ui/Rows';
@@ -30,6 +31,9 @@ interface StopwatchTimelineProps {
     /** Today first, then the days before it. */
     days: TimelineDay[];
     examDaysLeft: number | null;
+    /** "Gizle" was pressed: only the hourglass shows, and tapping it shows the days again. */
+    examHidden: boolean;
+    onShowExam: () => void;
     live: LiveSession | null;
     /** Length of a study block and of a break, which the running session's card counts against. */
     focusMinutes: number;
@@ -59,6 +63,8 @@ interface StopwatchTimelineProps {
 export default function StopwatchTimeline({
     days,
     examDaysLeft,
+    examHidden,
+    onShowExam,
     live,
     focusMinutes,
     breakMinutes,
@@ -93,19 +99,22 @@ export default function StopwatchTimeline({
             ? l('Sınav bugün', 'Exam day')
             : l(`${examDaysLeft} gün kaldı`, examDaysLeft === 1 ? '1 day left' : `${examDaysLeft} days left`);
 
+    // Hidden ("Gizle"), only the hourglass is left, and tapping it shows the days again.
     const examChip = (
         <TouchableOpacity
-            style={styles.examChip}
-            onPress={onOpenExamSettings}
+            style={[styles.examChip, examHidden && styles.examChipHidden]}
+            onPress={examHidden ? onShowExam : onOpenExamSettings}
             // The chip stays 29 points tall; the slop completes its 44-point target.
-            hitSlop={{ top: 8, bottom: 8 }}
+            hitSlop={{ top: 8, bottom: 8, left: examHidden ? 8 : 0, right: examHidden ? 8 : 0 }}
             accessibilityRole="button"
-            accessibilityLabel={examDaysLeft !== null && examDaysLeft >= 0
-                ? l(`Sınava ${examLabel}. Sınav tarihini değiştirin.`, `${examLabel} until the exam. Change the exam date.`)
-                : examLabel}
+            accessibilityLabel={examHidden
+                ? l('Sınava kalan günü göster', 'Show the days left to the exam')
+                : examDaysLeft !== null && examDaysLeft >= 0
+                    ? l(`Sınava ${examLabel}. Hedeflediğiniz TUS'u değiştirin.`, `${examLabel} until the exam. Change your target TUS.`)
+                    : examLabel}
         >
-            <HourglassIcon color={colors.streak} sandColor={colors.streakBg} size={16} />
-            <Text style={styles.examText}>{examLabel}</Text>
+            <HourglassIcon color={colors.streak} sandColor={colors.streakBg} size={examHidden ? 18 : 16} />
+            {examHidden ? null : <Text style={styles.examText}>{examLabel}</Text>}
         </TouchableOpacity>
     );
 
@@ -160,24 +169,7 @@ export default function StopwatchTimeline({
                         <NoStudyPlanCard hasPlans={hasStudyPlans} onPress={hasStudyPlans ? onOpenPlans : onCreatePlan} />
                     ) : null}
 
-                    {index > 0 && day.sessions.length === 0 ? (
-                        <View style={shared.row}>
-                            <View style={shared.gutter}>
-                                <View style={shared.line} />
-                                <View style={[shared.nodeSlot, { pointerEvents: 'none' }]}>
-                                    <View style={shared.node}>
-                                        <MinusIcon color={colors.danger} size={18} />
-                                    </View>
-                                </View>
-                            </View>
-                            <View style={shared.column}>
-                                <View style={[shared.card, styles.missedCard]}>
-                                    <SleepingPanda width={50} snoreColor={colors.info} />
-                                    <Text style={styles.missedText}>{l('Bu gün çalışma yok', 'No study this day')}</Text>
-                                </View>
-                            </View>
-                        </View>
-                    ) : null}
+                    {index > 0 && day.sessions.length === 0 ? <EmptyDayCard kind="noStudy" /> : null}
                 </View>
             ))}
 
@@ -217,11 +209,11 @@ function createStyles(colors: ColorScheme) {
             paddingVertical: 5,
             ...Shadow.card,
         },
+        // A square around the hourglass alone, as TUSBuddy shows a hidden countdown.
+        examChipHidden: { paddingHorizontal: 0, width: 32, height: 32, justifyContent: 'center' },
         examText: { fontSize: FontSize.md, fontWeight: '500', color: colors.textPrimary },
         todayEmpty: { alignItems: 'center', paddingVertical: Spacing.md, gap: Spacing.sm },
         todayEmptyText: { fontSize: FontSize.md, fontWeight: '500', color: colors.textPrimary },
-        missedCard: { alignItems: 'center' },
-        missedText: { flex: 1, fontSize: FontSize.md, color: colors.textSecondary },
         calendarCard: { marginHorizontal: Spacing.lg, marginTop: Spacing.xxl },
     });
 }

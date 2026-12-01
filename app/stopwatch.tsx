@@ -12,6 +12,7 @@ import StudyStartSheet, { type StudyChoice } from '../components/stopwatch/Study
 import SessionEditorSheet, { editorInitialFor, type SessionEditorInitial } from '../components/stopwatch/SessionEditorSheet';
 import RunningNoteSheet from '../components/stopwatch/RunningNoteSheet';
 import StopwatchSettingsSheet from '../components/stopwatch/StopwatchSettingsSheet';
+import ExamTargetSheet from '../components/stopwatch/ExamTargetSheet';
 import StopwatchAlertsSheet from '../components/stopwatch/StopwatchAlertsSheet';
 import SessionActionsMenu, { type SessionMenuItem } from '../components/stopwatch/SessionActionsMenu';
 import StudyToolsMenu, { STUDY_TOOLS_FAB_SIZE } from '../components/stopwatch/StudyToolsMenu';
@@ -29,10 +30,12 @@ import { goBackOr, openOrReturnTo } from '../lib/backNavigation';
 import { readStudyPlansForDisplay } from '../lib/studyPlanStore';
 import { plannedTimeLeftMs, plansOnDay, type StudyPlanBlock } from '../lib/studyPlans';
 import { alert, chooseOption, confirm } from '../lib/confirm';
+import { targetExamYmd } from '../lib/tusExamDates';
 import {
     MIN_SESSION_MS,
     examDaysLeft,
     finishStopwatch,
+    localYmd,
     looksForgotten,
     stepDailyGoal,
     stopwatchBlockElapsed,
@@ -166,6 +169,7 @@ export default function StopwatchScreen() {
     const [noteOpen, setNoteOpen] = useState(false);
     const [settingsOpen, setSettingsOpen] = useState(false);
     const [alertsOpen, setAlertsOpen] = useState(false);
+    const [examOpen, setExamOpen] = useState(false);
     const [menuSession, setMenuSession] = useState<StudySession | null>(null);
     const { recentSubjects, loadRecentSubjects, passOf } = useStudySubjects('Stopwatch');
     const lastChoice = useMemo<StudyChoice>(() => prefs.plan ?? FIRST_CHOICE, [prefs.plan]);
@@ -480,7 +484,9 @@ export default function StopwatchScreen() {
                 >
                     <StopwatchTimeline
                         days={days}
-                        examDaysLeft={examDaysLeft(prefs.examDate, nowMs)}
+                        examDaysLeft={examDaysLeft(targetExamYmd(prefs.examDate, localYmd(nowMs)), nowMs)}
+                        examHidden={prefs.examHidden}
+                        onShowExam={() => { attempt(() => stopwatch.updatePrefs({ examHidden: false })); }}
                         live={running && elapsed
                             ? {
                                 program: running.program,
@@ -499,7 +505,7 @@ export default function StopwatchScreen() {
                             : null}
                         focusMinutes={running ? stopwatchBlockMinutes({ ...running, studyMs: elapsed?.studyMs, phase: 'study' }, prefs) : prefs.focusMinutes}
                         breakMinutes={running ? stopwatchBlockMinutes({ ...running, breakMs: elapsed?.breakMs, phase: 'break' }, prefs) : prefs.breakMinutes}
-                        onOpenExamSettings={() => setSettingsOpen(true)}
+                        onOpenExamSettings={() => setExamOpen(true)}
                         onSessionMenu={setMenuSession}
                         onEditLiveNote={() => setNoteOpen(true)}
                         onProgramChange={(program) => { void attempt(() => stopwatch.setProgram(program)); }}
@@ -550,6 +556,13 @@ export default function StopwatchScreen() {
                 prefs={prefs}
                 onChange={(patch) => { attempt(() => stopwatch.updatePrefs(patch)); }}
                 onClose={() => setSettingsOpen(false)}
+            />
+            <ExamTargetSheet
+                visible={examOpen}
+                prefs={prefs}
+                nowMs={nowMs}
+                onChange={(patch) => { attempt(() => stopwatch.updatePrefs(patch)); }}
+                onClose={() => setExamOpen(false)}
             />
             <StopwatchAlertsSheet
                 visible={alertsOpen}

@@ -1,4 +1,4 @@
-// Exercise the calendar's local filters with real study-day grids and aggregation. The list and
+// Exercise the calendar's local scope with real study-day grids and aggregation. The list and
 // visual parts are lightweight hosts; the screen still builds the sessions and plans it displays.
 import React from 'react';
 import TestRenderer, { act, type ReactTestInstance } from 'react-test-renderer';
@@ -75,6 +75,8 @@ vi.mock('../components/stopwatch/SessionActionsMenu', () => ({ default: 'Session
 vi.mock('../components/stopwatch/SessionEditorSheet', () => ({ default: 'SessionEditorSheet', editorInitialFor: () => null }));
 vi.mock('../components/stopwatch/StopwatchIcons', () => ({ AnalyticsIcon: () => null, CalendarIcon: () => null, StopwatchIcon: () => null }));
 vi.mock('../components/stopwatch/PlannedStudyCard', () => ({ default: 'PlannedStudyCard' }));
+vi.mock('../components/stopwatch/EmptyDayCard', () => ({ default: 'EmptyDayCard' }));
+vi.mock('../components/stopwatch/WeekHoursChart', () => ({ default: 'WeekHoursChart' }));
 vi.mock('../components/stopwatch/StudySessionCard', () => ({ default: 'StudySessionCard' }));
 vi.mock('../components/stopwatch/StudyToolsMenu', () => ({ default: () => null }));
 vi.mock('../components/stopwatch/StudyTypeChips', () => ({ studyTypeLabel: () => '' }));
@@ -107,6 +109,10 @@ const isHost = (node: ReactTestInstance, name: string) => (node.type as unknown)
 const hosts = (name: string) => root().findAll((node) => isHost(node, name));
 const sessions = () => hosts('StudySessionCard').map((node) => node.props.session.subject);
 const plans = () => hosts('PlannedStudyCard').map((node) => node.props.plan.subject);
+const empties = (kind: string) => hosts('EmptyDayCard').filter((node) => node.props.kind === kind).length;
+const marked = () => hosts('StudyDayBox').filter((node) => node.props.selected).map((node) => node.props.dateOfMonth);
+const dayCount = () => hosts('Section').length;
+const showMonth = () => act(() => { hosts('SegmentedControl')[0].props.onChange('month'); });
 const press = (node: ReactTestInstance) => act(() => { node.props.onPress(); });
 function chooseDay(day: number) {
     const box = hosts('StudyDayBox').find((node) => node.props.dateOfMonth === day && !node.props.dimmed);
@@ -144,46 +150,53 @@ afterEach(() => {
 });
 
 describe('Study Calendar day and range scope', () => {
-    it('starts with the month, filters sessions and plans to a tapped day, and toggles back to the month', () => {
+    it('opens on this week with every day listed and today marked, as TUSBuddy does', () => {
         mount();
+        expect(hosts('SegmentedControl')[0].props.value).toBe('week');
+        expect(dayCount()).toBe(7);
+        expect(hosts('WeekHoursChart')).toHaveLength(1);
+        expect(marked()).toEqual([24]);
+        const titles = hosts('Text').map((node) => node.props.children).filter((text) => typeof text === 'string');
+        expect(titles).toContain('Bugün');
+        expect(titles).toContain('Dün');
+    });
+
+    it('lists every day of the month, saying which had no study and which have no plan', () => {
+        mount();
+        showMonth();
+        expect(dayCount()).toBe(30);
+        expect(hosts('WeekHoursChart')).toHaveLength(0);
         expect(sessions()).toEqual(['Anatomi', 'Patoloji']);
         expect(plans()).toEqual(['Plan 6', 'Plan 8']);
+        // 1–24 November without the two studied days; 24–30 November with nothing planned.
+        expect(empties('noStudy')).toBe(22);
+        expect(empties('noPlan')).toBe(7);
+    });
+
+    it('marks a tapped day and keeps the other days listed', () => {
+        mount();
+        showMonth();
         chooseDay(6);
-        expect(sessions()).toEqual(['Anatomi']);
-        expect(plans()).toEqual(['Plan 6']);
-        chooseDay(6);
+        expect(marked()).toEqual([6]);
         expect(sessions()).toEqual(['Anatomi', 'Patoloji']);
         expect(plans()).toEqual(['Plan 6', 'Plan 8']);
         expect(h.router.push).not.toHaveBeenCalled();
         expect(h.router.replace).not.toHaveBeenCalled();
     });
 
-    it('shows an empty selected day without leaking other days, then restores its range', () => {
-        mount();
-        chooseDay(10);
-        expect(sessions()).toEqual([]);
-        expect(plans()).toEqual([]);
-        expect(hosts('EmptyState')[0].props.title).toContain('gün');
-        chooseDay(10);
-        expect(sessions()).toEqual(['Anatomi', 'Patoloji']);
-    });
-
-    it('honors a deep-linked day as a filter and clears it when paging to the next week', () => {
+    it('opens a deep-linked day in its week and starts the next week unmarked', () => {
         h.dayParam = '2026-11-08';
         mount();
-        expect(sessions()).toEqual(['Patoloji']);
-        expect(plans()).toEqual(['Plan 8']);
-        chooseDay(8);
         expect(sessions()).toEqual(['Anatomi', 'Patoloji']);
-        chooseDay(8);
+        expect(marked()).toEqual([8]);
         pressLabel('Sonraki hafta');
         expect(sessions()).toEqual([]);
-        expect(hosts('StudyDayBox').some((node) => node.props.selected)).toBe(false);
+        expect(marked()).toEqual([]);
     });
 
     it('switches modes on the page currently being viewed after a month step', () => {
         mount();
-        chooseDay(6);
+        showMonth();
         pressLabel('Sonraki ay');
         expect(sessions()).toEqual(['Aralık']);
         expect(plans()).toEqual(['Plan Aralık']);
@@ -192,22 +205,19 @@ describe('Study Calendar day and range scope', () => {
         expect(title?.props.label).toMatch(/Ara/);
         expect(sessions()).not.toContain('Anatomi');
         expect(sessions()).not.toContain('Patoloji');
-        expect(hosts('StudyDayBox').some((node) => node.props.selected)).toBe(false);
     });
 
-    it('dismisses the range picker without changing the selected day or current month', () => {
+    it('dismisses the range picker without changing the marked day or the month', () => {
         mount();
+        showMonth();
         chooseDay(6);
         pressLabel('Tarih aralığı seç');
         const picker = hosts('StudyCalendarRangePicker')[0];
         expect(picker.props.visible).toBe(true);
         act(() => { picker.props.onClose(); });
         expect(hosts('StudyCalendarRangePicker')[0].props.visible).toBe(false);
-        expect(sessions()).toEqual(['Anatomi']);
-        expect(plans()).toEqual(['Plan 6']);
-        expect(hosts('StudyDayBox').find((node) => node.props.selected)?.props.dateOfMonth).toBe(6);
-        chooseDay(6);
         expect(sessions()).toEqual(['Anatomi', 'Patoloji']);
+        expect(marked()).toEqual([6]);
     });
 
     it('allows a one-day custom range and keeps it after dismissing another edit', () => {
@@ -221,23 +231,21 @@ describe('Study Calendar day and range scope', () => {
         expect(hosts('StudyCalendarRangePicker')[0].props.range).toEqual({ startDayNumber: day, endDayNumber: day });
         act(() => { hosts('StudyCalendarRangePicker')[0].props.onClose(); });
         expect(sessions()).toEqual(['Patoloji']);
-        expect(plans()).toEqual(['Plan 8']);
         expect(hosts('StudyDayBox')).toHaveLength(1);
     });
 
-    it('applies an inclusive custom range locally and keeps that range when a day selection is cleared', () => {
+    it('applies an inclusive custom range locally; tapping one of its days keeps the range', () => {
         h.rows.push(row('2026-11-05', 'Önceki gün', 5), row('2026-11-09', 'Sonraki gün', 6));
         mount();
         pressLabel('Tarih aralığı seç');
         const picker = hosts('StudyCalendarRangePicker')[0];
-        expect(picker.props.visible).toBe(true);
         act(() => { picker.props.onApply({ startDayNumber: ymdToLocalDayNumber('2026-11-06', -1), endDayNumber: ymdToLocalDayNumber('2026-11-08', -1) }); });
         expect(sessions()).toEqual(['Anatomi', 'Patoloji']);
         expect(plans()).toEqual(['Plan 6', 'Plan 8']);
-        chooseDay(7);
-        expect(sessions()).toEqual([]);
+        expect(dayCount()).toBe(3);
         chooseDay(7);
         expect(sessions()).toEqual(['Anatomi', 'Patoloji']);
+        expect(marked()).toEqual([7]);
         expect(hosts('StudyCalendarRangePicker')[0].props.visible).toBe(false);
         expect(h.router.push).not.toHaveBeenCalled();
         expect(h.router.replace).not.toHaveBeenCalled();

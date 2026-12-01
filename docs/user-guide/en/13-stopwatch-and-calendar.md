@@ -60,7 +60,9 @@ Stopwatch sessions do not appear in the Statistics charts or in the **Time** of 
    you have used. For a subject not in the list, type its name in the box under the grid and tap
    **Choose**.
 3. Tap **Type** and pick one: **Pass 1**–**Pass 8**, past TUS questions, question practice, prep
-   course, video lesson or mock exam. The **Search** box above filters the list.
+   course, video lesson, mock exam or a type of your own. The **Search** box above filters the
+   list. Add your own type with **＋ Add** in a plan's **Type** row; its **×** takes it off the
+   lists (what was saved with it keeps it).
 4. Choose **Free** for no time limit, **Fixed** to repeat chosen study/break lengths, or
    **Sessions** for an ordered program. Study blocks range from 15 to 150 minutes, breaks start at 1, 3 or 5 minutes and then increase in five-minute steps to 150. Add a session or remove the last one.
 5. Tap **Start**. The last mode and lengths are remembered. A running Sessions program can
@@ -138,7 +140,7 @@ If you forgot to start the stopwatch, add the session afterwards:
 5. Tap **Add Session**.
 
 The study time is the time from start to end less the total break. A session cannot end in the
-future or be longer than 24 hours; its breaks cannot be longer than that span and must leave at
+future or be longer than 24 hours (the date wheel offers only yesterday and today); its breaks cannot be longer than that span and must leave at
 least five minutes of study. With a **Total Break** entered, **Breaks** cannot be zero. Anything wrong
 is shown under the button. If the session's time overlaps another stopwatch session or the running
 stopwatch, **Sessions overlap** names the other session and the session is not added, so the same
@@ -190,11 +192,11 @@ them.
 <a id="exam-date"></a>
 ## Exam date
 
-The hourglass label to the right of the **Today** heading counts down to your exam. Without a date
-it says **Add exam date**; tap it to open **Stopwatch settings** and pick the **Exam date**. The
-label then shows, for example, **45 days left**, and **Exam day** on the day itself. Days are
-counted on the calendar. **Remove** clears the date; once the exam date has passed, the label goes
-back to **Add exam date**.
+The hourglass label to the right of the **Today** heading counts down to the TUS you are aiming
+for: **45 days left**, and **Exam day** on the day itself. Until you choose one, the nearest TUS (on
+ÖSYM's calendar) is chosen. Tap the label to open **Your target TUS**: pick one of the listed TUS
+dates, or set your own with **Another date**. Days are counted on the calendar. **Hide** leaves only
+the hourglass in the label's place; tap it to show the days again.
 
 <a id="reminders"></a>
 ## Study and break reminders
@@ -245,10 +247,17 @@ counting too.
 Open it with the calendar button in the Stopwatch's header, the **Your Study Calendar** card under
 the timeline, or the **Study Calendar** card of the orange study tools button.
 
-- At the top are the **Weekly** / **Monthly** views and the previous and next arrows. Tap a day to
-  scroll the list below to it; tap a dimmed day of the neighbouring month to switch to that month.
+- At the top are the **Weekly** / **Monthly** views and the previous and next arrows; the calendar
+  opens on **Weekly** with the list at today. Tap a day to scroll the list below to it; tap a dimmed
+  day of the neighbouring month to switch to that month.
+- In **Weekly** view a chart under the days shows the hours studied on each day.
 - Under each day is its total study time as `H:MM`; see [Day totals](#day-totals).
-- Below the calendar are the sessions of the month or week shown, oldest day first.
+- Below the calendar is every day of the month or week shown, oldest first: its sessions, then
+  its plans. A day up to today without study says **No study this day!**, and a day from today on
+  with nothing planned says **Nothing planned!**. Today and yesterday read **Today** and
+  **Yesterday**. As you
+  scroll the list, the day at its top is marked on the calendar; in **Range** view the day strip
+  moves to it.
 - The **•••** menu: **Go to this deck** on card sessions (opens the deck's overview);
   **Session details** and **Open this day in the weekly view** on all sessions; **Edit** and
   **Delete session** on stopwatch sessions.

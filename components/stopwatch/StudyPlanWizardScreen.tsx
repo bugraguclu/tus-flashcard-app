@@ -10,6 +10,9 @@ import { useStudyDateRangeFields } from './StudyToolControls';
 import { STUDY_PLAN_WIZARD_STEPS, useStudyPlanWizardDraft } from './StudyPlanWizardDraft';
 import { ReadErrorBanner } from '../ReadErrorBanner';
 import { Button } from '../ui/Button';
+import { Chip } from '../ui/Choice';
+import { addDaysYmd } from '../../lib/studyPlans';
+import { upcomingTusExams } from '../../lib/tusExamDates';
 import { Section } from '../ui/Card';
 import { Notice, ProgressBar } from '../ui/Feedback';
 import { TextField } from '../ui/Fields';
@@ -56,6 +59,8 @@ export default function StudyPlanWizardScreen({ step }: { step: number }) {
         ),
     }[result.problem];
 
+    // The coming TUS sessions, one tap from naming the plan after one and ending it the day before.
+    const tusExams = upcomingTusExams(addDaysYmd(draft.startYmd, 1));
     const weekdayName = (weekday: number) => (locale === 'tr' ? WEEKDAY_LONG_TR : WEEKDAY_LONG_EN)[weekday] ?? weekdayShortName(weekday, locale);
 
     return (
@@ -87,6 +92,20 @@ export default function StudyPlanWizardScreen({ step }: { step: number }) {
                                 accessibilityLabel={l('Hedef sınav adı', 'Target exam')}
                             />
                         </View>
+                        {tusExams.length > 0 ? (
+                            <View style={styles.examChips} accessibilityRole="radiogroup" accessibilityLabel={l('TUS tarihleri', 'TUS dates')}>
+                                {tusExams.map((exam) => (
+                                    <Chip
+                                        key={exam.ymd}
+                                        role="radio"
+                                        label={exam.name}
+                                        selected={draft.targetExam === exam.name && draft.deadlineYmd === addDaysYmd(exam.ymd, -1)}
+                                        onPress={() => update({ targetExam: exam.name, deadlineYmd: addDaysYmd(exam.ymd, -1) })}
+                                        accessibilityLabel={l(`${exam.name}, sınavdan önceki güne kadar planla`, `${exam.name}, plan until the day before it`)}
+                                    />
+                                ))}
+                            </View>
+                        ) : null}
                         {dates.startField}
                         {dates.endField}
                     </Section>
@@ -116,6 +135,7 @@ function createStyles(colors: ColorScheme, inset: number) {
         container: { flex: 1, backgroundColor: colors.bgCard },
         progressRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, paddingHorizontal: Spacing.lg + inset, paddingVertical: Spacing.sm },
         progressTrack: { flex: 1 },
+        examChips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm, paddingHorizontal: Spacing.lg, paddingBottom: Spacing.sm },
         progressText: { fontSize: FontSize.sm, fontWeight: '600', color: colors.textSecondary },
         scroll: { flex: 1, backgroundColor: colors.bgPrimary },
         content: { width: '100%', maxWidth: READABLE_WIDTH, alignSelf: 'center', padding: Spacing.lg, gap: Spacing.lg },

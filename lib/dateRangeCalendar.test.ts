@@ -47,7 +47,7 @@ function choose(ymd: string) {
     press(label);
 }
 const flat = (style: unknown): Record<string, unknown> => Object.assign({}, ...(Array.isArray(style) ? style : [style]).filter(Boolean));
-const footprint = () => renderer!.root.findAll((node) => node.type as unknown === 'View' && typeof node.props.style?.minHeight === 'number')[0]!.props.style.minHeight;
+const footprint = () => renderer!.root.findAll((node) => node.type as unknown === 'View' && typeof node.props.style?.height === 'number' && !Array.isArray(node.props.style))[0]!.props.style.height;
 
 beforeAll(() => { (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true; });
 afterEach(() => {
@@ -108,6 +108,17 @@ describe('DateRangeCalendar', () => {
         choose('2026-11-25');
         press('Uygula');
         expect(onApply).toHaveBeenCalledExactlyOnceWith({ startDayNumber: todayDayNumber, endDayNumber: day('2026-11-25') });
+    });
+
+    it('keeps one height whether a month spans four, five or six weeks', () => {
+        // October 2026 spans five weeks; February 2027 four; March 2027 five; August 2027 six.
+        render();
+        const height = footprint();
+        expect(height).toBe(6 * 44 + 28);
+        for (let step = 0; step < 10; step += 1) {
+            press('Sonraki takvim dönemi');
+            expect(footprint()).toBe(height);
+        }
     });
 
     it('navigates month and year grids without committing or changing the starting footprint', () => {

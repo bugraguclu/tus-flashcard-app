@@ -322,6 +322,21 @@ const SheetScrollArea = forwardRef<ScrollView, ScrollViewProps & { gate: SheetDr
     // Until both are measured it counts as scrolling, so the first touch cannot drag the sheet.
     const overflows = viewportHeight === 0 || contentHeight > viewportHeight + 1;
     const scrolls = scrollEnabled && overflows;
+    const scrollRef = useRef<ScrollView | null>(null);
+    const setRefs = useCallback((node: ScrollView | null) => {
+        scrollRef.current = node;
+        if (typeof ref === 'function') ref(node);
+        else if (ref) ref.current = node;
+    }, [ref]);
+    // Once the content fits again (the keyboard went down, a picker closed, a field was emptied),
+    // scrolling is switched off; a scroll view left at an offset then would stay there with a
+    // gap above its content and no way to drag it back, so it returns to the top.
+    const offsetRef = useRef(0);
+    useEffect(() => {
+        if (scrolls || viewportHeight === 0 || Math.abs(offsetRef.current) < 0.5) return;
+        offsetRef.current = 0;
+        scrollRef.current?.scrollTo({ y: 0, animated: false });
+    }, [scrolls, viewportHeight, contentHeight]);
 
     return (
         <View
@@ -332,7 +347,7 @@ const SheetScrollArea = forwardRef<ScrollView, ScrollViewProps & { gate: SheetDr
             }}
         >
             <ScrollView
-                ref={ref}
+                ref={setRefs}
                 {...props}
                 scrollEnabled={scrolls}
                 scrollEventThrottle={scrollEventThrottle}
@@ -345,6 +360,7 @@ const SheetScrollArea = forwardRef<ScrollView, ScrollViewProps & { gate: SheetDr
                     onContentSizeChange?.(width, height);
                 }}
                 onScroll={(event) => {
+                    offsetRef.current = event.nativeEvent.contentOffset.y;
                     const under = event.nativeEvent.contentOffset.y > 0.5;
                     setScrolledUnder((current) => (current === under ? current : under));
                     onScroll?.(event);

@@ -14,6 +14,8 @@ interface TimePickerPanelProps {
     value: number;
     /** What the panel is for, read out with it: "Çalışma Başlangıcı". */
     label: string;
+    /** Earliest time the wheels offer; the date wheel starts on its day. */
+    minimumMs?: number;
     onCancel: () => void;
     /** The chosen time, at the start of its minute. */
     onConfirm: (ms: number) => void;
@@ -24,7 +26,7 @@ interface TimePickerPanelProps {
  * "İptal" and "Tamam" over the date and time wheels. Turning the wheels changes nothing until
  * "Tamam"; "İptal" or a tap outside leaves the field as it was.
  */
-export default function TimePickerPanel({ value, label, onCancel, onConfirm }: TimePickerPanelProps) {
+export default function TimePickerPanel({ value, label, minimumMs, onCancel, onConfirm }: TimePickerPanelProps) {
     const { l, localeTag } = useI18n();
     const colors = useThemeColors();
     const isDark = useIsDarkTheme();
@@ -67,6 +69,7 @@ export default function TimePickerPanel({ value, label, onCancel, onConfirm }: T
                         mode={Platform.OS === 'android' ? 'time' : 'datetime'}
                         display={Platform.OS === 'ios' ? 'spinner' : 'default'}
                         maximumDate={new Date()}
+                        minimumDate={minimumMs === undefined ? undefined : new Date(minimumMs)}
                         locale={localeTag}
                         themeVariant={isDark ? 'dark' : 'light'}
                         onChange={(_event, next) => {
