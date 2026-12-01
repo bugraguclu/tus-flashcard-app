@@ -109,6 +109,8 @@ const size = (h: number) => ({ width: 804, height: h });
 </div>
 
 <script>
+  import { dragScroll } from '../../scripts/dragScroll';
+
   const root = document.querySelector<HTMLElement>('.anki-steps');
   const dialog = document.querySelector<HTMLDialogElement>('#anki-viewer');
   if (root && dialog) {
@@ -117,6 +119,7 @@ const size = (h: number) => ({ width: 804, height: h });
     const caption = dialog.querySelector<HTMLElement>('[data-viewer-caption]')!;
     const prev = dialog.querySelector<HTMLButtonElement>('[data-viewer-prev]')!;
     const next = dialog.querySelector<HTMLButtonElement>('[data-viewer-next]')!;
+    dragScroll(track);
     const steps = [...root.querySelectorAll('.anki-step')];
     const links = [...root.querySelectorAll<HTMLAnchorElement>('.anki-step-shot a')];
     const captions: string[] = [];

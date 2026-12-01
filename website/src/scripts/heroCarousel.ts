@@ -1,9 +1,12 @@
 // Keep off-screen calls to action out of keyboard and assistive-technology navigation.
 // Rotation stops for hover, focus, an off-screen or hidden page and Reduce Motion; the owner
 // chose no pause button (3c485456).
+import { dragScroll } from './dragScroll';
+
 const root = document.querySelector<HTMLElement>('[data-hero-slider]');
 const track = root?.querySelector<HTMLElement>('[data-track]');
 if (root && track) {
+  dragScroll(track);
   const slides = [...track.querySelectorAll<HTMLElement>('[data-slide]')];
   const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');

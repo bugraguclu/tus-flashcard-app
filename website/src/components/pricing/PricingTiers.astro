@@ -232,8 +232,11 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
 </style>
 
 <script>
+  import { dragScroll } from '../../scripts/dragScroll';
+
   const list = document.querySelector<HTMLElement>('[data-tiers]');
   if (list) {
+    dragScroll(list);
     const tiers = [...list.querySelectorAll<HTMLElement>('[data-tier]')];
     const select = (tier: HTMLElement) => {
       if (tier.hasAttribute('data-selected')) return;

@@ -289,3 +289,10 @@ dialog::backdrop {
     scroll-behavior: auto !important;
   }
 }
+
+/* Rows a mouse can drag sideways (scripts/dragScroll.ts) show a hand while they overflow. */
+@media (hover: hover) and (pointer: fine) {
+  [data-draggable] { cursor: grab; }
+  [data-dragging], [data-dragging] * { cursor: grabbing; }
+}
+[data-dragging] { user-select: none; -webkit-user-select: none; }
