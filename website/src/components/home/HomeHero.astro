@@ -247,11 +247,15 @@ const slides: Slide[] = [
      that keeps white text readable on the brightest photo. */
   @container (min-width: 56.25rem) {
     /* The slide keeps the photo's own 16:9 shape, so nothing above or below the devices is cut;
-       only a window shorter than that trims a little off the top and bottom equally. */
+       only a window shorter than that trims a little off the top and bottom equally. It has no
+       fixed min-block-size: with an aspect ratio its automatic minimum is its content, so where
+       the words wrap into more lines than 16:9 has room for (900 × 700) the slide grows instead
+       of pushing the title up under the menu and the buttons onto the bars. The 30rem floor sits
+       on the words' box, and the window cap never drops below 36rem, or a very short window
+       (900 × 500) would push the words out again. */
     .hero-slide {
       aspect-ratio: 16 / 9;
-      max-block-size: calc(100svh - 4rem);
-      min-block-size: 30rem;
+      max-block-size: max(calc(100svh - 4rem), 36rem);
       justify-content: center;
     }
     .hero-slide-img {
@@ -275,12 +279,21 @@ const slides: Slide[] = [
     .hero-slide[data-align='end']::before {
       background: linear-gradient(270deg, rgba(8, 12, 16, 0.82) 0%, rgba(8, 12, 16, 0.6) 40%, rgba(8, 12, 16, 0) 66%);
     }
-    /* The words start from the photo's own edge (not a centred column), so on a very wide window
-       they never drift right into the devices; --copy stops each slide's words before them. */
-    .hero-slide-inner { position: relative; z-index: 2; max-inline-size: none; margin-inline: 0; padding-block: 3rem 5rem; padding-inline: 4.5rem; order: 0; }
+    /* The photo always spans the slide's width, so its devices sit at a fixed share of it: the
+       words may use the photo's edge (4.5rem) up to --copy and no further. Inside that band they
+       move as far toward the site's content column (the menu and the sections below, 1168px wide
+       plus a 1.5rem gutter) as their width allows, so on a wide monitor they no longer hug the
+       window's edge, far from everything else; --start is the same on both sides, which lines an
+       end-aligned slide's words up with the column's right edge. */
+    .hero-slide {
+      --copy-w: min(34rem, var(--copy, 38vw));
+      --col: calc((100cqi - 1168px) / 2 + 1.5rem);
+      --start: max(4.5rem, min(var(--col), calc(4.5rem + var(--copy, 38vw) - var(--copy-w))));
+    }
+    .hero-slide-inner { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-block-size: 30rem; max-inline-size: none; margin-inline: 0; padding-block: 3rem 5rem; padding-inline: var(--start); order: 0; }
     :global(html[data-hero-header]) .hero-slide-inner { padding-block-start: calc(var(--site-nav-height) + 1rem); }
-    :global(html[data-hero-header]) .hero-slide { max-block-size: calc(100svh - var(--site-topbar-height)); }
-    .hero-slide-copy { max-inline-size: min(34rem, var(--copy, 38vw)); margin-inline: 0; text-align: start; }
+    :global(html[data-hero-header]) .hero-slide { max-block-size: max(calc(100svh - var(--site-topbar-height)), 36rem); }
+    .hero-slide-copy { max-inline-size: var(--copy-w); margin-inline: 0; text-align: start; }
     .hero-slide-actions { justify-content: flex-start; }
     .hero-slide[data-align='end'] .hero-slide-copy { margin-inline-start: auto; }
     .hero-slide-text { font-size: 1.125rem; }

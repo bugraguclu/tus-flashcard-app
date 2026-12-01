@@ -43,8 +43,19 @@ table { overflow-wrap: normal; }
 .page-intro nav[aria-label="Sayfa konumu"] { margin-bottom: 1.25rem; }
 
 .site-container { width: 100%; max-width: 1168px; padding-inline: 1.25rem; margin-inline: auto; }
+/* From 640px on, the menu row keeps the same 1.5rem gutter as every section (`max-w-content
+   px-6`) and the footer, so the logo and the menu's last button line up with the page's text at
+   every width (a wider gutter here set them 16px inside it). */
 @media (min-width: 640px) { .site-container { padding-inline: 1.5rem; } }
-@media (min-width: 1024px) { .site-container { padding-inline: 2.5rem; } }
+
+/* A paragraph stops at about 75 characters however wide the column is; zero specificity, so any
+   width a component sets still wins. */
+:where(main p) { max-inline-size: 75ch; }
+
+/* As a window narrows, a heading reflows into even lines and a paragraph never leaves one word
+   alone on its last line. Zero specificity, so a component's own text-wrap still wins. */
+:where(h1, h2, h3, h4) { text-wrap: balance; }
+:where(main p, main li, main dd, figcaption) { text-wrap: pretty; }
 .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; font-weight: 500; color: #0e7469; text-decoration: underline; text-underline-offset: 4px; }
 .text-link:hover { color: #0b5e55; }
 select {

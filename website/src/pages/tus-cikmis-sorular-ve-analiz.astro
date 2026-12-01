@@ -255,7 +255,7 @@ const pre = refSummary.preExam2026_2;
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
         {pre.postExamEdited.map((item) => (
           <div class="border-t border-line pt-4 space-y-1.5 text-xs">
-            <div class="flex items-center justify-between gap-2 font-semibold">
+            <div class="flex flex-wrap items-center justify-between gap-x-2 font-semibold">
               <span class="text-ink">{item.qid} · {item.ders}</span>
               <span class="text-teal">{item.rozet === 'DOGRUDAN' ? 'Doğrudan' : 'Dolaylı'}</span>
             </div>
