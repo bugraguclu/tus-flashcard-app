@@ -5,7 +5,7 @@ import initSqlJs, { Database } from 'sql.js';
 import { beforeAll, afterAll, describe, expect, it } from 'vitest';
 import { unpackCatalogBytes } from './catalogPack';
 import { catalogPackKey } from './catalogPackKey';
-import { readEditorial, rowsBeforeLaterPasses, type EditorialCourse } from '../test/catalogEditorialPasses';
+import { boundaryDigestBeforeRebrand, noteRowBeforeRebrand, readEditorial, rowsBeforeLaterPasses, type EditorialCourse } from '../test/catalogEditorialPasses';
 import { extractClozeNumbers, renderClozeAnswer, renderClozeQuestion } from './templates';
 
 // The second-round editorial pass of the seven clinical and mixed courses (2026-11-26):
@@ -98,8 +98,8 @@ describe.each(reviews)('$course editorial pass in the shipped catalog', review =
         const rewind = rowsBeforeLaterPasses(review.slug);
         for (const [boundary, query] of Object.entries(queries)) {
             const rows = db.exec(query)[0]?.values ?? [];
-            const atReviewTime = boundary === 'otherCourses' ? rows.map(row => rewind.get(Number(row[0])) ?? row) : rows;
-            expect(hash(JSON.stringify(atReviewTime)), boundary).toBe(review.boundaries[boundary]);
+            const atReviewTime = boundary === 'otherCourses' ? rows.map(row => rewind.get(Number(row[0])) ?? noteRowBeforeRebrand(row)) : rows;
+            expect(boundaryDigestBeforeRebrand(boundary, hash(JSON.stringify(atReviewTime))), boundary).toBe(review.boundaries[boundary]);
         }
     });
 });

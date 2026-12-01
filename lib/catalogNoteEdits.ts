@@ -1,10 +1,13 @@
 import type { AnkiCard, Note } from './models';
 import { CATALOG_PACK_ID } from './catalogRows';
+import { fitFieldsToNoteType } from './catalogFieldFit';
 
 /**
  * Keep learner-authored fields and their generated cards when the bundled package is updated.
  * The note keeps the package's tags here; lib/catalogLearnerState.ts lays the learner's tag
- * changes over them, as it does on every other note.
+ * changes over them, as it does on every other note. When the package's note type has fewer
+ * fields than the one the note was edited under, what the learner wrote in the dropped fields
+ * moves to the last field kept (lib/catalogFieldFit.ts) instead of being cut off.
  */
 export function preserveCatalogNoteEdits(
     snapshot: { notes: Note[]; cards: AnkiCard[] },
@@ -22,7 +25,7 @@ export function preserveCatalogNoteEdits(
         preservedIds.add(source.id);
         return {
             ...source,
-            fields: [...local.fields],
+            fields: fitFieldsToNoteType(local.fields, source.fields.length),
             sfld: local.sfld,
             csum: local.csum,
             mod: local.mod,

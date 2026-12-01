@@ -5,7 +5,7 @@ import initSqlJs, { Database } from 'sql.js';
 import { beforeAll, afterAll, describe, expect, it } from 'vitest';
 import { unpackCatalogBytes } from './catalogPack';
 import { catalogPackKey } from './catalogPackKey';
-import { rowsBeforeLaterPasses } from '../test/catalogEditorialPasses';
+import { boundaryDigestBeforeRebrand, noteRowBeforeRebrand, rowsBeforeLaterPasses } from '../test/catalogEditorialPasses';
 import { extractClozeNumbers, renderClozeAnswer, renderClozeQuestion } from './templates';
 
 type Scope = { noteId: number; guid: string; ordinals: number[]; originalExtraEmpty: boolean };
@@ -115,9 +115,9 @@ describe('Farmakoloji editorial scope in the shipped catalog', () => {
         for (const [boundary, query] of Object.entries(queries)) {
             const rows = db.exec(query)[0]?.values ?? [];
             const atReviewTime = boundary === 'otherCourses'
-                ? rows.map(row => beforeLaterPasses.get(Number(row[0])) ?? row)
+                ? rows.map(row => beforeLaterPasses.get(Number(row[0])) ?? noteRowBeforeRebrand(row))
                 : rows;
-            expect(hash(JSON.stringify(atReviewTime)), boundary).toBe(review.boundaries[boundary]);
+            expect(boundaryDigestBeforeRebrand(boundary, hash(JSON.stringify(atReviewTime))), boundary).toBe(review.boundaries[boundary]);
         }
     });
 });

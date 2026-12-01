@@ -1,5 +1,46 @@
 # BKA TUS kart düzeltmeleri
 
+## 1 Aralık 2026 — not türleri TusAnkim'in kendi türleri oldu
+
+Paket bugüne kadar üçüncü taraf bir boşluk doldurma not türünün üzerinde duruyordu: türün adı,
+logosu, bağlantıları, stil dosyası ve hiçbir notta kullanılmayan sekiz kaynak alanı pakette
+taşınıyordu. `scripts/rebrand-catalog-note-types.py` bunları paketten çıkardı. Kart içeriğine
+dokunulmadı.
+
+- Not türleri: `Cloze-AnKingMaster` → **`TusAnkim Boşluk Doldurma`**,
+  `Basic (type in the answer)-26ee6` → **`TusAnkim Temel (cevap yazmalı)`** (şablonu `{{type:Geri}}`
+  ile cevap yazdırır). Not türü kimlikleri aynı kaldı; kurulu kataloglar öksüz kalmaz.
+- Boşluk doldurma türünün alanları: on alandan `Text` ve `Extra` kaldı. Kaldırılan sekiz alan
+  7.638 notun tamamında boştu (betik boş olmayan tek alan bulsa durur). Alan adları `Text`/`Extra`
+  olarak bırakıldı: bu dizindeki yamalar alanları bu adlarla gösterir.
+- Şablon ve stil TusAnkim için baştan yazıldı: ön yüzde boşluklu metin; arka yüzde metin ve,
+  yalnız `Extra` doluysa, bir çizgi ile ek açıklama. Bağlantı, logo, betik, uzak istek, sayaç,
+  etiket çubuğu ve ipucu düğmesi yoktur. Ortalı 28 px metin, kalın boşluk, daha küçük italik ek
+  açıklama ve gece modu korunur; satır yüksekliği birimsizdir.
+- Medya: `_AnKingRound.png` arşivden ve medya listesinden çıktı (49 → 48 dosya). Hiçbir not bu
+  dosyaya başvurmuyordu.
+- Değişmeyenler (betik her çalıştırmada denetler): not kimlikleri, GUID'ler, etiketler, `sfld`,
+  `csum`, `mod`, `Text` ve `Extra` içerikleri, bütün kart satırları, desteler, ön ayarlar,
+  koleksiyon ayarları ve temel notlar. Eski satırlar boş sayfalarda okunur kalmasın diye
+  veritabanı dosyası yeniden kuruldu (`VACUUM`); ham baytlarda eski adlar aranır.
+  `PRAGMA integrity_check = ok`. Betik yeniden çalıştırılabilir: hedef durumdaki pakette hiçbir
+  şey yazmaz.
+- Manifest ve `.tuspack` yeni paketten üretildi (paket SHA-256
+  `d85710115b2463ce47e25c262c893beb33fd45ca3d49efda21cd2ce670386db6`; 9.575 kart / 12 ders /
+  106 konu / 48 medya).
+- Kurulu koleksiyonlar: paket hash'i değiştiği için bir sonraki erişim denetiminde katalog
+  yenilenir. Çalışma ilerlemesi, etiketler, deste/ön ayar seçimleri ve öğrencinin düzenlediği
+  alanlar korunur; öğrencinin kaldırılan alanlardan birine yazdığı metin kesilmez, `Extra`'nın
+  altına taşınır (`lib/catalogFieldFit.ts`). Logo dosyası, yalnız paketin dosyasıyla bayt bayt
+  aynıysa ve hiçbir not türü ona başvurmuyorsa medya klasöründen silinir
+  (`lib/catalogRetiredMedia.ts`). Öğrencinin aynı kimlikle içe aktardığı kendi not türü ve
+  notları olduğu gibi kalır (`lib/bkaCatalog.rebrand.test.ts`).
+- Bu dizindeki `*.patch.json` dosyalarının `noteType` alanı ve eski raporlardaki 49 medya
+  sayıları, yazıldıkları günkü paketi anlatan tarihsel kayıtlardır; değiştirilmedi.
+- Sitenin üretilmiş verisi yeniden üretilemedi: `website/scripts/build-data.mjs` bu değişiklikten
+  bağımsız olarak, hCG demo kartının `Extra` beklentisinde duruyor (pakette bu notun `Extra`
+  alanı boş).
+
 ## 26 Kasım 2026 — kalan yedi dersin editoryal sadeleştirmesi pakette
 
 Pediatri (364), Dahiliye (331), Deneme ve Soru (290), FHE (47), Genel Cerrahi (173), Kadın Doğum

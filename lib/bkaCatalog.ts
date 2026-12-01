@@ -3,7 +3,7 @@
  *
  * The catalog is paid content inside an otherwise free Anki-style app, so installation is
  * strictly additive: the learner's own decks, notes, note types and review history are never
- * touched. Card fields, ordinals, templates, CSS and media come from the source Anki package
+ * touched. Card fields, ordinals, templates, CSS and media come from the bundled Anki package
  * unchanged; only the deck path is re-parented under one lockable root deck.
  *
  * Access is granted by `lib/catalogPurchases.ts`. This module never decides entitlement — it
@@ -40,6 +40,8 @@ import { BKA_MANIFEST } from './bkaManifest';
 import { preserveCatalogNoteEdits } from './catalogNoteEdits';
 import { carryCatalogLearnerState, readInstalledCatalogState } from './catalogLearnerState';
 import { withCatalogIds } from './catalogIds';
+import { fitLearnerNotesToCatalogNoteTypes } from './catalogFieldFit';
+import { removeRetiredCatalogMedia } from './catalogRetiredMedia';
 import { applyPendingCatalogLearnerData } from './backupCatalogLearnerData';
 import {
     BKA_CATALOG_DEFAULT_ROOT_DECK,
@@ -407,6 +409,8 @@ function replaceInstalledCatalog(
             removeCatalogSubjects();
         }
         const { restoredProgress } = writeCatalogRows(snapshot, carriedCardIds);
+        // The learner's own notes on a catalog note type that just lost fields keep their text.
+        fitLearnerNotesToCatalogNoteTypes(snapshot.noteTypes);
         assertInstalledDatabase(snapshot);
         writeCatalogSubjects(snapshot.subjects);
         writeSetting(ROOT_DECK_NAME_KEY, snapshot.rootDeckName);
@@ -487,6 +491,12 @@ async function installBkaCatalogTier(tier: BkaCatalogTier): Promise<BkaCatalogIn
     // The write-ahead log and free pages the swap left behind are reclaimed only now, after the
     // commit, never between taking the old rows out and putting the new ones in.
     if (replaced) compactDatabase();
+    // A file the package no longer ships (and nothing else uses) leaves the media folder.
+    try {
+        await removeRetiredCatalogMedia();
+    } catch (error) {
+        console.warn('[BKA] retired catalog media could not be removed:', error);
+    }
     // A restored backup's tags and card data for the pack go back on as soon as the pack is
     // installed, wherever the installation was started (startup, purchase, restore), so a later
     // study session can never be rolled back by an overlay still waiting to be applied.
@@ -638,7 +648,7 @@ function removeCatalogRows(installed: InstalledCatalogRows): number {
         installed.configIds.filter((id) => !referencedConfigIds.has(id)),
     );
     // Note types are only removed when nothing else references them; a learner may have
-    // authored their own notes on the AnKing cloze type while the catalog was unlocked.
+    // authored their own notes on the catalog's cloze type while the catalog was unlocked.
     const referenced = new Set(
         db.getAllSync<{ noteTypeId: number }>('SELECT DISTINCT noteTypeId FROM notes').map((row) => Number(row.noteTypeId)),
     );

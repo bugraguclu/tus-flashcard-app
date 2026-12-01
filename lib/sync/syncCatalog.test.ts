@@ -16,7 +16,7 @@ vi.mock('../db', () => ({
 }));
 
 import { BUILTIN_NOTE_TYPES, DEFAULT_DECK_CONFIG, DEFAULT_DECKS } from '../models';
-import { getAnkiCard, getNote, setCardFlag } from '../noteStore';
+import { getAnkiCard, getNote, saveNote, setCardFlag } from '../noteStore';
 import { saveDeck } from '../deckStore';
 import { saveDeckConfig } from '../deckPresets';
 import { saveNoteType } from '../noteTypeStore';
@@ -150,5 +150,24 @@ describe('catalog progress', () => {
         expect(web.run(() => getAnkiCard(PACKAGE.card))).toMatchObject({ flags: 5 });
         expect(web.run(() => getNote(PACKAGE.note))).not.toBeNull();
         expect(JSON.stringify(world.serverObjects())).not.toContain('"del"');
+    });
+
+    it('keeps what an older device wrote in fields this device’s package no longer has', async () => {
+        installCatalog(phone);
+        installCatalog(web);
+        // The phone still runs the package whose note type had two more fields.
+        const wide = JSON.parse(phone.db.getFirstSync('SELECT data FROM note_types WHERE id = ?', PACKAGE.noteType).data);
+        wide.fields = [...wide.fields, { ...wide.fields[1], name: 'Kaynak', ord: 2 }, { ...wide.fields[1], name: 'Sayfa', ord: 3 }];
+        phone.db.runSync('UPDATE note_types SET data = ? WHERE id = ?', JSON.stringify(wide), PACKAGE.noteType);
+        await phone.link();
+        await web.link();
+        await syncUntilQuiet([phone, web]);
+
+        phone.run(() => saveNote({ ...getNote(PACKAGE.note)!, fields: [SECRET_FIELD, 'Kendi ekim', '', 'Sayfa 212'] }));
+        await syncUntilQuiet([phone, web]);
+
+        expect(web.run(() => getNote(PACKAGE.note))).toMatchObject({
+            fields: [SECRET_FIELD, 'Kendi ekim<br><br>Sayfa 212'], catalogFieldsEdited: true,
+        });
     });
 });

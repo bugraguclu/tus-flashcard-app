@@ -142,8 +142,9 @@ export function importAnkiReaderLossless(
         }
         const reservedTypeNames = new Set(existingNoteTypes.map((row) => row.name));
         // A note type of the paid catalog is never matched: an import neither updates it nor adds
-        // notes to it. A package note type under a catalog type's id (AnKing's, which the catalog
-        // uses) arrives as a type of its own, with a free id and an "(Imported)" name.
+        // notes to it. A package note type under a catalog type's id (AnKing's cloze type, whose id
+        // the catalog's own cloze type keeps) arrives as a type of its own under a free id, with
+        // an "(Imported)" name only when its name is taken.
         const matchableNoteTypes = existingNoteTypes.filter((row) => !isCatalogPackRow(row.data));
         const writtenNoteTypeIds = new Set<number>();
         for (const [sourceKey, raw] of Object.entries(meta.models)) {

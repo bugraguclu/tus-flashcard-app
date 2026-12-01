@@ -1,10 +1,11 @@
 /**
  * The ids the catalog's note types, presets and decks take in this collection.
  *
- * The package brings its own ids, and they are not the catalog's alone: the catalog's notes use
- * AnKing's note types, which keep the same ids in every deck built on them, and the importer
- * keeps a package's ids when they are free. So a learner who imported an AnKing-based deck may
- * already own a note type under the catalog's id. A row the learner owns is never written over:
+ * The package brings its own ids, and they are not the catalog's alone: the catalog's cloze note
+ * type keeps the id of the AnKing note type it was first built on (changing it would orphan every
+ * installed catalog), that type has the same id in every deck built on it, and the importer keeps
+ * a package's ids when they are free. So a learner who imported an AnKing-based deck may already
+ * own a note type under the catalog's id. A row the learner owns is never written over:
  * a package id taken by one gives the catalog's row a fresh id, recorded on that row as
  * `catalogSourceId` so that every later refresh finds it there again. A collection where the
  * catalog's rows already hold the package ids keeps them.

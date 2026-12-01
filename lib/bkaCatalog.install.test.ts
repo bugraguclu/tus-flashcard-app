@@ -566,7 +566,7 @@ describe('BKA catalog installation', () => {
     }, 120_000);
 });
 
-/** AnKing's cloze note type: the catalog's comes from the same source, under the same id. */
+/** AnKing's cloze note type: the catalog's own cloze type keeps the id of the type it was first built on. */
 const ANKING_CLOZE_ID = 1566160514431;
 
 describe('BKA catalog beside the learner’s AnKing note types', () => {
@@ -660,7 +660,9 @@ describe('BKA catalog beside the learner’s AnKing note types', () => {
 
         // The learner's AnKing deck: the same note type, newer, with a note of their own.
         const { catalogPack: _owner, ...ankingType } = getNoteType(catalogType.id)!;
-        const noteType: NoteType = { ...ankingType, id: ANKING_CLOZE_ID, mod: catalogType.mod + 100, css: '.card { color: navy; }' };
+        const noteType: NoteType = {
+            ...ankingType, id: ANKING_CLOZE_ID, name: 'Cloze-AnKingMaster', mod: catalogType.mod + 100, css: '.card { color: navy; }',
+        };
         const fields = noteType.fields.map((_, index) => (index === 0 ? '{{c1::AnKing}} kartım' : ''));
         // The package is written and read with sql.js, as the web build does.
         Platform.OS = 'web';
@@ -679,7 +681,7 @@ describe('BKA catalog beside the learner’s AnKing note types', () => {
             .toBe(catalogNotes);
         const imported = getAllNotes().find((note) => note.guid === 'kendi-anking-notum')!;
         expect(imported.noteTypeId).not.toBe(catalogType.id);
-        expect(getNoteType(imported.noteTypeId)).toMatchObject({ name: 'Cloze-AnKingMaster (Imported)', css: '.card { color: navy; }' });
+        expect(getNoteType(imported.noteTypeId)).toMatchObject({ name: 'Cloze-AnKingMaster', css: '.card { color: navy; }' });
         expect(getNoteType(imported.noteTypeId)?.catalogPack).toBeUndefined();
     }, 120_000);
 

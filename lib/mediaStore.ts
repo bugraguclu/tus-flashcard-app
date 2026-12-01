@@ -252,6 +252,28 @@ export async function removeMediaExcept(filenames: Iterable<string>): Promise<{ 
 }
 
 /**
+ * Delete the named stored files. For the installer's own retired files only (see
+ * lib/catalogRetiredMedia.ts): a learner's unused media goes to the trash through Check Media.
+ */
+export async function removeMediaFiles(filenames: readonly string[]): Promise<void> {
+    const names = filenames.map(sanitizeMediaFilename);
+    if (names.length === 0) return;
+    if (Platform.OS === 'web') {
+        await idbDeleteMany(names);
+        for (const name of names) {
+            const url = objectUrlCache.get(name);
+            if (url) URL.revokeObjectURL(url);
+            objectUrlCache.delete(name);
+        }
+    } else {
+        const dir = await ensureMediaDir();
+        const fs = getFileSystem();
+        for (const name of names) await fs.deleteAsync(`${dir}${name}`, { idempotent: true });
+    }
+    notifyMediaChanged(names);
+}
+
+/**
  * List stored attachment names without reading their contents. A name with a leading dot is never
  * media — `sanitizeMediaFilename` strips that dot from every stored name — but the folder also
  * holds the documents the iPhone WebViews load (lib/localMediaDocument.ts) and whatever hidden

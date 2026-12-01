@@ -1,14 +1,14 @@
 {
   "generatedFrom": "assets/catalog/bka-tus-complete.apkg",
-  "sha256": "b70f3b0510ca844065deceb76554cba0f64a41a2a2508277147ce8ca0f2868ba",
+  "sha256": "d85710115b2463ce47e25c262c893beb33fd45ca3d49efda21cd2ce670386db6",
   "noteTypes": [
     {
       "id": 1566160514431,
-      "name": "Cloze-AnKingMaster"
+      "name": "TusAnkim Boşluk Doldurma"
     },
     {
       "id": 1603828285717,
-      "name": "Basic (type in the answer)-26ee6"
+      "name": "TusAnkim Temel (cevap yazmalı)"
     }
   ],
   "protectedNoteGuids": [
@@ -7740,7 +7740,7 @@
     "courses": 12,
     "topics": 106,
     "ungroupedCards": 2682,
-    "media": 49
+    "media": 48
   },
   "courses": [
     {

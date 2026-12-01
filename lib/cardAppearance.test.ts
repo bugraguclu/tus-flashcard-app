@@ -121,22 +121,24 @@ describe('reviewerCanvasCss', () => {
 describe('catalogCardCss', () => {
     const palette = { textColor: '#2c3e36', clozeColor: '#1d5fa6' };
 
-    it('gives catalog cards the app colours in light mode', () => {
-        const css = catalogCardCss({ ...palette, nightMode: false });
-        expect(css).toContain('.card.card{color:#2c3e36;}');
-        expect(css).toContain('.card.card .cloze,.card.card a[href="#"]{color:#1d5fa6;}');
+    it('gives catalog cards the theme colours in light and night mode alike', () => {
+        for (const nightMode of [false, true]) {
+            expect(catalogCardCss({ ...palette, nightMode }))
+                .toBe('.card.card{color:#2c3e36;}.card.card .cloze{color:#1d5fa6;}');
+        }
     });
 
-    it('leaves the template’s own night colours alone', () => {
-        const css = catalogCardCss({ ...palette, nightMode: true });
-        expect(css).not.toContain('.card.card{color:');
-        expect(css).not.toContain('.card.card .cloze');
+    it('outranks the catalog template’s own colours, night rules included', () => {
+        // The template's strongest colour rules are `.card.nightMode` and `.nightMode .cloze`
+        // (two classes); these come later with at least as many.
+        const css = catalogCardCss(palette);
+        expect(css).toContain('.card.card{');
+        expect(css).toContain('.card.card .cloze{');
+        expect(css).not.toContain('!important');
     });
 
-    it('drops AnKing’s trailing breaks and a rule with nothing under it', () => {
-        const css = catalogCardCss({ ...palette, nightMode: true });
-        expect(css).toContain('.clozefield~br{display:none;}');
-        expect(css).toContain('.clozefield~hr:not(:has(~#extra,~.hints)){display:none;}');
+    it('hides nothing: the catalog template has no chrome to drop', () => {
+        expect(catalogCardCss(palette)).not.toContain('display:none');
     });
 });
 

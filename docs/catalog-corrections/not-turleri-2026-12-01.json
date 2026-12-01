@@ -1,0 +1,22 @@
+{
+  "schema": "tusankim.catalog-note-type-rebrand/v1",
+  "date": "2026-12-01",
+  "script": "scripts/rebrand-catalog-note-types.py",
+  "package": {
+    "before": { "sha256": "b70f3b0510ca844065deceb76554cba0f64a41a2a2508277147ce8ca0f2868ba", "media": 49 },
+    "after": { "sha256": "d85710115b2463ce47e25c262c893beb33fd45ca3d49efda21cd2ce670386db6", "media": 48 }
+  },
+  "noteTypes": [
+    { "id": 1566160514431, "before": "Cloze-AnKingMaster", "after": "TusAnkim Boşluk Doldurma", "fieldsBefore": 10, "fieldsAfter": ["Text", "Extra"] },
+    { "id": 1603828285717, "before": "Basic (type in the answer)-26ee6", "after": "TusAnkim Temel (cevap yazmalı)", "fieldsBefore": 2, "fieldsAfter": ["Ön", "Geri"] }
+  ],
+  "clozeNoteTypeId": 1566160514431,
+  "droppedEmptyFields": 8,
+  "trimmedNotes": 7638,
+  "removedMedia": ["_AnKingRound.png"],
+  "collectionRow": {
+    "note": "sha256 of JSON.stringify(rows of `select * from col order by id`), as the editorial boundary tests compute it; only the models column changed",
+    "before": "d77b2e5569583e7afdc18d6a8747fc488cef0cf907da5f8c66cf90104b61eff6",
+    "after": "9af403c64e5fba7f9fb7e51c51582f6e3d6ce96cbd62cc6a4aaed25490f31420"
+  }
+}

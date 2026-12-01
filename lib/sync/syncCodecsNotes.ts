@@ -2,6 +2,7 @@ import { restoreQueueFromType } from '../ankiState';
 import { CATALOG_PACK_ID } from '../catalogRows';
 import { checksumField } from '../models';
 import { sortFieldText } from '../noteChecksum';
+import { fitFieldsToNoteType } from '../catalogFieldFit';
 import type { SyncKind } from '../syncContract';
 import { hashValue } from './syncClock';
 import type { CodecContext } from './syncContext';
@@ -244,6 +245,13 @@ function noteTypeSortIndex(ctx: CodecContext, noteTypeId: number): number {
     return Number.isInteger(index) && index >= 0 ? index : 0;
 }
 
+/** How many fields the note's type has here; 0 (no fitting) when it cannot be read. */
+function noteTypeFieldCount(ctx: CodecContext, noteTypeId: number): number {
+    const raw = ctx.db.getFirstSync<{ data: string }>('SELECT data FROM note_types WHERE id = ?', noteTypeId)?.data;
+    const fields = ctx.parse(raw)?.fields;
+    return Array.isArray(fields) ? fields.length : 0;
+}
+
 function tagGroups(tags: unknown): Groups {
     const groups: Groups = {};
     if (!Array.isArray(tags)) return groups;
@@ -372,7 +380,12 @@ export const noteCodec: Codec = {
             }
             applyRest(note, NOTE_KNOWN, Object.fromEntries(Object.entries(rest).filter(([key]) => !NOTE_LEARNER_EXTRA.includes(key))));
         } else if (Array.isArray(groups.cf)) {
-            note.fields = groups.cf.map((value) => (typeof value === 'string' ? value : ''));
+            // A device still on an older package edits under a wider note type than the one
+            // installed here; text in fields this one dropped is kept, not cut off.
+            note.fields = fitFieldsToNoteType(
+                groups.cf.map((value) => (typeof value === 'string' ? value : '')),
+                noteTypeFieldCount(ctx, num(note.noteTypeId)),
+            );
             note.catalogFieldsEdited = true;
         }
         note.tags = mergedTags(note.tags, groups);

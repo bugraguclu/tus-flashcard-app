@@ -245,32 +245,21 @@ export function reviewerCanvasCss({
 }
 
 export interface CatalogCardCssOptions {
-    nightMode: boolean;
+    /** Accepted for callers that still pass it; the colours below already belong to the active theme. */
+    nightMode?: boolean;
     textColor: string;
     clozeColor: string;
 }
 
 /**
- * Presentation of the curated catalog, which ships as an AnKing Cloze note type. The catalog is
- * the app's own content, so its cards take the app's text and cloze colours instead of AnKing's
- * pure blue on grey, and two pieces of AnKing chrome meant for Anki's full-screen reviewer are
- * dropped:
- *
- * - the rule between the deletion and the extra fields when the card has no extra field for it
- *   to separate, which would otherwise end nearly every catalog answer in a lone line;
- * - the two line breaks the template leaves before its tag bar, which phones never show.
- *
- * Both are recognised by AnKing's own answer markup (they follow `.clozefield`), so a catalog note
- * type built some other way is left alone. Night mode keeps AnKing's colours: the template
- * declares them `!important`, and they already suit a dark page.
+ * Presentation of the curated catalog. Its note types are the app's own (the cloze template is
+ * written by scripts/rebrand-catalog-note-types.py) and declare colours of their own so that they
+ * read anywhere; in the reviewer their cards take the theme's text and cloze colours instead, in
+ * light and night mode alike. The template draws its rule and extra text only when the note has
+ * an extra field, so nothing has to be hidden here.
  */
-export function catalogCardCss({ nightMode, textColor, clozeColor }: CatalogCardCssOptions): string {
-    const dayColors = nightMode
-        ? ''
-        : `.card.card{color:${textColor};}.card.card .cloze,.card.card a[href="#"]{color:${clozeColor};}`;
-    return dayColors
-        + '.clozefield~br{display:none;}'
-        + '.clozefield~hr:not(:has(~#extra,~.hints)){display:none;}';
+export function catalogCardCss({ textColor, clozeColor }: CatalogCardCssOptions): string {
+    return `.card.card{color:${textColor};}.card.card .cloze{color:${clozeColor};}`;
 }
 
 export interface LegacyTusCardCssOptions {

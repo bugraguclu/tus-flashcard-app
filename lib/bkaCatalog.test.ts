@@ -232,9 +232,20 @@ describe('bundled BKA catalog', () => {
         ))!;
         const extraCard = snapshot.cards.find((card) => card.noteId === noteWithExtra.id)!;
         const answerHtml = renderCardHtml(clozeType, noteWithExtra, 0, 'answer', { clozeOrd: extraCard.ord + 1 });
-        expect(answerHtml).toContain('id=extra');
-        expect(answerHtml).not.toContain('{{hint:');
+        expect(answerHtml).toMatch(/<hr class="tk-cizgi">\s*<div class="tk-ek">/);
+        expect(answerHtml).not.toContain('{{');
         expect(answerHtml.toLowerCase()).not.toContain('<script');
+        // The rule separates the extra text; a note without any gets neither.
+        const noteWithoutExtra = snapshot.notes.find((note) => note.noteTypeId === clozeType.id && note.fields[1] === '')!;
+        const plainCard = snapshot.cards.find((card) => card.noteId === noteWithoutExtra.id)!;
+        const plainAnswer = renderCardHtml(clozeType, noteWithoutExtra, 0, 'answer', { clozeOrd: plainCard.ord + 1 });
+        expect(plainAnswer).toContain('class="tk-metin"');
+        expect(plainAnswer).not.toMatch(/<hr|tk-ek"/);
+        // Nothing in either side reaches outside the card: no link, image, script or remote address.
+        for (const side of [questionHtml, answerHtml, plainAnswer]) {
+            const own = side.replace(noteWithExtra.fields.join(''), '');
+            expect(own).not.toMatch(/<a\b|https?:|<script|_AnKing/i);
+        }
 
         // The store screen prices a catalog it cannot read yet, so the build-time manifest has to
         // describe exactly what the installer would create — course by course, topic by topic.

@@ -5,7 +5,7 @@ import initSqlJs, { Database } from 'sql.js';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { unpackCatalogBytes } from './catalogPack';
 import { catalogPackKey } from './catalogPackKey';
-import { rowsBeforeLaterPasses } from '../test/catalogEditorialPasses';
+import { boundaryDigestBeforeRebrand, noteRowBeforeRebrand, rowsBeforeLaterPasses } from '../test/catalogEditorialPasses';
 import { extractClozeNumbers, renderClozeAnswer, renderClozeQuestion } from './templates';
 
 type Review = {
@@ -81,8 +81,8 @@ describe.each(reviews)('$course editorial scope in the shipped catalog', review 
             const rows = db.exec(query)[0]?.values ?? [];
             const rewind = beforeLaterPasses[review.course as keyof typeof beforeLaterPasses];
             const atReviewTime = boundary === 'otherCourses'
-                ? rows.map(row => rewind.get(Number(row[0])) ?? row) : rows;
-            expect(hash(JSON.stringify(atReviewTime)), boundary).toBe(review.boundaries[boundary]);
+                ? rows.map(row => rewind.get(Number(row[0])) ?? noteRowBeforeRebrand(row)) : rows;
+            expect(boundaryDigestBeforeRebrand(boundary, hash(JSON.stringify(atReviewTime))), boundary).toBe(review.boundaries[boundary]);
         }
     });
 });
