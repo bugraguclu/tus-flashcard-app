@@ -168,17 +168,13 @@ const slides: Slide[] = [
     display: flex;
     flex-direction: column;
   }
-  /* Phones: one full-height banner, like the reference's mobile slides. The words sit at the top
-     on the slide's colour; the photo fills the bottom, cut tight around its devices (--ratio,
-     --focus) so the screens stay large, and its top edge fades into the colour so there is no
-     seam. Every slide is as tall as the tallest, and the photo always meets the bottom edge, so
-     no empty band is left under a short slide. */
+  /* Phones share a banner height. The copy keeps its natural size; the photo takes the room
+     left in the viewport, with a small minimum so larger text can grow the banner and scroll.
+     Its top fades into the slide colour, and --focus keeps the devices in the crop. */
   .hero-slide-img {
     display: block;
     inline-size: 100%;
     aspect-ratio: var(--ratio, 4 / 3);
-    /* A tablet held upright would make a 4:5 photo taller than the screen; cap it so the whole
-       banner still fits in one view. */
     max-block-size: 58svh;
     object-fit: cover;
     object-position: var(--focus, 50%) 50%;
@@ -202,12 +198,6 @@ const slides: Slide[] = [
     background: linear-gradient(to top, rgba(8, 12, 16, 0.45), rgba(8, 12, 16, 0));
     pointer-events: none;
   }
-  @container (max-width: 56.24rem) {
-    .hero-title { font-size: clamp(2rem, 9vw, 2.5rem); line-height: 1.05; }
-    .hero-slide-title { font-size: clamp(1.875rem, 8.4vw, 2.375rem); }
-    .hero-slide-text { margin-block-start: 0.75rem; font-size: 0.9375rem; line-height: 1.55; }
-  }
-
   .hero-title, .hero-slide-title { color: #fff; text-wrap: balance; }
   .hero-slide-title {
     font-size: clamp(1.875rem, 4.2vw, 3.25rem);
@@ -241,6 +231,31 @@ const slides: Slide[] = [
   .hero-btn:focus-visible, .hero-ctl:focus-visible, .hero-dot:focus-visible {
     outline: 3px solid #fff;
     outline-offset: 2px;
+  }
+
+  @container (max-width: 56.24rem) {
+    .hero-slide { min-block-size: min(calc(100svh - var(--site-topbar-height) - 1px), 52rem); }
+    .hero-slide-img {
+      flex: 1 1 0px;
+      block-size: 0;
+      min-block-size: 8rem;
+      max-block-size: none;
+      aspect-ratio: auto;
+      object-position: var(--focus, 50%) 100%;
+    }
+    .hero-slide-inner { padding-block: 1rem 0.5rem; }
+    :global(html[data-hero-header]) .hero-slide-inner { padding-block-start: calc(var(--site-nav-height) + 0.75rem); }
+    .hero-title, .hero-slide-title { font-size: clamp(1.75rem, 8cqi, 2.25rem); line-height: 1.12; }
+    .hero-slide-text { margin-block-start: 0.75rem; line-height: 1.5; }
+    .hero-slide-actions { margin-block-start: 1rem; gap: 0.5rem; }
+    .hero-btn {
+      flex: 1 1 0;
+      min-inline-size: 0;
+      min-block-size: 2.75rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+    }
+    .hero-btn:only-child { flex: 0 1 auto; }
   }
 
   /* Wide windows: the photo fills the slide and the words sit on its empty side, over a shade

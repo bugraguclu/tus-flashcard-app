@@ -4,6 +4,20 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **İçerik & kanıt sözleşmesi:** `docs/WEBSITE_CONTENT_RULES.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 1 Aralık 2026 — Mobil açılış bölümünün ekrana sığması
+
+- `HomeHero.astro` içindeki mobil slaytlar metne doğal yüksekliğini verir; görsel
+  ekranın kalanını doldurur. 320×568 dahil normal metin boyutunda bölüm tek ekrana
+  sığar. Büyük metinde içerik kesilmez, sayfa doğal olarak uzar.
+- Başlıklar ve düğme boşlukları dar ekrana uyar; açıklamalar en az 16 px, düğmeler
+  en az 44 px kalır. Mobil kurallar ortak stillerden sonra gelir; masaüstü korunur.
+- `canliya-alinacaklar` aktarımında Chrome ve WebKit: 20 ekran/metin boyutu
+  kontrolü ve 120 slayt seçimi geçti. Kanıtlar `output/mobile-fit-2026-12-01/`
+  altında. Hedef dalda website build + verify ve kök quality başarılı
+  (4.216 test geçti, 5 atlandı). Dalın mevcut masaüstü düzeltmeleri korunur.
+- Ana çalışma alanı önizlemesi `http://127.0.0.1:4421/`; yayın yapılmadı. Fiziksel iPhone ve
+  VoiceOver kontrolü yapılmadı.
+
 ## 1 Aralık 2026 — Özellikler ve TUS Çalışma Rehberi sadeleştirmesi
 
 - `/ozellikler/`: Fotoğraflı numaralı vitrin (`FeatureScene`, `ozellikler-masa-*.webp`), aynı bilgiyi
