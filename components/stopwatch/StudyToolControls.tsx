@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { View } from 'react-native';
+import { useAppSettings } from '../../contexts/AppContext';
 import { useI18n } from '../../hooks/useI18n';
-import { dayNumberToYmd, ymdToLocalDayNumber } from '../../lib/ankiState';
-import { localDateToYmd, ymdToLocalDate } from '../../lib/studyPlans';
+import { dayNumberToYmd, localDayNumber, ymdToLocalDayNumber } from '../../lib/ankiState';
+import { ymdToLocalDate } from '../../lib/studyPlans';
 import { SelectRow } from '../ui/Rows';
 import { DateRangeCalendar, type CalendarDateRange } from '../ui/DateRangeCalendar';
 import StudyCalendarRangePicker from './StudyCalendarRangePicker';
@@ -18,7 +19,9 @@ export function useStudyDateRangeFields({ fromYmd, throughYmd, onChange, startLa
     const { localeTag, l } = useI18n();
     const [endpoint, setEndpoint] = useState<'start' | 'end' | null>(null);
     const close = () => setEndpoint(null);
-    const todayDayNumber = ymdToLocalDayNumber(localDateToYmd(new Date()), 0);
+    const { settings } = useAppSettings();
+    // The study day, as the forms' own defaults use it: before the rollover hour it is still yesterday.
+    const todayDayNumber = localDayNumber(Date.now(), settings.dayRolloverHour);
     const range = {
         startDayNumber: ymdToLocalDayNumber(fromYmd, todayDayNumber),
         endDayNumber: ymdToLocalDayNumber(throughYmd, todayDayNumber),

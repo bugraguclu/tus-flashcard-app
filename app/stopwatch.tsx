@@ -146,7 +146,8 @@ export default function StopwatchScreen() {
     );
 
     // A running stopwatch is what the learner is doing now: its card heads Today whenever it was
-    // started, and Today's total takes the part of its study time since the day began.
+    // started. Today's total counts its time only if it was started today, the day it will be
+    // saved under (`liveStudyMsToday`).
     const liveStudyMs = running && elapsed
         ? liveStudyMsToday(running.startedAtMs, elapsed.studyMs, nowMs, rolloverHour)
         : 0;

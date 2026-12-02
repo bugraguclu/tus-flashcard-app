@@ -225,6 +225,19 @@ describe('study analysis', () => {
         expect(week.sessions).toHaveLength(4);
     });
 
+    it('files a card session on the day the calendar does, not on the minute before its first answer', () => {
+        // First answer at 04:00:20 on Monday with 40 s of thinking: the session "starts" at 03:59:40,
+        // before the 04:00 rollover, but the calendar files it under Monday by its answers.
+        const monday = Date.UTC(2026, 9, 26) / (24 * 60 * MINUTE);
+        const cards = [{ subject: 'Anatomi', startMs: at('2026-10-26', 3, 59), studyMs: 70_000, dayNumber: monday }];
+        const options = { period: 'week' as const, anchorYmd: '2026-10-29', todayYmd: '2026-11-01', subject: null, rolloverHour: 4 };
+        const week = analyzeStudyPeriod([], [], options, cards);
+        expect(week.cardStudyMs).toBe(70_000);
+        expect(week.dayStudyMs[0]).toBe(70_000);
+        const before = analyzeStudyPeriod([], [], { ...options, anchorYmd: '2026-10-22' }, cards);
+        expect(before.cardStudyMs).toBe(0);
+    });
+
     it('filters one course, and steps across a month boundary', () => {
         const month = analyzeStudyPeriod(sessions, [], { period: 'month', anchorYmd: '2026-10-05', todayYmd: '2026-12-01', subject: 'Anatomi', rolloverHour: 0 });
         expect(month.days).toHaveLength(31);

@@ -7,8 +7,9 @@ vi.mock('../hooks/useI18n', () => ({ useI18n: () => ({ localeTag: 'tr-TR', l: (t
 vi.mock('../components/ui/Rows', () => ({ SelectRow: 'SelectRow' }));
 vi.mock('../components/ui/DateRangeCalendar', () => ({ DateRangeCalendar: 'DateRangeCalendar' }));
 vi.mock('../components/stopwatch/StudyCalendarRangePicker', () => ({ default: 'StudyCalendarRangePicker' }));
+vi.mock('../contexts/AppContext', () => ({ useAppSettings: () => ({ settings: { dayRolloverHour: 4 } }) }));
 import { useStudyDateRangeFields } from '../components/stopwatch/StudyToolControls';
-import { ymdToLocalDayNumber } from './ankiState';
+import { localDayNumber, ymdToLocalDayNumber } from './ankiState';
 
 const change = vi.fn();
 let renderer: TestRenderer.ReactTestRenderer;
@@ -49,4 +50,17 @@ it('applies both calendar days together and closes the selector', () => {
     expect(change).toHaveBeenCalledExactlyOnceWith('2026-12-31', '2027-01-02');
     expect(picker().props.visible).toBe(false);
     expect(renderer.root.findAllByType('DateRangeCalendar' as any)).toHaveLength(0);
+});
+
+it("marks today as the study day: before the rollover hour it is still yesterday", () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+        vi.setSystemTime(new Date(2026, 11, 3, 1, 30));
+        act(() => { renderer = TestRenderer.create(React.createElement(Form)); });
+        open(0);
+        expect(picker().props.todayDayNumber).toBe(ymdToLocalDayNumber('2026-12-02', 0));
+        expect(picker().props.todayDayNumber).toBe(localDayNumber(Date.now(), 4));
+    } finally {
+        vi.useRealTimers();
+    }
 });

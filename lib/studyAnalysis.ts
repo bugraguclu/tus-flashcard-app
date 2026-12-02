@@ -111,11 +111,16 @@ export interface StudyPeriodOptions {
     rolloverHour: number;
 }
 
-/** A card session as the analysis counts it: its subject, when it began and its study time. */
+/**
+ * A card session as the analysis counts it: its subject, when it began and its study time.
+ * `dayNumber` is the study day the calendar filed it under (by its answers, not by `startMs`,
+ * which reaches back before the first answer and can fall on the day before the rollover).
+ */
 export interface CardStudyTime {
     subject: string;
     startMs: number;
     studyMs: number;
+    dayNumber?: number;
 }
 
 export function analyzeStudyPeriod(
@@ -149,7 +154,7 @@ export function analyzeStudyPeriod(
     }
     let cardStudyMs = 0;
     for (const card of cardSessions) {
-        const day = studyDayYmd(card.startMs, rolloverHour);
+        const day = card.dayNumber === undefined ? studyDayYmd(card.startMs, rolloverHour) : ymdFromDayIndex(card.dayNumber);
         if (day < first || day > last || (onlyKey !== null && fold(card.subject) !== onlyKey)) continue;
         const ms = Math.max(0, card.studyMs);
         byDay.set(day, (byDay.get(day) ?? 0) + ms);
