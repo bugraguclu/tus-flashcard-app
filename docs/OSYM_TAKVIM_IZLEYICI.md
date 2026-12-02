@@ -44,3 +44,14 @@ kayar. Sağa, son tarihli dönemden sonraki dönem gelir (`followingTusPeriods`)
 dönemin tarihini açıklayana kadar kartta "ÖSYM tarihi henüz açıklamadı" yazar. Seçimi
 tarayıcı her gün 00.00'da (Türkiye saati) yeniden yapar, bu yüzden siteyi yeniden
 yayımlamak gerekmez.
+
+## Sonraki adım: bildirim (yapılmadı)
+
+Değişiklik bulununca rapor şu an yalnız abra'da (`~/osym-izleyici/rapor/`) kalıyor ve kimseye
+haber gitmiyor. abra'dan e-posta göndermek sudo istiyor, abra'nın GitHub erişimi de yok.
+Seçenekler:
+
+- Mac'te zamanlanmış bir Claude görevi abra'daki `son-tur.json` dosyasını okur.
+  Değişiklik varsa bir worktree'de `--write` ile güncellemeyi hazırlar.
+- abra'da sudo ile mevcut REA e-posta düzenine bağlanmak.
+- ntfy ya da benzeri bir push servisi.
