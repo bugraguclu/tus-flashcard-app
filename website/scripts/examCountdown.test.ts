@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { daysUntil, followingTusPeriods, millisecondsUntilTurkeyMidnight, readRememberedDays, shownExamSlots } from '../src/lib/examCountdown.ts';
+import { daysUntil, examYearsLabel, followingTusPeriods, millisecondsUntilTurkeyMidnight, readRememberedDays, shownExamSlots } from '../src/lib/examCountdown.ts';
 
 const EXAM = '2027-03-27';
 const DAY_MS = 86_400_000;
@@ -110,4 +110,10 @@ test('the periods after the last dated one alternate 1. and 2. Dönem across yea
   assert.deepEqual(followingTusPeriods('2027-TUS 2. Dönem', 2), ['2028-TUS 1. Dönem', '2028-TUS 2. Dönem']);
   assert.deepEqual(followingTusPeriods('2028-TUS 1.Dönem', 1), ['2028-TUS 2. Dönem']);
   assert.throws(() => followingTusPeriods('TUS', 1));
+});
+
+test('calendar heading years follow the listed exams', () => {
+  assert.equal(examYearsLabel(['2027-03-27', '2027-08-22']), '2027');
+  assert.equal(examYearsLabel(['2027-08-22', '2028-03-19']), '2027–2028');
+  assert.equal(examYearsLabel([]), '');
 });
