@@ -21,25 +21,22 @@ const tools = [
   .filter((tool) => tool.entry.published);
 ---
 <section id="calisma-plani" class="home-plan scroll-mt-24 border-b border-line" aria-labelledby="plan-heading">
-  <div class="plan-count" data-exam-group="all" data-exam-hide-empty hidden={!anyAhead}>
+  <div class="plan-count" role="region" aria-labelledby="countdown-heading" data-exam-group="all" data-exam-remember data-exam-hide-empty hidden={!anyAhead}>
     <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-14 sm:py-16">
-      <p class="display text-section tracking-tightest">TUS’a kaç gün kaldı?</p>
+      <h2 id="countdown-heading" class="display text-section tracking-tightest">TUS’a kaç gün kaldı?</h2>
       <ul role="list" class="plan-count-list">
         {exams.map((exam) => (
           <li data-exam-date={exam.examDate} hidden={exam.days < 0}>
-            <p class="plan-count-days display tabular-nums"><span data-exam-days>{Math.max(exam.days, 0)}</span><small>gün</small></p>
-            <div>
-              <h3 class="display">{exam.name}</h3>
-              <dl>
-                <div><dt>Sınav</dt><dd>{exam.examDateLabel}</dd></div>
-                <div><dt>Başvuru</dt><dd>{exam.applicationLabel}</dd></div>
-                <div><dt>Sonuç</dt><dd>{exam.resultLabel}</dd></div>
-              </dl>
-            </div>
+            <h3 class="display">{exam.name}</h3>
+            <p class="plan-count-days display tabular-nums"><span data-exam-days aria-hidden="true">{Math.max(exam.days, 0)}</span><span class="sr-only" data-exam-current>{Math.max(exam.days, 0)}</span> <small>gün</small></p>
+            <p class="plan-count-date"><span class="sr-only">Sınav tarihi: </span><time datetime={exam.examDate}>{exam.examDateLabel}</time></p>
+            <dl>
+              <div><dt>Başvuru</dt><dd>{exam.applicationLabel}</dd></div>
+              <div><dt>Sonuç</dt><dd>{exam.resultLabel}</dd></div>
+            </dl>
           </li>
         ))}
       </ul>
-      <p class="plan-count-note">{examData.sourceNote}</p>
     </div>
   </div>
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-14 sm:py-20">
@@ -62,23 +59,28 @@ const tools = [
 </section>
 
 <style is:global>
-  /* The one dark band on the page: white figures on the brand's deepest green. */
-  .plan-count { background: #0a2f2b; color: #fff; }
+  /* One uninterrupted dark surface; spacing and a divider separate the exams. */
+  .plan-count { background: #0a2f2b; color: #fff; text-align: center; }
   .plan-count[hidden] { display: none; }
-  .plan-count-list { display: grid; gap: 1rem; margin-block-start: 1.75rem; }
-  @media (min-width: 768px) { .plan-count-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
-  .plan-count-list li { display: flex; align-items: center; gap: clamp(1.25rem, 4vw, 2.25rem); padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid #ffffff2e; border-radius: 1rem; background: #ffffff0d; }
+  .plan-count-list { display: grid; gap: 3rem; max-inline-size: 70rem; margin: 3.5rem auto 0; }
+  .plan-count-list li { min-inline-size: 0; }
   .plan-count-list li[hidden] { display: none; }
-  /* With large text on a narrow phone the day count sits above the dates instead of pushing them off screen. */
-  .plan-count-list li { flex-wrap: wrap; }
-  .plan-count-list li > div { flex: 1 1 8rem; min-inline-size: 0; overflow-wrap: anywhere; }
-  .plan-count-days { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; min-inline-size: 5.5rem; font-size: clamp(3.25rem, 9vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
-  .plan-count-days small { margin-block-start: .375rem; font-size: .875rem; font-weight: 600; letter-spacing: 0; color: #a9e0d6; }
-  .plan-count h3 { font-size: 1.125rem; font-weight: 600; }
-  .plan-count dl { display: grid; gap: .25rem; margin-block-start: .625rem; font-size: .9375rem; line-height: 1.45; }
-  .plan-count dl div { display: flex; flex-wrap: wrap; column-gap: .625rem; }
-  .plan-count dt { flex: 0 0 4.25rem; color: #a9e0d6; }
-  .plan-count-note { margin-block-start: 1.5rem; font-size: .8125rem; line-height: 1.6; color: #cfe9e4; }
+  .plan-count-list li + li { border-block-start: 1px solid #ffffff26; padding-block-start: 3rem; }
+  .plan-count-list li[hidden] + li { border-block-start: 0; padding-block-start: 0; }
+  .plan-count h3 { font-size: 1rem; line-height: 1.5; color: #cfe0dc; }
+  .plan-count-days { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .625rem; margin-block-start: 2rem; font-size: clamp(3.25rem, 5vw, 4rem); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; }
+  .plan-count-days small { font-size: .875rem; font-weight: 500; letter-spacing: 0; color: #cfe0dc; }
+  .plan-count-date { margin-block-start: 1.5rem; font-size: 1.125rem; line-height: 1.5; }
+  .plan-count dl { display: grid; gap: .625rem; margin-block-start: 1.75rem; font-size: .875rem; line-height: 1.6; }
+  .plan-count dl div { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .5rem; }
+  .plan-count dt { color: #b9ceca; }
+  @media (min-width: 768px) {
+    .plan-count-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+    .plan-count-list li { padding-inline: clamp(1.5rem, 4vw, 4rem); }
+    .plan-count-list li + li { border-block-start: 0; padding-block-start: 0; border-inline-start: 1px solid #ffffff26; }
+    .plan-count-list:has(> li[hidden]) { grid-template-columns: minmax(0, 1fr); }
+    .plan-count-list li[hidden] + li { border-inline-start: 0; }
+  }
 
   .plan-lead { display: block; font-size: .5em; line-height: 1.5; letter-spacing: 0; color: #0e7469; font-weight: 600; }
   .plan-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-block-start: 2rem; }
