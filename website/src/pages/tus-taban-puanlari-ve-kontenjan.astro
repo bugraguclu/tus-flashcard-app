@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../config';
+import BranchScoreTable from '../components/scores/BranchScoreTable.astro';
 import {
   OSYM_APPLICANTS_AND_TRANSFERS,
   OSYM_BRANCH_PLACEMENTS,
@@ -35,43 +36,7 @@ const datasetSchema = {
 
 const fmtInt = (n: number) => n.toLocaleString('tr-TR');
 const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
-const fmtScore = (n: number) => n.toFixed(2).replace('.', ',');
 
-const normTr = (s: string) =>
-  s
-    .toLocaleLowerCase('tr-TR')
-    .replace(/ç/g, 'c')
-    .replace(/ğ/g, 'g')
-    .replace(/ı/g, 'i')
-    .replace(/ö/g, 'o')
-    .replace(/ş/g, 's')
-    .replace(/ü/g, 'u')
-    .replace(/â/g, 'a');
-
-const BRANCH_ALIASES: Record<string, string> = {
-  'Deri ve Zührevi Hastalıkları': 'dermatoloji cildiye derma',
-  'Kulak Burun Boğaz Hastalıkları': 'kbb kulak burun bogaz',
-  'İç Hastalıkları': 'dahiliye ic hastaliklari',
-  'Çocuk Sağlığı ve Hastalıkları': 'pediatri cocuk sagligi',
-  'Ruh Sağlığı ve Hastalıkları': 'psikiyatri ruh sagligi',
-  'Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları': 'cocuk psikiyatrisi cersh',
-  'Fiziksel Tıp ve Rehabilitasyon': 'ftr fizik tedavi',
-  'Kalp ve Damar Cerrahisi': 'kvc kalp damar',
-  'Kadın Hastalıkları ve Doğum': 'kadin dogum jinekoloji obstetri',
-  'Beyin ve Sinir Cerrahisi': 'beyin cerrahisi norosirurji',
-  'Plastik, Rekonstrüktif ve Estetik Cerrahi': 'plastik cerrahi prc estetik',
-  'Anesteziyoloji ve Reanimasyon': 'anestezi reanimasyon',
-  'Enfeksiyon Hastalıkları ve Klinik Mikrobiyoloji': 'enfeksiyon intaniye',
-  'Göz Hastalıkları': 'goz oftalmoloji',
-  'Ortopedi ve Travmatoloji': 'ortopedi',
-  'Tıbbi Patoloji': 'patoloji',
-  'Tıbbi Mikrobiyoloji': 'mikrobiyoloji',
-  'Tıbbi Biyokimya': 'biyokimya',
-  'Tıbbi Farmakoloji': 'farmakoloji',
-  'Tıbbi Genetik': 'genetik',
-  'Histoloji ve Embriyoloji': 'fhe histoloji embriyoloji',
-  'Fizyoloji': 'fhe fizyoloji',
-};
 ---
 <Layout
   title="2026 TUS taban puanları ve kontenjanlar | TusAnkim"
@@ -138,7 +103,7 @@ const BRANCH_ALIASES: Record<string, string> = {
 
   <!-- 2 · Interactive + Full SSR Branch Min-Max Table -->
   <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12 space-y-12" aria-labelledby="branch-table-heading">
-    <div class="space-y-5" data-osym-explorer>
+    <div class="space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="max-w-2xl">
           <h2 id="branch-table-heading" class="display text-section tracking-tightest text-ink">
@@ -146,7 +111,7 @@ const BRANCH_ALIASES: Record<string, string> = {
           </h2>
           <p class="text-sm text-inkMuted mt-2 leading-relaxed">
             Tabloda <strong>2026/2</strong>, <strong>2026/1</strong> ve <strong>2025/2</strong> ilk yerleştirmelerindeki
-            bütün Genel Kontenjan dallarının en küçük ve en büyük puanı yer almaktadır. Dönem ve dal adıyla filtrelenerek karşılaştırma yapılabilir.
+            bütün Genel Kontenjan dallarının en küçük ve en büyük puanı yer almaktadır. Dallar adıyla aranabilir; tablonun üstündeki menülerle dönem, puan, kontenjan ve doluluğa göre filtrelenip sıralanabilir. Puan girildiğinde her dal için bu puanın yetip yetmediği gösterilmektedir.
           </p>
         </div>
         <a
@@ -157,130 +122,7 @@ const BRANCH_ALIASES: Record<string, string> = {
         </a>
       </div>
 
-      <!-- Filter controls -->
-      <div class="border-t border-line pt-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Yerleştirme dönemi filtresi">
-          <button
-            type="button"
-            data-osym-period="all"
-            aria-pressed="true"
-            class="min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-teal text-white transition cursor-pointer"
-          >
-            Tümü ({OSYM_BRANCH_PLACEMENTS.length})
-          </button>
-          <button
-            type="button"
-            data-osym-period="2026/2"
-            aria-pressed="false"
-            class="min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-line text-ink hover:border-tealGraphic transition cursor-pointer"
-          >
-            2026/2 ({OSYM_PERIOD_COUNTS['2026/2']})
-          </button>
-          <button
-            type="button"
-            data-osym-period="2026/1"
-            aria-pressed="false"
-            class="min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-line text-ink hover:border-tealGraphic transition cursor-pointer"
-          >
-            2026/1 ({OSYM_PERIOD_COUNTS['2026/1']})
-          </button>
-          <button
-            type="button"
-            data-osym-period="2025/2"
-            aria-pressed="false"
-            class="min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-line text-ink hover:border-tealGraphic transition cursor-pointer"
-          >
-            2025/2 ({OSYM_PERIOD_COUNTS['2025/2']})
-          </button>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-3 lg:w-auto w-full">
-          <div class="flex-1 sm:w-64">
-            <label for="osym-search" class="sr-only">Uzmanlık dalı ara</label>
-            <input
-              id="osym-search"
-              type="search"
-              placeholder="Branş ara (örn. Dermatoloji, KBB, Göz)…"
-              autocomplete="off"
-              class="w-full min-h-[2.75rem] rounded-xl border border-line bg-white px-3.5 text-sm text-ink placeholder:text-inkMuted"
-            />
-          </div>
-          <div class="sm:w-52">
-            <label for="osym-sort" class="sr-only">Sıralama ölçütü</label>
-            <select
-              id="osym-sort"
-              class="w-full min-h-[2.75rem] rounded-xl border border-line bg-white px-3 text-sm text-ink"
-            >
-              <option value="default">Dönem ve en küçük puan</option>
-              <option value="min-desc">En küçük puan (yüksekten düşüğe)</option>
-              <option value="max-desc">En büyük puan (yüksekten düşüğe)</option>
-              <option value="quota-desc">Kontenjan (çoktan aza)</option>
-              <option value="fill-desc">Doluluk oranı (yüksekten düşüğe)</option>
-              <option value="alpha">Branş adı (A’dan Z’ye)</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <p class="sr-only" data-osym-count aria-live="polite">
-        Gösterilen kayıt: <strong class="text-ink">{OSYM_BRANCH_PLACEMENTS.length}</strong> / {OSYM_BRANCH_PLACEMENTS.length}
-      </p>
-
-      <div
-        class="overflow-x-auto border-y border-line"
-        tabindex="0"
-        role="region"
-        aria-labelledby="osym-branch-caption"
-      >
-        <table class="w-full text-left border-collapse text-sm">
-          <caption id="osym-branch-caption" class="sr-only">
-            ÖSYM 2026/2, 2026/1 ve 2025/2 TUS Genel Kontenjan uzmanlık dallarının en küçük ve en büyük puanı, kontenjanı, yerleşeni, boş kadrosu ve doluluğu
-          </caption>
-          <thead>
-            <tr class="border-b border-line text-xs font-semibold text-inkMuted">
-              <th scope="col" class="py-3.5 px-4">Dönem</th>
-              <th scope="col" class="py-3.5 px-4">Uzmanlık dalı (Genel Kontenjan)</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Program</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Kontenjan</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Yerleşen</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Boş</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Doluluk</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">En küçük puan</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">En büyük puan</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-lineLight tabular-nums" data-osym-tbody>
-            {OSYM_BRANCH_PLACEMENTS.map((row, idx) => (
-              <tr
-                data-osym-row
-                data-idx={idx}
-                data-period={row.period}
-                data-branch={row.branch.toLocaleLowerCase('tr-TR')}
-                data-search={normTr(`${row.branch} ${BRANCH_ALIASES[row.branch] ?? ''} ${row.period}`)}
-                data-min={row.minScore}
-                data-max={row.maxScore}
-                data-quota={row.quota}
-                data-fill={row.fillRate}
-              >
-                <td class="py-3 px-4 font-semibold text-teal whitespace-nowrap">{row.period}</td>
-                <th scope="row" class="py-3 px-4 font-semibold text-ink">{row.branch}</th>
-                <td class="py-3 px-4 text-inkMuted">{fmtInt(row.programs)}</td>
-                <td class="py-3 px-4 text-ink">{fmtInt(row.quota)}</td>
-                <td class="py-3 px-4 text-ink">{fmtInt(row.placed)}</td>
-                <td class="py-3 px-4 text-inkMuted">{fmtInt(row.empty)}</td>
-                <td class="py-3 px-4 font-semibold text-ink">%{fmtDec1(row.fillRate)}</td>
-                <td class="py-3 px-4 font-semibold text-teal">{fmtScore(row.minScore)}</td>
-                <td class="py-3 px-4 text-ink">{fmtScore(row.maxScore)}</td>
-              </tr>
-            ))}
-            <tr data-osym-empty hidden>
-              <td colspan="9" class="py-8 px-4 text-center text-sm text-inkMuted">
-                Aranan uzmanlık dalı bulunamadı. Dönem filtresi ya da arama kelimesi değiştirilebilir.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <BranchScoreTable />
 
       <!-- Methodology & Honest Boundaries Footnote -->
       <div class="border-t border-line pt-5 space-y-2.5 text-xs sm:text-sm text-inkMuted leading-relaxed">
@@ -289,6 +131,12 @@ const BRANCH_ALIASES: Record<string, string> = {
           <strong class="text-ink">Puan aralığı.</strong> En küçük ve en büyük puan, o daldaki bütün
           <em>Genel Kontenjan</em> programlarının en düşük ve en yüksek yerleştirme puanıdır.
           Program bazındaki taban puanlar bu aralığın içinde değişmektedir. Yabancı Uyruklu (YU) kadrolar ayrı değerlendirilmektedir.
+        </p>
+        <p>
+          <strong class="text-ink">“Puan farkı” ve “Değişim” sütunları.</strong> Girilen puan dalın en büyük puanına ulaşıyorsa
+          “Hepsine yeterli”, en küçük ve en büyük puan arasındaysa “Bazılarına yeterli” yazılmaktadır. Bu karşılaştırma geçmiş
+          dönemin sonucuna dayanmaktadır ve yeni dönemde taban puanlar değişebilmektedir. Değişim, en küçük puanın aynı daldaki
+          önceki döneme göre farkıdır; 2025/2’nin önceki dönemi tabloda bulunmadığı için bu dönemde sütun boş bırakılmıştır.
         </p>
         <p>
           <strong class="text-ink">%100’ü aşan doluluk.</strong> Başvuru kılavuzuna göre puanı ve tercih sırası aynı olan adaylar birlikte yerleştirilmektedir.
@@ -447,91 +295,3 @@ const BRANCH_ALIASES: Record<string, string> = {
     </div>
   </section>
 </Layout>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-osym-explorer]').forEach((root) => {
-    if (root.dataset.ready) return;
-    root.dataset.ready = '1';
-
-    const periodBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-osym-period]')];
-    const searchInput = root.querySelector<HTMLInputElement>('#osym-search');
-    const sortSelect = root.querySelector<HTMLSelectElement>('#osym-sort');
-    const tbody = root.querySelector<HTMLElement>('[data-osym-tbody]');
-    const countEl = root.querySelector<HTMLElement>('[data-osym-count]');
-    if (!tbody) return;
-    const tableBody = tbody;
-
-    const rows = [...tableBody.querySelectorAll<HTMLTableRowElement>('[data-osym-row]')];
-    const emptyRow = tableBody.querySelector<HTMLTableRowElement>('[data-osym-empty]');
-    let activePeriod = 'all';
-
-    const normTr = (s: string) =>
-      s
-        .toLocaleLowerCase('tr-TR')
-        .replace(/ç/g, 'c')
-        .replace(/ğ/g, 'g')
-        .replace(/ı/g, 'i')
-        .replace(/ö/g, 'o')
-        .replace(/ş/g, 's')
-        .replace(/ü/g, 'u')
-        .replace(/â/g, 'a');
-
-    function applyFilterAndSort() {
-      const tokens = normTr((searchInput?.value || '').trim()).split(/\s+/).filter(Boolean);
-      const mode = sortSelect?.value || 'default';
-
-      const sorted = [...rows].sort((a, b) => {
-        if (mode === 'min-desc') return Number(b.dataset.min) - Number(a.dataset.min);
-        if (mode === 'max-desc') return Number(b.dataset.max) - Number(a.dataset.max);
-        if (mode === 'quota-desc') return Number(b.dataset.quota) - Number(a.dataset.quota);
-        if (mode === 'fill-desc') return Number(b.dataset.fill) - Number(a.dataset.fill);
-        if (mode === 'alpha') return (a.dataset.branch || '').localeCompare(b.dataset.branch || '', 'tr-TR');
-        return Number(a.dataset.idx) - Number(b.dataset.idx);
-      });
-
-      let visible = 0;
-      const frag = document.createDocumentFragment();
-      for (const row of sorted) {
-        const matchPeriod = activePeriod === 'all' || row.dataset.period === activePeriod;
-        const hay = row.dataset.search || '';
-        const matchQuery = tokens.every((t) => hay.includes(t));
-        const show = matchPeriod && matchQuery;
-        row.hidden = !show;
-        if (show) visible++;
-        frag.appendChild(row);
-      }
-      if (emptyRow) {
-        emptyRow.hidden = visible > 0;
-        frag.appendChild(emptyRow);
-      }
-      tableBody.appendChild(frag);
-
-      if (countEl) {
-        countEl.textContent = '';
-        countEl.appendChild(document.createTextNode('Gösterilen kayıt: '));
-        const strong = document.createElement('strong');
-        strong.className = 'text-ink';
-        strong.textContent = String(visible);
-        countEl.appendChild(strong);
-        countEl.appendChild(document.createTextNode(` / ${rows.length}`));
-      }
-    }
-
-    periodBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activePeriod = btn.dataset.osymPeriod || 'all';
-        periodBtns.forEach((b) => {
-          const active = b === btn;
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.className = active
-            ? 'min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-teal text-white transition cursor-pointer'
-            : 'min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-line text-ink hover:border-tealGraphic transition cursor-pointer';
-        });
-        applyFilterAndSort();
-      });
-    });
-
-    searchInput?.addEventListener('input', applyFilterAndSort);
-    sortSelect?.addEventListener('change', applyFilterAndSort);
-  });
-</script>
