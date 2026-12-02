@@ -18,9 +18,10 @@ const img = (name: string) => ({
 });
 
 // focus: how far right the phone crop sits (%); ratio: the phone crop's shape, tight around the
-// devices so their screens stay large; copy: the widest the words may run on wide windows before
+// devices so their screens stay large; focusY: on wide windows, where the slide trims the photo's
+// top and bottom, how far down the crop sits (%; 50 = centre); copy: the widest the words may run on wide windows before
 // they reach a device.
-type Slide = { src: string; srcset: string; tone: string; focus: number; ratio: string; copy: string; align: 'start' | 'end'; alt: string; title: string; text: string; href: string; cta: string; external?: boolean };
+type Slide = { src: string; srcset: string; tone: string; focus: number; focusY?: number; ratio: string; copy: string; align: 'start' | 'end'; alt: string; title: string; text: string; href: string; cta: string; external?: boolean };
 
 const slides: Slide[] = [
   {
@@ -30,14 +31,14 @@ const slides: Slide[] = [
     href: '', cta: '',
   },
   {
-    ...img('slayt-2'), tone: '#8a3409', focus: 92, ratio: '1', copy: '31vw', align: 'start',
+    ...img('slayt-2'), tone: '#8a3409', focus: 92, focusY: 40, ratio: '1', copy: '31vw', align: 'start',
     alt: 'Turuncu zeminde bilgisayarda Anatomi kartı, tablette Desteler, telefonda Kronometre.',
     title: 'Telefonda, tablette, bilgisayarda',
     text: 'iPhone uygulamasını geliştiriyoruz. Bugün Mac, Windows, iPad ve Android’de tarayıcıdan ücretsiz kullanabilirsin; internet yokken de açılır.',
     href: SITE.webAppUrl, cta: 'Tarayıcıda aç', external: true,
   },
   {
-    ...img('slayt-3'), tone: '#3a2a78', focus: 90, ratio: '.8', copy: '38vw', align: 'start',
+    ...img('slayt-3'), tone: '#3a2a78', focus: 90, focusY: 12, ratio: '.8', copy: '38vw', align: 'start',
     alt: 'Mor zeminde elde tutulan telefonda TusAnkim Desteler ekranı ve TUS Kartları.',
     title: `${t.courses} ders, ${num(t.topicSubdecks)} konu destesi hazır`,
     text: `${cards} kart konularına göre ayrılmış. Kendi Anki destelerini de görselleri ve tekrar geçmişiyle getirebilirsin.`,
@@ -51,14 +52,14 @@ const slides: Slide[] = [
     href: '/yardim/fsrs/', cta: 'FSRS nasıl çalışır?',
   },
   {
-    ...img('slayt-5'), tone: '#111820', focus: 80, ratio: '.8', copy: '38vw', align: 'start',
+    ...img('slayt-5'), tone: '#111820', focus: 80, focusY: 30, ratio: '.8', copy: '38vw', align: 'start',
     alt: 'Akşam masasında elde tutulan iPhone’da TusAnkim Çalışma Takvimi.',
     title: 'Ne kadar çalıştığını takvimde gör',
     text: 'Kronometreyle tuttuğun süreler ve kart tekrarların aynı takvime düşer. Hangi gün neye ne kadar zaman verdiğin ortada.',
     href: '/yardim/kronometre/', cta: 'Kronometreye bak',
   },
   {
-    ...img('slayt-6'), tone: '#3b2a1a', focus: 0, ratio: '4 / 3', copy: '30vw', align: 'end',
+    ...img('slayt-6'), tone: '#3b2a1a', focus: 0, focusY: 22, ratio: '4 / 3', copy: '30vw', align: 'end',
     alt: 'Ahşap masada bilgisayarda İstatistikler, telefonda Kronometre; yanında kitap ve notlar.',
     title: 'Sınava kadar her gün ne kadar?',
     text: 'Sınav tarihini, derslerini ve çalışma günlerini seç; günlük yeni kart, tekrar ve süreyi gör.',
@@ -71,7 +72,7 @@ const slides: Slide[] = [
     {slides.map((slide, i) => (
       <div
         class="hero-slide"
-        style={`--tone:${slide.tone};--focus:${slide.focus}%${slide.ratio === '4 / 3' ? '' : `;--ratio:${slide.ratio}`}${slide.copy === '38vw' ? '' : `;--copy:${slide.copy}`}`}
+        style={`--tone:${slide.tone};--focus:${slide.focus}%${slide.ratio === '4 / 3' ? '' : `;--ratio:${slide.ratio}`}${slide.copy === '38vw' ? '' : `;--copy:${slide.copy}`}${slide.focusY === undefined ? '' : `;--focus-y:${slide.focusY}%`}`}
         data-align={slide.align === 'end' ? 'end' : undefined}
         role="group"
         aria-roledescription="slide"
@@ -233,8 +234,10 @@ const slides: Slide[] = [
     outline-offset: 2px;
   }
 
+  /* Phones and portrait tablets: the slide takes about 85% of the screen, so the edge of the next
+     section shows under it. */
   @container (max-width: 56.24rem) {
-    .hero-slide { min-block-size: min(calc(100svh - var(--site-topbar-height) - 1px), 52rem); }
+    .hero-slide { min-block-size: clamp(30rem, 85svh, 56rem); }
     .hero-slide-img {
       flex: 1 1 0px;
       block-size: 0;
@@ -261,16 +264,13 @@ const slides: Slide[] = [
   /* Wide windows: the photo fills the slide and the words sit on its empty side, over a shade
      that keeps white text readable on the brightest photo. */
   @container (min-width: 56.25rem) {
-    /* The slide keeps the photo's own 16:9 shape, so nothing above or below the devices is cut;
-       only a window shorter than that trims a little off the top and bottom equally. It has no
-       fixed min-block-size: with an aspect ratio its automatic minimum is its content, so where
-       the words wrap into more lines than 16:9 has room for (900 × 700) the slide grows instead
-       of pushing the title up under the menu and the buttons onto the bars. The 30rem floor sits
-       on the words' box, and the window cap never drops below 36rem, or a very short window
-       (900 × 500) would push the words out again. */
+    /* About 85% of the window, so the edge of the next section shows under it, and never taller
+       than a little over the photo's own 16:9 shape. Cover trims the photo's empty top and
+       bottom on wide, short windows; --focus-y moves that crop when a slide's devices sit high.
+       It is a minimum: where the words wrap into more lines than that (900 × 700) the slide grows
+       instead of pushing the title under the menu; the words' box keeps its 30rem floor. */
     .hero-slide {
-      aspect-ratio: 16 / 9;
-      max-block-size: max(calc(100svh - 4rem), 36rem);
+      min-block-size: max(min(85svh, 62vw), 26rem);
       justify-content: center;
     }
     .hero-slide-img {
@@ -279,7 +279,7 @@ const slides: Slide[] = [
       block-size: 100%;
       aspect-ratio: auto;
       max-block-size: none;
-      object-position: 50% 50%;
+      object-position: 50% var(--focus-y, 50%);
       margin-block-start: 0;
       mask-image: none;
     }
@@ -307,7 +307,6 @@ const slides: Slide[] = [
     }
     .hero-slide-inner { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-block-size: 30rem; max-inline-size: none; margin-inline: 0; padding-block: 3rem 5rem; padding-inline: var(--start); order: 0; }
     :global(html[data-hero-header]) .hero-slide-inner { padding-block-start: calc(var(--site-nav-height) + 1rem); }
-    :global(html[data-hero-header]) .hero-slide { max-block-size: max(calc(100svh - var(--site-topbar-height)), 36rem); }
     .hero-slide-copy { max-inline-size: var(--copy-w); margin-inline: 0; text-align: start; }
     .hero-slide-actions { justify-content: flex-start; }
     .hero-slide[data-align='end'] .hero-slide-copy { margin-inline-start: auto; }

@@ -4,6 +4,16 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **İçerik & kanıt sözleşmesi:** `docs/WEBSITE_CONTENT_RULES.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 2 Aralık 2026 — Açılış slaytı ekranın %85'i
+
+- Sahibin isteği: hero tam ekran değil, ekranın yaklaşık %85'i; alttaki bölümün kenarı
+  ilk ekranda görünür (önce %75–97). %56–71 denendi, sahip kısa buldu ve %85 istedi.
+  Geniş pencerede `max(min(85svh, 62vw), 26rem)` (1024×768'de 62vw sınırıyla %83),
+  telefonda `clamp(30rem, 85svh, 56rem)`. Bir alt sınırdır: metin sığmazsa slayt uzar.
+- Fotoğraf `cover` ile kırpılır; `focusY` slayt başına dikey kırpmayı ayarlar, cihazlar
+  menü satırının altında kalmaz.
+- Önce/sonra görselleri `output/hero-yukseklik-2026-12-02/`.
+
 ## 2 Aralık 2026 — Seçili web yayın paketi
 
 - Mobil açılış, tablet demosu, kayan geri sayım ve puan sayfasının dinamik takvim başlığı
