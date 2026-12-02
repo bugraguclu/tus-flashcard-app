@@ -14,25 +14,26 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 # Filtrelenmiş deste ve özel çalışma
 
-Filtrelenmiş deste, başka destelerinden bir aramaya uyan kartları geçici olarak bir araya
-toplar; örneğin "son bir haftada unuttuğum kartlar". **Özel çalışma** ise bir deste için en sık
-kullanılan filtreleri hazır seçenekler olarak sunar. İkisi de kartlarını silmez veya taşımaz.
+Filtrelenmiş deste, başka destelerdeki kartlardan bir aramaya uyanları geçici olarak bir araya
+toplamaktadır; "son bir haftada unutulan kartlar" bu tür bir aramadır. **Özel çalışma** ise bir
+deste için en sık kullanılan filtreleri hazır seçenekler olarak sunmaktadır. İki özellik de
+kartları silmez ve taşımaz.
 
 <a id="what-are-filtered-decks"></a>
 ## Filtrelenmiş deste nedir?
 <!-- Uygulamada: Filtrelenmiş deste formunun ? düğmesi (components/FilteredDeckOptionsModal.tsx, yardım components/filtered-deck/FilteredDeckHelpSheet.tsx) → açılan yardımın "Daha fazla bilgi" bağlantısı → bu bölüm -->
 
-- **Kartlar yerinden oynamaz.** Her kart kendi destesine bağlı kalır. Filtrelenmiş destede
-  durduğu sürece kendi destesinin çalışmasında ve sayılarında görünmez.
-- **İçerik sabittir.** Kartlar deste oluşturulurken bir kez toplanır. Çalıştıkça yeni kart
-  eklenmez; bitirdiğin kartlar desteden çıkıp kendi destelerine döner. Yeniden toplamak için
-  **Yeniden oluştur** kullanılır.
-- **Günlük limitler uygulanmaz.** Destede ne kadar kart varsa o kadarını çalışabilirsin.
-- **Bazı kartlar alınamaz:** askıya alınmış, gömülü veya başka bir filtrelenmiş destede duran
-  kartlar.
+- **Kartlar yerinden oynamaz.** Her kart kendi destesine bağlı kalmaktadır. Kart filtrelenmiş
+  destede durduğu sürece kendi destesinin çalışmasında ve sayılarında görünmemektedir.
+- **İçerik sabittir.** Kartlar deste oluşturulurken bir kez toplanmaktadır. Çalışma sırasında
+  desteye yeni kart eklenmez; bitirilen kartlar desteden çıkarak kendi destelerine dönmektedir.
+  Kartları yeniden toplamak için **Yeniden oluştur** kullanılmaktadır.
+- **Günlük limitler uygulanmaz.** Destede bulunan kartların tamamı çalışılabilmektedir.
+- **Bazı kartlar alınamaz:** Askıya alınmış, gömülü veya başka bir filtrelenmiş destede duran
+  kartlar desteye alınmamaktadır.
 
-Deste listesinde filtrelenmiş desteler eğik ve mavi yazıyla, **⧉** işaretiyle görünür. Alt deste
-olamazlar, altlarına deste alamazlar ve sürüklenemezler.
+Deste listesinde filtrelenmiş desteler eğik ve mavi yazıyla, **⧉** işaretiyle gösterilmektedir.
+Bu desteler alt deste olamaz, altlarına deste alamaz ve sürüklenemez.
 
 > **Anki'den farkı:** Anki, filtrelenmiş desteye aldığı kartları geçici olarak o desteye taşır.
 > TusAnkim'de kartlar kendi destelerinde kalır; filtrelenmiş deste yalnızca hangi kartları
@@ -42,64 +43,67 @@ olamazlar, altlarına deste alamazlar ve sürüklenemezler.
 <a id="create-filtered-deck"></a>
 ## Filtrelenmiş deste oluşturmak
 
-İki yerden başlayabilirsin:
+Form iki yerden açılmaktadır:
 
 - **Desteler › ＋ › Filtrelenmiş deste oluştur**,
 - **Kartlarım › ••• › Filtrelenmiş deste oluştur**: Form Kartlarım'ın üzerinde, deste seçimi,
-  filtreler ve arama hazır olarak açılır; **×** ile kapatırsan Kartlarım bıraktığın gibi kalır.
-  Bkz. [Kartlarım ve arama](10-browser-and-search.md).
+  filtreler ve arama doldurulmuş olarak açılır. Form **×** ile kapatıldığında Kartlarım bırakıldığı
+  gibi kalmaktadır. Bkz. [Kartlarım ve arama](10-browser-and-search.md).
 
-Açılan formda:
+Açılan formda şu adımlar izlenir:
 
-1. **Deste adı:** Varsayılan ad "Filtrelenmiş Deste 14:30" gibidir; istersen değiştir. Adın
-   içinde `::` olamaz.
-2. **1. Filtre:** Deste, arama, kart limiti ve sıralamayı ayarla (sonraki bölümler).
-3. İstersen **2. Filtre**'yi aç.
-4. **Seçenekler** altında yeniden zamanlamayı seç.
-5. Alttaki **Oluştur**'a dokun.
+1. **Deste adı** alanında "Filtrelenmiş Deste 14:30" biçiminde bir varsayılan ad bulunmaktadır;
+   ad değiştirilebilir, ancak içinde `::` yer alamaz.
+2. **1. Filtre** altında deste, arama, kart limiti ve sıralama ayarlanır (sonraki bölümler).
+3. Gerekirse **2. Filtre** açılır.
+4. **Seçenekler** altında yeniden zamanlama seçilir.
+5. Alttaki **Oluştur** düğmesine dokunulur.
 
-Deste toplanır ve **Genel bakış** açılır; **Şimdi çalış** ile başlarsın.
+Deste toplandıktan sonra **Genel bakış** açılmakta, çalışma **Şimdi çalış** ile başlamaktadır.
 
-Yeni formda arama, en son çalıştığın destenin vadesi gelmiş kartlarıyla hazır gelir
-(`deck:"Patoloji" is:due` gibi). Hiçbir kart eşleşmezse **Eşleşen kart yok** mesajı çıkar;
-aramayı değiştir veya **Boş olsa bile oluştur**'u aç. Arama alanı boşken deste
-oluşturulmaz. Aynı adda bir deste varsa yeni destenin adına "+" eklenir.
+Yeni formda arama, en son çalışılan destenin vadesi gelmiş kartlarıyla doldurulmuş olarak gelir
+(`deck:"Patoloji" is:due` gibi). Hiçbir kart eşleşmezse **Eşleşen kart yok** mesajı
+gösterilmektedir; bu durumda arama değiştirilir veya **Boş olsa bile oluştur** açılır. Arama
+alanı boşken deste oluşturulmamaktadır. Aynı adda bir deste varsa yeni destenin adına "+"
+eklenmektedir.
 
 <a id="search-and-limit"></a>
 ## Arama ve kart limiti
 
-- **Deste:** Aramayı tek bir desteyle sınırlar. Seçtiğin deste aramaya `deck:` terimi olarak
-  yazılır; **Tüm desteler** bu terimi kaldırır.
-- **Ara:** **Kartlarım**'daki arama diliyle yazılır. Ayrıntılar:
-  [Arama söz dizimi](10-browser-and-search.md#search-syntax). Birkaç örnek:
+- **Deste:** Aramayı tek bir desteyle sınırlamaktadır. Seçilen deste aramaya `deck:` terimi
+  olarak yazılır; **Tüm desteler** bu terimi kaldırır.
+- **Ara:** **Kartlarım**'daki arama diliyle yazılmaktadır. Ayrıntılar
+  [Arama söz dizimi](10-browser-and-search.md#search-syntax) bölümündedir. Örnek aramalar
+  şunlardır:
 
   | Arama | Toplanan kartlar |
   | --- | --- |
   | `deck:"Farmakoloji" is:due` | Farmakoloji'de vadesi gelmiş kartlar |
-  | `rated:7:1` | Son 7 günde **Tekrar** düğmesine bastığın kartlar |
+  | `rated:7:1` | Son 7 günde **Tekrar** düğmesine basılan kartlar |
   | `flag:1` | Kırmızı bayraklı kartlar |
   | `tag:yuksek-verim is:new` | Bu etiketi taşıyan yeni kartlar |
-  | `prop:lapses>=3` | En az 3 kez unuttuğun kartlar |
+  | `prop:lapses>=3` | En az 3 kez unutulan kartlar |
 
-- **⌕** düğmesi aramanın kaç kartla eşleştiğini ve birkaç örnek terim gösterir.
-- **Kart limiti:** Desteye alınacak en çok kart (1–99.999). Yeni destede 100, ikinci filtrede
-  20'dir. 0 yazarsan 100 kullanılır. Hangi kartların limite gireceğini sıralama belirler.
+- **⌕** düğmesi aramanın kaç kartla eşleştiğini ve birkaç örnek terimi göstermektedir.
+- **Kart limiti:** Desteye alınacak en fazla kart sayısıdır (1–99.999). Yeni destede 100, ikinci
+  filtrede 20'dir; 0 yazıldığında 100 kullanılmaktadır. Hangi kartların limite gireceğini
+  sıralama belirlemektedir.
 - **Dahil edilemeyen kartları göster:** Aramaya uyduğu hâlde askıya alınmış veya gömülü olduğu
-  için desteye alınamayan kartların sayısını gösterir.
+  için desteye alınamayan kartların sayısını göstermektedir.
 
 <a id="order"></a>
 ## Kartların seçilme sırası
 
 **Kartların seçilme sırası** hem limite hangi kartların gireceğini hem de çalışma sırasını
-belirler. Yeni bir destede **Rastgele** seçilidir.
+belirlemektedir. Yeni bir destede **Rastgele** seçilidir.
 
 | Seçenek | Önce gelen kartlar |
 | --- | --- |
-| **En eski görülen önce** | En uzun süredir tekrar etmediğin kartlar; hiç görülmemişler en başta |
+| **En eski görülen önce** | En uzun süredir tekrar edilmeyen kartlar; hiç görülmemişler en başta |
 | **Rastgele** | Karışık |
 | **Aralıklar (artan)** | Aralığı en kısa olanlar |
 | **Aralıklar (azalan)** | Aralığı en uzun olanlar |
-| **En çok unutulan** | En çok unuttuğun kartlar |
+| **En çok unutulan** | En çok unutulan kartlar |
 | **Ekleniş sırası** | En önce eklenen notlar |
 | **Vade sırası** | Vadesi en önce gelmiş, yani en çok bekleyen kartlar |
 | **Son eklenen önce** | En son eklenen notlar |
@@ -107,105 +111,102 @@ belirler. Yeni bir destede **Rastgele** seçilidir.
 | **Hatırlanabilirlik (azalan)** | FSRS'e göre hatırlama ihtimali en yüksek kartlar |
 | **Göreceli gecikme** | Aralığına oranla en çok gecikmiş kartlar |
 
-İki **Hatırlanabilirlik** sıralaması yalnızca FSRS açıkken anlamlıdır; FSRS kapalıyken kartları
-sabit, karışık bir sırayla verir. Sıralama listesi bu ikisini yalnızca FSRS
-açıkken gösterir; FSRS kapalıyken orada kaydettiğin bir deste **Rastgele**'ye geçer.
-Bkz. [FSRS](07-fsrs.md).
+İki **Hatırlanabilirlik** sıralaması yalnızca FSRS açıkken anlamlıdır ve sıralama listesinde
+yalnızca FSRS açıkken gösterilmektedir. FSRS kapalıyken bu sıralamalar kartları sabit, karışık bir
+sırayla verir; bu sıralamalardan birini taşıyan bir deste FSRS kapalıyken formda kaydedilirse
+**Rastgele**'ye geçmektedir. Bkz. [FSRS](07-fsrs.md).
 
 <a id="second-filter"></a>
 ## İkinci filtre
 
-**İkinci filtreyi etkinleştir**'i açarsan aynı desteye kendi aramasıyla, limitiyle ve
-sıralamasıyla ikinci bir kart grubu eklenir. İkinci grup, birincinin aldığı kartları yeniden
-saymaz.
+**İkinci filtreyi etkinleştir** açıldığında aynı desteye kendi aramasıyla, limitiyle ve
+sıralamasıyla ikinci bir kart grubu eklenmektedir. İkinci grup, birinci grubun aldığı kartları
+yeniden saymaz. İkinci filtrenin sıralaması **Vade sırası** ile başlar. Anahtar kapatılıp
+kaydedildiğinde ikinci filtre kaldırılmaktadır.
 
-Örnek: vadesi gelmiş Patoloji kartlarına az sayıda yeni kart katmak için
+Vadesi gelmiş Patoloji kartlarına az sayıda yeni kart katan bir deste şu şekilde kurulur:
 
 - **1. Filtre:** `deck:"Patoloji" is:due`, limit 100, **Vade sırası**,
-- **2. Filtre:** `deck:"Patoloji" is:new`, limit 20, **Ekleniş sırası**.
-
-İkinci filtrenin limiti 20, sıralaması **Vade sırası** ile başlar. Anahtarı kapatıp kaydedersen
-ikinci filtre kaldırılır.
+- **2. Filtre:** `deck:"Patoloji" is:new`, varsayılan limit, **Ekleniş sırası**.
 
 <a id="reschedule"></a>
 ## Kartları yeniden zamanla (önizleme)
 
-**Kartları yeniden zamanla** açıkken (varsayılan) verdiğin cevaplar normal çalışma gibi sayılır
-ve kartın bir sonraki tarihi değişir. Cevapladığın kart öğrenme adımlarını bitirince desteden
-çıkar ve yeni tarihiyle kendi destesine döner.
+**Kartları yeniden zamanla** açıkken (varsayılan) verilen cevaplar normal çalışma gibi sayılmakta
+ve kartın bir sonraki tarihi değişmektedir. Cevaplanan kart öğrenme adımlarını bitirdiğinde
+desteden çıkar ve yeni tarihiyle kendi destesine döner.
 
-Kapalıyken deste **önizleme** modunda çalışır; Genel bakış'ta **Önizleme** etiketi görünür:
+Ayar kapalıyken deste **önizleme** modunda çalışmakta ve Genel bakış'ta **Önizleme** etiketi
+görünmektedir. Bu modda cevaplar kartın programını değiştirmez. Kartların yeniden gelme süreleri
+**Genel bakış › Filtre seçenekleri › Önizleme gecikmeleri (saniye)** alanında Tekrar, Zor ve İyi
+için boşlukla ayrılmış saniyeler olarak yazılmaktadır. Varsayılan `60 600 0` değerinde
+**Tekrar** verilen kart 1 dakika, **Zor** verilen kart 10 dakika sonra yeniden gelir; **İyi**
+verilen kart oturumdan çıkar. 0 değeri kartı oturumdan çıkarmaktadır; **Kolay**
+kartı her zaman çıkarır. Bu alan yalnızca yeniden zamanlama kapalıyken görünmektedir.
 
-- Cevapların kartın programını değiştirmez.
-- **Tekrar** düğmesi kartı 1 dakika, **Zor** 10 dakika sonra yeniden getirir; **İyi** ve **Kolay**
-  kartı oturumdan çıkarır.
-- Bu süreleri **Genel bakış › Filtre seçenekleri › Önizleme gecikmeleri (saniye)** alanında
-  değiştirebilirsin: Tekrar, Zor ve İyi için saniye, boşlukla ayrılmış (`60 600 0`). 0, kartı
-  oturumdan çıkarır; **Kolay** her zaman çıkarır. Bu alan yalnızca yeniden zamanlama kapalıyken
-  görünür.
-
-Önizleme, sınava yakın günlerde kartları programını bozmadan gözden geçirmek için uygundur.
+Önizleme modu, kartların programı değiştirilmeden gözden geçirilmesine olanak tanımaktadır.
 
 <a id="rebuild-and-empty"></a>
 ## Yeniden oluşturmak ve boşaltmak
 <!-- Uygulamada: Desteler › ••• › Yeniden oluştur / Desteyi boşalt (app/(tabs)/decks.tsx:1480-1481), Genel bakış › Yeniden oluştur / Boşalt (app/deck-overview.tsx:283-291) → bu bölüm -->
 
 **Yeniden oluştur**, destedeki kartları kendi destelerine gönderir, aramayı yeniden çalıştırır ve
-desteyi güncel eşleşmelerle doldurur. Önceki toplamada hangi kartları bitirdiğin unutulur;
-cevapların ise kartlarda kalır. Onay istenmez; çıkan mesaj kaç kartın toplandığını söyler.
-Hiçbir kart eşleşmezse deste boş kalır.
+desteyi güncel eşleşmelerle doldurur. Önceki toplamada hangi kartların bitirildiği bilgisi
+silinmekte, verilen cevaplar ise kartlarda kalmaktadır. Onay istenmez; çıkan mesaj kaç kartın
+toplandığını bildirir. Hiçbir kart eşleşmezse deste boş kalmaktadır.
 
-Bulunduğu yerler:
+**Yeniden oluştur** şu yerlerde bulunmaktadır:
 
 - **Desteler › ••• › Yeniden oluştur**,
 - **Genel bakış › ↻ Yeniden oluştur**,
-- çalışma ekranında deste bitince çıkan **Tebrikler!** ekranı (bkz. [Çalışma ekranı](05-studying.md)).
+- çalışma ekranında deste bitince çıkan **Bugünlük bitti** ekranı (bkz. [Çalışma ekranı](05-studying.md)).
 
 **Desteyi boşalt** (Genel bakış'ta **Boşalt**) onay ister, kartları kendi destelerine gönderir
-ve deste ile aramasını saklar. Boş deste Genel bakış'ta **Deste boş — yeniden oluştur**,
-çalışma ekranında **Filtreli deste boş** olarak görünür; ikisinde de **Yeniden oluştur** ile
-yeniden doldurursun. Genel bakış'taki **Boşalt** yalnızca çalışmaya hazır kart varken
-kullanılabilir; her durumda **Desteler › ••• › Desteyi boşalt** çalışır.
+ve desteyi aramasıyla birlikte saklamaktadır. Boş deste Genel bakış'ta **Deste boş —
+yeniden oluştur**, çalışma ekranında **Filtreli deste boş** olarak görünür ve iki yerde de
+**Yeniden oluştur** ile yeniden doldurulur. Genel bakış'taki **Boşalt** yalnızca çalışmaya hazır
+kart varken kullanılabilmektedir; **Desteler › ••• › Desteyi boşalt** ise her durumda
+çalışmaktadır.
 
-**Ayarları değiştirmek:** **Desteler › ••• › Filtre seçenekleri** veya **Genel bakış › Filtre
-seçenekleri**. İkisi de aynı formu açar; **Kaydet ve yeniden oluştur** desteyi yeni ayarlarla
-yeniden oluşturur.
+Ayarlar **Desteler › ••• › Filtre seçenekleri** veya **Genel bakış › Filtre seçenekleri** ile
+değiştirilmektedir. İki giriş de aynı formu açar; **Kaydet ve yeniden oluştur** desteyi yeni
+ayarlarla yeniden oluşturur.
 
 <a id="delete-filtered-deck"></a>
 ## Filtrelenmiş desteyi silmek
 
-**Desteler › ••• › Desteyi sil**'i seçip **Tamam**'a dokun. Deste kaldırılır, kartların
-silinmez ve kendi destelerine döner. Hemen ardından çıkan pencerede **Geri al** desteyi aynı
-kartlarla geri getirir.
+Deste **Desteler › ••• › Desteyi sil** seçilip **Tamam** düğmesine dokunularak silinmektedir.
+Deste kaldırılır; kartlar silinmez ve kendi destelerine döner. Hemen ardından çıkan pencerede
+**Geri al**, desteyi aynı kartlarla geri getirmektedir.
 
-Yalnızca adını değiştirmek için **••• › Desteyi yeniden adlandır**'ı veya formdaki
-**Deste adı** alanını kullan.
+Yalnızca adı değiştirmek için **••• › Desteyi yeniden adlandır** veya formdaki **Deste adı** alanı
+kullanılmaktadır.
 
 <a id="custom-study"></a>
 ## Özel çalışma
 <!-- Uygulamada: Özel çalışma sayfasının alt notundaki "Daha fazla bilgi" (yeni, components/CustomStudyModal.tsx:647) → bu bölüm -->
 
-**Özel çalışma**, bir deste için hazır filtrelenmiş oturumlar kurar veya bugünkü tekrar limitini
-artırır. Açmak için:
+**Özel çalışma**, bir deste için hazır filtrelenmiş oturumlar kurmakta veya bugünkü tekrar
+limitini artırmaktadır. Şu yerlerden açılır:
 
 - **Desteler › ••• › Özel çalışma**,
 - **Genel bakış › Özel çalışma**,
-- çalışma ekranında deste bitince **Tebrikler!** › **🎯 Özel çalışma**.
+- çalışma ekranında deste bitince **Bugünlük bitti** › **Özel çalışma**.
 
-Filtrelenmiş destelerde Özel çalışma yoktur.
+Filtrelenmiş destelerde Özel çalışma bulunmamaktadır.
 
-1. Seçeneklerden birini işaretle.
-2. Sayıyı **−** / **+** ile veya yazarak ayarla.
-3. **Tamam**'a (etiket seçeneğinde **Etiketleri seç**'e) dokun.
+1. Seçeneklerden biri işaretlenir.
+2. Sayı **−** / **+** ile veya yazılarak ayarlanır.
+3. **Tamam** düğmesine (etiket seçeneğinde **Etiketleri seç** düğmesine) dokunulur.
 
-Oturum seçenekleri **Özel Çalışma Oturumu** adlı bir filtrelenmiş deste oluşturur (uygulama
+Oturum seçenekleri **Özel Çalışma Oturumu** adlı bir filtrelenmiş deste oluşturmaktadır (uygulama
 İngilizceyse adı **Custom Study Session** olur). Her yeni Özel çalışma bu destenin içeriğini ve
-ayarlarını baştan kurar. Bir oturumu saklamak istiyorsan önce adını değiştir. Pencere bu
-uyarıyı yalnızca oturum kuran seçeneklerde gösterir.
+ayarlarını baştan kurmaktadır; bir oturumun saklanması için önce adının değiştirilmesi
+gerekmektedir. Pencere bu uyarıyı yalnızca oturum kuran seçeneklerde göstermektedir.
 
-Oturum kurulunca, Desteler'den veya Genel bakış'tan geldiysen oturumun **Genel bakış**'ı
-açılır; çalışma ekranından geldiysen oturum hemen orada başlar. Hiçbir kart uymazsa
-**Verdiğin ölçütlere uyan kart bulunamadı.** mesajı çıkar ve pencere açık kalır.
+Oturum kurulduğunda, Özel çalışma Desteler'den veya Genel bakış'tan açılmışsa oturumun
+**Genel bakış**'ı açılır; çalışma ekranından açılmışsa oturum hemen orada başlar. Hiçbir kart
+uymazsa **Verdiğin ölçütlere uyan kart bulunamadı.** mesajı gösterilir ve pencere açık kalır.
 
 > **Anki'den farkı:** Özel çalışmada "bugünkü yeni kart limitini artır" seçeneği yoktur, çünkü
 > TusAnkim'de yeni kartların günlük sınırı yoktur. Bkz.
@@ -217,37 +218,37 @@ açılır; çalışma ekranından geldiysen oturum hemen orada başlar. Hiçbir 
 | Seçenek | Sayı | Ne yapar? | Programı değiştirir mi? |
 | --- | --- | --- | --- |
 | **Bugünkü tekrar kart limitini artır** | kart, −99.999…99.999 | Oturum kurmaz; bu destenin bugünkü tekrar limitine ekler. Eksi değer azaltır. | — |
-| **Unutulan kartları tekrarla** | gün, 1–30 | Son N günde **Tekrar** düğmesine bastığın kartlar, karışık sırayla | Hayır (önizleme) |
+| **Unutulan kartları tekrarla** | gün, 1–30 | Son N günde **Tekrar** düğmesine basılan kartlar, karışık sırayla | Hayır (önizleme) |
 | **İleriye çalış** | gün, 1–99.999 | Önümüzdeki N gün içinde vadesi gelecek kartlar, vade sırasıyla | Evet |
 | **Yeni kartları önizle** | gün, 1–99.999 | Son N günde eklenen yeni kartlar, ekleniş sırasıyla | Hayır (önizleme) |
-| **Kart durumuna veya etikete göre çalış** | kart, 1–99.999 (100) | Aşağıdaki dört türden biri, istersen etiketlerle | Türe göre |
+| **Kart durumuna veya etikete göre çalış** | kart, 1–99.999 (100) | Aşağıdaki dört türden biri, istenirse etiketlerle | Türe göre |
 
-**Tekrar limitini artırmak:** **Kullanılabilir tekrar kartı** satırı destede ve alt destelerinde
-bugün vadesi gelen tekrar sayısını gösterir. Eklediğin miktar yalnızca bugün geçerlidir ve
-**Sonraki günün başlangıcı** saatinde sıfırlanır. Üst destelerin limiti yalnızca
-**Deste seçenekleri › Limitler en üst desteden başlasın** açıksa birlikte artar. Pencere bir
-sonraki açılışta son kullandığın artışla gelir.
+**Kullanılabilir tekrar kartı** satırı, destede ve alt destelerinde bugün vadesi gelen tekrar
+sayısını göstermektedir. Tekrar limitine eklenen miktar yalnızca bugün geçerlidir ve **Sonraki
+günün başlangıcı** saatinde sıfırlanmaktadır. Üst destelerin limiti yalnızca **Deste seçenekleri
+› Limitler en üst desteden başlasın** açıksa birlikte artmaktadır. Pencere bir sonraki açılışta
+son kullanılan artışla gelir.
 
-**Kart durumuna veya etikete göre çalış** türleri:
+**Kart durumuna veya etikete göre çalış** seçeneğinin türleri şunlardır:
 
 - **Yalnızca yeni kartlar** — ekleniş sırasıyla; programı değiştirir.
 - **Yalnızca zamanı gelmiş kartlar** — vade sırasıyla; programı değiştirir.
 - **Tüm tekrar kartları rastgele sırayla** — daha önce görülmüş bütün kartlar; programı değiştirir.
 - **Tüm kartlar rastgele sırayla (yeniden zamanlanmaz)** — önizleme.
 
-Destede etiket varsa **Etiketleri seç** ile **Seçmeli çalışma** açılır:
+Destede etiket varsa **Etiketleri seç** ile **Seçmeli çalışma** açılmaktadır:
 
-- Belirli etiketleri şart koşmak için önce kutuyu işaretle, sonra
-  **Şu etiketlerden en az biri gerekli:** listesinden seç. Kutu işaretli değilse bu listedeki
-  seçimler kullanılmaz.
-- **Hariç tutulacak etiketleri seç:** listesindeki etiketleri taşıyan kartlar alınmaz.
-- En fazla 100 etiket seçilebilir. Seçimlerin bir sonraki sefer için hatırlanır.
+- Belirli etiketlerin şart koşulması için önce kutu işaretlenir, ardından
+  **Şu etiketlerden en az biri gerekli:** listesinden seçim yapılır. Kutu işaretli değilse bu
+  listedeki seçimler kullanılmamaktadır.
+- **Hariç tutulacak etiketleri seçin:** listesindeki etiketleri taşıyan kartlar alınmaz.
+- En fazla 100 etiket seçilebilmektedir. Seçimler bir sonraki kullanım için saklanır.
 
-Destede hiç etiket yoksa bu adım atlanır ve oturum hemen kurulur. Destede hiç kart yoksa oturum
-seçeneklerinde **Tamam** kullanılamaz.
+Destede hiç etiket yoksa bu adım atlanmakta ve oturum hemen kurulmaktadır. Destede hiç kart yoksa
+oturum seçeneklerinde **Tamam** kullanılamaz.
 
-Örnek: Sınavdan önceki akşam, **Patoloji › ••• › Özel çalışma › İleriye çalış › 3 gün** ile
-önümüzdeki üç günün kartlarını bugünden çalışabilirsin.
+**Patoloji › ••• › Özel çalışma › İleriye çalış › 3 gün** seçimi, önümüzdeki üç günde vadesi
+gelecek Patoloji kartlarını bugün çalışmaya açmaktadır.
 
 ## İlgili konular
 

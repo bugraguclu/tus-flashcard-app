@@ -217,7 +217,7 @@ reason.
 - **Keep notes with no valid cards** (on): if every card of a note is empty, its first card is
   kept so that the note is not left without cards. When off, as in Anki, a note whose cards are
   all empty is deleted together with them; the confirmation and the result say how many notes go.
-  Notes of the purchased TUS catalog are never deleted: their first card stays.
+  Notes of the TUS card pack are never deleted: their first card stays.
 - Review history is kept. Before deleting, the app takes a restorable safety backup; if it cannot
   be taken, nothing is deleted. To undo the deletion, restore the backup the result message names
   from the **Backups** screen.

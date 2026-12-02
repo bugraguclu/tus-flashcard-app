@@ -13,56 +13,60 @@ verified_against: local d6b3cf3 (2026-11-27; içerik denetimi, docs/claims/start
 
 # Temel kavramlar
 
-Bu sayfa uygulamanın her yerinde karşına çıkacak kelimeleri açıklar. Anki kullandıysan
-kavramların çoğu tanıdık gelecek; farklı olan yerler ayrıca belirtilmiştir.
+Bu sayfada uygulamanın genelinde kullanılan terimler açıklanmaktadır. Kavramların çoğu Anki'deki
+karşılıklarıyla aynıdır; farklı olan yerler ayrıca belirtilmiştir.
 
 <a id="spaced-repetition"></a>
-## Aralıklı tekrar nasıl işe yarar?
+## Aralıklı tekrar nasıl işler?
 
-Genel öğrenme araştırmaları kendini test etmeyi ve çalışmayı zamana yaymayı destekler. Bu,
-uygulamanın tam unutma anını bildiği veya belirli bir TUS puan artışı sağladığı anlamına gelmez.
-TusAnkim cevapların ve ayarlarına göre tekrar zamanı hesaplar:
+**Aralıklı tekrar**, bir kartın belirli aralıklarla yeniden gösterildiği ve bir sonraki tekrar
+zamanının önceki cevaplara göre belirlendiği çalışma yöntemidir. Genel öğrenme araştırmaları,
+kendini test etmenin ve çalışmayı zamana yaymanın öğrenmeyi
+desteklediğini göstermektedir. Ancak uygulama unutmanın tam olarak ne zaman gerçekleşeceğini
+bilmemektedir; uygulamanın belirli bir TUS puan artışı sağladığını gösteren güvenilir bir kanıta da
+rastlanmamıştır. TusAnkim tekrar zamanını verilen cevaplara ve ayarlara göre hesaplamaktadır:
 
-1. Kartın sorusunu görürsün ve cevabı aklından söylemeye çalışırsın.
-2. **Cevabı göster** ile cevabı açar, ne kadar iyi hatırladığını bir düğmeyle bildirirsin.
-3. Bir sonraki aralık kartın durumu, cevabın ve ayarlarla hesaplanır; başarılı her cevapta
-   aralığın mutlaka büyümesi veya unutulan kartın her ayarda hemen gelmesi garanti değildir.
+1. Kartın sorusu görülür ve cevap akılda hatırlanmaya çalışılır.
+2. **Cevabı göster** ile cevap açılır ve hatırlama düzeyi bir düğmeyle bildirilir.
+3. Bir sonraki aralık kartın durumu, verilen cevap ve ayarlar kullanılarak hesaplanır. Her başarılı
+   cevapta aralığın büyümesi veya unutulan kartın her ayarda hemen geri gelmesi garanti değildir.
 
-Vadesi gelen tekrarlar tamamlanmadığında sonraki günlerde beklemeye devam eder. Yeni kart
-temposunu kendi zamanına göre ayarla; her gün çalışmak bir düzen önerisidir, herkes için
-kanıtlanmış en iyi program değildir.
+Tamamlanmayan vadeli tekrarlar sonraki günlerde beklemeye devam etmektedir. Yeni kart temposu
+kişinin ayırabildiği zamana göre ayarlanabilir; her gün çalışmak bir düzen önerisidir ve herkes
+için en iyi program olduğu kanıtlanmamıştır.
 
 <a id="notes-and-cards"></a>
 ## Not, alan ve kart
 
-- **Not**, bir bilginin kendisidir. Bilgiyi **alanlara** bölerek yazarsın; örneğin **Ön** alanına
-  soru, **Arka** alanına cevap.
-- **Kart**, nottan şablona göre üretilen sorudur. Not, alanlarına ve şablonuna göre kart üretir;
-  aşağıdakiler dolu alanlarla tipik örneklerdir, her notun mutlaka kartı olması gerekmez:
+- **Not**, bir bilginin kendisidir ve **alanlara** bölünerek yazılır; örneğin **Ön** alanına soru,
+  **Arka** alanına cevap yazılır.
+- **Kart**, nottan şablona göre üretilen sorudur. Bir notun kaç kart ürettiği alanlarına ve
+  şablonuna bağlıdır; aşağıda dolu alanlarla tipik örnekler verilmiştir ve her notun kartı olması
+  gerekmemektedir:
   - Temel bir not tek kart üretir (ön → arka).
   - "Ters kartlı" bir not iki kart üretir (ön → arka ve arka → ön).
-  - Boşluk doldurma (cloze) notu her farklı, geçerli boşluk numarası için bir kart üretir;
+  - Boşluk doldurma (cloze) notu her farklı ve geçerli boşluk numarası için bir kart üretir;
     aynı numaranın tekrarlanması ayrı kart oluşturmaz.
-- Aynı nottan çıkan kartlara **kardeş kart** denir. Bir notu düzenlediğinde bütün kardeşleri
-  birlikte güncellenir.
-
-Bu ayrım sayesinde bir bilgiyi bir kez yazıp farklı kartlarla sorgulayabilirsin.
+- Aynı nottan üretilen kartlara **kardeş kart** denmektedir. Bir not düzenlendiğinde bütün kardeş
+  kartlar birlikte güncellenmektedir; böylece bir bilgi bir kez yazılıp farklı kartlarla
+  sorgulanabilmektedir.
 
 <a id="note-types"></a>
 ## Not türü
 
-**Not türü**, bir notun hangi alanlardan oluştuğunu ve bu alanlardan hangi kartların, nasıl bir
-görünümle üretileceğini belirler. Uygulamayla gelen hazır türlerle başlayabilir, istersen kendi
-türünü oluşturabilirsin. Bkz. [Not türleri ve kart şablonları](09-note-types.md).
+**Not türü**, bir notun hangi alanlardan oluştuğunu ve bu alanlardan hangi kartların hangi
+görünümle üretileceğini belirlemektedir. Uygulamayla gelen hazır türler kullanılabilmekte veya yeni
+türler oluşturulabilmektedir. Bkz. [Not türleri ve kart şablonları](09-note-types.md).
 
 <a id="decks"></a>
 ## Deste ve alt deste
 
-- **Deste**, birlikte çalışmak istediğin kartların grubudur; örneğin "Farmakoloji".
-- Desteler iç içe olabilir. Adında `::` kullanılan deste bir alt destedir:
-  `Farmakoloji::Otonom sinir sistemi`, "Farmakoloji" destesinin altında görünür.
-- Bir üst desteyi seçmek alt destelerinin uygun kartlarını da çalışma kapsamına alır.
-- Her kart tek bir destededir. Aynı notun kardeş kartları farklı destelerde olabilir.
+- **Deste**, birlikte çalışılacak kartların grubudur; örneğin "Farmakoloji".
+- Desteler iç içe olabilmektedir. Adında `::` bulunan deste bir alt destedir:
+  `Farmakoloji::Otonom sinir sistemi`, "Farmakoloji" destesinin altında görünmektedir.
+- Bir üst deste seçildiğinde alt destelerinin uygun kartları da çalışma kapsamına girmektedir.
+- Her kart tek bir destede bulunmaktadır; ancak aynı notun kardeş kartları farklı destelerde
+  olabilmektedir.
 
 Bkz. [Desteler](04-decks.md).
 
@@ -70,19 +74,19 @@ Bkz. [Desteler](04-decks.md).
 ## Koleksiyon
 
 **Koleksiyon**, desteler, notlar, kartlar, not türleri ve tekrar geçmişinin bütünüdür. Yerel JSON
-yedeği ve Anki `.colpkg` paketi aynı kapsamda değildir. `.colpkg` bütün uygulama verilerini
-taşımaz; hazır TUS paketi, onun ilerlemesi ve Kronometre oturumları bu dışa aktarıma dahil değildir.
+yedeği ile Anki `.colpkg` paketinin kapsamı aynı değildir: `.colpkg` bütün uygulama verilerini
+taşımamakta, hazır TUS paketini, paketin ilerlemesini ve Kronometre oturumlarını içermemektedir.
 
 <a id="tags-flags-marks"></a>
 ## Etiket, bayrak ve işaret
 
-- **Etiket**, notlara verdiğin serbest bir etikettir; örneğin `yuksek-verim` veya `deneme-3`.
-  Etiketler de `::` ile iç içe olabilir: `farmakoloji::antibiyotik`. Bir kartı başka desteye
-  taşımadan gruplamak için etiket kullan.
-- **Bayrak**, tek bir karta koyduğun renkli bir işarettir (kırmızı, turuncu, yeşil, mavi…).
-  "Sonra bakacağım", "hocaya soracağım" gibi kişisel listeler için uygundur.
-- **İşaret** (yıldız), bir notu hızlıca öne çıkarmanın yoludur; arka planda `marked` etiketi
-  olarak saklanır.
+- **Etiket**, notlara verilen serbest bir addır; örneğin `yuksek-verim` veya `deneme-3`.
+  Etiketler de `::` ile iç içe olabilmektedir: `farmakoloji::antibiyotik`. Etiket, kartları başka
+  desteye taşımadan gruplamak için kullanılmaktadır.
+- **Bayrak**, tek bir karta konan renkli bir işarettir (kırmızı, turuncu, yeşil, mavi…). "Sonra
+  bakılacak" veya "hocaya sorulacak" gibi kişisel listeler için uygundur.
+- **İşaret** (yıldız), bir notu hızlıca öne çıkarmak için kullanılmakta ve arka planda `marked`
+  etiketi olarak saklanmaktadır.
 
 <a id="card-states"></a>
 ## Kart durumları
@@ -90,85 +94,94 @@ taşımaz; hazır TUS paketi, onun ilerlemesi ve Kronometre oturumları bu dış
 | Durum | Anlamı |
 | --- | --- |
 | **Yeni** | Henüz çalışılmamış veya sıfırlanarak yeni kuyruğa alınmış kart. |
-| **Öğrenme** | Yeni gördüğün ve kısa adımlarla (örneğin 1 dakika, 10 dakika) tekrar edilen kart. |
+| **Öğrenme** | Yeni görülen ve kısa adımlarla (örneğin 1 dakika, 10 dakika) tekrar edilen kart. |
 | **Tekrar** | Öğrenmeyi bitirmiş kart; vadesi gelecekte olsa da bu durumda kalır. |
-| **Yeniden öğrenme** | Tekrarda unuttuğun ve yeniden kısa adımlarla çalışılan kart. |
-| **Askıya alınmış** | Sen geri açana kadar hiç gösterilmeyen kart. |
+| **Yeniden öğrenme** | Tekrarda unutulan ve yeniden kısa adımlarla çalışılan kart. |
+| **Askıya alınmış** | Geri açılana kadar hiç gösterilmeyen kart. |
 | **Gömülü** | Çalışma gününün sonuna kadar kenara konmuş kart; gün değişiminde gömme kalkar. Başka engel varsa hemen çalışılabilir olmayabilir. |
 
-Deste listesindeki sayılar bu durumlara göre ayrılır: bugün çalışabileceğin yeni, öğrenme ve
-tekrar kartları.
+Deste listesindeki sayılar bu durumlara göre ayrılmaktadır ve bugün çalışılabilecek yeni, öğrenme
+ve tekrar kartlarını göstermektedir.
 
 > **Dikkat — "Tekrar" iki anlamda kullanılır:** Kart durumu olarak **Tekrar**, daha
-> önce öğrenilmiş kartın durumudur; vadesinin gelmiş olması şart değildir. Cevap düğmesi olarak **Tekrar** ise "hatırlayamadım" demektir.
-> Kılavuzda karışmaması için düğmeden söz ederken "**Tekrar** düğmesi" diye yazılır.
+> önce öğrenilmiş kartın durumudur; vadesinin gelmiş olması şart değildir. Cevap düğmesi olarak
+> **Tekrar** ise "hatırlanamadı" anlamına gelir. Kılavuzda iki anlamın karışmaması için düğmeden
+> "**Tekrar** düğmesi" diye söz edilmektedir.
 
 <a id="answer-buttons"></a>
 ## Cevap düğmeleri
 
-Varsayılan görünümde dört değerlendirme düğmesi vardır; **Zor ve Kolay düğmelerini gizle** ayarıyla yalnız
-Tekrar ve İyi gösterilebilir. Sonraki tekrar zamanını gösterme ayarı
-açıksa düğmelerin üstünde planlanan süre görünür (örneğin 10dk, 3 gün, 1.5 ay).
+Varsayılan görünümde dört değerlendirme düğmesi bulunmaktadır; **Zor ve Kolay düğmelerini gizle**
+ayarı açıldığında yalnızca Tekrar ve İyi gösterilmektedir. Sonraki tekrar zamanını gösterme ayarı
+açıksa düğmelerin üstünde planlanan süre görünmektedir (örneğin 10dk, 3 gün, 1.5 ay).
 
 | Düğme | Ne zaman basılır? |
 | --- | --- |
-| **Tekrar** | Hatırlayamadın veya yanlış hatırladın. |
-| **Zor** | Doğru hatırladın ama zorlandın. |
-| **İyi** | Doğru hatırladın; cevap biraz düşünme gerektirdi. |
-| **Kolay** | Doğru hatırladın ve zorlanmadın. |
+| **Tekrar** | Cevap hatırlanamadığında veya yanlış hatırlandığında. |
+| **Zor** | Cevap doğru hatırlandığında, ancak zorlanıldığında. |
+| **İyi** | Cevap doğru hatırlandığında ve biraz düşünme gerektirdiğinde. |
+| **Kolay** | Cevap doğru ve zorlanmadan hatırlandığında. |
 
-Cevabını gördüğün yanıtla karşılaştırarak değerlendir. **Zor**, zorlanarak da olsa doğru
-hatırladığın anlamına gelir; unuttuysan veya yanlış cevapladıysan **Tekrar**'a bas.
+Değerlendirme, akılda verilen cevap ekrandaki cevapla karşılaştırılarak yapılmaktadır. **Zor**
+düğmesi yalnızca doğru hatırlanan kartlar içindir; unutulan veya yanlış cevaplanan kartta
+**Tekrar** düğmesine basılmaktadır.
 
 <a id="scheduler"></a>
 ## Zamanlayıcı: klasik ve FSRS
 
-Kartın ne zaman yeniden geleceğini **zamanlayıcı** hesaplar. Uygulamada iki seçenek vardır:
+Kartın yeniden geleceği zamanı **zamanlayıcı** hesaplamaktadır. Uygulamada iki seçenek
+bulunmaktadır:
 
-- **Klasik zamanlayıcı:** Aralık hesabında kolaylık çarpanı, cevap, geçen süre ve ayarlar yer alır;
-  her başarılı cevap yalnızca kolaylık çarpanıyla çarpılmaz.
-- **FSRS-6:** Geçmiş cevaplardan kararlılık ve zorluk modelini günceller, hedef hatırlamaya göre
-  aralık hesaplar. Model tahmini gerçekleşecek hatırlama garantisi değildir.
+- **Klasik zamanlayıcı:** Aralık hesabında kolaylık çarpanı, cevap, geçen süre ve ayarlar yer
+  almaktadır; başarılı cevaptan sonraki aralık yalnızca kolaylık çarpanıyla çarpılarak bulunmaz.
+- **FSRS-6:** Geçmiş cevaplardan kararlılık ve zorluk modelini güncellemekte ve aralığı hedef
+  hatırlama oranına göre hesaplamaktadır. Modelin tahmini, gerçekleşecek hatırlama için bir garanti
+  değildir.
 
-Seçim deste ayarlarından yapılır. Bkz. [Deste seçenekleri](06-deck-options.md) ve [FSRS](07-fsrs.md).
+Seçim deste ayarlarından yapılmaktadır. Bkz. [Deste seçenekleri](06-deck-options.md) ve
+[FSRS](07-fsrs.md).
 
 <a id="presets"></a>
 ## Ayar grubu
 
-Öğrenme adımları ve birçok seçenek bir **ayar grubu** üzerinden paylaşılır. Tekrar sınırı ve hedef
-hatırlama için deste bazında istisnalar da vardır; FSRS açma/kapama ise koleksiyon genelindedir.
-Diğer seçenekleri ayırmak için desteye farklı bir ayar grubu verebilirsin. Bkz.
-[Deste seçenekleri](06-deck-options.md#presets).
+**Ayar grubu**, birden fazla destenin paylaşabildiği, adı olan bir deste ayarları kümesidir.
+Öğrenme adımları ve birçok seçenek bu grup üzerinden paylaşılmaktadır. Tekrar sınırı ve hedef
+hatırlama için deste bazında istisnalar da bulunmaktadır; FSRS'nin açılıp kapatılması ise
+koleksiyonun tamamını etkilemektedir. Diğer seçenekleri ayırmak için desteye farklı bir ayar grubu
+verilebilmektedir. Bkz. [Deste seçenekleri](06-deck-options.md#presets).
 
 <a id="study-day"></a>
 ## Çalışma günü
 
-Çalışma günü **Sonraki günün başlangıcı** saatinde (varsayılan **04:00**)
-değişir; saat ayarlanabilir. Varsayılanla gece 01:00 önceki çalışma gününe dahildir. Günlük limitler, gömülen kartların
-geri gelmesi ve istatistiklerdeki "bugün" bu saate göre hesaplanır. Saati
-**Ayarlar › İnceleme** bölümünden değiştirebilirsin.
+**Çalışma günü**, uygulamanın günlük hesaplarda kullandığı gündür. Bu gün gece yarısında değil,
+**Sonraki günün başlangıcı** saatinde değişmektedir; varsayılan saat **04:00**'tür ve bu
+varsayılanla gece 01:00 önceki çalışma gününe dahildir. Günlük limitler, gömülen kartların geri
+gelmesi ve istatistiklerdeki "bugün" bu saate göre hesaplanmaktadır. Saat **Ayarlar › İnceleme**
+bölümünden değiştirilebilmektedir.
 
 <a id="leeches-and-siblings"></a>
 ## Sürekli unutulan kartlar ve kardeş gömme
 
-- Bir kartı defalarca unutursan uygulama onu **Sürekli Unutulan Kart** olarak işaretler (Anki'de
-  "leech"); eşik ve askıya alma davranışı ayarlanır. Sık unutulan kartı gözden geçirmek bir öneridir;
-  bu işaret kartın mutlaka hatalı yazıldığının kanıtı değildir.
+- Defalarca unutulan kart **Sürekli Unutulan Kart** olarak işaretlenmektedir (Anki'de "leech");
+  eşik ve askıya alma davranışı ayarlanabilmektedir. İşaret, kartın gözden geçirilmesi için bir
+  öneridir ve kartın hatalı yazıldığını kanıtlamamaktadır.
   Bkz. [Deste seçenekleri](06-deck-options.md#lapses).
-- Aynı nottan çıkan kardeş kartlar aynı gün art arda gelirse biri diğerinin cevabını ele verebilir.
-  Bu yüzden ayarlarına göre bir kardeş gösterildiğinde diğerleri ertesi güne **gömülebilir**.
+- Aynı nottan üretilen kardeş kartlar aynı gün art arda gelirse biri diğerinin cevabını
+  gösterebilmektedir. Bu nedenle ayarlara göre bir kardeş gösterildiğinde diğerleri ertesi güne
+  **gömülebilmektedir**.
 
 <a id="filtered-decks"></a>
 ## Filtrelenmiş deste
 
 **Filtrelenmiş deste**, bir aramaya uyan kartları geçici olarak bir araya toplayan özel bir
-destedir; örneğin "son 7 günde unuttuklarım" veya "farmakoloji etiketli ve bayraklı kartlar".
-TusAnkim'de kartların asıl destesi değişmez; bitirme veya boşaltma geçici üyeliği sonlandırır.
+destedir. Örneğin son 7 günde unutulan kartlar veya farmakoloji etiketli ve bayraklı kartlar bu
+şekilde toplanabilmektedir. Kartların asıl destesi değişmemekte, deste bitirildiğinde veya
+boşaltıldığında geçici üyelik sona ermektedir.
 Bkz. [Filtrelenmiş deste ve özel çalışma](11-filtered-decks.md).
 
-> **Anki'den farkı:** TusAnkim'de yeni kartlar için günlük sınır yoktur; çalışmak istediğin kadar
-> yeni kart açabilirsin. Tekrar sınırları uygulanır; desteklenen kapsam ve farklar ayrıca belgelenir.
-> Bkz. [Deste seçenekleri](06-deck-options.md#daily-limits).
+> **Anki'den farkı:** TusAnkim'de yeni kartlar için günlük sınır yoktur; istenen sayıda yeni kart
+> açılabilmektedir. Tekrar sınırları uygulanmaktadır; desteklenen kapsam ve farklar ayrıca
+> belgelenmiştir. Bkz. [Deste seçenekleri](06-deck-options.md#daily-limits).
 
 ## İlgili konular
 

@@ -261,8 +261,7 @@ cannot be undone.
 <a id="forget-and-reset"></a>
 ## Resetting cards
 
-**More › Reset cards…** makes the selected cards **New** again (Anki calls this "Reset Card",
-formerly "Forget").
+**More › Reset cards…** makes the selected cards **New** again (Anki calls this "Reset").
 
 - **Restore original position where possible** (on by default): the card returns to the position it
   had before it was first studied; if that is unknown, it goes to the end of the new cards.

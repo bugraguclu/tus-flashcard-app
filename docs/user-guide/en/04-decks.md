@@ -158,8 +158,8 @@ The **⋮** button at the top right holds actions for the whole collection:
   **Backups**; a failure does not produce the success message.
 - **Restore from Backup:** opens the **Backups** screen, where you name and create a backup or
   restore one. See [Backups and maintenance](15-backups-and-maintenance.md).
-- **Keyboard shortcuts:** opens shortcut help on web only. This menu has no general **Help**
-  item; this guide is in the website's Help section.
+- **Help Center:** opens the articles of this guide inside the app.
+- **Keyboard shortcuts:** opens shortcut help on web only.
 
 <a id="deck-menu"></a>
 ## The deck menu (•••)
@@ -328,7 +328,8 @@ use the shared deck picker. Available decks and the effect of selection depend o
 > **In the web version:** At least 768 CSS px of width shows a permanent sidebar beside study.
 > **TusAnkim** at the top returns to Decks. The middle shows the active deck tree (badges are total
 > cards), or **All Subjects** and subjects with no deck selected. The lower section links to
-> **Card Browser**, **Stats**, **Stopwatch**, **Study Calendar**, **Decks** and **Settings**.
+> **Card Browser**, **Stats**, **Stopwatch**, **Study Calendar**, **Decks** and **Settings**, with a
+> **Help Center** button.
 > Narrow screens have no permanent bar; a navigation drawer can be available depending on
 > settings and screen. The portrait iPhone release layout does not use the permanent wide bar.
 

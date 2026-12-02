@@ -34,12 +34,12 @@ const presetCards = PLANNER_PRESETS.map((preset) => {
     <!-- Section header -->
     <div class="max-w-3xl reveal">
       <h2 id="plan-heading" class="display text-section tracking-tightest text-ink">
-        Sınava kaç gün var? Temponu ona göre kur
+        Sınava kalan güne göre çalışma temposu
       </h2>
       <p class="text-inkMuted mt-3 leading-relaxed">
-        Aşağıdaki sayıları elle yazmadık. {formatTrInt(catalog.totals.cards)} kartın tamamını TusAnkim’in{' '}
-        <span lang="en">FSRS-6</span> simülatöründen geçirdik. Hazır profillerden birine dokun ya da aşağıdaki planlayıcıda
-        sınav tarihini, derslerini, nöbet ve mola günlerini, hedef hatırlamanı seç; kendi temponu gör.
+        Aşağıdaki sayılar, {formatTrInt(catalog.totals.cards)} kartın tamamı TusAnkim’in{' '}
+        <span lang="en">FSRS-6</span> simülatöründen geçirilerek hesaplanmıştır. Hazır profillerden biri seçilebilir.
+        Kişisel tempo ise planlayıcıda sınav tarihi, dersler, nöbet ve mola günleri ile hedef hatırlama oranı girilerek hesaplanmaktadır.
       </p>
     </div>
 
@@ -99,11 +99,11 @@ const presetCards = PLANNER_PRESETS.map((preset) => {
       <div class="flex flex-wrap items-end justify-between gap-3 pb-6 border-b border-line">
         <div>
           <h3 id="planner-studio-heading" class="display text-subsection tracking-tightest text-ink">
-            Kendi <span lang="en">FSRS-6</span> tempon ve planın
+            Kişisel <span lang="en">FSRS-6</span> tempo ve plan
           </h3>
         </div>
         <p class="text-xs text-inkMuted max-w-md">
-          Bir değeri değiştirdiğinde günlük kart eğrisi, en yoğun günün süresi ve ders takvimi hemen yeniden hesaplanır.
+          Bir değer değiştirildiğinde günlük kart eğrisi, en yoğun günün süresi ve ders takvimi hemen yeniden hesaplanmaktadır.
         </p>
       </div>
 

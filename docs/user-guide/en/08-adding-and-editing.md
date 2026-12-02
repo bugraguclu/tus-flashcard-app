@@ -73,8 +73,8 @@ depends on the type; for example, **Basic (optional reversed card)** only makes 
 you type something (such as `y`) in **Add Reverse**. Details:
 [Built-in note types](09-note-types.md#stock-types).
 
-> **Different from Anki:** Anki refuses a note whose first field is empty. TusAnkim saves the note
-> whenever any template makes a card; for example, a reversed note with only **Back** filled in
+> **Different from Anki:** TusAnkim saves the note even when the first field is empty, as long as
+> any template makes a card; for example, a reversed note with only **Back** filled in
 > makes just the reverse card.
 
 <a id="formatting"></a>

@@ -20,7 +20,7 @@ const datasetSchema = {
   '@id': origin + '/tus-cikmis-sorular-ve-analiz/#dataset',
   name: 'Son 6 TUS (2024/1–2026/2) soru dağılımı ve BKA referans analizi',
   description:
-    'Son 6 TUS’taki 1.195 sorunun 11 ÖSYM TUS branşına ve sınav dönemine göre dağılımı; çözüm desteği (%43,6) ve konu kapsamı (%92,7) analizi. Telifli ÖSYM soru metni yayımlanmaz.',
+    'Son 6 TUS’taki 1.195 sorunun 11 TUS dersine ve sınav dönemine göre dağılımı; çözüm desteği (%43,6) ve konu kapsamı (%92,7) analizi. Telifli soru metni yayımlanmamaktadır.',
   url: origin + '/tus-cikmis-sorular-ve-analiz/',
   inLanguage: 'tr-TR',
   isAccessibleForFree: true,
@@ -35,7 +35,7 @@ const pre = refSummary.preExam2026_2;
 ---
 <Layout
   title="TUS çıkmış sorular: son 6 sınavın dağılımı | TusAnkim"
-  description="TUS çıkmış sorular hangi branştan kaç tane geldi? Son 6 TUS’un (2024/1–2026/2, 1.195 soru) dağılımı; kartlarımızın %43,6 çözüm desteği, %92,7 konu kapsamı."
+  description="TUS çıkmış soruların branşlara göre dağılımı: son 6 TUS’taki (2024/1–2026/2) 1.195 soru, kartların %43,6 çözüm desteği ve %92,7 konu kapsamı."
   modifiedTime={modDate}
   schema={[crumbs, datasetSchema]}
 >
@@ -59,8 +59,9 @@ const pre = refSummary.preExam2026_2;
         TUS çıkmış sorular: son 6 sınavda hangi branştan kaç soru çıktı?
       </h1>
       <p class="text-inkMuted mt-3 max-w-3xl leading-relaxed">
-        Son 6 TUS’taki (<strong>2024/1–2026/2</strong>) <strong>1.195 soruyu</strong> inceledik. Aşağıda soruların 11 ÖSYM branşına dağılımını görürsün.
-        Yanında 9.575 kartlık BKA TUS kataloğunun (<code>{refSummary.katalogCommit}</code>) kaç soruda çözüm desteği verdiği ve kaç sorunun konusunu kapsadığı ayrı ayrı yazar.
+        Bu sayfada son 6 TUS’taki (<strong>2024/1–2026/2</strong>) <strong>1.195 sorunun</strong> 11 derse dağılımı yer almaktadır.
+        Her ders için 9.575 kartlık BKA TUS kataloğunun (<code>{refSummary.katalogCommit}</code>) kaç soruda çözüm desteği verdiği ve kaç sorunun konusunu kapsadığı ayrı ayrı gösterilmektedir.
+        Çözüm desteği, cevabı kartlarda doğrudan ya da dolaylı bulunan soruların oranıdır. Konu kapsamı ise konusu kartlarda geçen soruların oranıdır ve cevabın kartlarda bulunduğu anlamına gelmemektedir.
       </p>
     </div>
   </section>
@@ -69,10 +70,10 @@ const pre = refSummary.preExam2026_2;
   <section class="bg-white border-b border-line py-6" aria-labelledby="copyright-heading">
     <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
       <div class="border-t border-line pt-5 text-xs sm:text-sm text-ink leading-relaxed">
-        <h2 id="copyright-heading" class="display text-base text-ink mb-1">Soru metinleri neden burada yok?</h2>
+        <h2 id="copyright-heading" class="display text-base text-ink mb-1">Soru metinleri ve telif hakkı</h2>
         <p>
-          ÖSYM soruları telifli. Bu sayfada ve TusAnkim’in açık veri dosyalarında <strong>soru kökü veya şık metni yayımlamıyoruz</strong>.
-          Paylaştıklarımız: soru dağılımı, sorunun ölçtüğü bilginin kendi cümlemizle özeti ve kart eşleşmeleri. Resmî kitapçıkları ÖSYM kendi sitesinde yayımlar; biz kopyasını tutmuyoruz.
+          TUS soruları telif kapsamında olduğu için bu sayfada ve TusAnkim’in açık veri dosyalarında <strong>soru kökü ya da şık metni yayımlanmamaktadır</strong>.
+          Paylaşılan bilgiler soru dağılımı, sorunun ölçtüğü bilginin özgün bir cümleyle özeti ve kart eşleşmeleridir. Soruların bir bölümünü içeren temel soru kitapçıkları osym.gov.tr adresinde yayımlanmaktadır ve TusAnkim bu kitapçıkların kopyasını tutmamaktadır.
         </p>
       </div>
     </div>
@@ -120,11 +121,11 @@ const pre = refSummary.preExam2026_2;
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div class="max-w-2xl">
           <h2 class="display text-section tracking-tightest text-ink">
-            Hangi branştan kaç soru çıktı?
+            Branşlara göre soru dağılımı
           </h2>
           <p class="text-sm text-inkMuted mt-2 leading-relaxed">
-            Katalogda 12 ders var: 11 branş ve karma <em>Deneme ve Soru</em> destesi. Soru dağılımını ve referans denetimini
-            11 resmî ÖSYM TUS branşı üzerinden veriyoruz. Katalogdaki FHE; Fizyoloji, Histoloji ve Embriyoloji demektir.
+            Katalogda 11 ders ve karma <em>Deneme ve Soru</em> destesi olmak üzere 12 ders bulunmaktadır. Soru dağılımı ve referans denetimi
+            11 ders üzerinden verilmektedir. Katalogdaki FHE kısaltması Fizyoloji, Histoloji ve Embriyoloji derslerini ifade etmektedir.
           </p>
         </div>
       </div>
@@ -137,11 +138,11 @@ const pre = refSummary.preExam2026_2;
       >
         <table class="w-full text-left border-collapse text-sm">
           <caption id="branches-dist-caption" class="sr-only">
-            11 ÖSYM TUS branşında son 6 TUS’un soru sayısı, çözüm desteği, konu kapsamı ve katalogdaki kart sayısı
+            11 TUS dersinde son 6 TUS’un soru sayısı, çözüm desteği, konu kapsamı ve katalogdaki kart sayısı
           </caption>
           <thead>
             <tr class="border-b border-line text-xs font-semibold text-inkMuted">
-              <th scope="col" class="py-3.5 px-4">ÖSYM TUS branşı</th>
+              <th scope="col" class="py-3.5 px-4">TUS dersi</th>
               <th scope="col" class="py-3.5 px-4">Bölüm</th>
               <th scope="col" class="py-3.5 px-4 tabular-nums">6 sınavda soru</th>
               <th scope="col" class="py-3.5 px-4 tabular-nums">Sınav başına ort.</th>
@@ -177,11 +178,11 @@ const pre = refSummary.preExam2026_2;
     <!-- Table 2: By Exam (2024/1–2026/2) -->
     <div class="pt-8 border-t border-line space-y-4">
       <h2 class="display text-section tracking-tightest text-ink">
-        Her sınavda kaç soru incelendi?
+        Sınavlara göre incelenen soru sayısı
       </h2>
       <p class="text-sm text-inkMuted max-w-3xl leading-relaxed">
-        Her TUS’ta 100 Temel ve 100 Klinik olmak üzere 200 soru sorulur. İptal edilen sorular yüzünden 2024/1 ve 2025/2’de 198,
-        2024/2’de 199 soru değerlendirildi.
+        Her TUS’ta 100 Temel ve 100 Klinik olmak üzere 200 soru sorulmaktadır. İptal edilen sorular nedeniyle 2024/1 ve 2025/2’de 198,
+        2024/2’de 199 soru değerlendirilmiştir.
       </p>
 
       <div
@@ -243,13 +244,13 @@ const pre = refSummary.preExam2026_2;
     <!-- 2026/2 Pre-Exam Git Commit Proof -->
     <div class="pt-8 border-t border-line space-y-4">
       <h2 class="display text-section tracking-tightest text-ink">
-        2026/2 TUS’ta kartların kaçı sınavdan önce de vardı?
+        2026/2 TUS öncesi kart sürümü
       </h2>
       <p class="text-sm text-inkMuted max-w-3xl leading-relaxed">
-        Sınavdan sonra kart ekleyip geriye dönük yüksek oran göstermek kolaydır. Bunu önlemek için 23 Ağustos 2026 sınavından
-        2 gün önceki sürümü (<code>git {pre.commit}</code>, {pre.date}) dondurduk. Bugünkü <strong>{pre.supportedCurrent}/200 (%41,0)</strong>
-        çözüm desteğinin <strong>{pre.preExamEvet}/200 (%38,0)</strong> kadarı sınavdan önce de destedeydi. Kalan 6 sorunun {pre.preExamKismen} tanesi
-        sınav öncesi sürümde kısmen vardı, {pre.preExamHayir} tanesi sınavdan sonra eklendi. Altısı da aşağıda.
+        Sınavdan sonra eklenen kartlar geriye dönük olarak oranı yükseltebileceği için 23 Ağustos 2026 sınavından
+        2 gün önceki sürüm (<code>git {pre.commit}</code>, {pre.date}) ayrıca saklanmıştır. Güncel <strong>{pre.supportedCurrent}/200 (%41,0)</strong>
+        çözüm desteğinin <strong>{pre.preExamEvet}/200 (%38,0)</strong> kadarı sınavdan önce de destede bulunmaktaydı. Kalan 6 sorunun {pre.preExamKismen} tanesi
+        sınav öncesi sürümde kısmen yer almıştır; {pre.preExamHayir} tanesi ise sınavdan sonra eklenmiştir. Bu 6 soru aşağıda listelenmiştir.
       </p>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">

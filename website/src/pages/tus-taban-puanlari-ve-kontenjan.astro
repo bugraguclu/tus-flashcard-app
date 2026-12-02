@@ -24,7 +24,7 @@ const datasetSchema = {
   '@id': origin + '/tus-taban-puanlari-ve-kontenjan/#dataset',
   name: 'ÖSYM 2025–2026 TUS taban puanları, kontenjan ve doluluk verileri',
   description:
-    'ÖSYM’nin resmî yerleştirme PDF’lerinden derlendi: 2025/1–2026/2 TUS toplam kontenjan ve yerleşen sayıları, başvuru artışı, Uzmanlık Dalı Değişikliği ve 3 döneme ait 122 Genel Kontenjan uzmanlık dalı kaydının en küçük ve en büyük puanı.',
+    'Resmî yerleştirme PDF’lerinden derlenmiştir: 2025/1–2026/2 TUS toplam kontenjan ve yerleşen sayıları, başvuru artışı, Uzmanlık Dalı Değişikliği ve 3 döneme ait 122 Genel Kontenjan uzmanlık dalı kaydının en küçük ve en büyük puanı.',
   url: origin + '/tus-taban-puanlari-ve-kontenjan/',
   inLanguage: 'tr-TR',
   isAccessibleForFree: true,
@@ -75,7 +75,7 @@ const BRANCH_ALIASES: Record<string, string> = {
 ---
 <Layout
   title="2026 TUS taban puanları ve kontenjanlar | TusAnkim"
-  description="2026 TUS taban puanları: ÖSYM 2025/1–2026/2 verileriyle 40+ uzmanlık dalının en küçük ve en büyük puanı, kontenjanı, doluluğu ve 2026/2 ek kontenjanı."
+  description="2026 TUS taban puanları: 2025/1–2026/2 yerleştirme verileriyle 40’tan fazla uzmanlık dalının en küçük ve en büyük puanı, kontenjanı, doluluğu ve ek kontenjanı."
   modifiedTime={modDate}
   schema={[crumbs, datasetSchema]}
 >
@@ -99,10 +99,10 @@ const BRANCH_ALIASES: Record<string, string> = {
         2025–2026 TUS taban puanları ve kontenjanlar
       </h1>
       <p class="text-inkMuted mt-3 max-w-3xl leading-relaxed">
-        Hangi uzmanlık dalı kaç puanla kapattı, kaç kontenjan açıldı? ÖSYM’nin resmî yerleştirme PDF’lerinden son 3 tam yerleştirme dönemini derledik:
+        Bu sayfadaki kapanış puanları ve kontenjanlar, son 3 tam yerleştirme döneminin resmî yerleştirme PDF’lerinden derlenmiştir:
         <strong>{OSYM_BRANCH_PLACEMENTS.length} uzmanlık dalı kaydı</strong> (2026/2: {OSYM_PERIOD_COUNTS['2026/2']} dal,
         2026/1: {OSYM_PERIOD_COUNTS['2026/1']} dal, 2025/2: {OSYM_PERIOD_COUNTS['2025/2']} dal).
-        Toplam kontenjanlar ve resmî başvuru sayıları da aşağıda.
+        Toplam kontenjanlar ve resmî başvuru sayıları da aşağıda yer almaktadır.
       </p>
     </div>
   </section>
@@ -110,7 +110,7 @@ const BRANCH_ALIASES: Record<string, string> = {
   <!-- 1 · Key Macro Indicators -->
   <section class="bg-white border-b border-line py-8 sm:py-10" aria-labelledby="macro-stats-heading">
     <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <h2 id="macro-stats-heading" class="sr-only">ÖSYM TUS 2025–2026 özet sayıları</h2>
+      <h2 id="macro-stats-heading" class="sr-only">TUS 2025–2026 özet sayıları</h2>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
         <div class="border-t border-line pt-5">
           <div class="text-xs font-semibold text-inkMuted">KTBT başvurusu (1,5 yılda)</div>
@@ -142,18 +142,18 @@ const BRANCH_ALIASES: Record<string, string> = {
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="max-w-2xl">
           <h2 id="branch-table-heading" class="display text-section tracking-tightest text-ink">
-            Hangi uzmanlık dalı kaç puanla kapattı?
+            Uzmanlık dallarına göre kapanış puanları
           </h2>
           <p class="text-sm text-inkMuted mt-2 leading-relaxed">
             Tabloda <strong>2026/2</strong>, <strong>2026/1</strong> ve <strong>2025/2</strong> ilk yerleştirmelerindeki
-            bütün Genel Kontenjan dallarının en küçük ve en büyük puanı var. Dönemi seç, dalın adını yaz, karşılaştır.
+            bütün Genel Kontenjan dallarının en küçük ve en büyük puanı yer almaktadır. Dönem ve dal adıyla filtrelenerek karşılaştırma yapılabilir.
           </p>
         </div>
         <a
           href="/puan-hesapla/"
           class="button-primary shrink-0"
         >
-          Netinle TUS puanını hesapla →
+          Netten TUS puanı hesapla →
         </a>
       </div>
 
@@ -275,7 +275,7 @@ const BRANCH_ALIASES: Record<string, string> = {
             ))}
             <tr data-osym-empty hidden>
               <td colspan="9" class="py-8 px-4 text-center text-sm text-inkMuted">
-                Aradığın uzmanlık dalını bulamadık. Dönem filtresini veya arama kelimesini değiştir.
+                Aranan uzmanlık dalı bulunamadı. Dönem filtresi ya da arama kelimesi değiştirilebilir.
               </td>
             </tr>
           </tbody>
@@ -284,21 +284,21 @@ const BRANCH_ALIASES: Record<string, string> = {
 
       <!-- Methodology & Honest Boundaries Footnote -->
       <div class="border-t border-line pt-5 space-y-2.5 text-xs sm:text-sm text-inkMuted leading-relaxed">
-        <h3 class="display text-base text-ink">Tabloyu okurken bilmen gerekenler</h3>
+        <h3 class="display text-base text-ink">Tablo okunurken dikkat edilecek noktalar</h3>
         <p>
-          <strong class="text-ink">Puan aralığı ne anlatıyor?</strong> En küçük ve en büyük puan, o daldaki bütün
+          <strong class="text-ink">Puan aralığı.</strong> En küçük ve en büyük puan, o daldaki bütün
           <em>Genel Kontenjan</em> programlarının en düşük ve en yüksek yerleştirme puanıdır.
-          Hastanenin ve şehrin taban puanı bu aralığın içinde değişir. Yabancı Uyruklu (YU) kadrolar ayrı değerlendirilir.
+          Program bazındaki taban puanlar bu aralığın içinde değişmektedir. Yabancı Uyruklu (YU) kadrolar ayrı değerlendirilmektedir.
         </p>
         <p>
-          <strong class="text-ink">Doluluk neden %100’ü geçebiliyor?</strong> ÖSYM taban puanda eşit puanlı adayları birlikte yerleştirir.
+          <strong class="text-ink">%100’ü aşan doluluk.</strong> Başvuru kılavuzuna göre puanı ve tercih sırası aynı olan adaylar birlikte yerleştirilmektedir.
           2026/1’de (Göz %100,3, Plastik Cerrahi %100,5, Tıbbi Mikrobiyoloji %101,3) ve 2025/2’de (Göz %100,3, Plastik Cerrahi %100,6)
-          doluluk bu yüzden %100’ü geçti.
+          doluluğun %100’ü geçmesinin nedeni bu kuraldır.
         </p>
         <p>
-          <strong class="text-ink">Tercih robotu var mı?</strong> Henüz yok. TusAnkim’de şu anda <strong>TUS tercih robotu veya kurum bazlı tercih simülasyonu bulunmuyor</strong>;
-          TUS Tercih Simülasyonu üzerinde çalışıyoruz. Kesin tercih listen için ÖSYM’nin resmî kılavuzunu ve
-          kurum bazlı PDF tablolarını esas al.
+          <strong class="text-ink">Tercih robotu.</strong> TusAnkim’de <strong>TUS tercih robotu ya da kurum bazlı tercih simülasyonu bulunmamaktadır</strong>;
+          TUS Tercih Simülasyonu geliştirilmektedir. Kesin tercih listesi için ilgili dönemin resmî kılavuzu ve
+          kurum bazlı PDF tabloları esas alınmalıdır.
         </p>
       </div>
     </div>
@@ -306,12 +306,12 @@ const BRANCH_ALIASES: Record<string, string> = {
     <!-- 3 · Macro Placement & Ek Yerleştirme Table -->
     <div class="pt-8 border-t border-line space-y-4">
       <h2 class="display text-section tracking-tightest text-ink">
-        Toplam kontenjan ve doluluk nasıl değişti?
+        Toplam kontenjan ve doluluk değişimi
       </h2>
       <p class="text-sm text-inkMuted max-w-3xl leading-relaxed">
-        Son dört dönemde ilk yerleştirme kontenjanı 10.439’dan 8.637’ye indi, ilk yerleştirme doluluğu %88,3’e çıktı.
-        2026/2 ek yerleştirme tercihleri 20 Kasım 2026’da 1.442 kadro için açıldı; sonuçlar açıklanmadığı için yerleşen sütununda “Beklemede” yazıyor.
-        Son sütunda K kontenjanı, Y yerleşeni, B boş kalanı gösterir; parantezdeki yüzde Genel Kontenjan doluluğudur.
+        İlk yerleştirme kontenjanı 2025/2’deki 10.439’dan 2026/2’de 8.637’ye inmiş, ilk yerleştirme doluluğu ise aynı dönemde %80,9’dan %88,3’e yükselmiştir.
+        2026/2 ek yerleştirme tercihleri 20 Kasım 2026’da 1.442 kadro için açılmıştır. Ek yerleştirme sonuçları bu tabloya henüz eklenmediği için yerleşen sütununda “Beklemede” yazmaktadır.
+        Son sütunda K kontenjanı, Y yerleşeni, B boş kalanı göstermektedir; parantezdeki yüzde Genel Kontenjan doluluğudur.
       </p>
 
       <div
@@ -357,11 +357,11 @@ const BRANCH_ALIASES: Record<string, string> = {
     <!-- 4 · Official Applicant Growth & Uzmanlık Dalı Değişikliği -->
     <div class="pt-8 border-t border-line space-y-4">
       <h2 class="display text-section tracking-tightest text-ink">
-        Kaç kişi başvurdu, kaç kişi yerleşti?
+        Başvuru ve yerleşen sayıları
       </h2>
       <p class="text-sm text-inkMuted max-w-3xl leading-relaxed">
-        KTBT (Klinik Tıp Bilimleri Testi) başvuruları 1,5 yılda 30.945’ten 37.109’a çıktı (+%19,9). Sayılar ÖSYM 2025 Faaliyet Raporu’ndan ve
-        2026 sınav günü yapılan resmî açıklamalardan. Ek yerleştirmeden sonra boş kalan kadrolar Uzmanlık Dalı Değişikliği ile ayrıca açılır.
+        KTBT (Klinik Tıp Bilimleri Testi) başvuruları 2025/1’den 2026/2’ye 30.945’ten 37.109’a çıkmıştır. Başvuru sayıları 2025 faaliyet raporundan ve
+        2026 sınav günlerinde yapılan resmî açıklamalardan alınmıştır. Ek yerleştirmeden sonra boş kalan kadrolar Uzmanlık Dalı Değişikliği ile ayrıca açılmaktadır.
       </p>
 
       <div
@@ -442,7 +442,7 @@ const BRANCH_ALIASES: Record<string, string> = {
         </li>
       </ul>
       <p class="text-xs text-inkMuted pt-2 border-t border-lineLight">
-        {SITE.disclaimer} ÖSYM ile resmî bir bağımız yok.
+        {SITE.disclaimer} TusAnkim’in ÖSYM ile resmî bir bağı bulunmamaktadır.
       </p>
     </div>
   </section>

@@ -15,39 +15,40 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 # İstatistikler
 
-**İstatistikler** ekranı ne kadar çalıştığını, önümüzdeki günlerde kaç tekrarın beklediğini ve
-kartlarının şu anki durumunu gösterir. Açmak için **Desteler** ekranının alt çubuğundaki
-**İstatistik** düğmesine ya da bir destenin genel bakışındaki **Deste istatistikleri** düğmesine
-dokun. Sağ üstteki **ⓘ** düğmesi (**İstatistikler hakkında**) grafiklerin kısa açıklamalarını
-açar.
+**İstatistikler** ekranı yapılan çalışmanın miktarını, önümüzdeki günlerde bekleyen tekrar
+sayısını ve kartların şu anki durumunu göstermektedir. Ekran **Desteler** ekranının alt
+çubuğundaki **İstatistik** düğmesiyle ya da bir destenin genel bakışındaki **Deste
+istatistikleri** düğmesiyle açılır. Sağ üstteki **ⓘ** düğmesi (**İstatistikler hakkında**)
+grafiklerin kısa açıklamalarını içeren sayfayı açmaktadır.
 
-> **Web sürümünde:** Geniş bir tarayıcı penceresinde, çalışma ekranının yanındaki kenar çubuğunda
-> da **İstatistik** düğmesi bulunur; ekran o an çalıştığın desteyle açılır.
+> **Web sürümünde:** Geniş bir tarayıcı penceresinde, çalışma ekranının yanındaki kenar
+> çubuğunda da **İstatistik** düğmesi bulunur; ekran o an çalışılan desteyle açılır.
 
 > **Anki'den farkı:** İstatistikler, Anki'deki grafiklerin bir bölümünü içerir. Takvim ısı
-> haritası, gerçek hatırlama (True Retention) tablosu, kart kolaylığı grafiği ve FSRS'ye özgü
-> kararlılık, zorluk ve hatırlanabilirlik grafikleri yoktur. Bir grafikten Kartlarım'a yalnızca
-> **Eklenenler** grafiğiyle geçebilirsin. **Bugün** kartı, **Çalışma serisi** ve **Desteler**
-> satırları ise TusAnkim'e özgüdür. Hangi günlerde çalıştığını görmek için ısı haritası yerine
-> [Çalışma Takvimi](13-stopwatch-and-calendar.md#study-calendar)'ni kullan.
+> haritası, kart kolaylığı grafiği ve FSRS'ye özgü kararlılık, zorluk ve hatırlanabilirlik
+> grafikleri bulunmamaktadır. Bir grafikten Kartlarım'a yalnızca **Eklenenler** grafiğiyle
+> geçilebilir. **Bugün** kartı, **Çalışma serisi** ve **Desteler** satırları TusAnkim'e özgüdür.
+> Çalışılan günler ısı haritası yerine
+> [Çalışma Takvimi](13-stopwatch-and-calendar.md#study-calendar)'nde görülmektedir.
 
 <a id="scope-and-period"></a>
 ## Deste ve dönem seçimi
 <!-- Uygulamada: İstatistikler › Bilgi › "Deste ve dönem" bölümü (components/stats/StatsHelpSheet.tsx:12-15); bilgi sayfasının "Daha fazla bilgi" bağlantısı (yeni) → bu makale -->
 
-Ekranın en üstünde iki seçici vardır:
+Ekranın en üstünde iki seçici bulunmaktadır:
 
-- **Deste seçici** (**Tüm koleksiyon** veya destenin adı): Bir deste seçtiğinde bütün ekran o
-  desteyi ve alt destelerini gösterir. Filtrelenmiş bir deste seçersen o an içinde bulunan
-  kartlar sayılır. Deste değiştirmek seçtiğin dönemi değiştirmez.
-- **Zaman aralığı** (varsayılan **Yıl**): **Hafta**, **Ay**, **3 Ay**, **Yıl** veya **Tümü**.
-  Grafiklerin üstünde seçilen dönemin adı yazar (**Son hafta**, **Son ay**, **Son 3 ay**,
-  **Son 1 yıl**, **Tüm zamanlar**).
+- **Deste seçici** (**Tüm koleksiyon** veya destenin adı): Bir deste seçildiğinde bütün ekran o
+  desteyi ve alt destelerini gösterir. Filtrelenmiş bir deste seçildiğinde o an içinde bulunan
+  kartlar sayılmaktadır. Deste değiştirmek seçili dönemi değiştirmez.
+- **Zaman aralığı** (varsayılan **Yıl**): **Hafta**, **Ay**, **3 Ay**, **Yıl** veya **Tümü**
+  seçilebilmektedir. Grafiklerin üstünde seçilen dönemin adı yazar (**Son hafta**, **Son ay**,
+  **Son 3 ay**, **Son 1 yıl**, **Tüm zamanlar**). **Cevap düğmeleri** ve **Saatlik dağılım**
+  grafiklerinde **Son ay**, son 30 gündür.
 
-İstatistikler'i bir destenin genel bakışından açarsan ekran o desteyle, Desteler ekranının alt
-çubuğundan açarsan tüm koleksiyonla başlar.
+İstatistikler bir destenin genel bakışından açıldığında ekran o desteyle, Desteler ekranının alt
+çubuğundan açıldığında tüm koleksiyonla başlamaktadır.
 
-Dönem her bölümü aynı biçimde etkilemez:
+Seçimler bölümleri şu şekilde etkilemektedir:
 
 | Bölüm | Deste seçimine uyar mı? | Döneme uyar mı? |
 | --- | --- | --- |
@@ -58,74 +59,76 @@ Dönem her bölümü aynı biçimde etkilemez:
 | Tekrar aralıkları | Evet | Yalnızca grafiğin üst sınırı |
 | Kart sayıları, Desteler | Evet | Hayır |
 
-Günler gece yarısında değil **Sonraki günün başlangıcı** saatinde değişir (varsayılan 04:00;
-**Ayarlar › İnceleme › Zamanlama**). Bkz. [Çalışma günü](02-key-concepts.md#study-day).
+Günler gece yarısında değil, **Sonraki günün başlangıcı** saatinde değişmektedir (varsayılan
+04:00; **Ayarlar › İnceleme › Zamanlama**). Bkz. [Çalışma günü](02-key-concepts.md#study-day).
 
 <a id="today"></a>
 ## Bugün
 <!-- Uygulamada: İstatistikler › Bilgi › "Bugün" bölümü (yeni) → bu bölüm -->
 
-**Bugün** kartı bu çalışma gününde verdiğin cevapları özetler. Deste seçiciye uyar, dönemden
-etkilenmez.
+**Bugün** kartı, içinde bulunulan çalışma gününde verilen cevapları özetlemektedir.
 
-- **Cevap:** Bugün verdiğin bütün cevaplar: yeni, öğrenme ve tekrar kartları ile
-  filtrelenmiş destede verdiğin cevaplar. Geri aldığın bir cevap sayıdan düşer.
-- **Doğruluk:** Bugünkü cevaplarının yüzde kaçında **Tekrar** dışında bir düğmeye bastığın.
-  Henüz cevap yoksa "—" görünür.
-- **Süre:** Bugün cevaplara harcadığın toplam süre. Bir kartta ne kadar beklersen
-  bekle, her cevap en fazla **En fazla cevap süresi** kadar sayılır (varsayılan 60 saniye;
+- **Cevap:** Bugün verilen bütün cevaplardır; yeni, öğrenme ve tekrar kartlarına ve filtrelenmiş
+  destede verilen cevaplar dahildir. Geri alınan bir cevap sayıdan düşülmektedir.
+- **Doğruluk:** Bugünkü cevapların yüzde kaçında **Tekrar** dışında bir düğmeye basıldığını
+  gösterir. Henüz cevap yoksa "—" görünmektedir.
+- **Süre:** Bugün cevaplara harcanan toplam süredir. Bir kartta ne kadar beklenirse beklensin,
+  her cevap en fazla **En fazla cevap süresi** kadar sayılmaktadır (varsayılan 60 saniye;
   **Deste seçenekleri › Zamanlayıcılar**).
-- **Yeni kart:** Bugün ilk kez cevapladığın kart sayısı.
+- **Yeni kart:** Bugün ilk kez cevaplanan kart sayısıdır.
 
-**Kronometre** ile ölçtüğün süre bu **Süre**'ye eklenmez. Kart çalışmanla
-Kronometre oturumlarının toplamını Kronometre ekranındaki halkada görürsün; bkz.
+**Kronometre** ile ölçülen süre bu **Süre** değerine eklenmez. Kart çalışması ile Kronometre
+oturumlarının toplamı Kronometre ekranındaki halkada gösterilmektedir; bkz.
 [Günlük hedef ve toplam süre](13-stopwatch-and-calendar.md#daily-goal).
 
 <a id="streak"></a>
 ## Çalışma serisi
 <!-- Uygulamada: İstatistikler › Bilgi › "Çalışma serisi" bölümü (yeni) → bu bölüm -->
 
-**Çalışma serisi** art arda kaç gün çalıştığını gösterir. Kartın altında **Tüm koleksiyon**
-yazar: seri, deste seçiminden bağımsız olarak bütün koleksiyonun için hesaplanır.
+**Çalışma serisi** art arda çalışılan gün sayısını göstermektedir. Kartın altında **Tüm
+koleksiyon** yazar, çünkü seri deste seçiminden bağımsız olarak bütün koleksiyon için
+hesaplanmaktadır.
 
-- Bir gün, o gün **en az bir kart yanıtladıysan** veya **Kronometre'de bir oturum
-  kaydettiysen** seriye sayılır. Bir Kronometre oturumu başladığı güne yazılır.
-- Bugün henüz çalışmadıysan seri dünden geriye sayılır; gün bitene kadar kırılmış görünmez.
-- **En uzun:** Şimdiye kadarki en uzun serin.
-- Hafta şeridinde Pazartesi'den Pazar'a yedi gün vardır. Çalıştığın günler turuncu dolu,
-  henüz çalışmadığın bugün turuncu çerçeveli görünür. Önceki haftalar için oklara dokun veya
-  şeridi yana kaydır.
-- Kartın başlığına veya gün sayısına dokunmak **Kronometre**'yi açar.
+- Bir gün, o gün **en az bir kart yanıtlanmışsa** veya **Kronometre'de bir oturum
+  kaydedilmişse** seriye sayılır. Bir Kronometre oturumu başladığı güne yazılmaktadır.
+- Bugün henüz çalışılmadıysa seri dünden geriye sayılır; bu nedenle seri gün bitene kadar
+  kırılmış görünmez.
+- **En uzun:** Şimdiye kadarki en uzun seridir.
+- Hafta şeridinde Pazartesi'den Pazar'a yedi gün bulunmaktadır. Çalışılan günler turuncu dolu,
+  henüz çalışılmamış bugün turuncu çerçeveli görünür. Önceki haftalar oklarla veya şerit yana
+  kaydırılarak açılmaktadır.
+- Kartın başlığına veya gün sayısına dokunulduğunda **Kronometre** açılır.
 
-Kronometre'de elle eklediğin bir oturum da, geçmiş bir gün için olsa bile, o günü seriye katar.
-Çalışmakta olan bir kronometre ise ancak bitirip kaydettiğinde sayılır. Seri sayın çalışma
-ekranının başlığında küçük bir alevle de görünür; o gün henüz çalışmadıysan soluktur.
+Kronometre'ye elle eklenen bir oturum, geçmiş bir gün için olsa bile o günü seriye katmaktadır.
+Çalışmakta olan bir kronometre ise ancak bitirilip kaydedildiğinde sayılır. Seri sayısı çalışma
+ekranının başlığında küçük bir alevle de gösterilmekte, o gün henüz çalışılmadıysa soluk
+görünmektedir.
 
-> **Web sürümünde:** Hafta şeridindeki bir günün üzerine fareyle gelince o günün çalışılıp
+> **Web sürümünde:** Hafta şeridindeki bir günün üzerine fareyle gelindiğinde o günün çalışılıp
 > çalışılmadığı yazar.
 
 <a id="future-due"></a>
 ## Gelecek vadeler
 <!-- Uygulamada: İstatistikler › Bilgi › "Gelecek vadeler" bölümü (StatsHelpSheet.tsx:16-19) → bu bölüm -->
 
-Önümüzdeki günlerde kaç kartın vadesinin geleceğini gösterir. Hesap, bundan sonra yeni kart
-öğrenmeyeceğini ve hiçbir kartı unutmayacağını varsayar; gerçek sayılar biraz daha yüksek
-olur.
+Bu grafik önümüzdeki günlerde kaç kartın vadesinin geleceğini göstermektedir. Hesap, bundan sonra
+yeni kart öğrenilmeyeceğini ve hiçbir kartın unutulmayacağını varsaydığı için gerçek sayılar
+biraz daha yüksek olmaktadır.
 
-- **Bugünden** bugün ve sonrasında vadesi gelen kartları gösterir. **Gecikenlerle**
-  (varsayılan) bunlara vadesi geçmiş kartları da ekler; gecikenler kesik çizgili **Bugün**
-  işaretinin solunda durur.
-- Sütunlar **Genç** ve **Olgun** kartlara bölünür. Bir kartın aralığı, son tekrarıyla bir sonraki
-  tekrarı arasındaki gün sayısıdır; aralığı 21 günden kısa olan kart gençtir, 21 gün veya daha
-  uzun olan olgundur.
-- Hiçbir sütun seçili değilken grafiğin üstünde **Vadesi gelecek** kart sayısı yazar. Bir sütunu
-  seçince o sütunun sayısı ile **Birikimli** toplam görünür: o sütuna kadar vadesi gelecek bütün
-  kartlar.
-- Grafik seçtiğin dönem kadar ileriye bakar: **Son hafta** seçiliyken önümüzdeki haftayı,
-  **Son 1 yıl** seçiliyken yaklaşık bir yılı gösterir; **Tüm zamanlar** en uzak vadeye kadar
-  gider. Uzun dönemlerde her sütun bir hafta, iki hafta veya bir aydır.
+- **Bugünden** bugün ve sonrasında vadesi gelen kartları gösterir. **Gecikenlerle** (varsayılan)
+  bunlara vadesi geçmiş kartları da ekler; gecikenler kesik çizgili **Bugün** işaretinin solunda
+  yer almaktadır.
+- Sütunlar **Genç** ve **Olgun** kartlara bölünmektedir. Bir kartın aralığı, son tekrarı ile bir
+  sonraki tekrarı arasındaki gün sayısıdır. Aralığı 21 günden kısa olan kart genç, 21 gün veya
+  daha uzun olan kart olgun sayılır. Bu ayrım ekrandaki bütün grafiklerde aynıdır.
+- Hiçbir sütun seçili değilken grafiğin üstünde **Vadesi gelecek** kart sayısı yazar. Bir sütun
+  seçildiğinde o sütunun sayısı ile **Birikimli** toplam, yani o sütuna kadar vadesi gelecek bütün
+  kartlar görünmektedir.
+- Grafik seçilen dönem kadar ileriye bakmaktadır: **Son hafta** önümüzdeki haftayı, **Son 1 yıl**
+  yaklaşık bir yılı gösterir; **Tüm zamanlar** en uzak vadeye kadar gider. Uzun dönemlerde her
+  sütun bir hafta, iki hafta veya bir aydır.
 - Yeni kartlar ve askıya alınmış kartlar sayılmaz. Vadesi bugün veya daha önce olan gömülü
-  kartlar da dışarıda kalır.
+  kartlar da dışarıda kalmaktadır.
 
 | Kutu | Anlamı |
 | --- | --- |
@@ -137,157 +140,159 @@ olur.
 ## Tekrarlar
 <!-- Uygulamada: İstatistikler › ⓘ › "Tekrarlar" bölümü (StatsHelpSheet.tsx) → bu bölüm -->
 
-Seçilen dönemde verdiğin cevapları gösterir. Üstteki **Cevap** / **Süre** düğmesiyle cevap
-sayısı ile cevaplara harcanan süre arasında geçiş yaparsın.
+Bu grafik seçilen dönemde verilen cevapları göstermektedir. Üstteki **Cevap** / **Süre** düğmesi
+cevap sayısı ile cevaplara harcanan süre arasında geçiş yapar.
 
 - Sütunlar **Son hafta** ve **Son ay** için günleri, **Son 3 ay** için haftaları, **Son 1 yıl**
-  için ayları gösterir. **Tüm zamanlar** geçmişin uzunluğuna göre gün, hafta, ay veya yıl
+  için ayları göstermektedir. **Tüm zamanlar** geçmişin uzunluğuna göre gün, hafta, ay veya yıl
   sütunları kullanır.
-- Renkler cevabın türüdür: **Olgun** ve **Genç** (tekrar kartları, 21 günlük aralığa göre),
-  **Yeniden öğrenme**, **Öğrenme** ve **Filtreli**. **Filtreli**, filtrelenmiş destede veya özel
-  çalışmada vadesinden önce tekrarlanan ya da önizlenen (yeniden zamanlanmadan çalışılan)
-  kartların cevaplarıdır; orada vadesi gelmiş bir karta verdiğin cevap kendi türünde sayılır.
-  Bkz. [Filtrelenmiş deste ve özel çalışma](11-filtered-decks.md).
-- Bir sütunu seçince grafiğin üstünde o günün veya haftanın değeri ile **Birikimli** toplam yazar.
+- Renkler cevabın türünü belirtmektedir: **Olgun** ve **Genç** (tekrar kartları), **Yeniden
+  öğrenme**, **Öğrenme** ve **Filtreli**. **Filtreli**, filtrelenmiş destede veya özel çalışmada
+  vadesinden önce tekrarlanan ya da önizlenen (yeniden zamanlanmadan çalışılan) kartların
+  cevaplarıdır. Filtrelenmiş destede vadesi gelmiş bir karta verilen cevap kendi türünde sayılmaktadır. Bkz.
+  [Filtrelenmiş deste ve özel çalışma](11-filtered-decks.md).
+- Bir sütun seçildiğinde grafiğin üstünde o günün veya haftanın değeri ile **Birikimli** toplam
+  yazar.
 
-Grafiğin altındaki kutular:
+Grafiğin altındaki kutular şunlardır:
 
-- **Çalışılan gün:** En az bir cevap verdiğin gün sayısı / dönemdeki gün sayısı.
+- **Çalışılan gün:** En az bir cevap verilen gün sayısı / dönemdeki gün sayısı.
 - **Günlük ortalama:** Dönemdeki bütün günlere bölünmüş ortalama.
-- **Çalışılan günlerde:** Yalnızca çalıştığın günlere bölünmüş ortalama. Dönemin her günü
-  çalıştıysan görünmez.
-- **Cevap başına:** Bir cevaba ortalama kaç saniye harcadığın; altında dakikada kaç kart
-  yanıtladığın yazar.
+- **Çalışılan günlerde:** Yalnızca çalışılan günlere bölünmüş ortalama. Dönemin her günü
+  çalışılmışsa bu kutu görünmez.
+- **Cevap başına:** Bir cevaba harcanan ortalama saniye; altında dakikada yanıtlanan kart sayısı
+  yazar.
 
-Örnek: **Son ay** (31 gün) içinde 20 gün çalışıp toplam 1.240 cevap verdiysen **Çalışılan gün**
-`20 / 31` (%65), **Günlük ortalama** 40, **Çalışılan günlerde** 62 görünür.
+**Örnek:** **Son ay** (31 gün) içinde 20 gün çalışılıp toplam 1.240 cevap verilmiştir. Bu durumda
+**Çalışılan gün** `20 / 31` (%65), **Günlük ortalama** 40, **Çalışılan günlerde** 62 olarak
+görünmektedir.
 
 <a id="answer-buttons"></a>
 ## Cevap düğmeleri
 <!-- Uygulamada: İstatistikler › Bilgi › "Cevap düğmeleri" bölümü (yeni) → bu bölüm -->
 
-Seçilen dönemde **Tekrar**, **Zor**, **İyi** ve **Kolay** düğmelerine kaç kez bastığını
-gösterir. Her sütun **Öğrenme** (öğrenme, yeniden öğrenme ve filtrelenmiş destedeki cevaplar),
-**Genç** ve **Olgun** kartlara bölünür.
+Bu grafik seçilen dönemde **Tekrar**, **Zor**, **İyi** ve **Kolay** düğmelerine kaç kez
+basıldığını göstermektedir. Her sütun **Öğrenme** (öğrenme, yeniden öğrenme ve filtrelenmiş
+destedeki cevaplar), **Genç** ve **Olgun** kartlara bölünür; sütunların altında her düğmenin
+toplamı yazar.
 
-- Sütunların altında her düğmenin toplamı yazar.
-- En alttaki üç oran (**Öğrenme kartlarında doğru**, **Genç kartlarda doğru**, **Olgun kartlarda
-  doğru**) o türdeki cevaplarının yüzde kaçının **Tekrar** dışında olduğunu gösterir. Olgun
-  kartlardaki oran, uzun aralıklı kartları ne kadar hatırladığının kaba bir göstergesidir.
-- **Son ay** seçiliyken bu grafik son 30 günü sayar (Anki'deki gibi).
+En alttaki üç oran (**Öğrenme kartlarında doğru**, **Genç kartlarda doğru**, **Olgun kartlarda
+doğru**), o türdeki cevapların yüzde kaçının **Tekrar** dışında olduğunu göstermektedir. Olgun
+kartlardaki oran, uzun aralıklı kartların ne ölçüde hatırlandığının kaba bir göstergesidir.
 
 <a id="true-retention"></a>
 ## Gerçek Hatırlama
 
-Bu tablo, aralığı en az bir gün olan kartlarda bellek sınamalarının kaçını geçtiğini gösterir
-(Anki 24.11 ve sonrasındaki **True Retention** tablosu). **Tekrar** "kaldı", **Zor**, **İyi** ve
-**Kolay** "geçti" sayılır; yeni kartların ilk öğrenme adımları sayılmaz. **Genç** kartların cevap
-verildiğindeki aralığı 21 günden kısa, **Olgun** kartlarınki 21 gün ve üzeridir.
+Bu tablo, aralığı en az bir gün olan kartlarda bellek sınamalarının kaçının geçildiğini
+göstermektedir (Anki 24.11 ve sonrasındaki **True Retention** tablosu). **Tekrar** "kaldı",
+**Zor**, **İyi** ve **Kolay** "geçti" sayılır; yeni kartların ilk öğrenme adımları sayılmaz.
+**Genç** ve **Olgun** ayrımı cevabın verildiği andaki aralığa göre yapılmaktadır.
 
-- Satırlar **Bugün**, **Dün**, **Geçen hafta**, **Geçen ay**, **Geçen yıl** ve **Tümü**'dür;
-  hafta, ay ve yıl bugünle biten 7, 30 ve 365 günü kapsar, bu yüzden bir cevap birden çok satırda
-  sayılabilir. Tablo seçili deste kapsamını izler, dönem seçimini izlemez.
-- **Basit** görünüm yüzdeleri, **Ayrıntılı** görünüm geçti/kaldı sayılarını da gösterir. Boş hücre
-  **—** ile gösterilir.
+- Satırlar **Bugün**, **Dün**, **Geçen hafta**, **Geçen ay**, **Geçen yıl** ve **Tümü**'dür.
+  Hafta, ay ve yıl bugünle biten 7, 30 ve 365 günü kapsadığı için bir cevap birden çok satırda
+  sayılabilmektedir. Tablo seçili deste kapsamını izler, dönem seçimini izlemez.
+- **Basit** görünüm yüzdeleri, **Ayrıntılı** görünüm ayrıca geçti/kaldı sayılarını göstermektedir.
+  Boş hücre **—** ile gösterilir.
 
 <a id="hourly"></a>
 ## Saatlik dağılım
 <!-- Uygulamada: İstatistikler › Bilgi › "Saatlik dağılım" bölümü (StatsHelpSheet.tsx:24-27) → bu bölüm -->
 
-Cevaplarını günün saatine göre dağıtır (00–23, cihazının saati). **Filtreli** cevaplar
-(bkz. [Tekrarlar](#reviews)) bu grafiğe girmez. **Son ay** seçiliyken son 30 gün sayılır.
+Bu grafik cevapları günün saatine göre (00–23, cihazın saati) dağıtmaktadır. **Filtreli** cevaplar
+(bkz. [Tekrarlar](#reviews)) bu grafiğe girmez.
 
-- Altındaki **Doğru cevap oranı** çizgisi, her saatte **Tekrar** dışındaki cevapların payıdır.
-  Farklar görünsün diye çizginin ölçeği %0'dan değil, en düşük saatin biraz altından başlar; soldaki
-  iki etiket ölçeğin alt ve üst sınırıdır.
-- Bir saate dokununca hem sütunda hem çizgide işaretlenir.
-- **En yoğun saat** en çok cevap verdiğin saattir. **En başarılı saat** doğru oranı en yüksek
-  saattir; bir saatin hesaba katılması için o saatte en az 10 cevap ve bütün cevaplarının en az
-  %3'ü gerekir. Hiçbir saat bu eşiği geçmiyorsa **Yeterli veri yok** yazar.
+- Altındaki **Doğru cevap oranı** çizgisi, her saatte **Tekrar** dışındaki cevapların payını
+  göstermektedir. Farkların görünmesi için çizginin ölçeği %0'dan değil, en düşük saatin biraz
+  altından başlar; soldaki iki etiket ölçeğin alt ve üst sınırıdır.
+- Bir saate dokunulduğunda saat hem sütunda hem çizgide işaretlenmektedir.
+- **En yoğun saat** en çok cevap verilen saattir. **En başarılı saat** doğru oranı en yüksek
+  saattir. Bir saatin hesaba katılması için o saatte en az 10 cevap verilmiş olması ve bu cevapların
+  bütün cevapların en az %3'ünü oluşturması gerekmektedir. Hiçbir saat bu eşiği geçmiyorsa
+  **Yeterli veri yok** yazar.
 
 <a id="intervals"></a>
 ## Tekrar aralıkları
 <!-- Uygulamada: İstatistikler › ⓘ › "Tekrar aralıkları" bölümü (StatsHelpSheet.tsx) → bu bölüm -->
 
-Tekrar ve yeniden öğrenme aşamasındaki kartlarının şu anki aralıklarını gösterir. Sütun
-etiketleri gün sayısıdır (ör. `5g`, `1–7g`).
+Bu grafik tekrar ve yeniden öğrenme aşamasındaki kartların şu anki aralıklarını göstermektedir.
+Sütun etiketleri gün sayısıdır (ör. `5g`, `1–7g`).
 
-- Dönem yalnızca grafiğin üst sınırını belirler: **Son 1 yıl** seçiliyken aralığı 365 günden uzun
-  kartlar grafikte görünmez, **Tüm zamanlar** hepsini gösterir. Grafiğin altında daha uzun
-  aralıktaki kartların sayısı yazar.
+- Dönem yalnızca grafiğin üst sınırını belirlemektedir: **Son 1 yıl** seçiliyken aralığı 365
+  günden uzun kartlar grafikte görünmez, **Tüm zamanlar** hepsini gösterir. Grafiğin altında daha
+  uzun aralıktaki kartların sayısı yazar.
 - **Ortalama aralık** ve **En uzun aralık**, dönemden bağımsız olarak bütün tekrar kartlarını
-  hesaba katar.
+  hesaba katmaktadır.
 
-Tek bir kartın aralığını ve tekrar geçmişini görmek için **Kart bilgisi** ekranını kullan; bkz.
+Tek bir kartın aralığı ve tekrar geçmişi **Kart bilgisi** ekranında görülmektedir; bkz.
 [Kartlarım ve arama](10-browser-and-search.md#card-info).
 
 <a id="card-counts"></a>
 ## Kart sayıları
 <!-- Uygulamada: İstatistikler › Bilgi › "Kart sayıları" bölümü (yeni) → bu bölüm -->
 
-Kartlarının **şu anki** durumunu gösterir; dönemden etkilenmez.
+Bu bölüm kartların **şu anki** durumunu göstermektedir.
 
 | Satır | Hangi kartlar? |
 | --- | --- |
-| **Olgun** | Aralığı 21 gün veya daha uzun tekrar kartları |
-| **Genç** | Aralığı 21 günden kısa tekrar kartları |
+| **Olgun** | Olgun tekrar kartları |
+| **Genç** | Genç tekrar kartları |
 | **Öğrenme** | İlk öğrenme adımlarındaki kartlar |
 | **Yeniden öğrenme** | Unutulup yeniden öğrenilen kartlar |
-| **Görülmemiş** | Hiç çalışmadığın yeni kartlar |
-| **Askıda** | Askıya aldığın kartlar, hangi aşamada olursa olsun |
+| **Görülmemiş** | Hiç çalışılmamış yeni kartlar |
+| **Askıda** | Askıya alınmış kartlar, hangi aşamada olursa olsun |
 | **Gömülü** | Gömülmüş kartlar, hangi aşamada olursa olsun |
 
-Askıdaki ve gömülü kartlar yalnızca kendi satırlarında sayılır. En altta **Toplam kart**,
-**Toplam not** ve **Not başına kart** yazar. Kart durumları için bkz.
-[Kart durumları](02-key-concepts.md#card-states).
+Askıdaki ve gömülü kartlar yalnızca kendi satırlarında sayılmaktadır. En altta **Toplam kart**,
+**Toplam not** ve **Not başına kart** yazar. Kart durumları
+[Kart durumları](02-key-concepts.md#card-states) bölümünde açıklanmıştır.
 
 <a id="added"></a>
 ## Eklenenler
 <!-- Uygulamada: İstatistikler › Bilgi › "Eklenenler" bölümü (yeni) → bu bölüm -->
 
-Seçilen dönemde kaç kart oluşturulduğunu gösterir. Altındaki kutular **Toplam** ve dönemin
-günlerine bölünmüş **Günlük ortalama**dır.
+Bu grafik seçilen dönemde kaç kart oluşturulduğunu göstermektedir. Altındaki kutular **Toplam**
+ve dönemin günlerine bölünmüş **Günlük ortalama**dır.
 
 - Bir kartın tarihi, oluşturulduğu gündür. İçe aktarılan kartlar özgün oluşturulma tarihini
-  korur: bugün içe aktardığın hazır bir deste, yazarının kartları eklediği günlere dağılır.
-- Grafiğin üstünde **Kartları görmek için bir sütuna dokun** yazar. Dolu bir sütuna dokunmak
-  **Kartlarım**'ı o günlerde eklenen kartlarla açar; arama kutusunda
-  `added:` ile başlayan bir arama görürsün. Kartlar ortak bir destedeyse Kartlarım o desteyle,
-  değilse İstatistikler'de seçili desteyle açılır. Geri döndüğünde deste ve dönem korunur.
-- Bir sütunu açmadan değerine bakmak için parmağını grafiğin üzerinde yana kaydır.
+  korumaktadır; bu nedenle bugün içe aktarılan hazır bir deste, yazarının kartları eklediği
+  günlere dağılır.
+- Grafiğin üstünde **Kartları görmek için bir sütuna dokunun** yazar. Dolu bir sütuna
+  dokunulduğunda **Kartlarım** o günlerde eklenen kartlarla açılır ve arama kutusunda `added:` ile
+  başlayan bir arama yer alır. Kartlar ortak bir destedeyse Kartlarım o desteyle, değilse
+  İstatistikler'de seçili desteyle açılmaktadır. Geri dönüldüğünde deste ve dönem korunur.
 
-Arama yazımı için bkz. [Kartlarım ve arama](10-browser-and-search.md).
+Arama yazımı [Kartlarım ve arama](10-browser-and-search.md) makalesinde anlatılmıştır.
 
 <a id="deck-progress"></a>
 ## Desteler
 <!-- Uygulamada: İstatistikler › en alttaki "Desteler" / "Alt desteler" başlığının altı, kısa ipucu (yeni; components/stats/DeckProgressSection.tsx:26) → bu bölüm -->
 
-Ekranın en altında, tüm koleksiyon seçiliyken üst destelerin (**Desteler**), bir deste
-seçiliyken onun alt desteleri (**Alt desteler**) listelenir. Filtrelenmiş desteler listede yer
+Ekranın en altında, tüm koleksiyon seçiliyken üst desteler (**Desteler**), bir deste seçiliyken o
+destenin alt desteleri (**Alt desteler**) listelenmektedir. Filtrelenmiş desteler listede yer
 almaz.
 
-- Destenin adının yanındaki yüzde, kartlarının en az bir kez çalışılmış olanlarının payıdır;
-  kartların ne kadar olgunlaştığını değil, ne kadarını açtığını gösterir.
+- Destenin adının yanındaki yüzde, kartlarından en az bir kez çalışılmış olanların payıdır; bu
+  oran kartların olgunlaşma düzeyini değil, ne kadarının açıldığını göstermektedir.
 - Çubuk **Olgun**, **Genç**, **Öğrenme** ve yeni kartlara bölünür; altında kart sayıları yazar.
-- Bir desteye dokunmak bütün ekranı o desteye göre gösterir ve sayfanın başına kaydırır.
+- Bir desteye dokunulduğunda bütün ekran o desteye göre gösterilir ve sayfa başa kaydırılır.
 
 <a id="chart-tips"></a>
 ## Grafikleri kullanma
 <!-- Uygulamada: İstatistikler › ⓘ › "Grafikleri kullanma" bölümü (StatsHelpSheet.tsx) → bu bölüm -->
 
-- **Tekrarlar**, **Gelecek vadeler**, **Tekrar aralıkları** ve **Saatlik dağılım:** Bir sütuna
-  dokununca grafiğin üstündeki satır o sütunun değerini gösterir; kapatmak için aynı sütuna
-  yeniden dokun.
-- **Eklenenler**'de dolu bir sütuna dokunmak değerini göstermez, o kartları açar.
-- Bu beş grafikte parmağını yana kaydırarak sütundan sütuna geçer, değerleri okursun; bu
-  sırada sayfa kaymaz ve iPhone her sütunda hafifçe titreşir. Yukarı-aşağı kaydırma sayfayı
+- **Tekrarlar**, **Gelecek vadeler**, **Tekrar aralıkları** ve **Saatlik dağılım** grafiklerinde
+  bir sütuna dokunulduğunda grafiğin üstündeki satır o sütunun değerini gösterir. Aynı sütuna
+  yeniden dokunulması seçimi kapatmaktadır.
+- **Eklenenler**'de dolu bir sütuna dokunmak değeri göstermez, o kartları açar.
+- Bu beş grafikte parmak yana kaydırılarak sütundan sütuna geçilmekte ve değerler okunmaktadır;
+  bu sırada sayfa kaymaz ve iPhone her sütunda hafifçe titreşir. Yukarı-aşağı kaydırma sayfayı
   kaydırır.
-- **Cevap düğmeleri** sayılarını her zaman gösterir; dokunmak gerekmez.
-- **VoiceOver:** Bu grafiklerde yukarı veya aşağı kaydırarak sütunlar arasında ilerlersin;
+- **Cevap düğmeleri** sayılarını her zaman göstermektedir; dokunmak gerekmez.
+- **VoiceOver:** Bu grafiklerde yukarı veya aşağı kaydırılarak sütunlar arasında ilerlenmektedir;
   **Eklenenler**'de seçili sütuna çift dokunmak kartları açar.
-- Bir grafik boşsa başka bir deste veya daha uzun bir dönem seç.
+- Boş bir grafik için başka bir deste veya daha uzun bir dönem seçilmelidir.
 
-> **Web sürümünde:** Sütunları fareyle tıklayarak seçebilirsin.
+> **Web sürümünde:** Sütunlar fareyle tıklanarak seçilebilir.
 
 ## İlgili konular
 
@@ -299,20 +304,20 @@ almaz.
 
 ## Plan, düzen ve karşılaştırma {#local-layout-and-comparison}
 
-Bugün kart süresini ve Kronometre planını ayrı gösterir. Planlanan, çalışılan ve kalan süreyle
-tamamlanan blokları görebilirsin; başka bir derste geçen süre planındaki dersi tamamlamaz.
-Çalışılan süre, Kronometre'deki **Kalan** gibi o dersin kart çalışmalarını da sayar; kronometre
-çalışırken yanıtladığın kartlar iki kez sayılmaz.
-Plan olmayan günlerde bu kutu gösterilmez. Kronometre ilerlemesi açık ekranda düzenli yenilenir.
+**Bugün** bölümü kart süresini ve Kronometre planını ayrı göstermektedir. Planlanan, çalışılan ve
+kalan süre ile tamamlanan bloklar görülebilir; başka bir derste geçen süre plandaki dersi
+tamamlamaz. Çalışılan süre, Kronometre'deki **Kalan** gibi o dersin kart çalışmalarını da
+saymaktadır; kronometre çalışırken yanıtlanan kartlar iki kez sayılmamaktadır. Plan olmayan günlerde bu kutu gösterilmez. Kronometre ilerlemesi ekran açıkken düzenli
+olarak yenilenmektedir.
 
-Düzenle ile bölümleri yukarı/aşağı taşıyabilir veya gizleyebilirsin. Kaydet düzeni bu cihazda
-saklar; İptal önceki düzeni korur. En az bir bölüm açık kalır. Geniş web penceresinde iki sütun
-seçilebilir; iPhone tek sütun kullanır.
+**Düzenle** ile bölümler yukarı veya aşağı taşınabilmekte ya da gizlenebilmektedir. Kaydet düzeni
+bu cihazda saklar; İptal önceki düzeni korur. En az bir bölüm açık kalmalıdır. Geniş web
+penceresinde iki sütun seçilebilmekte, iPhone ise tek sütun kullanmaktadır.
 
-Karşılaştırma, son 7/30/90 çalışma gününü önceki eşit dönemle veya iki desteyi aynı dönemde
-karşılaştırır. Süre kart tekrar kayıtlarından gelir. Doğruluk geçen cevap / toplam cevap olarak
-gösterilir; cevap yoksa doğruluk yoktur. Grafik sütununa dokunarak ayrıntı okuyabilirsin.
-Sayısal tablo görünümü sonraki adıma bırakılmıştır.
+**Karşılaştırma**, son 7, 30 veya 90 çalışma gününü önceki eşit dönemle ya da iki desteyi aynı
+dönemde karşılaştırmaktadır. Süre kart tekrar kayıtlarından alınır. Doğruluk, geçen cevapların
+toplam cevaplara oranı olarak gösterilir; cevap yoksa doğruluk hesaplanmaz. Bir grafik sütununa
+dokunularak ayrıntı okunabilmektedir. Sayısal tablo görünümü sonraki bir sürüme bırakılmıştır.
 
-Veri okunamazsa sıfır çalışma gösterilmez. Tekrar dene ile yeniden okuyabilirsin. Önceki
-veriler korunursa kendi deste ve dönemi açıkça belirtilir.
+Veri okunamazsa sıfır çalışma gösterilmez; **Tekrar dene** veriyi yeniden okur. Önceki veriler
+ekranda tutulduğunda bu verilerin hangi deste ve döneme ait olduğu açıkça belirtilmektedir.

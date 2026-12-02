@@ -95,7 +95,7 @@ code in cards; such cards may look plainer. See
    - With all decks selected, **Anki Collection Package (.colpkg)**: the whole collection,
      including study history.
    - For some decks, **Anki Deck Package (.apkg)**. If you want your progress to go along too,
-     turn on **Include scheduling information**; this option is **off** by default.
+     make sure **Include scheduling information** is on; it starts off when the screen is opened from a single deck.
 3. Keep **Include media** on, tap **Export**, and save or send the file from the share menu.
 4. Import the file in Anki.
 

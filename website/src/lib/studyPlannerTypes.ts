@@ -558,7 +558,7 @@ export function buildPlannerIcs(result: PlannerResult, startUtcMs: number): stri
       'first-pass-done',
       target.finishDay - 1,
       'TusAnkim: İlk Tur Bitişi — Yalnız Tekrar + Deneme Fazı',
-      `Tüm ${formatTrInt(target.remainingCards)} kart açıldı. Kalan ${target.reviewOnlyTailDays} gün yalnız FSRS-6 tekrarları ve deneme çözümü.`,
+      `Tüm ${formatTrInt(target.remainingCards)} kart açıldı. Kalan ${target.reviewOnlyTailDays} gün yalnızca FSRS-6 tekrarlarına ve deneme çözümüne ayrılmıştır.`,
     );
   }
 

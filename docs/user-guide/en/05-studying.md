@@ -212,8 +212,8 @@ and leaves study. If you keep forgetting it, this repeats every half threshold (
 and 16th lapse).
 
 Find these cards in the **Card Browser** with `tag:leech`. The card's **Card info** screen shows
-**What is a Leech?** with suggestions. Shortening the card or splitting it into one fact per card
-usually helps. For the setting, see [Deck options](06-deck-options.md#lapses).
+**What is a Leech?** with suggestions such as shortening the card or splitting it into one fact
+per card. For the setting, see [Deck options](06-deck-options.md#lapses).
 
 > **Different from Anki:** The study screen shows no notice when a card becomes a leech.
 
@@ -343,8 +343,8 @@ while a menu is open or while you type in a text box; a key held down counts onc
 
 > **In the web version:** `Ctrl+Z` (`Cmd+Z` on a Mac) also undoes, and `Ctrl+1` … `Ctrl+7` sets a flag.
 
-> **Different from Anki:** Anki's `E` (edit note), `=` (bury note), `!` (suspend note) and `O`
-> (options) keys are not bound; use the ⋮ menu instead. There is no key for redo.
+> **Different from Anki:** The `O` key, which opens deck options in Anki, and the `E` (edit note),
+> `=` (bury note) and `!` (suspend note) keys are not bound; use the ⋮ menu instead. There is no key for redo.
 
 <a id="timebox"></a>
 ## Timebox

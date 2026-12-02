@@ -165,8 +165,9 @@ Pressing the **Again** button on a card you had already learned counts as a **la
 - **Leech action:** **Tag Only** (default) or **Tag and Suspend**. A suspended card does not come up
   in study until you unsuspend it.
 
-Find these cards in the **Card Browser** by searching `tag:leech`. Shortening such a card, splitting
-it in two or rewriting it often helps more than seeing it more often. See
+Find these cards in the **Card Browser** by searching `tag:leech`. The card's **Card info** screen
+suggests shortening the question and answer, splitting the card into one fact per card or
+revisiting the topic. See
 [Card Browser and search](10-browser-and-search.md).
 
 <a id="fsrs"></a>

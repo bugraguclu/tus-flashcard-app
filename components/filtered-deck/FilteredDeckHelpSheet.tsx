@@ -31,49 +31,49 @@ export default function FilteredDeckHelpSheet({ visible, onClose, onNavigate }: 
             <SheetScrollView style={styles.scroll} contentContainerStyle={styles.content}>
                 <Text style={styles.lead}>
                     {l(
-                        'Filtrelenmiş deste, normal günlük sınırların dışında belirli kartlarla geçici bir çalışma oturumu oluşturur.',
+                        'Filtrelenmiş deste, normal günlük sınırların dışında, seçilen kartlarla geçici bir çalışma oturumu oluşturmaktadır.',
                         'A filtered deck creates a temporary study session with specific cards outside the normal daily limits.',
                     )}
                 </Text>
                 <HelpStep
                     number="1"
-                    title={l('Kartları belirle', 'Choose the cards')}
+                    title={l('Kartların seçimi', 'Choose the cards')}
                     body={l(
-                        'Arama alanı, Kartlarım ile aynı sorgu dilini kullanır. Deste, etiket ve kart durumunu birlikte yazabilirsin. Örnek: deck:"TUS Kartları" is:due -is:suspended',
+                        'Arama alanında Kartlarım ile aynı sorgu dili kullanılmaktadır; deste, etiket ve kart durumu aynı sorguda birlikte yazılabilmektedir. Örnek: deck:"TUS Kartları" is:due -is:suspended',
                         'Search uses the same query language as Browse. You can combine deck, tag, and card-state terms. Example: deck:"TUS Kartları" is:due -is:suspended',
                     )}
                     styles={styles}
                 />
                 <HelpStep
                     number="2"
-                    title={l('Limit ve sırayı ayarla', 'Set the limit and order')}
+                    title={l('Limit ve sıra', 'Set the limit and order')}
                     body={l(
-                        'Limit, desteye alınacak en yüksek kart sayısıdır. Seçim sırası hem hangi kartların limite gireceğini hem de çalışma sırasını belirler.',
+                        'Limit, desteye alınacak en yüksek kart sayısıdır. Seçim sırası hem hangi kartların limite gireceğini hem de kartların çalışma sırasını belirlemektedir.',
                         'The limit is the maximum number of cards gathered. The selected order controls both which cards fit the limit and their study order.',
                     )}
                     styles={styles}
                 />
                 <HelpStep
                     number="3"
-                    title={l('İstersen ikinci filtre ekle', 'Optionally add a second filter')}
+                    title={l('İsteğe bağlı ikinci filtre', 'Optionally add a second filter')}
                     body={l(
-                        'İki ayrı arama, limit ve sıralama grubunu tek destede birleştirir; örneğin vadesi gelmiş kartlarla az sayıda yeni kartı birlikte çalışabilirsin.',
+                        'İkinci filtre, ayrı arama, limit ve sıralamaya sahip iki kart grubunu tek destede birleştirmektedir; örneğin vadesi gelmiş kartlar az sayıda yeni kartla birlikte çalışılabilmektedir.',
                         'Combine two groups with separate searches, limits, and orders; for example, due cards plus a small number of new cards.',
                     )}
                     styles={styles}
                 />
                 <HelpStep
                     number="4"
-                    title={l('Zamanlamayı seç', 'Choose scheduling behavior')}
+                    title={l('Zamanlama', 'Choose scheduling behavior')}
                     body={l(
-                        'Yeniden zamanlama açıksa verdiğin yanıtlar kartın programını günceller. Kapalıysa deste önizleme modunda çalışır ve kartlar önceki zamanlamalarıyla ana destelerine döner.',
+                        '“Kartları yeniden zamanla” açıkken verilen yanıtlar kartın zamanlamasını güncellemektedir. Kapalıyken deste önizleme modunda çalışmakta ve kartlar önceki zamanlamalarıyla ana destelerine dönmektedir.',
                         'With rescheduling on, your answers update each card’s schedule. With it off, the deck acts as a preview and cards return home with their prior schedule.',
                     )}
                     styles={styles}
                 />
-                <Notice tone="info" title={l('Bilmen gerekenler', 'Good to know')}>
+                <Notice tone="info" title={l('Dikkat edilecek noktalar', 'Good to know')}>
                     {l(
-                        'Askıdaki, gömülü veya başka bir filtrelenmiş destede bulunan kartlar eklenemez. Kartlar silinmez; ana desteleriyle bağlantılarını korur. Aynı ayarlarla kartları yeniden toplamak için desteyi yeniden oluşturabilirsin.',
+                        'Askıya alınmış, gömülmüş veya başka bir filtrelenmiş destede bulunan kartlar desteye alınamamaktadır. Kartlar silinmemekte ve ana desteleriyle bağlantılarını korumaktadır. Deste yeniden oluşturulduğunda kartlar aynı ayarlarla yeniden toplanmaktadır.',
                         'Suspended, buried, or already-filtered cards cannot be gathered. Cards are never deleted and keep their home-deck link. Rebuild the deck to gather cards again with the same settings.',
                     )}
                 </Notice>

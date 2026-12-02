@@ -245,11 +245,11 @@ yeterli ve korunur: `deck-overview.tsx:302, 313, 320, 330` (Mevcut — koru); bo
 ### help.filtered.sheet — "Filtrelenmiş desteler" yardımı (mevcut — genişlet)
 - **Yer:** Form araç çubuğunun **?** düğmesi (`decks.tsx:1720-1729`, etiket
   "Filtrelenmiş deste yardımı"), açılan kart `decks.tsx:2009-2110`
-- **Durum:** Mevcut — genişlet. Giriş, 4 adım ve "Bilmeniz gerekenler" korunur. Eklenecekler:
+- **Durum:** Mevcut — genişlet. Giriş, 4 adım ve "Dikkat edilecek noktalar" korunur. Eklenecekler:
   - 4. adımın sonuna (TR): "Önizlemede Tekrar kartı 1 dakika, Zor 10 dakika sonra getirir; İyi ve
     Kolay oturumdan çıkarır." · (EN): "In preview, Again brings the card back after 1 minute and
     Hard after 10 minutes; Good and Easy remove it from the session."
-  - "Bilmeniz gerekenler"e (TR): "Çalıştıkça yeni kart eklenmez; bitirdiğiniz kartlar kendi
+  - "Dikkat edilecek noktalar"a (TR): "Çalıştıkça yeni kart eklenmez; bitirdiğiniz kartlar kendi
     destelerine döner." · (EN): "No new cards are added while you study; cards you finish go back
     to their own decks."
   - **Anladım**'ın soluna **Daha fazla bilgi** → `tr/11-filtered-decks.md#what-are-filtered-decks`

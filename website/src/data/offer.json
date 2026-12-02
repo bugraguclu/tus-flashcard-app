@@ -1,7 +1,7 @@
 {
   "badge": "Fiyatlar ve erişim",
   "headline": "Fiyatlar ve erişim",
-  "subheadline": "Üç plan var: kendi destelerinle ücretsiz çalış, Gold ile reklamı ve kart limitini kaldır ya da 9.575 hazır karta tek seferlik ödemeyle ömür boyu eriş.",
+  "subheadline": "TusAnkim’de üç plan bulunmaktadır. Ücretsiz plan kişisel destelerle çalışmayı, Gold reklamsız ve kart limitsiz çalışmayı sağlamaktadır. Çalışma Kartları ise tek seferlik ödemeyle 9.575 hazır karta ömür boyu erişim sunmaktadır.",
   "tiers": [
     {
       "id": "free",
@@ -11,9 +11,9 @@
       "billing": "once",
       "period": "Süre sınırı yok",
       "highlight": false,
-      "summary": "Kendi destelerini getir.",
+      "summary": "Kişisel destelerle çalışma.",
       "features": [
-        "Günde 100 kart ücretsiz ve reklamsız; limiti aşınca reklam",
+        "Günde 100 kart ücretsiz ve reklamsız; limit aşıldığında reklam gösterimi",
         "FSRS-6, Kronometre ve seçili demo sorularına sınırsız erişim",
         "Anki destelerini (.apkg / .colpkg) içe ve dışa aktarma"
       ],
@@ -27,12 +27,12 @@
       "billing": "monthly",
       "period": "aylık",
       "highlight": false,
-      "summary": "Reklamsız ve kart limiti olmadan çalış.",
+      "summary": "Reklamsız ve kart limitsiz çalışma.",
       "features": [
-        "Web ile senkronizasyon, istediğin yerde kullan (yakında)",
-        "Reklam yok, kart limiti sınırsız",
+        "Web ile senkronizasyon (yakında)",
+        "Reklam ve kart limiti yok",
         "FSRS-6, Kronometre ve demo sorular sınırsız",
-        "İnternetsiz çalışma ve cihazında otomatik yedek"
+        "İnternetsiz çalışma ve cihazda otomatik yedek"
       ],
       "ctaLabel": "Uygulamayı aç"
     },
@@ -57,25 +57,25 @@
   "faq": [
     {
       "q": "Ücretsiz planda günde 100 kart sınırı nasıl işler?",
-      "a": "Günde 100 karta kadar reklamsız çalışırsın. Limiti aşınca da çalışmaya devam edersin; bu kez araya reklam girer."
+      "a": "Ücretsiz planda günde 100 karta kadar reklamsız çalışılmaktadır. Limit aşıldığında çalışma kesilmemekte, kartların arasına reklam girmektedir."
     },
     {
-      "q": "Gold ile Çalışma Kartları arasındaki fark ne?",
-      "a": "Gold aylık 100 TL; reklamı ve günlük kart limitini kaldırır. Çalışma Kartları tek seferlik 2.000 TL; Gold’daki her şeye ek olarak 9.575 hazır karta ömür boyu erişim ve destek taleplerinde öncelik içerir."
+      "q": "Gold ile Çalışma Kartları arasındaki fark nedir?",
+      "a": "Temel fark hazır TUS kartlarıdır. Aylık 100 TL olan Gold, reklamı ve günlük kart limitini kaldırmaktadır. Tek seferlik 2.000 TL olan Çalışma Kartları ise Gold’daki her şeye ek olarak 9.575 hazır karta ömür boyu erişim ve destek taleplerinde öncelik içermektedir."
     },
     {
-      "q": "Kendi Anki destelerimi ücretsiz planda kullanabilir miyim?",
-      "a": "Evet. .apkg ve .colpkg destelerini ücretsiz planda da içe ve dışa aktarırsın; FSRS-6 ve Kronometre de bu planda açık."
+      "q": "Kişisel Anki desteleri ücretsiz planda kullanılabilir mi?",
+      "a": "Evet, .apkg ve .colpkg desteleri ücretsiz planda da içe ve dışa aktarılabilmektedir. FSRS-6 ve Kronometre de ücretsiz planda açıktır."
     },
     {
-      "q": "Web ile telefon arasında senkronizasyon var mı?",
-      "a": "Gold ile gelecek, şu an açık değil. O zamana kadar destelerini .apkg ya da .colpkg dosyasıyla taşıyabilirsin."
+      "q": "Web ile telefon arasında senkronizasyon var mıdır?",
+      "a": "Şu anda yoktur; senkronizasyon Gold planına eklenecektir. Senkronizasyon açılana kadar desteler .apkg ya da .colpkg dosyasıyla taşınabilmektedir."
     }
   ],
   "clubProgram": {
     "kicker": "Öğrenci toplulukları",
     "title": "Tıp kulüpleri ve dönem temsilcileriyle iş birliği",
-    "text": "Fakülte topluluğun, çalışma grubun veya eğitim paylaşan bir hesabın varsa bize yaz. Ücretsiz erişim gibi koşulları birlikte konuşuruz.",
+    "text": "Fakülte toplulukları, çalışma grupları ve eğitim içeriği paylaşan hesaplar iş birliği için başvurabilmektedir. Ücretsiz erişim gibi koşullar başvuru sahibiyle birlikte belirlenmektedir.",
     "cta": "Başvur"
   }
 }

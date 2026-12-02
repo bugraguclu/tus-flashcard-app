@@ -23,7 +23,7 @@ const nextExam = exams.find((exam) => exam.days >= 0);
         {exams.map((exam) => (
           <a href="/calisma-plani/" data-exam-date={exam.examDate} hidden={exam !== nextExam}>
             <span>{exam.shortName}’a <strong><span data-exam-days>{Math.max(exam.days, 0)}</span> gün</strong> kaldı</span>
-            <span class="top-bar-cta">Planını çıkar</span>
+            <span class="top-bar-cta">Çalışma planı</span>
           </a>
         ))}
         <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" data-exam-fallback hidden={Boolean(nextExam)}>

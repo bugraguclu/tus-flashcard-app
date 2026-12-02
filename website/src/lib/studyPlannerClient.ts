@@ -326,7 +326,7 @@ function mountPlanner(root: HTMLElement): void {
     if (cmpTargetNote) {
       cmpTargetNote.textContent =
         res.target.finishDay !== null
-          ? `İlk tur ${res.target.finishDay}. günde biter; son gün ${formatDurationTr(res.target.endDayMinutes)} çalışırsın.`
+          ? `İlk tur ${res.target.finishDay}. günde biter; son günün çalışma süresi ${formatDurationTr(res.target.endDayMinutes)} olarak hesaplanmıştır.`
           : `${res.input.days} günde ${formatTrInt(res.target.introduced)} kart açılır.`;
     }
     if (cmpMegaPct) cmpMegaPct.textContent = formatTrPct(res.mega.memorizedPct);

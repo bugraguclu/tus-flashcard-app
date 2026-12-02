@@ -19,12 +19,12 @@ const courses = catalog.courses
     <div class="feature-copy">
       <h2 id="kartlar-heading" class="display text-section tracking-tightest text-ink">Hazır TUS kartları</h2>
       <p>
-        {num(t.cards)} kart, {t.courses} ders ve {t.topicSubdecks} konu alt destesi. Temel Bilimlerde {num(t.temelCards)},
-        Klinik Bilimlerde {num(t.klinikCards)} kart var; {num(t.karmaCards)} kart da Deneme ve Soru destesinde.
+        Hazır koleksiyon {num(t.cards)} kart, {t.courses} ders ve {t.topicSubdecks} konu alt destesinden oluşmaktadır. Temel Bilimlerde {num(t.temelCards)},
+        Klinik Bilimlerde {num(t.klinikCards)} kart bulunmaktadır; {num(t.karmaCards)} kart ise Deneme ve Soru destesindedir.
       </p>
       <p>
-        Bir konuyu okuduğun gün o konunun alt destesini açarsın. Kart önce soruyu gösterir. Cevabı aklından söyler,
-        sonra açar ve ne kadar kolay hatırladığını işaretlersin.
+        Bir konu okunduğu gün o konunun alt destesi açılabilmektedir. Kart önce soruyu göstermektedir; cevap önce akıldan söylenir,
+        sonra açılır ve hatırlamanın ne kadar kolay olduğu işaretlenir.
       </p>
       <h3 class="feature-subheading">Ders ders kart sayısı</h3>
       <ul role="list" class="feature-courses">
@@ -33,8 +33,8 @@ const courses = catalog.courses
         ))}
       </ul>
       <p class="feature-note">
-        Son 6 TUS’taki {num(o.soru)} sorudan {num(o.destek)} tanesinde ({pct(o.destekOran)}) kartlar doğrudan ya da dolaylı çözüm desteği veriyor.
-        Bu eşleştirme yapay zekâ destekli bir ön değerlendirmedir; hekim editör onayı tamamlanmadı.
+        Son 6 TUS’taki {num(o.soru)} sorudan {num(o.destek)} tanesinde ({pct(o.destekOran)}) kartlar doğrudan ya da dolaylı çözüm desteği vermektedir.
+        Bu eşleştirme yapay zekâ destekli bir ön değerlendirmedir; hekim editör onayı tamamlanmamıştır.
       </p>
       <a href="/tus-cikmis-sorular-ve-analiz/" class="feature-link">Ders ders çıkmış soru analizi</a>
     </div>
@@ -47,14 +47,14 @@ const courses = catalog.courses
 <section id="fsrs" class="feature-section feature-section-alt scroll-mt-24" aria-labelledby="fsrs-heading">
   <div class="feature-row max-w-content mx-auto px-5 sm:px-6 lg:px-6">
     <div class="feature-copy">
-      <h2 id="fsrs-heading" class="display text-section tracking-tightest text-ink">Hangi kartı ne zaman tekrar edeceğin</h2>
+      <h2 id="fsrs-heading" class="display text-section tracking-tightest text-ink">Tekrar zamanlaması</h2>
       <p>
-        Kartı cevapladıktan sonra Tekrar, Zor, İyi ya da Kolay’a basarsın. <span lang="en">FSRS-6</span> bu cevaba ve kartın
-        geçmişine bakıp kartın bir sonraki gününü seçer. Her gün yalnız vadesi gelen kartları görürsün.
+        Kart cevaplandıktan sonra Tekrar, Zor, İyi ya da Kolay seçilir. <span lang="en">FSRS-6</span>, bu cevaba ve kartın
+        geçmişine göre kartın bir sonraki tekrar gününü hesaplamaktadır. Her gün yalnızca vadesi gelen kartlar gösterilir.
       </p>
       <p>
-        Hedef hatırlama varsayılan olarak %90’dır. Yoğun bir dönemde düşürürsen günlük tekrar azalır. Bu ayar deste
-        seçeneklerindedir.
+        Hedef hatırlama varsayılan olarak %90’dır ve deste seçeneklerinden değiştirilebilmektedir. Hedef düşürüldüğünde günlük
+        tekrar sayısı azalır.
       </p>
       <a href="/yardim/fsrs/" class="feature-link">FSRS-6 rehberi</a>
     </div>
@@ -69,11 +69,11 @@ const courses = catalog.courses
     <div class="feature-copy">
       <h2 id="kronometre-heading" class="display text-section tracking-tightest text-ink">Kronometre ve Çalışma Takvimi</h2>
       <p>
-        Konu okurken, soru çözerken ya da deneme yaparken Kronometre’yi başlat. Oturum, kart tekrarlarınla birlikte
-        Çalışma Takvimi’ne düşer. Gün sonunda neye ne kadar zaman verdiğini görürsün.
+        Kronometre, konu okuma, soru çözme ve deneme sürelerini kaydetmek için tasarlanmıştır. Oturumlar kart tekrarlarıyla birlikte
+        Çalışma Takvimi’nde gösterilir; böylece hangi işe ne kadar zaman ayrıldığı gün sonunda görülebilmektedir.
       </p>
       <p>
-        Çalışma Planlama ile haftanı ders bloklarına bölersin. Uzun bir oturumda blok ve mola hatırlatıcısı da kurabilirsin.
+        Çalışma Planlama, haftayı ders bloklarına bölmektedir. Uzun oturumlar için blok ve mola hatırlatıcısı da kurulabilmektedir.
       </p>
       <a href="/yardim/kronometre/" class="feature-link">Kronometre rehberi</a>
     </div>
@@ -87,13 +87,13 @@ const courses = catalog.courses
 <section id="anki" class="feature-section feature-section-alt scroll-mt-24" aria-labelledby="anki-heading">
   <div class="feature-row max-w-content mx-auto px-5 sm:px-6 lg:px-6">
     <div class="feature-copy">
-      <h2 id="anki-heading" class="display text-section tracking-tightest text-ink">Kendi Anki destelerin</h2>
+      <h2 id="anki-heading" class="display text-section tracking-tightest text-ink">Anki destelerinin aktarımı</h2>
       <p>
-        Anki’de hazırladığın <span class="whitespace-nowrap">.apkg</span> ve <span class="whitespace-nowrap">.colpkg</span> dosyalarını
-        içe aktarırsın. Görseller ve tekrar geçmişi de gelir; kartların kaldığı yerden devam eder.
+        Anki’de hazırlanan <span class="whitespace-nowrap">.apkg</span> ve <span class="whitespace-nowrap">.colpkg</span> dosyaları
+        içe aktarılabilmektedir. Görseller ve tekrar geçmişi de aktarılır ve kartlar kaldığı yerden devam eder.
       </p>
       <p>
-        İstediğinde destelerini aynı biçimde dışa aktarır, Anki’ye geri dönersin. Hazır TUS paketi dışa aktarılmaz.
+        Kişisel desteler aynı biçimde dışa aktarılarak Anki’de kullanılabilmektedir; hazır TUS paketi dışa aktarılmaz.
       </p>
       <a href="/yardim/anki-ile-kullanma/" class="feature-link">Anki’den aktarma rehberi</a>
     </div>
@@ -105,17 +105,17 @@ const courses = catalog.courses
 
 <section id="araclar" class="feature-section scroll-mt-24" aria-labelledby="araclar-heading">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-    <h2 id="araclar-heading" class="display text-section tracking-tightest text-ink">Uygulamayı açmadan</h2>
+    <h2 id="araclar-heading" class="display text-section tracking-tightest text-ink">Uygulama gerektirmeyen araçlar</h2>
     <p class="mt-3 max-w-2xl text-inkMuted leading-relaxed">Bu iki araç sitede çalışır; kayıt ya da indirme istemez.</p>
     <ul role="list" class="feature-tools">
       <li>
         <h3 class="display text-lg text-ink">Çalışma planı</h3>
-        <p>Sınav tarihini ve günlük süreni seç. Günde kaç yeni kartla ilk turu hangi gün bitireceğini gör.</p>
+        <p>Sınav tarihine ve günlük süreye göre günlük yeni kart sayısını ve ilk turun biteceği günü hesaplamaktadır.</p>
         <a href="/calisma-plani/" class="feature-link">Planını çıkar</a>
       </li>
       <li>
         <h3 class="display text-lg text-ink">Puan hesaplayıcı</h3>
-        <p>Netlerinden Temel ve Klinik puanını hesapla. %5 kesintiyi ve hedef puanın için gereken neti de gör.</p>
+        <p>Netlerden Temel ve Klinik puanı hesaplamaktadır; %5 kesintiyi ve hedef puan için gereken neti de göstermektedir.</p>
         <a href="/puan-hesapla/" class="feature-link">Puanını hesapla</a>
       </li>
     </ul>

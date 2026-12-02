@@ -100,7 +100,7 @@ added to your collection; none of your own cards are deleted. The options:
 
 A collection package replaces your whole [collection](02-key-concepts.md#collection): decks,
 notes, cards, note types, presets and review history become what is in the package. As in Anki, the
-collection also brings its own **Next day starts at**, learn ahead limit, timebox, FSRS switch and
+collection also brings its own **Start of next day**, learn ahead limit, timebox, FSRS switch and
 daily-limit rules. The media files on this device, your other app settings, your Stopwatch records
 and your backups stay as they are.
 
@@ -271,8 +271,8 @@ For text files:
   name** and **Include unique identifier** (off). With the unique identifier included, importing
   the file again later updates the same notes instead of creating copies.
 
-Exports are written the way Anki writes them, so a file can go between TusAnkim and Anki as many
-times as you like without anything in it changing.
+Exports are written in Anki's package format. Automated tests check that a package comes back
+unchanged after 100 passes between TusAnkim and Anki.
 
 <a id="move-to-new-device"></a>
 ## Moving your collection to a new device

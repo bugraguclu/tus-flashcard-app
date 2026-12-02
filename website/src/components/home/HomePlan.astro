@@ -18,11 +18,11 @@ const undatedDue = undated.filter((_, index) => shown[exams.length + index]);
 
 // Free tools as a grid of solid and light tiles, alternating so no two neighbours match.
 const tools = [
-  { id: 'calisma-plani', title: 'Çalışma planını çıkar', note: 'Sınava kalan güne göre', icon: 'calendar', tone: 'teal' },
-  { id: 'calisma-rehberi', title: 'TUS çalışma rehberi', note: 'Nereden başlayacağını gör', icon: 'book', tone: 'light' },
-  { id: 'puan', title: 'TUS puanını hesapla', note: 'Netlerinden K ve T puanı', icon: 'calculator', tone: 'light' },
-  { id: 'taban-puanlari', title: 'Taban puanları ve kontenjan', note: 'Branş branş bak', icon: 'chart', tone: 'warm' },
-  { id: 'cikmis-sorular', title: 'Çıkmış sorular ve analiz', note: 'Hangi dersten kaç soru çıktı', icon: 'list', tone: 'blue' },
+  { id: 'calisma-plani', title: 'Çalışma planı', note: 'Sınava kalan güne göre', icon: 'calendar', tone: 'teal' },
+  { id: 'calisma-rehberi', title: 'TUS çalışma rehberi', note: 'Hazırlığa nereden başlanacağı', icon: 'book', tone: 'light' },
+  { id: 'puan', title: 'TUS puan hesaplama', note: 'Netlerden K ve T puanı', icon: 'calculator', tone: 'light' },
+  { id: 'taban-puanlari', title: 'Taban puanları ve kontenjan', note: 'Branşlara göre', icon: 'chart', tone: 'warm' },
+  { id: 'cikmis-sorular', title: 'Çıkmış sorular ve analiz', note: 'Derslere göre soru sayıları', icon: 'list', tone: 'blue' },
   { id: 'spot-bilgiler', title: 'TUS spot bilgiler', note: 'Sık sorulan kısa bilgiler', icon: 'bolt', tone: 'light' },
 ]
   .map((tool) => ({ ...tool, entry: page(tool.id) }))
@@ -56,8 +56,8 @@ const tools = [
   </div>
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-14 sm:py-20">
     <h2 id="plan-heading" class="display text-section tracking-tightest text-ink">
-      <span class="plan-lead">Ücretsiz araçlarla</span>
-      Çalışmanı şimdi planla
+      <span class="plan-lead">Ücretsiz araçlar</span>
+      TUS hazırlık araçları
     </h2>
     <ul role="list" class="plan-tiles">
       {tools.map((tool) => (

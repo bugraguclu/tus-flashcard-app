@@ -17,32 +17,32 @@ const pageSchema = {
   ...dateModified(pageSources('destek')),
 };
 ---
-<Layout title="Destek ve İletişim | TusAnkim" description="TusAnkim için teknik destek al veya kart düzeltmesi öner. Önce sık sorulan sorulara bak; başka konularda destek@tusankim.com adresine yaz." schema={[crumbs, pageSchema]}>
+<Layout title="Destek ve İletişim | TusAnkim" description="TusAnkim teknik destek ve kart düzeltme talepleri destek@tusankim.com adresine iletilmektedir. Sık sorulan soruların yanıtları SSS sayfasında yer almaktadır." schema={[crumbs, pageSchema]}>
   <section class="site-container support-page">
-    <h1>Bize Ulaşın</h1>
-    <p class="support-lead">Önce <a href="/sss/" class="text-link">sık sorulan sorulara bak</a>. Başka bir konuda aşağıdaki adresten bize yaz.</p>
+    <h1>İletişim</h1>
+    <p class="support-lead">Sık sorulan soruların yanıtları <a href="/sss/" class="text-link">SSS sayfasında</a> yer almaktadır. Diğer sorular ve talepler destek e-posta adresine iletilebilmektedir.</p>
     <div class="support-contact" aria-label="İletişim bilgileri">
       <div>
         <h2>E-posta</h2>
         <a class="text-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        <p>Teknik sorunsa cihazını ve uygulama sürümünü; kart düzeltmesiyse dersi, kart kimliğini ve düzeltilecek bilgiyi yaz.</p>
+        <p>Teknik sorunlarda cihaz ve uygulama sürümü, kart düzeltmelerinde ise ders, kart kimliği ve düzeltilecek bilgi belirtilmelidir.</p>
       </div>
       <div>
         <h2>Çalışma saatleri</h2>
-        <p>Pazartesi–Cuma 09:00–18:00</p>
+        <p>Pazartesi–Cuma 09.00–18.00</p>
       </div>
       {SOCIAL.length > 0 && <div>
-        <h2>Bizi takip et</h2>
+        <h2>Sosyal medya</h2>
         <nav aria-label="Sosyal medya hesapları">
           {SOCIAL.map((account) => <a class="text-link" href={account.url} target="_blank" rel="noopener noreferrer">{account.name} · {account.handle}</a>)}
         </nav>
       </div>}
     </div>
     <div class="support-help">
-      <h2>Fakültende birlikte tanıtalım</h2>
-      <p>Fakülte topluluğunda, dönem temsilciliğinde ya da sosyal medya hesabında TusAnkim’i anlatmak istersen bize yaz. Birlikte bir tanıtım oturumu ve kullanım içeriği planlarız.</p>
-      <p>Topluluğunu, aklındaki etkinliği ve kaç kişi için erişim istediğini yaz. Ücretsiz erişimin kapsamını ve süresini birlikte konuşuruz.</p>
-      <a class="text-link" href={`mailto:${SITE.email}?subject=${encodeURIComponent('TusAnkim iş birliği talebi')}`}>İş birliği için yaz</a>
+      <h2>Fakültelerde tanıtım iş birliği</h2>
+      <p>TusAnkim, uygulamayı fakülte topluluğunda, dönem temsilciliğinde ya da sosyal medya hesabında tanıtmak isteyenlerle birlikte tanıtım oturumu ve kullanım içeriği planlamaktadır.</p>
+      <p>Başvuruda topluluğun adı, planlanan etkinlik ve erişim istenen kişi sayısı belirtilmelidir. Ücretsiz erişimin kapsamı ve süresi başvuru sahibiyle birlikte belirlenmektedir.</p>
+      <a class="text-link" href={`mailto:${SITE.email}?subject=${encodeURIComponent('TusAnkim iş birliği talebi')}`}>İş birliği talebi gönder</a>
     </div>
   </section>
 </Layout>

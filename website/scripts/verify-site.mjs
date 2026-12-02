@@ -235,6 +235,16 @@ const indexHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 // Home keeps the working demo and separates pre-exam/current reference evidence.
 // The performance section shows topic coverage (Konu Kapsamı) only, never as solution support.
 check(indexHtml.includes('1.195') && indexHtml.includes('1.108') && indexHtml.includes('%92,7'), 'index.html: missing topic-coverage totals');
+// Sentences the owner fixed word for word (docs/YAZIM_DILI.md, "Sahibin sabitlediği cümleler").
+// They break the house style on purpose; do not reword them.
+for (const [pattern, name] of [
+  [/>Çıkmış sorulardaki performansımız</, 'evidence heading'],
+  [/TUS çıkmış sorularında çıkan konuların ortalama %\d+,\d’sini başarıyla karşılıyoruz\./, 'evidence sentence'],
+  [/Son 6 TUS \(2024\/1–2026\/2\): [\d.]+ sorunun [\d.]+ tanesinin konusu kartlarda geçiyor\./, 'evidence totals sentence'],
+  [/TusAnkim, hesap açılmadan kullanılabilmektedir; bütün cihazlarda senkronizasyon için hesap oluşturulması tavsiye edilir\./, 'account sentence'],
+]) {
+  check(pattern.test(indexHtml), `index.html: owner-fixed ${name} changed`);
+}
 check(indexHtml.includes('Yapay zekâ desteğiyle son 6 TUS sınavı baz alınarak hesaplanmıştır.'), 'index.html: topic coverage must say how it was calculated');
 check(indexHtml.includes('data-live-demo') && indexHtml.includes('data-demo-scope') && !indexHtml.includes('data-demo-payload'), 'index.html: missing the interactive deck/card demo, or its card JSON was embedded in the page');
 check(indexHtml.includes('href="/calisma-plani/"') && indexHtml.includes('href="/tus-calisma-rehberi/"') && indexHtml.includes('href="/puan-hesapla/"'), 'index.html: missing links to the study planner, TUS study guide and score calculator');
@@ -252,7 +262,7 @@ const guideStrugglesSection = guideVisible.match(/<section[^>]*id="zorluklar"[\s
 const struggleArticleCount = (guideStrugglesSection.match(/<details\b/g) ?? []).length;
 check(
   struggleArticleCount === 7 &&
-    guideStrugglesSection.includes('Sınav yaklaşırken yeni kaynak açmak ve oturmuş bilgiyi kaybetmek') &&
+    guideStrugglesSection.includes('Son ayda açılan yeni kaynak ve yeni kartlar') &&
     guideHtml.includes('data-faq-toggle-all'),
   `tus-calisma-rehberi: missing 7 struggles (got ${struggleArticleCount}) or FAQ expand/collapse control`,
 );

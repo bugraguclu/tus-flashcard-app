@@ -92,7 +92,7 @@ export const PLANNER_PRESETS: PlannerPreset[] = [
     id: 'stajyer',
     title: 'Stajyer · 4.–5. sınıf',
     horizonLabel: '365 gün',
-    tip: 'Stajınla birlikte ilerle. Haftada 1 gün mola ver, günlük kart sayını düşük tut, son ay yalnız tekrar yap.',
+    tip: 'Kartlar stajla birlikte ilerletilmeli, haftada 1 gün mola verilmeli, günlük kart sayısı düşük tutulmalı ve son ay yalnızca tekrara ayrılmalıdır.',
     patch: {
       mode: 'exam',
       days: 365,
@@ -109,7 +109,7 @@ export const PLANNER_PRESETS: PlannerPreset[] = [
     title: 'İntörn',
     horizonLabel: '270 gün',
     examId: '2027-2',
-    tip: 'Nöbet günlerinde yeni kart açma, yalnız vadesi gelen tekrarları bitir; son 3 hafta denemeye kalsın.',
+    tip: 'Nöbet günlerinde yeni kart açılmamalı ve yalnızca vadesi gelen tekrarlar bitirilmeli, son 3 hafta ise denemeye ayrılmalıdır.',
     patch: {
       mode: 'exam',
       days: 270,
@@ -125,7 +125,7 @@ export const PLANNER_PRESETS: PlannerPreset[] = [
     id: 'mezun',
     title: 'Mezun · pratisyen',
     horizonLabel: '180 gün',
-    tip: 'Konu çalışmanın yanına günde 60 yeni kart ekle; ilk tur 160. günde biter, son 20 gün yalnız tekrar kalır.',
+    tip: 'Konu çalışmasının yanına günde 60 yeni kart eklendiğinde ilk tur 160. günde tamamlanır; son 20 gün yalnızca tekrara ayrılmaktadır.',
     patch: {
       mode: 'exam',
       days: 180,
@@ -142,7 +142,7 @@ export const PLANNER_PRESETS: PlannerPreset[] = [
     title: 'Son 4 ay',
     horizonLabel: '120 gün',
     examId: '2027-1',
-    tip: 'Süre dar. İlk turu son 2 haftadan önce bitir, deneme haftalarında zorlandığın konuları filtrele.',
+    tip: 'Süre dar olduğu için ilk turun son 2 haftadan önce bitirilmesi ve deneme haftalarında zorlanılan konuların filtrelenmesi gerekmektedir.',
     patch: {
       mode: 'exam',
       days: 120,
@@ -587,10 +587,10 @@ function classifyVerdict(
     return {
       tone: 'danger',
       badge: 'İlk tur sınava yetişmiyor',
-      title: `Bu tempoyla sınava kadar ${formatTrInt(target.introduced)} / ${formatTrInt(target.remainingCards)} kart (%${seenPct}) açılır.`,
+      title: `Bu tempoyla sınava kadar ${formatTrInt(target.introduced)} / ${formatTrInt(target.remainingCards)} kart (%${seenPct}) açılmaktadır.`,
       detail: canFixPace
-        ? `Tüm kartları ${finishDeadlinePhrase} bitirmek için ${cadenceText} en az ${recommendedPace} yeni kart gerekir.`
-        : `Seçili sürede tüm kartlar için günde ${recommendedPace} yeni kart gerekir. Süreyi uzat ya da daha az ders seç.`,
+        ? `Tüm kartların ${finishDeadlinePhrase} bitirilmesi için ${cadenceText} en az ${recommendedPace} yeni kart gerekmektedir.`
+        : `Seçili sürede tüm kartlar için günde ${recommendedPace} yeni kart gerekmektedir; bu nedenle süre uzatılmalı ya da daha az ders seçilmelidir.`,
       fixAction: fallbackFix,
     };
   }
@@ -598,9 +598,9 @@ function classifyVerdict(
   if (input.mode === 'time' && !timeBudgetFits) {
     return {
       tone: 'warn',
-      badge: 'Ayırdığın süre yetmiyor',
-      title: `En düşük ${activePace} yeni kart/gün hızında bile ortalama ${formatDurationTr(target.avgMinutes)} gerekir.`,
-      detail: 'Hedef hatırlamayı %85’e çekersen ya da daha az ders seçersen günlük süren kısalır.',
+      badge: 'Ayrılan süre yetmiyor',
+      title: `En düşük ${activePace} yeni kart/gün hızında bile günde ortalama ${formatDurationTr(target.avgMinutes)} gerekmektedir.`,
+      detail: 'Hedef hatırlama %85’e indirildiğinde ya da daha az ders seçildiğinde günlük süre kısalmaktadır.',
       fixAction:
         input.retention !== 85 ? { label: 'Hedef hatırlamayı %85 yap', patch: { retention: 85 } } : undefined,
     };
@@ -610,11 +610,11 @@ function classifyVerdict(
     return {
       tone: 'warn',
       badge: 'Yoğun tempo',
-      title: `İlk tur ${target.finishDay}. günde biter; en yoğun günde ~${formatDurationTr(target.peakMinutes)} çalışman gerekir.`,
+      title: `İlk tur ${target.finishDay}. günde tamamlanır; en yoğun gün ~${formatDurationTr(target.peakMinutes)} çalışma gerektirmektedir.`,
       detail:
         input.retention > 85
-          ? `Günde ortalama ${formatDurationTr(target.avgMinutes)} çalışırsın. Zamanın darsa hedef hatırlamayı %85’e indir; tekrarların yaklaşık %20 azalır.`
-          : `Bu hızda en yoğun gün ${formatTrInt(target.peakCards)} karta çıkar. Deneme haftalarında yeni kart açmayı durdur, yalnız tekrarları bitir.`,
+          ? `Günlük ortalama çalışma süresi ${formatDurationTr(target.avgMinutes)} olarak hesaplanmaktadır. Zaman dar olduğunda hedef hatırlamanın %85’e indirilmesi tekrar sayısını azaltmaktadır.`
+          : `Bu hızda en yoğun gün ${formatTrInt(target.peakCards)} karta çıkmaktadır. Deneme haftalarında yeni kart açılmamalı ve yalnızca tekrarlar bitirilmelidir.`,
       fixAction:
         input.retention > 85 ? { label: 'Tekrarı azalt (%85 hatırlama)', patch: { retention: 85 } } : undefined,
     };
@@ -625,9 +625,9 @@ function classifyVerdict(
     badge: 'Plan sınava yetişiyor',
     title:
       target.reviewOnlyTailDays > 0
-        ? `İlk tur ${target.finishDay}. günde biter; son ${target.reviewOnlyTailDays} gün yalnız tekrar ve denemeye kalır.`
-        : `Tüm kartlar ${target.finishDay}. günde tamamlanır.`,
-    detail: `Günde ortalama ${formatTrInt(target.avgCards)} kart (~${formatDurationTr(target.avgMinutes)}). Son günlerde günlük tekrar sayın ${formatTrInt(target.endDayCards)} karta (${formatDurationTr(target.endDayMinutes)}) kadar iner.`,
+        ? `İlk tur ${target.finishDay}. günde tamamlanır; son ${target.reviewOnlyTailDays} gün yalnızca tekrar ve denemeye ayrılmaktadır.`
+        : `Tüm kartlar ${target.finishDay}. günde tamamlanmaktadır.`,
+    detail: `Günde ortalama ${formatTrInt(target.avgCards)} kart (~${formatDurationTr(target.avgMinutes)}) çalışılmaktadır. Son günlerde günlük tekrar sayısı ${formatTrInt(target.endDayCards)} karta (${formatDurationTr(target.endDayMinutes)}) kadar inmektedir.`,
   };
 }
 

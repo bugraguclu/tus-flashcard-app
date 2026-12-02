@@ -84,13 +84,13 @@ try {
         assert.equal(await page.locator('[data-faq-item]:visible').count(), faqs.items.length);
         const suggestion = page.locator('[data-search-results] [role="option"]');
         assert.equal(await suggestion.count(), 1);
-        assert.equal(normalize(await suggestion.locator('strong').innerText()), faqs.items[7].q);
+        assert.equal(normalize(await suggestion.locator('strong').innerText()), faqs.items[6].q);
         await page.locator('#faq-q').press('ArrowDown');
         await page.locator('#faq-q').press('Enter');
         const chosen = page.locator('[data-faq-item][open] summary:focus');
-        assert.equal(await chosen.innerText(), faqs.items[7].q);
+        assert.equal(await chosen.innerText(), faqs.items[6].q);
         await chosen.press('Enter');
-        assert.equal(await page.locator('[data-faq-item] summary:focus').innerText(), faqs.items[7].q);
+        assert.equal(await page.locator('[data-faq-item] summary:focus').innerText(), faqs.items[6].q);
         assert.equal(await page.locator('[data-faq-item] summary:focus').evaluate((node) => node.parentElement.open), false);
         await page.locator('#faq-clear').click();
         assert.equal(await page.locator('[data-faq-item]:visible').count(), faqs.items.length);
@@ -149,9 +149,9 @@ try {
         assert(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth <= 1));
 
         await page.goto(origin + '/destek/');
-        assert.equal(await page.locator('h1').innerText(), 'Bize Ulaşın');
+        assert.equal(await page.locator('h1').innerText(), 'İletişim');
         assert.equal(await page.locator('.support-contact').count(), 1);
-        assert((await page.locator('.support-contact').innerText()).includes('Pazartesi–Cuma 09:00–18:00'));
+        assert((await page.locator('.support-contact').innerText()).includes('Pazartesi–Cuma 09.00–18.00'));
         assert.equal(await page.locator('.support-contact a[href="mailto:destek@tusankim.com"]').count(), 1);
         assert.deepEqual(await page.locator('.support-contact nav a').evaluateAll((nodes) => nodes.map((node) => node.href)), SOCIAL.map((account) => account.url));
         assert(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth <= 1));

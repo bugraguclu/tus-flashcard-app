@@ -32,7 +32,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
 ---
 <Layout
   title="TUS spot bilgiler: kartla aktif tekrar | TusAnkim"
-  description="TUS spot bilgileri okumak yerine kartla kendini sına: 11 örnek spot kartını hemen dene, 12 ders ve 106 alt destede 9.575 TUS kartının dağılımını gör."
+  description="TUS spot bilgilerinin kartlarla çalışılması: 11 branştan denenebilir örnek spot kartı ve 12 ders, 106 alt destedeki 9.575 TUS kartının dağılımı."
   modifiedTime={modDate}
   schema={[crumbs, colSchema]}
 >
@@ -56,10 +56,10 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
         TUS spot bilgiler nasıl kalıcı çalışılır?
       </h1>
       <p class="text-inkMuted mt-3 max-w-3xl leading-relaxed">
-        Spot bilgiyi listeden okumak yerine kartla kendine sor; cevabı önce aklından getirmek zorunda kalırsın. Aşağıda 11 örnek spot kartı var, hemen deneyebilirsin.
+        Bu sayfa, TUS spot bilgilerinin kartla çalışılmasını anlatmaktadır; 11 örnek spot kartı sayfada denenebilir.
         Kartlar <strong>{fmtInt(catalog.totals.cards)} kart</strong>, <strong>{fmtInt(catalog.totals.notes)} not</strong>,
         <strong>{catalog.totals.courses} ders</strong> ve <strong>{catalog.totals.topicSubdecks} konu alt destesi</strong> içeren arşivin
-        2026/2 sınavı öncesindeki sürümünden (<code>a78ae1f</code>) seçildi.
+        2026/2 sınavı öncesindeki sürümünden (<code>a78ae1f</code>) seçilmiştir.
       </p>
     </div>
   </section>
@@ -69,31 +69,31 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
     <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
       <div class="max-w-2xl">
         <h2 id="why-active-heading" class="display text-section tracking-tightest text-ink">
-          Spot listesi okumak neden yetmez?
+          Okuma ile hatırlama arasındaki fark
         </h2>
         <p class="text-sm text-inkMuted mt-2 leading-relaxed">
-          PDF spot listesini ya da kanal paylaşımlarını baştan sona okuyunca bilgi tanıdık gelir. Sınav ise ipucu vermeden hatırlamanı ister; okumak bunu ölçmez.
+          PDF spot listelerinin ya da kanal paylaşımlarının baştan sona okunması bilgiyi tanıdık hâle getirmektedir. Okuma sırasında ise bilginin cevap görülmeden hatırlanıp hatırlanamadığı sınanmamaktadır.
         </p>
       </div>
 
       <div class="mt-6 grid md:grid-cols-3 gap-x-10 gap-y-8">
         <div class="border-t border-line pt-5 space-y-2">
-          <h3 class="display text-base text-ink">Cevabı gizle, önce kendin hatırla</h3>
+          <h3 class="display text-base text-ink">Aktif hatırlama</h3>
           <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-            Boşluk doldurma kartı kritik ayrımı gizler; örneğin ilk tetkiki, özgül antikoru ya da anatomik seviyeyi. Önce sen yanıtlarsın, sonra kontrol edersin.
+            Aktif hatırlama, bilginin cevap görülmeden akıldan getirilmesidir. Boşluk doldurma kartı ilk tetkik, özgül antikor ya da anatomik seviye gibi kritik bir ayrımı gizlemektedir; kart önce yanıtlanır, ardından cevap kontrol edilir.
           </p>
         </div>
         <div class="border-t border-line pt-5 space-y-2">
-          <h3 class="display text-base text-ink">Unutmak üzereyken karşına çıkar</h3>
+          <h3 class="display text-base text-ink">Aralıklı tekrar</h3>
           <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-            İyi bildiğin spotları haftalarca erteler, karıştırdıklarını daha sık sorar. Günde 60 yeni kartla 9.575 kart 160 günde biter.
+            FSRS-6, bir kartın bir sonraki tekrar gününü hesaplayan zamanlama yöntemidir. İyi bilinen kartların aralığı haftalara uzar, karıştırılan kartlar ise daha sık gösterilmektedir. Günde 60 yeni kartla 9.575 kartın ilk turu 160 gün sürmektedir.
           </p>
         </div>
         <div class="border-t border-line pt-5 space-y-2">
-          <h3 class="display text-base text-ink">Kurmadan önce ya da uygulamada dene</h3>
+          <h3 class="display text-base text-ink">Demo kartları ve planlar</h3>
           <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-            Seçili demo soruları üç planda da açık: Ücretsiz (0 TL, günde 100 kart reklamsız), Gold (aylık <strong>100 TL</strong>)
-            ve 9.575 kartlık Çalışma Kartları (tek seferlik <strong>2.000 TL</strong>). Ayrıntılar <a href="/fiyatlar/" class="text-link">Fiyatlar</a> sayfasında.
+            Seçili demo soruları üç planda da açıktır: Ücretsiz (0 TL, günde 100 kart reklamsız), Gold (aylık <strong>100 TL</strong>)
+            ve 9.575 kartlık Çalışma Kartları (tek seferlik <strong>2.000 TL</strong>). Ayrıntılar <a href="/fiyatlar/" class="text-link">Fiyatlar</a> sayfasında yer almaktadır.
           </p>
         </div>
       </div>
@@ -109,8 +109,8 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
             11 branştan örnek spot kartları
           </h2>
           <p class="text-sm text-inkMuted mt-2 leading-relaxed">
-            11 kartın hepsini biz hazırladık; telifli ÖSYM soru metni veya şıkkı içermez.
-            Önce boşluğu aklından yanıtla, sonra “Cevabı göster” ile kontrol et.
+            11 kartın tamamı TusAnkim tarafından hazırlanmıştır ve telifli soru metni ya da şık içermemektedir.
+            Boşluk önce akıldan yanıtlanmalı, ardından “Cevabı göster” ile kontrol edilmelidir.
           </p>
         </div>
         <div class="flex flex-wrap gap-2" role="group" aria-label="Temel veya Klinik kartları filtrele">
@@ -211,13 +211,13 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
     <div class="pt-8 border-t border-line space-y-4">
       <div class="max-w-3xl">
         <h2 class="display text-section tracking-tightest text-ink">
-          9.575 kart derslere nasıl dağılıyor?
+          9.575 kartın derslere dağılımı
         </h2>
         <p class="text-sm text-inkMuted mt-2 leading-relaxed">
-          Katalogda <strong>12 ders</strong> var: <strong>{fmtInt(catalog.totals.temelCards)} Temel</strong>, <strong>{fmtInt(catalog.totals.klinikCards)} Klinik</strong> ve
+          Katalogda <strong>12 ders</strong> bulunmaktadır: <strong>{fmtInt(catalog.totals.temelCards)} Temel</strong>, <strong>{fmtInt(catalog.totals.klinikCards)} Klinik</strong> ve
           <strong>{fmtInt(catalog.totals.karmaCards)} Karma</strong> (<em>Deneme ve Soru</em>) kart.
-          ÖSYM referans analizi karma <em>Deneme ve Soru</em> destesini saymaz, <strong>11 resmî ÖSYM TUS branşı</strong> üzerinden yapılır.
-          Katalogdaki FHE; Fizyoloji, Histoloji ve Embriyoloji demektir.
+          Çıkmış soru referans analizi <strong>11 TUS dersi</strong> üzerinden yapılmıştır ve karma <em>Deneme ve Soru</em> destesini içermemektedir.
+          Katalogdaki FHE kısaltması Fizyoloji, Histoloji ve Embriyoloji derslerini ifade etmektedir.
         </p>
       </div>
 

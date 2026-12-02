@@ -118,7 +118,8 @@ export function verifyRehberContent({ dist, check }) {
       ];
       const mainText = mainParts.map(stripMd).join(' ');
       const words = wordCount(mainText);
-      check(words >= 600 && words <= 900, `rehber/${a.slug}: main body has ${words} words (expected 600–900)`);
+      // No floor beyond 450: the house style forbids padding an article to reach a length.
+      check(words >= 450 && words <= 900, `rehber/${a.slug}: main body has ${words} words (expected 450–900)`);
       check(a.questionH1.length <= 75, `rehber/${a.slug}: questionH1 exceeds 75 chars (${a.questionH1.length})`);
 
       const proseBlocks = [
@@ -163,7 +164,7 @@ export function verifyRehberContent({ dist, check }) {
     check(!/`[^`]+`/.test(visible), `rehber/${a.slug}: raw markdown backticks leaked into HTML`);
     check(!/TR,14991|TR,15070/.test(visible), `rehber/${a.slug}: dead ÖSYM URL in built HTML`);
     check(visible.includes('id="hizli-cevap"'), `rehber/${a.slug}: missing #hizli-cevap direct answer block`);
-    check(visible.includes('id="action-heading">Ne yapmalısın?</h2>'), `rehber/${a.slug}: missing sen-dili heading "Ne yapmalısın?"`);
+    check(visible.includes('id="action-heading">Önerilen adımlar</h2>'), `rehber/${a.slug}: missing heading "Önerilen adımlar"`);
 
     const schemas = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
       .flatMap((m) => { try { return [JSON.parse(m[1])]; } catch { return []; } });

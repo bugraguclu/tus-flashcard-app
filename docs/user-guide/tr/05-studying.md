@@ -18,49 +18,59 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 # Çalışma ekranı
 
-Çalışma ekranında kartlarını tek tek görür, cevabı açar ve ne kadar iyi hatırladığını
-bildirirsin. Uygulama her cevaba göre kartın ne zaman yeniden geleceğini hesaplar. Ekranı açmak
-için **Desteler** listesinde bir destenin adına dokun.
+Çalışma ekranı, kartların tek tek gösterildiği, cevabın açıldığı ve hatırlama düzeyinin
+bildirildiği ekrandır. Uygulama her cevaptan sonra kartın yeniden geleceği zamanı hesaplamaktadır.
 
 <a id="open-study"></a>
 ## Çalışmaya başlama
 <!-- Uygulamada: Çalışma ekranı › ⋮ menüsü › "Çalışma ekranı hakkında" (yeni) bilgi sayfasının "Daha fazla bilgi" bağlantısı → bu makale -->
 
-- **Desteler** listesinde destenin adına dokun; çalışma doğrudan o destede başlar. Bir üst
-  desteyi seçersen alt destelerinin kartları da gelir.
-- Destenin **•••** menüsündeki **Genel bakış** ekranında **Şimdi çalış** da aynı yere götürür.
-- Deste menüsündeki **Kısayol oluştur** ile yaptığın kısayol desteyi doğrudan açar.
+- **Desteler** listesinde destenin adına dokunulduğunda çalışma doğrudan o destede başlamaktadır.
+  Bir üst deste seçildiğinde alt destelerinin kartları da gelmektedir.
+- Destenin **•••** menüsündeki **Genel bakış** ekranında bulunan **Şimdi çalış** da aynı ekranı
+  açmaktadır.
+- Deste menüsündeki **Kısayol oluştur** ile hazırlanan kısayol desteyi doğrudan açmaktadır.
   Bkz. [Kısayollar ve otomasyon](18-shortcuts-and-automation.md).
 
-Çalışmadan çıkmak için sol üstteki **‹** düğmesine dokun veya ekranın sol kenarından sağa
-kaydır. Çalışmaya nereden başlamış olursan ol, ikisi de seni **Desteler** listesine götürür.
+Çalışmadan çıkmak için sol üstteki **‹** düğmesine dokunulur veya ekranın sol kenarından sağa
+kaydırılır. Çalışma hangi ekrandan başlatılmış olursa olsun iki yol da **Desteler** listesine
+dönmektedir.
 
 > **Web sürümünde:** Pencere en az 768 piksel genişse çalışma ekranının solunda bir kenar çubuğu
-> görünür; oradan dersler, konular ve desteler arasında geçebilirsin. iPhone'da bu çubuk yoktur.
+> görünmekte ve dersler, konular ve desteler arasında buradan geçilebilmektedir. iPhone'da bu
+> çubuk bulunmamaktadır.
 
 <a id="change-deck"></a>
 ### Başka desteye geçme
 
-Üst çubukta destenin adına (▾ işaretli alan) dokun; **Deste seç** penceresi açılır.
+Üst çubukta destenin adına (▾ işaretli alan) dokunulduğunda **Deste seç** penceresi açılmaktadır.
 
-- Bir desteye dokunursan çalışma o desteyle sürer; ekran kapanmaz, yalnızca kartlar değişir.
-- **Tüm desteler** bütün destelerini birlikte çalıştırır; başlıkta **Bugünün kartları** yazar.
+- Bir desteye dokunulduğunda çalışma o desteyle sürer; ekran kapanmaz, yalnızca kartlar
+  değişmektedir.
+- **Tüm desteler** bütün desteleri birlikte çalıştırmakta ve başlıkta **Bugünün kartları**
+  yazmaktadır.
 - **Ayarlar › Yeni çalışma ekranı › Deste başlığını göster** kapalıysa klasik düzenin başlığında
-  deste adı yerine **Deste seç** yazar; dokununca aynı pencere açılır.
-- 🔍 ile desteleri süzebilir, **＋** ile yeni bir deste oluşturabilirsin; yeni deste hemen seçilir.
+  deste adı yerine **Deste seç** yazmakta ve dokunulduğunda aynı pencere açılmaktadır.
+- 🔍 ile desteler süzülebilmekte, **＋** ile yeni bir deste oluşturulabilmektedir; yeni deste
+  hemen seçilmektedir.
 
-Deste değiştirdiğinde ekrandaki kart, geri alma geçmişi ve yazı tahtasındaki çizim sıfırlanır.
+Deste değiştirildiğinde ekrandaki kart, geri alma geçmişi ve yazı tahtasındaki çizim
+sıfırlanmaktadır.
 
 <a id="screen-layouts"></a>
 ## Klasik ve yeni çalışma ekranı
 
-Ekran yukarıdan aşağıya şöyledir: üst çubuk (**‹**, deste adı, durum göstergeleri, **↶** geri al,
-**⚑** bayrak, **⚙** deste ayarları, **⋮** kart menüsü), kartın dersi ve konusu, kartın kendisi,
-en altta **Cevabı göster** ve cevap düğmeleri.
+Ekran yukarıdan aşağıya dört parçadan oluşmaktadır:
 
-İki düzen vardır. **Klasik** düzen varsayılandır; yeni düzeni
-**Ayarlar › Yeni çalışma ekranı › Yeni çalışma ekranını kullan** ile açarsın. Kartlar, düğmeler ve
-menüler ikisinde aynıdır. Farklar:
+1. Üst çubuk: **‹**, deste adı, durum göstergeleri, **↶** geri al, **⚑** bayrak, **⚙** deste
+   ayarları ve **⋮** kart menüsü.
+2. Kartın dersi ve konusu.
+3. Kartın kendisi.
+4. En altta **Cevabı göster** ile cevap düğmeleri.
+
+İki düzen bulunmaktadır. **Klasik** düzen varsayılandır; yeni düzen
+**Ayarlar › Yeni çalışma ekranı › Yeni çalışma ekranını kullan** ile açılmaktadır. Kartlar, düğmeler
+ve menüler iki düzende aynıdır; farklar şunlardır:
 
 | Özellik | Klasik (varsayılan) | Yeni |
 | --- | --- | --- |
@@ -69,96 +79,101 @@ menüler ikisinde aynıdır. Farklar:
 | Günlük seri (🔥) | Deste adının yanında | Kartın üstündeki ders satırında |
 | **Tekrar**'a basınca | Kısa titreşim | Titreşim ve sol altta kırmızı **×** |
 
-**Ayarlar › Yeni çalışma ekranı** bölümündeki öteki seçenekler (çerçeve stili, sayılar, deste
+**Ayarlar › Yeni çalışma ekranı** bölümündeki diğer seçenekler (çerçeve stili, sayılar, deste
 başlığı, kalan süre, araç çubuğunu gizleme, cevap düğmeleri, otomatik ilerleme) iki düzende de
 geçerlidir. **Araç çubuğunu göster** kapalıyken **‹**, **↶**, **⚑**, **⚙** ve **⋮** düğmeleri de
-gizlenir; menüleri o zaman kaydırma hareketleriyle veya **Yüzen Araçlar düğmesi**yle açarsın.
-İkisi de varsayılan olarak kapalıdır; **Ayarlar › Kontroller**'den aç.
-Bkz. [Ayarlar](16-settings.md).
+gizlenmekte; menüler bu durumda kaydırma hareketleriyle veya **Yüzen Araçlar düğmesi**yle
+açılmaktadır. Bu iki seçenek varsayılan olarak kapalıdır ve **Ayarlar › Kontroller**'den
+açılmaktadır. Bkz. [Ayarlar](16-settings.md).
 
 <a id="show-answer"></a>
 ## Soruyu görme ve cevabı açma
 
-1. Soruyu oku ve cevabı aklından söylemeye çalış.
-2. **Cevabı göster**'e dokun. Karta dokunmak veya boşluk tuşuna basmak da cevabı açar.
+1. Soru okunur ve cevap akılda hatırlanmaya çalışılır.
+2. **Cevabı göster** düğmesine dokunulur; karta dokunmak veya boşluk tuşuna basmak da cevabı açar.
 3. Kart ekrandan uzunsa ekran cevabın başladığı çizgiye kayar.
-4. Ne kadar iyi hatırladığını bir cevap düğmesiyle bildir.
+4. Hatırlama düzeyi bir cevap düğmesiyle bildirilir.
 
-- Cevap açıldıktan hemen sonraki kısa süre içinde (varsayılan 200 ms) gelen dokunmalar sayılmaz;
-  böylece çift dokunma kartı yanlışlıkla puanlamaz. Süre:
-  **Ayarlar › Erişilebilirlik › Çift dokunma aralığı**.
-- **Cevabı göster basılı tutma süresi** 0'dan büyükse düğme dokunmayla değil, basılı tutunca çalışır.
-- Kartın içindeki bir bağlantıya dokunursan önce **Dış bağlantı açılsın mı?** diye sorulur.
-  İpucu alanları dokununca açılır.
+- Cevap açıldıktan hemen sonraki kısa süre içinde (varsayılan 200 ms) gelen dokunmalar
+  sayılmamaktadır; böylece çift dokunma kartı yanlışlıkla puanlamamaktadır. Süre
+  **Ayarlar › Erişilebilirlik › Çift dokunma aralığı** ayarıyla değiştirilmektedir.
+- **Cevabı göster basılı tutma süresi** 0'dan büyükse düğme dokunmayla değil, basılı tutulunca
+  çalışmaktadır.
+- Kartın içindeki bir bağlantıya dokunulduğunda önce **Dış bağlantı açılsın mı?** sorusu
+  gelmektedir. İpucu alanları dokunulunca açılmaktadır.
 
-> **Web sürümünde:** Cevap açılınca ekran cevaba kendiliğinden kaymaz.
+> **Web sürümünde:** Cevap açıldığında ekran cevaba kendiliğinden kaymamaktadır.
 
 <a id="answer-buttons"></a>
 ## Cevap düğmeleri
 
-Cevap açılınca dört düğme görünür: **Tekrar**, **Zor**, **İyi**, **Kolay**. Hangisine ne zaman
-basılacağı için bkz. [Temel kavramlar](02-key-concepts.md#answer-buttons).
+Cevap açıldığında **Tekrar**, **Zor**, **İyi** ve **Kolay** düğmeleri görünmektedir. Hangi düğmeye
+ne zaman basılacağı [Temel kavramlar](02-key-concepts.md#answer-buttons) bölümünde
+açıklanmaktadır.
 
-- Her düğmenin üstünde kartın o seçimle ne zaman geleceği yazar: `1dk`, `10dk`, `1 gün`, `1.5 ay`.
-  Önünde `<` olan süre (`<10dk`), kartın o süre dolmadan da gelebileceğini gösterir
-  (bkz. [Öğrenme kartlarını beklerken](#learn-ahead)).
-- **Sonraki inceleme süresini göster** kapalıysa süreler gizlenir. **Zor ve Kolay düğmelerini gizle**
-  yalnızca **Tekrar** ve **İyi**'yi bırakır; zamanlama değişmez.
-- Düğmeleri büyütmek için **Ayarlar › Erişilebilirlik › Yanıt düğmesi boyutu** (%100–175) ve
-  **Büyük yanıt düğmelerini iki satırda göster**.
-- **Yanıt düğmelerini göster** kapalıysa kartları dokunma bölgeleri veya kaydırmayla cevaplarsın;
-  bu seçenek yalnızca ikisinden biri açıkken kapatılabilir.
+- Her düğmenin üstünde kartın o seçimle ne zaman geleceği yazmaktadır: `1dk`, `10dk`, `1 gün`,
+  `1.5 ay`. Önünde `<` bulunan süre (`<10dk`), kartın o süre dolmadan da gelebileceğini
+  göstermektedir (bkz. [Öğrenme kartlarını beklerken](#learn-ahead)).
+- **Sonraki inceleme süresini göster** kapalıysa süreler gizlenmektedir. **Zor ve Kolay
+  düğmelerini gizle** yalnızca **Tekrar** ve **İyi**'yi bırakmakta, zamanlamayı ise
+  değiştirmemektedir.
+- Düğmeler **Ayarlar › Erişilebilirlik › Yanıt düğmesi boyutu** (%100–175) ve **Büyük yanıt
+  düğmelerini iki satırda göster** ile büyütülebilmektedir.
+- **Yanıt düğmelerini göster** kapalıysa kartlar dokunma bölgeleri veya kaydırmayla
+  cevaplanmaktadır; bu nedenle seçenek yalnızca ikisinden biri açıkken kapatılabilmektedir.
 
-Önizleme olarak kurulmuş bir filtrelenmiş destede kartın üstünde **ÖNİZLEME** yazar; cevapların
-kartın zamanlamasını değiştirmez. Düğmelerde kartın ne kadar sonra yeniden geleceği, **(bitiş)**
-yazan düğmede ise kartın önizlemeden çıkacağı gösterilir.
+Önizleme olarak kurulmuş bir filtrelenmiş destede kartın üstünde **ÖNİZLEME** yazmakta ve verilen
+cevaplar kartın zamanlamasını değiştirmemektedir. Düğmeler kartın ne kadar sonra yeniden geleceğini,
+**(bitiş)** yazan düğme ise kartın önizlemeden çıkacağını göstermektedir.
 Bkz. [Filtrelenmiş deste ve özel çalışma](11-filtered-decks.md).
 
 <a id="counts"></a>
 ## Sayılar, süre ve seri
 
-Üç renkli sayı, bu çalışmada kalan kartları gösterir: soldan sağa **yeni**, **öğrenme** ve
-**tekrar**. Altı çizili sayı, ekrandaki kartın geldiği gruptur.
+Üç renkli sayı bu çalışmada kalan kartları soldan sağa **yeni**, **öğrenme** ve **tekrar** olarak
+göstermektedir. Altı çizili sayı, ekrandaki kartın geldiği gruptur.
 
-- **Yeni:** Seçtiğin destedeki henüz görmediğin kartların tamamı.
+- **Yeni:** Seçilen destedeki henüz görülmemiş kartların tamamı.
 - **Öğrenme:** Bugün öğrenme veya yeniden öğrenme adımında olan kartlar.
 - **Tekrar:** Vadesi gelmiş ve destenin günlük tekrar sınırına sığan kartlar.
 
-> **Anki'den farkı:** Yeni kartlar için günlük sınır yoktur; yeni sayısı bu yüzden büyük olabilir.
-> Bkz. [Deste seçenekleri](06-deck-options.md#new-cards).
+> **Anki'den farkı:** Yeni kartlar için günlük sınır bulunmadığından yeni sayısı büyük
+> olabilmektedir. Bkz. [Deste seçenekleri](06-deck-options.md#new-cards).
 
-Sayıların yanında şu göstergeler çıkabilir:
+Sayıların yanında şu göstergeler çıkabilmektedir:
 
-- **0:07** gibi bir süre: destede **Ekran zamanlayıcısını göster** açıksa bu kartta geçen süre.
+- **0:07** gibi bir süre: Destede **Ekran zamanlayıcısını göster** açıksa bu kartta geçen süre.
   Bkz. [Deste seçenekleri](06-deck-options.md#timers).
-- **~12 dk:** **Kalan süreyi göster** açıkken, son günlerdeki cevap hızına göre tahmini kalan süre.
-  Yeterli cevap yoksa görünmez.
+- **~12 dk:** **Kalan süreyi göster** açıkken son günlerdeki cevap hızına göre tahmini kalan süre.
+  Yeterli cevap yoksa görünmemektedir.
 - **Süre doldu:** Otomatik ilerlemenin uyarısı (bkz. [Otomatik ilerleme](#auto-advance)).
-- **🔥 ve bir sayı:** Art arda çalıştığın gün sayısı. Soluksa bugün henüz çalışmadın.
-  Kronometre'de kaydettiğin çalışma da o günü seriye katar.
+- **🔥 ve bir sayı:** Art arda çalışılan gün sayısı. Gösterge soluksa bugün henüz çalışılmamıştır.
+  Kronometre'de kaydedilen çalışma da o günü seriye katmaktadır.
 
 <a id="undo-redo"></a>
 ## Geri alma ve yineleme
 
-Yanlış düğmeye bastıysan üst çubuktaki **↶** düğmesine dokun. Kart sorusuyla geri gelir;
-cevabın tekrar geçmişinden silinir ve sayılar eski hâline döner.
+Yanlış düğmeye basıldığında üst çubuktaki **↶** düğmesi kullanılmaktadır. Geri alınan kart
+sorusuyla yeniden gösterilir, cevap tekrar geçmişinden silinir ve sayılar eski hâline dönmektedir.
 
-- Geri alma, çalışırken yaptığın gömme, askıya alma, işaretleme, bayrak, etiket,
-  **Son tarihi ayarla** ve **Kartı sıfırla** işlemlerini de sırayla geri alır. ⋮ menüsünde neyin
-  geri alınacağı yazar, örneğin **Geri al: Kartı göm**.
-- Geri aldığını ⋮ › **Yinele** ile yeniden uygularsın. Yeni bir işlem yinelemeyi siler.
-- En fazla 30 adım geri gidebilirsin. Geçmiş; başka desteye geçince, yeni çalışma günü başlayınca
-  ve çalışmadan **Desteler**'e dönünce silinir.
+- Geri alma, çalışma sırasında yapılan gömme, askıya alma, işaretleme, bayrak, etiket,
+  **Son tarihi ayarla** ve **Kartı sıfırla** işlemlerini de sırayla geri almaktadır. ⋮ menüsünde
+  neyin geri alınacağı yazmaktadır, örneğin **Geri al: Kartı göm**.
+- Geri alınan işlem ⋮ › **Yinele** ile yeniden uygulanmaktadır. Yeni bir işlem yineleme geçmişini
+  silmektedir.
+- En fazla 30 adım geri gidilebilmektedir. Geçmiş başka desteye geçildiğinde, yeni çalışma günü
+  başladığında ve çalışmadan **Desteler**'e dönüldüğünde silinmektedir.
 - Kart bu arada başka bir yerde (ör. **Kartlarım**'da) yeniden zamanlandıysa **Geri alınamadı**
-  uyarısı çıkar ve geçmiş temizlenir.
-- Not silmenin geri alması ayrıdır (bkz. [Çalışırken düzenleme](#edit-during-review)).
+  uyarısı çıkmakta ve geçmiş temizlenmektedir.
+- Not silmenin geri alınması ayrı bir işlemdir (bkz. [Çalışırken düzenleme](#edit-during-review)).
 
-> **Anki'den farkı:** Geri alma geçmişi yalnızca çalışma ekranına aittir; bütün koleksiyonu kapsamaz.
+> **Anki'den farkı:** Geri alma geçmişi yalnızca çalışma ekranına aittir ve bütün koleksiyonu
+> kapsamamaktadır.
 
 <a id="card-actions"></a>
 ## Kart menüsü (⋮)
 
-Üst çubuktaki **⋮** düğmesi sağdan bir menü açar. Boş alana dokununca kapanır.
+Üst çubuktaki **⋮** düğmesi sağdan bir menü açmakta, menü boş alana dokunulunca kapanmaktadır.
 
 | Madde | Ne yapar? |
 | --- | --- |
@@ -170,161 +185,180 @@ cevabın tekrar geçmişinden silinir ve sayılar eski hâline döner.
 | **Notu işaretle** | Notu yıldızla işaretler ([Bayrak ve işaret](#flags-and-marks)). |
 | **Yeniden zamanla ›** | **Son tarihi ayarla…** ve **Kartı sıfırla…** |
 | **Sesi yeniden oynat**, **Metin okumayı aç** | [Ses ve metin okuma](#audio-and-tts) |
-| **Deste seçenekleri** | Ekrandaki kartın kendi destesinin ayarlarını açar; üst desteyi çalışırken bu bir alt deste olabilir. |
+| **Deste seçenekleri** | Ekrandaki kartın kendi destesinin ayarlarını açar; üst deste çalışılırken bu bir alt deste olabilir. |
 | **Kart bilgisi** | Kartın zamanlamasını ve geçmişini gösterir ([Kart bilgisi](10-browser-and-search.md#card-info)). |
 
 **Ayarlar › Kontroller › Ekran kontrolü › Yüzen Araçlar düğmesini göster** açıksa aynı menü
-**Cevabı göster**'in yanındaki ⚙ düğmesiyle de açılır.
+**Cevabı göster**'in yanındaki ⚙ düğmesiyle de açılmaktadır.
 
 <a id="flags-and-marks"></a>
 ## Bayrak ve işaret
 
-- **Bayrak:** Üst çubuktaki **⚑** düğmesi **Bayrak rengi** menüsünü açar: **Kırmızı bayrak**,
-  **Turuncu bayrak**, **Yeşil bayrak**, **Mavi bayrak**, **Pembe bayrak**, **Turkuaz bayrak**,
-  **Mor bayrak** veya **Bayrak yok**. Bayrak yalnızca bu karta konur; düğme ve kartın üst köşesi
-  bayrağın rengini alır.
-- **İşaret:** ⋮ › **Notu işaretle** notu yıldızlar (`marked` etiketi); kartın köşesinde ★ görünür.
-  **Not işaretini kaldır** ile kaldırırsın.
-- Bayraklı veya işaretli kartları **Kartlarım**'da bulabilirsin.
+- **Bayrak:** Üst çubuktaki **⚑** düğmesi **Bayrak rengi** menüsünü açmaktadır: **Kırmızı
+  bayrak**, **Turuncu bayrak**, **Yeşil bayrak**, **Mavi bayrak**, **Pembe bayrak**, **Turkuaz
+  bayrak**, **Mor bayrak** veya **Bayrak yok**. Bayrak yalnızca bu karta konur; düğme ve kartın
+  üst köşesi bayrağın rengini almaktadır.
+- **İşaret:** ⋮ › **Notu işaretle** notu yıldızlar (`marked` etiketi) ve kartın köşesinde ★
+  göstermektedir. İşaret **Not işaretini kaldır** ile kaldırılmaktadır.
+- Bayraklı veya işaretli kartlar **Kartlarım**'da bulunabilmektedir.
   Bkz. [Kartlarım ve arama](10-browser-and-search.md).
 
-> **Web sürümünde:** `Ctrl+1` … `Ctrl+7` (Mac'te `Cmd`) ilgili bayrağı koyar veya kaldırır.
+> **Web sürümünde:** `Ctrl+1` … `Ctrl+7` (Mac'te `Cmd`) ilgili bayrağı koymakta veya
+> kaldırmaktadır.
 
 <a id="bury-and-suspend"></a>
 ## Gömme ve askıya alma
 
-- **Kartı göm** kartı bugünlük kenara koyar; yeni çalışma günü başlayınca (varsayılan 04:00)
-  kendiliğinden geri gelir. **Notu göm** notun bütün kartlarını gömer.
-- **Kartı askıya al** kartı sen geri açana kadar çalışmadan çıkarır. **Notu askıya al** notun bütün
-  kartlarına uygulanır.
-- Gömülen kartları beklemeden geri getirmek için bitiş ekranındaki **gömülü kartı şimdi aç**
-  düğmesini kullan ([Bitiş ekranı](#finished)).
-- Askıdaki kartı geri açmak için **Kartlarım**'da `is:suspended` aramasıyla bulup
-  **Askıdan Çıkar**'a dokun.
-- Onay sorulmaz; ikisi de **↶** ile geri alınır.
+- **Kartı göm** kartı bugünlük kenara koymaktadır; kart yeni çalışma günü başladığında (varsayılan
+  04:00) kendiliğinden geri gelmektedir. **Notu göm** notun bütün kartlarını gömmektedir.
+- **Kartı askıya al** kartı geri açılana kadar çalışmadan çıkarmaktadır. **Notu askıya al** notun
+  bütün kartlarına uygulanmaktadır.
+- Gömülen kartlar bitiş ekranındaki **gömülü kartı şimdi aç** düğmesiyle beklemeden geri
+  getirilebilmektedir ([Bitiş ekranı](#finished)).
+- Askıdaki kart **Kartlarım**'da `is:suspended` aramasıyla bulunup **Askıdan çıkar** ile geri
+  açılmaktadır.
+- Bu işlemler için onay sorulmamakta, ikisi de **↶** ile geri alınabilmektedir.
 
-Deste ayarlarına göre bir kartı cevapladığında aynı notun öteki kartları da ertesi güne
-gömülebilir. Bkz. [Deste seçenekleri](06-deck-options.md#burying).
+Deste ayarlarına göre bir kart cevaplandığında aynı notun diğer kartları da ertesi güne
+gömülebilmektedir. Bkz. [Deste seçenekleri](06-deck-options.md#burying).
 
 <a id="leeches"></a>
 ## Sürekli unutulan kartlar
 
-Bir kartı destenin **Sürekli unutulan kart eşiği** kadar unuttuğunda (varsayılan 8) notuna
-`leech` etiketi eklenir. **Eşiğe ulaşıldığında** ayarı **Etiketle ve askıya al** ise kart ayrıca
-askıya alınır ve çalışmadan çıkar. Kart unutulmaya devam ederse bu her yarım eşikte yinelenir
-(8 için 12. ve 16. unutmada).
+**Sürekli unutulan kart**, destenin **Sürekli unutulan kart eşiği** kadar (varsayılan 8) unutulan
+karttır ve notuna `leech` etiketi eklenmektedir. **Eşiğe ulaşıldığında** ayarı **Etiketle ve askıya al** ise kart ayrıca
+askıya alınmakta ve çalışmadan çıkmaktadır. Kart unutulmaya devam ederse bu işlem her yarım eşikte
+yinelenmektedir (8 için 12. ve 16. unutmada).
 
-Bu kartları **Kartlarım**'da `tag:leech` ile bulabilirsin. **Kart bilgisi** ekranında
-**Sürekli Unutulan Kart nedir?** açıklaması ve öneriler görünür. Kartı kısaltmak veya tek bilgiye
-bölmek çoğu zaman işe yarar. Ayar için bkz. [Deste seçenekleri](06-deck-options.md#lapses).
+Bu kartlar **Kartlarım**'da `tag:leech` ile bulunabilmektedir. **Kart bilgisi** ekranında
+**Sürekli Unutulan Kart nedir?** açıklaması ve kartın kısaltılması ya da tek bilgiye bölünmesi gibi
+öneriler görünmektedir. Ayar için bkz.
+[Deste seçenekleri](06-deck-options.md#lapses).
 
-> **Anki'den farkı:** Bir kart sürekli unutulan olduğunda çalışma ekranında uyarı çıkmaz.
+> **Anki'den farkı:** Bir kart sürekli unutulan kart olduğunda çalışma ekranında uyarı
+> çıkmamaktadır.
 
 <a id="edit-during-review"></a>
 ## Çalışırken düzenleme
 
-- **Notu düzenle:** Notu tam ekran düzenleyicide (**Kartı düzenle**) açar. Kaydedip döndüğünde
-  kart düzeltilmiş hâliyle görünür; değişiklik notun bütün kartlarını etkiler.
-  Bkz. [Kart ekleme ve düzenleme](08-adding-and-editing.md).
-- **Not ekle:** Çalışmayı bırakmadan not ekler. Seçtiğin deste hazır gelir; filtrelenmiş bir
-  destede çalışıyorsan ekrandaki kartın kendi destesi.
-- **Etiketleri düzenle:** Etiketleri boşlukla ayırıp **Kaydet**'e dokun. Etiketler notun bütün
-  kartlarına uygulanır; açık cevap kapanmaz.
-- **Son tarihi ayarla…:** Kartın kaç gün sonra geleceğini yaz: `0` bugün, `1` yarın, `3-7` bu
-  aralıkta rastgele bir gün. Sona `!` eklersen (`3-7!`) kartın aralığı da bu değere ayarlanır.
-  Eksi sayı ve boşluk kabul edilmez; geçersiz değerde **Kaydet** soluk kalır.
-- **Kartı sıfırla…:** Kartı yeniden **Yeni** yapar; tekrar geçmişi korunur. **Mümkünse ilk sırasına
-  geri koy** (varsayılan açık) ve **Tekrar ve unutma sayılarını sıfırla** (varsayılan kapalı)
-  seçeneklerinden sonra **Sıfırla**'ya dokun. Son seçimin hatırlanır.
-- **Notu sil:** Onay sorulur. Silindikten sonra açılan **Not silindi** penceresinde **Geri al** notu
-  geri getirir; **Bitti**'ye dokunduğunda silme kalıcı olur. Bu silme **↶** ile geri alınamaz. TUS Kartları paketindeki notlarda bu
-  madde yoktur.
+- **Notu düzenle:** Notu tam ekran düzenleyicide (**Kartı düzenle**) açmaktadır. Kaydedilip
+  dönüldüğünde kart düzeltilmiş hâliyle görünmekte; değişiklik notun bütün kartlarını
+  etkilemektedir. Bkz. [Kart ekleme ve düzenleme](08-adding-and-editing.md).
+- **Not ekle:** Çalışmayı bırakmadan not eklemektedir. Seçilen deste hazır gelmekte; filtrelenmiş
+  bir destede çalışılıyorsa ekrandaki kartın kendi destesi kullanılmaktadır.
+- **Etiketleri düzenle:** Etiketler boşlukla ayrılarak yazılır ve **Kaydet** düğmesine dokunulur.
+  Etiketler notun bütün kartlarına uygulanmakta, açık cevap kapanmamaktadır.
+- **Son tarihi ayarla…:** Kartın kaç gün sonra geleceği yazılır: `0` bugün, `1` yarın, `3-7` bu
+  aralıkta rastgele bir gün anlamına gelmektedir. Sona `!` eklendiğinde (`3-7!`) kartın aralığı da
+  bu değere ayarlanmaktadır. Eksi sayı ve boşluk kabul edilmez; geçersiz değerde **Kaydet**
+  soluk kalmaktadır.
+- **Kartı sıfırla…:** Kartı yeniden **Yeni** yapar ve tekrar geçmişini korumaktadır. **Mümkünse
+  ilk sırasına geri koy** (varsayılan açık) ve **Tekrar ve unutma sayılarını sıfırla** (varsayılan
+  kapalı) seçenekleri belirlendikten sonra **Sıfırla** düğmesine dokunulur. Son seçim
+  hatırlanmaktadır.
+- **Notu sil:** Onay sorulmaktadır. Silmeden sonra açılan **Not silindi** penceresindeki **Geri al**
+  notu geri getirmekte, **Bitti** seçildiğinde ise silme kalıcı olmaktadır. Bu silme **↶** ile geri
+  alınamamaktadır. TUS Kartları paketindeki notlarda bu madde bulunmamaktadır.
 
 <a id="audio-and-tts"></a>
 ## Ses ve metin okuma
 
-- Kartın sesi o yüz açılınca kendiliğinden çalar. Bunun için **Ayarlar › İnceleme › Gelişmiş ›
-  Sesi otomatik oynat** ve destenin **Ses** ayarlarındaki **Sesi otomatik oynat** açık olmalıdır
-  (ikisi de varsayılan açık). Cevap açılınca yalnızca cevap tarafının sesi çalar.
-- **Sesi yeniden oynat** (⋮ menüsü veya `R`): Soru tarafında sorunun sesini çalar. Cevap tarafında
-  önce soru, sonra cevap sesini; destede **Cevabı yeniden oynatırken soruyu atla** açıksa yalnızca
-  cevabınkini. Bkz. [Deste seçenekleri](06-deck-options.md#audio).
-- Karttaki her ses oynatıcısının yanında bir hız düğmesi (`1x`) vardır; dokundukça 0.75x, 1x,
-  1.25x, 1.5x ve 2x arasında geçer. Başlangıç hızı destenin **Ses oynatma hızı** ayarından gelir.
-- **Yanıtlarken sesi kes** (varsayılan açık) cevabı açınca veya sonraki karta geçince sesi durdurur.
-  Çalışma ekranından ayrılınca veya uygulama arka plana geçince ses durur.
-- **Metin okumayı aç:** Kartın görünen metnini sesli okur; cevap açılınca yalnızca cevap kısmını
-  okur. Seçim bu cihazda hatırlanır. Okuma, uygulamanın dilindeki sesle yapılır. Başka dilde bir
-  kart için şablona `{{tts en_US:Front}}` gibi bir okuma etiketi koy; bu etiketler
-  **Metin okumayı aç** kapalıyken de otomatik çalar.
+- Kartın sesi ilgili yüz açıldığında kendiliğinden çalmaktadır. Bunun için **Ayarlar › İnceleme ›
+  Gelişmiş › Sesi otomatik oynat** ve destenin **Ses** ayarlarındaki **Sesi otomatik oynat** açık
+  olmalıdır (ikisi de varsayılan olarak açıktır). Cevap açıldığında yalnızca cevap tarafının sesi
+  çalmaktadır.
+- **Sesi yeniden oynat** (⋮ menüsü veya `R`) soru tarafında sorunun sesini, cevap tarafında önce
+  soru, sonra cevap sesini çalmaktadır. Destede **Cevabı yeniden oynatırken soruyu atla** açıksa
+  yalnızca cevabın sesi çalınmaktadır. Bkz. [Deste seçenekleri](06-deck-options.md#audio).
+- Karttaki her ses oynatıcısının yanında bir hız düğmesi (`1x`) bulunmaktadır; düğmeye her
+  dokunuşta hız 0.75x, 1x, 1.25x, 1.5x ve 2x arasında değişmektedir. Başlangıç hızı destenin **Ses
+  oynatma hızı** ayarından gelmektedir.
+- **Yanıtlarken sesi kes** (varsayılan açık) cevap açıldığında veya sonraki karta geçildiğinde sesi
+  durdurmaktadır. Çalışma ekranından ayrılındığında veya uygulama arka plana geçtiğinde de ses
+  durmaktadır.
+- **Metin okumayı aç:** Kartın görünen metnini sesli okumakta, cevap açıldığında yalnızca cevap
+  kısmını okumaktadır. Seçim bu cihazda hatırlanmakta ve okuma uygulamanın dilindeki sesle
+  yapılmaktadır. Başka dildeki bir kart için şablona `{{tts en_US:Front}}` gibi bir okuma etiketi
+  konmaktadır; bu etiketler **Metin okumayı aç** kapalıyken de otomatik çalmaktadır.
 
-Bir yüzde hem ses dosyası hem metin okuma varsa sırayla çalınır, üst üste binmez.
+Bir yüzde hem ses dosyası hem metin okuma varsa ikisi üst üste binmeden sırayla çalınmaktadır.
 
 <a id="typed-answer"></a>
 ## Yazarak cevaplama
 
 Kart şablonunda yazarak cevap alanı (`{{type:Alan}}`) varsa soru tarafında **Yanıtını yaz…**
-kutusu görünür. Kutu ve **Cevabı göster** klavyenin hemen üstünde durur.
+kutusu görünmektedir. Kutu ve **Cevabı göster** klavyenin hemen üstünde durmaktadır.
 
-1. Cevabını yaz.
-2. Klavyenin **Bitti** tuşuna bas veya **Cevabı göster**'e dokun.
-3. Cevap tarafında yazdığın, doğru cevapla karşılaştırılır:
-   - Tamamı yeşil: doğru yazdın.
-   - Üstte senin satırın, `↓`, altta doğru cevap: yeşil eşleşen, kırmızı yanlış veya fazla, gri
-     eksik kalan harflerdir. Eksik yerler senin satırında `-` ile gösterilir.
-   - Yalnızca doğru cevap: bir şey yazmadın.
-4. Puanı sen verirsin: karşılaştırmaya bakıp uygun cevap düğmesine bas.
+1. Cevap yazılır.
+2. Klavyenin **Bitti** tuşuna basılır veya **Cevabı göster** düğmesine dokunulur.
+3. Cevap tarafında yazılan cevap doğru cevapla karşılaştırılır:
+   - Tamamı yeşilse cevap doğru yazılmıştır.
+   - Üstte yazılan satır, `↓` ve altta doğru cevap görünüyorsa yeşil harfler eşleşen, kırmızı
+     harfler yanlış veya fazla, gri harfler eksik kalan harflerdir. Eksik yerler yazılan satırda
+     `-` ile gösterilir.
+   - Yalnızca doğru cevap görünüyorsa hiçbir şey yazılmamıştır.
+4. Puan kullanıcı tarafından verilir: karşılaştırmaya bakılarak uygun cevap düğmesine basılır.
 
-Büyük-küçük harf ve aksanlı harfler fark eder. Şablonda `{{type:nc:Alan}}` kullanılmışsa aksanlar
-yok sayılır. Seçenekler **Ayarlar › Genel › Düzenleme** bölümündedir: **Yazarak cevap alanına
-odaklan** klavyeyi kendiliğinden açar, **Cevabı kartın içine yaz** kutuyu kartın içine yerleştirir,
-**Yazarak cevap alanlarını devre dışı bırak** kutuyu hiç göstermez.
+Büyük-küçük harf ve aksanlı harfler fark yaratmaktadır; şablonda `{{type:nc:Alan}}` kullanılmışsa
+aksanlar yok sayılmaktadır. Seçenekler **Ayarlar › Genel › Düzenleme** bölümündedir:
+
+- **Yazarak cevap alanına odaklan** klavyeyi kendiliğinden açmaktadır.
+- **Cevabı kartın içine yaz** kutuyu kartın içine yerleştirmektedir.
+- **Yazarak cevap alanlarını devre dışı bırak** kutuyu hiç göstermemektedir.
 
 <a id="whiteboard"></a>
 ## Yazı tahtası
 
-Kartın üstüne şema çizmek veya not almak için ⋮ › **Yazı tahtasını etkinleştir**'e dokun.
-Kartın üstünde bir araç çubuğu açılır: ✎ **Kalem**, ▱ **Silgi** (dokunduğu çizgiyi bütünüyle
-siler), **Renk paleti** (altı renk), **Çizgi kalınlığını değiştir** (ince, orta, kalın), çizimdeki
-son adım için **Geri al** ve **Yinele**, × **Yazı tahtasını temizle** (onay sorar, **Geri al** ile
-dönülür) ve ✓ **Çizimi bitir**.
+**Yazı tahtası**, kartın üstüne şema çizmek veya not almak için kullanılan çizim alanıdır ve ⋮ ›
+**Yazı tahtasını etkinleştir** ile açılmaktadır. Kartın üstünde açılan araç çubuğunda şu araçlar
+bulunmaktadır:
 
-- ✓ çizim modunu kapatır; çizim kartın üstünde kalır ve kart yeniden dokunulabilir, kaydırılabilir.
-- Çizim o karta aittir. Kartı cevaplayınca silinir. Kart cevaplanmadan geri gelirse (ör. bekleme
-  ekranından sonra) çizim de geri gelir.
-- Çizim modu açıkken dokunma bölgeleri, kaydırma hareketleri ve otomatik ilerleme çalışmaz.
+- ✎ **Kalem** ve ▱ **Silgi** (silgi dokunduğu çizgiyi bütünüyle siler).
+- **Renk paleti** (altı renk) ve **Çizgi kalınlığını değiştir** (ince, orta, kalın).
+- Çizimdeki son adım için **Geri al** ve **Yinele**.
+- × **Yazı tahtasını temizle** (onay sorar, **Geri al** ile dönülür) ve ✓ **Çizimi bitir**.
+
+- ✓ çizim modunu kapatmaktadır; çizim kartın üstünde kalmakta ve kart yeniden dokunulabilir,
+  kaydırılabilir hâle gelmektedir.
+- Çizim o karta aittir ve kart cevaplandığında silinmektedir. Kart cevaplanmadan geri gelirse (ör.
+  bekleme ekranından sonra) çizim de geri gelmektedir.
+- Çizim modu açıkken dokunma bölgeleri, kaydırma hareketleri ve otomatik ilerleme
+  çalışmamaktadır.
 - Çizim modunda ⋮ menüsüne **Konturu geri al**, **Yazı tahtasını kaydet**, **Kalemle yazmayı aç** ve
-  **Yazı tahtasını devre dışı bırak** eklenir. **Yazı tahtasını kaydet** çizimi beyaz zeminli bir PNG
-  resmi olarak paylaşım sayfasında açar: **Görüntüyü Kaydet** Fotoğraflar'a, **Dosyalar'a Kaydet**
-  Dosyalar uygulamasına kaydeder. Tarayıcıda resim paylaşılır ya da indirilir. Resim nota eklenmez.
-  **Yazı tahtasını devre dışı bırak** bu karttaki çizimi siler.
+  **Yazı tahtasını devre dışı bırak** eklenmektedir. **Yazı tahtasını kaydet** çizimi beyaz zeminli
+  bir PNG resmi olarak paylaşım sayfasında açmaktadır: **Görüntüyü Kaydet** Fotoğraflar'a,
+  **Dosyalar'a Kaydet** Dosyalar uygulamasına kaydetmektedir. Tarayıcıda resim paylaşılmakta veya
+  indirilmektedir; resim nota eklenmemektedir. **Yazı tahtasını devre dışı bırak** bu karttaki
+  çizimi silmektedir.
 - Yazı tahtasının açık olup olmadığı ve kalem rengi (açık ve koyu tema için ayrı) her deste için bu
-  cihazda hatırlanır.
+  cihazda hatırlanmaktadır.
 
 <a id="tap-zones-and-swipes"></a>
 ## Dokunma bölgeleri ve kaydırma
 
-**Dokunma bölgeleri** varsayılan olarak açıktır; kart dokuz bölgeye (3×3) ayrılır:
+**Dokunma bölgeleri** varsayılan olarak açıktır ve kartı dokuz bölgeye (3×3) ayırmaktadır:
 
-- Soru tarafında kartın herhangi bir yerine dokunmak cevabı açar.
-- Cevap tarafında sol sütun **Tekrar**, sağ sütun **İyi** olarak cevaplar; orta sütun bir şey yapmaz.
-- Bağlantılar, ses oynatıcıları, yazı kutuları ve seçili metin kendi dokunmalarını alır.
+- Soru tarafında kartın herhangi bir yerine dokunmak cevabı açmaktadır.
+- Cevap tarafında sol sütun **Tekrar**, sağ sütun **İyi** olarak cevaplamakta, orta sütun ise bir
+  işlem yapmamaktadır.
+- Bağlantılar, ses oynatıcıları, yazı kutuları ve seçili metin kendi dokunmalarını almaktadır.
 
-**Kaydırma hareketleri** varsayılan olarak kapalıdır. Açtığında sola kaydırma ⋮ menüsünü açar,
-sağa kaydırma **Desteler**'e döner; yukarı ve aşağı boştur. Yatay kaydırma kartın her yerinde
-çalışır. Yukarı ve aşağı kaydırma ise uzun kartı kaydırabilmen için yalnızca ekranın sol veya sağ
-kenarından başlayınca sayılır.
+**Kaydırma hareketleri** varsayılan olarak kapalıdır. Açıldığında sola kaydırma ⋮ menüsünü açar ve sağa
+kaydırma **Desteler**'e dönmektedir; yukarı ve aşağı kaydırmaya bir işlem atanmamıştır.
+Yatay kaydırma kartın her yerinde çalışmaktadır. Yukarı ve aşağı kaydırma ise uzun kartın
+kaydırılabilmesi için yalnızca ekranın sol veya sağ kenarından başladığında sayılmaktadır.
 
-Cevap veren bir hareket soru tarafında önce cevabı açar; aynı hareket cevap tarafında puanlar.
-Böylece görmediğin bir cevap yanlışlıkla puanlanmaz.
+Cevap veren bir hareket soru tarafında önce cevabı açmakta, aynı hareket cevap tarafında ise
+puanlamaktadır; böylece görülmemiş bir cevap yanlışlıkla puanlanmamaktadır.
 
-Bölgeleri, yönleri ve hassasiyeti **Ayarlar › Kontroller › Dokunma ve kaydırma** bölümünden
-değiştirirsin; başlıktaki **?** düğmesi ayrıntılı bir yardım açar. Bkz. [Ayarlar](16-settings.md).
+Bölgeler, yönler ve hassasiyet **Ayarlar › Kontroller › Dokunma ve kaydırma** bölümünden
+değiştirilmektedir; başlıktaki **?** düğmesi ayrıntılı bir yardım açmaktadır.
+Bkz. [Ayarlar](16-settings.md).
 
 <a id="keyboard-shortcuts"></a>
 ## Klavye kısayolları
 
-iPhone'a bağlı bir klavyeyle ve web sürümünde şu tuşlar çalışır:
+iPhone'a bağlı bir klavyede ve web sürümünde şu tuşlar çalışmaktadır:
 
 | Tuş | İşlev |
 | --- | --- |
@@ -337,82 +371,87 @@ iPhone'a bağlı bir klavyeyle ve web sürümünde şu tuşlar çalışır:
 | `Z` veya `U` | Geri al |
 | Esc | Desteler'e dön |
 
-İlk dokuz tuşu **Ayarlar › Kontroller › Klavye** bölümünden değiştirebilirsin. `Z` ve `U`
-değiştirilemez; bunlardan birini başka bir işe atarsan o tuş geri almayı bırakır. Bir menü açıkken
-veya yazı kutusuna yazarken kısayollar çalışmaz; basılı tutulan tuş yalnızca bir kez sayılır.
+İlk dokuz tuş **Ayarlar › Kontroller › Klavye** bölümünden değiştirilebilmektedir. `Z` ve `U`
+değiştirilememektedir; bunlardan biri başka bir işe atanırsa o tuş geri alma işlevini
+yitirmektedir. Bir menü açıkken veya yazı kutusuna yazılırken kısayollar çalışmamakta, basılı
+tutulan tuş yalnızca bir kez sayılmaktadır.
 
-> **Web sürümünde:** Ayrıca `Ctrl+Z` (Mac'te `Cmd+Z`) geri alır, `Ctrl+1` … `Ctrl+7` bayrak koyar.
+> **Web sürümünde:** Ayrıca `Ctrl+Z` (Mac'te `Cmd+Z`) geri almakta, `Ctrl+1` … `Ctrl+7` bayrak
+> koymaktadır.
 
-> **Anki'den farkı:** Anki'deki `E` (notu düzenle), `=` (notu göm), `!` (notu askıya al) ve `O`
-> (seçenekler) tuşları bağlı değildir; bunları ⋮ menüsünden yaparsın. Yinele için tuş yoktur.
+> **Anki'den farkı:** Anki'de deste seçeneklerini açan `O` tuşu ile `E` (notu düzenle), `=` (notu
+> göm) ve `!` (notu askıya al) tuşları TusAnkim'de bağlı değildir; bu işlemler ⋮ menüsünden
+> yapılmaktadır. Yineleme için tuş
+> bulunmamaktadır.
 
 <a id="timebox"></a>
 ## Zaman kutusu
 
-**Ayarlar › İnceleme › Zamanlama › Zaman kutusu sınırı** ile bir süre ver (örneğin 20 dk; 0 kapalı,
-varsayılan). Süre dolduktan sonra bir kartı cevapladığında **Zaman kutusu** penceresi o sürede
-kaç kart çalıştığını söyler:
+**Zaman kutusu**, çalışmayı belirli sürelik bloklara bölen sayaçtır. Süre **Ayarlar › İnceleme ›
+Zamanlama › Zaman kutusu sınırı** ile verilmektedir (örneğin 20 dk; varsayılan 0, yani kapalı). Süre dolduktan sonra bir kart cevaplandığında **Zaman kutusu** penceresi
+o sürede çalışılan kart sayısını göstermektedir:
 
 - **Devam** yeni bir süre başlatır.
-- **Bitir** seni **Desteler** listesine götürür.
+- **Bitir** **Desteler** listesine döner.
 
-Süre gerçek saatle ölçülür; uygulama arka planda olsa da işler. Başka desteye geçince veya sınırı
-değiştirince süre baştan başlar.
+Süre gerçek saatle ölçülür ve uygulama arka plandayken de işlemektedir. Başka desteye
+geçildiğinde veya sınır değiştirildiğinde süre baştan başlamaktadır.
 
 <a id="auto-advance"></a>
 ## Otomatik ilerleme
 
-Otomatik ilerleme, belirlediğin süre dolunca cevabı kendiliğinden açar ve sonra seçtiğin işlemi
-uygular. İki şey birlikte gerekir:
+Otomatik ilerleme, belirlenen süre dolduğunda cevabı kendiliğinden açmakta ve ardından seçilen
+işlemi uygulamaktadır. İki koşulun birlikte sağlanması gerekmektedir:
 
 1. **Ayarlar › Yeni çalışma ekranı › Yanıt düğmeleri › Otomatik ilerleme** açık olmalıdır
    (varsayılan kapalı; iki düzende de geçerlidir).
 2. Kartın destesinde **Otomatik ilerleme** ayarlarında **Soruyu gösterme süresi** veya
    **Cevabı gösterme süresi** 0'dan büyük olmalıdır (varsayılan 0, yani kapalı).
 
-Cevap süresi dolunca varsayılan işlem **Kartı göm**'dür; **Tekrar**, **Zor**, **İyi** olarak
-yanıtlamayı veya yalnızca **Süre doldu** uyarısını seçebilirsin. Otomatik verilen cevaplar normal
-cevaptır ve geri alınabilir. Bir menü veya pencere açıkken, başka bir ekrana geçtiğinde, uygulama
-arka plandayken ve yazı tahtası açıkken süre duraklar. Bkz.
-[Deste seçenekleri](06-deck-options.md#auto-advance).
+Cevap süresi dolduğunda varsayılan işlem **Kartı göm**'dür; bunun yerine **Tekrar**, **Zor**,
+**İyi** olarak yanıtlamak veya yalnızca **Süre doldu** uyarısı göstermek seçilebilmektedir.
+Otomatik verilen cevaplar normal cevap sayılır ve geri alınabilmektedir. Bir menü veya pencere
+açıkken, başka bir ekrana geçildiğinde, uygulama arka plandayken ve yazı tahtası açıkken süre
+duraklamaktadır. Bkz. [Deste seçenekleri](06-deck-options.md#auto-advance).
 
 <a id="learn-ahead"></a>
 ## Öğrenme kartlarını beklerken
-<!-- Uygulamada: Çalışma ekranı › bekleme durumu › "Şimdilik hepsi bu kadar!" başlığının yanındaki ⓘ (yeni, app/(tabs)/index.tsx:3167) → bilgi sayfası; "Daha fazla bilgi" → bu bölüm -->
+<!-- Uygulamada: Çalışma ekranı › bekleme durumu › "Şimdilik hepsi bu kadar" başlığının yanındaki ⓘ (yeni, app/(tabs)/index.tsx:3167) → bilgi sayfası; "Daha fazla bilgi" → bu bölüm -->
 
-Hazır kartlar bitti ama öğrenme adımı süren kartlar varsa **Şimdilik hepsi bu kadar!** ekranı ve
-büyük bir geri sayım görünür. Geri sayım bitince sıradaki kart kendiliğinden gelir.
+Hazır kartlar bitmiş, ancak öğrenme adımı süren kartlar varsa **Şimdilik hepsi bu kadar** ekranı
+ve büyük bir geri sayım görünmektedir. Geri sayım bittiğinde sıradaki kart kendiliğinden
+gelmektedir.
 
 - **Önceden öğrenme sınırı** (**Ayarlar › İnceleme › Zamanlama**, varsayılan 20 dk): Başka kart
-  kalmadığında, bu süreden az kalmış öğrenme kartları beklemeden gösterilir. Geri sayım, kartın bu
-  pencereye girdiği ana kadar sürer.
-- **⚡ Beklemeden çalış:** Bu destede adım süresi dolmamış bütün öğrenme kartlarını hemen getirir.
-  Her kart bir kez gelir; cevapladıktan sonra kendi süresine göre döner.
-- **Bekleme ayarları** Ayarlar'ı açar; sınır **İnceleme** bölümündedir.
+  kalmadığında bu süreden az kalmış öğrenme kartları beklemeden gösterilmektedir. Geri sayım, kartın
+  bu pencereye girdiği ana kadar sürmektedir.
+- **⚡ Beklemeden çalış:** Bu destede adım süresi dolmamış bütün öğrenme kartlarını hemen
+  getirmektedir. Her kart bir kez gelmekte, cevaplandıktan sonra kendi süresine göre dönmektedir.
+- **Bekleme ayarları** Ayarlar'ı açmaktadır; sınır **İnceleme** bölümündedir.
 
-Filtrelenmiş destelerde önceden öğrenme uygulanmaz; öğrenme kartları süresi dolunca gelir.
+Filtrelenmiş destelerde önceden öğrenme uygulanmamakta, öğrenme kartları süresi dolduğunda
+gelmektedir.
 
 <a id="finished"></a>
-## Bitiş ekranı (Tebrikler)
-<!-- Uygulamada: Çalışma ekranı › bitiş durumu › "Tebrikler!" başlığının yanındaki ⓘ (yeni, app/(tabs)/index.tsx:3260) → bilgi sayfası; "Daha fazla bilgi" → bu bölüm -->
+## Bitiş ekranı (Bugünlük bitti)
+<!-- Uygulamada: Çalışma ekranı › bitiş durumu › "Bugünlük bitti" başlığının yanındaki ⓘ (yeni, app/(tabs)/index.tsx:3260) → bilgi sayfası; "Daha fazla bilgi" → bu bölüm -->
 
-Bugün gösterilecek kart kalmayınca **Tebrikler!** ekranı açılır. Yeni kart sınırı olmadığı için bu
-ekran, destedeki yeni kartlar da bittiğinde gelir.
+Bugün gösterilecek kart kalmadığında **Bugünlük bitti** ekranı açılmaktadır. Yeni kart sınırı
+bulunmadığı için bu ekran, destedeki yeni kartlar da bittiğinde gelmektedir.
 
-- Yarın vadesi gelecek kartlar varsa büyük sayaç, yeni çalışma gününe (varsayılan 04:00) kalan
-  süreyi gösterir.
-- **Günlük tekrar limiti doldu** yazıyorsa bekleyen tekrar kartları vardır;
-  **Tekrar limitini artır** deste ayarlarında ilgili alanı açar
+- Yarın vadesi gelecek kartlar varsa büyük sayaç yeni çalışma gününe kalan süreyi göstermektedir.
+- **Günlük tekrar limiti doldu** yazıyorsa bekleyen tekrar kartları vardır; **Tekrar limitini
+  artır** deste ayarlarında ilgili alanı açmaktadır
   ([Deste seçenekleri](06-deck-options.md#daily-limits)).
-- **🎯 Özel çalışma** ek bir çalışma oturumu kurar ve aynı ekranda başlatır
+- **Özel çalışma** ek bir çalışma oturumu kurmakta ve aynı ekranda başlatmaktadır
   ([Özel çalışma](11-filtered-decks.md#custom-study)).
-- **💤 … gömülü kartı şimdi aç** bugün gömülen kartları hemen geri getirir.
-- Filtrelenmiş bir deste bittiğinde **🔄 Yeniden oluştur** desteyi kayıtlı kurallarıyla yeniden
-  toplar. Boşaltılmış bir filtrelenmiş destede **Filtreli deste boş** yazar.
-- Destede hiç kart yoksa **Bu Deste Henüz Boş** ve **Kart Ekle** görünür.
+- **… gömülü kartı şimdi aç** bugün gömülen kartları hemen geri getirmektedir.
+- Filtrelenmiş bir deste bittiğinde **Yeniden oluştur** desteyi kayıtlı kurallarıyla yeniden
+  toplamaktadır. Boşaltılmış bir filtrelenmiş destede **Filtreli deste boş** yazmaktadır.
+- Destede hiç kart yoksa **Bu Deste Henüz Boş** ve **Kart Ekle** görünmektedir.
 
-Altta **Bugün tüm destelerde N cevap verdin** satırı, bugün bütün destelerde verdiğin cevap
-sayısını gösterir; aynı karta birden çok cevap ayrı sayılır.
+Alttaki **Bugün tüm destelerde N cevap verdin** satırı bugün bütün destelerde verilen cevap
+sayısını göstermektedir; aynı karta verilen birden çok cevap ayrı sayılmaktadır.
 
 ## İlgili konular
 

@@ -1,5 +1,5 @@
 {
-  "sourceNote": "Resmî ÖSYM sınav takvimi esas alınmıştır; tarih değişiklikleri için osym.gov.tr kontrol edilmelidir.",
+  "sourceNote": "Tarihler, ÖSYM’nin sınav takvimine dayanmaktadır. Takvimde yapılan değişiklikler osym.gov.tr adresinden kontrol edilmelidir.",
   "exams": [
     {
       "id": "2027-1",

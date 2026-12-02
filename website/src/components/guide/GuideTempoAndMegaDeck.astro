@@ -76,12 +76,13 @@ const xTicks = [1, 60, 120, 180];
           Hazırlık süresine göre günlük tempo
         </h2>
         <p class="text-inkMuted mt-3 leading-relaxed">
-          Kendine en yakın profili bul. Sayılar TusAnkim’in <span lang="en">FSRS-6</span> simülatöründen: {num(catalog.totals.cards)} kartın
-          tamamı, %{retention} hedef hatırlama. Her profilde önce yeni kart ve tekrar, sınavdan önceki son günlerde yalnız tekrar ve deneme var.
+          Aşağıdaki sayılar, {num(catalog.totals.cards)} kartın tamamının TusAnkim’in
+          <span lang="en">FSRS-6</span> simülatöründe (%{retention} hedef hatırlama) çalıştırılmasıyla hesaplanmıştır. Her profilde önce yeni kart ve tekrar,
+          sınavdan önceki son günlerde yalnız tekrar ve deneme yer almaktadır.
         </p>
       </div>
       <a href="/calisma-plani/" class="button-primary shrink-0 self-start lg:self-auto">
-        Kendi tarihinle hesapla
+        Sınav tarihine göre planla
       </a>
     </div>
 
@@ -117,9 +118,9 @@ const xTicks = [1, 60, 120, 180];
           Deste büyüklüğü neden önemli?
         </h3>
         <p class="text-inkMuted mt-3 leading-relaxed">
-          Günde {P} yeni kartla {H} gün çalıştığını düşün. {totalCardsLabel} kartlık paketin ilk turu {mine.finishDay ?? H}. günde biter;
-          kalan günler tekrar ve deneme için kalır. {megaCardsLabel} kartlık bir deste aynı hızla {H} günde bitmez ve sınava kadar yeni kart açarsın.
-          İlk aylarda iki destede günlük kart sayısı birbirine yakındır.
+          Günde {P} yeni kartla {H} gün çalışıldığında ilk aylarda iki destedeki günlük kart sayısı birbirine yakındır.
+          {totalCardsLabel} kartlık paketin ilk turu {mine.finishDay ?? H}. günde bitmekte, kalan günler tekrar ve deneme için kalmaktadır.
+          {megaCardsLabel} kartlık bir deste aynı hızla {H} günde bitmemekte ve sınava kadar yeni kart açılmaya devam edilmektedir.
         </p>
         <dl class="mt-6 space-y-4">
           <div>
@@ -131,7 +132,7 @@ const xTicks = [1, 60, 120, 180];
               <div class="guide-meter" role="img" aria-label={`${H}. günde ${totalCardsLabel} kartın ${pct(mine.memorizedPct)} kadarı hafızada`}>
                 <span style={`width: ${mine.memorizedPct}%`}></span>
               </div>
-              <p class="mt-1 text-xs text-inkMuted">İlk tur {mine.finishDay ?? H}. günde biter; kalan günler yalnız tekrara ve denemeye kalır.</p>
+              <p class="mt-1 text-xs text-inkMuted">İlk tur {mine.finishDay ?? H}. günde biter; kalan günler yalnızca tekrara ve denemeye ayrılır.</p>
             </dd>
           </div>
           <div>
@@ -143,7 +144,7 @@ const xTicks = [1, 60, 120, 180];
               <div class="guide-meter guide-meter-warm" role="img" aria-label={`${H}. günde ${megaCardsLabel} kartın ${pct(mega.memorizedPct)} kadarı hafızada`}>
                 <span style={`width: ${mega.memorizedPct}%`}></span>
               </div>
-              <p class="mt-1 text-xs text-inkMuted">{H} günde ilk tur bitmez; son güne kadar yeni kart açmaya devam edersin.</p>
+              <p class="mt-1 text-xs text-inkMuted">{H} günde ilk tur bitmez; son güne kadar yeni kart açılmaya devam edilir.</p>
             </dd>
           </div>
         </dl>
@@ -179,8 +180,8 @@ const xTicks = [1, 60, 120, 180];
         </svg>
         <p class="mt-2 text-xs text-inkMuted">
           Kaynak: TusAnkim <span lang="en">FSRS-6</span> simülatörü (%{retention} hedef hatırlama).
-          Günlük sınırları <a href="/yardim/deste-secenekleri/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">deste seçenekleri rehberinde</a>,
-          kendi eğrini <a href="/calisma-plani/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">Çalışma Planı aracında</a> görebilirsin.
+          Günlük sınırlar <a href="/yardim/deste-secenekleri/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">deste seçenekleri rehberinde</a>,
+          kişisel eğri ise <a href="/calisma-plani/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">Çalışma Planı aracında</a> yer almaktadır.
         </p>
       </figure>
     </div>

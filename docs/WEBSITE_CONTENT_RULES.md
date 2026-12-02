@@ -14,7 +14,7 @@ Okura görünen metinde editöryal not, yapılacak iş veya iç strateji etiketi
   - *"2027 kılavuzu çıkınca bu sayfa güncellenecek"*, *"henüz yayımlanmadı"*, *"yeniden kontrol edilip güncellenecek"* gibi bakım vaatleri.
   - `[DOĞRULA: ...]` gibi taslak işaretleri.
   - `Markalı`, `Yumuşak`, `Markasız` etiketleri. Veri dosyasında `tone` alanında kalabilir, arayüzde basılmaz.
-  - *"siz"* dili (*"Ne yapabilirsiniz?"*, *"yapabilirsiniz"*).
+  - *"sen"* ve *"siz"* hitabı (*"Ne yapmalısın?"*, *"yapabilirsiniz"*).
 - **Doğru kullanım:**
   - Her resmî kuralın yanına dönemini doğal biçimde yaz: *"2026-TUS 2. dönem kılavuzuna göre..."*
   - `boundaryNote` kalıcı bir sınır cümlesidir: *"Kesin tarih ve kurallar için ilgili dönemin ÖSYM kılavuzu esas alınmalıdır."*
@@ -24,13 +24,13 @@ Okura görünen metinde editöryal not, yapılacak iş veya iç strateji etiketi
 
 ## 2. Yazı şeması ve arama/yapay zekâ yapısı
 
-Her yazı aynı sırada ilerler. Yeni ve revize yazılarda (sıra ≥ 9) ana gövde **600–900 kelime** olur (tablo dâhil, SSS hariç).
+Her yazı aynı sırada ilerler. Ana gövde **450–900 kelime** olur (tablo dâhil, SSS hariç); uzunluğa ulaşmak için tekrar ya da dolgu eklenmez.
 
 1. **Soru başlığı (`questionH1`):** Adayın arama kutusuna yazdığı doğal soru. Cümle düzeni (yalnız ilk harf ve özel adlar büyük), ≤ 75 karakter.
 2. **Doğrudan cevap (`directAnswer`):** İlk 2–3 kısa cümle soruyu bağlamsız yanıtlar. Evet/hayır sorusunda ilk sözcük **Evet** ya da **Hayır** olur. Sayfada `#hizli-cevap` olarak basılır ve `SpeakableSpecification` ile işaretlenir.
-3. **Neden böyle sanılıyor? (`whyMisconceived`):** 2–3 kısa paragraf; adaylar arasındaki yanlış inanışlar kendi cümlelerimizle.
+3. **Yaygın inanışlar (`whyMisconceived`):** *"İnternetteki yaygın inanışlar şu şekildedir: …"* kalıbıyla açılan bir ya da iki paragraf.
 4. **Doğrusu (`truthParagraphs` + `table`):** 3–4 paragraf ve bir tablo. Her olgusal iddianın yanında dönemi, ilk geçtiği yerde satır içi kaynak bağlantısı olur. Tabloda metinde dayanağı olmayan sayı bulunmaz.
-5. **Ne yapmalısın? (`actionSteps`):** 3–5 somut, bugün uygulanabilir adım, sen diliyle. Başlığı şablon basar.
+5. **Önerilen adımlar (`actionSteps`):** 3–5 somut adım, edilgen kurumsal dille (*"… kontrol edilmelidir"*); gövdede geçen bilgiyi tekrar etmez. Başlığı şablon basar.
    - **SSS (`faq`, isteğe bağlı):** 3–5 gerçek arama sorusu; her yanıt 1–3 cümle, ilk cümle cevabın kendisi. `<details>` akordeonu ve `FAQPage` JSON-LD olarak basılır.
 6. **Sınır uyarısı (`boundaryNote`):** 1–2 cümle. Tıbbi tanı, tedavi ya da doz tavsiyesi vermez.
 7. **Kaynaklar (`sources`):** En az 2 kaynak. Resmî belge, hakemli makale ya da sitemizin açık veri sayfası. Kendi sayfalarımız **site içi göreli yolla** yazılır (`/tus-cikmis-sorular-ve-analiz/`), mutlak `tusankim.com` adresiyle değil; şablon JSON-LD `citation` alanında bunları sitenin adresine çevirir.
@@ -56,13 +56,12 @@ Her yazı aynı sırada ilerler. Yeni ve revize yazılarda (sıra ≥ 9) ana gö
 
 ## 3. Yazım dili (sitenin geri kalanıyla aynı)
 
-- **Hitap:** Her yerde **sen**. Kendimizden **biz** diye söz ederiz. *"Siz"*, *"adaylarımız"*, *"değerli hekimler"* yok.
-- **Cümle:** Kısa, cümle başına tek fikir, yeni ve revize yazılarda **≤ 25 kelime**.
-- **Ton:** Sakin, somut, veriye dayalı. Ünlem, emoji, espri, slogan, büyük harfli vurgu yok.
+- **Üslup:** `docs/YAZIM_DILI.md` bağlayıcıdır: kurumsal dil, tam yüklem (*-dır, -mıştır, -maktadır*), hitap yok, tekrar yok, kaynak cümlesi kaynaktan fazlasını söylemez.
+- **Cümle:** Bir cümle **≤ 25 kelime** olur; bağlı bilgiler yine de bağlaçla bağlanır, kesik kesik yazılmaz.
 - **Yasak sözcük ve kalıplar:**
-  - Boş fiiller: *sunar, sağlar, imkân tanır, olanak verir, öne çıkar, gerçekleştirilir*.
+  - Boş fiiller: *sunar, sağlar, imkân tanır, olanak verir, öne çıkar*.
   - Dolgu: *kapsamlı, eksiksiz, modern, yenilikçi, güçlü, eşsiz, en iyi, başarıya giden yol, altın öneri, hayalindeki branş*.
-  - Kalıplar: *"Bu sayede"*, *"Böylece"*, *"Kısacası"*, *"Unutma ki"*, `&`, kaynaksız net artışı ya da başarı vaadi.
+  - Kalıplar: *"Özetle"*, *"Kısacası"*, *"Unutma ki"*, `&`, kaynaksız net artışı ya da başarı vaadi.
 - **Telif, marka, dürüstlük:**
   - ÖSYM soru kökü, şıkları ya da soru metni yazılmaz.
   - Kişi adı yazılmaz; imza `TusAnkim`. Bağımsız hekim editör onayı tamamlanana kadar `Person` ya da `reviewedBy` şeması eklenmez.

@@ -10,7 +10,6 @@ import ref from '../../data/generated/references-summary.json';
 
 const t = catalog.totals;
 const cards = num(t.cards);
-const topicCoverage = ref.overall.konuKapsamiOran.toLocaleString('tr-TR', { minimumFractionDigits: 1 });
 
 const img = (name: string) => ({
   src: `/images/vitrin/${name}-1920.webp`,
@@ -34,36 +33,36 @@ const slides: Slide[] = [
     ...img('slayt-2'), tone: '#8a3409', focus: 92, focusY: 40, ratio: '1', copy: '31vw', align: 'start',
     alt: 'Turuncu zeminde bilgisayarda Anatomi kartı, tablette Desteler, telefonda Kronometre.',
     title: 'Telefonda, tablette, bilgisayarda',
-    text: 'iPhone uygulamasını geliştiriyoruz. Bugün Mac, Windows, iPad ve Android’de tarayıcıdan ücretsiz kullanabilirsin; internet yokken de açılır.',
+    text: 'TusAnkim, uyumlu tarayıcılarda ücretsiz çalışmakta ve internet olmadan da açılabilmektedir. iPhone uygulaması geliştirilmektedir.',
     href: SITE.webAppUrl, cta: 'Tarayıcıda aç', external: true,
   },
   {
     ...img('slayt-3'), tone: '#3a2a78', focus: 90, focusY: 12, ratio: '.8', copy: '38vw', align: 'start',
     alt: 'Mor zeminde elde tutulan telefonda TusAnkim Desteler ekranı ve TUS Kartları.',
-    title: `${t.courses} ders, ${num(t.topicSubdecks)} konu destesi hazır`,
-    text: `${cards} kart konularına göre ayrılmış. Kendi Anki destelerini de görselleri ve tekrar geçmişiyle getirebilirsin.`,
-    href: '/ozellikler/', cta: 'Özelliklere bak',
+    title: `${t.courses} ders ve ${num(t.topicSubdecks)} konu destesi`,
+    text: `${cards} kart, konu destelerine ayrılmıştır. Anki desteleri de görselleri ve tekrar geçmişiyle aktarılabilmektedir.`,
+    href: '/ozellikler/', cta: 'Özellikler',
   },
   {
     ...img('slayt-4'), tone: '#132238', focus: 100, ratio: '1', copy: '36vw', align: 'start',
     alt: 'Lacivert masadaki bilgisayarda Mikrobiyoloji kartı ve FSRS tekrar aralıkları.',
-    title: 'Ne zaman tekrar edeceğini FSRS-6 söyler',
-    text: 'Kartı ne kadar kolay hatırladığını işaretle. Bir sonraki tekrar gününü cevaplarına bakarak hesaplar.',
+    title: 'FSRS-6 ile tekrar zamanlaması',
+    text: 'FSRS-6, sonraki tekrar gününü her kartta işaretlenen hatırlama kolaylığına göre hesaplayan zamanlama yöntemidir.',
     href: '/yardim/fsrs/', cta: 'FSRS nasıl çalışır?',
   },
   {
     ...img('slayt-5'), tone: '#111820', focus: 80, focusY: 30, ratio: '.8', copy: '38vw', align: 'start',
     alt: 'Akşam masasında elde tutulan iPhone’da TusAnkim Çalışma Takvimi.',
-    title: 'Ne kadar çalıştığını takvimde gör',
-    text: 'Kronometreyle tuttuğun süreler ve kart tekrarların aynı takvime düşer. Hangi gün neye ne kadar zaman verdiğin ortada.',
-    href: '/yardim/kronometre/', cta: 'Kronometreye bak',
+    title: 'Çalışma süresi kaydı',
+    text: 'Kronometreyle tutulan süreler ve kart tekrarları, çalışma takviminde gün gün gösterilmektedir.',
+    href: '/yardim/kronometre/', cta: 'Kronometre',
   },
   {
     ...img('slayt-6'), tone: '#3b2a1a', focus: 0, focusY: 22, ratio: '4 / 3', copy: '30vw', align: 'end',
     alt: 'Ahşap masada bilgisayarda İstatistikler, telefonda Kronometre; yanında kitap ve notlar.',
-    title: 'Sınava kadar her gün ne kadar?',
-    text: 'Sınav tarihini, derslerini ve çalışma günlerini seç; günlük yeni kart, tekrar ve süreyi gör.',
-    href: '/calisma-plani/', cta: 'Çalışma planını hesapla',
+    title: 'Günlük çalışma planı',
+    text: 'Çalışma planı aracı, sınav tarihine, derslere ve çalışma günlerine göre günlük yeni kart, tekrar ve süreyi hesaplamaktadır.',
+    href: '/calisma-plani/', cta: 'Çalışma planı hesaplama',
   },
 ];
 ---
@@ -95,17 +94,17 @@ const slides: Slide[] = [
             {i === 0 ? (
               <>
                 <h1 id="hero-title" class="hero-title display tracking-tightest">
-                  {cards} TUS kartı. <em>Unutmadan önce tekrar</em>
+                  {cards} TUS kartı ile <em>aralıklı tekrar</em>
                 </h1>
                 <p data-speakable class="hero-slide-text">
-                  Bugün hangi kartı tekrar edeceğini sen düşünme. TusAnkim cevaplarına bakar,
-                  <span lang="en" class="whitespace-nowrap">FSRS-6</span> ile hesaplar. Kartlar, son 6 TUS’ta çıkan konuların %{topicCoverage}’sini karşılıyor.
+                  TusAnkim, her kartın tekrar gününü verilen cevaplara göre
+                  <span lang="en" class="whitespace-nowrap">FSRS-6</span> ile hesaplamaktadır.
                 </p>
                 <div class="hero-slide-actions">
                   <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-primary">
                     Ücretsiz başla<span class="sr-only"> (yeni sekmede açılır)</span>
                   </a>
-                  <a href="#demo-bolumu" class="hero-btn hero-btn-ghost">Kartları burada dene</a>
+                  <a href="#demo-bolumu" class="hero-btn hero-btn-ghost">Demo kartlar</a>
                 </div>
               </>
             ) : (

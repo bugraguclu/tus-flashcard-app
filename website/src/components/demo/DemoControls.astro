@@ -16,7 +16,7 @@ const { prefix = 'demo' } = Astro.props;
   </div>
   <div data-demo-dialog-body class="demo-dialog-body"></div>
   <div data-demo-dialog-footer class="demo-dialog-footer" hidden></div>
-  <p class="demo-dialog-note">Canlı deneme · Yanıtların bu sayfada kalır; sayfa yenilenince sıfırlanır.</p>
+  <p class="demo-dialog-note">Canlı deneme · Yanıtlar sayfa yenilendiğinde silinmektedir.</p>
 </dialog>
 {(['chevron-down', 'cards', 'check', 'search', 'add', 'back', 'folder', 'deck'] as const).map((name) => (
   <template data-demo-icon={name}><DemoIcons name={name} /></template>

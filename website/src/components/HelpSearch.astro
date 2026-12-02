@@ -18,7 +18,7 @@ const inputId = id === 'faq' ? 'faq-q' : 'help-filter';
     </svg>
     <input id={inputId} type="search" autocomplete="off" enterkeyhint="search" maxlength="120"
       role="combobox" aria-expanded="false" aria-controls={`${id}-results`} aria-autocomplete="list"
-      placeholder="Aradığını bulmana nasıl yardımcı olabiliriz?" />
+      placeholder="Rehberlerde ve araçlarda ara" />
     <button id={`${id}-clear`} data-search-clear type="button" aria-label="Aramayı temizle" hidden>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
     </button>
@@ -27,8 +27,8 @@ const inputId = id === 'faq' ? 'faq-q' : 'help-filter';
     <div id={`${id}-results`} role="listbox" aria-label="Eşleşen sonuçlar" data-search-results></div>
     <div data-search-empty class="help-search-empty" hidden>
       <p>Sonuç bulunamadı</p>
-      <p>Farklı bir kelime deneyebilir ya da doğrudan bize yazabilirsin.</p>
-      <a href="/destek/" class="button-primary">Bize Ulaşın</a>
+      <p>Farklı bir kelimeyle yeniden aranabilir ya da destek sayfası üzerinden doğrudan yazılabilir.</p>
+      <a href="/destek/" class="button-primary">İletişim</a>
     </div>
   </div>
   <span class="sr-only" role="status" data-search-status></span>

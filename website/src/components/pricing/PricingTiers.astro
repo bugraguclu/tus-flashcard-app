@@ -17,7 +17,7 @@ const FaqHeading = level;
 
 // Photo above each plan (real app screens composited onto AI-made scenes, design-sources/).
 const photos: Record<string, { src: string; alt: string; ribbon?: string; labels: string[] }> = {
-  free: { src: '/images/vitrin/plan-ucretsiz.webp', alt: 'Masada oturan bir öğrenci elindeki telefonda TusAnkim İstatistiklerini gösteriyor.', labels: ['Kendi destelerin'] },
+  free: { src: '/images/vitrin/plan-ucretsiz.webp', alt: 'Masada oturan bir öğrenci elindeki telefonda TusAnkim İstatistiklerini gösteriyor.', labels: ['Kişisel desteler'] },
   gold: { src: '/images/vitrin/plan-reklamsiz.webp', alt: 'Beyaz önlüklü bir hekim masada çalışıyor: dizüstü bilgisayarda TusAnkim Çalışma Takvimi, masadaki telefonda Desteler.', labels: ['Reklamsız', 'Kart limiti yok'] },
   'study-cards': { src: '/images/vitrin/plan-tum-kartlar.webp', alt: 'Kütüphane masasında dizüstü bilgisayarda TusAnkim Patoloji kartı, tablette çalışan Kronometre.', ribbon: 'Tüm kartlar', labels: [`${num(catalog.totals.cards)} kart`, 'Ömür boyu'] },
 };
@@ -88,7 +88,7 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
 
   <p class="mt-8 text-sm text-inkMuted leading-relaxed max-w-3xl">
     <strong class="text-ink">{offer.clubProgram.kicker}:</strong> {offer.clubProgram.text}{' '}
-    <a href="/destek/" class="text-teal underline underline-offset-2 hover:text-tealDark">Destek sayfasından başvurabilirsin</a>.
+    <a href="/destek/" class="text-teal underline underline-offset-2 hover:text-tealDark">Başvuru destek sayfasından</a> yapılabilmektedir.
   </p>
 </div>
 

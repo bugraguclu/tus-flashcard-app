@@ -265,7 +265,7 @@ counting too.
 Open it with the calendar button in the Stopwatch's header, the **Your Study Calendar** card under
 the timeline, or the **Study Calendar** card of the orange study tools button.
 
-- At the top are the **Weekly** / **Monthly** views and the previous and next arrows; the calendar
+- At the top are the **Weekly** / **Monthly** / **Range** views and the previous and next arrows; the calendar
   opens on **Weekly** with the list at today. Tap a day to scroll the list below to it; tap a dimmed
   day of the neighbouring month to switch to that month.
 - In **Weekly** view a chart under the days shows the hours studied on each day.

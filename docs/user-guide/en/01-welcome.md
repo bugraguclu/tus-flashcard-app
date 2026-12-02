@@ -44,17 +44,18 @@ free.
 <a id="your-data"></a>
 ## Where is your data kept?
 
-- Your collection is in a local database on iPhone or browser storage in the web preview; the app
-  does not automatically sync cards or study history to a server. You can study without an account.
-  Builds configured with an account server offer optional accounts that send name, email and
-  account information to that server; they do not sync the collection.
+- Your collection is in a local database on iPhone or browser storage in the web preview. You can
+  study without an account. Builds configured with an account server offer optional accounts that
+  send name, email and account information to that server. Cards and study history reach the
+  server, and sync between iPhone and web, only after you choose **Turn on sync** on the
+  **Account** screen (the first row of **Settings**).
 - Local study with installed cards works **offline**. Web first load/caching and downloading the
-  ready-made pack may need internet; account operations also use the network.
+  ready-made pack may need internet; account operations and sync also use the network.
 - **Delete App on iPhone** removes the app's local collection; **Offload App** is a different
   operation that preserves data. Export personal cards and keep backups outside the device before
   deleting the app.
-- There is **no automatic sync** between devices. To move your cards to another device, you
-  export your collection and import it on the other device.
+- Without sync turned on, you move your cards to another device by exporting your collection and
+  importing it on the other device.
   See [Import and export](14-import-export.md).
 - With automatic backups enabled, changes are backed up locally at the configured interval and
   an eligible study window. You can also save personal cards as `.colpkg` with **⋮ › Export**;
@@ -62,8 +63,8 @@ free.
   See [Backups and maintenance](15-backups-and-maintenance.md#share-backup).
 
 > **In the web version:** There is also a preview of the app that runs in the browser
-> (`tusankim.vercel.app`). The collection uses browser storage and has no automatic cloud sync;
-> clearing site data can lose it. The web preview does not validate every iPhone device behavior;
+> (`tusankim.vercel.app`). Unless sync is turned on, the collection lives only in browser storage,
+> so clearing site data can lose it. The web preview does not validate every iPhone device behavior;
 > iPhone is the sole release target.
 
 <a id="tus-card-pack"></a>
@@ -89,9 +90,10 @@ configuration; personal cards are protected during installation. See [TUS card p
 <a id="using-this-guide"></a>
 ## Using this guide
 
-- In the web guide, use the **In this guide** menu and expandable topic groups. Some settings
-  cards in the app have **?** explanations; the proposed Help Center and **Learn more** links
-  from every screen in this documentation are not yet implemented.
+- In the web guide, use the **In this guide** menu and expandable topic groups. In the app, the
+  whole guide opens from **⋮ › Help Center** on the Decks screen and from **Settings › About ›
+  Help and user guide**. Some screens have **?** buttons with a short explanation and a
+  **Learn more** link to the matching article.
 - If you are just starting, read [Key concepts](02-key-concepts.md) and then
   [Quick start](03-quick-start.md).
 - If something goes wrong, see [FAQ and troubleshooting](20-faq.md). If you cannot find a

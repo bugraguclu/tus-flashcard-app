@@ -293,7 +293,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Ürün',
     items: [
       { id: 'ozellikler', hint: 'FSRS-6, Kronometre, Anki aktarımı' },
-      { id: 'hizli-baslangic', hint: 'Anki destelerini 7 adımda getir' },
+      { id: 'hizli-baslangic', hint: 'Anki destelerinin 7 adımda aktarımı' },
       { id: 'fiyatlar', hint: 'Ücretsiz, Gold ve Çalışma Kartları' },
       { id: 'ankimobile-alternatifi', hint: 'AnkiMobile ile karşılaştırma' },
     ],
@@ -304,10 +304,10 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: 'calisma-rehberi', hint: '2027 takvimi, günlük tempo ve dersler' },
       { id: 'calisma-plani', hint: 'Günlük kart ve süre hesabı' },
-      { id: 'puan', hint: 'Netlerinden Temel ve Klinik puan' },
+      { id: 'puan', hint: 'Netlerden Temel ve Klinik puan' },
       { id: 'taban-puanlari', hint: 'Uzmanlık dallarının taban puanları' },
       { id: 'cikmis-sorular', hint: 'Son 6 TUS’ta branş dağılımı' },
-      { id: 'spot-bilgiler', hint: 'Spot bilgiyi aktif tekrara çevir' },
+      { id: 'spot-bilgiler', hint: 'Spot bilginin aktif tekrara çevrilmesi' },
       { id: 'rehber', hint: 'Tercih, dil şartı, sınav günü ve plan' },
     ],
   },

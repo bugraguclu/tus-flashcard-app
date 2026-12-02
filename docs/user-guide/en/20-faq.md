@@ -140,8 +140,10 @@ the pack again with **Unlock cards for free**, and the pack's cards start as new
 <a id="sync"></a>
 ### Do my cards sync between my iPhone and my computer?
 
-No. TusAnkim keeps all your data only on your device; there is no account, cloud or sync. You move
-cards to another device or to Anki with a file. See
+Not by default; TusAnkim keeps your data on your device. In builds with an account server, choosing
+**Turn on sync** on the **Account** screen syncs your cards and study history between iPhone and
+web; see [Where is your data kept?](01-welcome.md#your-data). Without sync, you move cards to another
+device or to Anki with a file. See
 [Using TusAnkim with Anki](19-using-with-anki.md#using-both).
 
 <a id="delete-app"></a>

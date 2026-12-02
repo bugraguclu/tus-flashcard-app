@@ -28,7 +28,7 @@ const pageSchema = {
 ---
 <Layout
   title="TUS Çalışma Planı ve Tempo Hesaplayıcı | TusAnkim"
-  description={`TUS çalışma planı hesaplayıcı: sınav tarihini, derslerini ve çalışma günlerini seç; ${num(catalog.totals.cards)} kart için günlük yeni kart, tekrar ve süreyi FSRS-6 ile gör.`}
+  description={`Çalışma planı hesaplayıcı, sınav tarihi, dersler ve çalışma günlerine göre ${num(catalog.totals.cards)} kart için günlük yeni kart, tekrar ve süreyi FSRS-6 ile hesaplamaktadır.`}
   schema={[crumbs, pageSchema]}
 >
   <section class="page-intro bg-white border-b border-line py-10 sm:py-14">
@@ -40,7 +40,7 @@ const pageSchema = {
       </nav>
       <h1 class="display text-page-title tracking-tightest text-ink max-w-3xl">TUS çalışma planı ve tempo hesaplayıcı</h1>
       <p class="text-inkMuted mt-3 max-w-2xl leading-relaxed">
-        Sınava kalan süreyi, derslerini ve haftada kaç gün çalışacağını seç. Günde kaç yeni kart açacağını, kaç tekrar çıkacağını ve ilk turun ne zaman biteceğini hemen görürsün.
+        Hesaplayıcı, sınava kalan süre, seçilen dersler ve haftalık çalışma günü sayısına göre günlük yeni kart sayısını, beklenen tekrar sayısını ve ilk turun bitiş tarihini göstermektedir.
       </p>
       <a href="/tus-calisma-rehberi/" class="text-link mt-2">
         TUS çalışma rehberi: 2027 sınav takvimi, 11 branş ve en sık yaşanan zorluklar →

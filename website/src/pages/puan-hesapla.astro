@@ -38,7 +38,7 @@ const pageSchema = {
   },
   featureList: [
     'Klinik (%40/%60) ve Temel (%60/%40) ağırlıklı tahmini TUS puan hesabı',
-    '11 ÖSYM TUS branşı için ders ders (100 Temel + 100 Klinik) net girişi',
+    '11 TUS dersi için ders ders (100 Temel + 100 Klinik) net girişi',
     'Güncel %5 puan kesintisi, 45 barajı ve tahmini sıralama bandı öngörüsü',
     'Hedef TUS puanı için gereken net hesabı ve 45/60/65/70 puan referans tablosu',
   ],
@@ -110,7 +110,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
 ---
 <Layout
   title="TUS puan hesaplama: ders neti ve sıralama | TusAnkim"
-  description="TUS puan hesaplama aracı: Temel ve Klinik netini gir, tahmini puanını ve sıralama bandını gör. %5 kesinti, 45 barajı ve hedef puan için gereken net de var."
+  description="TUS puan hesaplama aracı: Temel ve Klinik netlerinden tahmini puan ve sıralama bandı, %5 kesinti, 45 barajı ve hedef puan için gereken net hesabı."
   modifiedTime={modDate}
   schema={[crumbs, pageSchema]}
 >
@@ -126,8 +126,8 @@ const OSYM_2026_2_BRANCH_ROWS = [
         TUS puan ve hedef net hesaplayıcı
       </h1>
       <p class="text-inkMuted mt-3 max-w-2xl leading-relaxed">
-        Temel ve Klinik testlerdeki (100’er soru) doğru ve yanlış sayını gir, tahmini TUS puanını gör.
-        Hedeflediğin puan için kaç net gerektiğini de hesaplar. Sonuç tahmindir; resmî puanı ÖSYM açıklar.
+        Bu araç, Temel ve Klinik testlerdeki (100’er soru) doğru ve yanlış sayılarından tahmini TUS puanını ve hedef puan için gereken net sayısını hesaplamaktadır.
+        Sonuç bir tahmindir; resmî puan sınav sonuç belgesinde açıklanmaktadır.
       </p>
     </div>
   </section>
@@ -139,9 +139,9 @@ const OSYM_2026_2_BRANCH_ROWS = [
     <div class="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-8 items-start" data-tus-score-calc>
       <!-- Left: Forward Calculator -->
       <div class="lg:col-span-7 border-t border-line pt-5">
-        <h3 class="display text-subsection text-ink">Doğru ve yanlış sayılarını gir</h3>
+        <h3 class="display text-subsection text-ink">Doğru ve yanlış sayıları</h3>
         <p class="text-xs text-inkMuted mt-1">
-          4 yanlış 1 doğruyu götürür. Her oturum 100 soru, toplam 200 soru.
+          Net, doğru sayısından yanlış sayısının dörtte biri çıkarılarak bulunmaktadır; 65 doğru ve 20 yanlış 60,00 net etmektedir. Her oturum 100, sınavın tamamı 200 sorudan oluşmaktadır.
         </p>
 
         <div class="mt-4 inline-flex flex-wrap gap-2 border-t border-line pt-4" role="group" aria-label="Giriş şekli">
@@ -301,7 +301,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
           <fieldset class="border-t border-line pt-5 space-y-3">
             <legend class="pr-2 text-sm font-semibold text-teal">Klinik Bilimler · 5 ders (100 soru)</legend>
             <p class="text-xs text-inkMuted leading-relaxed">
-              Soru sayıları 2026/2 sınavına göredir. Klinik derslerde sayı sınavdan sınava 1 soru oynayabilir (Dahiliye 23–25, Pediatri 24–25, Genel Cerrahi 19–21, Küçük Stajlar 20–22).
+              Soru sayıları 2026/2 sınavına göredir. Klinik derslerde sayı sınavdan sınava 1 soru değişebilir (Dahiliye 23–25, Pediatri 24–25, Genel Cerrahi 19–21, Küçük Stajlar 20–22).
             </p>
             <div class="space-y-2.5">
               {KLINIK_BRANCH_INPUTS.map((b) => (
@@ -361,7 +361,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
               class="w-5 h-5 shrink-0 accent-[#0e7469] rounded cursor-pointer"
             />
             <label for="puan-kesinti" class="inline-flex flex-wrap items-center min-h-[2.75rem] py-1.5 text-xs sm:text-sm font-semibold text-ink cursor-pointer select-none">
-              %5 puan kesintisini uygula&nbsp;<span class="font-normal text-inkMuted">(uzmanlık eğitimindeysen, istifa ettiysen ya da yerleşip başlamadıysan)</span>
+              %5 puan kesintisini uygula&nbsp;<span class="font-normal text-inkMuted">(uzmanlık eğitimine devam edenler, eğitimden istifa edenler ya da yerleşip eğitime başlamayanlar)</span>
             </label>
           </div>
           <span id="puan-kesinti-status" data-kesinti-status class="text-xs text-inkMuted shrink-0">
@@ -414,22 +414,23 @@ const OSYM_2026_2_BRANCH_ROWS = [
 
         <div class="mt-5 space-y-2 text-xs text-inkMuted leading-relaxed border-t border-lineLight pt-4">
           <p>
-            Resmî TUS puanını ÖSYM, her sınavın Türkiye ortalamasına ve standart sapmasına göre hesaplar.
-            Buradaki sonuç tahmindir. Son sınavların dağılımına ve puan ağırlıklarına (Klinik puanı: %40 Temel + %60 Klinik; Temel puanı: %60 Temel + %40 Klinik) dayanır, <em>yaklaşık ±1,5 puan</em> şaşabilir. Resmî belgenin yerini tutmaz.
+            2026-TUS 2. dönem başvuru kılavuzuna göre her testin ham puanı, o sınavda ortalaması 50 ve standart sapması 10 olan standart puana dönüştürülmektedir.
+            Bu araç, son sınavların puan dağılımını ve kılavuzdaki ağırlıkları (Klinik puanı: %40 Temel + %60 Klinik; Temel puanı: %60 Temel + %40 Klinik) kullanmaktadır.
+            Sonuç <em>yaklaşık ±1,5 puan</em> sapabilen bir tahmindir ve resmî sonuç belgesinin yerini tutmamaktadır.
           </p>
           <p>
-            <strong class="text-ink">Sıralama bandı da tahmindir.</strong> ÖSYM, sınava giren toplam aday sayısını resmî PDF’lerinde yayımlamıyor. Bantları 2026/2’deki 37.109 KTBT başvurusundan, 8.637 kontenjan ve 7.625 ilk yerleşenden, bir de ikincil kaynak olan AİS sonuç belgesindeki yaklaşık 34.129 geçerli adaydan türettik.
+            <strong class="text-ink">Sıralama bandı da tahmindir.</strong> Sınava giren toplam aday sayısı ÖSYM tarafından yerleştirme sonuçlarında açıklanmamıştır. Bantlar 2026/2’deki 37.109 KTBT başvurusundan, 8.637 kontenjan ve 7.625 ilk yerleşenden ve ikincil bir kaynak olan AİS sonuç belgesindeki yaklaşık 34.129 geçerli adaydan türetilmiştir.
           </p>
         </div>
       </div>
 
       <!-- Right: Reverse Target Net Planner -->
       <div class="lg:col-span-5 border-t border-line pt-5 space-y-5">
-        <h3 class="display text-subsection text-ink">Hedef puanın için kaç net gerekir?</h3>
+        <h3 class="display text-subsection text-ink">Hedef puan için kaç net gerekir?</h3>
 
         <div>
           <div class="flex items-baseline justify-between">
-            <label for="target-score" class="text-sm font-semibold text-ink">Hedef Klinik puanın</label>
+            <label for="target-score" class="text-sm font-semibold text-ink">Hedef Klinik puanı</label>
             <span class="display text-2xl text-teal tabular-nums" data-target-val>65,0</span>
           </div>
           <input
@@ -458,7 +459,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
             <span class="text-inkMuted">Oturum başına ortalama (Temel / Klinik)</span>
             <strong class="font-bold text-ink tabular-nums" data-req-each>~65 / 100</strong>
           </div>
-          <div class="pt-3 border-t border-lineLight text-xs text-inkMuted leading-relaxed" data-req-tip>Düzenli FSRS-6 tekrarıyla günde 60 yeni kart çalışırsan 9.575 kartı 160 günde bitirir, son ayları denemelerdeki eksiklerine ayırırsın.</div>
+          <div class="pt-3 border-t border-lineLight text-xs text-inkMuted leading-relaxed" data-req-tip>FSRS-6 simülasyonunda günde 60 yeni kartla 9.575 kartın ilk turu 160 gün sürmektedir. Kalan süre deneme eksiklerine ayrılabilir.</div>
         </div>
 
         <a
@@ -477,7 +478,8 @@ const OSYM_2026_2_BRANCH_ROWS = [
           Hangi puan için kaç net gerekir?
         </h2>
         <p class="text-sm text-inkMuted mt-2 max-w-3xl leading-relaxed">
-          45 barajı ve 60, 65, 70 Klinik puanı için gereken yaklaşık toplam net. Altında ÖSYM 2026-TUS 2. Dönem (16 Ekim 2026) Genel Kontenjan yerleştirmesinde bazı dalların en küçük ve en büyük puanları var.
+          İlk tablo, 45 barajı ile 60, 65 ve 70 Klinik puanı için gereken yaklaşık toplam neti göstermektedir.
+          İkinci tablo, 2026-TUS 2. Dönem (16 Ekim 2026) Genel Kontenjan yerleştirmesinde bazı dalların en küçük ve en büyük puanlarını içermektedir.
         </p>
       </div>
 
@@ -564,25 +566,25 @@ const OSYM_2026_2_BRANCH_ROWS = [
         <div class="border-t border-line pt-5">
           <h3 class="display text-base text-ink">YDS veya TIPDİL puanı</h3>
           <p class="text-xs text-inkMuted mt-2 leading-relaxed">
-            Tercih yapabilmek için son 5 yıl içinde geçerli bir yabancı dil sınavından en az 50 puan almış olman gerekir.
+            Yerleştirme için YDS’den ya da Sağlık Bakanlığı veya YÖK’ün yaptığı ya da yaptırdığı dil sınavından (TIPDİL) en az 50 puan gerekmektedir. Sonuç 5 yıl geçerlidir ve tercih aşamasında denetlenmektedir.
           </p>
         </div>
         <div class="border-t border-line pt-5">
-          <h3 class="display text-base text-ink">Puandan çok sıralamaya bak</h3>
+          <h3 class="display text-base text-ink">Dönemler arası taban puan farkı</h3>
           <p class="text-xs text-inkMuted mt-2 leading-relaxed">
-            Sınavın zorluğu dönemden döneme değişir. Nereye yerleşeceğini ham puandan çok sıralaman ve o dönemin kontenjanı belirler.
+            Aynı dalın taban puanı dönemden döneme değişebilir. Bu nedenle önceki dönemlerin taban puanları, o dönemin sıralaması ve kontenjanıyla birlikte değerlendirilmelidir.
           </p>
         </div>
         <div class="border-t border-line pt-5">
           <h3 class="display text-base text-ink">Hedef, gerçekçi ve güvenli tercihler</h3>
           <p class="text-xs text-inkMuted mt-2 leading-relaxed">
-            Listenin başına en çok istediğin klinikleri, ortasına sıralamana uyan programları, sonuna da yerleşirsen çalışacağın güvenli seçenekleri yaz.
+            En fazla 30 tercihten oluşan listenin başına en çok istenen programlar, ortasına sıralamaya uyan programlar, sonuna da yerleşilmesi hâlinde kabul edilecek güvenli seçenekler yazılmalıdır.
           </p>
         </div>
         <div class="border-t border-line pt-5">
           <h3 class="display text-base text-ink">%5 Puan Kesintisi Kuralı</h3>
           <p class="text-xs text-inkMuted mt-2 leading-relaxed">
-            Uzmanlık eğitimine devam ederken sınava girersen, istifa ettiysen ya da yerleşip başlamadıysan ilk sınavda mesleki bilgi puanından %5 kesilir. Kural, Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliği’nden gelir.
+            Uzmanlık eğitimi yönetmeliğine göre eğitime devam ederken sınava girenlerin yerleştirmeye esas puanından %5 düşülmektedir. Eğitimdeyken istifa edenlerde ve yerleştiği hâlde eğitime başlamayanlarda kesinti, takip eden ilk sınavda uygulanmaktadır. Örneğin kesinti öncesi 47,4 olan Klinik puanı, 47,4 × 0,95 hesabıyla 45,0 barajına inmektedir.
           </p>
         </div>
       </div>
@@ -833,7 +835,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
       }
 
       subjectOverflowWarn = badNames.length
-        ? `${badNames[0]} için doğru ve yanlış toplamı soru sayısını geçemez. Değerleri düzelt.`
+        ? `${badNames[0]} için doğru ve yanlış toplamı soru sayısını geçemez. Değerler düzeltilmelidir.`
         : '';
 
       if (ttD) ttD.value = String(tdSum);
@@ -877,7 +879,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
           warnEl.textContent = subjectOverflowWarn;
           warnEl.hidden = false;
         } else if (badT || badK) {
-          warnEl.textContent = 'Doğru ve yanlış toplamı bir oturumda 100 soruyu geçemez. Değerleri düzelt.';
+          warnEl.textContent = 'Doğru ve yanlış toplamı bir oturumda 100 soruyu geçemez. Değerler düzeltilmelidir.';
           warnEl.hidden = false;
         } else {
           warnEl.hidden = true;
@@ -951,21 +953,21 @@ const OSYM_2026_2_BRANCH_ROWS = [
         let baseTip = '';
         if (target >= 70) {
           baseTip =
-            '70 ve üstü puan isteyen branşlar için hem temel bilimlere hâkim olman hem de klinik ayrımları hatasız hatırlaman gerekir. Günde 60–80 yeni kart ve deneme analizi bu hedefe uygun.';
+            '70 ve üzeri Klinik puanı, tahmini sıralama bantlarında ilk ~1.100 adaya karşılık gelmektedir.';
         } else if (target >= 60) {
           baseTip =
-            'Düzenli FSRS-6 tekrarıyla günde 60 yeni kart çalışırsan 9.575 kartı 160 günde bitirir, son ayları denemelerdeki eksiklerine ayırırsın.';
+            'FSRS-6 simülasyonunda günde 60 yeni kartla 9.575 kartın ilk turu 160 gün sürmektedir. Kalan süre deneme eksiklerine ayrılabilir.';
         } else {
           baseTip =
-            '45–60 puan için en çok soru getiren temel ve klinik kartlardan başla. Günde 40 yeni kart yaklaşık 60 dakika tutar.';
+            '45–60 puan aralığında ilk turda, son 6 TUS’ta çözüm desteği yüksek olan derslere öncelik verilebilir.';
         }
         if (hasKesinti) {
           const rawNeeded = target / 0.95;
           const reqKesintiTotal = Math.min(200, Math.max(55, Math.round((rawNeeded - 28.5) / 0.28)));
           const kesintiNote =
             rawNeeded > 86
-              ? ` %5 kesintiyle ${fmt(target, 1)} puan için kesinti öncesi ${fmt(rawNeeded, 1)} puan gerekir; bu, sınavın en üst puanlarına denk gelir.`
-              : ` %5 kesintiyle bu hedef için kesinti öncesi puanının ~${fmt(rawNeeded, 1)} olması gerekir (yaklaşık ${reqKesintiTotal} toplam net).`;
+              ? ` %5 kesintiyle ${fmt(target, 1)} puan için kesinti öncesi ${fmt(rawNeeded, 1)} puan gerekmektedir; bu değer sınavın en üst puanlarına karşılık gelmektedir.`
+              : ` %5 kesintiyle bu hedef için kesinti öncesi puanın ~${fmt(rawNeeded, 1)} olması gerekmektedir (yaklaşık ${reqKesintiTotal} toplam net).`;
           setIfChanged(reqTipEl, baseTip + kesintiNote);
         } else {
           setIfChanged(reqTipEl, baseTip);

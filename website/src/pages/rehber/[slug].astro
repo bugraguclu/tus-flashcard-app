@@ -106,9 +106,9 @@ const related = article.relatedLinks;
       <p class="text-base sm:text-lg text-ink leading-relaxed font-semibold" set:html={inlineHtml(article.directAnswer)} />
     </div>
 
-    <!-- Part 3: Neden böyle sanılıyor? -->
+    <!-- Part 3: Yaygın inanışlar -->
     <section class="help-prose" aria-labelledby="misconception-heading">
-      <h2 id="misconception-heading">Neden böyle sanılıyor?</h2>
+      <h2 id="misconception-heading">Yaygın inanışlar</h2>
       {article.whyMisconceived.map((p) => (
         <p set:html={inlineHtml(p)} />
       ))}
@@ -150,9 +150,9 @@ const related = article.relatedLinks;
       </div>
     </section>
 
-    <!-- Part 5: Ne yapmalısın? -->
+    <!-- Part 5: Önerilen adımlar -->
     <section class="help-prose" aria-labelledby="action-heading">
-      <h2 id="action-heading">Ne yapmalısın?</h2>
+      <h2 id="action-heading">Önerilen adımlar</h2>
       <ol>
         {article.actionSteps.map((step) => (
           <li set:html={inlineHtml(step)} />

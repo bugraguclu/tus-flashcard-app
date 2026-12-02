@@ -8,26 +8,26 @@ const external = (href: string, label: string) =>
   `<a href="${href}" target="_blank" rel="noopener noreferrer" class="why-inline">${label}<span class="sr-only"> (yeni sekmede açılır)</span></a>`;
 
 // Every claim here has a source in the repository or a linked public page:
-// card totals from catalog.json; the update rhythm from offer.json; the FSRS sentence from the
-// Anki manual's FSRS section.
+// card totals from catalog.json; content updates from docs/user-guide/tr/17-tus-card-pack.md
+// (#updates); the FSRS sentence from the Anki manual's FSRS section.
 const reasons = [
   {
-    title: 'Hazır kartlar, her dönem güncel',
-    html: `${num(t.cards)} kart, ${t.courses} ders ve ${t.topicSubdecks} konu alt destesi. Kartları her TUS döneminden sonra güncelliyoruz. Çalışma planı, puan hesabı ve TUS rehberi de aynı yerde.`,
+    title: 'Hazır ve güncellenen kartlar',
+    html: `Hazır koleksiyon ${num(t.cards)} kart, ${t.courses} ders ve ${t.topicSubdecks} konu alt destesinden oluşmaktadır. Kartlardaki düzeltmeler uygulama güncellemeleriyle gelmektedir.`,
     href: '#demo-bolumu',
-    link: 'Kartları dene',
+    link: 'Demo kartlar',
   },
   {
-    title: 'FSRS ile aralıklı tekrarın gücü',
-    html: `FSRS, kartı tam unutmadan önce önüne getirir. ${external(ankiFsrs, 'Anki kılavuzuna göre')} eski SM-2 algoritmasına kıyasla aynı sürede daha fazla bilgiyi hatırlamana yardım edebilir.`,
+    title: 'FSRS ile aralıklı tekrar',
+    html: `FSRS-6, kartın tekrar gününü hedeflenen hatırlama oranına göre hesaplayan zamanlama yöntemidir. ${external(ankiFsrs, 'Anki kılavuzuna göre')} FSRS, eski SM-2 algoritmasına kıyasla aynı sürede daha fazla bilginin hatırlanmasına yardım edebilmektedir.`,
     href: '/ozellikler/#fsrs',
     link: 'FSRS-6 nasıl çalışır',
   },
   {
-    title: 'İstediğin yerde, istediğin cihazda',
-    html: 'Kronometre, çalışma takvimi ve kendi Anki destelerin aynı uygulamada. Tarayıcıda açılır, internet yokken de çalışır. Web ile telefon arasında eşitleme yakında.',
+    title: 'Tek uygulamada çalışma araçları',
+    html: 'Kronometre, çalışma takvimi ve kişisel Anki desteleri aynı uygulamada bulunmaktadır. Web ile telefon arasındaki eşitleme ise henüz kullanıma açılmamıştır.',
     href: '/ozellikler/#kronometre',
-    link: 'Araçları gör',
+    link: 'Araçlar',
   },
 ] as const;
 ---

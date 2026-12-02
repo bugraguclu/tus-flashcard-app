@@ -2,30 +2,30 @@
   "kicker": "Hakkımızda",
   "name": "TusAnkim",
   "role": "TUS için aralıklı tekrar",
-  "summary": "TusAnkim neden kuruldu, kartlar nasıl hazırlanıyor ve çıkmış sorularla nasıl karşılaştırılıyor.",
-  "letterTitle": "Hakkımızda",
+  "summary": "TusAnkim’in kuruluş amacı, kartların hazırlanma yöntemi ve kartların çıkmış sorularla karşılaştırılma biçimi bu sayfada açıklanmaktadır.",
+  "letterTitle": "TusAnkim hakkında",
   "letterParagraphs": [
-    "TUS’a kartla hazırlanmak isteyen biri üç şeye takılıyor: hangi desteye güveneceğini bilemiyor, iPhone’da rahat çalışacağı bir uygulama bulmakta zorlanıyor ve ne kadar çalıştığını başka bir yerde tutuyor. TusAnkim’i bu üçünü tek uygulamada çözmek için kurduk. Hazır koleksiyondan çalışabilir, kendi kartlarını yazabilir, kendi Anki destelerini getirebilirsin.",
-    "Uygulamayı iPhone için geliştiriyoruz; bugün tarayıcıdan da kullanabilirsin. Kartların, çalışma geçmişin ve kronometre kayıtların cihazında durur. Hangi kartı hangi gün tekrar edeceğini FSRS-6 hesaplar. Kronometre ve çalışma takvimi de o gün gerçekten ne kadar çalıştığını gösterir.",
-    "Kartların TUS sorularıyla ilişkisini ayrıca yayımlıyoruz, çünkü “kartlarımız iyi” demek yetmez. Soruyu doğrudan veya dolaylı çözdüren kartları, yalnızca konusu destede geçen sorulardan ayrı sayıyoruz. Bu kayıtlar yapay zekâ destekli bir ön değerlendirme; bağımsız hekim editör onayı henüz tamamlanmadı.",
-    "Bir şey ödemeden önce gerçek kartları görmeni istiyoruz. Bir eksik ya da hata görürsen kartın kimliğini ve neyin yanlış olduğunu bize yaz. Hangi bilgiye yeniden bakmamız gerektiğini böyle öğreniyoruz."
+    "TusAnkim, TUS’a kartla hazırlanan adaylar için kurulmuş bir aralıklı tekrar uygulamasıdır. Uygulama üç ihtiyaç için geliştirilmiştir: güvenilir bir hazır deste, iPhone’da rahat çalışma ve çalışma süresinin aynı yerde kaydı. TusAnkim; hazır koleksiyonu, kişisel kart yazmayı ve kişisel Anki destelerinin aktarımını aynı uygulamada sunmaktadır.",
+    "TusAnkim iPhone için geliştirilmektedir ve tarayıcıdan da kullanılabilmektedir. Kartlar, çalışma geçmişi ve kronometre kayıtları kullanıcının cihazında saklanmaktadır. FSRS-6 açıldığında her kartın bir sonraki tekrar günü bu yöntemle hesaplanmaktadır. Kronometre ve Çalışma Takvimi ise o gün fiilen ne kadar çalışıldığını göstermektedir.",
+    "TusAnkim, kartların kalitesini beyan yerine kartların TUS sorularıyla ilişkisini yayımlayarak göstermektedir. Soruyu doğrudan ya da dolaylı olarak çözdüren kartların sayısı, yalnızca konusu destede geçen soruların sayısından ayrı tutulmaktadır. Kayıtlar yapay zekâ destekli bir ön değerlendirmedir ve bağımsız hekim editör onayı henüz tamamlanmamıştır.",
+    "Gerçek kartlar, ödeme yapılmadan önce ana sayfadaki demoda incelenebilmektedir."
   ],
   "editorialPillars": [
     {
       "title": "Hazır koleksiyon",
-      "body": "12 derse ayrılmış 9.575 kart. Kendi hızında çalışırsın; kartlara kendi notlarını da ekleyebilirsin."
+      "body": "Hazır koleksiyon, 12 derse ayrılmış 9.575 karttan oluşmaktadır. Kartlara kişisel notlar eklenebilmektedir ve yeni kartların eklenme hızını kullanıcı belirlemektedir."
     },
     {
-      "title": "Sınav öncesi ve sonrası ayrı",
-      "body": "2026/2 TUS’ta sınavdan önceki sürüm 200 sorunun 76’sını destekliyordu (76/200). Bugünkü sürümde bu sayı 82/200. Sonradan güncellenen altı kaydı ayrıca işaretliyoruz."
+      "title": "Sınav öncesi sürüm ve güncel sürüm",
+      "body": "2026/2 TUS’taki 200 sorunun 76’sını çözdüren bilgi sınav öncesi sürümde bulunmaktaydı; güncel sürümde bu sayı 82’dir. Sınavdan sonra güncellenen altı kayıt ayrıca işaretlenmektedir. Sayılar yalnızca 2026/2 sınavını kapsamaktadır ve sonraki sınavlar için bir tahmin değildir."
     },
     {
-      "title": "Kayıtları kendin incelersin",
-      "body": "Çıkmış sorular sayfasında her dersin soru sayısını, çözüm desteğini ve konu kapsamını görürsün. ÖSYM soru metinlerini ve şıklarını yayımlamıyoruz."
+      "title": "Çıkmış soru kayıtları",
+      "body": "Çıkmış sorular sayfasında her dersin soru sayısı, çözüm desteği ve konu kapsamı gösterilmektedir. Soru metinleri ve şıkları yayımlanmamaktadır."
     },
     {
-      "title": "Hata görürsen yaz",
-      "body": "Eksik ya da düzeltilmesi gereken bir bilgi görürsen kartın kimliğiyle birlikte bize bildir."
+      "title": "Hata bildirimi",
+      "body": "Kartlarda görülen eksik ya da hatalı bir bilgi, kartın kimliği ve hatanın açıklamasıyla destek adresine bildirildiğinde yeniden kontrol edilmektedir."
     }
   ]
 }

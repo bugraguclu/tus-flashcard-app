@@ -10,7 +10,7 @@ const pageSchema = {
   name: 'TusAnkim hakkında', description: founder.summary, inLanguage: 'tr-TR', ...dateModified(pageSources('hakkimizda')),
 };
 ---
-<Layout title="Hakkımızda | TusAnkim" description="TusAnkim’i neden kurduk, 9.575 TUS kartını nasıl hazırlıyoruz ve kartları çıkmış sorularla nasıl karşılaştırıyoruz? Kısaca anlatıyoruz." schema={[crumbs, pageSchema]}>
+<Layout title="Hakkımızda | TusAnkim" description="TusAnkim’in kuruluş amacı, 9.575 TUS kartının hazırlanma yöntemi ve kartların çıkmış sorularla karşılaştırılma biçimi bu sayfada açıklanmaktadır." schema={[crumbs, pageSchema]}>
   <article class="about-page">
     <h1>{founder.letterTitle}</h1>
     <div class="about-letter">{founder.letterParagraphs.map((paragraph) => <p>{paragraph}</p>)}</div>

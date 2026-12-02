@@ -1546,7 +1546,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                 <AppDialog
                     visible
                     onClose={() => setControlsHelpVisible(false)}
-                    title={l('Dokunma ve kaydırmayı özelleştir', 'Customize taps and swipes')}
+                    title={l('Dokunma ve kaydırma ayarları', 'Customize taps and swipes')}
                     closeButton
                     closeLabel={l('Yardımı kapat', 'Close help')}
                     actions={<Button label={l('Anladım', 'Got it')} onPress={() => setControlsHelpVisible(false)} />}
@@ -1559,14 +1559,14 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                         <SectionLabel>{l('Çalışma kontrolleri', 'Reviewer controls')}</SectionLabel>
                         <Text style={styles.helpIntro}>
                             {l(
-                                'Kartın dokuz bölgesini ve dört kaydırma yönünü en sık kullandığın işlemlere bağlayabilirsin. Seçimlerin yalnızca çalışma ekranında geçerlidir.',
+                                'Kartın dokuz bölgesi ve dört kaydırma yönü, en sık kullanılan işlemlere bağlanabilmektedir. Bu seçimler yalnızca çalışma ekranında geçerlidir.',
                                 'Connect the card’s nine tap zones and four swipe directions to the actions you use most. Your choices apply only while studying.',
                             )}
                         </Text>
 
                         <Notice title={l('9 noktalı dokunma', '9-point touch')}>
                             {l(
-                                'Soru tarafında varsayılan olarak her bölge yanıtı gösterir. Yanıt tarafında sol sütun Tekrar, orta sütun kapalı, sağ sütun İyi eylemini uygular. Bağlantılar, form alanları ve ses denetimleri kendi dokunmalarını almaya devam eder.',
+                                'Soru tarafında varsayılan olarak her bölge cevabı göstermektedir. Cevap tarafında ise sol sütun Tekrar, sağ sütun İyi yanıtını vermekte, orta sütun kapalı bulunmaktadır. Bağlantılar, form alanları ve ses denetimleri kendi dokunmalarını almaya devam etmektedir.',
                                 'On the question side, every zone shows the answer by default. On the answer side, the left column answers Again, the center column is off, and the right column answers Good. Links, form fields, and audio controls continue to receive their own taps.',
                             )}
                         </Notice>
@@ -1581,7 +1581,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                             </Text>
                         </View>
 
-                        <Text style={styles.helpSectionTitle} accessibilityRole="header">{l('Şu anki yönlerin', 'Your current directions')}</Text>
+                        <Text style={styles.helpSectionTitle} accessibilityRole="header">{l('Geçerli kaydırma yönleri', 'Your current directions')}</Text>
                         <Card divided>
                             {([
                                 ['left', l('Sola kaydırma', 'Swipe left'), settings.swipeLeftAction ?? 'tools'],
@@ -1600,33 +1600,33 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
 
                         <Notice title={l('Yanıt hareketleri nasıl çalışır?', 'How do answer gestures work?')}>
                             {l(
-                                'Kartın sorusu açıksa bir yanıt eylemi önce cevabı gösterir. Cevap açıkken aynı dokunma veya kaydırma seçtiğin Tekrar, Zor, İyi ya da Kolay yanıtını uygular. Böylece görülmemiş bir cevap yanlışlıkla puanlanmaz.',
+                                'Kartın sorusu açıkken bir yanıt eylemi önce cevabı göstermektedir. Cevap açıkken aynı dokunma veya kaydırma, seçilen Tekrar, Zor, İyi ya da Kolay yanıtını uygulamaktadır. Bu sayede görülmemiş bir cevap yanlışlıkla puanlanmamaktadır.',
                                 'When the question is showing, an answer action reveals it first. Once the answer is visible, the same tap or swipe applies your selected Again, Hard, Good, or Easy rating. This prevents an unseen answer from being graded accidentally.',
                             )}
                         </Notice>
 
                         <Notice title={l('Hassasiyet ayarı', 'Sensitivity')}>
                             {l(
-                                `Geçerli değerin %${settings.swipeSensitivity ?? 100}. Yüksek değer kısa hareketleri daha kolay algılar; düşük değer daha uzun ve belirgin bir kaydırma ister. Başlangıç için %100 dengeli bir seçimdir.`,
-                                `Your current value is ${settings.swipeSensitivity ?? 100}%. A higher value recognizes shorter movements; a lower value requires a longer, more deliberate swipe. 100% is a balanced starting point.`,
+                                `Hassasiyet şu anda %${settings.swipeSensitivity ?? 100} olarak ayarlıdır. Yüksek değer kısa hareketleri daha kolay algılamakta, düşük değer ise daha uzun ve belirgin bir kaydırma gerektirmektedir. Varsayılan değer %100’dür.`,
+                                `Your current value is ${settings.swipeSensitivity ?? 100}%. A higher value recognizes shorter movements; a lower value requires a longer, more deliberate swipe. The default is 100%.`,
                             )}
                         </Notice>
 
                         <Notice title={l('Hazır düzenler', 'Presets')}>
                             <View style={styles.helpBulletRow}>
                                 <Text style={styles.helpBullet}>•</Text>
-                                <Text style={styles.helpBulletText}><Text style={styles.helpStrong}>{l('iPhone için dengeli:', 'Balanced for iPhone:')}</Text> {l('sol Araçlar, sağ Desteler; dikey hareketler kapalı.', 'left opens Tools, right returns to Decks; vertical gestures are off.')}</Text>
+                                <Text style={styles.helpBulletText}><Text style={styles.helpStrong}>{l('iPhone için dengeli:', 'Balanced for iPhone:')}</Text> {l('Sola kaydırma Araçlar’ı açmakta, sağa kaydırma Desteler’e dönmektedir; dikey hareketler kapalıdır.', 'left opens Tools, right returns to Decks; vertical gestures are off.')}</Text>
                             </View>
                             <View style={styles.helpBulletRow}>
                                 <Text style={styles.helpBullet}>•</Text>
-                                <Text style={styles.helpBulletText}><Text style={styles.helpStrong}>{l('Hızlı yanıt:', 'Fast answers:')}</Text> {l('sol Tekrar, sağ İyi, yukarı Kolay, aşağı Zor.', 'left Again, right Good, up Easy and down Hard.')}</Text>
+                                <Text style={styles.helpBulletText}><Text style={styles.helpStrong}>{l('Hızlı yanıt:', 'Fast answers:')}</Text> {l('Sola kaydırma Tekrar, sağa kaydırma İyi, yukarı kaydırma Kolay, aşağı kaydırma Zor yanıtını vermektedir.', 'left Again, right Good, up Easy and down Hard.')}</Text>
                             </View>
                         </Notice>
 
                         <Notice title={l('Güvenli kullanım', 'Safe operation')}>
                             {l(
-                                'Kaydırmayı kapatırsan kart hareketleri normal gezinmeye bırakılır. Yanıt düğmelerini gizlemek için 9 noktalı dokunma veya kaydırmadan en az biri etkin olmalıdır.',
-                                'When swipes are off, card movements are left to normal navigation. Before hiding answer buttons, keep either 9-point touch or swipes enabled.',
+                                'Kaydırma kapatıldığında kart üzerindeki hareketler normal gezinmeye bırakılmaktadır. Yanıt düğmelerinin gizlenebilmesi için 9 noktalı dokunmanın veya kaydırmanın açık olması ve en az bir bölgeye ya da yöne yanıt eylemi atanmış olması gerekmektedir.',
+                                'When swipes are off, card movements are left to normal navigation. Before hiding answer buttons, keep 9-point touch or swipes enabled with at least one zone or direction set to an answer.',
                             )}
                         </Notice>
                     </ScrollView>

@@ -255,7 +255,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
     </svg>
 
     <p data-chart-smooth-note hidden class="text-xs text-inkMuted -mt-1">
-      Not: Mola günü olan planlarda eğri 7 günlük ortalamayı gösterir. Aşağıdaki gün seçici o günün gerçek kart sayısını verir.
+      Not: Mola günü olan planlarda eğri 7 günlük ortalamayı göstermektedir. Aşağıdaki gün seçici ise o günün gerçek kart sayısını verir.
     </p>
 
     <!-- Day Inspector & Keyboard Scrubber -->
@@ -303,7 +303,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
               <span data-cmp-target-bar style={`width: ${initial.target.memorizedPct}%`}></span>
             </div>
             <p class="mt-1 text-xs text-inkMuted tabular-nums" data-cmp-target-note>
-              İlk tur {initial.target.finishDay}. günde biter; son gün {formatDurationTr(initial.target.endDayMinutes)} çalışırsın.
+              İlk tur {initial.target.finishDay}. günde biter; son günün çalışma süresi {formatDurationTr(initial.target.endDayMinutes)} olarak hesaplanmıştır.
             </p>
           </dd>
         </div>
@@ -330,7 +330,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
   <!-- Two-Phase Roadmap & Subject-by-Subject Calendar Schedule -->
   <div class="border-t border-line bg-white pt-4 sm:p-5 space-y-3">
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h4 class="text-sm font-bold text-ink">İki aşamalı yol haritan</h4>
+      <h4 class="text-sm font-bold text-ink">İki aşamalı yol haritası</h4>
       <span class="text-xs text-inkMuted tabular-nums" data-roadmap-count>
         {initial.roadmap.length} ders · {formatTrInt(initial.target.remainingCards)} kart
       </span>
@@ -351,7 +351,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
 
     <details class="planner-details pt-2 border-t border-lineLight">
       <summary class="cursor-pointer list-none flex items-center justify-between gap-2 min-h-[2.75rem] text-sm font-bold text-teal hover:text-tealDark select-none">
-        <span>Ders ders gün dağılımını ve TUS çözüm desteğini gör</span>
+        <span>Derslere göre gün dağılımı ve TUS çözüm desteği</span>
         <svg class="details-chevron shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="m6 9 6 6 6-6" />
         </svg>
@@ -416,8 +416,8 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
           </table>
         </div>
         <p class="text-xs text-inkMuted leading-relaxed">
-          Çözüm desteği yüzdesi, son 6 TUS’ta (2024/1–2026/2) 11 ÖSYM branşında kartların doğrudan ya da dolaylı karşıladığı soruların oranıdır.
-          Deneme ve Soru karma bir pekiştirme destesidir.
+          Çözüm desteği, son 6 TUS’ta (2024/1–2026/2) 11 branşta cevabı kartlarda doğrudan ya da dolaylı bulunan soruların oranıdır.
+          Bu oran, dersin sınavdaki ağırlığını ya da beklenen neti göstermemektedir. Deneme ve Soru destesi karma bir pekiştirme destesidir.
         </p>
       </div>
     </details>
@@ -426,7 +426,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
   <!-- TusAnkim Deck Settings & Share / Calendar Export / CTA Bar -->
   <div class="border-t border-line bg-white pt-4 sm:p-5 space-y-4">
     <div>
-      <h4 class="text-sm font-bold text-ink">TusAnkim’de gireceğin Deste Seçenekleri</h4>
+      <h4 class="text-sm font-bold text-ink">TusAnkim’de girilecek deste seçenekleri</h4>
       <dl class="planner-settings mt-2.5 gap-2.5 text-sm">
         <div class="rounded-lg bg-surfaceSoft border border-lineLight p-3">
           <dt class="text-inkMuted">Günlük yeni kart</dt>
@@ -516,7 +516,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
 
   <p class="text-xs text-inkMuted leading-relaxed">
     Kaynak: TusAnkim <span lang="en">FSRS-6</span> simülatörü (<code>lib/fsrsSimulator.ts</code>; %85, %90 ve %93 hedef hatırlama için önceden hesaplanmış eğriler).
-    Gerçek günlük süren okuma hızına ve kartların zorluğuna göre değişir. Yöntemin ayrıntıları:{' '}
+    Gerçek günlük süre okuma hızına ve kartların zorluğuna göre değişmektedir. Yöntemin ayrıntıları:{' '}
     <a href="/yardim/fsrs/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">
       FSRS ve tekrar takvimi
     </a>

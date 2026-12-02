@@ -168,7 +168,7 @@ is in the background, or while you draw on the card. See [Deck options](06-deck-
 
 The app's day changes at this hour, not at midnight (default **04:00**). Cards you study before
 this hour count towards the previous day. Daily limits, buried cards coming back, "today" in the
-statistics and the count in your reminder all follow this hour. Pick an hour between 01:00 and
+statistics and the count in your reminder all follow this hour. Pick an hour between 00:00 and
 23:00. If you often study late at night, choose an hour after you usually go to sleep.
 
 <a id="learn-ahead"></a>

@@ -150,7 +150,7 @@ durumu. Kaynak: master c6108e6. Makale: `tr/05-studying.md`, `en/05-studying.md`
 
 | ID | Yer | Durum |
 | --- | --- | --- |
-| help.settings.controlsHelp | **Ayarlar › Kontroller › Dokunma ve kaydırma** başlığındaki **?** (`components/settings/SettingsScreen.tsx:1294-1303`), açılan **ÇALIŞMA KONTROLLERİ / Dokunma ve kaydırmayı özelleştirin** penceresi (`components/settings/SettingsScreen.tsx:1702-1836`) | Mevcut — koru. Yalnızca **Anladım** düğmesinin üstüne **Daha fazla bilgi** → `tr/05-studying.md#tap-zones-and-swipes` eklenir. |
+| help.settings.controlsHelp | **Ayarlar › Kontroller › Dokunma ve kaydırma** başlığındaki **?** (`components/settings/SettingsScreen.tsx:1294-1303`), açılan **ÇALIŞMA KONTROLLERİ / Dokunma ve kaydırma ayarları** penceresi (`components/settings/SettingsScreen.tsx:1702-1836`) | Mevcut — koru. Yalnızca **Anladım** düğmesinin üstüne **Daha fazla bilgi** → `tr/05-studying.md#tap-zones-and-swipes` eklenir. |
 | help.cardInfo.leech | **Kart bilgisi** › **Sürekli Unutulan Kart nedir?** kutusu (`app/card-info.tsx:211`, `components/LeechExplainer.tsx`) | Mevcut — koru (Kart bilgisi dosyasının sahibi), `tr/05-studying.md#leeches` ile uyumlu. |
 
 ## Başka ekranlarda, çalışma ekranını anlatan metinler (o dosyaların sahipleriyle eşgüdüm)

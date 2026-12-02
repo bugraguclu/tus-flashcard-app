@@ -229,7 +229,7 @@ ulaşılır. Web uygulaması (`tusankim.vercel.app`) yardım sayfalarını ayrı
   dersleri yalnızca örnek olarak geçer.
 - **Ödeme:** Bu sürümde ödeme kapalıdır (`EXPO_PUBLIC_BKA_CATALOG_PAYMENT_REQUIRED=false`).
   Satın alma, geri yükleme veya makbuz mevcut davranış olarak anlatılmaz.
-- **Dil:** Türkçe metinler uygulamanın kendi dili gibi "siz" ile yazılır. Arayüz etiketleri
+- **Dil:** Türkçe metinler `docs/YAZIM_DILI.md` kurallarıyla, hitapsız kurumsal dille yazılır (*-dır, -mıştır, -maktadır*). Arayüz etiketleri
   uygulamada göründüğü gibi ve kalın yazılır: **Cevabı göster**, **Ayarlar › Genel › Dil**.
   İngilizce dosyalarda İngilizce arayüz etiketleri kullanılır.
 - **Platform:** Asıl platform iPhone'dur. Web önizlemesindeki farklar `> **Web sürümünde:**`

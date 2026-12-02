@@ -28,11 +28,11 @@ const quickScreens: (keyof typeof appScreens)[] = ['quickCatalog', 'quickQuestio
 const origin = new URL(Astro.site!).origin;
 const dates = publicationDates(article.sourceRelPath, helpSources(article.sourceRelPath));
 const title = article.slug === 'sss' ? 'Sorun giderme' : article.title;
-const quickStartTitle = article.slug === 'sozluk' ? 'Terim bulmak için' : article.slug === 'sss' ? 'Önce bunları dene' : 'Başlamak için';
+const quickStartTitle = article.slug === 'sozluk' ? 'Terim bulmak için' : article.slug === 'sss' ? 'İlk denenecek adımlar' : 'Başlamak için';
 const fullTitle = `${title} — Yardım Merkezi | TusAnkim`;
 const metaTitle = fullTitle.length <= 58 ? fullTitle : `${title} | TusAnkim`;
 const description = article.slug === 'temel-kavramlar'
-  ? 'Aralıklı tekrar, not, kart, deste ve not türü kavramlarını öğren. Kart durumlarını ve cevap düğmelerini TusAnkim örnekleriyle tanı.'
+  ? 'Aralıklı tekrar, not, kart, deste ve not türü kavramları ile kart durumları ve cevap düğmeleri TusAnkim örnekleriyle açıklanmaktadır.'
   : article.summary;
 const crumbs = breadcrumbList(origin, [
   { name: 'Ana Sayfa', path: '/' }, { name: 'Yardım Merkezi', path: '/yardim' }, { name: title, path: article.webPath },
@@ -50,8 +50,8 @@ const docSchema = {
     </nav>
     <h1 class="display text-page-title tracking-tightest text-ink">{title}</h1>
     <p class="help-intro">{intro.intro}</p>
-    {article.slug === 'anki-ile-kullanma' && <p class="help-product-faq">Ekran görüntüleriyle adım adım anlatım için <a class="text-link" href="/hizli-baslangic/">hızlı başlangıç rehberine bak</a>.</p>}
-    {article.slug === 'sss' && <p class="help-product-faq">Fiyat, erişim ve ürün hakkında <a class="text-link" href="/sss/">sık sorulan sorulara bak</a>.</p>}
+    {article.slug === 'anki-ile-kullanma' && <p class="help-product-faq">Ekran görüntüleriyle adım adım anlatım <a class="text-link" href="/hizli-baslangic/">hızlı başlangıç rehberinde</a> yer almaktadır.</p>}
+    {article.slug === 'sss' && <p class="help-product-faq">Fiyat, erişim ve ürünle ilgili yanıtlar <a class="text-link" href="/sss/">sık sorulan sorular</a> sayfasında yer almaktadır.</p>}
 
     <div class="help-section-bar">
       <details class="help-section-picker" data-help-section-picker>
@@ -75,7 +75,7 @@ const docSchema = {
         <p>{step}</p>
         {article.slug === 'hizli-baslangic' && <figure class="quick-step-screen">
           <AppScreenshot screen={quickScreens[index]} loading="lazy" />
-          <figcaption>{['Hazır paketi aç: Kartları ücretsiz aç düğmesi.', 'Deste seçip soruyu oku: Cevabı göster düğmesi.', 'Cevabı kontrol et ve hatırlama durumunu değerlendir.'][index]}</figcaption>
+          <figcaption>{['Hazır paket: Kartları ücretsiz aç düğmesi.', 'Deste seçimi ve soru: Cevabı göster düğmesi.', 'Cevap kontrolü ve hatırlama değerlendirmesi.'][index]}</figcaption>
         </figure>}
       </li>)}</ol>
       {intro.note && <p class="help-note">{intro.note}</p>}
@@ -83,7 +83,7 @@ const docSchema = {
 
     {article.slug === 'calisma-ekrani' && (
       <details class="help-screenshot">
-        <summary>Uygulamadan çalışma ekranını gör</summary>
+        <summary>Uygulamadaki çalışma ekranı</summary>
         <figure>
           <AppScreenshot screen="question" />
         </figure>
@@ -92,7 +92,7 @@ const docSchema = {
 
     <section aria-labelledby="help-details-heading" class="help-detail-list">
       <h2 id="help-details-heading">Ayrıntılı anlatım</h2>
-      <p class="help-detail-hint">İhtiyacın olan konuyu aç.</p>
+      <p class="help-detail-hint">Her konu, başlığına dokunulduğunda açılmaktadır.</p>
       {groups.map((group, index) => (
         <details data-help-detail>
           <summary id={`rehber-bolum-${index + 1}`}>{group.title}</summary>
@@ -110,7 +110,7 @@ const docSchema = {
       <ul>{related.map((item) => <li><a href={item.webPath}>{item.title}</a></li>)}</ul>
       <a class="text-link" href="/yardim/#rehberler">Tüm rehberler</a>
     </nav>
-    <p class="help-contact">Sorunun çözülmediyse <a class="text-link" href="/destek/">destek sayfasından yazabilirsin</a>.</p>
+    <p class="help-contact">Sorun çözülmediğinde <a class="text-link" href="/destek/">destek sayfasından</a> yazılabilmektedir.</p>
   </article>
 </Layout>
 

@@ -63,7 +63,7 @@ try {
           matched.push({ id: row.id, textSha256: sha(expected) });
         }
         assert.equal(matched.length, 59);
-        assert((await page.locator('.help-intro').innerText()).includes('gerçekleşecek hatırlamayı garanti etmez'));
+        assert((await page.locator('.help-intro').innerText()).includes('gerçekleşecek hatırlamayı garanti etmemektedir'));
         const links = await page.locator('.help-prose a, .help-related a').evaluateAll((nodes) => [...new Set(nodes.map((n) => n.getAttribute('href')))]);
         const localLinks = [];
         for (const href of links) {

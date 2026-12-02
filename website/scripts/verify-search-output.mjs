@@ -119,11 +119,11 @@ export function verifySearchOutput({ dist, htmlFiles, check }) {
   }
   // Find the answers by their question, so reordering the FAQ cannot point a check at another answer.
   const faqAnswer = (question) => faqs.items.find((item) => item.q.includes(question))?.a ?? '';
-  const updates = faqAnswer('Kartlar güncelleniyor mu');
+  const updates = faqAnswer('Kartlar güncellenmekte midir');
   check(updates.includes('kimliği ve türü aynı kalmışsa') && updates.includes('Tam paket güncellemesinde'), 'sss: catalogue update identity/type qualification lost');
-  check(faqAnswer('günlük çalışmamı nasıl planlar').includes('FSRS-6’yı açtığında'), 'sss: FSRS activation qualification lost');
-  const devices = faqAnswer('Hangi cihazlarda çalışır');
-  check(devices.includes('uyumlu bir tarayıcıyla') && devices.includes('Android sürümü sunmuyoruz'), 'sss: preview compatibility or Android release scope lost');
+  check(faqAnswer('günlük çalışmayı nasıl planlar').includes('FSRS-6 açıldığında'), 'sss: FSRS activation qualification lost');
+  const devices = faqAnswer('hangi cihazlarda çalışır');
+  check(devices.includes('uyumlu bir tarayıcıyla') && devices.includes('Android sürümü sunulmamaktadır'), 'sss: preview compatibility or Android release scope lost');
   check(!byType(schemas(home, 'home'), 'FAQPage'), 'home: full FAQ schema must remain on /sss/');
   const helpHtml = read('yardim/index.html');
   const helpMarkup = markup(helpHtml);
@@ -151,7 +151,7 @@ export function verifySearchOutput({ dist, htmlFiles, check }) {
     check(Boolean(src && fs.existsSync(path.join(dist, src))), 'quick-start: screenshot file missing');
   }
   const support = markup(read('destek/index.html'));
-  check(support.includes('Bize Ulaşın') && support.includes('Pazartesi–Cuma 09:00–18:00') && support.includes('href="mailto:destek@tusankim.com"'), 'destek: contact details missing');
+  check(support.includes('İletişim') && support.includes('Pazartesi–Cuma 09.00–18.00') && support.includes('href="mailto:destek@tusankim.com"'), 'destek: contact details missing');
   check(!support.includes('Hata veya kart düzeltmesi bildir'), 'destek: separate report block returned');
 
   for (const tab of faqs.tabs) {

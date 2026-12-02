@@ -28,7 +28,7 @@ const colSchema = collectionPage(origin, {
 ---
 <Layout
   title="Yardım Merkezi: SSS ve Kullanım Rehberleri | TusAnkim"
-  description="TusAnkim hakkında sık sorulan soruların yanıtlarını bul. 21 Türkçe rehberle kartlarını aç, günlük tekrarını planla ve çalışma verilerini koru."
+  description="TusAnkim Yardım Merkezi’nde sık sorulan soruların yanıtları ile kart açma, günlük tekrar planı ve veri koruma üzerine 21 Türkçe rehber yer almaktadır."
   schema={[crumbs, colSchema]}
 >
   <section class="page-intro bg-white border-b border-line py-10 sm:py-14">
@@ -41,14 +41,14 @@ const colSchema = collectionPage(origin, {
       <h1 class="display text-page-title tracking-tightest text-ink">Sıkça sorulan sorular</h1>
       <FaqList searchable />
       <p class="mt-10 border-t border-line pt-6 text-inkMuted">
-        Aradığını bulamadın mı? <a href="#rehberler" class="text-link">Rehberlere göz at</a>.
+        Burada yanıtı bulunmayan sorular için <a href="#rehberler" class="text-link">kullanım rehberlerine</a> bakılabilir.
       </p>
     </div>
   </section>
 
   <section id="rehberler" aria-labelledby="help-guides-heading" class="max-w-content mx-auto px-5 sm:px-6 pt-10 scroll-mt-24">
     <h2 id="help-guides-heading" class="display text-subsection text-ink">Kullanım rehberleri</h2>
-    <p class="text-inkMuted mt-3">Kurulum, kart çalışması ve veri aktarımı için adım adım ilerle.</p>
+    <p class="text-inkMuted mt-3">Rehberler kurulumu, kart çalışmasını ve veri aktarımını adım adım anlatmaktadır.</p>
     <HelpSearch entries={entries} guideCount={articles.length} />
   </section>
 
@@ -56,16 +56,16 @@ const colSchema = collectionPage(origin, {
     <h2 id="help-start-heading" class="display text-subsection tracking-tightest text-ink">Hızlı bağlantılar</h2>
     <div class="grid sm:grid-cols-3 gap-x-8 mt-4">
       <a href="/yardim/hizli-baslangic/" class="block border-b border-line py-4 hover:text-teal transition">
-        <h3 class="display text-base text-ink">İlk kartını aç</h3>
-        <p class="text-base text-inkMuted mt-2 leading-relaxed">Hazır paketi aç veya kendi kartını ekle.</p>
+        <h3 class="display text-base text-ink">İlk kart ve hazır paket</h3>
+        <p class="text-base text-inkMuted mt-2 leading-relaxed">Hazır paket açılabilir ya da kişisel kart eklenebilir.</p>
       </a>
       <a href="/yardim/fsrs/" class="block border-b border-line py-4 hover:text-teal transition">
-        <h3 class="display text-base text-ink">Günlük tekrarını planla</h3>
-        <p class="text-base text-inkMuted mt-2 leading-relaxed">Aralıklı tekrarın nasıl çalıştığını ve ayarlarını öğren.</p>
+        <h3 class="display text-base text-ink">Günlük tekrar planı</h3>
+        <p class="text-base text-inkMuted mt-2 leading-relaxed">Aralıklı tekrarın işleyişi ve ayarları açıklanmaktadır.</p>
       </a>
       <a href="/yardim/kronometre/" class="block border-b border-line py-4 hover:text-teal transition">
-        <h3 class="display text-base text-ink">Çalışma süreni kaydet</h3>
-        <p class="text-base text-inkMuted mt-2 leading-relaxed">Çalışma süreni ölç, oturumlarını takvimde gör.</p>
+        <h3 class="display text-base text-ink">Çalışma süresi kaydı</h3>
+        <p class="text-base text-inkMuted mt-2 leading-relaxed">Kronometre çalışma süresini ölçer; oturumlar takvimde gösterilmektedir.</p>
       </a>
     </div>
   </section>
@@ -98,7 +98,7 @@ const colSchema = collectionPage(origin, {
   <section aria-labelledby="help-support-heading" class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 pb-12">
     <div class="border-t border-line pt-8">
       <h2 id="help-support-heading" class="display text-subsection text-ink">Destek ve iletişim</h2>
-      <p class="text-base text-inkMuted mt-2 leading-relaxed">Kurulumda yardıma mı ihtiyacın var, bir kart için düzeltme mi önermek istiyorsun? Sorunu bize ilet.</p>
+      <p class="text-base text-inkMuted mt-2 leading-relaxed">Kurulumla ilgili sorunlar ve kart düzeltme önerileri destek sayfası üzerinden iletilebilmektedir.</p>
       <a href="/destek/" class="text-link inline-flex items-center min-h-[2.75rem] mt-2">Destek ve iletişim</a>
     </div>
   </section>
