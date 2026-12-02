@@ -9,10 +9,11 @@
 - 1. slayt: dizüstündeki Desteler ekranı neredeyse boştu. Turuncu vurgulu canlı uygulamadan
   Temel ve Klinik Bilimler açık yeni bir masaüstü yakalaması ve aynı sayılarla telefon kartı
   (`Deneme ve Soru` 771 · 2 · 10) aynı sahneye yerleştirildi.
-- 6. slayt: defterinde yapay zekâ üretimi anlamsız İngilizce el yazısı olan sahne bırakıldı. Silme
-  denemeleri (OpenCV onarımı, satır dokusu kopyalama) sahibine "silindiği belli" geldi; yerine defteri
-  baştan boş olan açık ahşap masa sahnesi (`48-masa-ustten`) kondu: bilgisayarda İstatistikler,
-  telefonda Kronometre. Şerit tonu ahşaba uygun `#7a5634` (beyaz yazı kontrastı 6,55).
+- 6. slayt: eski sahne korundu, defter sayfası sıfırdan çizildi. Yapay zekâ üretimi anlamsız
+  İngilizce el yazısı silinip onarılmadı (o denemeler "silindiği belli" görünüyordu); sayfanın yalnızca
+  üstüne düşen ışık mürekkepsiz olarak ölçüldü, kâğıt, dokusu ve perspektife oturtulan çizgiler yeniden
+  çizildi. Spiral olduğu gibi kaldı. Denenen açık ahşap masa sahnesi (`48-masa-ustten`) kalemi ve
+  mandal gibi duran nesnesi yüzünden bırakıldı.
 - Slaytlar uçtan uca döngüyle akar: 6 → 1 artık bütün slaytları geri sarmaz, kopya slayt
   üzerinden ileri geçer (yerel `252138cf` commit'indeki döngü mantığı; o commit'in mobil ok
   tasarımı alınmadı). `verify-hero-browser.mjs` gizli telefon oklarını atlar.
