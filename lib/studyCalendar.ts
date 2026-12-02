@@ -8,7 +8,8 @@ import { dayNumberToYmd, localDayNumber, nextRolloverMs, ymdToLocalDayNumber } f
 import { getBkaCatalogRootDeckName } from './bkaCatalog';
 import { getDB } from './db';
 import type { SupportedLocale } from './i18n';
-import { studySubjectKey, type StudyKind, type StudySessionRecord, type StudySessionSource } from './stopwatch';
+import { formatStudyTotal, studySubjectKey, type RunningStopwatch, type StudyKind, type StudySessionRecord, type StudySessionSource } from './stopwatch';
+import { studySpans } from './studyBreakSpans';
 import { fetchStudySessionsBetween } from './stopwatchStore';
 
 const DAY_MS = 86_400_000;
@@ -229,8 +230,11 @@ interface AggregateOptions {
     gapMs?: number;
     /** Kronometre sessions in or around the window. */
     timerSessions?: StudySessionRecord[];
-    /** Start of a stopwatch still running: answers from then on already count towards it. */
-    runningSinceMs?: number | null;
+    /**
+     * A stopwatch still running: answers in its study time already count towards it, while those
+     * on its breaks, the one it may be on now included, are card sessions of their own.
+     */
+    running?: RunningStudyTime | null;
     /** The installed TUS package's root deck, whose subdecks are the subjects (see `subjectOfDeck`). */
     catalogRootDeckName?: string | null;
 }
@@ -238,6 +242,18 @@ interface AggregateOptions {
 interface TimeSpan {
     startMs: number;
     endMs: number;
+}
+
+/** What the calendar needs of a running stopwatch: when it started and when it was on a break. */
+export type RunningStudyTime = Pick<RunningStopwatch, 'startedAtMs' | 'phase' | 'phaseStartedAtMs' | 'breakSpans'>;
+
+/** The running stopwatch's study time so far, open-ended while it studies. */
+function runningStudySpans(running: RunningStudyTime): TimeSpan[] {
+    const breaks = [
+        ...(running.breakSpans ?? []),
+        ...(running.phase === 'break' ? [{ startMs: running.phaseStartedAtMs, endMs: Number.POSITIVE_INFINITY }] : []),
+    ];
+    return studySpans(running.startedAtMs, Number.POSITIVE_INFINITY, breaks);
 }
 
 /** Sort spans and merge the ones that overlap, so a lookup can binary-search them. */
@@ -273,9 +289,11 @@ function isInsideSpans(atMs: number, spans: TimeSpan[]): boolean {
  * Rows may arrive in any order. Sessions are split whenever the idle gap between one answer and
  * the start of the next exceeds the threshold, and are numbered per subject per day.
  *
- * An answer given while a stopwatch was running is already part of that stopwatch's study time,
- * so it is left out of the card sessions instead of being counted twice. The same holds for the
- * span of a session entered by hand: the learner said what they did in that time.
+ * An answer given while a stopwatch was counting study is already part of that stopwatch's study
+ * time, so it is left out of the card sessions instead of being counted twice. An answer given on
+ * one of its breaks is not: the break is not study time, so the cards studied then count on
+ * their own. A session entered by hand, or saved before break times were kept, covers its whole
+ * span: the learner said what they did in that time.
  */
 export function aggregateStudyCalendar(
     rows: StudyReviewRow[],
@@ -284,14 +302,15 @@ export function aggregateStudyCalendar(
     const gapMs = options.gapMs ?? SESSION_GAP_MS;
     const { rolloverHour, dayNumbers } = options;
     const timerSessions = options.timerSessions ?? [];
-    const runningSinceMs = options.runningSinceMs;
-    const coveredSpans = mergeSpans(timerSessions.map(({ startMs, endMs }) => ({ startMs, endMs })));
+    const coveredSpans = mergeSpans([
+        ...timerSessions.flatMap(({ startMs, endMs, breakSpans }) => studySpans(startMs, endMs, breakSpans)),
+        ...(options.running ? runningStudySpans(options.running) : []),
+    ]);
 
     // Bucket by study day + subject, so a session never spans a rollover boundary or two subjects.
     const buckets = new Map<string, { dayNumber: number; subject: string; rows: StudyReviewRow[] }>();
     for (const row of rows) {
         if (!Number.isFinite(row.atMs)) continue;
-        if (typeof runningSinceMs === 'number' && row.atMs >= runningSinceMs) continue;
         if (isInsideSpans(row.atMs, coveredSpans)) continue;
         const dayNumber = localDayNumber(row.atMs, rolloverHour);
         if (!dayNumbers.has(dayNumber)) continue;
@@ -461,25 +480,17 @@ export function formatDayTotalHhMm(ms: number): string {
 }
 
 /**
- * Session duration: `1 sa 39 dk` / `36 dk` / `0 dk` in Turkish, `1h 39m` / `36m` / `0m` in English.
- * Turkish spells its units out with a space, as the Statistics screen does (`sa`, not `s`, which
- * reads as seconds).
+ * Session duration in the Kronometre's one way of writing time (`formatStudyTotal`): `1 sa 39 dk`,
+ * `36 dk`, `2 sa`, `0 dk` (`1 h 39 min`, `36 min`, `2 h`).
  *
- * A real but sub-minute duration is reported in seconds (`45 sn` / `45s`) rather than floored to
+ * A real but sub-minute duration is reported in seconds (`45 sn` / `45 s`) rather than floored to
  * `0 dk`, which would make a short session indistinguishable from no study at all. Only a true
  * zero — the common case for the "Mola" column — renders as `0 dk`, as TusBuddy does.
- * The seconds unit matches `formatChartMinutes` in `statsPresentation.ts`.
  */
 export function formatSessionDuration(ms: number, locale: SupportedLocale): string {
-    const tr = locale === 'tr';
-    const unit = (value: number, trUnit: string, enUnit: string) => (tr ? `${value} ${trUnit}` : `${value}${enUnit}`);
     const safeMs = Number.isFinite(ms) && ms > 0 ? ms : 0;
-    if (safeMs === 0) return unit(0, 'dk', 'm');
-    if (safeMs < MINUTE_MS) return unit(Math.max(1, Math.floor(safeMs / 1000)), 'sn', 's');
-    const minutes = Math.floor(safeMs / MINUTE_MS);
-    const hours = Math.floor(minutes / 60);
-    if (hours === 0) return unit(minutes, 'dk', 'm');
-    return `${unit(hours, 'sa', 'h')} ${unit(minutes % 60, 'dk', 'm')}`;
+    if (safeMs > 0 && safeMs < MINUTE_MS) return `${Math.max(1, Math.floor(safeMs / 1000))} ${locale === 'tr' ? 'sn' : 's'}`;
+    return formatStudyTotal(safeMs, locale);
 }
 
 /** Local wall clock as `HH:MM`. */
@@ -548,15 +559,15 @@ export function getStudyCalendarSnapshot(
 }
 
 /**
- * The Kronometre's loader: today and the `dayCount - 1` days before it. Answers given since
- * `runningSinceMs` are left to the stopwatch that is still running, whose time the screen adds
- * itself, so today's total never counts them twice.
+ * The Kronometre's loader: today and the `dayCount - 1` days before it. Answers given in the
+ * study time of the stopwatch still `running` are left to it, whose time the screen adds itself,
+ * so today's total never counts them twice; answers on its breaks count as card sessions.
  */
 export function getRecentStudySnapshot(
     todayDayNumber: number,
     dayCount: number,
     rolloverHour: number,
-    runningSinceMs: number | null,
+    running: RunningStudyTime | null,
 ): StudyCalendarAggregate {
     const toLocalMidnight = (dayNumber: number) => {
         const [year, month, day] = dayNumberToYmd(dayNumber).split('-').map(Number);
@@ -571,9 +582,31 @@ export function getRecentStudySnapshot(
         rolloverHour,
         dayNumbers,
         timerSessions: fetchStudySessionsBetween(startMs, endMs),
-        runningSinceMs,
+        running,
         catalogRootDeckName: getBkaCatalogRootDeckName(),
     });
+}
+
+/**
+ * The card sessions of the study days `ymds` (each `YYYY-MM-DD`), for "Çalışma Analizin": the
+ * same card time the calendar counts, so the analysis and the calendar give one total. Answers
+ * inside a Kronometre session are left to it, as everywhere else.
+ */
+export function getCardStudySessions(ymds: readonly string[], rolloverHour: number): StudySession[] {
+    if (ymds.length === 0) return [];
+    const noon = (ymd: string) => {
+        const [year, month, day] = ymd.split('-').map(Number);
+        return new Date(year ?? 1970, (month ?? 1) - 1, day ?? 1, 12).getTime();
+    };
+    const dayNumbers = new Set(ymds.map((ymd) => localDayNumber(noon(ymd), rolloverHour)));
+    const startMs = noon(ymds[0]!) - 2 * DAY_MS;
+    const endMs = noon(ymds[ymds.length - 1]!) + 2 * DAY_MS;
+    return aggregateStudyCalendar(fetchStudyReviewRows(startMs, endMs), {
+        rolloverHour,
+        dayNumbers,
+        timerSessions: fetchStudySessionsBetween(startMs, endMs),
+        catalogRootDeckName: getBkaCatalogRootDeckName(),
+    }).days.flatMap((day) => day.sessions).filter((session) => session.source === 'cards');
 }
 
 /**

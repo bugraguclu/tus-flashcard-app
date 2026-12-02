@@ -75,11 +75,11 @@ export default function StopwatchProgramEditor({ program, onChange, startMs, all
         return (
             <View key={index} style={styles.rows}>
                 <Card divided>
-                    <ValueRow label={sessions ? l(`${index + 1}. Çalışma`, `Study ${index + 1}`) : l('Çalışma', 'Study')} summary={formatClockHhMm(start)}>
+                    <ValueRow wrapControl label={sessions ? l(`${index + 1}. Çalışma`, `Study ${index + 1}`) : l('Çalışma', 'Study')} summary={formatClockHhMm(start)}>
                         {control('study', index)}
                     </ValueRow>
                     {hasBreak ? (
-                        <ValueRow label={l('Mola', 'Break')} summary={formatClockHhMm(breakStart)}>
+                        <ValueRow wrapControl label={l('Mola', 'Break')} summary={formatClockHhMm(breakStart)}>
                             {control('break', index)}
                         </ValueRow>
                     ) : null}
@@ -131,7 +131,7 @@ export default function StopwatchProgramEditor({ program, onChange, startMs, all
                         label={sessions ? l('Bitiş', 'End') : l('Başa döner', 'Repeats')}
                         summary={sessions
                             ? `${formatClockHhMm(startMs + offset * 60_000)} · ${l(`${count} oturum`, `${count} sessions`)} · ${minutes(program.studyMinutes.slice(0, count).reduce((total, value) => total + value, 0))} ${l('çalışma', 'study')} · ${minutes(program.breakMinutes.slice(0, count - 1).reduce((total, value) => total + value, 0))} ${l('mola', 'break')}`
-                            : l('Durdurana kadar tekrar eder.', 'Repeats until you stop.')}
+                            : `${formatClockHhMm(startMs + offset * 60_000)} · ${l('Durdurana kadar tekrar eder.', 'Repeats until you stop.')}`}
                     />
                 </Card>
             </>}

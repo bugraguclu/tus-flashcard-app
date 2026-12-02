@@ -18,6 +18,7 @@ import { CheckIcon, SearchIcon } from './StopwatchIcons';
 import { listedStudyKinds, studyTypeLabel } from './StudyTypeChips';
 import { useCustomStudyKinds } from '../../hooks/useCustomStudyKinds';
 import { subjectArtName } from '../../lib/subjectArt';
+import { longestCaptionWord, subjectGridFit } from '../../lib/captionFit';
 import { SubjectArt } from './SubjectArt';
 
 /**
@@ -44,6 +45,10 @@ const GRID_SUBJECTS: readonly string[] = [
 ];
 /** A tile's caption where the course's full name does not fit; the subject keeps its full name. */
 const GRID_CAPTIONS: Readonly<Record<string, string>> = { 'Kadın Hastalıkları ve Doğum': 'Kadın Doğum' };
+/** The course name that must stay whole on a tile's line ("Mikrobiyoloji"). */
+const LONGEST_GRID_WORD = longestCaptionWord(GRID_SUBJECTS.map((subject) => GRID_CAPTIONS[subject] ?? subject));
+const TILE_LABEL_SIZE = FontSize.sm;
+const TILE_LABEL_LINE_HEIGHT = 15;
 
 interface SubjectGridPickerProps {
     selected: string;
@@ -62,9 +67,14 @@ export function SubjectGridPicker({ selected, recentSubjects, onSelect, onClose 
     const { l } = useI18n();
     const colors = useThemeColors();
     const { height } = useWindowDimensions();
-    // Three columns as TUSBuddy draws them; at the larger text sizes two, so that a course's name
+    // Three columns as TUSBuddy draws them, the captions a little smaller on a narrow phone; two at
+    // the larger text sizes or when even that is not enough, so that a course's name
     // ("Mikrobiyoloji") stays whole on its line instead of breaking inside the word.
-    const twoColumns = useLayoutTextScale() >= 1.2;
+    const textScale = useLayoutTextScale();
+    const [gridWidth, setGridWidth] = useState(0);
+    const fit = subjectGridFit(gridWidth, LONGEST_GRID_WORD, TILE_LABEL_SIZE, textScale);
+    const twoColumns = fit.columns === 2;
+    const labelSize = { fontSize: fit.fontSize, lineHeight: Math.round((fit.fontSize * TILE_LABEL_LINE_HEIGHT) / TILE_LABEL_SIZE) };
     const [custom, setCustom] = useState('');
     // While a new subject is typed on the software keyboard the grid steps aside, so the field stays
     // above it. Without a keyboard on screen (a browser, a hardware keyboard) the grid stays: taking
@@ -109,7 +119,12 @@ export function SubjectGridPicker({ selected, recentSubjects, onSelect, onClose 
                     and Kapat stays pinned under them, so closing never needs a scroll first. */}
                 <ScrollView style={styles.gridScroll} contentContainerStyle={styles.gridContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
                     <Text style={[styles.title, { color: colors.textPrimary }]} accessibilityRole="header">{l('Ders seç', 'Choose a subject')}</Text>
-                    <View style={[styles.grid, typing && styles.hidden]} accessibilityRole="radiogroup" accessibilityLabel={l('Ders', 'Subject')}>
+                    <View
+                        style={[styles.grid, typing && styles.hidden]}
+                        onLayout={(event) => setGridWidth(event.nativeEvent.layout.width)}
+                        accessibilityRole="radiogroup"
+                        accessibilityLabel={l('Ders', 'Subject')}
+                    >
                         {subjects.map((subject) => {
                             const isSelected = studySubjectKey(subject) === selectedKey;
                             return (
@@ -148,7 +163,7 @@ export function SubjectGridPicker({ selected, recentSubjects, onSelect, onClose 
                                             <Text style={[styles.initialText, { color: colors.accent }]}>{subject.charAt(0).toLocaleUpperCase('tr')}</Text>
                                         </View>
                                     )}
-                                    <Text style={[styles.tileLabel, { color: colors.textPrimary }]} numberOfLines={2}>{GRID_CAPTIONS[subject] ?? subject}</Text>
+                                    <Text style={[styles.tileLabel, labelSize, { color: colors.textPrimary }]} numberOfLines={2}>{GRID_CAPTIONS[subject] ?? subject}</Text>
                                 </TouchableOpacity>
                             );
                         })}
@@ -298,6 +313,7 @@ const styles = StyleSheet.create({
     gridFooter: { alignItems: 'center', paddingTop: Spacing.md, paddingBottom: Spacing.lg },
     title: { fontSize: FontSize.lg, fontWeight: '600' },
     grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: Spacing.sm, alignSelf: 'stretch' },
+    // The widths, padding and border are SUBJECT_TILE_SHARE and SUBJECT_TILE_INSET in lib/captionFit.
     tile: {
         width: '31%',
         minHeight: 74,
@@ -331,7 +347,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
-    tileLabel: { fontSize: FontSize.sm, fontWeight: '600', textAlign: 'center', lineHeight: 15 },
+    tileLabel: { fontSize: TILE_LABEL_SIZE, fontWeight: '600', textAlign: 'center', lineHeight: TILE_LABEL_LINE_HEIGHT },
     customRow: {
         alignSelf: 'stretch',
         flexDirection: 'row',

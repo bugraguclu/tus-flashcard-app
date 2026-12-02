@@ -37,6 +37,10 @@ import {
     withStudySessionDefaults,
     type ManualSessionEntry,
     looksForgotten,
+    studyDayYmd,
+    forgottenAtMs,
+    finishForgottenStopwatch,
+    touchStopwatch,
 } from './stopwatch';
 
 const MINUTE = 60_000;
@@ -89,6 +93,7 @@ describe('stopwatch state machine', () => {
             breakMs: 5 * MINUTE,
             breakCount: 1,
             note: '',
+            breakSpans: [{ startMs: T0 + 40 * MINUTE, endMs: T0 + 45 * MINUTE }],
         });
     });
 
@@ -105,8 +110,9 @@ describe('stopwatch state machine', () => {
         // The clock is set back an hour while the break runs.
         const elapsed = stopwatchElapsed(state, T0 - 30 * MINUTE);
         expect(elapsed).toEqual({ studyMs: 30 * MINUTE, breakMs: 0, phaseMs: 0 });
+        // Finished then, it is moved back with the clock: it ends now, the 30 minutes counted kept.
         const session = finishStopwatch(state, T0 - 30 * MINUTE);
-        expect(session.endMs).toBe(T0 + 30 * MINUTE);
+        expect(session).toMatchObject({ startMs: T0 - 60 * MINUTE, endMs: T0 - 30 * MINUTE, studyMs: 30 * MINUTE });
         expect(isValidStudySessionRecord({ ...session, id: 1, source: 'timer' })).toBe(true);
     });
 
@@ -422,12 +428,12 @@ describe('display', () => {
         expect(formatStopwatchClock(Number.NaN)).toBe('00:00:00');
     });
 
-    it('writes the hero\'s times as TUSBuddy does', () => {
+    it('writes the hero\'s times as every other Kronometre time', () => {
         expect(formatHeroDuration(0, 'tr')).toBe('0 dk');
         expect(formatHeroDuration(45 * MINUTE + 59_000, 'tr')).toBe('45 dk');
-        expect(formatHeroDuration(8 * 60 * MINUTE, 'tr')).toBe('8 saat');
-        expect(formatHeroDuration(295 * MINUTE, 'tr')).toBe('4s 55dk');
-        expect(formatHeroDuration(295 * MINUTE, 'en')).toBe('4h 55m');
+        expect(formatHeroDuration(8 * 60 * MINUTE, 'tr')).toBe('8 sa');
+        expect(formatHeroDuration(295 * MINUTE, 'tr')).toBe('4 sa 55 dk');
+        expect(formatHeroDuration(295 * MINUTE, 'en')).toBe('4 h 55 min');
         expect(formatHeroDuration(120 * MINUTE, 'en')).toBe('2 h');
         expect(formatHeroDuration(-5, 'en')).toBe('0 min');
         expect(formatHeroDuration(Number.NaN, 'tr')).toBe('0 dk');
@@ -463,26 +469,63 @@ describe('display', () => {
         expect(examDaysLeft(null, now)).toBeNull();
         expect(examDaysLeft('2026-13-01', now)).toBeNull();
     });
+
+    it('counts the exam days down with the study day, at the same hour as "Bugün"', () => {
+        const pastMidnight = new Date('2026-10-04T01:30:00').getTime();
+        // Before 04:00 it is still the 3rd's study day: 45 days, as at 23:30.
+        expect(examDaysLeft('2026-11-17', pastMidnight, 4)).toBe(45);
+        expect(examDaysLeft('2026-11-17', new Date('2026-10-04T04:00:00').getTime(), 4)).toBe(44);
+        expect(studyDayYmd(pastMidnight, 4)).toBe('2026-10-03');
+    });
 });
 
 describe('a stopwatch left running', () => {
     const HOUR = 3_600_000;
 
-    it('is suspected once the study phase has run six hours without a pause', () => {
+    it('is suspected once a phase has run four hours with nothing touched', () => {
         const state = startStopwatch('Anatomi', 1, T0);
-        expect(looksForgotten(state, T0 + 5 * HOUR + 59 * 60_000)).toBe(false);
-        expect(looksForgotten(state, T0 + 6 * HOUR)).toBe(true);
+        expect(forgottenAtMs(state)).toBe(T0 + 4 * HOUR);
+        expect(looksForgotten(state, T0 + 3 * HOUR + 59 * 60_000)).toBe(false);
+        expect(looksForgotten(state, T0 + 4 * HOUR)).toBe(true);
         // 22:00 to 07:30 the next morning, never paused.
         expect(looksForgotten(state, T0 + 9.5 * HOUR)).toBe(true);
     });
 
-    it('is not suspected of a long day with breaks, nor of a long break', () => {
-        // Three hours, a break, four more hours: each phase is one a person sits through.
+    it('is not suspected of a long day with breaks', () => {
+        // Three hours, a break, three more hours: each phase is one a person sits through.
         const afterBreak = resumeStopwatch(pauseStopwatch(startStopwatch('Anatomi', 1, T0), T0 + 3 * HOUR), T0 + 3.5 * HOUR);
-        expect(looksForgotten(afterBreak, T0 + 7.5 * HOUR)).toBe(false);
-        // Paused for the night: the break is not study time, so nothing is overstated.
+        expect(looksForgotten(afterBreak, T0 + 6.5 * HOUR)).toBe(false);
+    });
+
+    it('is suspected on a break left for hours too, as TUSBuddy finishes one', () => {
         const onBreak = pauseStopwatch(startStopwatch('Anatomi', 1, T0), T0 + HOUR);
-        expect(looksForgotten(onBreak, T0 + 12 * HOUR)).toBe(false);
+        expect(looksForgotten(onBreak, T0 + 5 * HOUR)).toBe(true);
+    });
+
+    it('counts again from a "not forgotten" answer, a note or a program change', () => {
+        const state = touchStopwatch(startStopwatch('Anatomi', 1, T0), T0 + 4 * HOUR + 10 * 60_000);
+        expect(looksForgotten(state, T0 + 5 * HOUR)).toBe(false);
+        expect(forgottenAtMs(state)).toBe(T0 + 8 * HOUR + 10 * 60_000);
+        // The answer is kept with the stopwatch, so a reload does not ask again.
+        expect(parseRunningStopwatch(JSON.stringify(state))?.touchedAtMs).toBe(state.touchedAtMs);
+    });
+
+    it('ends a forgotten study phase where it started to look forgotten', () => {
+        const state = startStopwatch('Anatomi', 1, T0);
+        const draft = finishForgottenStopwatch(state);
+        expect(draft.endMs).toBe(T0 + 4 * HOUR);
+        expect(draft.studyMs).toBe(4 * HOUR);
+        expect(draft.breakMs).toBe(0);
+    });
+
+    it('ends a stopwatch forgotten on a break when that break began, without the break', () => {
+        const studied = resumeStopwatch(pauseStopwatch(startStopwatch('Anatomi', 1, T0), T0 + HOUR), T0 + HOUR + 10 * 60_000);
+        const onBreak = pauseStopwatch(studied, T0 + 2 * HOUR);
+        const draft = finishForgottenStopwatch(onBreak);
+        expect(draft.endMs).toBe(T0 + 2 * HOUR);
+        expect(draft.studyMs).toBe(HOUR + 50 * 60_000);
+        expect(draft.breakMs).toBe(10 * 60_000);
+        expect(draft.breakCount).toBe(1);
     });
 });
 

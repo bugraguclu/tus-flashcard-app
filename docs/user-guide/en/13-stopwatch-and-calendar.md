@@ -53,13 +53,13 @@ Stopwatch sessions do not appear in the Statistics charts or in the **Time** of 
 ## Starting and taking breaks
 
 1. Tap **Start**.
-2. On **Start Studying**, tap **Subject**, pick the subject in the grid and tap **Close**. The grid
+2. On **Start Studying**, tap **Subject**, pick the subject in the grid; the grid closes as you pick. The grid
    shows each course with its picture and Turkish name: Karışık (mixed), Anatomi, Biyokimya,
    Dahiliye, Farmakoloji, Fizyoloji, Mikrobiyoloji, Patoloji, Genel Cerrahi, Kadın Doğum, Pediatri,
    Küçük Stajlar, then Histoloji ve Embriyoloji, Tıbbi Biyoloji ve Genetik and any other subject
    you have used. For a subject not in the list, type its name in the box under the grid and tap
    **Choose**.
-3. Tap **Type** and pick one: **Pass 1**–**Pass 8**, past TUS questions, question practice, prep
+3. Tap **Type** and pick one: **Pass 1**–**Pass 8**, past TUS questions, past YDUS questions, question practice, prep
    course, video lesson, mock exam or a type of your own. The **Search** box above filters the
    list. Add your own type with **＋ Add** in a plan's **Type** row; its **×** takes it off the
    lists (what was saved with it keeps it).
@@ -88,17 +88,24 @@ Choosing a subject continues its pass from that subject's latest "Pass N" sessio
 
 Tap **Finish** to see **Finish the Session**: it says the session will be finished, that a finished
 session cannot be continued, and the study and break totals that will be saved. **Finish** saves the
-session, **Cancel** keeps the stopwatch running. The saved session appears under **Today** and in
+session, **Cancel** keeps the stopwatch running. The session ends when you first tap **Finish**, so
+the time saved is the time the dialog showed, however long you take to confirm. The saved session appears under **Today** and in
 the Study Calendar, and counts for the daily goal and the **Study streak**.
 
 Sessions shorter than five minutes are not saved: on **Short session**, **Delete** resets the stopwatch
 without saving. If you do not want to keep a longer session, finish it and then delete it (see
 [Sessions](#sessions)).
 
-If the stopwatch has run for six hours or more without a break (usually because it was left on),
-**Finish** asks first: **Save and correct the time** saves the session and opens the editor on it
-so you can set when it really ended, **Save as measured** keeps the measured time, and **Reset
-without saving** drops the session.
+If you leave the stopwatch untouched for four hours (no break, no resume, no change to the note or
+the program), it asks **Did you leave the stopwatch running?** — at once if the Stopwatch screen is
+open, otherwise when you come back to it; with reminders on, a **The stopwatch is still running**
+notification arrives at that moment too.
+
+- **Yes, I forgot:** the session is saved as ending when the question came up; the hours after it
+  do not count. Left on a break, it ends when that break began. The session editor then opens, so
+  you can move **End** to when you really stopped.
+- **No, I am still studying:** the stopwatch carries on as if nothing happened and asks again four
+  hours later. Asked from **Finish**, the usual finish confirmation follows.
 
 <a id="sessions"></a>
 ## Recent Study and sessions
@@ -140,12 +147,13 @@ If you forgot to start the stopwatch, add the session afterwards:
 5. Tap **Add Session**.
 
 The study time is the time from start to end less the total break. A session cannot end in the
-future or be longer than 24 hours (the date wheel offers only yesterday and today); its breaks cannot be longer than that span and must leave at
+future or be longer than 24 hours (the date wheel starts 24 hours back); its breaks cannot be longer than that span and must leave at
 least five minutes of study. With a **Total Break** entered, **Breaks** cannot be zero. Anything wrong
 is shown under the button. If the session's time overlaps another stopwatch session or the running
 stopwatch, **Sessions overlap** names the other session and the session is not added, so the same
 time is never counted twice. Overlapping card sessions is allowed. A session added by hand counts
-that day for the **Study streak**.
+that day for the **Study streak**. The 24-hour limit is for adding only: a saved session's start and
+end can be corrected with **•••** › **Edit** however old it is.
 
 To change an existing session, use **•••** › **Edit**, which opens the same sheet (**Edit Your
 Session**). If you leave its start, end and breaks alone, the times it measured are kept to the
@@ -160,7 +168,13 @@ The ring's **Total Study Time** for today adds up:
 - the stopwatch sessions you saved,
 - a stopwatch started today that is still running.
 
-Cards you answer while the stopwatch runs are not counted twice. On Statistics, **Today** ›
+Cards you answer while the stopwatch runs are not counted twice. Cards you answer on a break are
+not part of the stopwatch's time, so they count as card study of their own. For this the session
+also records when its breaks were taken; a session added by hand, or one whose break total you
+changed, has no such record, and its whole span counts as the stopwatch's.
+
+If the phone's clock is set back, the stopwatch does not stand still: it keeps the time it has
+counted and goes on from the new time. On Statistics, **Today** ›
 **Time** counts card answers only and follows the selected deck, so the total here is usually
 higher. The day changes at the **Start of next day** hour.
 
@@ -180,7 +194,9 @@ The plans from **Study Planning** that fall on today appear as cards under today
   days' plan cards show the **Planned** time.
 - **Start**, next to the time left, starts the stopwatch on the plan's subject and type. If another
   subject is running, **Switch subject** asks first; **OK** saves the running session and starts
-  the plan. While you study the same subject, the button is hidden. With VoiceOver, **Start** is
+  the plan. The stopwatch starts in the mode you last chose on **Start Studying**. A running
+  session shorter than five minutes is not saved: the confirmation says so, and **Delete and
+  start** drops it. While you study the same subject, the button is hidden. With VoiceOver, **Start** is
   among the card's actions.
 - The gear left of the card, and the card itself, open **Study Planning**.
 
@@ -195,7 +211,8 @@ them.
 The hourglass label to the right of the **Today** heading counts down to the TUS you are aiming
 for: **45 days left**, and **Exam day** on the day itself. Until you choose one, the nearest TUS (on
 ÖSYM's calendar) is chosen. Tap the label to open **Your target TUS**: pick one of the listed TUS
-dates, or set your own with **Another date**. Days are counted on the calendar. **Hide** leaves only
+dates, or set your own with **Another date**. Days are counted by study day: the count drops at the same hour as **Today** (the day change,
+04:00 by default). **Hide** leaves only
 the hourglass in the label's place; tap it to show the days again.
 
 <a id="reminders"></a>
@@ -218,11 +235,12 @@ opens the Stopwatch.
   1 minute over!"). **Resume** removes the reminders still pending.
 - Turning the switch on asks for notification permission. If reminders are already on but
   permission has not been requested, tap **Allow notifications**. If notifications are turned off for the
-  app, the sheet says so and shows **Open Settings**.
+  app, the sheet says so and shows **Open Settings**; the bell is dimmed, and while the Stopwatch
+  screen is open each reminder shows as a notice at its top, closed with **OK**.
 - Even with reminders off, the running session's card tells you when a block is over.
 
-> **In the web version:** Reminders arrive only while the app is open in a browser tab; the browser
-> asks for permission.
+> **In the web version:** Reminders arrive while the app is open in a browser tab, on any page; the
+> browser asks for permission.
 
 <a id="background"></a>
 ## When you leave the app
@@ -232,8 +250,8 @@ worked out from when it started, so nothing is lost. If you are on a break, brea
 counting too.
 
 - Nothing outside the Stopwatch screen shows that it is running, and it never stops by itself. If
-  you forgot to finish, tap **Finish**: after six unbroken hours it offers to correct the time by
-  itself; for a shorter one, finish the session and correct its time with **•••** › **Edit**.
+  you forgot to finish, it asks after four untouched hours (see [Finishing](#finish)); for a shorter
+  slip, finish the session and correct its time with **•••** › **Edit**.
 - A session belongs to the study day it started on. A stopwatch started before the day turned and
   still running stays at the top of **Today**, but its time counts on the day it started: it is
   not added to **Today**'s total, so finishing it never takes time off today.

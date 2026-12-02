@@ -196,9 +196,10 @@ export function plansOnDay(plans: readonly StudyPlanBlock[], ymd: string): Study
 /** Planned minutes on the given days, optionally of one subject. */
 export function plannedMinutes(plans: readonly StudyPlanBlock[], days: readonly string[], subject: string | null = null): number {
     let total = 0;
+    const onlyKey = subject === null ? null : studySubjectKey(subject);
     for (const day of days) {
         for (const plan of plans) {
-            if ((subject === null || plan.subject === subject) && studyPlanOccursOn(plan, day)) total += plan.durationMinutes;
+            if ((onlyKey === null || studySubjectKey(plan.subject) === onlyKey) && studyPlanOccursOn(plan, day)) total += plan.durationMinutes;
         }
     }
     return total;

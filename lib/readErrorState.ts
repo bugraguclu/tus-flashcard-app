@@ -6,7 +6,7 @@
  */
 
 import type { StudySessionRecord } from './stopwatch';
-import type { StudyAnalysisPeriod } from './studyAnalysis';
+import type { CardStudyTime, StudyAnalysisPeriod } from './studyAnalysis';
 import type { StudyPlanBlock } from './studyPlans';
 
 export type StatsSnapshotSection =
@@ -87,7 +87,7 @@ export function describeMissingStatsSections(
 }
 
 export type StudyAnalysisView = 'repetitions' | StudyAnalysisPeriod;
-export type StudyAnalysisPart = 'sessions' | 'plans';
+export type StudyAnalysisPart = 'sessions' | 'plans' | 'cards';
 
 export interface StudyAnalysisScope {
     view: StudyAnalysisView;
@@ -98,6 +98,8 @@ export interface StudyAnalysisScope {
 export interface StudyAnalysisSnapshot {
     sessions: StudySessionRecord[];
     plans: StudyPlanBlock[];
+    /** Card sessions of a week or a month, which its totals count as the calendar does. */
+    cardSessions: CardStudyTime[];
     failedParts: StudyAnalysisPart[];
     scope: StudyAnalysisScope;
 }
@@ -105,6 +107,8 @@ export interface StudyAnalysisSnapshot {
 export interface StudyAnalysisReaders {
     readSessions: () => StudySessionRecord[];
     readPlans: () => StudyPlanBlock[];
+    /** The card sessions the scope covers; none for the repetitions, which have no cards. */
+    readCardSessions?: (scope: StudyAnalysisScope) => CardStudyTime[];
 }
 
 /**
@@ -128,9 +132,17 @@ export function readStudyAnalysisSnapshot(
         console.warn('[StudyAnalysis] plans read failed:', error);
         failedParts.push('plans');
     }
+    let cardSessions: CardStudyTime[] = [];
+    try {
+        cardSessions = readers.readCardSessions?.(scope) ?? [];
+    } catch (error) {
+        console.warn('[StudyAnalysis] card sessions read failed:', error);
+        failedParts.push('cards');
+    }
     return {
         sessions,
         plans,
+        cardSessions,
         failedParts,
         scope,
     };

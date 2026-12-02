@@ -81,19 +81,19 @@ describe('schema migrations', () => {
             db.runSync(`INSERT INTO study_sessions (${OLD_COLUMNS}) VALUES (7, 'Patoloji', 3, 1000, 4201000, 3000000, 1200000, 'manual')`);
         });
 
-        it('gains the columns with defaults that read its rows as "N. Tekrar", no breaks counted and no note', () => {
+        it('gains the columns with defaults that read its rows as "N. Tekrar", no breaks counted, no note and no break times', () => {
             runMigrations(db as never);
 
             expect(schemaVersion()).toBe(newest);
             expect(db.getAllSync('SELECT * FROM study_sessions')).toEqual([{
                 id: 7, subject: 'Patoloji', pass: 3, startMs: 1000, endMs: 4201000, studyMs: 3000000, breakMs: 1200000,
-                source: 'manual', kind: 'pass', breakCount: 0, note: '',
+                source: 'manual', kind: 'pass', breakCount: 0, note: '', breakSpans: '',
             }]);
 
             // A second open finds the columns already there and changes nothing.
             runMigrations(db as never);
             expect(db.getAllSync<{ name: string }>('PRAGMA table_info(study_sessions)').map((column) => column.name))
-                .toEqual(['id', 'subject', 'pass', 'startMs', 'endMs', 'studyMs', 'breakMs', 'source', 'kind', 'breakCount', 'note']);
+                .toEqual(['id', 'subject', 'pass', 'startMs', 'endMs', 'studyMs', 'breakMs', 'source', 'kind', 'breakCount', 'note', 'breakSpans']);
         });
 
         it('still takes a session written by a build that names only the old columns', () => {

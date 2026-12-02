@@ -21,6 +21,7 @@ export function studyKindName(l: Localize, kind: StudyKind): string {
     if (own !== null) return own;
     switch (kind) {
         case 'pastQuestions': return l('Çıkmış TUS Soruları', 'Past TUS questions');
+        case 'pastYdusQuestions': return l('Çıkmış YDUS Soruları', 'Past YDUS questions');
         case 'questions': return l('Soru Çözümü', 'Question practice');
         case 'course': return l('Dershane', 'Prep course');
         case 'video': return l('Video Ders', 'Video lesson');

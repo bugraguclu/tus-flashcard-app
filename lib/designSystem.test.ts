@@ -160,6 +160,21 @@ describe('screens draw from the design system', () => {
         expect(offenders).toEqual([]);
     });
 
+    it('draws no emoji as an icon in screens or in the shared copy', () => {
+        // The copy in lib/i18n.ts reaches the screen through t(), so it is checked with them. A
+        // warning or a setting is drawn with an icon from components/UiGlyphs, never an emoji.
+        const offenders: string[] = [];
+        for (const file of [...files, 'lib/i18n.ts']) {
+            const lines = withoutComments(fs.readFileSync(file, 'utf8')).split('\n');
+            lines.forEach((line, index) => {
+                // ©, ® and ™ are pictographic to Unicode but are text in a legal line.
+                const emoji = (line.match(/\p{Extended_Pictographic}/gu) ?? []).filter((char) => !'©®™'.includes(char));
+                if (emoji.length > 0) offenders.push(`${file}:${index + 1}: ${line.trim()}`);
+            });
+        }
+        expect(offenders).toEqual([]);
+    });
+
     it('leaves the browser focus ring of a field to the field-row rule', () => {
         const offenders: string[] = [];
         for (const file of files) {

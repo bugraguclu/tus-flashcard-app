@@ -14,6 +14,8 @@ interface ExamTargetSheetProps {
     visible: boolean;
     prefs: StopwatchPrefs;
     nowMs: number;
+    /** The hour the study day turns, which the days left count from. */
+    rolloverHour?: number;
     onChange: (patch: Partial<StopwatchPrefs>) => void;
     onClose: () => void;
 }
@@ -28,7 +30,7 @@ function dateFromYmd(ymd: string): Date {
  * with the soonest chosen until the learner picks another; any other date can be set below them.
  * "Gizle" leaves only the hourglass on the timeline, as TUSBuddy's chip does.
  */
-export default function ExamTargetSheet({ visible, prefs, nowMs, onChange, onClose }: ExamTargetSheetProps) {
+export default function ExamTargetSheet({ visible, prefs, nowMs, rolloverHour = 0, onChange, onClose }: ExamTargetSheetProps) {
     const { l, localeTag } = useI18n();
     const todayYmd = localYmd(nowMs);
     const exams = upcomingTusExams(todayYmd);
@@ -36,7 +38,7 @@ export default function ExamTargetSheet({ visible, prefs, nowMs, onChange, onClo
     const ownDate = target !== null && !exams.some((exam) => exam.ymd === target) ? target : null;
     const dateLabel = (ymd: string) => dateFromYmd(ymd).toLocaleDateString(localeTag, { day: 'numeric', month: 'long', year: 'numeric' });
     const daysLabel = (ymd: string) => {
-        const days = examDaysLeft(ymd, nowMs) ?? 0;
+        const days = examDaysLeft(ymd, nowMs, rolloverHour) ?? 0;
         return days === 0 ? l('Sınav bugün', 'Exam day') : l(`${days} gün kaldı`, days === 1 ? '1 day left' : `${days} days left`);
     };
 

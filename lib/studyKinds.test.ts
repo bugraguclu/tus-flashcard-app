@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
     MAX_CUSTOM_KINDS,
+    STUDY_KINDS,
     addCustomKind,
     customKindName,
     customStudyKind,
@@ -50,6 +51,16 @@ describe('study kinds', () => {
         const row = { id: 1, subject: 'Patoloji', pass: 1, startMs: 1_000, endMs: 400_000, studyMs: 399_000, breakMs: 0, source: 'manual' };
         expect(isValidStudySessionRecord({ ...row, kind: 'custom:Atlas' })).toBe(true);
         expect(isValidStudySessionRecord({ ...row, kind: 'custom:' })).toBe(false);
+    });
+
+    it('keeps past YDUS questions as a kind of its own, next to past TUS questions', () => {
+        expect(isStudyKind('pastYdusQuestions')).toBe(true);
+        expect(normalizeStudyKind('pastYdusQuestions')).toBe('pastYdusQuestions');
+        expect(studyKindOrder('pastYdusQuestions')).toBe(studyKindOrder('pastQuestions') + 1);
+        // Stored ids never change: the older kinds keep theirs.
+        expect(STUDY_KINDS).toEqual(expect.arrayContaining(['pass', 'pastQuestions', 'questions', 'course', 'video', 'mockExam']));
+        const row = { id: 1, subject: 'Dahiliye', pass: 1, startMs: 1_000, endMs: 400_000, studyMs: 399_000, breakMs: 0, source: 'manual' };
+        expect(isValidStudySessionRecord({ ...row, kind: 'pastYdusQuestions' })).toBe(true);
     });
 
     it('sorts own kinds after the built-in ones', () => {

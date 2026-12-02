@@ -17,12 +17,8 @@ import { useI18n } from '../hooks/useI18n';
 import { goBackOr } from '../lib/backNavigation';
 import { alert, confirm } from '../lib/confirm';
 import { formatStudyTotal, type StudySessionRecord } from '../lib/stopwatch';
-import {
-    clearStudySessions,
-    loadClearedStudySessions,
-    restoreClearedStudySessions,
-    studySessionsStartedBetween,
-} from '../lib/stopwatchStore';
+import { loadClearedStudySessions, studySessionsStartedBetween } from '../lib/stopwatchStore';
+import { clearStudySessionsDurably, restoreClearedStudySessionsDurably } from '../lib/stopwatchWrites';
 import { studyDayYmd } from '../lib/studyAnalysis';
 import { ymdToLocalDate } from '../lib/studyPlans';
 
@@ -90,9 +86,10 @@ export default function StudyClearScreen() {
                 `${dateLabel(fromYmd)} – ${dateLabel(throughYmd)} aralığındaki çalışma kayıtları takviminden ve istatistiklerinden kaldırılacak. İstediğin zaman bu ekrandan geri yükleyebilirsin.`,
                 `Sessions from ${dateLabel(fromYmd)} to ${dateLabel(throughYmd)} will be removed from your calendar and statistics. You can restore them from this screen at any time.`,
             ),
-            () => {
+            async () => {
                 try {
-                    const removed = clearStudySessions(fromYmd, throughYmd, rolloverHour);
+                    // Acknowledged only once storage (IndexedDB on web) holds the change.
+                    const removed = await clearStudySessionsDurably(fromYmd, throughYmd, rolloverHour);
                     invalidateCollection();
                     setRevision((value) => value + 1);
                     alert(
@@ -108,9 +105,9 @@ export default function StudyClearScreen() {
         );
     };
 
-    const handleRestore = () => {
+    const handleRestore = async () => {
         try {
-            const restored = restoreClearedStudySessions();
+            const restored = await restoreClearedStudySessionsDurably();
             invalidateCollection();
             setRevision((value) => value + 1);
             alert(l('Çalışmaların geri yüklendi', 'Sessions restored'), l(`${count(restored)} çalışma geri yüklendi.`, `${count(restored)} sessions restored.`));

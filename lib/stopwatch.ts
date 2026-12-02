@@ -7,9 +7,10 @@
  * session. Reading and writing them is `stopwatchStore.ts`.
  */
 
-import type { SupportedLocale } from './i18n';
 import { isStudyKind, normalizeCustomKinds, normalizeStudyKind, type CustomStudyKind, type StudyKind } from './studyKinds';
 import { normalizeStopwatchProgram, programPhasePosition, stopwatchBlockMinutes, type StopwatchProgram } from './stopwatchProgram';
+import { normalizeYmd } from './stopwatchDisplay';
+import { MAX_BREAK_SPANS, normalizeBreakSpans, validBreakSpans, type StudyBreakSpan } from './studyBreakSpans';
 
 const MINUTE_MS = 60_000;
 const DAY_MS = 86_400_000;
@@ -69,6 +70,14 @@ export interface RunningStopwatch {
     phaseStartedAtMs: number;
     /** The note written while it runs ("Çalışma Notu"), saved with the session; empty for none. */
     note: string;
+    /**
+     * The last time the learner showed they were there without changing the phase: answered "Hayır,
+     * unutmadım", wrote the note or changed the program. The forgotten-stopwatch check counts from
+     * here or from the phase's start, whichever is later. Absent until then.
+     */
+    touchedAtMs?: number;
+    /** When the breaks already ended were taken, oldest first; absent until the first one ends. */
+    breakSpans?: StudyBreakSpan[];
 }
 
 export interface StopwatchElapsed {
@@ -97,6 +106,11 @@ export interface StudySessionDraft {
     breakCount: number;
     /** The learner's own note ("Çalışma Notu"); empty for none. */
     note: string;
+    /**
+     * When the breaks were taken, oldest first. Only a stopwatch knows them; a session entered by
+     * hand, saved before they were kept or whose break total was edited has none.
+     */
+    breakSpans?: StudyBreakSpan[];
 }
 
 /** `timer` sessions were measured by the stopwatch; `manual` ones were entered by hand. */
@@ -112,8 +126,9 @@ export interface StudySessionRecord extends StudySessionDraft {
  * A stored session as a backup may carry it: one made before the type, the break count and the
  * note existed has none of them, and reads as "N. Tekrar" with no breaks counted and no note.
  */
-export type StudySessionRow = Omit<StudySessionRecord, 'kind' | 'breakCount' | 'note'>
-    & Partial<Pick<StudySessionRecord, 'kind' | 'breakCount' | 'note'>>;
+export type StudySessionRow = Omit<StudySessionRecord, 'kind' | 'breakCount' | 'note' | 'breakSpans'>
+    & Partial<Pick<StudySessionRecord, 'kind' | 'breakCount' | 'note'>>
+    & { breakSpans?: StudyBreakSpan[] | string };
 
 /** Trim and collapse whitespace; an empty result means "no subject". */
 export function normalizeSubjectName(raw: unknown): string {
@@ -191,11 +206,42 @@ export function stopwatchElapsed(state: RunningStopwatch, nowMs: number): Stopwa
     };
 }
 
-/** Close the current phase and open the other one. */
-function switchPhase(state: RunningStopwatch, next: StopwatchPhase, nowMs: number): RunningStopwatch {
-    if (state.phase === next) return state;
+/**
+ * A stopwatch whose clock was set backwards, moved back with it. The time it had already counted
+ * stays counted and it goes on counting from now; without this it would stand still until the
+ * clock caught up with the moment its phase began. How long the clock jump hid is not known, so
+ * that time is not counted. A stopwatch the clock has not gone behind is returned unchanged.
+ */
+export function alignStopwatchToClock(state: RunningStopwatch, nowMs: number): RunningStopwatch {
+    const shiftMs = state.phaseStartedAtMs - nowMs;
+    if (!(shiftMs > 0)) return state;
+    const back = (atMs: number) => atMs - shiftMs;
+    return {
+        ...state,
+        startedAtMs: back(state.startedAtMs),
+        phaseStartedAtMs: nowMs,
+        ...(state.touchedAtMs !== undefined ? { touchedAtMs: Math.min(nowMs, back(state.touchedAtMs)) } : {}),
+        ...(state.breakSpans ? { breakSpans: state.breakSpans.map((span) => ({ startMs: back(span.startMs), endMs: back(span.endMs) })) } : {}),
+    };
+}
+
+/** Close the current phase and open the other one; a break that ends is kept as a span. */
+function switchPhase(current: RunningStopwatch, next: StopwatchPhase, nowMs: number): RunningStopwatch {
+    if (current.phase === next) return current;
+    const state = alignStopwatchToClock(current, nowMs);
     const { studyMs, breakMs } = stopwatchElapsed(state, nowMs);
-    return { ...state, studyMs, breakMs, phase: next, phaseStartedAtMs: Math.max(nowMs, state.phaseStartedAtMs) };
+    const endedBreak = state.phase === 'break' && nowMs > state.phaseStartedAtMs
+        ? [{ startMs: state.phaseStartedAtMs, endMs: nowMs }]
+        : [];
+    const breakSpans = [...(state.breakSpans ?? []), ...endedBreak].slice(-MAX_BREAK_SPANS);
+    return {
+        ...state,
+        studyMs,
+        breakMs,
+        phase: next,
+        phaseStartedAtMs: nowMs,
+        ...(breakSpans.length > 0 ? { breakSpans } : {}),
+    };
 }
 
 /** Active time already spent in the current planned block, including study before an early break. */
@@ -203,7 +249,13 @@ export function stopwatchBlockElapsed(state: RunningStopwatch, nowMs: number): n
     const elapsed = stopwatchElapsed(state, nowMs);
     if (!state.program || state.program.mode === 'free') return elapsed.phaseMs;
     if (state.program.mode === 'sessions') {
-        return programPhasePosition(state.program, state.phase, state.phase === 'study' ? elapsed.studyMs : elapsed.breakMs)?.elapsedMs ?? elapsed.phaseMs;
+        if (state.phase === 'study') {
+            return programPhasePosition(state.program, 'study', elapsed.studyMs)?.elapsedMs ?? elapsed.phaseMs;
+        }
+        // A break stays the break it began as: running past its end is that break's overrun
+        // ("Mola aşımı"), which the next break then gives back, not time already in the next one.
+        const atStart = programPhasePosition(state.program, 'break', state.breakMs);
+        return atStart ? atStart.elapsedMs + elapsed.phaseMs : elapsed.phaseMs;
     }
     return Math.max(0, state.phase === 'study'
         ? elapsed.studyMs - (state.programStudyOffsetMs ?? 0)
@@ -231,17 +283,41 @@ export function resumeStopwatch(state: RunningStopwatch, nowMs: number): Running
     return completed ? { ...next, programStudyOffsetMs: state.studyMs } : next;
 }
 
-/** A study phase this long without a pause is taken for a stopwatch that was left running. */
-export const FORGOTTEN_STUDY_PHASE_MS = 6 * 60 * MINUTE_MS;
+/**
+ * A phase this long with nothing touched is taken for a stopwatch that was left running: the
+ * learner is asked whether they forgot it. TUSBuddy finishes such a stopwatch by itself after
+ * about five hours; asking first keeps a long, real session from being cut short.
+ */
+export const FORGOTTEN_PHASE_MS = 4 * 60 * MINUTE_MS;
+
+/** When the current phase starts to look forgotten: four hours after it began or was last touched. */
+export function forgottenAtMs(state: RunningStopwatch): number {
+    return Math.max(state.phaseStartedAtMs, state.touchedAtMs ?? 0) + FORGOTTEN_PHASE_MS;
+}
+
+/** Whether the stopwatch was probably left running, on study or on a break. */
+export function looksForgotten(state: RunningStopwatch, nowMs: number): boolean {
+    return nowMs >= forgottenAtMs(state);
+}
+
+/** Note that the learner is there ("Hayır, unutmadım"): the forgotten check starts over from now. */
+export function touchStopwatch(current: RunningStopwatch, nowMs: number): RunningStopwatch {
+    const state = alignStopwatchToClock(current, nowMs);
+    return { ...state, touchedAtMs: Math.max(nowMs, state.touchedAtMs ?? 0) };
+}
 
 /**
- * Whether the stopwatch was probably left running: its current study phase has lasted longer
- * than anyone studies without touching it, as it does after a night or a day away. Finishing it
- * then offers to correct the time, where it used to save the whole night as study without a word.
- * A long break is not a concern: break time is not counted as study.
+ * Where a forgotten stopwatch's session ends: the moment it started to look forgotten. A
+ * stopwatch left on a break ends when that break began, and the break it was left on is not
+ * counted, since the study had ended there. The learner can move the end in the editor afterwards.
  */
-export function looksForgotten(state: RunningStopwatch, nowMs: number): boolean {
-    return state.phase === 'study' && stopwatchElapsed(state, nowMs).phaseMs >= FORGOTTEN_STUDY_PHASE_MS;
+export function finishForgottenStopwatch(state: RunningStopwatch): StudySessionDraft {
+    if (state.phase === 'study') return finishStopwatch(state, forgottenAtMs(state));
+    const breakStart = state.phaseStartedAtMs;
+    return finishStopwatch(
+        { ...state, phase: 'study', breakCount: clampBreakCount(state.breakCount - 1) },
+        breakStart,
+    );
 }
 
 /**
@@ -251,18 +327,26 @@ export function looksForgotten(state: RunningStopwatch, nowMs: number): boolean 
  * fits inside `[startMs, endMs]` — the invariant backups are validated against — even when the
  * clock was moved backwards while the stopwatch ran.
  */
-export function finishStopwatch(state: RunningStopwatch, nowMs: number): StudySessionDraft {
+export function finishStopwatch(current: RunningStopwatch, nowMs: number): StudySessionDraft {
+    const state = alignStopwatchToClock(current, nowMs);
     const { studyMs, breakMs } = stopwatchElapsed(state, nowMs);
+    const spans = [
+        ...(state.breakSpans ?? []),
+        ...(state.phase === 'break' && nowMs > state.phaseStartedAtMs ? [{ startMs: state.phaseStartedAtMs, endMs: nowMs }] : []),
+    ];
+    const endMs = Math.max(nowMs, state.startedAtMs + studyMs + breakMs);
+    const breakSpans = normalizeBreakSpans(spans, state.startedAtMs, endMs, breakMs);
     return {
         subject: state.subject,
         kind: state.kind,
         pass: state.pass,
         startMs: state.startedAtMs,
-        endMs: Math.max(nowMs, state.startedAtMs + studyMs + breakMs),
+        endMs,
         studyMs,
         breakMs,
         breakCount: state.breakCount,
         note: state.note,
+        ...(breakSpans.length > 0 ? { breakSpans } : {}),
     };
 }
 
@@ -307,7 +391,17 @@ export function parseRunningStopwatch(raw: string | null): RunningStopwatch | nu
         phaseStartedAtMs: value.phaseStartedAtMs as number,
         // A stopwatch saved before notes could be written while it ran has none.
         note: normalizeStudyNote(value.note),
+        ...(isFiniteNumber(value.touchedAtMs) ? { touchedAtMs: value.touchedAtMs } : {}),
+        ...runningBreakSpans(value),
     };
+}
+
+/** A persisted stopwatch's ended breaks, as far as they are well-formed; none when there are none. */
+function runningBreakSpans(value: Record<string, unknown>): { breakSpans?: StudyBreakSpan[] } {
+    const startedAtMs = value.startedAtMs as number;
+    const phaseStartedAtMs = value.phaseStartedAtMs as number;
+    const spans = normalizeBreakSpans(value.breakSpans, startedAtMs, Math.max(startedAtMs, phaseStartedAtMs), Math.max(0, value.breakMs as number));
+    return spans.length > 0 ? { breakSpans: spans } : {};
 }
 
 /**
@@ -335,16 +429,21 @@ export function isValidStudySessionRecord(value: unknown): value is StudySession
         && (row.kind === undefined || isStudyKind(row.kind))
         && (row.breakCount === undefined
             || (Number.isSafeInteger(row.breakCount) && (row.breakCount as number) >= 0 && (row.breakCount as number) <= MAX_BREAK_COUNT))
-        && (row.note === undefined || (typeof row.note === 'string' && row.note.length <= MAX_STUDY_NOTE_LENGTH));
+        && (row.note === undefined || (typeof row.note === 'string' && row.note.length <= MAX_STUDY_NOTE_LENGTH))
+        // The table keeps the spans as text, read back by `withStudySessionDefaults`.
+        && (row.breakSpans === undefined || typeof row.breakSpans === 'string' || validBreakSpans(row.breakSpans, startMs, endMs, breakMs));
 }
 
 /** A valid row with the type, break count and note an older row lacks filled in. */
 export function withStudySessionDefaults(row: StudySessionRow): StudySessionRecord {
+    const { breakSpans: rawSpans, ...rest } = row;
+    const breakSpans = normalizeBreakSpans(rawSpans, row.startMs, row.endMs, row.breakMs);
     return {
-        ...row,
+        ...rest,
         kind: normalizeStudyKind(row.kind),
         breakCount: clampBreakCount(row.breakCount ?? 0),
         note: typeof row.note === 'string' ? row.note : '',
+        ...(breakSpans.length > 0 ? { breakSpans } : {}),
     };
 }
 
@@ -494,17 +593,6 @@ function boundedMinutes(value: unknown, fallback: number, min: number, max: numb
     return Math.max(min, Math.min(max, number));
 }
 
-/** A YYYY-MM-DD string naming a real calendar date, or null. */
-function normalizeYmd(value: unknown): string | null {
-    if (typeof value !== 'string') return null;
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-    if (!match) return null;
-    const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])];
-    const date = new Date(Date.UTC(year, month - 1, day));
-    if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
-    return value;
-}
-
 function normalizePlan(value: unknown): StudyPlan | null {
     if (!value || typeof value !== 'object') return null;
     const raw = value as Record<string, unknown>;
@@ -560,7 +648,7 @@ export interface StopwatchAlert {
      * `focus`: the study block is over, take a break. `break`: the break is over. `breakOver`: the
      * break has run `overMinutes` past its end ("Mola süreni 3 dakika aştın").
      */
-    kind: 'focus' | 'break' | 'breakOver';
+    kind: 'focus' | 'break' | 'breakOver' | 'forgotten';
     atMs: number;
     /** Minutes past the break's end; 0 for the other kinds. */
     overMinutes: number;
@@ -594,12 +682,16 @@ export interface StopwatchAlertCopy {
     /** "Mola süreni 3 dakika aştın" for a break `minutes` past its end. */
     breakOverTitle: (minutes: number) => string;
     breakOverBody: string;
+    /** "Kronometre hâlâ açık", when the stopwatch starts to look forgotten; none without it. */
+    forgottenTitle?: string;
+    forgottenBody?: string;
 }
 
 /** The title and body a reminder is shown with. */
 export function stopwatchAlertContent(alert: StopwatchAlert, copy: StopwatchAlertCopy): { title: string; body: string } {
     if (alert.kind === 'focus') return { title: copy.focusTitle, body: copy.focusBody };
     if (alert.kind === 'break') return { title: copy.breakTitle, body: copy.breakBody };
+    if (alert.kind === 'forgotten') return { title: copy.forgottenTitle ?? '', body: copy.forgottenBody ?? '' };
     return { title: copy.breakOverTitle(alert.overMinutes), body: copy.breakOverBody };
 }
 
@@ -632,97 +724,34 @@ export function stopwatchAlerts(
     ];
 }
 
+/**
+ * The reminders a running stopwatch calls for in all, earliest first: its phase's reminders and,
+ * when the copy has words for it, the one asking whether it was left running.
+ */
+export function stopwatchReminders(
+    state: RunningStopwatch,
+    prefs: Pick<StopwatchPrefs, 'focusMinutes' | 'breakMinutes'>,
+    copy: Pick<StopwatchAlertCopy, 'forgottenTitle'>,
+): StopwatchAlert[] {
+    const alerts = stopwatchAlerts(state, prefs);
+    if (copy.forgottenTitle) alerts.push({ kind: 'forgotten', atMs: forgottenAtMs(state), overMinutes: 0 });
+    return alerts.sort((a, b) => a.atMs - b.atMs);
+}
+
 // --- Display ---
 
-const pad2 = (value: number) => String(value).padStart(2, '0');
-
-/** A goal as a clock face, `08:00`. */
-export function formatGoalClock(minutes: number): string {
-    const safe = Math.max(0, Math.round(minutes));
-    return `${pad2(Math.floor(safe / 60))}:${pad2(safe % 60)}`;
-}
-
-/** Elapsed time as `00:12:34`; the hours stay shown so the digits do not jump at the hour. */
-export function formatStopwatchClock(ms: number): string {
-    const seconds = Math.floor(Math.max(0, Number.isFinite(ms) ? ms : 0) / 1000);
-    return `${pad2(Math.floor(seconds / 3600))}:${pad2(Math.floor(seconds / 60) % 60)}:${pad2(seconds % 60)}`;
-}
-
-/**
- * Time as the Kronometre's hero writes it, in whole minutes, as TUSBuddy does: `0 dk`, `45 dk`,
- * `8 saat`, `4s 55dk` (`0 min`, `45 min`, `8 h`, `4h 55m`).
- */
-export function formatHeroDuration(ms: number, locale: SupportedLocale): string {
-    const minutes = Math.floor(Math.max(0, Number.isFinite(ms) ? ms : 0) / MINUTE_MS);
-    const hours = Math.floor(minutes / 60);
-    const rest = minutes % 60;
-    if (locale === 'tr') {
-        if (hours === 0) return `${minutes} dk`;
-        return rest === 0 ? `${hours} saat` : `${hours}s ${rest}dk`;
-    }
-    if (hours === 0) return `${minutes} min`;
-    return rest === 0 ? `${hours} h` : `${hours}h ${rest}m`;
-}
-
-/** How far the current study block or break has gone against its set length. */
-export interface BlockProgress {
-    /** Share of the block done, from 0 to 1. */
-    share: number;
-    /** Time left in the block; 0 once it is over. */
-    remainingMs: number;
-    /** Time past the block's end; 0 until it is over. */
-    overMs: number;
-}
-
-/** The current phase against its length; null when that length is off (0). */
-export function blockProgress(phaseMs: number, blockMinutes: number): BlockProgress | null {
-    if (!(blockMinutes > 0)) return null;
-    const blockMs = blockMinutes * MINUTE_MS;
-    const elapsedMs = Math.max(0, Number.isFinite(phaseMs) ? phaseMs : 0);
-    return {
-        share: Math.min(1, elapsedMs / blockMs),
-        remainingMs: Math.max(0, blockMs - elapsedMs),
-        overMs: Math.max(0, elapsedMs - blockMs),
-    };
-}
-
-/** Whole-minute total: `0 dk`, `45 dk`, `1 sa 20 dk` (`0 min`, `45 min`, `1 h 20 min`). */
-export function formatStudyTotal(ms: number, locale: SupportedLocale): string {
-    const minutes = Math.floor(Math.max(0, Number.isFinite(ms) ? ms : 0) / MINUTE_MS);
-    const minuteUnit = locale === 'tr' ? 'dk' : 'min';
-    const hours = Math.floor(minutes / 60);
-    if (hours === 0) return `${minutes} ${minuteUnit}`;
-    const rest = minutes % 60;
-    const hourUnit = locale === 'tr' ? 'sa' : 'h';
-    return rest === 0 ? `${hours} ${hourUnit}` : `${hours} ${hourUnit} ${rest} ${minuteUnit}`;
-}
-
-/** Today's progress towards the goal, from 0 to 1. */
-export function goalProgress(studiedMs: number, goalMinutes: number): number {
-    if (!(goalMinutes > 0) || !(studiedMs > 0)) return 0;
-    return Math.min(1, studiedMs / (goalMinutes * MINUTE_MS));
-}
-
-/** Local calendar date of a timestamp as YYYY-MM-DD. */
-export function localYmd(atMs: number): string {
-    const date = new Date(atMs);
-    return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
-}
-
-/**
- * Calendar days from today until the exam: 0 on the day itself, negative once it has passed,
- * null without a date. The count follows the wall calendar rather than the study day, because
- * "45 gün kaldı" is about the date printed on the exam entry document.
- */
-export function examDaysLeft(examYmd: string | null, nowMs: number): number | null {
-    const exam = normalizeYmd(examYmd);
-    if (!exam) return null;
-    const toUtcDay = (ymd: string) => {
-        const [year, month, day] = ymd.split('-').map(Number);
-        return Date.UTC(year!, month! - 1, day!) / DAY_MS;
-    };
-    return Math.round(toUtcDay(exam) - toUtcDay(localYmd(nowMs)));
-}
+export {
+    formatGoalClock,
+    formatStopwatchClock,
+    formatHeroDuration,
+    type BlockProgress,
+    blockProgress,
+    formatStudyTotal,
+    goalProgress,
+    localYmd,
+    examDaysLeft,
+    studyDayYmd,
+} from './stopwatchDisplay';
 
 /**
  * The subject picker offers the exam's courses, "Karışık" for study spanning several courses,

@@ -3,14 +3,15 @@
  * week or month — study and break time, the daily average, active days, the plan's minutes, each
  * day's study and the share of each course and of the basic and clinical sciences.
  *
- * Only Kronometre sessions count. Card reviews have their own statistics, and a learner who runs
- * the stopwatch while reviewing would otherwise be counted twice. A session belongs to the study day
+ * The repetitions count Kronometre sessions only, since a card session has no pass or type. The
+ * week and month also count card sessions, as the Study Calendar does, so both give one total;
+ * answers given inside a Kronometre session are left to it, never counted twice. A session belongs to the study day
  * it started on — the day turns over at the learner's rollover hour, as the stopwatch's "today"
  * and the Study Calendar do. Every function here is pure.
  */
 
 import { localDayNumber } from './ankiState';
-import { TUS_STUDY_SUBJECTS, type StudyKind, type StudySessionRecord } from './stopwatch';
+import { TUS_STUDY_SUBJECTS, studySubjectKey, type StudyKind, type StudySessionRecord } from './stopwatch';
 import { studyKindOrder } from './studyKinds';
 import { addDaysYmd, plannedMinutes, ymdFromDayIndex, ymdRange, ymdWeekday, type StudyPlanBlock } from './studyPlans';
 
@@ -19,7 +20,23 @@ const MINUTE_MS = 60_000;
 export type StudyAnalysisPeriod = 'week' | 'month';
 export type StudyScienceGroup = 'basic' | 'clinical' | 'other';
 
-const fold = (value: string) => value.toLocaleLowerCase('tr').trim();
+/** A subject folded for comparison: `Fizyoloji`, `FİZYOLOJİ` and ` fizyoloji ` are one course. */
+const fold = (value: string) => studySubjectKey(value);
+
+/**
+ * The name one course is listed under however its sessions spell it: the TUS course's own
+ * spelling, or for another subject the spelling first met.
+ */
+function subjectNamer(): (subject: string) => string {
+    const names = new Map<string, string>(TUS_STUDY_SUBJECTS.map((course) => [fold(course), course]));
+    return (subject) => {
+        const key = fold(subject);
+        const known = names.get(key);
+        if (known) return known;
+        names.set(key, subject);
+        return subject;
+    };
+}
 
 const BASIC_SCIENCES = new Set([
     'Anatomi', 'Fizyoloji', 'Histoloji ve Embriyoloji', 'Biyokimya', 'Mikrobiyoloji', 'Patoloji', 'Farmakoloji',
@@ -78,6 +95,8 @@ export interface StudyPeriodAnalysis {
     plannedMinutes: number;
     /** Study time of each day of `days`, in order. */
     dayStudyMs: number[];
+    /** The part of `studyMs` from card sessions. */
+    cardStudyMs: number;
     /** Courses with study time, most first. */
     subjects: { subject: string; studyMs: number }[];
     sciences: { group: StudyScienceGroup; studyMs: number }[];
@@ -92,35 +111,66 @@ export interface StudyPeriodOptions {
     rolloverHour: number;
 }
 
+/** A card session as the analysis counts it: its subject, when it began and its study time. */
+export interface CardStudyTime {
+    subject: string;
+    startMs: number;
+    studyMs: number;
+}
+
 export function analyzeStudyPeriod(
     sessions: readonly StudySessionRecord[],
     plans: readonly StudyPlanBlock[],
     { period, anchorYmd, todayYmd, subject, rolloverHour }: StudyPeriodOptions,
+    cardSessions: readonly CardStudyTime[] = [],
 ): StudyPeriodAnalysis {
     const days = analysisDays(period, anchorYmd);
     const first = days[0];
     const last = days[days.length - 1];
+    const onlyKey = subject === null ? null : fold(subject);
+    const nameOf = subjectNamer();
     const inPeriod = sessions.filter((session) => {
         const day = studyDayYmd(session.startMs, rolloverHour);
-        return day >= first && day <= last && (subject === null || session.subject === subject);
+        return day >= first && day <= last && (onlyKey === null || fold(session.subject) === onlyKey);
     });
     const byDay = new Map<string, number>();
     const bySubject = new Map<string, number>();
-    const byScience = new Map<StudyScienceGroup, number>([['basic', 0], ['clinical', 0], ['other', 0]]);
     let studyMs = 0;
     let breakMs = 0;
     let breakCount = 0;
     for (const session of inPeriod) {
         const day = studyDayYmd(session.startMs, rolloverHour);
         byDay.set(day, (byDay.get(day) ?? 0) + session.studyMs);
-        bySubject.set(session.subject, (bySubject.get(session.subject) ?? 0) + session.studyMs);
-        const group = studyScienceGroup(session.subject);
-        byScience.set(group, (byScience.get(group) ?? 0) + session.studyMs);
+        const name = nameOf(session.subject);
+        bySubject.set(name, (bySubject.get(name) ?? 0) + session.studyMs);
         studyMs += session.studyMs;
         breakMs += session.breakMs;
         breakCount += session.breakCount;
     }
+    let cardStudyMs = 0;
+    for (const card of cardSessions) {
+        const day = studyDayYmd(card.startMs, rolloverHour);
+        if (day < first || day > last || (onlyKey !== null && fold(card.subject) !== onlyKey)) continue;
+        const ms = Math.max(0, card.studyMs);
+        byDay.set(day, (byDay.get(day) ?? 0) + ms);
+        const name = nameOf(card.subject);
+        bySubject.set(name, (bySubject.get(name) ?? 0) + ms);
+        studyMs += ms;
+        cardStudyMs += ms;
+    }
     const elapsedDays = days.filter((day) => day <= todayYmd).length;
+    // Each course is shown in whole minutes; shared out so they add up to the total shown, rather
+    // than each losing its own seconds and the list falling a minute or two short of it.
+    const subjectEntries = [...bySubject.entries()];
+    const subjectMinutes = apportion(subjectEntries.map(([, ms]) => ms), MINUTE_MS);
+    const subjects = subjectEntries
+        .map(([name], index) => ({ subject: name, studyMs: subjectMinutes[index]! }))
+        .sort((left, right) => right.studyMs - left.studyMs || left.subject.localeCompare(right.subject, 'tr'));
+    const scienceMs = new Map<StudyScienceGroup, number>([['basic', 0], ['clinical', 0], ['other', 0]]);
+    for (const entry of subjects) {
+        const group = studyScienceGroup(entry.subject);
+        scienceMs.set(group, (scienceMs.get(group) ?? 0) + entry.studyMs);
+    }
     return {
         days,
         sessions: inPeriod,
@@ -132,16 +182,49 @@ export function analyzeStudyPeriod(
         dailyAverageMs: elapsedDays === 0 ? 0 : Math.round(studyMs / elapsedDays / MINUTE_MS) * MINUTE_MS,
         plannedMinutes: plannedMinutes(plans, days, subject),
         dayStudyMs: days.map((day) => byDay.get(day) ?? 0),
-        subjects: [...bySubject.entries()]
-            .map(([name, ms]) => ({ subject: name, studyMs: ms }))
-            .sort((left, right) => right.studyMs - left.studyMs || left.subject.localeCompare(right.subject, 'tr')),
-        sciences: (['basic', 'clinical', 'other'] as const).map((group) => ({ group, studyMs: byScience.get(group) ?? 0 })),
+        cardStudyMs,
+        subjects,
+        sciences: (['basic', 'clinical', 'other'] as const).map((group) => ({ group, studyMs: scienceMs.get(group) ?? 0 })),
     };
 }
 
 /** Whole percent of `part` in `total`; 0 when there is no total. */
 export function sharePercent(part: number, total: number): number {
     return total > 0 ? Math.round((part / total) * 100) : 0;
+}
+
+/**
+ * `values` in whole `unit`s that add up to their total in whole units, as far as the total goes:
+ * each keeps its whole units and the units their remainders make up go to the largest remainders
+ * (the earlier value on a tie). A list rounded one by one can add up to a unit or two off.
+ */
+export function apportion(values: readonly number[], unit: number): number[] {
+    const safe = values.map((value) => (Number.isFinite(value) && value > 0 ? value / unit : 0));
+    const whole = safe.map(Math.floor);
+    let left = Math.floor(safe.reduce((sum, value) => sum + value, 0) + 1e-9) - whole.reduce((sum, value) => sum + value, 0);
+    const order = safe
+        .map((value, index) => ({ index, remainder: value - whole[index]! }))
+        .sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+    for (const { index, remainder } of order) {
+        if (left <= 0 || remainder <= 0) break;
+        whole[index]! += 1;
+        left -= 1;
+    }
+    return whole.map((count) => count * unit);
+}
+
+/**
+ * Whole percents of `parts` in `total` that add up to 100 when the parts make up the total, so a
+ * list of shares never reads 99 % or 101 %. A part is never shown as more than its own share
+ * rounded up.
+ */
+export function sharePercents(parts: readonly number[], total: number): number[] {
+    if (!(total > 0)) return parts.map(() => 0);
+    const exact = parts.map((part) => (Number.isFinite(part) && part > 0 ? (part / total) * 100 : 0));
+    const sum = exact.reduce((acc, value) => acc + value, 0);
+    // Parts that fall short of the total (a list showing some courses) keep plain rounding.
+    if (Math.abs(sum - 100) > 1e-6) return exact.map((value) => Math.round(value));
+    return apportion(exact, 1);
 }
 
 export interface RepetitionSubject {
@@ -173,6 +256,7 @@ const subjectOrder = (subject: string) => {
  */
 export function repetitionGroups(sessions: readonly StudySessionRecord[], rolloverHour: number): RepetitionGroup[] {
     const groups = new Map<string, { kind: StudyKind; pass: number; days: Set<string>; studyMs: number; subjects: Map<string, { studyMs: number; days: Set<string>; lastStartMs: number }> }>();
+    const nameOf = subjectNamer();
     for (const session of sessions) {
         const pass = session.kind === 'pass' ? session.pass : 0;
         const key = `${session.kind}:${pass}`;
@@ -180,11 +264,12 @@ export function repetitionGroups(sessions: readonly StudySessionRecord[], rollov
         const day = studyDayYmd(session.startMs, rolloverHour);
         group.days.add(day);
         group.studyMs += session.studyMs;
-        const course = group.subjects.get(session.subject) ?? { studyMs: 0, days: new Set(), lastStartMs: 0 };
+        const name = nameOf(session.subject);
+        const course = group.subjects.get(name) ?? { studyMs: 0, days: new Set(), lastStartMs: 0 };
         course.studyMs += session.studyMs;
         course.days.add(day);
         course.lastStartMs = Math.max(course.lastStartMs, session.startMs);
-        group.subjects.set(session.subject, course);
+        group.subjects.set(name, course);
         groups.set(key, group);
     }
     return [...groups.values()]

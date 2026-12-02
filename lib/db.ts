@@ -361,14 +361,16 @@ const migrations: Migration[] = [
 
 /**
  * Columns added to `study_sessions` after it first shipped: the session's type ("Tür"), its
- * number of breaks ("Mola Sayısı") and the learner's note ("Çalışma Notu"). Their defaults read
- * an older row as "N. Tekrar" with no breaks counted and no note, and fill them in when a build
- * that predates them adds or restores a session.
+ * number of breaks ("Mola Sayısı"), the learner's note ("Çalışma Notu") and when its breaks were
+ * taken (JSON, `lib/studyBreakSpans.ts`). Their defaults read an older row as "N. Tekrar" with no
+ * breaks counted, no note and no break times, and fill them in when a build that predates them
+ * adds or restores a session.
  */
 const STUDY_SESSION_ADDED_COLUMNS: readonly [name: string, definition: string][] = [
     ['kind', "TEXT NOT NULL DEFAULT 'pass'"],
     ['breakCount', 'INTEGER NOT NULL DEFAULT 0'],
     ['note', "TEXT NOT NULL DEFAULT ''"],
+    ['breakSpans', "TEXT NOT NULL DEFAULT ''"],
 ];
 
 /**

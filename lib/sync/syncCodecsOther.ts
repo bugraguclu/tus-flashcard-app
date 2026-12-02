@@ -74,7 +74,7 @@ export const revlogCodec: Codec = {
 
 // --- Kronometre sessions ------------------------------------------------------------------------
 
-const SESSION_FIELDS = ['subject', 'kind', 'pass', 'startMs', 'endMs', 'studyMs', 'breakMs', 'breakCount', 'note', 'source'] as const;
+const SESSION_FIELDS = ['subject', 'kind', 'pass', 'startMs', 'endMs', 'studyMs', 'breakMs', 'breakCount', 'note', 'source', 'breakSpans'] as const;
 
 export const sessionCodec: Codec = {
     table: 'study_sessions',
@@ -100,11 +100,19 @@ export const sessionCodec: Codec = {
     write(ctx, _kind, id, _lid, _ident, groups) {
         const r = groups.r as Record<string, unknown> | undefined;
         if (!r || typeof r !== 'object') return { park: 'incomplete' };
+        // A build that predates break times sends none; the times this device already has for the
+        // session then stay, unless the break total they belong to changed.
+        const kept = r.breakSpans === undefined
+            ? ctx.db.getFirstSync<{ breakSpans: string; breakMs: number }>('SELECT breakSpans, breakMs FROM study_sessions WHERE id = ?', Number(id))
+            : null;
+        const breakSpans = typeof r.breakSpans === 'string'
+            ? r.breakSpans
+            : kept && num(kept.breakMs) === num(r.breakMs) ? String(kept.breakSpans ?? '') : '';
         ctx.db.runSync(
             `INSERT OR REPLACE INTO study_sessions (id, ${SESSION_FIELDS.join(', ')}) VALUES (?, ${SESSION_FIELDS.map(() => '?').join(', ')})`,
             Number(id),
             String(r.subject ?? ''), String(r.kind ?? 'pass'), num(r.pass, 1), num(r.startMs), num(r.endMs), num(r.studyMs),
-            num(r.breakMs), num(r.breakCount), String(r.note ?? ''), String(r.source ?? 'timer'),
+            num(r.breakMs), num(r.breakCount), String(r.note ?? ''), String(r.source ?? 'timer'), breakSpans,
         );
         return { lid: id };
     },

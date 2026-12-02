@@ -34,6 +34,8 @@ import { studyTypeLabel } from './StudyTypeChips';
 import TimePickerPanel from './TimePickerPanel';
 
 const MINUTE_MS = 60_000;
+const HOUR_MS = 60 * MINUTE_MS;
+const DAY_MS = 24 * HOUR_MS;
 /** Longest total break the form steps to: the longest a session may span. */
 const MAX_BREAK_MINUTES = 24 * 60;
 
@@ -90,13 +92,21 @@ const startOfMinute = (ms: number) => Math.floor(ms / MINUTE_MS) * MINUTE_MS;
  * study time is the span less the breaks. Times the learner does not touch keep their exact
  * stored value, so correcting only a note never rounds a measured session to the minute.
  */
-/** Midnight of yesterday, or of `editedStartMs`'s day if that is earlier. */
+/**
+ * The earliest time the wheels offer: 24 hours ago, which is as far back as a new session may
+ * start, or, for a session being corrected, the midnight of its own day if that is earlier.
+ */
 export function wheelStartMs(editedStartMs: number | null, nowMs: number = Date.now()): number {
-    const now = new Date(nowMs);
-    const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).getTime();
-    if (editedStartMs === null) return yesterday;
+    const dayAgo = startOfMinute(nowMs) - DAY_MS;
+    if (editedStartMs === null) return dayAgo;
     const edited = new Date(editedStartMs);
-    return Math.min(yesterday, new Date(edited.getFullYear(), edited.getMonth(), edited.getDate()).getTime());
+    return Math.min(dayAgo, new Date(edited.getFullYear(), edited.getMonth(), edited.getDate()).getTime());
+}
+
+/** A new entry opens as the hour that has just ended, so the form is valid as it opens. */
+export function newEntrySpan(nowMs: number = Date.now()): { startMs: number; endMs: number } {
+    const endMs = startOfMinute(nowMs);
+    return { startMs: endMs - HOUR_MS, endMs };
 }
 
 export default function SessionEditorSheet({
@@ -146,12 +156,12 @@ export default function SessionEditorSheet({
             setBreakCount(editing.breakCount);
             setNote(editing.note);
         } else {
-            const end = startOfMinute(Date.now());
+            const span = newEntrySpan();
             setSubject(choice.subject);
             setKind(choice.kind);
             setPass(choice.pass);
-            setStartMs(end);
-            setEndMs(end);
+            setStartMs(span.startMs);
+            setEndMs(span.endMs);
             setBreakMs(0);
             setBreakCount(0);
             setNote('');
@@ -163,7 +173,8 @@ export default function SessionEditorSheet({
     const breaksUntouched = original !== null && breakMs === original.breakMs && breakCount === original.breakCount;
     const measuredTimesUnchanged = original !== null
         && startMs === original.startMs && endMs === original.endMs && breakMs === original.breakMs;
-    const validationProblem = manualSessionProblem({ startMs, endMs, breakMs, breakCount: breaksUntouched ? undefined : breakCount }, Date.now(), original !== null && startMs === original.startMs);
+    // The 24-hour limit is for adding a session; a stored one, however old, can be corrected.
+    const validationProblem = manualSessionProblem({ startMs, endMs, breakMs, breakCount: breaksUntouched ? undefined : breakCount }, Date.now(), original !== null);
     // A note-only edit preserves older measured recordings even when the clock or entry limits changed.
     const problem: ManualSessionProblem | null = measuredTimesUnchanged
         ? !breaksUntouched && breakMs >= MINUTE_MS && breakCount <= 0 ? 'breakCount' : null

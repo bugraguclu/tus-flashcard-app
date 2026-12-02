@@ -75,7 +75,7 @@ const tr = {
     'root.technicalDetails': 'Teknik Detaylar',
     'root.copyError': 'Hata Bilgisini Kopyala',
     'root.errorCopied': 'Hata bilgisi panoya kopyalandı',
-    'root.secondaryTab': '⚠️ Uygulama başka bir sekmede açık — değişiklikler bu sekmede kaydedilmez. Diğer sekmeyi kapatınca bu sekme kendiliğinden yeniden yüklenir ve kaydetmeye başlar.',
+    'root.secondaryTab': 'Uygulama başka bir sekmede açık — değişiklikler bu sekmede kaydedilmez. Diğer sekmeyi kapatınca bu sekme kendiliğinden yeniden yüklenir ve kaydetmeye başlar.',
     'root.readOnlyTabAction': 'Uygulama başka bir sekmede açık ve bu sekmedeki değişiklikler kaydedilmiyor, bu yüzden bu işlem burada yapılamaz. Diğer sekmeyi kapatıp bu sayfayı yeniden yükle.',
     'root.editCard': 'Kartı düzenle',
     'root.cardInfo': 'Kart bilgisi',
@@ -106,7 +106,7 @@ const tr = {
     'catalog.cannotMoveIntoPack': 'TUS Kartları destelerine başka kart taşınamaz.',
     'decks.holdsCatalogCards': 'Bu destede katalog kartları var, bu yüzden silinemez.',
 
-    'settings.title': '⚙️ Ayarlar',
+    'settings.title': 'Ayarlar',
     'settings.learnAheadOn': 'Süresinin dolmasına {{minutes}} dakikadan az kalan öğrenme kartları, sırada başka kart kalmadığında gösterilir.',
 
     'tabs.study': 'Çalış',
@@ -197,7 +197,7 @@ const en: Record<TranslationKey, string> = {
     'root.technicalDetails': 'Technical Details',
     'root.copyError': 'Copy Error Info',
     'root.errorCopied': 'Error info copied to clipboard',
-    'root.secondaryTab': '⚠️ The app is open in another tab — changes in this tab will not be saved. When you close the other tab, this one reloads by itself and starts saving.',
+    'root.secondaryTab': 'The app is open in another tab — changes in this tab will not be saved. When you close the other tab, this one reloads by itself and starts saving.',
     'root.readOnlyTabAction': 'The app is open in another tab and changes in this tab are not saved, so this cannot be done here. Close the other tab and reload this page.',
     'root.editCard': 'Edit Card',
     'root.cardInfo': 'Card Info',
@@ -228,7 +228,7 @@ const en: Record<TranslationKey, string> = {
     'catalog.cannotMoveIntoPack': 'Other cards cannot be moved into TUS Kartları decks.',
     'decks.holdsCatalogCards': 'This deck holds catalog cards, so it can’t be deleted.',
 
-    'settings.title': '⚙️ Settings',
+    'settings.title': 'Settings',
     'settings.learnAheadOn': 'Learning cards due in less than {{minutes}} minutes are shown when no other cards remain.',
 
     'tabs.study': 'Study',

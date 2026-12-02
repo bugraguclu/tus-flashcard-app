@@ -20,6 +20,7 @@ import { Button } from '../components/ui/Button';
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '../components/ui/icons';
 import { Radius, Type } from '../components/ui/tokens';
 import { CopyGlyph, ShieldAlertGlyph } from '../components/UiGlyphs';
+import SecondaryTabNotice from '../components/SecondaryTabNotice';
 import {
     type ColorScheme,
     Colors,
@@ -43,6 +44,7 @@ import WelcomeGate from '../components/welcome/WelcomeGate';
 import { useI18n, useSystemI18n } from '../hooks/useI18n';
 import { onStudyReminderOpened } from '../lib/studyNotifications';
 import { onStopwatchAlertOpened } from '../lib/stopwatchNotifications';
+import { useStopwatchReminderSync } from '../hooks/useStopwatchReminderSync';
 import { externalActionRoute } from '../lib/externalActionRoute';
 import PageTitle, { PageTitleLocaleContext, usePageTitleLocale } from '../components/PageTitle';
 import { attachIncomingUrlHandler, incomingUrlNavigation, startIncomingUrls } from '../lib/incomingUrl';
@@ -321,9 +323,6 @@ const makeErrorStyles = (colors: ColorScheme) => StyleSheet.create({
         borderTopWidth: StyleSheet.hairlineWidth,
         borderTopColor: colors.border,
     },
-    // The web's "open in another tab" line: muted text over a hairline, not a blue strip.
-    secondaryBar: { paddingVertical: Spacing.s6, paddingHorizontal: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
-    secondaryBarText: { ...Type.caption, color: colors.textMuted, textAlign: 'center' },
 });
 
 // The web-only startup gate (`WebDbGate`) is rendered into the static document, where the server
@@ -441,11 +440,7 @@ function WebDbGate({ children }: { children: React.ReactNode }) {
     return (
         <>
             {Platform.OS === 'web' && !isPrimaryTab() && (
-                <View style={errorStyles.secondaryBar}>
-                    <Text style={errorStyles.secondaryBarText}>
-                        {t('root.secondaryTab')}
-                    </Text>
-                </View>
+                <SecondaryTabNotice message={t('root.secondaryTab')} />
             )}
             {children}
         </>
@@ -552,6 +547,8 @@ function AppStack() {
         if (Platform.OS !== 'ios') return undefined;
         return onStudyReminderOpened(() => returnToDeckList(router));
     }, [router]);
+
+    useStopwatchReminderSync(startupSucceeded, locale);
 
     // A Kronometre block reminder brings the stopwatch to the front, unless it already is.
     useEffect(() => onStopwatchAlertOpened(() => {

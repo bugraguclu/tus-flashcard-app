@@ -550,7 +550,7 @@ export default function StudyCalendarScreen() {
                         onPress={() => handleStep(-1)}
                         accessibilityLabel={mode === 'month'
                             ? l('Önceki ay', 'Previous month')
-                            : mode === 'week' ? l('Önceki hafta', 'Previous week') : l('Önceki aralık', 'Previous range')}
+                            : mode === 'week' ? l('Önceki hafta', 'Previous week') : l('Önceki tarih aralığı', 'Previous range')}
                     >
                         <BackIcon color={colors.textSecondary} size={20} />
                     </IconButton>
@@ -570,7 +570,7 @@ export default function StudyCalendarScreen() {
                         onPress={() => handleStep(1)}
                         accessibilityLabel={mode === 'month'
                             ? l('Sonraki ay', 'Next month')
-                            : mode === 'week' ? l('Sonraki hafta', 'Next week') : l('Sonraki aralık', 'Next range')}
+                            : mode === 'week' ? l('Sonraki hafta', 'Next week') : l('Sonraki tarih aralığı', 'Next range')}
                     >
                         <ForwardIcon color={colors.textSecondary} size={20} />
                     </IconButton>
@@ -579,7 +579,7 @@ export default function StudyCalendarScreen() {
                     options={[
                         { value: 'week', label: l('Haftalık', 'Weekly') },
                         { value: 'month', label: l('Aylık', 'Monthly') },
-                        { value: 'range', label: l('Aralık', 'Range') },
+                        { value: 'range', label: l('Tarih aralığı', 'Range') },
                     ]}
                     value={mode}
                     onChange={handleSwitchMode}

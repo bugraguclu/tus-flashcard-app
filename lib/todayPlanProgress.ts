@@ -2,9 +2,9 @@
  * Pure daily study-plan progress calculation for the Statistics Today panel.
  *
  * Compares today's planned Kronometre blocks against actual Kronometre sessions (plus any
- * live running stopwatch) using the exact same study-day rollover boundary. Card review time
- * (`revlog`) is intentionally NEVER summed with stopwatch time because a learner may run the
- * stopwatch while reviewing cards.
+ * live running stopwatch) and card sessions, using the exact same study-day rollover boundary,
+ * so it gives the same "Kalan" as the Kronometre. Card sessions are the calendar's: answers given
+ * in a stopwatch's study time are already part of it and are not counted again.
  */
 
 import { dayNumberToYmd, localDayNumber } from './ankiState';
@@ -15,7 +15,7 @@ import {
     type StudySessionRecord,
 } from './stopwatch';
 import { loadRunningStopwatch, studySessionsStartedBetween } from './stopwatchStore';
-import { liveStudyMsToday } from './studyCalendar';
+import { getRecentStudySnapshot, liveStudyMsToday } from './studyCalendar';
 import {
     formatPlanClock,
     plannedTimeLeftMs,
@@ -42,7 +42,7 @@ export interface TodayPlanProgress {
     hasPlan: boolean;
     /** Total planned time across all blocks on today's study day. */
     plannedMs: number;
-    /** Actual Kronometre study time recorded (and running) on today's study day. */
+    /** Study time on today's study day: Kronometre sessions, the running stopwatch and cards. */
     studiedMs: number;
     /**
      * Time still missing from today's blocks, each credited only with study time in its own
@@ -81,6 +81,8 @@ export interface ComputeTodayPlanProgressInput {
     plans: readonly StudyPlanBlock[];
     todaySessions: readonly StudySessionRecord[];
     runningStopwatch: RunningStopwatch | null;
+    /** Today's card sessions (the calendar's), which count towards their subject's blocks too. */
+    cardSessions?: readonly { subject: string; studyMs: number }[];
     rolloverHour: number;
     nowMs: number;
 }
@@ -90,6 +92,7 @@ export function computeTodayPlanProgress({
     plans,
     todaySessions,
     runningStopwatch,
+    cardSessions = [],
     rolloverHour,
     nowMs,
 }: ComputeTodayPlanProgressInput): TodayPlanProgress {
@@ -110,6 +113,9 @@ export function computeTodayPlanProgress({
     };
 
     for (const session of todaySessions) {
+        addSubjectMs(session.subject, Math.max(0, session.studyMs));
+    }
+    for (const session of cardSessions) {
         addSubjectMs(session.subject, Math.max(0, session.studyMs));
     }
 
@@ -211,10 +217,21 @@ export function getTodayPlanProgress(rolloverHour: number, nowMs: number = Date.
     const plans = loadStudyPlans();
     const todaySessions = studySessionsStartedBetween(todayYmd, todayYmd, rolloverHour);
     const runningStopwatch = loadRunningStopwatch();
+    let cardSessions: { subject: string; studyMs: number }[] = [];
+    try {
+        const todayDayNumber = localDayNumber(nowMs, rolloverHour);
+        cardSessions = getRecentStudySnapshot(todayDayNumber, 1, rolloverHour, runningStopwatch)
+            .days.flatMap((day) => day.sessions)
+            .filter((session) => session.source === 'cards');
+    } catch (error) {
+        // The cards only add to the plan's progress; without them it still shows the stopwatch's.
+        console.warn('[TodayPlan] card sessions could not be read:', error);
+    }
     return computeTodayPlanProgress({
         plans,
         todaySessions,
         runningStopwatch,
+        cardSessions,
         rolloverHour,
         nowMs,
     });

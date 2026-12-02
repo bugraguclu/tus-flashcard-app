@@ -20,7 +20,7 @@ vi.mock('../components/stopwatch/TimePickerPanel', () => ({ default: 'TimePicker
 vi.mock('./stopwatchStore', () => ({ fetchStudySessionsBetween: mocks.fetch, loadRunningStopwatch: mocks.running }));
 vi.mock('./studyCalendar', () => ({ formatClockHhMm: () => '10:00' }));
 vi.mock('./confirm', () => ({ alert: mocks.alert }));
-import SessionEditorSheet, { type SessionEditorInitial } from '../components/stopwatch/SessionEditorSheet';
+import SessionEditorSheet, { newEntrySpan, wheelStartMs, type SessionEditorInitial } from '../components/stopwatch/SessionEditorSheet';
 let renderer: TestRenderer.ReactTestRenderer;
 const save = vi.fn();
 const close = vi.fn();
@@ -75,4 +75,31 @@ it('keeps a measured recording editable when its span exceeds the manual-entry l
     expect(button().props.disabled).toBe(false);
     await act(async () => { await button().props.onPress(); });
     expect(save).toHaveBeenCalledWith(expect.objectContaining({ studyMs: initial.studyMs, startMs: initial.startMs, endMs: initial.endMs }), 43);
+});
+
+it('opens a new entry as the hour just ended, with nothing to correct (L2)', () => {
+    mount();
+    expect(button().props.disabled).toBe(false);
+    const rows = renderer.root.findAllByType('SelectRow' as any).map((row) => row.props.label);
+    expect(rows).toContain('Çalışma başlangıcı');
+    expect(newEntrySpan(T0 + 3_600_000 + 30_000)).toEqual({ startMs: T0, endMs: T0 + 3_600_000 });
+});
+
+it('offers wheels from 24 hours back for a new entry, and from the session\'s own day for an edit (L3)', () => {
+    const now = T0 + 3_600_000;
+    expect(wheelStartMs(null, now)).toBe(now - 86_400_000);
+    const old = now - 3 * 86_400_000;
+    const midnight = new Date(old); midnight.setHours(0, 0, 0, 0);
+    expect(wheelStartMs(old, now)).toBe(midnight.getTime());
+});
+
+it('lets the start of a session older than 24 hours be corrected (A2)', async () => {
+    const start = T0 - 3 * 86_400_000;
+    const initial: SessionEditorInitial = { recordId: 44, subject: 'Anatomi', kind: 'pass', pass: 1, startMs: start, endMs: start + 7_200_000, studyMs: 7_200_000, breakMs: 0, breakCount: 0, note: '' };
+    mount(initial);
+    act(() => renderer.root.findAllByType('SelectRow' as any).find((row) => row.props.label === 'Çalışma başlangıcı')!.props.onPress());
+    act(() => renderer.root.findByType('AppSheet' as any).props.overlay.props.onConfirm(start + 1_800_000));
+    expect(button().props.disabled).toBe(false);
+    await act(async () => { await button().props.onPress(); });
+    expect(save).toHaveBeenCalledWith(expect.objectContaining({ startMs: start + 1_800_000, endMs: start + 7_200_000, studyMs: 5_400_000 }), 44);
 });

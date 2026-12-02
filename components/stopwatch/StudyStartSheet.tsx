@@ -58,9 +58,18 @@ export default function StudyStartSheet({ visible, initial, initialProgram, rece
         setPicker(null);
     }, [visible]);
 
+    // The block times below start from now, so they move on with the clock while the sheet is open.
+    useEffect(() => {
+        if (!visible) return undefined;
+        const timer = setInterval(() => setStartMs(Date.now()), 15_000);
+        return () => clearInterval(timer);
+    }, [visible]);
+
     const chooseSubject = (subject: string) => {
         // A pass continues the subject where its latest pass stopped; another type keeps it too.
         setChoice((current) => ({ ...current, subject, pass: passOf(subject) }));
+        // Picking a subject is the grid's whole job, as in the session editor.
+        setPicker(null);
     };
 
     const typeLabel = studyTypeLabel(l, choice.kind, choice.pass);

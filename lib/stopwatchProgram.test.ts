@@ -95,3 +95,16 @@ it('remembers the selected break length when extending a one-session program wit
     const restored = normalizeStopwatchProgram(JSON.parse(JSON.stringify(single)))!;
     expect(appendProgramSession(restored)).toEqual({ mode: 'sessions', studyMinutes: [30, 60], breakMinutes: [7], nextBreakMinutes: 7 });
 });
+
+it('shows a break run past its end as that break\'s overrun, not as time in the next break (A4)', () => {
+    // 30 min study, a 5 min break run to 8 min.
+    const studied = startStopwatch('Anatomi', 1, T0, 'pass', program);
+    const onBreak = pauseStopwatch(studied, T0 + 30 * MINUTE);
+    const prefs = { focusMinutes: 50, breakMinutes: 10 };
+    expect(stopwatchBlockMinutes({ ...onBreak, phase: 'break' }, prefs)).toBe(5);
+    expect(stopwatchBlockElapsed(onBreak, T0 + 38 * MINUTE)).toBe(8 * MINUTE);
+    // The next break gives the three minutes back, as TUSBuddy's does.
+    const back = resumeStopwatch(onBreak, T0 + 38 * MINUTE);
+    expect(stopwatchBlockMinutes({ ...back, phase: 'break' }, prefs)).toBe(10);
+    expect(stopwatchBlockElapsed(pauseStopwatch(back, T0 + 80 * MINUTE), T0 + 80 * MINUTE)).toBe(3 * MINUTE);
+});

@@ -301,6 +301,8 @@ almaz.
 
 Bugün kart süresini ve Kronometre planını ayrı gösterir. Planlanan, çalışılan ve kalan süreyle
 tamamlanan blokları görebilirsin; başka bir derste geçen süre planındaki dersi tamamlamaz.
+Çalışılan süre, Kronometre'deki **Kalan** gibi o dersin kart çalışmalarını da sayar; kronometre
+çalışırken yanıtladığın kartlar iki kez sayılmaz.
 Plan olmayan günlerde bu kutu gösterilmez. Kronometre ilerlemesi açık ekranda düzenli yenilenir.
 
 Düzenle ile bölümleri yukarı/aşağı taşıyabilir veya gizleyebilirsin. Kaydet düzeni bu cihazda

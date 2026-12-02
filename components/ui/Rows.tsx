@@ -192,16 +192,21 @@ interface ValueRowProps {
     summary?: React.ReactNode;
     /** A control in place of the value: a field, a date picker, a stepper. */
     children?: React.ReactNode;
+    /**
+     * Keeps a short label ("1. Çalışma") on one line and moves a wide control (a stepper) under it
+     * when the row is too narrow for both, instead of breaking the label letter by letter.
+     */
+    wrapControl?: boolean;
     style?: StyleProp<ViewStyle>;
 }
 
 /** A label with its value or its control at the end. */
-export function ValueRow({ label, value, summary, children, style }: ValueRowProps) {
+export function ValueRow({ label, value, summary, children, wrapControl = false, style }: ValueRowProps) {
     const colors = useThemeColors();
     return (
-        <View style={[styles.row, style]}>
-            <View style={styles.copy}>
-                <Text style={[Type.body, { color: colors.textPrimary }]}>{label}</Text>
+        <View style={[styles.row, wrapControl && styles.wrapRow, style]}>
+            <View style={wrapControl ? styles.wrapCopy : styles.copy}>
+                <Text style={[Type.body, { color: colors.textPrimary }]} numberOfLines={wrapControl ? 1 : undefined}>{label}</Text>
                 {summary ? <Text style={[Type.caption, { color: colors.textMuted }]}>{summary}</Text> : null}
             </View>
             {value !== undefined ? (
@@ -265,6 +270,9 @@ const styles = StyleSheet.create({
     passive: { pointerEvents: 'none' },
     icon: { width: 24, alignItems: 'center', justifyContent: 'center' },
     copy: { flex: 1, minWidth: 0, gap: Spacing.xxs },
+    // The copy keeps its own width and the control wraps to the next line when both do not fit.
+    wrapRow: { flexWrap: 'wrap', rowGap: Spacing.sm },
+    wrapCopy: { flexGrow: 1, flexShrink: 0, flexBasis: 'auto', gap: Spacing.xxs },
     value: { maxWidth: '45%', fontSize: FontSize.md, textAlign: 'right' },
     tabular: { fontVariant: ['tabular-nums'], textAlign: 'right' },
     selectValue: { maxWidth: '55%', fontSize: FontSize.md, fontWeight: '500', textAlign: 'right' },

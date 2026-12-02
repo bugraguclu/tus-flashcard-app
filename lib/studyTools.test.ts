@@ -211,6 +211,20 @@ describe('study analysis', () => {
         ]);
     });
 
+    it('counts card sessions in the week as the calendar does, and says how much (L6)', () => {
+        const cards = [
+            { subject: 'Anatomi', startMs: at('2026-10-27', 20), studyMs: 25 * MINUTE },
+            { subject: 'Patoloji', startMs: at('2026-11-05', 20), studyMs: 99 * MINUTE },
+        ];
+        const week = analyzeStudyPeriod(sessions, [], { period: 'week', anchorYmd: '2026-10-29', todayYmd: '2026-11-01', subject: null, rolloverHour: 0 }, cards);
+        expect(week.studyMs).toBe(225 * MINUTE);
+        expect(week.cardStudyMs).toBe(25 * MINUTE);
+        expect(week.dayStudyMs[1]).toBe(25 * MINUTE);
+        expect(week.subjects[0]).toEqual({ subject: 'Anatomi', studyMs: 115 * MINUTE });
+        // The stopwatch's sessions are still the ones counted as sessions.
+        expect(week.sessions).toHaveLength(4);
+    });
+
     it('filters one course, and steps across a month boundary', () => {
         const month = analyzeStudyPeriod(sessions, [], { period: 'month', anchorYmd: '2026-10-05', todayYmd: '2026-12-01', subject: 'Anatomi', rolloverHour: 0 });
         expect(month.days).toHaveLength(31);

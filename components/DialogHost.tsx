@@ -180,6 +180,8 @@ function createStyles(colors: ColorScheme) {
         actions: { flexDirection: 'row', alignSelf: 'stretch', gap: Spacing.md },
         stackedActions: { flexDirection: 'column' },
         buttonSlot: { flex: 1 },
-        stackedSlot: { flex: 0 },
+        // Not `flex: 0`: the web reads it as a zero basis in a column, and the stacked buttons
+        // collapsed onto each other.
+        stackedSlot: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto' },
     });
 }

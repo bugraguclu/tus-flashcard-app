@@ -9,8 +9,10 @@
 import { getDB } from './db';
 import { getDbSetting } from './dbSettings';
 import type { StopwatchProgram } from './stopwatchProgram';
+import { editedBreakSpans, normalizeBreakSpans, serializeBreakSpans } from './studyBreakSpans';
 import {
     MIN_SESSION_MS,
+    finishForgottenStopwatch,
     finishStopwatch,
     startStopwatch,
     clampBreakCount,
@@ -21,6 +23,7 @@ import {
     normalizeStudyNote,
     normalizeSubjectName,
     parseRunningStopwatch,
+    studySubjectKey,
     withStudySessionDefaults,
     type RunningStopwatch,
     type StopwatchPrefs,
@@ -34,15 +37,18 @@ import {
 const PREFS_KEY = 'tus_stopwatch_prefs_v1';
 const RUNNING_KEY = 'tus_stopwatch_running_v1';
 /** Sessions "Çalışmaları Temizle" removed, kept until the learner restores them. */
-const CLEARED_KEY = 'tus_study_sessions_cleared_v1';
+/** Where "Çalışmaları Temizle" keeps the sessions it removed, for "Geri Yükle". */
+export const CLEARED_STUDY_SESSIONS_KEY = 'tus_study_sessions_cleared_v1';
+const CLEARED_KEY = CLEARED_STUDY_SESSIONS_KEY;
 
-const SESSION_COLUMNS = 'id, subject, kind, pass, startMs, endMs, studyMs, breakMs, breakCount, note, source';
-const SESSION_PLACEHOLDERS = '?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?';
+const SESSION_COLUMNS = 'id, subject, kind, pass, startMs, endMs, studyMs, breakMs, breakCount, note, source, breakSpans';
+const SESSION_PLACEHOLDERS = '?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?';
 
 function sessionValues(record: StudySessionRecord): unknown[] {
     return [
         record.id, record.subject, record.kind, record.pass, record.startMs, record.endMs,
         record.studyMs, record.breakMs, record.breakCount, record.note, record.source,
+        serializeBreakSpans(record.breakSpans),
     ];
 }
 
@@ -113,12 +119,16 @@ export function startStoredStopwatch(subject: string, pass: number, kind: StudyK
     });
 }
 
-/** Save and clear as one SQLite operation. Retrying Finish cannot insert the same session twice. */
-export function finishStoredStopwatch(nowMs = Date.now()): StudySessionRecord | null {
+/**
+ * Save and clear as one SQLite operation. Retrying Finish cannot insert the same session twice.
+ * `forgotten`: the learner said they left it running, so it ends where it started to look
+ * forgotten (`finishForgottenStopwatch`) instead of now.
+ */
+export function finishStoredStopwatch(nowMs = Date.now(), forgotten = false): StudySessionRecord | null {
     return transition(() => {
         const running = loadRunningStopwatch();
         if (!running) return null;
-        const draft = finishStopwatch(running, nowMs);
+        const draft = forgotten ? finishForgottenStopwatch(running) : finishStopwatch(running, nowMs);
         const record = draft.studyMs >= MIN_SESSION_MS ? insertStudySession(draft, 'timer', nowMs) : null;
         saveRunningStopwatch(null);
         return record;
@@ -145,16 +155,19 @@ function sanitizeDraft(draft: StudySessionDraft): StudySessionDraft {
     const studyMs = Math.max(0, Math.round(draft.studyMs));
     const breakMs = Math.max(0, Math.round(draft.breakMs));
     const startMs = Math.round(draft.startMs);
+    const endMs = Math.max(Math.round(draft.endMs), startMs + studyMs + breakMs);
+    const breakSpans = normalizeBreakSpans(draft.breakSpans, startMs, endMs, breakMs);
     return {
         subject: normalizeSubjectName(draft.subject),
         kind: normalizeStudyKind(draft.kind),
         pass: clampPass(draft.pass),
         startMs,
-        endMs: Math.max(Math.round(draft.endMs), startMs + studyMs + breakMs),
+        endMs,
         studyMs,
         breakMs,
         breakCount: clampBreakCount(draft.breakCount),
         note: normalizeStudyNote(draft.note),
+        ...(breakSpans.length > 0 ? { breakSpans } : {}),
     };
 }
 
@@ -169,16 +182,20 @@ export function insertStudySession(
     return record;
 }
 
-/** Rewrite an existing session in place; its id and source stay as they were. */
+/**
+ * Rewrite an existing session in place; its id and source stay as they were. A draft from the
+ * editor carries no break times: the session keeps those of its own that still fit the edit.
+ */
 export function updateStudySession(id: number, draft: StudySessionDraft): void {
-    const clean = sanitizeDraft(draft);
+    const existing = draft.breakSpans === undefined ? readStudySession(id) : null;
+    const clean = sanitizeDraft(existing ? { ...draft, breakSpans: editedBreakSpans(existing, sanitizeDraft(draft)) } : draft);
     const probe = { id, source: 'manual', ...clean };
     if (!isValidStudySessionRecord(probe)) throw new Error('Invalid study session');
     getDB().runSync(
         `UPDATE study_sessions SET subject = ?, kind = ?, pass = ?, startMs = ?, endMs = ?, studyMs = ?, breakMs = ?,
-            breakCount = ?, note = ? WHERE id = ?`,
+            breakCount = ?, note = ?, breakSpans = ? WHERE id = ?`,
         clean.subject, clean.kind, clean.pass, clean.startMs, clean.endMs, clean.studyMs, clean.breakMs,
-        clean.breakCount, clean.note, id,
+        clean.breakCount, clean.note, serializeBreakSpans(clean.breakSpans), id,
     );
 }
 
@@ -211,20 +228,33 @@ export function fetchStudySessionsBetween(startMs: number, endMs: number): Study
  * stopped. Sessions of another type (question practice, a video lesson...) do not move it.
  */
 export function latestStudyPass(subject: string): number | null {
-    const row = getDB().getFirstSync<{ pass: number }>(
-        `SELECT pass FROM study_sessions WHERE subject = ? AND kind = 'pass' ORDER BY startMs DESC, id DESC LIMIT 1`,
-        normalizeSubjectName(subject),
+    // Subjects compare as `studySubjectKey` does (`Fizyoloji` is `FİZYOLOJİ`), which SQLite's
+    // own case folding cannot do for Turkish letters, so the newest sessions are read and folded.
+    const key = studySubjectKey(subject);
+    if (!key) return null;
+    const rows = getDB().getAllSync<{ subject: string; pass: number }>(
+        `SELECT subject, pass FROM study_sessions WHERE kind = 'pass' ORDER BY startMs DESC, id DESC`,
     );
+    const row = rows.find((candidate) => studySubjectKey(candidate.subject) === key);
     return row ? clampPass(row.pass) : null;
 }
 
-/** Subjects of the most recent sessions, newest first and without repeats. */
+/** Subjects of the most recent sessions, newest first and without repeats, however they are spelt. */
 export function recentStudySubjects(limit: number): string[] {
+    const max = Math.max(1, Math.floor(limit));
     const rows = getDB().getAllSync<{ subject: string }>(
-        `SELECT subject FROM study_sessions GROUP BY subject ORDER BY MAX(startMs) DESC LIMIT ?`,
-        Math.max(1, Math.floor(limit)),
+        `SELECT subject FROM study_sessions GROUP BY subject ORDER BY MAX(startMs) DESC`,
     );
-    return rows.map((row) => row.subject).filter((subject) => typeof subject === 'string' && subject.length > 0);
+    const seen = new Set<string>();
+    const subjects: string[] = [];
+    for (const { subject } of rows) {
+        const key = typeof subject === 'string' ? studySubjectKey(subject) : '';
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        subjects.push(subject);
+        if (subjects.length >= max) break;
+    }
+    return subjects;
 }
 
 // --- Çalışmaları Temizle ---

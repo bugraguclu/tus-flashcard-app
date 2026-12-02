@@ -10,16 +10,17 @@
 
 /**
  * `pass` is a pass through the subject ("N. Tekrar") and keeps its number in the session's `pass`;
- * the others are the kinds of TUS study that are not a pass: past exam questions, question
- * practice, a prep course, a video lesson and a mock exam.
+ * the others are the kinds of TUS study that are not a pass: past TUS questions, past YDUS
+ * questions, question practice, a prep course, a video lesson and a mock exam. Ids are stored in
+ * sessions and plans: add new ones, never rename one (a build that predates an id reads it as a pass).
  */
-export type BuiltinStudyKind = 'pass' | 'pastQuestions' | 'questions' | 'course' | 'video' | 'mockExam';
+export type BuiltinStudyKind = 'pass' | 'pastQuestions' | 'pastYdusQuestions' | 'questions' | 'course' | 'video' | 'mockExam';
 /** A kind the learner named in a "Tür" list's ＋. */
 export type CustomStudyKind = `custom:${string}`;
 export type StudyKind = BuiltinStudyKind | CustomStudyKind;
 
 /** Every built-in kind, in the order the type pickers list them. */
-export const STUDY_KINDS: readonly BuiltinStudyKind[] = ['pass', 'pastQuestions', 'questions', 'course', 'video', 'mockExam'];
+export const STUDY_KINDS: readonly BuiltinStudyKind[] = ['pass', 'pastQuestions', 'pastYdusQuestions', 'questions', 'course', 'video', 'mockExam'];
 
 const CUSTOM_PREFIX = 'custom:';
 /** Longest name of a learner's own kind; it has to fit on a chip and a session card. */

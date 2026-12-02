@@ -4,10 +4,12 @@ import { commitStopwatchWrite } from '../lib/stopwatchWrites';
 import { normalizeStopwatchProgram, programPhasePosition, type StopwatchProgram } from '../lib/stopwatchProgram';
 import { useFocusEffect } from 'expo-router';
 import {
+    alignStopwatchToClock,
     pauseStopwatch,
     resumeStopwatch,
     setStopwatchNote,
     stopwatchElapsed,
+    touchStopwatch,
     type RunningStopwatch,
     type StopwatchPrefs,
     type StudyKind,
@@ -111,6 +113,15 @@ export function useStopwatch(buildAlertCopy: (state: RunningStopwatch, prefs: St
         if (current) saveRunningStopwatch(change(current));
     }), [perform]);
 
+    // A clock set backwards would hold the stopwatch still until it caught up; move it back with
+    // the clock instead, so it goes on counting (and its reminders follow) from now.
+    const clockBehind = running !== null && nowMs < running.phaseStartedAtMs - 1000;
+    useEffect(() => {
+        if (!clockBehind) return;
+        changeRunning((current) => alignStopwatchToClock(current, Date.now()))
+            .catch((error) => console.warn('[Stopwatch] clock realignment failed:', error));
+    }, [clockBehind, changeRunning]);
+
     const setProgram = useCallback((program: StopwatchProgram) => changeRunning((current) => {
         const next = normalizeStopwatchProgram(program);
         const currentIndex = current.program
@@ -119,10 +130,16 @@ export function useStopwatch(buildAlertCopy: (state: RunningStopwatch, prefs: St
         if (!next || next.mode !== current.program?.mode || currentIndex >= next.studyMinutes.length) {
             throw new Error('Invalid stopwatch program');
         }
-        return { ...current, program: next };
+        return touchStopwatch({ ...current, program: next }, Date.now());
     }), [changeRunning]);
 
-    const setNote = useCallback((note: string) => changeRunning((current) => setStopwatchNote(current, note)), [changeRunning]);
+    const setNote = useCallback((note: string) => changeRunning((current) => touchStopwatch(setStopwatchNote(current, note), Date.now())), [changeRunning]);
+
+    /** "Hayır, unutmadım": the stopwatch runs on and is not suspected again for another while. */
+    const keepRunning = useCallback(() => {
+        const now = Date.now();
+        return changeRunning((current) => touchStopwatch(current, now));
+    }, [changeRunning]);
 
     const pause = useCallback(() => {
         const now = Date.now();
@@ -134,9 +151,14 @@ export function useStopwatch(buildAlertCopy: (state: RunningStopwatch, prefs: St
         return changeRunning((current) => resumeStopwatch(current, now));
     }, [changeRunning]);
 
-    const finish = useCallback((): Promise<StudySessionRecord | null> => {
-        const now = Date.now();
-        return perform(() => finishStoredStopwatch(now), (record) => {
+    /**
+     * Save the session; `forgotten` ends it where it started to look forgotten, and `atMs` at that
+     * moment (when Finish was tapped, so the session is the one its dialog showed). Never later
+     * than now.
+     */
+    const finish = useCallback((forgotten = false, atMs?: number): Promise<StudySessionRecord | null> => {
+        const now = Math.min(Date.now(), atMs ?? Number.POSITIVE_INFINITY);
+        return perform(() => finishStoredStopwatch(now, forgotten), (record) => {
             if (record) deleteStudySession(record.id);
         });
     }, [perform]);
@@ -155,6 +177,7 @@ export function useStopwatch(buildAlertCopy: (state: RunningStopwatch, prefs: St
         setNote,
         setProgram,
         finish,
+        keepRunning,
         discard,
         /** Read the preferences and the running stopwatch from storage again (pull-to-refresh). */
         reload,

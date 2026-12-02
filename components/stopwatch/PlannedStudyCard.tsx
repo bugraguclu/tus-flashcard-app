@@ -30,7 +30,7 @@ interface PlannedStudyCardProps {
 /**
  * A planned study block on a timeline, under the day's sessions, as TUSBuddy draws it: the plan's
  * gear and a clock on the line, then the course's picture, the subject and type and the time
- * still to study ("Kalan: 8 Saat") — or on another day the time planned ("Planlanan: 8 Saat") —
+ * still to study ("Kalan: 8 sa") — or on another day the time planned ("Planlanan: 8 sa") —
  * with the block's hours under the card. Today's blocks start the stopwatch on the plan from the
  * small "Başlat" beside the time left.
  */
@@ -44,9 +44,8 @@ function PlannedStudyCard({ plan, onOpen, remainingMs, onStart }: PlannedStudyCa
     const startable = Boolean(onStart) && !done;
     // A part of a minute still to go rounds up, so a block never reads "0 dk" before it is done.
     const left = remainingMs === undefined ? 0 : Math.ceil(remainingMs / MINUTE_MS) * MINUTE_MS;
-    // Whole hours read "8 Saat", as TUSBuddy writes a plan's time.
-    const amount = formatHeroDuration(remainingMs === undefined ? plan.durationMinutes * MINUTE_MS : left, locale)
-        .replace(/ saat$/, ' Saat');
+    // Written as every other time on the Kronometre: "8 sa", "1 sa 10 dk".
+    const amount = formatHeroDuration(remainingMs === undefined ? plan.durationMinutes * MINUTE_MS : left, locale);
     const summary = remainingMs === undefined
         ? l(`Planlanan: ${amount}`, `Planned: ${amount}`)
         : done ? l('Tamamlandı', 'Done') : l(`Kalan: ${amount}`, `Left: ${amount}`);

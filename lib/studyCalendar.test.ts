@@ -22,6 +22,7 @@ import {
     studyMsBySubject,
     liveStudyMsToday,
     subjectOfDeck,
+    type RunningStudyTime,
     type StudyReviewRow,
 } from './studyCalendar';
 import { type StudySessionRecord } from './stopwatch';
@@ -285,17 +286,17 @@ describe('day totals', () => {
 describe('duration formatting', () => {
     it('formats session durations bilingually', () => {
         expect(formatSessionDuration(99 * MINUTE, 'tr')).toBe('1 sa 39 dk');
-        expect(formatSessionDuration(99 * MINUTE, 'en')).toBe('1h 39m');
+        expect(formatSessionDuration(99 * MINUTE, 'en')).toBe('1 h 39 min');
         expect(formatSessionDuration(36 * MINUTE, 'tr')).toBe('36 dk');
-        expect(formatSessionDuration(36 * MINUTE, 'en')).toBe('36m');
+        expect(formatSessionDuration(36 * MINUTE, 'en')).toBe('36 min');
         expect(formatSessionDuration(0, 'tr')).toBe('0 dk');
-        expect(formatSessionDuration(-5, 'en')).toBe('0m');
-        expect(formatSessionDuration(2 * 60 * MINUTE, 'tr')).toBe('2 sa 0 dk');
+        expect(formatSessionDuration(-5, 'en')).toBe('0 min');
+        expect(formatSessionDuration(2 * 60 * MINUTE, 'tr')).toBe('2 sa');
     });
 
     it('reports a real sub-minute session in seconds instead of a misleading 0 dk', () => {
         expect(formatSessionDuration(45_000, 'tr')).toBe('45 sn');
-        expect(formatSessionDuration(45_000, 'en')).toBe('45s');
+        expect(formatSessionDuration(45_000, 'en')).toBe('45 s');
         expect(formatSessionDuration(59_900, 'tr')).toBe('59 sn');
         // Anything above zero stays visible; only a true zero reads as "0 dk".
         expect(formatSessionDuration(400, 'tr')).toBe('1 sn');
@@ -558,13 +559,14 @@ describe('Kronometre sessions', () => {
         };
     }
 
-    function aggregateWith(rows: StudyReviewRow[], timerSessions: StudySessionRecord[], runningSinceMs?: number) {
+    function aggregateWith(rows: StudyReviewRow[], timerSessions: StudySessionRecord[], running?: RunningStudyTime) {
         const dayNumbers = new Set([
             ...rows.map((row) => localDayNumber(row.atMs, ROLLOVER)),
             ...timerSessions.map((session) => localDayNumber(session.startMs, ROLLOVER)),
         ]);
-        return aggregateStudyCalendar(rows, { rolloverHour: ROLLOVER, dayNumbers, timerSessions, runningSinceMs });
+        return aggregateStudyCalendar(rows, { rolloverHour: ROLLOVER, dayNumbers, timerSessions, running });
     }
+    const at = (iso: string) => new Date(iso).getTime();
 
     it('adds a stopwatch session to its day and the day total', () => {
         const session = timer(7, '2026-10-03T10:00:00', 50, 10, 'Fizyoloji', 2);
@@ -613,9 +615,50 @@ describe('Kronometre sessions', () => {
             review('2026-10-03T09:00:00', 20, 'TUS Kartları', 1),
             review('2026-10-03T11:00:00', 20, 'TUS Kartları', 2),
         ];
-        const { days } = aggregateWith(rows, [], new Date('2026-10-03T10:30:00').getTime());
+        const { days } = aggregateWith(rows, [], { startedAtMs: at('2026-10-03T10:30:00'), phase: 'study', phaseStartedAtMs: at('2026-10-03T10:30:00') });
         expect(days[0]!.sessions).toHaveLength(1);
         expect(days[0]!.sessions[0]!.reviewCount).toBe(1);
+    });
+
+    it('counts cards answered on a saved session\'s break as a card session of their own', () => {
+        const session = {
+            ...timer(4, '2026-10-03T10:00:00', 50, 10),
+            breakSpans: [{ startMs: at('2026-10-03T10:30:00'), endMs: at('2026-10-03T10:40:00') }],
+        };
+        const rows = [
+            review('2026-10-03T10:20:00', 30, 'TUS Kartları', 1),
+            review('2026-10-03T10:35:00', 30, 'TUS Kartları', 2),
+            review('2026-10-03T10:50:00', 30, 'TUS Kartları', 3),
+        ];
+        const { days, totalsByDay } = aggregateWith(rows, [session]);
+        const cards = days[0]!.sessions.filter((item) => item.source === 'cards');
+        expect(cards).toHaveLength(1);
+        expect(cards[0]!.reviewCount).toBe(1);
+        expect(cards[0]!.startMs).toBe(at('2026-10-03T10:35:00') - 30_000);
+        expect(totalsByDay.get(days[0]!.dayNumber)).toBe(50 * MINUTE + 30_000);
+    });
+
+    it('still covers the whole span of a session with no break times (hand entry or older)', () => {
+        const rows = [review('2026-10-03T10:35:00', 30, 'TUS Kartları', 2)];
+        const { days } = aggregateWith(rows, [timer(5, '2026-10-03T10:00:00', 50, 10)]);
+        expect(days[0]!.sessions.map((item) => item.source)).toEqual(['timer']);
+    });
+
+    it('counts cards answered on the running stopwatch\'s breaks, past and current', () => {
+        const rows = [
+            review('2026-10-03T10:10:00', 20, 'TUS Kartları', 1),
+            review('2026-10-03T10:25:00', 20, 'TUS Kartları', 2),
+            review('2026-10-03T10:45:00', 20, 'TUS Kartları', 3),
+            review('2026-10-03T11:05:00', 20, 'TUS Kartları', 4),
+        ];
+        const { days } = aggregateWith(rows, [], {
+            startedAtMs: at('2026-10-03T10:00:00'),
+            phase: 'break',
+            phaseStartedAtMs: at('2026-10-03T11:00:00'),
+            breakSpans: [{ startMs: at('2026-10-03T10:20:00'), endMs: at('2026-10-03T10:30:00') }],
+        });
+        const counted = days[0]!.sessions.filter((item) => item.source === 'cards').reduce((sum, item) => sum + item.reviewCount, 0);
+        expect(counted).toBe(2);
     });
 
     it('files a session that starts before the rollover under the previous study day', () => {

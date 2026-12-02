@@ -288,7 +288,8 @@ selected, or the chosen deck's subdecks (**Subdecks**). Filtered decks are not l
 
 Today keeps card time separate from the Kronometre plan. It shows planned, studied and
 remaining time and completed blocks. Time on another course cannot complete a planned
-course. Days without a plan show no plan box; progress refreshes while the screen is focused.
+course. Studied time includes that course's card study, as **Left** on the Kronometre does;
+cards answered while the stopwatch runs are not counted twice. Days without a plan show no plan box; progress refreshes while the screen is focused.
 
 Edit moves sections up/down or hides them. Save keeps the layout on this device; Cancel keeps
 the previous layout. At least one section remains visible. Wide web windows can use two

@@ -10,12 +10,12 @@ import {
 import {
     BREAK_OVERRUN_REMINDER_MINUTES,
     stopwatchAlertContent,
-    stopwatchAlerts,
     type RunningStopwatch,
     type StopwatchAlert,
     type StopwatchAlertCopy,
     type StopwatchPrefs,
 } from './stopwatch';
+import { pendingStopwatchReminders } from './stopwatchReminderTimes';
 
 export type { StopwatchAlertCopy } from './stopwatch';
 
@@ -34,10 +34,12 @@ export const STOPWATCH_ALERT_KIND = 'tus-stopwatch-block';
 const ALERT_IDENTIFIER = `${STOPWATCH_ALERT_KIND}.current`;
 const overrunIdentifier = (minutes: number) => `${STOPWATCH_ALERT_KIND}.over${minutes}`;
 const blockIdentifier = (index: number) => `${STOPWATCH_ALERT_KIND}.block${index}`;
-const ALL_IDENTIFIERS = [ALERT_IDENTIFIER, ...BREAK_OVERRUN_REMINDER_MINUTES.map(overrunIdentifier), ...Array.from({ length: MAX_PROGRAM_SESSIONS }, (_, index) => blockIdentifier(index))];
+const FORGOTTEN_IDENTIFIER = `${STOPWATCH_ALERT_KIND}.forgotten`;
+const ALL_IDENTIFIERS = [ALERT_IDENTIFIER, FORGOTTEN_IDENTIFIER, ...BREAK_OVERRUN_REMINDER_MINUTES.map(overrunIdentifier), ...Array.from({ length: MAX_PROGRAM_SESSIONS }, (_, index) => blockIdentifier(index))];
 
 const identifierFor = (alert: StopwatchAlert) =>
-    alert.blockIndex !== undefined ? blockIdentifier(alert.blockIndex)
+    alert.kind === 'forgotten' ? FORGOTTEN_IDENTIFIER
+        : alert.blockIndex !== undefined ? blockIdentifier(alert.blockIndex)
         : alert.kind === 'breakOver' ? overrunIdentifier(alert.overMinutes) : ALERT_IDENTIFIER;
 
 async function cancelPending(): Promise<void> {
@@ -94,7 +96,7 @@ export function syncStopwatchAlert(
         if (Platform.OS !== 'ios') return;
         await cancelPending();
         if (!running || !prefs.alertsEnabled) return;
-        const alerts = stopwatchAlerts(running, prefs).filter((alert) => alert.atMs > nowMs + 1000);
+        const alerts = pendingStopwatchReminders(running, prefs, copy, nowMs);
         if (alerts.length === 0) return;
         const permission = await getStudyNotificationPermission();
         if (permission.state !== 'granted' && permission.state !== 'limited') return;

@@ -161,6 +161,12 @@ describe('Study Calendar day and range scope', () => {
         expect(titles).toContain('Dün');
     });
 
+    it('names the range view so it cannot be read as December ("Aralık")', () => {
+        mount();
+        const labels = hosts('SegmentedControl')[0].props.options.map((option: { label: string }) => option.label);
+        expect(labels).toEqual(['Haftalık', 'Aylık', 'Tarih aralığı']);
+    });
+
     it('lists every day of the month, saying which had no study and which have no plan', () => {
         mount();
         showMonth();

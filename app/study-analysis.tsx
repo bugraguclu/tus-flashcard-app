@@ -15,15 +15,18 @@ import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../constant
 import { useAppSettings, useCollectionInvalidation } from '../contexts/AppContext';
 import { useI18n } from '../hooks/useI18n';
 import { goBackOr } from '../lib/backNavigation';
-import { TUS_STUDY_SUBJECTS, formatStudyTotal, type StudySessionRecord } from '../lib/stopwatch';
+import { TUS_STUDY_SUBJECTS, formatStudyTotal, studySubjectKey, type StudySessionRecord } from '../lib/stopwatch';
 import { fetchStudySessionsBetween } from '../lib/stopwatchStore';
+import { getCardStudySessions } from '../lib/studyCalendar';
 import {
+    analysisDays,
     analyzeStudyPeriod,
     repetitionGroups,
     withEveryCourse,
     coursesByScience,
     shiftAnalysisAnchor,
     sharePercent,
+    sharePercents,
     studyDayYmd,
     type StudyAnalysisPeriod,
 } from '../lib/studyAnalysis';
@@ -62,19 +65,26 @@ export default function StudyAnalysisScreen() {
     const key = JSON.stringify(['study-analysis', revision, collectionVersion, rolloverHour, view, anchorYmd, subject]);
     const load = useCallback(() => readStudyAnalysisSnapshot({ view, anchorYmd, subject }, {
         readSessions: () => fetchStudySessionsBetween(0, Number.MAX_SAFE_INTEGER), readPlans: loadStudyPlans,
-    }), [view, anchorYmd, subject]);
+        readCardSessions: (scope) => scope.view === 'repetitions' ? [] : getCardStudySessions(analysisDays(scope.view, scope.anchorYmd), rolloverHour),
+    }), [view, anchorYmd, subject, rolloverHour]);
     const { snapshot, loading, error, retry } = useDeferredScreenSnapshot(key, load, { keepPreviousOnError: true, shouldCache: (entry) => !entry.failedParts.length });
-    const data = snapshot ?? { sessions: [], plans: [] };
+    const data = snapshot ?? { sessions: [], plans: [], cardSessions: [] };
     const displayedView = snapshot?.scope.view ?? view;
     const displayedAnchor = snapshot?.scope.anchorYmd ?? anchorYmd;
     const displayedSubject = snapshot ? snapshot.scope.subject : subject;
     const stale = snapshot && (displayedView !== view || displayedAnchor !== anchorYmd || displayedSubject !== subject);
     const plansFailed = snapshot?.failedParts.includes('plans') ?? false;
+    const cardsFailed = snapshot?.failedParts.includes('cards') ?? false;
 
+    // One entry per course however its sessions spell it, under the TUS course's own spelling.
     const subjects = useMemo(() => {
-        const present = new Set(data.sessions.map((session) => session.subject));
-        const known = TUS_STUDY_SUBJECTS.filter((course) => present.has(course));
-        const others = [...present].filter((name) => !TUS_STUDY_SUBJECTS.includes(name)).sort((a, b) => a.localeCompare(b, 'tr'));
+        const present = new Map<string, string>();
+        for (const session of data.sessions) {
+            const key = studySubjectKey(session.subject);
+            if (key && !present.has(key)) present.set(key, session.subject);
+        }
+        const known = TUS_STUDY_SUBJECTS.filter((course) => present.delete(studySubjectKey(course)));
+        const others = [...present.values()].sort((a, b) => a.localeCompare(b, 'tr'));
         return [...known, ...others];
     }, [data.sessions]);
 
@@ -122,7 +132,7 @@ export default function StudyAnalysisScreen() {
     };
 
     const renderPeriod = (period: StudyAnalysisPeriod) => {
-        const analysis = analyzeStudyPeriod(data.sessions, data.plans, { period, anchorYmd: displayedAnchor, todayYmd, subject: displayedSubject, rolloverHour });
+        const analysis = analyzeStudyPeriod(data.sessions, data.plans, { period, anchorYmd: displayedAnchor, todayYmd, subject: displayedSubject, rolloverHour }, data.cardSessions);
         const first = analysis.days[0];
         const last = analysis.days[analysis.days.length - 1];
         const title = period === 'month'
@@ -135,6 +145,8 @@ export default function StudyAnalysisScreen() {
         const includesToday = todayYmd >= first && todayYmd <= last;
         const metrics: [string, string][] = [
             [l('Toplam Çalışma', 'Total Study'), duration(analysis.studyMs)],
+            // Card sessions count towards the total, as in the Study Calendar; this says how much.
+            [l('Kartlarla Çalışma', 'Card Study'), cardsFailed ? l('Okunamadı', 'Unavailable') : duration(analysis.cardStudyMs)],
             [l('Toplam Mola', 'Total Break'), duration(analysis.breakMs)],
             [l('Günlük Ortalama', 'Daily Average'), duration(analysis.dailyAverageMs)],
             [l('Çalışılan Gün', 'Active Days'), `${analysis.activeDays} / ${analysis.days.length}`],
@@ -142,13 +154,20 @@ export default function StudyAnalysisScreen() {
             [l('Planlanan Süre', 'Planned'), plansFailed ? l('Okunamadı', 'Unavailable') : duration(analysis.plannedMinutes * MINUTE_MS)],
         ];
         const scienceLabel = { basic: l('Temel Bilimler', 'Basic Sciences'), clinical: l('Klinik Bilimler', 'Clinical Sciences'), other: l('Diğer', 'Other') };
-        const bar = (label: string, ms: number, key: string) => (
-            <View key={key} style={styles.shareRow} accessible accessibilityLabel={`${label}: ${duration(ms)}, %${sharePercent(ms, analysis.studyMs)}`}>
+        // The shares of one list add up to 100: the courses together, and the groups together.
+        // The listed times are whole minutes that add up to the total shown, so the shares are of them.
+        const listedMs = analysis.subjects.reduce((sum, entry) => sum + entry.studyMs, 0);
+        const sciencePercents = sharePercents(analysis.sciences.map((entry) => entry.studyMs), listedMs);
+        const sciencePercent = new Map(analysis.sciences.map((entry, index) => [entry.group, sciencePercents[index] ?? 0]));
+        const subjectPercents = sharePercents(analysis.subjects.map((entry) => entry.studyMs), listedMs);
+        const subjectPercent = new Map(analysis.subjects.map((entry, index) => [studySubjectKey(entry.subject), subjectPercents[index] ?? 0]));
+        const bar = (label: string, ms: number, key: string, percent: number) => (
+            <View key={key} style={styles.shareRow} accessible accessibilityLabel={`${label}: ${duration(ms)}, %${percent}`}>
                 <View style={styles.shareHeader}>
                     <Text style={styles.shareLabel} numberOfLines={1}>{label}</Text>
-                    <Text style={styles.shareValue}>{`${duration(ms)} · %${sharePercent(ms, analysis.studyMs)}`}</Text>
+                    <Text style={styles.shareValue}>{`${duration(ms)} · %${percent}`}</Text>
                 </View>
-                <ProgressBar value={analysis.studyMs > 0 ? ms / analysis.studyMs : 0} />
+                <ProgressBar value={percent / 100} />
             </View>
         );
 
@@ -234,7 +253,7 @@ export default function StudyAnalysisScreen() {
                 </Section>
 
                 <Section label={l('Temel / Klinik', 'Basic / Clinical')} padded>
-                    {analysis.sciences.map((entry) => bar(scienceLabel[entry.group], entry.studyMs, entry.group))}
+                    {analysis.sciences.map((entry) => bar(scienceLabel[entry.group], entry.studyMs, entry.group, sciencePercent.get(entry.group) ?? 0))}
                 </Section>
 
                 {/* Every course of each group, at 0 until studied, as TUSBuddy lists them. */}
@@ -244,14 +263,14 @@ export default function StudyAnalysisScreen() {
                         label={`${scienceLabel[science.group]} · ${duration(science.studyMs)}`}
                         padded
                     >
-                        {science.courses.map((entry) => bar(entry.subject, entry.studyMs, entry.subject))}
+                        {science.courses.map((entry) => bar(entry.subject, entry.studyMs, entry.subject, subjectPercent.get(studySubjectKey(entry.subject)) ?? sharePercent(entry.studyMs, listedMs)))}
                     </Section>
                 ))}
 
                 <SectionFootnote>
                     {l(
-                        'Günlük ortalama, dönemin bugüne kadar geçen günleri üzerinden hesaplanır. Molalar çalışma süresine dahil edilmez. Gece yarısını geçen kayıtlar başladıkları günde gösterilir. Analiz Kronometre kayıtlarını kapsar; kart tekrarların İstatistikler’dedir.',
-                        'The daily average divides by the days of the period so far. Breaks are not study time. Sessions past midnight count on the day they started. The analysis covers Kronometre sessions; card reviews are in Statistics.',
+                        'Günlük ortalama, dönemin bugüne kadar geçen günleri üzerinden hesaplanır. Molalar çalışma süresine dahil edilmez; molada çözdüğün kartlar kart çalışması olarak sayılır. Gece yarısını geçen kayıtlar başladıkları günde gösterilir. Toplamlar Kronometre kayıtlarını ve Çalışma Takvimi’ndeki gibi kart çalışmalarını kapsar.',
+                        'The daily average divides by the days of the period so far. Breaks are not study time; cards you review on a break count as card study. Sessions past midnight count on the day they started. The totals cover Kronometre sessions and, as in the Study Calendar, card study.',
                     )}
                 </SectionFootnote>
             </>

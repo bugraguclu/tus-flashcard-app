@@ -1,10 +1,10 @@
 import {
     stopwatchAlertContent,
-    stopwatchAlerts,
     type RunningStopwatch,
     type StopwatchAlertCopy,
     type StopwatchPrefs,
 } from './stopwatch';
+import { pendingStopwatchReminders } from './stopwatchReminderTimes';
 
 export type { StopwatchAlertCopy } from './stopwatch';
 
@@ -93,7 +93,7 @@ export async function syncStopwatchAlert(
     if (!running || !prefs.alertsEnabled || currentPermission().state !== 'granted') return;
     // One timer at a time: each reminder, when shown, arms the one after it (a break's overrun
     // reminders follow its end).
-    const pending = stopwatchAlerts(running, prefs).filter((alert) => alert.atMs > nowMs + 1000);
+    const pending = pendingStopwatchReminders(running, prefs, copy, nowMs);
     const arm = (index: number, fromMs: number) => {
         const alert = pending[index];
         if (!alert) return;
