@@ -44,7 +44,7 @@ export const REHBER_PART_4: RehberArticle[] = [
     faq: [
       {
         q: 'TUS’ta 30 tercihin tamamını doldurmak zorunlu mudur?',
-        a: 'Hayır, 30 tercih bir üst sınırdır ve kılavuza göre adaylar tercih haklarının tamamını kullanmak zorunda değildir. Yerleşilip eğitimine başlanmayan bir program ise bu durumdan sonra yapılan ilk sınavda %5 puan kesintisine yol açmaktadır.',
+        a: 'Hayır, 30 tercih bir üst sınırdır ve kılavuza göre adaylar tercih haklarının tamamını kullanmak zorunda değildir. Listeye yalnızca eğitimine başlanacak programların yazılması gerekmektedir, çünkü yerleşilip eğitime başlanmayan program sonraki ilk sınavda %5 puan kesintisine yol açmaktadır.',
       },
       {
         q: 'Tercih listesi gönderildikten sonra değiştirilebilir mi?',
@@ -125,7 +125,7 @@ export const REHBER_PART_4: RehberArticle[] = [
       ],
     },
     actionSteps: [
-      'Dil sınavı sonucu henüz yoksa sınav TUS sonuçlarının sonrasına bırakılmamalıdır, çünkü 2026-TUS 2. döneminde sınav ile tercih dönemi arasında yaklaşık 5 hafta bulunmaktadır.',
+      'Dil sınavı sonucu henüz yoksa sınav TUS sonuçlarının sonrasına bırakılmamalıdır. 2026-TUS 2. döneminde sonuçların açıklanması (17 Eylül) ile tercih döneminin başlangıcı (30 Eylül) arasında yalnızca yaklaşık 2 hafta bulunmaktadır.',
       'Uluslararası bir belge kullanılacaksa belgenin güncel eşdeğerlik listesinde yer aldığı tercih döneminden önce doğrulanmalıdır.',
       'YDS sonucunun Aday İşlemleri Sistemindeki kayıtlarda göründüğü tercih döneminden önce kontrol edilmelidir.',
       'Belgenin 5 yıllık süresi hedeflenen dönemin başvurusundan önce dolacaksa yeni bir dil sınavı bu tarihten önce planlanmalıdır.',
@@ -198,7 +198,7 @@ export const REHBER_PART_4: RehberArticle[] = [
     ],
     truthParagraphs: [
       '[Araştırmalar](https://doi.org/10.1037/0033-2909.132.3.354), aynı çalışma süresi tek seferde yoğunlaştırılmak yerine günlere yayıldığında öğrenilenin daha uzun süre hatırlandığını göstermektedir. TusAnkim’in FSRS-6 simülasyonu, 9.575 kartlık paketin kaç günde tamamlandığını %90 hatırlama hedefiyle hesaplamaktadır. Bu simülasyonda paket, günde 60 yeni kartla 160 günde tamamlanmaktadır. Simülasyondaki en yüksek tempo olan günde 140 yeni kartta bile ilk tur 69 gün sürdüğü için paketin 60 günde sıfırdan bitirilmesi mümkün görünmemektedir. Bu sonuçlar bir hesaplamaya dayanmakta olup tek tek adayların gerçek çalışma kayıtlarını yansıtmamaktadır.',
-      'Plan bu nedenle son 8 haftayı iki aşamaya ayırmaktadır. İlk 4 haftada yalnızca öncelikli 1–2 zayıf derste yeni kart açılmaktadır. Aynı simülasyona göre 800 kartlık bir ders, günde 40 yeni kartla 20 günde tamamlanmaktadır. Katalogda Anatomi 477, Biyokimya 602, Mikrobiyoloji 730 ve Farmakoloji 827 karttan oluşmaktadır. Son 4 haftada yeni kart açılmamakta, yalnızca vadesi gelen tekrarlar ve tam denemeler yapılmaktadır.',
+      'Plan bu nedenle son 8 haftayı iki aşamaya ayırmaktadır. İlk 4 haftada yalnızca öncelikli 1–2 zayıf derste yeni kart açılmaktadır. Aynı simülasyona göre 800 kartlık bir ders, günde 40 yeni kartla 20 günde tamamlanmaktadır. Katalogda Anatomi 477, Biyokimya 602, Mikrobiyoloji 730 ve Farmakoloji 827 karttan oluşmaktadır. Son 4 haftada yeni kart açılmamaktadır; 5. ve 6. haftalarda vadesi gelen tekrarlar ile tam denemeler, son 2 haftada yalnızca tekrarlar yapılmaktadır.',
       '[2026-TUS 2. dönem başvuru kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre Temel ve Klinik testler aynı gün 10.15 ve 14.45’te başlamakta, her biri 100 soru ve 135 dakikadan oluşmaktadır. Plandaki tam denemeler bu nedenle iki ayrı 135 dakikalık oturum olarak çözülmektedir. Plan çalışan hekim ya da intörn için günde 2–3 saat, tam zamanlı hazırlanan mezun için 5–6 saat önermektedir. Bu sürelerin sonuca etkisini gösteren güvenilir bir kanıta rastlanmamıştır.',
       'Yeni kart açılacak ders seçilirken kartların derslere göre değişen çözüm desteği de dikkate alınabilmektedir. Çözüm desteği, kartların tek başına (Doğrudan) ya da tek bir yorum adımıyla (Dolaylı) çözdürdüğü soruların oranıdır. TusAnkim’in son 6 TUS (2024/1–2026/2, 1.195 soru) ön değerlendirmesinde bu oran Farmakolojide %56,6, Biyokimyada %56,0, Anatomide %28,2 ve Küçük Stajlarda %30,2’dir. Bu değerlendirme yapay zekâ destekli bir ön sınıflamadır ve bağımsız hekim editör onayı tamamlanmamıştır. Oranlar, bir dersin kartlarının sınavda belirli bir net kazandıracağını göstermemektedir.',
     ],

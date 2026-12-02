@@ -132,7 +132,7 @@ const xTicks = [1, 60, 120, 180];
               <div class="guide-meter" role="img" aria-label={`${H}. günde ${totalCardsLabel} kartın ${pct(mine.memorizedPct)} kadarı hafızada`}>
                 <span style={`width: ${mine.memorizedPct}%`}></span>
               </div>
-              <p class="mt-1 text-xs text-inkMuted">İlk tur {mine.finishDay ?? H}. günde biter; kalan günler yalnızca tekrara ve denemeye ayrılır.</p>
+              <p class="mt-1 text-xs text-inkMuted">İlk tur {mine.finishDay ?? H}. günde bitmekte, kalan günler yalnızca tekrara ve denemeye ayrılmaktadır.</p>
             </dd>
           </div>
           <div>
@@ -144,7 +144,7 @@ const xTicks = [1, 60, 120, 180];
               <div class="guide-meter guide-meter-warm" role="img" aria-label={`${H}. günde ${megaCardsLabel} kartın ${pct(mega.memorizedPct)} kadarı hafızada`}>
                 <span style={`width: ${mega.memorizedPct}%`}></span>
               </div>
-              <p class="mt-1 text-xs text-inkMuted">{H} günde ilk tur bitmez; son güne kadar yeni kart açılmaya devam edilir.</p>
+              <p class="mt-1 text-xs text-inkMuted">{H} günde ilk tur bitmemekte ve son güne kadar yeni kart açılmaktadır.</p>
             </dd>
           </div>
         </dl>

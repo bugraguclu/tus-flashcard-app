@@ -48,7 +48,8 @@ Aşağıdaki üç yoldan biri veya hepsi kullanılabilmektedir.
 ### Hazır TUS paketi
 
 1. Deste listesinde **TUS Kartları** satırına dokunulur.
-2. Paketin içeriği incelendikten sonra **Kartları ücretsiz aç** düğmesine dokunulur.
+2. Paketin içeriği incelendikten sonra alttaki ana düğmeye dokunulur. Düğmede yayın ayarına göre
+   **Kartları ücretsiz aç** ya da fiyatla birlikte **Satın al** yazmaktadır.
 3. Kurulumun bitmesi beklenir; süre cihaza ve webde indirme koşullarına bağlıdır. Başarı mesajı
    kapatıldığında 11 temel ve klinik alan ile **Deneme ve Soru** grubu alt desteleriyle birlikte
    listede görünmektedir.
@@ -112,8 +113,8 @@ Düğmelerin anlamı [Temel kavramlar](02-key-concepts.md#answer-buttons), ekran
 <a id="daily-habit"></a>
 ## 4. Günlük düzen
 
-- Her gün kısa çalışma blokları denenebilir; bu, herkes için en iyi program olduğu anlamına
-  gelmemektedir. Tamamlanmayan vadeli tekrarlar sonraki günlerde beklemeye devam etmektedir.
+- Her gün kısa çalışma blokları denenebilir; her gün çalışmanın herkes için en iyi program olduğu
+  kanıtlanmamıştır. Tamamlanmayan vadeli tekrarlar sonraki günlerde beklemeye devam etmektedir.
 - Yeni kartlarda günlük sınır bulunmamaktadır ve açılacak yeni kart sayısına kullanıcı karar
   vermektedir. Açılan her yeni kart ileride tekrar yükü oluşturduğu için tempo buna göre
   ayarlanmalıdır.

@@ -255,7 +255,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
     </svg>
 
     <p data-chart-smooth-note hidden class="text-xs text-inkMuted -mt-1">
-      Not: Mola günü olan planlarda eğri 7 günlük ortalamayı göstermektedir. Aşağıdaki gün seçici ise o günün gerçek kart sayısını verir.
+      Not: Mola günü olan planlarda eğri 7 günlük ortalamayı göstermektedir. Aşağıdaki gün seçici ise o günün gerçek kart sayısını vermektedir.
     </p>
 
     <!-- Day Inspector & Keyboard Scrubber -->
@@ -303,7 +303,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
               <span data-cmp-target-bar style={`width: ${initial.target.memorizedPct}%`}></span>
             </div>
             <p class="mt-1 text-xs text-inkMuted tabular-nums" data-cmp-target-note>
-              İlk tur {initial.target.finishDay}. günde biter; son günün çalışma süresi {formatDurationTr(initial.target.endDayMinutes)} olarak hesaplanmıştır.
+              İlk tur {initial.target.finishDay}. günde bitmektedir; son günün çalışma süresi {formatDurationTr(initial.target.endDayMinutes)} olarak hesaplanmıştır.
             </p>
           </dd>
         </div>
@@ -319,7 +319,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
               <span data-cmp-mega-bar style={`width: ${initial.mega.memorizedPct}%; background: #d9661a`}></span>
             </div>
             <p class="mt-1 text-sm text-inkMuted tabular-nums" data-cmp-mega-note>
-              {initial.input.days} günde ilk tur bitmez ({formatTrInt(MEGA_DECK_CARDS)} kart) · son gün {formatDurationTr(initial.mega.endDayMinutes)}.
+              {initial.input.days} günde ilk tur bitmemektedir ({formatTrInt(MEGA_DECK_CARDS)} kart) · son gün {formatDurationTr(initial.mega.endDayMinutes)}.
             </p>
           </dd>
         </div>
@@ -515,7 +515,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
   </div>
 
   <p class="text-xs text-inkMuted leading-relaxed">
-    Kaynak: TusAnkim <span lang="en">FSRS-6</span> simülatörü (<code>lib/fsrsSimulator.ts</code>; %85, %90 ve %93 hedef hatırlama için önceden hesaplanmış eğriler).
+    Kaynak: TusAnkim <span lang="en">FSRS-6</span> simülatörü (%85, %90 ve %93 hedef hatırlama için önceden hesaplanmış eğriler).
     Gerçek günlük süre okuma hızına ve kartların zorluğuna göre değişmektedir. Yöntemin ayrıntıları:{' '}
     <a href="/yardim/fsrs/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">
       FSRS ve tekrar takvimi

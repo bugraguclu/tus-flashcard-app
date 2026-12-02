@@ -27,14 +27,15 @@ FSRS-6, her kart için iki model değeri tutan ve aralığı bu değerlerden hes
 yöntemidir:
 
 - **Hafıza gücü (stability):** Modelde hatırlama olasılığının %90'a indiği gün sayısıdır; doğrudan
-  ölçülmüş kişisel unutma süresi değildir ve cevaplarla güncellenir.
-- **Zorluk:** Modelin karta verdiği 1–10 arasındaki değerdir ve cevaplara göre güncellenir.
+  ölçülmüş kişisel unutma süresi değildir ve cevaplarla güncellenmektedir.
+- **Zorluk:** Modelin karta verdiği 1–10 arasındaki değerdir ve cevaplara göre
+  güncellenmektedir.
 
 Klasik zamanlayıcı ise aralıkları kolaylık çarpanı, cevap ve diğer ayarlarla hesaplamaktadır;
 başarılı cevaptan sonraki aralık yalnızca kolaylık çarpanıyla çarpılarak bulunmamaktadır.
 
 **Hatırlanabilirlik** tahmini kararlılıktan ve son tekrardan geçen süreden hesaplanmaktadır. FSRS
-temel aralığı **Hedeflenen hatırlama oranı**'na göre seçer; yuvarlama, üst sınır ve gün dağıtımı
+temel aralığı **Hedeflenen hatırlama oranı**'na göre seçmektedir; yuvarlama, üst sınır ve gün dağıtımı
 ise gerçek vadeyi etkileyebilmektedir. Bir kartın değerleri **Kart bilgisi** ekranında
 görülebilmektedir; bkz. [Kartlarım ve arama](10-browser-and-search.md#card-info).
 
@@ -46,7 +47,8 @@ kısa aralık çıkacağı garanti değildir.
 ## FSRS'i açmak ve kapatmak
 
 Yeni oluşturulan bir koleksiyonda FSRS açık gelmektedir. Daha önce oluşturulmuş, içe aktarılmış veya
-yedekten geri yüklenmiş bir koleksiyon kendi ayarını korumaktadır; bu koleksiyonlarda FSRS elle açılır:
+yedekten geri yüklenmiş bir koleksiyon kendi ayarını korumaktadır; bu koleksiyonlarda FSRS elle
+açılmaktadır:
 
 1. Normal bir destenin **Deste seçenekleri** ekranı açılır; filtrelenmiş destenin ayarları farklıdır.
 2. **FSRS** kartında **FSRS zamanlayıcısını kullan** anahtarı açılır.
@@ -67,7 +69,7 @@ işi olduğu için öğrenme adımlarının bir günden kısa tutulması gerekme
 daha uzun adımlar için uyarı göstermektedir.
 
 FSRS'i **kapatmak** için aynı anahtar kapatılıp **Kaydet**'e basılır. Kartlar klasik zamanlayıcıya
-döner ve vadeleri yerinde kalır; kartların FSRS hafıza bilgisi ise silinmektedir. FSRS yeniden
+dönmekte ve vadeleri yerinde kalmaktadır; kartların FSRS hafıza bilgisi ise silinmektedir. FSRS yeniden
 açıldığında bu bilgi tekrar geçmişinden yeniden hesaplanmaktadır. **Tekrar sıralaması**
 hatırlanabilirliğe göreyse FSRS kapandığında sıralama **Göreli gecikmişlik** olmaktadır.
 
@@ -106,21 +108,23 @@ varsayılan listesi kullanılmakta, **Parametreleri optimize et** ise bu sayıla
 geçmişine göre yeniden hesaplamaktadır.
 
 1. **FSRS** kartında **Parametreleri optimize et** düğmesine dokunulur. Hesaplama sırasında düğmede
-   ilerleme yazar (**Hesaplanıyor… %40 (durdur)**); düğmeye yeniden dokunulduğunda hesaplama durur.
+   ilerleme yazmaktadır (**Hesaplanıyor… %40 (durdur)**); düğmeye yeniden dokunulduğunda hesaplama
+   durmaktadır.
 2. Sonuç bir pencerede görünür:
    - **Parametreler güncellendi:** Yeni parametreler hesaplanmıştır. Pencerede aynı geçmiş
-     üzerindeki tahmin hatasının (log loss) eski ve yeni değeri yazar; düşük değer o veriye daha iyi
-     uyum anlamına gelir. Birden çok gün içi yeniden öğrenme adımındaki özel kabul kuralı nedeniyle
-     hata her zaman azalmaz ve bu değer gelecekteki başarıyı ölçmez.
+     üzerindeki tahmin hatasının (log loss) eski ve yeni değeri yer almaktadır; düşük değer o veriye daha
+     iyi uyum anlamına gelmektedir. Birden çok gün içi yeniden öğrenme adımındaki özel kabul kuralı
+     nedeniyle hata her zaman azalmamakta, bu değer de gelecekteki başarıyı ölçmemektedir.
    - **Parametreler değişmedi:** Sonuç mevcut parametrelerle dört ondalıkta aynıdır. Bu durum,
-     mevcut parametrelerin bütün olası parametreler içinde en iyisi olduğunu kanıtlamaz.
+     mevcut parametrelerin bütün olası parametreler içinde en iyisi olduğunu kanıtlamamaktadır.
    - **Eğitilecek tekrar yok:** Bu gruptaki kartlarda henüz kullanılabilecek tekrar yoktur.
 3. Sonucu uygulamak için **Kaydet** düğmesine basılır; kaydetmeden çıkıldığında yeni parametreler
-   kullanılmaz.
+   kullanılmamaktadır.
 
 Optimizasyon bu ayar grubunu kullanan bütün destelerin askıya alınmamış kartlarının geçmişini
 kullanmaktadır. Veri azsa varsayılanlar veya ilk kararlılık tahminleri kullanılabilmekte, sonuç
-mevcut parametrelerde de kalabilmektedir; optimizasyon tekrarlar biriktikçe yeniden denenebilir. Son
+mevcut parametrelerde de kalabilmektedir; optimizasyon tekrarlar biriktikçe yeniden
+denenebilmektedir. Son
 optimizasyonun tarihi **FSRS parametreleri** alanının altında yazmakta ve aradan bir ay geçtiğinde
 uygulama yeniden optimizasyon önermektedir.
 
@@ -149,12 +153,15 @@ değiştirmemektedir.
 yeniden hesaplamasını sağlamaktadır. Anahtar ekran her açıldığında kapalı başlamakta ve yalnızca o
 kayıt için geçerli olmaktadır.
 
-- **Kapalıyken** mevcut vadeler korunur ve yeni aralıklar bundan sonraki cevaplarda kullanılır.
+- **Kapalıyken** mevcut vadeler korunmakta ve yeni aralıklar bundan sonraki cevaplarda
+  kullanılmaktadır.
 - **Açıkken** kayıt sırasında parametreleri veya hedeflenen hatırlama oranı (açıksa kolay günleri
-  de) değişen destelerdeki tekrar kartlarının vadesi yeniden hesaplanır. Yeni vade kartın son
-  tekrarından itibaren sayılır, günlere dengeli dağıtılır ve kolay günleri dikkate alır.
-- Askıya alınmış kartlar, yeni kartlar ve öğrenmedeki kartlar yeniden zamanlanmaz.
-- Hiçbir değer değiştirilmeden yalnızca anahtar açılıp kaydedildiğinde bir işlem yapılmaz.
+  de) değişen destelerdeki tekrar kartlarının vadesi yeniden hesaplanmaktadır. Yeni vade kartın
+  son tekrarından itibaren sayılmakta, günlere dengeli dağıtılmakta ve kolay günleri dikkate
+  almaktadır.
+- Askıya alınmış kartlar, yeni kartlar ve öğrenmedeki kartlar yeniden zamanlanmamaktadır.
+- Hiçbir değer değiştirilmeden yalnızca anahtar açılıp kaydedildiğinde bir işlem
+  yapılmamaktadır.
 
 Yeniden zamanlanan her kartın **Kart bilgisi** ekranındaki çalışma geçmişine **El ile** türünde bir
 satır eklenmektedir. Bu işlem kendiliğinden geri alınamadığı için çok sayıda kartı etkileyecek bir
@@ -172,12 +179,12 @@ değişiklikten önce yedek alınması önerilmektedir.
   0,50–1,00) bu tahminde geçmişteki hatırlama düzeyi için yapılan varsayımdır.
 - **Şu tarihten önceki tekrarları yok say** (YYYY-AA-GG, varsayılan boş): Bu tarihten önceki
   tekrarlar hesaba katılmamaktadır. Örneğin kartlar uzun bir aradan sonra baştan çalışılmaya
-  başlandıysa kullanılabilmektedir. Bugünden sonraki bir tarih bugüne çekilir; alan boş
+  başlandıysa kullanılabilmektedir. Bugünden sonraki bir tarih bugüne çekilmekte; alan boş
   bırakıldığında tarih kesintisi uygulanmamaktadır. Diğer geçmiş uygunluk kuralları yine
   geçerlidir.
 - Bu iki alanın tek başına değiştirilmesi kartların durumunu hemen yeniden hesaplamamaktadır.
   Optimizasyon tarih sınırını hemen kullanmaktadır. **Geçmiş hatırlama oranı** ise optimizasyon
-  verisine eklenmez ve yalnızca eksik geçmişten hafıza durumu tahmininde kullanılmaktadır.
+  verisine eklenmemekte ve yalnızca eksik geçmişten hafıza durumu tahmininde kullanılmaktadır.
 - Bir kart başka bir desteye taşındığında FSRS açıksa hafıza durumu hedef destenin ayarlarıyla
   yeniden hesaplanmaktadır.
 
@@ -189,7 +196,7 @@ değişiklikten önce yedek alınması önerilmektedir.
 - **Hedeflenen hatırlama oranı**, modelde tekrar yükü ile unutma arasındaki dengenin
   ayarlanmasını sağlamaktadır; diğer ayarlar ve çalışma alışkanlıkları da sonucu etkilemektedir.
 - Tekrar geçmişi biriktikçe optimizasyon parametreleri kişiye göre ayarlamaktadır. Yeni
-  başlayanlar varsayılan parametrelerle başlayabilir. Optimizasyonu yeniden denemek için geçen
+  başlayanlar varsayılan parametrelerle başlayabilmektedir. Optimizasyonu yeniden denemek için geçen
   haftadan daha fazla kullanılabilir tekrar geçmişinin birikmesi beklenebilir; birkaç haftalık süre
   tek başına yeterli verinin garantisi değildir.
 - Klasik zamanlayıcıdan memnun olan kullanıcıların FSRS'e geçmesi zorunlu değildir. FSRS denenip

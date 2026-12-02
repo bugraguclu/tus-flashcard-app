@@ -34,13 +34,13 @@ const COMPARISON_ROWS = [
   },
   {
     feature: 'Seçili demo soruları',
-    ankimobile: 'Boş gelir; hazır TUS sorusu ya da destesi bulunmaz',
+    ankimobile: 'Boş gelmektedir; hazır TUS sorusu ya da destesi bulunmamaktadır',
     tusankim: 'Üç seçenekte de açık',
   },
   {
     feature: 'Anki dosyaları (.apkg, .colpkg)',
-    ankimobile: 'Resmî Anki biçimlerinin tamamını destekler',
-    tusankim: 'Kişisel .apkg, .colpkg ve CSV/TSV dosyalarını içe ve dışa aktarır',
+    ankimobile: 'Resmî Anki biçimlerinin tamamını desteklemektedir',
+    tusankim: 'Kişisel .apkg, .colpkg ve CSV/TSV dosyalarını içe ve dışa aktarmaktadır',
   },
   {
     feature: 'Tekrar algoritması',
@@ -49,23 +49,23 @@ const COMPARISON_ROWS = [
   },
   {
     feature: 'Hazır TUS kartları',
-    ankimobile: 'Topluluk desteleri kullanıcı tarafından yüklenir; çıkmış TUS sorularıyla karşılaştırma bulunmaz',
+    ankimobile: 'Topluluk desteleri kullanıcı tarafından yüklenmektedir; çıkmış TUS sorularıyla karşılaştırma bulunmamaktadır',
     tusankim: '9.575 kart (12 ders, 106 alt deste). Son 6 TUS’ta %43,6 çözüm desteği, %92,7 konu kapsamı',
   },
   {
     feature: 'Kronometre ve çalışma takvimi',
-    ankimobile: 'Yerleşik kronometre ya da çalışma takvimi bulunmaz',
-    tusankim: 'Kronometre, Çalışma Takvimi ve Çalışma Planlama uygulamanın içinde; internetsiz çalışır',
+    ankimobile: 'Yerleşik kronometre ya da çalışma takvimi bulunmamaktadır',
+    tusankim: 'Kronometre, Çalışma Takvimi ve Çalışma Planlama uygulamanın içinde yer almaktadır ve internetsiz çalışmaktadır',
   },
   {
-    feature: 'Otomatik eşitleme',
-    ankimobile: 'AnkiWeb ile otomatik eşitler',
-    tusankim: 'Henüz bulunmaz; cihaz değiştirilirken .colpkg dosyası taşınır',
+    feature: 'Otomatik senkronizasyon',
+    ankimobile: 'AnkiWeb ile otomatik senkronizasyon yapmaktadır',
+    tusankim: 'Henüz bulunmamaktadır; cihaz değiştirilirken .colpkg dosyası taşınmaktadır',
   },
   {
     feature: 'Android ve bilgisayar',
     ankimobile: 'AnkiDroid (Android) ve Anki masaüstü ayrı uygulamalar',
-    tusankim: 'iPhone uygulaması geliştirilmektedir; şu anda tarayıcıda (iPhone Safari dâhil) tusankim.vercel.app/uygulama adresinden çalışır. Android uygulaması henüz bulunmaz',
+    tusankim: 'iPhone uygulaması geliştirilmektedir; şu anda tarayıcıda (iPhone Safari dâhil) tusankim.vercel.app/uygulama adresinden çalışmaktadır. Android uygulaması henüz bulunmamaktadır',
   },
 ] as const;
 ---
@@ -107,7 +107,7 @@ const COMPARISON_ROWS = [
     <!-- Independence & Transparency Callout -->
     <div class="border-t border-line pt-5">
       <p class="text-sm sm:text-base text-ink leading-relaxed font-semibold">
-        {SITE.disclaimer} Anki’nin masaüstü sürümü açık kaynaklıdır ve geniş bir kullanıcı topluluğu tarafından kullanılmaktadır.
+        {SITE.disclaimer}
       </p>
     </div>
 
@@ -117,7 +117,7 @@ const COMPARISON_ROWS = [
         AnkiMobile ve TusAnkim arasındaki farklar
       </h2>
       <p class="text-sm text-inkMuted max-w-3xl leading-relaxed">
-        İki uygulama da Anki’nin açık dosya biçimlerini (<code>.apkg</code>, <code>.colpkg</code>) okumaktadır; aralarındaki temel farklar fiyat, hazır TUS kartları ve eşitlemedir.
+        İki uygulama da Anki’nin açık dosya biçimlerini (<code>.apkg</code>, <code>.colpkg</code>) okumaktadır; aralarındaki temel farklar fiyat, hazır TUS kartları ve senkronizasyondur.
       </p>
 
       <div
@@ -161,22 +161,22 @@ const COMPARISON_ROWS = [
           <div class="text-xs font-bold text-teal">0 TL</div>
           <h3 class="display text-lg text-ink">Ücretsiz</h3>
           <p class="text-sm text-inkMuted leading-relaxed">
-            Kişisel desteler <code>.apkg</code>/<code>.colpkg</code> dosyalarıyla içe ve dışa aktarılır. Günde 100 kart
-            reklamsız çalışılır, limit aşıldığında reklam gösterilir. FSRS-6, Kronometre ve seçili demo soruları açıktır.
+            Kişisel desteler <code>.apkg</code>/<code>.colpkg</code> dosyalarıyla içe ve dışa aktarılmaktadır. Günde 100 kart
+            reklamsız çalışılmakta, limit aşıldığında reklam gösterilmektedir. FSRS-6, Kronometre ve seçili demo soruları açıktır.
           </p>
         </div>
         <div class="border-t border-line pt-5 space-y-2">
           <div class="text-xs font-bold text-teal">Aylık 100 TL</div>
           <h3 class="display text-lg text-ink">Gold</h3>
           <p class="text-sm text-inkMuted leading-relaxed">
-            Reklam ve kart limiti bulunmaz. İnternetsiz çalışma ve cihazda otomatik yedek içerir; web ile senkronizasyon yakında eklenecektir.
+            Reklam ve kart limiti bulunmamaktadır. İnternetsiz çalışma ve cihazda otomatik yedek içermektedir; web ile senkronizasyon yakında eklenecektir.
           </p>
         </div>
         <div class="border-t-2 border-ink pt-5 space-y-2">
           <div class="text-xs font-bold text-teal">Tek seferlik 2.000 TL</div>
           <h3 class="display text-lg text-ink">Çalışma Kartları</h3>
           <p class="text-sm text-inkMuted leading-relaxed">
-            Gold’daki özelliklere ek olarak 12 ders ve 106 alt destedeki <strong>9.575 karta</strong> (7.721 not) ömür boyu erişim ve destek taleplerinde öncelik içerir.
+            Gold’daki özelliklere ek olarak 12 ders ve 106 alt destedeki <strong>9.575 karta</strong> (7.721 not) ömür boyu erişim ve destek taleplerinde öncelik içermektedir.
           </p>
         </div>
       </div>
@@ -212,7 +212,7 @@ const COMPARISON_ROWS = [
         <h2 class="display text-lg text-ink">AnkiMobile’ın daha uygun olduğu durumlar</h2>
         <ul class="space-y-2 text-sm text-inkMuted list-disc pl-5 leading-relaxed">
           <li>
-            <strong class="text-ink">Cihazların AnkiWeb ile kendiliğinden eşitlenmesi gerektiğinde.</strong> TusAnkim’de otomatik eşitleme henüz bulunmamaktadır;
+            <strong class="text-ink">Cihazların AnkiWeb ile kendiliğinden senkronize edilmesi gerektiğinde.</strong> TusAnkim’de otomatik senkronizasyon henüz bulunmamaktadır;
             deste cihazlar arasında <code>.colpkg</code> dosyasıyla taşınmaktadır.
           </li>
           <li>

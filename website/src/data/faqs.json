@@ -93,7 +93,7 @@
     {
       "cat": "platform",
       "q": "TusAnkim hangi cihazlarda çalışır?",
-      "a": "TusAnkim iPhone için geliştirilmektedir ve Mac, Windows, iPad ile Android cihazlarda uyumlu bir tarayıcıyla kullanılabilmektedir. Android sürümü sunulmamaktadır. Cihazlar arası otomatik eşitleme de şu anda bulunmadığı için her cihazdaki veri ayrı saklanmaktadır. Cihaz değiştirmeden önce [hangi verilerin taşındığı ve hangilerinin taşınmadığı](/yardim/tus-kartlari/#new-device) kontrol edilmelidir."
+      "a": "TusAnkim iPhone için geliştirilmektedir ve Mac, Windows, iPad ile Android cihazlarda uyumlu bir tarayıcıyla kullanılabilmektedir. Android sürümü sunulmamaktadır. Cihazlar arası otomatik senkronizasyon da şu anda bulunmadığı için her cihazdaki veri ayrı saklanmaktadır. Cihaz değiştirmeden önce [hangi verilerin taşındığı ve hangilerinin taşınmadığı](/yardim/tus-kartlari/#new-device) kontrol edilmelidir."
     },
     {
       "cat": "platform",

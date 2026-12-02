@@ -16,29 +16,28 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 Filtrelenmiş deste, başka destelerdeki kartlardan bir aramaya uyanları geçici olarak bir araya
 toplamaktadır; "son bir haftada unutulan kartlar" bu tür bir aramadır. **Özel çalışma** ise bir
-deste için en sık kullanılan filtreleri hazır seçenekler olarak sunmaktadır. İki özellik de
-kartları silmez ve taşımaz.
+deste için en sık kullanılan filtreleri hazır seçenekler olarak sunmaktadır.
 
 <a id="what-are-filtered-decks"></a>
 ## Filtrelenmiş deste nedir?
 <!-- Uygulamada: Filtrelenmiş deste formunun ? düğmesi (components/FilteredDeckOptionsModal.tsx, yardım components/filtered-deck/FilteredDeckHelpSheet.tsx) → açılan yardımın "Daha fazla bilgi" bağlantısı → bu bölüm -->
 
-- **Kartlar yerinden oynamaz.** Her kart kendi destesine bağlı kalmaktadır. Kart filtrelenmiş
+- **Kartlar kendi destesinde kalmaktadır.** Her kart kendi destesine bağlıdır. Kart filtrelenmiş
   destede durduğu sürece kendi destesinin çalışmasında ve sayılarında görünmemektedir.
 - **İçerik sabittir.** Kartlar deste oluşturulurken bir kez toplanmaktadır. Çalışma sırasında
-  desteye yeni kart eklenmez; bitirilen kartlar desteden çıkarak kendi destelerine dönmektedir.
+  desteye yeni kart eklenmemektedir; bitirilen kartlar desteden çıkarak kendi destelerine dönmektedir.
   Kartları yeniden toplamak için **Yeniden oluştur** kullanılmaktadır.
-- **Günlük limitler uygulanmaz.** Destede bulunan kartların tamamı çalışılabilmektedir.
+- **Günlük limitler uygulanmamaktadır.** Destede bulunan kartların tamamı çalışılabilmektedir.
 - **Bazı kartlar alınamaz:** Askıya alınmış, gömülü veya başka bir filtrelenmiş destede duran
   kartlar desteye alınmamaktadır.
 
 Deste listesinde filtrelenmiş desteler eğik ve mavi yazıyla, **⧉** işaretiyle gösterilmektedir.
-Bu desteler alt deste olamaz, altlarına deste alamaz ve sürüklenemez.
+Bu desteler alt deste olamamakta, altlarına deste alamamakta ve sürüklenememektedir.
 
-> **Anki'den farkı:** Anki, filtrelenmiş desteye aldığı kartları geçici olarak o desteye taşır.
-> TusAnkim'de kartlar kendi destelerinde kalır; filtrelenmiş deste yalnızca hangi kartları
-> içerdiğinin listesini tutar. Filtrelenmiş desteler dışa aktarılmaz; kartları kendi destelerinde
-> dışa aktarılır.
+> **Anki'den farkı:** Anki, filtrelenmiş desteye aldığı kartları geçici olarak o desteye
+> taşımaktadır. TusAnkim'de filtrelenmiş deste yalnızca içerdiği kartların listesini tutmaktadır.
+> Filtrelenmiş desteler dışa aktarılmamakta, kartları kendi desteleriyle birlikte dışa
+> aktarılmaktadır.
 
 <a id="create-filtered-deck"></a>
 ## Filtrelenmiş deste oluşturmak
@@ -47,23 +46,25 @@ Form iki yerden açılmaktadır:
 
 - **Desteler › ＋ › Filtrelenmiş deste oluştur**,
 - **Kartlarım › ••• › Filtrelenmiş deste oluştur**: Form Kartlarım'ın üzerinde, deste seçimi,
-  filtreler ve arama doldurulmuş olarak açılır. Form **×** ile kapatıldığında Kartlarım bırakıldığı
+  filtreler ve arama doldurulmuş olarak açılmaktadır. Form **×** ile kapatıldığında Kartlarım bırakıldığı
   gibi kalmaktadır. Bkz. [Kartlarım ve arama](10-browser-and-search.md).
 
-Açılan formda şu adımlar izlenir:
+Açılan formda şu adımlar izlenmektedir:
 
 1. **Deste adı** alanında "Filtrelenmiş Deste 14:30" biçiminde bir varsayılan ad bulunmaktadır;
    ad değiştirilebilir, ancak içinde `::` yer alamaz.
-2. **1. Filtre** altında deste, arama, kart limiti ve sıralama ayarlanır (sonraki bölümler).
+2. **1. Filtre** altında deste, arama, kart limiti ve sıralama ayarlanır; bu ayarlar aşağıdaki
+   bölümlerde açıklanmıştır.
 3. Gerekirse **2. Filtre** açılır.
 4. **Seçenekler** altında yeniden zamanlama seçilir.
 5. Alttaki **Oluştur** düğmesine dokunulur.
 
 Deste toplandıktan sonra **Genel bakış** açılmakta, çalışma **Şimdi çalış** ile başlamaktadır.
 
-Yeni formda arama, en son çalışılan destenin vadesi gelmiş kartlarıyla doldurulmuş olarak gelir
+Yeni formda arama, en son çalışılan destenin vadesi gelmiş kartlarıyla doldurulmuş olarak
+gelmektedir
 (`deck:"Patoloji" is:due` gibi). Hiçbir kart eşleşmezse **Eşleşen kart yok** mesajı
-gösterilmektedir; bu durumda arama değiştirilir veya **Boş olsa bile oluştur** açılır. Arama
+gösterilmektedir; bu durumda arama değiştirilmeli veya **Boş olsa bile oluştur** açılmalıdır. Arama
 alanı boşken deste oluşturulmamaktadır. Aynı adda bir deste varsa yeni destenin adına "+"
 eklenmektedir.
 
@@ -71,7 +72,7 @@ eklenmektedir.
 ## Arama ve kart limiti
 
 - **Deste:** Aramayı tek bir desteyle sınırlamaktadır. Seçilen deste aramaya `deck:` terimi
-  olarak yazılır; **Tüm desteler** bu terimi kaldırır.
+  olarak yazılmakta, **Tüm desteler** ise bu terimi kaldırmaktadır.
 - **Ara:** **Kartlarım**'daki arama diliyle yazılmaktadır. Ayrıntılar
   [Arama söz dizimi](10-browser-and-search.md#search-syntax) bölümündedir. Örnek aramalar
   şunlardır:
@@ -113,7 +114,7 @@ belirlemektedir. Yeni bir destede **Rastgele** seçilidir.
 
 İki **Hatırlanabilirlik** sıralaması yalnızca FSRS açıkken anlamlıdır ve sıralama listesinde
 yalnızca FSRS açıkken gösterilmektedir. FSRS kapalıyken bu sıralamalar kartları sabit, karışık bir
-sırayla verir; bu sıralamalardan birini taşıyan bir deste FSRS kapalıyken formda kaydedilirse
+sırayla vermektedir; bu sıralamalardan birini taşıyan bir deste FSRS kapalıyken formda kaydedilirse
 **Rastgele**'ye geçmektedir. Bkz. [FSRS](07-fsrs.md).
 
 <a id="second-filter"></a>
@@ -121,10 +122,11 @@ sırayla verir; bu sıralamalardan birini taşıyan bir deste FSRS kapalıyken f
 
 **İkinci filtreyi etkinleştir** açıldığında aynı desteye kendi aramasıyla, limitiyle ve
 sıralamasıyla ikinci bir kart grubu eklenmektedir. İkinci grup, birinci grubun aldığı kartları
-yeniden saymaz. İkinci filtrenin sıralaması **Vade sırası** ile başlar. Anahtar kapatılıp
+yeniden saymamaktadır. İkinci filtrenin sıralaması **Vade sırası** ile başlamaktadır. Anahtar kapatılıp
 kaydedildiğinde ikinci filtre kaldırılmaktadır.
 
-Vadesi gelmiş Patoloji kartlarına az sayıda yeni kart katan bir deste şu şekilde kurulur:
+Vadesi gelmiş Patoloji kartlarına az sayıda yeni kart katan bir deste şu şekilde
+kurulmaktadır:
 
 - **1. Filtre:** `deck:"Patoloji" is:due`, limit 100, **Vade sırası**,
 - **2. Filtre:** `deck:"Patoloji" is:new`, varsayılan limit, **Ekleniş sırası**.
@@ -134,15 +136,15 @@ Vadesi gelmiş Patoloji kartlarına az sayıda yeni kart katan bir deste şu şe
 
 **Kartları yeniden zamanla** açıkken (varsayılan) verilen cevaplar normal çalışma gibi sayılmakta
 ve kartın bir sonraki tarihi değişmektedir. Cevaplanan kart öğrenme adımlarını bitirdiğinde
-desteden çıkar ve yeni tarihiyle kendi destesine döner.
+desteden çıkmakta ve yeni tarihiyle kendi destesine dönmektedir.
 
 Ayar kapalıyken deste **önizleme** modunda çalışmakta ve Genel bakış'ta **Önizleme** etiketi
-görünmektedir. Bu modda cevaplar kartın programını değiştirmez. Kartların yeniden gelme süreleri
+görünmektedir. Bu modda cevaplar kartın programını değiştirmemektedir. Kartların yeniden gelme süreleri
 **Genel bakış › Filtre seçenekleri › Önizleme gecikmeleri (saniye)** alanında Tekrar, Zor ve İyi
 için boşlukla ayrılmış saniyeler olarak yazılmaktadır. Varsayılan `60 600 0` değerinde
-**Tekrar** verilen kart 1 dakika, **Zor** verilen kart 10 dakika sonra yeniden gelir; **İyi**
-verilen kart oturumdan çıkar. 0 değeri kartı oturumdan çıkarmaktadır; **Kolay**
-kartı her zaman çıkarır. Bu alan yalnızca yeniden zamanlama kapalıyken görünmektedir.
+**Tekrar** verilen kart 1 dakika, **Zor** verilen kart 10 dakika sonra yeniden gelmekte, **İyi**
+verilen kart ise oturumdan çıkmaktadır. 0 değeri kartı oturumdan çıkarmaktadır; **Kolay**
+kartı her zaman çıkarmaktadır. Bu alan yalnızca yeniden zamanlama kapalıyken görünmektedir.
 
 Önizleme modu, kartların programı değiştirilmeden gözden geçirilmesine olanak tanımaktadır.
 
@@ -150,10 +152,10 @@ kartı her zaman çıkarır. Bu alan yalnızca yeniden zamanlama kapalıyken gö
 ## Yeniden oluşturmak ve boşaltmak
 <!-- Uygulamada: Desteler › ••• › Yeniden oluştur / Desteyi boşalt (app/(tabs)/decks.tsx:1480-1481), Genel bakış › Yeniden oluştur / Boşalt (app/deck-overview.tsx:283-291) → bu bölüm -->
 
-**Yeniden oluştur**, destedeki kartları kendi destelerine gönderir, aramayı yeniden çalıştırır ve
-desteyi güncel eşleşmelerle doldurur. Önceki toplamada hangi kartların bitirildiği bilgisi
-silinmekte, verilen cevaplar ise kartlarda kalmaktadır. Onay istenmez; çıkan mesaj kaç kartın
-toplandığını bildirir. Hiçbir kart eşleşmezse deste boş kalmaktadır.
+**Yeniden oluştur**, destedeki kartları kendi destelerine göndermekte, aramayı yeniden çalıştırmakta
+ve desteyi güncel eşleşmelerle doldurmaktadır. Önceki toplamada hangi kartların bitirildiği bilgisi
+silinmekte, verilen cevaplar ise kartlarda kalmaktadır. Onay istenmemekte, çıkan mesaj kaç
+kartın toplandığını bildirmektedir. Hiçbir kart eşleşmezse deste boş kalmaktadır.
 
 **Yeniden oluştur** şu yerlerde bulunmaktadır:
 
@@ -161,22 +163,22 @@ toplandığını bildirir. Hiçbir kart eşleşmezse deste boş kalmaktadır.
 - **Genel bakış › ↻ Yeniden oluştur**,
 - çalışma ekranında deste bitince çıkan **Bugünlük bitti** ekranı (bkz. [Çalışma ekranı](05-studying.md)).
 
-**Desteyi boşalt** (Genel bakış'ta **Boşalt**) onay ister, kartları kendi destelerine gönderir
-ve desteyi aramasıyla birlikte saklamaktadır. Boş deste Genel bakış'ta **Deste boş —
-yeniden oluştur**, çalışma ekranında **Filtreli deste boş** olarak görünür ve iki yerde de
-**Yeniden oluştur** ile yeniden doldurulur. Genel bakış'taki **Boşalt** yalnızca çalışmaya hazır
+**Desteyi boşalt** (Genel bakış'ta **Boşalt**) onay istemekte, kartları kendi destelerine
+göndermekte ve desteyi aramasıyla birlikte saklamaktadır. Boş deste Genel bakış'ta **Deste boş —
+yeniden oluştur**, çalışma ekranında **Filtreli deste boş** olarak görünmekte ve iki yerde de
+**Yeniden oluştur** ile yeniden doldurulmaktadır. Genel bakış'taki **Boşalt** yalnızca çalışmaya hazır
 kart varken kullanılabilmektedir; **Desteler › ••• › Desteyi boşalt** ise her durumda
 çalışmaktadır.
 
 Ayarlar **Desteler › ••• › Filtre seçenekleri** veya **Genel bakış › Filtre seçenekleri** ile
-değiştirilmektedir. İki giriş de aynı formu açar; **Kaydet ve yeniden oluştur** desteyi yeni
-ayarlarla yeniden oluşturur.
+değiştirilmektedir. İki giriş de aynı formu açmakta, **Kaydet ve yeniden oluştur** desteyi
+yeni ayarlarla yeniden oluşturmaktadır.
 
 <a id="delete-filtered-deck"></a>
 ## Filtrelenmiş desteyi silmek
 
 Deste **Desteler › ••• › Desteyi sil** seçilip **Tamam** düğmesine dokunularak silinmektedir.
-Deste kaldırılır; kartlar silinmez ve kendi destelerine döner. Hemen ardından çıkan pencerede
+Deste kaldırılmakta, kartlar silinmemekte ve kendi destelerine dönmektedir. Hemen ardından çıkan pencerede
 **Geri al**, desteyi aynı kartlarla geri getirmektedir.
 
 Yalnızca adı değiştirmek için **••• › Desteyi yeniden adlandır** veya formdaki **Deste adı** alanı
@@ -187,7 +189,8 @@ kullanılmaktadır.
 <!-- Uygulamada: Özel çalışma sayfasının alt notundaki "Daha fazla bilgi" (yeni, components/CustomStudyModal.tsx:647) → bu bölüm -->
 
 **Özel çalışma**, bir deste için hazır filtrelenmiş oturumlar kurmakta veya bugünkü tekrar
-limitini artırmaktadır. Şu yerlerden açılır:
+limitini artırmaktadır. Şu yerlerden
+açılmaktadır:
 
 - **Desteler › ••• › Özel çalışma**,
 - **Genel bakış › Özel çalışma**,
@@ -200,16 +203,17 @@ Filtrelenmiş destelerde Özel çalışma bulunmamaktadır.
 3. **Tamam** düğmesine (etiket seçeneğinde **Etiketleri seç** düğmesine) dokunulur.
 
 Oturum seçenekleri **Özel Çalışma Oturumu** adlı bir filtrelenmiş deste oluşturmaktadır (uygulama
-İngilizceyse adı **Custom Study Session** olur). Her yeni Özel çalışma bu destenin içeriğini ve
+İngilizceyse adı **Custom Study Session** olmaktadır). Her yeni Özel çalışma bu destenin içeriğini ve
 ayarlarını baştan kurmaktadır; bir oturumun saklanması için önce adının değiştirilmesi
 gerekmektedir. Pencere bu uyarıyı yalnızca oturum kuran seçeneklerde göstermektedir.
 
 Oturum kurulduğunda, Özel çalışma Desteler'den veya Genel bakış'tan açılmışsa oturumun
-**Genel bakış**'ı açılır; çalışma ekranından açılmışsa oturum hemen orada başlar. Hiçbir kart
-uymazsa **Verdiğin ölçütlere uyan kart bulunamadı.** mesajı gösterilir ve pencere açık kalır.
+**Genel bakış**'ı açılmakta, çalışma ekranından açılmışsa oturum hemen orada başlamaktadır. Hiçbir
+kart uymazsa **Verdiğin ölçütlere uyan kart bulunamadı.** mesajı gösterilmekte ve pencere açık
+kalmaktadır.
 
-> **Anki'den farkı:** Özel çalışmada "bugünkü yeni kart limitini artır" seçeneği yoktur, çünkü
-> TusAnkim'de yeni kartların günlük sınırı yoktur. Bkz.
+> **Anki'den farkı:** Özel çalışmada "bugünkü yeni kart limitini artır" seçeneği
+> bulunmamaktadır, çünkü TusAnkim'de yeni kartların günlük sınırı yoktur. Bkz.
 > [Deste seçenekleri](06-deck-options.md#daily-limits).
 
 <a id="custom-study-options"></a>
@@ -227,7 +231,7 @@ uymazsa **Verdiğin ölçütlere uyan kart bulunamadı.** mesajı gösterilir ve
 sayısını göstermektedir. Tekrar limitine eklenen miktar yalnızca bugün geçerlidir ve **Sonraki
 günün başlangıcı** saatinde sıfırlanmaktadır. Üst destelerin limiti yalnızca **Deste seçenekleri
 › Limitler en üst desteden başlasın** açıksa birlikte artmaktadır. Pencere bir sonraki açılışta
-son kullanılan artışla gelir.
+son kullanılan artışla gelmektedir.
 
 **Kart durumuna veya etikete göre çalış** seçeneğinin türleri şunlardır:
 
@@ -241,11 +245,12 @@ Destede etiket varsa **Etiketleri seç** ile **Seçmeli çalışma** açılmakta
 - Belirli etiketlerin şart koşulması için önce kutu işaretlenir, ardından
   **Şu etiketlerden en az biri gerekli:** listesinden seçim yapılır. Kutu işaretli değilse bu
   listedeki seçimler kullanılmamaktadır.
-- **Hariç tutulacak etiketleri seçin:** listesindeki etiketleri taşıyan kartlar alınmaz.
-- En fazla 100 etiket seçilebilmektedir. Seçimler bir sonraki kullanım için saklanır.
+- **Hariç tutulacak etiketleri seçin:** listesindeki etiketleri taşıyan kartlar alınmamaktadır.
+- En fazla 100 etiket seçilebilmektedir. Seçimler bir sonraki kullanım için
+  saklanmaktadır.
 
 Destede hiç etiket yoksa bu adım atlanmakta ve oturum hemen kurulmaktadır. Destede hiç kart yoksa
-oturum seçeneklerinde **Tamam** kullanılamaz.
+oturum seçeneklerinde **Tamam** kullanılamamaktadır.
 
 **Patoloji › ••• › Özel çalışma › İleriye çalış › 3 gün** seçimi, önümüzdeki üç günde vadesi
 gelecek Patoloji kartlarını bugün çalışmaya açmaktadır.

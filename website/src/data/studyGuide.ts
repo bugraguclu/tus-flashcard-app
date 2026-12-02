@@ -165,7 +165,7 @@ export const TUS_STRUGGLES: StruggleItem[] = [
       'Fakültedeki komite sınavları 2–4 haftalık konuyu ölçmektedir; TUS ise 6 Temel ve 5 Klinik dersin ayrıntılarını aynı gün 200 soruyla ölçmektedir. Konu kitaplarının baştan sona yeniden okunması aylar sürdüğü için ilk çalışılan ders sınav ayına kadar büyük ölçüde unutulabilmektedir.',
     steps: [
       'Bir konunun okunduğu gün o konunun alt destesindeki boşluk doldurma kartları açılmalı ve cevap görülmeden hatırlanmaya çalışılmalıdır.',
-      'Kartların ne zaman gösterileceğini FSRS-6 belirler; tekrar aralığı kartın zorluğuna ve verilen cevaplara göre dakikalardan aylara kadar uzamaktadır.',
+      'Kartların ne zaman gösterileceğini FSRS-6 belirlemektedir; tekrar aralığı kartın zorluğuna ve verilen cevaplara göre dakikalardan aylara kadar uzamaktadır.',
       'İlerleme yalnızca okunan sayfa sayısıyla ölçülmemeli, İstatistikler ekranındaki Genç (aralığı 21 günden kısa) ve Olgun (aralığı 21 gün ve üzeri) kartların hatırlama oranı da izlenmelidir.',
     ],
   },
@@ -185,7 +185,7 @@ export const TUS_STRUGGLES: StruggleItem[] = [
     why:
       'Klinik branş hedefleyen adaylar zamanın büyük bölümünü Dahiliye, Pediatri ve Genel Cerrahiye ayırıp Temel dersleri sona bırakabilmektedir. Oysa 2026-TUS 2. dönem başvuru kılavuzuna göre Klinik Tıp puanı 0,4 Temel + 0,6 Klinik ağırlıkla hesaplandığı için düşük Temel neti Klinik puanı da düşürmektedir.',
     steps: [
-      'Temel ve Klinik çalışmalar Kronometre’de ders ders kaydedilmeli, haftalık Temel/Klinik dağılımı Çalışma Takvimi ve Çalışma Analiziniz ekranlarında izlenmelidir.',
+      'Temel ve Klinik çalışmalar Kronometre’de ders ders kaydedilmeli, haftalık Temel/Klinik dağılımı Çalışma Takvimi ve Çalışma Analizin ekranlarında izlenmelidir.',
       'İlk tura son 6 TUS’ta çözüm desteği yüksek olan Farmakoloji, Biyokimya, Mikrobiyoloji ve Pediatri ile başlanabilir.',
       'Çözüm desteği daha düşük olan Anatomi, Küçük Stajlar ve Genel Cerrahi gibi derslerde kart tekrarına görsel atlas ve klinik vaka soruları eklenmelidir.',
     ],
@@ -205,7 +205,7 @@ export const TUS_STRUGGLES: StruggleItem[] = [
     why:
       'Aynı ders için farklı kitaplar, PDF özetleri, video notları ve 25.000’den fazla kart içeren paylaşılan desteler birlikte yürütüldüğünde bunlardan hiçbirinin bitirilmesi güçleşmektedir. Öğrenme tekniklerini karşılaştıran bir derlemede altını çizme ve yeniden okuma, düşük yararlı teknikler arasında sayılmıştır.',
     steps: [
-      `Her ders için tek bir ana konu kaynağı ve bitirilebilecek tek bir kart destesi seçilmelidir (örneğin ${totalCards} kartlık BKA TUS paketi).`,
+      `Her ders için tek bir ana konu kaynağı ve bitirilebilecek tek bir kart destesi seçilmelidir (örneğin ${totalCards} kartlık hazır TUS paketi).`,
       `Son 6 TUS analizinde konu kapsamı ${pct(refSummary.overall.konuKapsamiOran)}, çözüm desteği ise ${pct(refSummary.overall.destekOran)} olarak ölçülmüştür. Aradaki fark, kartlarda konusu bulunan her soruda sorunun sorduğu ayırt edici bilginin bulunmadığını göstermektedir.`,
       'Notlarda eksik görülen yerler, uzun paragraflar yerine tek bilgi soran kısa kartlara çevrilmelidir.',
     ],
@@ -244,9 +244,9 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     step: '01',
     name: 'Sınav tarihine göre tempo ve tampon süresi',
-    summary: 'Kart tekrarına günde 60–125 dakika ayrılır; kalan çalışma süresi konuya ve soruya bırakılmaktadır.',
+    summary: 'Yeni kart temposu sınav tarihine ve tampon süresine göre seçilmektedir.',
     detail:
-      'Günlük yeni kart sayısı sınava kalan gün sayısına, çalışılacak derslere ve haftada kaç gün yeni kart açılabileceğine göre seçilmelidir. Sınavdan önceki son 14–30 gün yeni kart açılmadan tekrara ve denemeye ayrılmalıdır.',
+      'Günlük yeni kart sayısı sınava kalan gün sayısına, çalışılacak derslere ve haftada kaç gün yeni kart açılabileceğine göre seçilmelidir. Sınavdan önceki tampon süresi yeni kart açılmadan tekrara ve denemeye ayrılmalıdır.',
     href: '/calisma-plani/',
   },
   {
@@ -299,7 +299,7 @@ export const GUIDE_FAQS: GuideFaq[] = [
   },
   {
     q: 'FSRS-6’da hedef hatırlama oranı TUS için kaç olmalıdır?',
-    a: 'Varsayılan değer %90’dır (0,90) ve Anki kılavuzuna göre bu değer hatırlama ile iş yükü arasında iyi bir denge kurmaktadır. Aynı kılavuza göre %90’ın üzerinde iş yükü çok hızlı artar; %97’nin üzerinde ise karşılanamayacak düzeye çıkabilmektedir. Daha düşük bir hedef (örneğin %85) günlük tekrar sayısını azaltır, buna karşılık unutulan kart oranını artırmaktadır.',
+    a: 'Varsayılan değer %90’dır (0,90) ve bu değer hatırlama ile iş yükü arasında iyi bir denge kurmaktadır. %90’ın üzerinde iş yükü çok hızlı artmakta, %97’nin üzerinde ise karşılanamayacak düzeye çıkabilmektedir. Daha düşük bir hedef (örneğin %85) günlük tekrar sayısını azaltmakta, buna karşılık unutulan kart oranını artırmaktadır.',
   },
   {
     q: 'Tekrar kartları biriktiğinde (tekrar borcu) deste sıfırlanmalı mıdır?',
@@ -310,8 +310,8 @@ export const GUIDE_FAQS: GuideFaq[] = [
     a: `2027 yılı sınav takvimine göre ${exam1.name} ${exam1.examDateLabel}’de (başvuru ${exam1.applicationLabel.replace(' 2027', '')}, sonuç ${exam1.resultLabel.replace(' 2027', '')}), ${exam2.name} ise ${exam2.examDateLabel}’de (başvuru ${exam2.applicationLabel.replace(' 2027', '')}, sonuç ${exam2.resultLabel.replace(' 2027', '')}) yapılacaktır. Son 30 günde yeni kart açılmamalı, deneme yanlışlarına, vadesi gelen tekrarlara ve Filtrelenmiş Deste Önizleme oturumlarına öncelik verilmelidir.`,
   },
   {
-    q: 'TusAnkim hangi cihazlarda çalışır ve BKA TUS paketi dışa aktarılabilir mi?',
-    a: 'TusAnkim’in iPhone uygulaması geliştirilmektedir. Şu anda tarayıcıda (Mac, Windows, iPad, Android) çalışmakta; kartlar ve çalışma geçmişi cihazda saklanmaktadır. Kullanıcının kendi .apkg ve .colpkg desteleri içe ve dışa aktarılabilmekte, ancak hazır BKA TUS paketi ve ilerlemesi dışa aktarılamamaktadır. Cihazlar arası eşitleme ve Android uygulaması henüz bulunmamaktadır.',
+    q: 'TusAnkim hangi cihazlarda çalışır ve hazır TUS paketi dışa aktarılabilir mi?',
+    a: 'TusAnkim’in iPhone uygulaması geliştirilmektedir. Şu anda tarayıcıda (Mac, Windows, iPad, Android) çalışmakta; kartlar ve çalışma geçmişi cihazda saklanmaktadır. Kullanıcının kendi .apkg ve .colpkg desteleri içe ve dışa aktarılabilmekte, ancak hazır TUS paketi ve ilerlemesi dışa aktarılamamaktadır. Cihazlar arası senkronizasyon ve Android uygulaması henüz bulunmamaktadır.',
   },
 ];
 

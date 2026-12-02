@@ -125,7 +125,7 @@ export const PLANNER_PRESETS: PlannerPreset[] = [
     id: 'mezun',
     title: 'Mezun · pratisyen',
     horizonLabel: '180 gün',
-    tip: 'Konu çalışmasının yanına günde 60 yeni kart eklendiğinde ilk tur 160. günde tamamlanır; son 20 gün yalnızca tekrara ayrılmaktadır.',
+    tip: 'Konu çalışmasının yanına günde 60 yeni kart eklendiğinde ilk tur 160. günde tamamlanmakta, son 20 gün yalnızca tekrara ayrılmaktadır.',
     patch: {
       mode: 'exam',
       days: 180,

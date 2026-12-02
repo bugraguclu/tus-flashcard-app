@@ -3,9 +3,6 @@ import catalog from '../../data/generated/catalog.json';
 import { num } from '../../lib/format';
 
 const t = catalog.totals;
-const ankiFsrs = 'https://docs.ankiweb.net/deck-options.html#fsrs';
-const external = (href: string, label: string) =>
-  `<a href="${href}" target="_blank" rel="noopener noreferrer" class="why-inline">${label}<span class="sr-only"> (yeni sekmede açılır)</span></a>`;
 
 // Every claim here has a source in the repository or a linked public page:
 // card totals from catalog.json; content updates from docs/user-guide/tr/17-tus-card-pack.md
@@ -19,13 +16,13 @@ const reasons = [
   },
   {
     title: 'FSRS ile aralıklı tekrar',
-    html: `FSRS-6, kartın tekrar gününü hedeflenen hatırlama oranına göre hesaplayan zamanlama yöntemidir. ${external(ankiFsrs, 'Anki kılavuzuna göre')} FSRS, eski SM-2 algoritmasına kıyasla aynı sürede daha fazla bilginin hatırlanmasına yardım edebilmektedir.`,
+    html: 'FSRS-6, eski SM-2 algoritmasına kıyasla aynı sürede daha fazla bilginin hatırlanmasına yardım edebilmektedir.',
     href: '/ozellikler/#fsrs',
     link: 'FSRS-6 nasıl çalışır',
   },
   {
     title: 'Tek uygulamada çalışma araçları',
-    html: 'Kronometre, çalışma takvimi ve kişisel Anki desteleri aynı uygulamada bulunmaktadır. Web ile telefon arasındaki eşitleme ise henüz kullanıma açılmamıştır.',
+    html: 'Kronometre, çalışma takvimi ve kişisel Anki desteleri aynı uygulamada bulunmaktadır. Web ile telefon arasındaki senkronizasyon ise henüz kullanıma açılmamıştır.',
     href: '/ozellikler/#kronometre',
     link: 'Araçlar',
   },

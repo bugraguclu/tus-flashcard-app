@@ -326,7 +326,7 @@ function mountPlanner(root: HTMLElement): void {
     if (cmpTargetNote) {
       cmpTargetNote.textContent =
         res.target.finishDay !== null
-          ? `İlk tur ${res.target.finishDay}. günde biter; son günün çalışma süresi ${formatDurationTr(res.target.endDayMinutes)} olarak hesaplanmıştır.`
+          ? `İlk tur ${res.target.finishDay}. günde bitmektedir; son günün çalışma süresi ${formatDurationTr(res.target.endDayMinutes)} olarak hesaplanmıştır.`
           : `${res.input.days} günde ${formatTrInt(res.target.introduced)} kart açılır.`;
     }
     if (cmpMegaPct) cmpMegaPct.textContent = formatTrPct(res.mega.memorizedPct);
@@ -334,8 +334,8 @@ function mountPlanner(root: HTMLElement): void {
     if (cmpMegaNote) {
       cmpMegaNote.textContent =
         res.mega.finishDay !== null
-          ? `İlk tur ${res.mega.finishDay}. günde biter · ortalama ${formatDurationTr(res.mega.avgMinutes)}/gün.`
-          : `${res.input.days} günde ilk tur bitmez (${formatTrInt(MEGA_DECK_CARDS)} kart) · son gün ${formatDurationTr(res.mega.endDayMinutes)}.`;
+          ? `İlk tur ${res.mega.finishDay}. günde bitmektedir · ortalama ${formatDurationTr(res.mega.avgMinutes)}/gün.`
+          : `${res.input.days} günde ilk tur bitmemektedir (${formatTrInt(MEGA_DECK_CARDS)} kart) · son gün ${formatDurationTr(res.mega.endDayMinutes)}.`;
     }
 
     // Two-phase timeline bar (synced with both finishDay and effective review-only buffer)

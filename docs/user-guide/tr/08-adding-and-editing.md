@@ -20,8 +20,8 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 # Kart ekleme ve düzenleme
 
-Kartlar **Not ekle** ekranında yazılmaktadır. Bu ekranda bir not yazılmakta, uygulama da seçilen not
-türüne göre nottan bir veya daha fazla kart üretmektedir (bkz.
+Kartlar **Not ekle** ekranında yazılan nottan üretilmektedir; uygulama, seçilen not türüne göre bir
+nottan bir veya daha fazla kart oluşturmaktadır (bkz.
 [Temel kavramlar](02-key-concepts.md#notes-and-cards)). Var olan bir not düzenlenirken aynı ekran
 **Kartı düzenle** adıyla açılmaktadır.
 
@@ -32,7 +32,7 @@ türüne göre nottan bir veya daha fazla kart üretmektedir (bkz.
 Yeni not eklemek için şu yollar kullanılmaktadır:
 
 - **Desteler** sekmesinde alt çubuğun ortasındaki **＋** düğmesi › **Kart ekle**.
-- Bir destenin **•••** düğmesi › **Kart ekle**; not doğrudan o desteye gider.
+- Bir destenin **•••** düğmesi › **Kart ekle**; not doğrudan o desteye eklenmektedir.
 - **Kartlarım** ekranında **＋ Yeni not** (veya **＋ Yeni kart**) düğmesi.
 - Çalışma sırasında üstteki **⋮** düğmesi veya **Araçlar** › **Not ekle**.
 
@@ -47,12 +47,12 @@ varsa **Değişiklikler atılsın mı?** sorusu gelmektedir; boş bir yeni notta
 
 Ekranın en üstünde iki satır bulunmaktadır:
 
-- **Tür:** Notun türü (örneğin **Temel** veya **Boşluklu**); dokunularak değiştirilir. Listenin
-  altındaki **Not türlerini yönet…** [Not türleri](09-note-types.md#note-types-list) ekranını açar.
-  Uygulama her deste için en son kullanılan türü hatırlar.
-- **Deste:** Kartların gideceği deste. Dokunulduğunda deste ağacı açılır; ağaçta arama yapılabilir
-  veya **＋** ile yeni bir deste oluşturulup hemen seçilebilir. Filtrelenmiş desteler ve TUS
-  Kartları desteleri listede yer almaz.
+- **Tür:** Notun türü (örneğin **Temel** veya **Boşluklu**); dokunularak değiştirilmektedir.
+  Listenin altındaki **Not türlerini yönet…** [Not türleri](09-note-types.md#note-types-list)
+  ekranını açmaktadır. Uygulama her deste için en son kullanılan türü hatırlamaktadır.
+- **Deste:** Kartların gideceği deste. Dokunulduğunda deste ağacı açılmaktadır; ağaçta arama
+  yapılabilmekte veya **＋** ile yeni bir deste oluşturulup hemen seçilebilmektedir. Filtrelenmiş
+  desteler ve TUS Kartları desteleri bu listede yer almamaktadır.
 
 Ekran bir destenin menüsünden açıldıysa o desteyle açılmaktadır. Diğer durumlarda **Ayarlar › Genel
 › Düzenleme › Yeni kartların destesi** ayarına göre çalışılan deste (**Geçerli deste**) veya
@@ -144,20 +144,20 @@ verilirse not tek kartla kaydedilmektedir.
 Alan adının yanındaki 📎 **Ek ekle** sayfasını açmaktadır. Ek o alanda imlecin bulunduğu yere
 girmekte, klavye açılmamaktadır; yazmaya devam etmek için alana dokunulmaktadır.
 
-- **Galeriden fotoğraf seç** / **Fotoğraf çek:** Galeri Fotoğraflar'ı izin istemeden açar. Ardından
-  **Olduğu gibi ekle** (tam çözünürlük) veya **Kırp ve düzenle** ([Fotoğrafı düzenleme](#photo-editor))
-  seçilir.
-- **Boş tuvale çiz:** [Çizim sayfası](#drawing-page) açılır.
+- **Galeriden fotoğraf seç** / **Fotoğraf çek:** Galeri Fotoğraflar'ı izin istemeden açmaktadır.
+  Ardından **Olduğu gibi ekle** (tam çözünürlük) veya **Kırp ve düzenle**
+  ([Fotoğrafı düzenleme](#photo-editor)) seçilmektedir.
+- **Boş tuvale çiz:** [Çizim sayfası](#drawing-page) açılmaktadır.
 - **Ses kaydet:** Bkz. [Ses kaydı](#audio-recording).
-- **Ses klibi ekle:** Dosyalar'dan bir veya birden çok ses dosyası seçilir; her biri alanda bir
-  oynatıcı olur.
-- **Video klibi ekle:** iPhone'da Fotoğraflar izin istenmeden açılır. Dosyalar'daki bir video
-  **Dosya ekle** ile eklenir. Video kartın içinde oynar; tam ekran için oynatıcının düğmesi
-  kullanılır.
-- **Dosya ekle:** Bir veya birden çok dosya seçilir. Resim, ses ve video dosyaları kartta resim,
-  oynatıcı ve video olarak görünür; PDF, Word, Excel gibi diğer dosyalar bağlantı olarak eklenir.
-  Kartta bağlantıya dokunulduğunda dosya açılır; **Paylaş** ile dosya başka bir uygulamada
-  açılabilir veya Dosyalar'a kaydedilebilir.
+- **Ses klibi ekle:** Dosyalar'dan bir veya birden çok ses dosyası seçilmektedir; her biri alanda
+  bir oynatıcı olarak yer almaktadır.
+- **Video klibi ekle:** iPhone'da Fotoğraflar izin istenmeden açılmaktadır. Dosyalar'daki bir
+  video **Dosya ekle** ile eklenmektedir. Video kartın içinde oynamakta, tam ekran için oynatıcının
+  düğmesi kullanılmaktadır.
+- **Dosya ekle:** Bir veya birden çok dosya seçilmektedir. Resim, ses ve video dosyaları kartta
+  resim, oynatıcı ve video olarak görünmekte; PDF, Word, Excel gibi diğer dosyalar bağlantı olarak
+  eklenmektedir. Kartta bağlantıya dokunulduğunda dosya açılmakta, **Paylaş** ile dosya başka bir
+  uygulamada açılabilmekte veya Dosyalar'a kaydedilebilmektedir.
 
 Uygulama izin isterse kamera veya mikrofon izni **Ayarları Aç** ile iPhone ayarlarından
 verilmektedir. Panodaki bir resim alana yapıştırılabilmekte ve koleksiyona JPEG olarak, **Ayarlar ›
@@ -190,23 +190,24 @@ kullanılmakta, notla birlikte kaydedilmemektedir. Sesin çalışma sırasında 
 **Ekle**; altta ise üç sekme bulunmaktadır. Fotoğraf **Kırp** sekmesinde açılmakta ve kırpılmadığı
 sürece sekmeden sekmeye aynı yerde, aynı boyutta kalmaktadır.
 
-- **Kırp:** Çerçeve bir köşesinden veya kenarından sürüklenerek boyutlandırılır, içinden
-  sürüklenerek taşınır; kesilecek kısım karartılır. Çerçevenin biçimi **Serbest**, **Orijinal**,
-  **Kare**, **4:3**, **3:4**, **16:9** veya **9:16** ile sabitlenir. **Sola döndür** ve **Sağa
-  döndür** fotoğrafı çeyrek tur çevirir, **Yansıt** soldan sağa aynalar, **Sıfırla** fotoğrafın
-  tamamını dik hâliyle geri getirir.
-- **Ayarla:** **Filtreler**'de hazır görünümler bulunur: **Orijinal**, **Canlı**, **Belge**
-  (fotoğrafı çekilmiş bir sayfanın zemini beyaza, yazısı siyaha döner), **Siyah-beyaz**, **Sıcak**
+- **Kırp:** Çerçeve bir köşesinden veya kenarından sürüklenerek boyutlandırılmakta, içinden
+  sürüklenerek taşınmaktadır; kesilecek kısım karartılmaktadır. Çerçevenin biçimi **Serbest**,
+  **Orijinal**, **Kare**, **4:3**, **3:4**, **16:9** veya **9:16** ile sabitlenebilmektedir. **Sola
+  döndür** ve **Sağa döndür** fotoğrafı çeyrek tur çevirmekte, **Yansıt** soldan sağa aynalamakta,
+  **Sıfırla** ise fotoğrafın tamamını dik hâliyle geri getirmektedir.
+- **Ayarla:** **Filtreler**'de hazır görünümler bulunmaktadır: **Orijinal**, **Canlı**,
+  **Belge** (fotoğrafı çekilmiş bir sayfanın zeminini beyaza, yazısını siyaha çevirmektedir), **Siyah-beyaz**, **Sıcak**
   ve **Soğuk**. **Parlaklık**, **Kontrast**, **Doygunluk** ve **Sıcaklık**'ın her birinin bir
-  kaydırıcısı vardır; yanındaki sayıya dokunmak değeri 0'a döndürür ve değiştirilen kaydırıcının
-  üstünde bir nokta görünür. Ayarsız hâli görmek için fotoğrafa basılı tutulur.
+  kaydırıcısı bulunmaktadır; yanındaki sayıya dokunulduğunda değer 0'a dönmekte ve değiştirilen
+  kaydırıcının üstünde bir nokta görünmektedir. Ayarsız hâli görmek için fotoğrafa basılı
+  tutulmaktadır.
 - **Çiz:** Çizim sayfasının **Kalem**, **Fosforlu**, **Silgi** ve **Metin** araçları ile **Diğer**'de
-  **Ok**, **Dikdörtgen**, **Elips** ve bir yeri dolu kutuyla kapatan **Ört** bulunur. Bir metin
-  **Kenarlı**, renkli plaka üzerinde **Etiket** ya da **Düz** olabilir. Metin dokunularak
-  değiştirilir, sürüklenerek taşınır ve köşesindeki 🗑 ile silinir.
+  **Ok**, **Dikdörtgen**, **Elips** ve bir yeri dolu kutuyla kapatan **Ört** bulunmaktadır. Bir
+  metin **Kenarlı**, renkli plaka üzerinde **Etiket** ya da **Düz** olabilmektedir. Metin dokunularak
+  değiştirilmekte, sürüklenerek taşınmakta ve köşesindeki 🗑 ile silinmektedir.
 
-Sekmeler istenen sırayla kullanılabilir ve yeniden açılabilmektedir. Kırpma sonradan
-genişletilebilir; çizimler fotoğrafla birlikte taşınır ve döndürülmektedir. Kırpmanın dışında kalan
+Sekmeler istenen sırayla kullanılabilmekte ve yeniden açılabilmektedir. Kırpma sonradan
+genişletilebilmekte, çizimler fotoğrafla birlikte taşınmakta ve döndürülmektedir. Kırpmanın dışında kalan
 çizimler eklenen görsele girmemektedir. Saat düğmesiyle orijinal fotoğrafa dönüş de geri
 alınabilmektedir. **Ekle** fotoğrafı alana eklemektedir: hiç değiştirilmemiş bir fotoğraf seçildiği
 gibi, tam çözünürlükte, düzenlenmiş fotoğraf ise uzun kenarı en çok 2000 piksel olacak şekilde
@@ -218,15 +219,15 @@ eklenmektedir. **Vazgeç** değişiklikleri atmadan önce onay istemektedir.
 📎 › **Boş tuvale çiz** çizim sayfasını doğrudan, son çizimdeki kağıtla açmaktadır. Çizim parmakla
 yapılmakta, alttaki çubukta **Kalem**, yarı saydam **Fosforlu**, dokunduğu yeri silen **Silgi**,
 **Metin** ve **Diğer** araçları bulunmaktadır. Araçların altında renkler ve üç boy yer almakta, her
-araç kendi renk ve boyunu hatırlamaktadır. Sayfanın üstündeki ↶ geri alır, ↷ yineler; 🗑 ise onay
-istedikten sonra sayfayı temizlemektedir (bu işlem de geri alınabilir).
+araç kendi renk ve boyunu hatırlamaktadır. Sayfanın üstündeki ↶ geri almakta, ↷ yinelemekte, 🗑
+ise onay istedikten sonra sayfayı temizlemektedir (bu işlem de geri alınabilmektedir).
 
 **Metin** seçiliyken sayfaya dokunulur, metin yazılır ve **Ekle** düğmesine dokunulur. Metin
-sürüklenerek taşınır ve dokunularak değiştirilir. Seçili metnin rengi ve boyu alttan
+sürüklenerek taşınmakta ve dokunularak değiştirilmektedir. Seçili metnin rengi ve boyu alttan
 değiştirilmekte, metin köşesindeki 🗑 ile silinmektedir. **Diğer**'de **Ok**, **Dikdörtgen**, **Elips**,
 bir yeri dolu kutuyla kapatan **Ört** ve galeriden **Görsel ekle** bulunmaktadır. Şekiller sayfada
-sürüklenerek çizilmektedir. Eklenen görsel sürüklenerek taşınır, alttaki üç boyla büyütülüp
-küçültülür ve köşesindeki 🗑 ile silinir; silgi görselleri etkilememektedir.
+sürüklenerek çizilmektedir. Eklenen görsel sürüklenerek taşınmakta, alttaki üç boyla
+büyütülüp küçültülmekte ve köşesindeki 🗑 ile silinmektedir; silgi görselleri etkilememektedir.
 
 Başlığın altındaki sayfa satırına (ör. **Düz · Beyaz · Yatay**) dokunularak **Kağıt** (Düz, Kareli,
 Çizgili, Noktalı), **Zemin** (Beyaz, Krem, Koyu) ve **Biçim** (Yatay, Kare, Dikey)
@@ -240,10 +241,10 @@ düzenle** seçilmektedir.
 ## Etiketler
 
 Etiketler, notlara verilen serbest adlardır ve **Etiketler:** satırından eklenmektedir. Listede
-etiketler işaretlenir, aramayla süzülür veya **＋** ile yeni etiket yazılır; birden fazla etiket
+etiketler işaretlenmekte, aramayla süzülmekte veya **＋** ile yeni etiket yazılmaktadır; birden fazla etiket
 boşlukla ayrılmaktadır. Alt etiket için `::` kullanılmaktadır: `farmakoloji::antibiyotik` listede
 **farmakoloji › antibiyotik** olarak görünmektedir. `marked` etiketi notu yıldızlı (işaretli)
-yapmaktadır. **Onayla** seçimi nota uygulamaktadır. Etiketler not kaydedildiğinde saklanır ve
+yapmaktadır. **Onayla** seçimi nota uygulamaktadır. Etiketler not kaydedildiğinde saklanmakta ve
 kayıttan sonra yazılan bir sonraki nota da geçmektedir.
 
 <a id="sticky-fields"></a>
@@ -251,8 +252,9 @@ kayıttan sonra yazılan bir sonraki nota da geçmektedir.
 
 **Sabitlenen alan**, not kaydedildikten sonra içeriği korunan alandır ve alanın yanındaki 📌
 düğmesiyle sabitlenmektedir. Art arda benzer notlar yazılırken (örneğin hep aynı kaynağın
-belirtildiği bir alan) kullanılır. Sabitlenen alan uygulama kapatılıp açıldığında da son değeriyle
-gelmektedir; içindeki resim ve sesler de korunur. Sabitleme yalnızca not eklerken çalışır ve not
+belirtildiği bir alan) kullanılmaktadır. Sabitlenen alan uygulama kapatılıp açıldığında da son
+değeriyle gelmekte, içindeki resim ve sesler de korunmaktadır. Sabitleme yalnızca not eklerken
+çalışmakta ve not
 türünün o alanı için kaydedilmektedir; bu nedenle o türü kullanan her yeni notta geçerlidir. Düzenleme ekranında 📌 soluk ve devre dışıdır.
 
 <a id="duplicates"></a>
@@ -267,16 +269,16 @@ bulunabilmektedir.
 ## Önizleme
 
 Üstteki göz düğmesi notu kartta görüneceği gibi göstermekte ve **Soru** ile **Cevap** arasında
-geçiş sağlamaktadır. Önizleme yalnızca notun ilk kartını gösterir (ters kartı veya `c2`
-boşluğunu göstermez) ve yazarak cevap kutusunu içermemektedir.
+geçiş sağlamaktadır. Önizleme yalnızca notun ilk kartını göstermekte (ters kartı veya
+`c2` boşluğunu göstermemektedir) ve yazarak cevap kutusunu içermemektedir.
 
 <a id="save-and-undo"></a>
 ## Kaydetme ve geri alma
 
 Not sağ üstteki onay işaretiyle kaydedilmektedir. Yeni bir not kaydedildiğinde ekran, Anki'deki gibi
-bir sonraki not için açık kalmaktadır. Sabitlenen alanlar, deste, tür ve etiketler korunur; diğer
-alanlar temizlenir ve imleç ilk alana dönmektedir. Üstte kısa süre **Not eklendi · N kart**
-yazar; kapatılması gereken bir pencere çıkmamaktadır. Ekrandan sol üstteki **‹** ile
+bir sonraki not için açık kalmaktadır. Sabitlenen alanlar, deste, tür ve etiketler
+korunmakta, diğer alanlar temizlenmekte ve imleç ilk alana dönmektedir. Üstte kısa süre **Not eklendi · N kart**
+yazmaktadır; kapatılması gereken bir pencere çıkmamaktadır. Ekrandan sol üstteki **‹** ile
 çıkılmaktadır; en az bir not eklendikten sonra boş formda onay işaretine dokunmak da ekranı
 kapatmaktadır.
 
@@ -293,20 +295,21 @@ geçerlidir; **Bitti**'ye dokunulduktan sonra silme geri alınamamaktadır.
 <a id="editor-menu"></a>
 ## ••• menüsü
 
-- **Alanları temizle:** Sabitlenenler dahil bütün alanları boşaltır ve geri alınamaz.
-- **Notu sil:** Yalnızca düzenleme sırasında görünür; notu ve ondan üretilen bütün kartları siler.
-  Tekrar geçmişi silinmez.
-- **Düzenleyici yazı boyutu:** Yalnızca bu ekrandaki yazının boyutunu değiştirir, kartların
-  görünümünü etkilemez. Bazı içe aktarılmış not türleri kendi alan boyutunu kullanır.
+- **Alanları temizle:** Sabitlenenler dahil bütün alanları boşaltmaktadır ve işlem geri
+  alınamamaktadır.
+- **Notu sil:** Yalnızca düzenleme sırasında görünmekte, notu ve ondan üretilen bütün kartları
+  silmektedir. Tekrar geçmişi silinmemektedir.
+- **Düzenleyici yazı boyutu:** Yalnızca bu ekrandaki yazının boyutunu değiştirmekte, kartların
+  görünümünü etkilememektedir. Bazı içe aktarılmış not türleri kendi alan boyutunu kullanmaktadır.
 - **Cümleleri büyük harfle başlat**, **Araç çubuğunu göster**, **Araç çubuğunu kaydır:** Hemen
-  kaydedilen tercihlerdir. Araç çubuğu gizlendiğinde **[…]** ve **Geri al** düğmeleri de gizlenir.
-  Kaydırma kapalıyken araç çubuğu birkaç satıra yayılır.
+  kaydedilen tercihlerdir. Araç çubuğu gizlendiğinde **[…]** ve **Geri al** düğmeleri de
+  gizlenmektedir. Kaydırma kapalıyken araç çubuğu birkaç satıra yayılmaktadır.
 
 <a id="catalog-notes"></a>
 ## TUS Kartları notları
 
 Hazır TUS Kartları paketindeki notlar başka bir desteye taşınamaz, türleri değiştirilemez ve bu
-notlar silinemez. Paket tam kurulu değilse yalnızca etiketleri değiştirilebilir; alanlar salt
+notlar silinemez. Paket tam kurulu değilse yalnızca etiketleri değiştirilebilmektedir; alanlar salt
 okunur kalmaktadır. Ayrıntılar: [TUS Kartları paketi](17-tus-card-pack.md#editing).
 
 ## İlgili konular

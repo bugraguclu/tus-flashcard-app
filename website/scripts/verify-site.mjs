@@ -245,7 +245,7 @@ for (const [pattern, name] of [
 ]) {
   check(pattern.test(indexHtml), `index.html: owner-fixed ${name} changed`);
 }
-check(indexHtml.includes('Yapay zekâ desteğiyle son 6 TUS sınavı baz alınarak hesaplanmıştır.'), 'index.html: topic coverage must say how it was calculated');
+check(indexHtml.includes('Oran, yapay zekâ desteğiyle son 6 TUS sınavı esas alınarak hesaplanmıştır.'), 'index.html: topic coverage must say how it was calculated');
 check(indexHtml.includes('data-live-demo') && indexHtml.includes('data-demo-scope') && !indexHtml.includes('data-demo-payload'), 'index.html: missing the interactive deck/card demo, or its card JSON was embedded in the page');
 check(indexHtml.includes('href="/calisma-plani/"') && indexHtml.includes('href="/tus-calisma-rehberi/"') && indexHtml.includes('href="/puan-hesapla/"'), 'index.html: missing links to the study planner, TUS study guide and score calculator');
 check(!indexHtml.includes('data-cd-announce'), 'index.html: removed countdown returned');
@@ -279,7 +279,7 @@ const guideMegaPart = guideMegaAnchorIdx > 0 ? guideTempoSection.slice(guideMega
 const catalogData = JSON.parse(fs.readFileSync(path.join(WEBSITE_ROOT, 'src/data/generated/catalog.json'), 'utf8'));
 const expectedCardsFormatted = catalogData.totals.cards.toLocaleString('tr-TR');
 const guideSummaryPace = guideSummarySection.match(
-  /([\d.]+) kartta günde <strong>(\d+) yeni kart<\/strong> ile ilk tur <strong>(\d+)\. günde<\/strong> biter; (\d+) günde ortalama ([\d.]+) kart \((~[^)/]+)\/gün\)/,
+  /([\d.]+) kartlık pakette günde <strong>(\d+) yeni kart<\/strong> açıldığında ilk tur <strong>(\d+)\. günde<\/strong> bitmekte, (\d+) günlük planda günde ortalama ([\d.]+) kart \((~[^)]+)\) çalışılmaktadır/,
 );
 check(Boolean(guideSummaryPace), 'tus-calisma-rehberi: #hizli-ozet missing formatted planner summary');
 if (guideSummaryPace) {

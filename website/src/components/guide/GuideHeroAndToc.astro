@@ -55,9 +55,8 @@ const o = refSummary.overall;
       <h2 id="tldr-heading" class="display text-section tracking-tightest text-ink">Kısa cevap</h2>
       <p data-speakable class="mt-3 text-inkMuted leading-relaxed">
         TUS, aynı gün iki oturumda ve toplam <strong>200 soruyla</strong> (100 Temel + 100 Klinik) ölçme yapmaktadır.
-        Net hesabında 4 yanlış 1 doğruyu götürmektedir. ÖSYM kılavuzuna göre Klinik puanının <strong>%40’ı Temel Bilimlerden</strong> gelir.
-        Kart tekrarı günde 60–125 dakikada tutulabilir ve tekrar zamanını <span lang="en">FSRS-6</span> (%{retentionPct} hedef hatırlama) hesaplamaktadır;
-        günün kalanı, en az 2–4 saat, konu okumaya, çıkmış sorulara ve deneme analizine ayrılmalıdır.
+        Net hesabında 4 yanlış 1 doğruyu götürmektedir. Tekrar zamanını <span lang="en">FSRS-6</span> (%{retentionPct} hedef hatırlama) hesaplamaktadır;
+        kart tekrarına ayrılacak süre ve günün geri kalanının dağılımı <a href="#fsrs-ve-hacim" class="text-link">Günlük düzen</a> bölümünde yer almaktadır.
       </p>
     </div>
 
@@ -72,20 +71,20 @@ const o = refSummary.overall;
       <div class="bg-white p-5">
         <dt class="text-sm font-semibold text-inkMuted">6 ayda günlük tempo</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
-          {totalCards} kartta günde <strong>{mezunSim.activePace} yeni kart</strong> ile ilk tur <strong>{mezunSim.target.finishDay ?? mezunSim.input.days}. günde</strong> biter; {mezunSim.input.days} günde ortalama {num(mezunSim.target.avgCards)} kart (~{formatDurationTr(mezunSim.target.avgMinutes)}/gün).
+          {totalCards} kartlık pakette günde <strong>{mezunSim.activePace} yeni kart</strong> açıldığında ilk tur <strong>{mezunSim.target.finishDay ?? mezunSim.input.days}. günde</strong> bitmekte, {mezunSim.input.days} günlük planda günde ortalama {num(mezunSim.target.avgCards)} kart (~{formatDurationTr(mezunSim.target.avgMinutes)}) çalışılmaktadır.
         </dd>
       </div>
       <div class="bg-white p-5">
         <dt class="text-sm font-semibold text-inkMuted">Kartların son 6 TUS’taki karşılığı</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
           {num(o.soru)} sorunun <strong>{o.destek} tanesinde çözüm desteği ({pct(o.destekOran)})</strong>: {o.dogrudan} doğrudan, {o.dolayli} dolaylı.
-          Konu kapsamı ayrı bir ölçü: {num(o.konuKapsami)} sorunun ({pct(o.konuKapsamiOran)}) konusu destede var.
+          Konu kapsamı ayrı bir ölçüdür: {num(o.soru)} sorunun {num(o.konuKapsami)} tanesinin ({pct(o.konuKapsamiOran)}) konusu destede geçmektedir.
         </dd>
       </div>
       <div class="bg-white p-5">
         <dt class="text-sm font-semibold text-inkMuted">Son ay</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
-          İlk tur sınavdan <strong>14–30 gün önce</strong> bitirilmelidir. Bu sürede yeni kart açılmamalı, deneme yanlışlarına ve tekrarlara öncelik verilmelidir.
+          İlk turun sınav tarihine göre ne zaman bitirileceği <a href="#tus-takvimi" class="text-link">2027 takvimi</a> bölümünde yer almaktadır. Son ayda yeni kart açılmamalı, deneme yanlışlarına ve tekrarlara öncelik verilmelidir.
         </dd>
       </div>
     </dl>

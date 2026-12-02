@@ -11,8 +11,8 @@ export const PRICING_MODE: 'three-segment' | 'free-beta' = 'three-segment';
 
 /** Current access and future pricing are deliberately separate. */
 export const ACCESS = {
-  betaDescription: 'Ücretsiz plan ödeme ya da kart bilgisi istemeden kullanılır. Web ile senkronizasyon şu an açık değil.',
-  plannedLaunchDescription: 'Üç plan var: Ücretsiz (0 TL, günde 100 kart reklamsız; limiti aşınca reklam), Gold (aylık 100 TL, reklamsız ve kart limiti olmadan) ve Çalışma Kartları (tek seferlik 2.000 TL, 9.575 karta ömür boyu erişim).',
+  betaDescription: 'Ücretsiz plan, ödeme ya da kart bilgisi istenmeden kullanılabilmektedir. Web ile senkronizasyon henüz kullanıma açılmamıştır.',
+  plannedLaunchDescription: 'Üç plan bulunmaktadır: Ücretsiz (0 TL; günde 100 kart reklamsızdır, limit aşıldığında reklam gösterilmektedir), Gold (aylık 100 TL; reklamsız ve kart limitsizdir) ve Çalışma Kartları (tek seferlik 2.000 TL; 9.575 karta ömür boyu erişim içermektedir).',
 } as const;
 
 /** Publish /gizlilik/, /kullanim-kosullari/, /destek/ routes and footer links. */

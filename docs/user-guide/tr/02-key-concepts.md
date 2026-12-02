@@ -28,8 +28,9 @@ rastlanmamıştır. TusAnkim tekrar zamanını verilen cevaplara ve ayarlara gö
 
 1. Kartın sorusu görülür ve cevap akılda hatırlanmaya çalışılır.
 2. **Cevabı göster** ile cevap açılır ve hatırlama düzeyi bir düğmeyle bildirilir.
-3. Bir sonraki aralık kartın durumu, verilen cevap ve ayarlar kullanılarak hesaplanır. Her başarılı
-   cevapta aralığın büyümesi veya unutulan kartın her ayarda hemen geri gelmesi garanti değildir.
+3. Bir sonraki aralık kartın durumu, verilen cevap ve ayarlar kullanılarak hesaplanır. Aralığın her
+   başarılı cevapta büyümesi garanti edilmemektedir; unutulan bir kartın hemen yeniden gösterilip
+   gösterilmeyeceği de ayarlara bağlıdır.
 
 Tamamlanmayan vadeli tekrarlar sonraki günlerde beklemeye devam etmektedir. Yeni kart temposu
 kişinin ayırabildiği zamana göre ayarlanabilir; her gün çalışmak bir düzen önerisidir ve herkes
@@ -38,15 +39,15 @@ için en iyi program olduğu kanıtlanmamıştır.
 <a id="notes-and-cards"></a>
 ## Not, alan ve kart
 
-- **Not**, bir bilginin kendisidir ve **alanlara** bölünerek yazılır; örneğin **Ön** alanına soru,
-  **Arka** alanına cevap yazılır.
+- **Not**, bir bilginin kendisidir ve **alanlara** bölünerek yazılmaktadır; örneğin **Ön** alanına
+  soru, **Arka** alanına cevap yazılmaktadır.
 - **Kart**, nottan şablona göre üretilen sorudur. Bir notun kaç kart ürettiği alanlarına ve
   şablonuna bağlıdır; aşağıda dolu alanlarla tipik örnekler verilmiştir ve her notun kartı olması
   gerekmemektedir:
-  - Temel bir not tek kart üretir (ön → arka).
-  - "Ters kartlı" bir not iki kart üretir (ön → arka ve arka → ön).
-  - Boşluk doldurma (cloze) notu her farklı ve geçerli boşluk numarası için bir kart üretir;
-    aynı numaranın tekrarlanması ayrı kart oluşturmaz.
+  - Temel bir not tek kart üretmektedir (ön → arka).
+  - "Ters kartlı" bir not iki kart üretmektedir (ön → arka ve arka → ön).
+  - Boşluk doldurma (cloze) notu her farklı ve geçerli boşluk numarası için bir kart
+    üretmektedir; aynı numaranın tekrarlanması ayrı kart oluşturmamaktadır.
 - Aynı nottan üretilen kartlara **kardeş kart** denmektedir. Bir not düzenlendiğinde bütün kardeş
   kartlar birlikte güncellenmektedir; böylece bir bilgi bir kez yazılıp farklı kartlarla
   sorgulanabilmektedir.
@@ -105,7 +106,7 @@ ve tekrar kartlarını göstermektedir.
 
 > **Dikkat — "Tekrar" iki anlamda kullanılır:** Kart durumu olarak **Tekrar**, daha
 > önce öğrenilmiş kartın durumudur; vadesinin gelmiş olması şart değildir. Cevap düğmesi olarak
-> **Tekrar** ise "hatırlanamadı" anlamına gelir. Kılavuzda iki anlamın karışmaması için düğmeden
+> **Tekrar** ise "hatırlanamadı" anlamına gelmektedir. Kılavuzda iki anlamın karışmaması için düğmeden
 > "**Tekrar** düğmesi" diye söz edilmektedir.
 
 <a id="answer-buttons"></a>
@@ -133,7 +134,8 @@ Kartın yeniden geleceği zamanı **zamanlayıcı** hesaplamaktadır. Uygulamada
 bulunmaktadır:
 
 - **Klasik zamanlayıcı:** Aralık hesabında kolaylık çarpanı, cevap, geçen süre ve ayarlar yer
-  almaktadır; başarılı cevaptan sonraki aralık yalnızca kolaylık çarpanıyla çarpılarak bulunmaz.
+  almaktadır; başarılı cevaptan sonraki aralık yalnızca kolaylık çarpanıyla çarpılarak
+  bulunmamaktadır.
 - **FSRS-6:** Geçmiş cevaplardan kararlılık ve zorluk modelini güncellemekte ve aralığı hedef
   hatırlama oranına göre hesaplamaktadır. Modelin tahmini, gerçekleşecek hatırlama için bir garanti
   değildir.
@@ -149,6 +151,9 @@ Seçim deste ayarlarından yapılmaktadır. Bkz. [Deste seçenekleri](06-deck-op
 hatırlama için deste bazında istisnalar da bulunmaktadır; FSRS'nin açılıp kapatılması ise
 koleksiyonun tamamını etkilemektedir. Diğer seçenekleri ayırmak için desteye farklı bir ayar grubu
 verilebilmektedir. Bkz. [Deste seçenekleri](06-deck-options.md#presets).
+
+> **Anki'den farkı:** TusAnkim'de yeni kartlar için günlük sınır bulunmamaktadır; tekrar kartlarının
+> günlük sınırı ise uygulanmaktadır. Bkz. [Deste seçenekleri](06-deck-options.md#daily-limits).
 
 <a id="study-day"></a>
 ## Çalışma günü
@@ -178,10 +183,6 @@ destedir. Örneğin son 7 günde unutulan kartlar veya farmakoloji etiketli ve b
 şekilde toplanabilmektedir. Kartların asıl destesi değişmemekte, deste bitirildiğinde veya
 boşaltıldığında geçici üyelik sona ermektedir.
 Bkz. [Filtrelenmiş deste ve özel çalışma](11-filtered-decks.md).
-
-> **Anki'den farkı:** TusAnkim'de yeni kartlar için günlük sınır yoktur; istenen sayıda yeni kart
-> açılabilmektedir. Tekrar sınırları uygulanmaktadır; desteklenen kapsam ve farklar ayrıca
-> belgelenmiştir. Bkz. [Deste seçenekleri](06-deck-options.md#daily-limits).
 
 ## İlgili konular
 

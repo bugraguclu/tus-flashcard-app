@@ -45,7 +45,7 @@ dönmektedir.
 
 Üst çubukta destenin adına (▾ işaretli alan) dokunulduğunda **Deste seç** penceresi açılmaktadır.
 
-- Bir desteye dokunulduğunda çalışma o desteyle sürer; ekran kapanmaz, yalnızca kartlar
+- Bir desteye dokunulduğunda çalışma o desteyle sürmektedir; ekran kapanmamakta, yalnızca kartlar
   değişmektedir.
 - **Tüm desteler** bütün desteleri birlikte çalıştırmakta ve başlıkta **Bugünün kartları**
   yazmaktadır.
@@ -90,8 +90,9 @@ açılmaktadır. Bkz. [Ayarlar](16-settings.md).
 ## Soruyu görme ve cevabı açma
 
 1. Soru okunur ve cevap akılda hatırlanmaya çalışılır.
-2. **Cevabı göster** düğmesine dokunulur; karta dokunmak veya boşluk tuşuna basmak da cevabı açar.
-3. Kart ekrandan uzunsa ekran cevabın başladığı çizgiye kayar.
+2. **Cevabı göster** düğmesine dokunulur; karta dokunulması veya boşluk tuşuna
+   basılması da cevabı açmaktadır.
+3. Kart ekrana sığmayacak kadar uzunsa ekran cevabın başladığı çizgiye kaymaktadır.
 4. Hatırlama düzeyi bir cevap düğmesiyle bildirilir.
 
 - Cevap açıldıktan hemen sonraki kısa süre içinde (varsayılan 200 ms) gelen dokunmalar
@@ -154,7 +155,7 @@ Sayıların yanında şu göstergeler çıkabilmektedir:
 ## Geri alma ve yineleme
 
 Yanlış düğmeye basıldığında üst çubuktaki **↶** düğmesi kullanılmaktadır. Geri alınan kart
-sorusuyla yeniden gösterilir, cevap tekrar geçmişinden silinir ve sayılar eski hâline dönmektedir.
+sorusuyla yeniden gösterilmekte, cevap tekrar geçmişinden silinmekte ve sayılar eski hâline dönmektedir.
 
 - Geri alma, çalışma sırasında yapılan gömme, askıya alma, işaretleme, bayrak, etiket,
   **Son tarihi ayarla** ve **Kartı sıfırla** işlemlerini de sırayla geri almaktadır. ⋮ menüsünde
@@ -196,7 +197,7 @@ sorusuyla yeniden gösterilir, cevap tekrar geçmişinden silinir ve sayılar es
 
 - **Bayrak:** Üst çubuktaki **⚑** düğmesi **Bayrak rengi** menüsünü açmaktadır: **Kırmızı
   bayrak**, **Turuncu bayrak**, **Yeşil bayrak**, **Mavi bayrak**, **Pembe bayrak**, **Turkuaz
-  bayrak**, **Mor bayrak** veya **Bayrak yok**. Bayrak yalnızca bu karta konur; düğme ve kartın
+  bayrak**, **Mor bayrak** veya **Bayrak yok**. Bayrak yalnızca bu karta konmaktadır; düğme ve kartın
   üst köşesi bayrağın rengini almaktadır.
 - **İşaret:** ⋮ › **Notu işaretle** notu yıldızlar (`marked` etiketi) ve kartın köşesinde ★
   göstermektedir. İşaret **Not işaretini kaldır** ile kaldırılmaktadır.
@@ -250,9 +251,9 @@ Bu kartlar **Kartlarım**'da `tag:leech` ile bulunabilmektedir. **Kart bilgisi**
   Etiketler notun bütün kartlarına uygulanmakta, açık cevap kapanmamaktadır.
 - **Son tarihi ayarla…:** Kartın kaç gün sonra geleceği yazılır: `0` bugün, `1` yarın, `3-7` bu
   aralıkta rastgele bir gün anlamına gelmektedir. Sona `!` eklendiğinde (`3-7!`) kartın aralığı da
-  bu değere ayarlanmaktadır. Eksi sayı ve boşluk kabul edilmez; geçersiz değerde **Kaydet**
+  bu değere ayarlanmaktadır. Eksi sayı ve boşluk kabul edilmemektedir; geçersiz değerde **Kaydet**
   soluk kalmaktadır.
-- **Kartı sıfırla…:** Kartı yeniden **Yeni** yapar ve tekrar geçmişini korumaktadır. **Mümkünse
+- **Kartı sıfırla…:** Kartı yeniden **Yeni** yapmakta ve tekrar geçmişini korumaktadır. **Mümkünse
   ilk sırasına geri koy** (varsayılan açık) ve **Tekrar ve unutma sayılarını sıfırla** (varsayılan
   kapalı) seçenekleri belirlendikten sonra **Sıfırla** düğmesine dokunulur. Son seçim
   hatırlanmaktadır.
@@ -295,7 +296,7 @@ kutusu görünmektedir. Kutu ve **Cevabı göster** klavyenin hemen üstünde du
    - Tamamı yeşilse cevap doğru yazılmıştır.
    - Üstte yazılan satır, `↓` ve altta doğru cevap görünüyorsa yeşil harfler eşleşen, kırmızı
      harfler yanlış veya fazla, gri harfler eksik kalan harflerdir. Eksik yerler yazılan satırda
-     `-` ile gösterilir.
+     `-` ile gösterilmektedir.
    - Yalnızca doğru cevap görünüyorsa hiçbir şey yazılmamıştır.
 4. Puan kullanıcı tarafından verilir: karşılaştırmaya bakılarak uygun cevap düğmesine basılır.
 
@@ -313,10 +314,10 @@ aksanlar yok sayılmaktadır. Seçenekler **Ayarlar › Genel › Düzenleme** b
 **Yazı tahtasını etkinleştir** ile açılmaktadır. Kartın üstünde açılan araç çubuğunda şu araçlar
 bulunmaktadır:
 
-- ✎ **Kalem** ve ▱ **Silgi** (silgi dokunduğu çizgiyi bütünüyle siler).
+- ✎ **Kalem** ve ▱ **Silgi** (silgi, dokunduğu çizginin tamamını silmektedir).
 - **Renk paleti** (altı renk) ve **Çizgi kalınlığını değiştir** (ince, orta, kalın).
 - Çizimdeki son adım için **Geri al** ve **Yinele**.
-- × **Yazı tahtasını temizle** (onay sorar, **Geri al** ile dönülür) ve ✓ **Çizimi bitir**.
+- × **Yazı tahtasını temizle** (onay sorulmakta, **Geri al** ile geri dönülebilmektedir) ve ✓ **Çizimi bitir**.
 
 - ✓ çizim modunu kapatmaktadır; çizim kartın üstünde kalmakta ve kart yeniden dokunulabilir,
   kaydırılabilir hâle gelmektedir.
@@ -343,7 +344,7 @@ bulunmaktadır:
   işlem yapmamaktadır.
 - Bağlantılar, ses oynatıcıları, yazı kutuları ve seçili metin kendi dokunmalarını almaktadır.
 
-**Kaydırma hareketleri** varsayılan olarak kapalıdır. Açıldığında sola kaydırma ⋮ menüsünü açar ve sağa
+**Kaydırma hareketleri** varsayılan olarak kapalıdır. Açıldığında sola kaydırma ⋮ menüsünü açmakta, sağa
 kaydırma **Desteler**'e dönmektedir; yukarı ve aşağı kaydırmaya bir işlem atanmamıştır.
 Yatay kaydırma kartın her yerinde çalışmaktadır. Yukarı ve aşağı kaydırma ise uzun kartın
 kaydırılabilmesi için yalnızca ekranın sol veya sağ kenarından başladığında sayılmaktadır.
@@ -391,10 +392,10 @@ tutulan tuş yalnızca bir kez sayılmaktadır.
 Zamanlama › Zaman kutusu sınırı** ile verilmektedir (örneğin 20 dk; varsayılan 0, yani kapalı). Süre dolduktan sonra bir kart cevaplandığında **Zaman kutusu** penceresi
 o sürede çalışılan kart sayısını göstermektedir:
 
-- **Devam** yeni bir süre başlatır.
-- **Bitir** **Desteler** listesine döner.
+- **Devam** yeni bir süre başlatmaktadır.
+- **Bitir** **Desteler** listesine dönmektedir.
 
-Süre gerçek saatle ölçülür ve uygulama arka plandayken de işlemektedir. Başka desteye
+Süre gerçek saatle ölçülmekte ve uygulama arka plandayken de işlemektedir. Başka desteye
 geçildiğinde veya sınır değiştirildiğinde süre baştan başlamaktadır.
 
 <a id="auto-advance"></a>
@@ -410,7 +411,7 @@ işlemi uygulamaktadır. İki koşulun birlikte sağlanması gerekmektedir:
 
 Cevap süresi dolduğunda varsayılan işlem **Kartı göm**'dür; bunun yerine **Tekrar**, **Zor**,
 **İyi** olarak yanıtlamak veya yalnızca **Süre doldu** uyarısı göstermek seçilebilmektedir.
-Otomatik verilen cevaplar normal cevap sayılır ve geri alınabilmektedir. Bir menü veya pencere
+Otomatik verilen cevaplar normal cevap sayılmakta ve geri alınabilmektedir. Bir menü veya pencere
 açıkken, başka bir ekrana geçildiğinde, uygulama arka plandayken ve yazı tahtası açıkken süre
 duraklamaktadır. Bkz. [Deste seçenekleri](06-deck-options.md#auto-advance).
 

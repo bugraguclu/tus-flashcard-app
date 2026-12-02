@@ -66,15 +66,17 @@ Türkçe arayüzde alan adları çevrilmiş olarak görünmektedir (**Ön**, **A
 **ALANLAR** bölümünde her alanın adı, ↑ ↓ ile sırası ve ✕ ile silme düğmesi bulunmaktadır.
 
 - **Ad değiştirmek:** Ad yazıldıktan sonra kutudan çıkılır veya Return'e dokunulur. Şablonlardaki
-  bütün başvurular yeni ada çevrilir ve değişiklik **Kaydet** ile saklanır.
-- **Eklemek, taşımak, silmek:** **+ Alan ekle**, ↑ ↓ ve ✕ **hemen** uygulanır ve bu türdeki bütün
-  notlar o anda güncellenir. **Kapat** bu değişiklikleri geri almaz ve geri alma olanağı yoktur.
-  Silinen alanın her nottaki içeriği de silinir; silmeden önce onay istenir.
+  bütün başvurular yeni ada çevrilmekte ve değişiklik **Kaydet** ile saklanmaktadır.
+- **Eklemek, taşımak, silmek:** **+ Alan ekle**, ↑ ↓ ve ✕ **hemen** uygulanmakta ve bu türdeki
+  bütün notlar o anda güncellenmektedir. **Kapat** bu değişiklikleri geri almamaktadır ve geri alma
+  olanağı bulunmamaktadır. Silinen alanın her nottaki içeriği de silinmektedir; silmeden önce onay
+  istenmektedir.
 - **Kurallar:** Ad `#`, `^` veya `/` ile başlayamaz; `:`, `{`, `}` veya `"` içeremez. İki alan
-  (büyük/küçük harf farkı gözetilmeden) aynı adı taşıyamaz. Her türde en az bir alan bulunur.
-- **Boşluklu türler:** Alanlar Anki'deki gibi eklenir, taşınır ve silinir. Kartlar, şablonun
-  `cloze:` ile okuduğu alandaki boşluklardan oluşur; bu alan silinirken onay penceresi kartların
-  boş kalacağını belirtir.
+  (büyük/küçük harf farkı gözetilmeden) aynı adı taşıyamaz. Her türde en az bir alan
+  bulunmaktadır.
+- **Boşluklu türler:** Alanlar Anki'deki gibi eklenmekte, taşınmakta ve silinmektedir. Kartlar,
+  şablonun `cloze:` ile okuduğu alandaki boşluklardan oluşmaktadır; bu alan silinirken onay
+  penceresi kartların boş kalacağını belirtmektedir.
 - **Görüntü Örtme ve TUS Kartları paketinin türleri:** Alan eklenemez, taşınamaz ve silinemez.
 
 Bir alanın her yeni notta son değerini koruması için kart ekleme ekranındaki 📌 düğmesi
@@ -125,10 +127,11 @@ bulunmaktadır:
 
 Alanın önüne bir süzgeç yazılabilmektedir:
 
-- `{{text:Front}}` HTML biçimini atar ve düz metni gösterir.
-- `{{hint:Back}}` alanı bir bağlantının arkasına saklar; alan dokunulunca açılır.
-- `{{furigana:Front}}`, `{{kana:Front}}`, `{{kanji:Front}}` `kelime[okunuş]` yazımını işler.
-- `{{nc:Front}}` aksan işaretlerini kaldırır.
+- `{{text:Front}}` HTML biçimini atmakta ve düz metni göstermektedir.
+- `{{hint:Back}}` alanı bir bağlantının arkasına saklamaktadır; alan dokunulunca açılmaktadır.
+- `{{furigana:Front}}`, `{{kana:Front}}`, `{{kanji:Front}}` `kelime[okunuş]` yazımını
+  işlemektedir.
+- `{{nc:Front}}` aksan işaretlerini kaldırmaktadır.
 
 Tanınmayan bir süzgeç (örneğin bir Anki eklentisine ait olan) yok sayılmakta ve alan olduğu gibi
 gösterilmektedir.
@@ -136,8 +139,8 @@ gösterilmektedir.
 <a id="conditionals"></a>
 ## Koşullu bölümler
 
-- `{{#Alan}} … {{/Alan}}` arasındaki kısım yalnızca alan doluysa gösterilir.
-- `{{^Alan}} … {{/Alan}}` arasındaki kısım yalnızca alan boşsa gösterilir.
+- `{{#Alan}} … {{/Alan}}` arasındaki kısım yalnızca alan doluysa gösterilmektedir.
+- `{{^Alan}} … {{/Alan}}` arasındaki kısım yalnızca alan boşsa gösterilmektedir.
 
 Yalnızca boşluk ve satır sonu içeren alan boş sayılmaktadır. **Temel (seçimli ters kart)** türünün
 ikinci şablonu bu yolla çalışmaktadır: `{{#Add Reverse}}{{Back}}{{/Add Reverse}}`. **Tersini Ekle**
@@ -161,8 +164,8 @@ değiştirilmektedir.
 `{{type:Back}}` ise yazılan cevapla doğru cevabın karşılaştırmasını göstermektedir. **Temel (yanıtı
 yazarak)** türü buna örnektir. Diğer biçimler şunlardır:
 
-- `{{type:cloze:Text}}`: Boşluk doldurma kartında gizlenen kısmı yazdırır.
-- `{{type:nc:Back}}`: Karşılaştırmada aksan işaretlerini dikkate almaz.
+- `{{type:cloze:Text}}`: Boşluk doldurma kartında gizlenen kısmı yazdırmaktadır.
+- `{{type:nc:Back}}`: Karşılaştırmada aksan işaretlerini dikkate almamaktadır.
 
 Bir kartta tek yazı kutusu bulunabilmektedir. Kutunun çalışma sırasındaki görünümü ve ilgili ayarlar
 [Çalışma ekranı](05-studying.md#typed-answer) bölümünde anlatılmaktadır.
@@ -183,7 +186,7 @@ seslerle yapılmaktadır. Okumanın çalışma sırasındaki davranışı için 
 **STİL (CSS)** kutusu bu türün bütün kartlarına uygulanmaktadır. Kullanılabilecek sınıflar
 şunlardır:
 
-- `.card`: Kartın tamamı; yazı tipi, boyut, renk ve zemin buraya yazılır.
+- `.card`: Kartın tamamı; yazı tipi, boyut, renk ve zemin buraya yazılmaktadır.
 - `.card1`, `.card2`: Yalnızca o kart türü.
 - `.nightMode`: Uygulama karanlık temadayken. Örnek: `.nightMode .cloze { color: lightblue; }`
 - `.iphone`: Kart iPhone'da gösterilirken.
@@ -229,8 +232,10 @@ kez geri almaktadır. TUS Kartları paketindeki notların türü değiştirileme
 
 - Bir türe kart türü (şablon) eklemek, silmek veya adını değiştirmek.
 - Sıralama alanını ve alan seçeneklerini (yazı tipi, boyut, sağdan sola, açıklama) değiştirmek.
-  İçe aktarılan türlerin yazı tipi, boyut ve sağdan sola ayarı kart ekleme ekranında kullanılır.
-- Şablona tanımlanmış farklı deste (deste geçersiz kılma); yeni kartlar seçilen desteye gider.
+  İçe aktarılan türlerin yazı tipi, boyut ve sağdan sola ayarı kart ekleme ekranında
+  kullanılmaktadır.
+- Şablona tanımlanmış farklı deste (deste geçersiz kılma); yeni kartlar seçilen desteye
+  eklenmektedir.
 
 > **Anki'den farkı:** Şablonlardaki betikler (JavaScript) güvenlik nedeniyle çalıştırılmamaktadır;
 > bu nedenle bu tür kartlar sade görünebilmekte ve MathJax'i kart içi betikle özelleştirmek de

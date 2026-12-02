@@ -16,11 +16,12 @@ verified_against: local d6b3cf3 (2026-11-27; copy audit docs/claims/decks-help-c
 
 # Desteler
 
-Uygulamanın normal başlangıç ekranı **Desteler**'dir. Hesap sunucusu tanımlı bir derlemenin ilk
-açılışında önce isteğe bağlı giriş ekranı çıkabilmekte ve **Hesapsız devam et** ile
-geçilebilmektedir. Deste açan bir bağlantı veya kestirme ise uygulamayı farklı bir ekranla
-başlatabilmektedir. Desteler ekranı kart sayılarını gösterir; bir deste adına dokunulduğunda
-çalışma başlar. Desteler bu ekranda oluşturulur, yeniden adlandırılır, taşınır ve silinir.
+Uygulamanın normal başlangıç ekranı **Desteler**'dir. Hesap özelliği bulunan sürümlerde ilk
+açılışta isteğe bağlı giriş ekranı çıkabilmekte ve **Hesapsız devam et** ile geçilebilmektedir.
+Deste açan bir bağlantı veya kestirme ise uygulamayı farklı bir ekranla başlatabilmektedir.
+Desteler ekranı kart sayılarını göstermektedir; bir deste adına dokunulduğunda çalışma
+başlamaktadır. Desteler bu ekranda oluşturulmakta, yeniden adlandırılmakta, taşınmakta ve
+silinmektedir.
 
 <a id="deck-list"></a>
 ## Deste listesi
@@ -31,7 +32,7 @@ Ekran yukarıdan aşağıya şu öğelerden oluşmaktadır:
   **⋮** (Diğer seçenekler) düğmesi.
 - **Sütun başlıkları:** **DESTE**, **Yeni**, **Öğrenme**, **Tekrar**.
 - **Deste satırları.** Her satırda soldan sağa şunlar bulunmaktadır:
-  - alt destesi olan destelerde açma/kapama oku (alt destesi yoksa bu sütun boş kalır),
+  - alt destesi olan destelerde açma/kapama oku (alt destesi yoksa bu sütun boş kalmaktadır),
   - destenin adı,
   - üç sayı (bkz. [Sayılar ne anlama gelir?](#deck-counts)),
   - **⠿** taşıma tutamacı,
@@ -54,7 +55,7 @@ sürerken ilerleme metni gösterebilmektedir. Bkz. [TUS Kartları paketi](17-tus
 
 İlk koleksiyonda **Varsayılan** destesi bulunmaktadır. Kart eklenirken seçilen hedef düzenleyicide
 görünmekte; hedef olarak mevcut deste veya yeni kart hedefi ayarı kullanılabilmektedir. Boş
-Varsayılan'ın alt destesi yoksa ve başka bir üst düzey deste varsa liste onu gizlemektedir. Deste, içine kart geldiğinde yeniden görünür ve gizliyken de kart ekleme seçicisinde hedef olarak
+Varsayılan'ın alt destesi yoksa ve başka bir üst düzey deste varsa liste onu gizlemektedir. Deste, içine kart geldiğinde yeniden görünmekte ve gizliyken de kart ekleme seçicisinde hedef olarak
 sunulmaktadır.
 
 Koleksiyonda TUS paketi dışında hiç kart yokken **Varsayılan**'ın altındaki kısa not, deste
@@ -113,9 +114,9 @@ görülebilmektedir (bkz. [Genel bakış](#deck-overview)).
 - Adın içine `::` yazıldığında alt deste oluşmaktadır: `Farmakoloji::Antibiyotikler`,
   **Farmakoloji**'nin altında açılmaktadır. Henüz olmayan üst desteler de birlikte
   oluşturulmaktadır.
-- Aynı adda bir deste zaten varsa (büyük/küçük harf farkı gözetilmez) yeni deste açılmaz;
-  mevcut deste kullanılmaktadır.
-- Yeni deste kardeşlerinin en sonuna eklenir ve varsayılan ayar grubuyla başlamaktadır. Farklı
+- Aynı adda bir deste zaten varsa (büyük/küçük harf farkı gözetilmemektedir) yeni
+  deste açılmamakta, mevcut deste kullanılmaktadır.
+- Yeni deste kardeşlerinin en sonuna eklenmekte ve varsayılan ayar grubuyla başlamaktadır. Farklı
   limit ve adımlar için bkz. [Deste seçenekleri](06-deck-options.md#presets).
 
 Kart eklerken, içe aktarırken veya kart taşırken açılan deste seçicilerden de yeni deste
@@ -175,8 +176,8 @@ Sağ üstteki **⋮** düğmesi koleksiyonun tamamıyla ilgili işlemleri açmak
 <a id="deck-menu"></a>
 ## Deste menüsü (•••)
 
-Her satırın sağındaki **•••** o deste için bir menü açmaktadır. Menünün başlığında destenin tam yolu
-yazmaktadır (örneğin "Farmakoloji › Antibiyotikler"). Görünen maddeler deste türüne bağlıdır:
+Her satırın sağındaki **•••** o deste için bir menü açmaktadır. Menünün başlığında destenin tam
+yolu yer almaktadır (örneğin "Farmakoloji › Antibiyotikler"). Görünen maddeler deste türüne bağlıdır:
 
 | Madde | Ne yapar? | Nerede görünür? |
 | --- | --- | --- |
@@ -237,9 +238,10 @@ düzeltilmektedir.
 
 1. **••• › Desteyi sil** seçilir.
 2. Uyarı okunur ve **Tamam** düğmesine dokunulur.
-3. **Deste silindi** penceresi etkilenen kart sayısını gösterir. **Geri al** silmeyi geri getirmeyi
-   dener; araya giren değişiklikler nedeniyle reddedilebilir. **Bitti** seçildikten sonra bu tek
-   kullanımlık geri alma sunulmaz; eski bir yedekten geri yükleme olanağı ise devam eder.
+3. **Deste silindi** penceresi etkilenen kart sayısını göstermektedir. **Geri al** silmeyi geri
+   getirmeyi denemekte, araya giren değişiklikler varsa reddedilebilmektedir. **Bitti**
+   seçildikten sonra bu tek kullanımlık geri alma sunulmamakta, eski bir yedekten geri yükleme
+   olanağı ise devam etmektedir.
 
 Silme işlemi desteyi, bütün alt destelerini ve içlerindeki kartları kapsamakta; kartı kalmayan
 notlar da silinmektedir. Başka bir destede kardeş kartı olan notlar ve tekrar geçmişi
@@ -308,8 +310,8 @@ iPhone uygulamasında bir deste için Apple Kestirmeler kaydı şu adımlarla ol
 1. **••• › Kısayol oluştur** seçilir.
 2. Deste adıyla kestirme ekleme penceresi açılırsa onaylanır. Pencere açılamazsa bir uyarı
    görülebilir; işlem daha sonra yeniden denenebilir.
-3. Başarılı eklemeden sonra **Kestirme eklendi** mesajı çıkar ve kestirme **Kestirmeler**
-   uygulamasında yer alır.
+3. Başarılı eklemeden sonra **Kestirme eklendi** mesajı çıkmakta ve kestirme
+   **Kestirmeler** uygulamasında yer almaktadır.
 
 Kestirme çalıştırıldığında ilgili deste bağlantısı TusAnkim'e iletilmektedir. Ekleme penceresi iptal
 edildiğinde kestirme oluşturulmamaktadır. Siri ve ana ekran kullanımı için bkz.
@@ -329,10 +331,10 @@ işleme göre değişmektedir:
 - Çağıran ekranın aktif veya seçili deste dalı başa alınmakta ve açılmaktadır; hedef yoksa
   köklerin alt katmanı gösterilmektedir. Diğer destelerin göreli sırası deste listesindeki sıradır.
 - **Büyüteç** ile arama yapılmaktadır. Arama, destenin tam yolunda kelimelerin başına
-  bakmaktadır; büyük/küçük harf ve Türkçe karakter farkı önemsenmez. Örneğin `tus anatomi`
+  bakmaktadır; büyük/küçük harf ve Türkçe karakter farkı önemsenmemektedir. Örneğin `tus anatomi`
   yazıldığında "TUS Kartları › Anatomi" bulunmaktadır.
 - **＋**, geçerli bir adla oluşturma başarılıysa desteyi seçicinin içinde oluşturmakta ve mevcut
-  işlem için seçmektedir. Aynı ad varsa mevcut deste kullanılır; `::` ile alt deste
+  işlem için seçmektedir. Aynı ad varsa mevcut deste kullanılmakta, `::` ile alt deste
   oluşturulabilmektedir. Korumalı veya filtrelenmiş bir hedefin altına oluşturma gibi geçersiz
   işlemler hata göstermektedir.
 - Bazı yerlerde listenin başında **Tüm desteler** veya **Tüm koleksiyon** satırı bulunmaktadır.
@@ -354,7 +356,7 @@ işleme göre değişmektedir:
 
 > **Web sürümünde:** En az 768 CSS px genişlikte çalışma ekranının solunda kalıcı kenar çubuğu
 > bulunmaktadır. Üstteki **TusAnkim** Desteler'e dönmektedir. Ortada aktif deste ağacı (rozetler
-> toplam kart sayısını gösterir) veya deste seçili değilken **Tüm dersler** ve dersler
+> toplam kart sayısını göstermektedir) veya deste seçili değilken **Tüm dersler** ve dersler
 > görünmektedir. Alt bölümde **Kartlarım**, **İstatistik**, **Kronometre**, **Çalışma Takvimi**,
 > **Desteler** ve **Ayarlar** bağlantıları ile **Yardım Merkezi** düğmesi yer almaktadır. Dar ekranda kalıcı çubuk bulunmamakta,
 > ayara ve ekrana göre açılır bir gezinme çekmecesi bulunabilmektedir. iPhone portre yayın düzeni

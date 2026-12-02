@@ -17,13 +17,14 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 # Yedekler ve bakım
 
 TusAnkim koleksiyonun yedeğini bu cihazda kendiliğinden almaktadır. **Yedekler** ekranında
-yedekler listelenir, elle yedek alınır, yedek geri yüklenir veya dosya olarak dışa aktarılır.
+yedekler listelenmekte, elle yedek alınabilmekte, yedek geri yüklenebilmekte veya dosya olarak dışa
+aktarılabilmektedir.
 Bakım araçları ise koleksiyondaki tutarsızlıkları bulmakta ve onarmaktadır.
 
 **Yedekler** ekranı, **Desteler** ekranında sağ üstteki **•••** › **Yedekten geri yükle** ile veya
-**Ayarlar › Veri yönetimi › Yedekleri yönet** yoluyla açılır. Aynı menüdeki **Yedek oluştur** ekran
+**Ayarlar › Veri yönetimi › Yedekleri yönet** yoluyla açılmaktadır. Aynı menüdeki **Yedek oluştur** ekran
 açmadan hemen bir yedek almaktadır; çıkan mesajdaki **Yedeklerimi yönet** de **Yedekler** ekranını
-açar.
+açmaktadır.
 
 <a id="automatic-backups"></a>
 ## Otomatik yedekler
@@ -31,15 +32,15 @@ açar.
 
 - Koleksiyonda bir değişiklik olduysa uygulama **30 dakikada bir** yedek almaktadır. Uygulama
   açıldığında veya ona geri dönüldüğünde de, son yedeğin üzerinden bu süre geçtiyse bir yedek
-  alınır.
-- Kart çalışılırken yedek alınmaz; yedek, çalışma ekranından çıkıldığında veya uygulama arka plana
+  alınmaktadır.
+- Kart çalışılırken yedek alınmamaktadır; yedek, çalışma ekranından çıkıldığında veya uygulama arka plana
   alındığında alınmaktadır.
-- Bugün ve dün alınan yedeklerden en yeni 24'ü saklanır. Daha eski yedeklerden, yedek bulunan son
+- Bugün ve dün alınan yedeklerden en yeni 24'ü saklanmaktadır. Daha eski yedeklerden, yedek bulunan son
   12 günün, son 10 haftanın ve son 9 ayın her birinden birer yedek kalmakta, diğerleri
   kendiliğinden silinmektedir.
 - Otomatik yedek, **Ayarlar › Veri yönetimi › Otomatik yedekleme** anahtarı kapatılıp sağ üstteki
-  **Kaydet**'e dokunularak kapatılır. Elle alınan yedekler ve riskli işlemlerden önceki güvenlik
-  yedekleri bu durumda da alınmaya devam eder.
+  **Kaydet**'e dokunularak kapatılmaktadır. Elle alınan yedekler ve riskli işlemlerden önceki
+  güvenlik yedekleri bu durumda da alınmaya devam etmektedir.
 
 | Yedekte olanlar | Yedekte olmayanlar |
 | --- | --- |
@@ -49,15 +50,15 @@ açar.
 | TUS Kartları paketindeki kartlardaki ilerleme ve etiketler | |
 
 Yedekler uygulamanın içinde, yalnızca bu cihazda durmaktadır ve **Dosyalar** uygulamasında
-görünmez. Uygulama silindiğinde yedekler de silinir (bkz. [aşağıda](#delete-app-warning)).
+görünmemektedir. Uygulama silindiğinde yedekler de silinmektedir (bkz. [aşağıda](#delete-app-warning)).
 
-> **Anki'den farkı:** Yedekler medya dosyalarını içermez ve doğrudan dosya olarak alınamaz. Bir
-> yedeği cihaz dışına çıkarmak için **Paylaş** ile yedek bir pakete çevrilir
+> **Anki'den farkı:** Yedekler medya dosyalarını içermemekte ve doğrudan dosya olarak
+> alınamamaktadır. Bir yedeği cihaz dışına çıkarmak için **Paylaş** ile yedek bir pakete çevrilir
 > (bkz. [Yedeği paylaşma](#share-backup)).
 
-> **Web sürümünde:** Yedekler tarayıcının kendi deposunda tutulur. Uygulama birkaç sekmede açıksa
-> otomatik yedeği yalnızca değişiklikleri kaydeden sekme alır. Tarayıcının site verileri
-> silindiğinde yedekler de silinir.
+> **Web sürümünde:** Yedekler tarayıcının kendi deposunda tutulmaktadır. Uygulama birkaç sekmede
+> açıksa otomatik yedeği yalnızca değişiklikleri kaydeden sekme almaktadır. Tarayıcının site
+> verileri silindiğinde yedekler de silinmektedir.
 
 <a id="back-up-now"></a>
 ## Elle yedek alma
@@ -70,11 +71,11 @@ görünmez. Uygulama silindiğinde yedekler de silinir (bkz. [aşağıda](#delet
    çıkar.
 
 Önerilen adla alınan yedekler, otomatik yedekler gibi zamanla yenileriyle değiştirilmektedir.
-**Adı değiştirilen yedekler ise elle silinene kadar saklanır.** Büyük bir içe aktarmadan veya
+**Adı değiştirilen yedekler ise elle silinene kadar saklanmaktadır.** Büyük bir içe aktarmadan veya
 sıfırlamadan önce kalıcı bir yedek alınması için adın değiştirilmesi gerekmektedir.
 
 Listede her yedeğin türü (**Koleksiyon yedeği** veya **Geri yükleme öncesi kopya**), tarihi ve
-boyutu görünmektedir. Bir yedek **Sil** ile silinir; silinen yedek geri getirilemez.
+boyutu görünmektedir. Bir yedek **Sil** ile silinmektedir; silinen yedek geri getirilemez.
 
 <a id="restore"></a>
 ## Yedeği geri yükleme
@@ -85,15 +86,17 @@ boyutu görünmektedir. Bir yedek **Sil** ile silinir; silinen yedek geri getiri
 3. **Yedek geri yüklendi.** mesajı çıktığında koleksiyon yedekteki hâline dönmüştür.
 
 Geri yükleme bütün koleksiyonu değiştirmektedir: desteler, notlar, kartlar, tekrar geçmişi ve
-uygulama ayarları (dil ve tema dahil) yedekteki hâline döner. Medya dosyalarına dokunulmaz.
+uygulama ayarları (dil ve tema dahil) yedekteki hâline dönmektedir. Medya dosyaları
+değişmemektedir.
 
 Geri yüklemeden hemen önce o anki durumun bir kopyası listeye **Geri yükleme öncesi kopya** olarak
-eklenmektedir. Yanlış bir yedek seçildiyse bu kopya geri yüklenerek eski hâle dönülür. Bu
-kopyalardan en yeni üçü saklanır. Art arda birkaç yedek denendiğinde (aralarında bir günden az
+eklenmektedir. Yanlış bir yedek seçildiyse bu kopya geri yüklenerek eski hâle dönülebilmektedir.
+Bu kopyalardan en yeni üçü saklanmaktadır. Art arda birkaç yedek denendiğinde (aralarında bir günden az
 varken) serinin ilk kopyası da saklanmaktadır, çünkü denemelerden önceki çalışmayı yalnızca bu
-kopya içerir.
+kopya içermektedir.
 
-Bir yedek geri yüklenemiyorsa **Yedek geri yüklenemedi.** mesajı çıkar ve koleksiyon değişmez. Bu
+Bir yedek geri yüklenemiyorsa **Yedek geri yüklenemedi.** mesajı çıkmakta ve koleksiyon
+değişmemektedir. Bu
 durum, yedek uygulamanın daha yeni bir sürümüyle alındığında veya dosya bozulduğunda ortaya
 çıkabilmektedir.
 
@@ -102,18 +105,19 @@ durum, yedek uygulamanın daha yeni bir sürümüyle alındığında veya dosya 
 <!-- Uygulamada: Yedekler › Paylaş app/backups.tsx:200-204, 275-281 → Yedeği dışa aktar app/export.tsx:229, 235-248 -->
 
 **Paylaş**, seçilen yedekten bir dosya hazırlayan **Yedeği dışa aktar** ekranını açmaktadır. Ekran
-**Dışa aktar** ekranıyla aynı seçenekleri sunar (bkz. [Dışa aktarma](14-import-export.md#export));
-ancak dosya, yedeğin alındığı andaki koleksiyondan üretilir ve şu anki koleksiyon değişmez.
+**Dışa aktar** ekranıyla aynı seçenekleri sunmaktadır (bkz.
+[Dışa aktarma](14-import-export.md#export)); ancak dosya, yedeğin alındığı andaki koleksiyondan
+üretilmekte ve şu anki koleksiyon değişmemektedir.
 
 - Bütün koleksiyonun saklanması veya başka cihaza taşınması için **Anki Koleksiyon Paketi
   (.colpkg)** seçilmelidir. Bu biçimde **Çalışma programını dahil et** ve ilerleme her zaman
   dahildir.
 - Yedekler medya dosyası saklamadığı için **Medyayı dahil et** açıkken yalnızca bu cihazda hâlâ
   bulunan dosyalar eklenmektedir.
-- Oluşan dosya şifrelenmez; bu nedenle yalnızca güvenilen yerlere gönderilmelidir.
+- Oluşan dosya şifrelenmemektedir; bu nedenle yalnızca güvenilen yerlere gönderilmelidir.
 
 Yedek dosyasının kendisi uygulamaya geri aktarılamaz. Bir yedeğin başka bir cihazda kullanılması
-için yedek **.colpkg** olarak dışa aktarılır ve o cihazda içe aktarılır; bu işlem oradaki
+için yedek **.colpkg** olarak dışa aktarılıp o cihazda içe aktarılmaktadır; bu işlem oradaki
 koleksiyonun yerine geçmektedir (bkz.
 [Koleksiyonu yeni bir cihaza taşıma](14-import-export.md#move-to-new-device)).
 
@@ -134,13 +138,14 @@ Koleksiyonu değiştiren bazı işlemler başlamadan önce kendiliğinden bir ye
 | Kullanılmayan medyayı çöp kutusuna taşıma | Her zaman (koleksiyon yedeği) |
 | Boş kartları silme | Hayır |
 
-Bu yedekler listede **Koleksiyon yedeği** olarak, işlemin saatiyle görünür ve otomatik yedekler
-gibi zamanla yenileriyle değiştirilmektedir.
+Bu yedekler listede **Koleksiyon yedeği** olarak, işlemin saatiyle görünmekte ve otomatik
+yedekler gibi zamanla yenileriyle değiştirilmektedir.
 
-Koleksiyonda okunamayan satırlar varsa uygulama geri yüklenebilir bir yedek alamaz. Bu durumda
-koleksiyon paketi içe aktarma ve **Koleksiyonu sıfırla** başlamadan durur ve **Önce onarın**
-uyarısı çıkar; **Şimdi yedekle** ise yalnızca bir **kurtarma kopyası** kaydeder. Kurtarma kopyası
-**Paylaş** ile ham dosya olarak dışa aktarılabilir, ancak geri yüklenemez. Bu durumda önce
+Koleksiyonda okunamayan satırlar varsa uygulama geri yüklenebilir bir yedek alamamaktadır. Bu
+durumda koleksiyon paketi içe aktarma ve **Koleksiyonu sıfırla** başlamadan durmakta ve **Önce
+onar** uyarısı çıkmaktadır; **Şimdi yedekle** ise yalnızca bir **kurtarma kopyası**
+kaydetmektedir. Kurtarma kopyası
+**Paylaş** ile ham dosya olarak dışa aktarılabilmekte, ancak geri yüklenememektedir. Bu durumda önce
 [Onar ve optimize et](#repair) çalıştırılmalıdır.
 
 <a id="check-media"></a>
@@ -148,30 +153,30 @@ uyarısı çıkar; **Şimdi yedekle** ise yalnızca bir **kurtarma kopyası** ka
 <!-- Uygulamada: Yedekler › MEDYA › Medyayı denetle components/backups/MediaCheckSection.tsx:77-116 -->
 
 **Yedekler** ekranının altındaki **MEDYA** bölümünde **Medyayı denetle**'ye dokunulduğunda
-uygulama kayıtlı medya dosyalarını notlarla ve not türleriyle karşılaştırır:
+uygulama kayıtlı medya dosyalarını notlarla ve not türleriyle karşılaştırmaktadır:
 
 - **Kullanılmayan:** Hiçbir notun veya kart şablonunun kullanmadığı dosyalardır.
 - **Eksik (notlar başvuruyor, dosya yok):** Notlarda adı geçen ama bu cihazda bulunmayan
   dosyalardır.
 
 Listelerde ilk 20 dosya adı görünmektedir. Adı `_` ile başlayan dosyalar şablonlar tarafından
-kullanılabileceği için hiçbir zaman kullanılmayan sayılmaz. Adı `tusanki-source-` ile başlayan
+kullanılabileceği için hiçbir zaman kullanılmayan sayılmamaktadır. Adı `tusanki-source-` ile başlayan
 `.apkg` dosyaları, uygulamanın önceki sürümlerinin içe aktarılan paketlerden sakladığı
 kopyalardır ve artık kullanılmamaktadır.
 
-**Kullanılmayanları çöpe taşı (N)** önce bir koleksiyon yedeği alır, ardından dosyaları bir çöp
-kutusu klasörüne taşır. **Çöptekileri geri getir** çöp kutusundaki bütün dosyaları geri koyar; o
-sırada aynı adlı bir dosya varsa o dosyayı çöp kutusunda bırakır. Çöp kutusundaki dosyalar cihazda
+**Kullanılmayanları çöpe taşı (N)** önce bir koleksiyon yedeği almakta, ardından dosyaları bir
+çöp kutusu klasörüne taşımaktadır. **Çöptekileri geri getir** çöp kutusundaki bütün dosyaları geri
+koymakta; o sırada aynı adlı bir dosya varsa o dosyayı çöp kutusunda bırakmaktadır. Çöp kutusundaki dosyalar cihazda
 yer kaplamaya devam etmektedir.
 
-Eksik dosyalar, onları içeren paket yeniden içe aktarılarak geri getirilir; bu işlemde notlar
-kopyalanmaz, yalnızca eksik medya yerine konur. Resim, kart düzenleyicisinde yeniden de
+Eksik dosyalar, onları içeren paket yeniden içe aktarılarak geri getirilmektedir; bu işlemde
+notlar kopyalanmamakta, yalnızca eksik medya yerine konmaktadır. Resim, kart düzenleyicisinde yeniden de
 eklenebilmektedir.
 
 > **Anki'den farkı:** Kullanılmayan dosyaları kalıcı silme, çöp kutusunu boşaltma ve eksik dosyası
-> olan notları etiketleme seçenekleri yoktur.
+> olan notları etiketleme seçenekleri bulunmamaktadır.
 
-> **Web sürümünde:** Denetim yalnızca rapor verir; dosyalar çöp kutusuna taşınamaz.
+> **Web sürümünde:** Denetim yalnızca rapor vermektedir; dosyalar çöp kutusuna taşınamaz.
 
 <a id="check-database"></a>
 ## Veritabanını kontrol et
@@ -179,7 +184,7 @@ eklenebilmektedir.
 
 **Ayarlar › Veri yönetimi › Veritabanını kontrol et** yalnızca okuma yapmakta, hiçbir şeyi
 değiştirmemektedir. Açılan pencerede önce **Bütünlük** satırı, ardından her sorun türü için bir
-sayı görünür:
+sayı görünmektedir:
 
 | Satırlar | Anlamı |
 | --- | --- |
@@ -193,7 +198,8 @@ sorunu algılandı** yazıyorsa da önce onarım denenmeli, sorun sürerse yakı
 yüklenmelidir.
 
 > **Anki'den farkı:** Denetim ve onarım ayrı düğmelerdir. **Veritabanını kontrol et** yalnızca
-> rapor verir; onarım için **Onar ve optimize et** önce bulduklarını gösterip onay ister.
+> rapor vermektedir; onarım için **Onar ve optimize et** önce bulduklarını gösterip onay
+> istemektedir.
 
 <a id="repair"></a>
 ## Onar ve optimize et
@@ -207,16 +213,17 @@ yüklenmelidir.
 
 Onarım şu düzeltmeleri yapmaktadır:
 
-- Notu olmayan kartları siler ve kartı kalmamış notlara ilk kartlarını geri verir.
-- Destesi silinmiş kartları kendi destelerine (bulunamazsa **Kurtarılan Kartlar** adlı bir
-  desteye) taşır.
-- Geçersiz tarih, aralık ve sıra değerlerini düzeltir. Not metni silinmemektedir. Ardından
-koleksiyon dosyası sıkıştırılır ve arama dizini yenilenir.
+- Notu olmayan kartlar silinmekte, kartı kalmamış notlara ilk kartları geri verilmektedir.
+- Destesi silinmiş kartlar kendi destelerine (bulunamazsa **Kurtarılan Kartlar** adlı bir
+  desteye) taşınmaktadır.
+- Geçersiz tarih, aralık ve sıra değerleri düzeltilmektedir; not metni silinmemektedir.
+
+Ardından koleksiyon dosyası sıkıştırılmakta ve arama dizini yenilenmektedir.
 
 Onarımdan sonra **Kurtarılan Kartlar** destesi oluştuysa içindeki kartlar **Kartlarım** ekranından
-doğru destelere taşınabilir. TUS Kartları paketinin kartları silinmez veya taşınmaz. Sonuç
-**Kısmen tamamlandı** bildiriyorsa tamamlanamayan adımlar listelenir ve işlem daha sonra yeniden
-çalıştırılabilir.
+doğru destelere taşınabilmektedir. TUS Kartları paketinin kartları silinmemekte veya
+taşınmamaktadır. Sonuç **Kısmen tamamlandı** bildiriyorsa tamamlanamayan adımlar listelenmekte ve
+işlem daha sonra yeniden çalıştırılabilmektedir.
 
 <a id="empty-cards"></a>
 ## Boş kartlar
@@ -227,22 +234,23 @@ boşaltılması, kartın şablonunun not türünden kaldırılması veya boşluk
 boşluğun metinden silinmesidir. **Desteler › ••• › Boş kartlar** ekranı bu kartları nedenleriyle
 listelemektedir.
 
-- Tek bir kart satırdaki **✕** ile, kartların tamamı **Tümünü sil (N)** ile silinir.
+- Tek bir kart satırdaki **✕** ile, kartların tamamı **Tümünü sil (N)** ile silinmektedir.
 - **Geçerli kartı olmayan notları koru** (açık): Bir notun bütün kartları boşsa ilk kartı
-  silinmez ve not kartsız kalmaz. Seçenek kapalıyken, Anki'de olduğu gibi, bütün kartları boş olan
+  silinmemekte ve not kartsız kalmamaktadır. Seçenek kapalıyken, Anki'de olduğu gibi, bütün kartları boş olan
   not da kartlarıyla birlikte silinmektedir; onay penceresi ve sonuç mesajı kaç notun silineceğini
-  bildirir. TUS Kartları paketinin notları hiçbir durumda silinmez, ilk kartları kalır.
-- Tekrar geçmişi korunmaktadır. Silmeden önce uygulama geri yüklenebilir bir güvenlik yedeği alır;
-  yedek alınamazsa hiçbir şey silinmez. Silme işlemi, sonuç mesajında adı geçen yedek **Yedekler**
-  ekranından geri yüklenerek geri alınır.
+  bildirmektedir. TUS Kartları paketinin notları hiçbir durumda silinmemekte, ilk kartları
+  kalmaktadır.
+- Tekrar geçmişi korunmaktadır. Silmeden önce uygulama geri yüklenebilir bir güvenlik yedeği
+  almakta, yedek alınamazsa hiçbir şey silinmemektedir. Silme işlemi, sonuç mesajında adı geçen
+  yedek **Yedekler** ekranından geri yüklenerek geri alınabilmektedir.
 
 <a id="reset-progress"></a>
 ## Koleksiyonu sıfırla: baştan başlama
 <!-- Uygulamada: Ayarlar › Veri yönetimi › Bakım › Koleksiyonu sıfırla (`handleResetProgress`, app/settings.tsx) -->
 
-**Koleksiyonu sıfırla yalnızca çalışma ilerlemesini değil, bütün koleksiyonu siler.** Onay sorusu
-neyin silinip neyin kaldığını sayar ve önce koleksiyonun **.colpkg** olarak dışa aktarılmasını
-önerir.
+**Koleksiyonu sıfırla yalnızca çalışma ilerlemesini değil, bütün koleksiyonu silmektedir.** Onay
+sorusu neyin silinip neyin kaldığını saymakta ve önce koleksiyonun **.colpkg** olarak dışa
+aktarılmasını önermektedir.
 
 | Silinir | Kalır |
 | --- | --- |
@@ -251,8 +259,8 @@ neyin silinip neyin kaldığını sayar ve önce koleksiyonun **.colpkg** olarak
 | Kronometre kayıtları | |
 | Uygulama ayarları (dil Türkçeye, tema açığa döner) | |
 
-Sıfırlamadan sonra uygulama tek bir boş **Varsayılan** destesiyle, ilk kurulduğu gibi açılır. Dil
-**Ayarlar › Genel › Dil** bölümünden yeniden değiştirilir.
+Sıfırlamadan sonra uygulama tek bir boş **Varsayılan** destesiyle, ilk kurulduğu gibi
+açılmaktadır. Dil **Ayarlar › Genel › Dil** bölümünden yeniden değiştirilebilmektedir.
 
 Komut kullanılmadan önce şu adımlar izlenmelidir:
 
@@ -261,26 +269,29 @@ Komut kullanılmadan önce şu adımlar izlenmelidir:
    (bkz. [Koleksiyonu yeni bir cihaza taşıma](14-import-export.md#move-to-new-device)).
 
 Ardından **Ayarlar › Veri yönetimi › Koleksiyonu sıfırla**'ya dokunulur ve soru **Tamam** ile
-onaylanır. Uygulama önce geri yüklenebilir bir güvenlik yedeği alır ve **Koleksiyon sıfırlandı**
-mesajı bu yedeğin adını bildirir. Sıfırlama, bu yedek **Yedekler** ekranından geri yüklenerek geri
+onaylanır. Uygulama önce geri yüklenebilir bir güvenlik yedeği almakta ve **Koleksiyon sıfırlandı**
+mesajı bu yedeğin adını bildirmektedir. Sıfırlama, bu yedek **Yedekler** ekranından geri yüklenerek geri
 alınabilmektedir.
 
 Yalnızca bazı kartları yeni kart hâline döndürmek için bu komut değil, **Kartlarım** ekranında
 kartlar seçildikten sonra **Diğer** › **Kartları sıfırla…** komutu kullanılmalıdır (bkz.
 [Kartlarım ve arama](10-browser-and-search.md)).
 
-> **Anki'den farkı:** Anki'deki kart sıfırlama yalnızca seçilen kartları yeni kart yapar.
-> **Koleksiyonu sıfırla** ise bütün koleksiyonu siler.
+> **Anki'den farkı:** Anki'deki kart sıfırlama yalnızca seçilen kartları yeni kart yapmaktadır.
+> **Koleksiyonu sıfırla** ise bütün koleksiyonu silmektedir.
 
 <a id="delete-app-warning"></a>
 ## Uygulamayı silmeden önce
 
 Yedekler uygulamanın içinde saklandığı için **uygulama silindiğinde koleksiyon ve bütün yedekler
-birlikte silinir.** Uygulama silinmeden veya telefon değiştirilmeden önce koleksiyon **.colpkg**
+birlikte silinmektedir.** Hesap eşitlemesi açıksa kartlar ve çalışma geçmişi, uygulama yeniden
+kurulup aynı hesapla giriş yapıldığında ve eşitleme açıldığında geri gelmektedir; medya dosyaları ve yedekler bu yolla
+geri gelmemektedir. Uygulama silinmeden veya telefon değiştirilmeden önce koleksiyon **.colpkg**
 olarak dışa aktarılmalı ve dosya iCloud Drive'a, bir bilgisayara veya başka güvenli bir yere
-kaydedilmelidir. Dosya daha sonra **İçe aktar** ile geri yüklenir.
+kaydedilmelidir. Dosya daha sonra **İçe aktar** ile geri yüklenebilmektedir.
 
-> **Web sürümünde:** Tarayıcının site verilerinin silinmesi koleksiyonu ve yedekleri de siler.
+> **Web sürümünde:** Tarayıcının site verilerinin silinmesi koleksiyonu ve yedekleri de
+> silmektedir.
 > Önemli bir değişiklikten önce koleksiyon dışa aktarılıp indirilmelidir.
 
 ## İlgili konular
