@@ -3,8 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import exams from '../data/exams.json';
 import { breadcrumbList } from '../lib/schema';
 import { effectiveDate, pageSources, publicationDates } from '../lib/lastmod';
+import { daysUntil, examYearsLabel } from '../lib/examCountdown';
 
 const origin = new URL(Astro.site!).origin;
+// The calendar lists the exams still ahead when the site is built (all of them if none is), and
+// its heading names their years, so a new year from the ÖSYM watcher needs no copy edit here.
+const aheadExams = exams.exams.filter((exam) => daysUntil(exam.examDate) >= 0);
+const calendarExams = aheadExams.length > 0 ? aheadExams : exams.exams;
+const calendarYears = examYearsLabel(calendarExams.map((exam) => exam.examDate));
 const modDate = effectiveDate(pageSources('puan'));
 
 const crumbs = breadcrumbList(origin, [
@@ -582,11 +588,11 @@ const OSYM_2026_2_BRANCH_ROWS = [
       </div>
     </div>
 
-    <!-- Static 2027 Exam Dates (replaces live CountdownBand JS timer) -->
+    <!-- Exam dates from exams.json, chosen at build time (replaces live CountdownBand JS timer) -->
     <div class="mt-12 pt-8 border-t border-line">
-      <h2 class="display text-lg text-ink">2027 TUS sınav takvimi</h2>
+      <h2 class="display text-lg text-ink">{calendarYears} TUS sınav takvimi</h2>
       <div class="mt-4 grid sm:grid-cols-2 gap-x-10 gap-y-8">
-        {exams.exams.map((ex) => (
+        {calendarExams.map((ex) => (
           <div class="border-t border-line pt-5">
             <h3 class="display text-base text-ink">{ex.name}</h3>
             <dl class="mt-2 space-y-1 text-xs text-inkMuted tabular-nums">

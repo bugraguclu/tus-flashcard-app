@@ -62,3 +62,9 @@ export function followingTusPeriods(name: string, count: number): string[] {
   }
   return names;
 }
+
+/** "2027" or "2027–2028": the years of these exams, for a heading such as "2027 TUS sınav takvimi". */
+export function examYearsLabel(dates: readonly string[]): string {
+  const years = [...new Set(dates.map((date) => date.slice(0, 4)))].sort();
+  return years.length > 1 ? `${years[0]}–${years.at(-1)}` : (years[0] ?? '');
+}
