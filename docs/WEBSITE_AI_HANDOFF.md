@@ -4,6 +4,21 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **İçerik & kanıt sözleşmesi:** `docs/WEBSITE_CONTENT_RULES.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 2 Aralık 2026 — Görsel cilası ve yumuşak geçişler
+
+- 1. slayt: dizüstündeki Desteler ekranı neredeyse boştu. Turuncu vurgulu canlı uygulamadan
+  Temel ve Klinik Bilimler açık yeni bir masaüstü yakalaması ve aynı sayılarla telefon kartı
+  (`Deneme ve Soru` 771 · 2 · 10) aynı sahneye yerleştirildi.
+- 6. slayt: defterdeki yapay zekâ üretimi anlamsız İngilizce el yazısı silindi; sayfa boş, çizgili
+  defter olarak yeniden kuruldu (OpenCV onarımı + ölçülen açı ve aralıkla çizilen satırlar).
+- Slaytlar uçtan uca döngüyle akar: 6 → 1 artık bütün slaytları geri sarmaz, kopya slayt
+  üzerinden ileri geçer (yerel `252138cf` commit'indeki döngü mantığı; o commit'in mobil ok
+  tasarımı alınmadı). `verify-hero-browser.mjs` gizli telefon oklarını atlar.
+- Fotoğrafın üstündeki ince şerit, gösterilen slaytın rengini alır (`--hero-strip`, 500 ms
+  geçiş); turuncu/mor fotoğrafın üstünde turkuaz bant kalmaz. Sayfa kayınca şerit turkuaza döner.
+- Kaynaklar ve araçlar: `dopinghafiza-fullscreen-design` çalışma ağacındaki
+  `website/design-sources/` (sahne: `50/01-hero-turkuaz.jpg`, `tur2/tk08.jpg`).
+
 ## 2 Aralık 2026 — Açılış slaytı ekranın %85'i
 
 - Sahibin isteği: hero tam ekran değil, ekranın yaklaşık %85'i; alttaki bölümün kenarı

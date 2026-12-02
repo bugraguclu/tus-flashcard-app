@@ -146,7 +146,12 @@ const nextExam = exams.find((exam) => exam.days >= 0);
     /* border-box: the shade must not repeat into the bottom border row, or its darkest line shows there. */
     background: linear-gradient(to bottom, #080c1066, #080c1000) border-box; border-bottom-color: transparent;
   }
-  :global(html[data-hero-header]) .site-header:not([data-solid]) .top-bar { background: #0b5e55; }
+  /* Over the photo the strip takes the shown slide's colour (heroCarousel sets --hero-strip), so a
+     teal band does not sit on an orange or purple photo; it eases between colours with the slides. */
+  :global(html[data-hero-header]) .site-header:not([data-solid]) .top-bar { background: var(--hero-strip, #0b5e55); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-hero-header]) .top-bar { transition: background-color 500ms ease-in-out; }
+  }
   :global(html[data-hero-header]) .site-header:not([data-solid]) .brand img { filter: brightness(0) invert(1); }
   :global(html[data-hero-header]) .site-header:not([data-solid]) :is(.nav-trigger, #site-search-open, #mobile-nav-open) { color: #fff; }
   :global(html[data-hero-header]) .site-header:not([data-solid]) .header-actions .button-primary { background: #fff; color: #24292c; }
