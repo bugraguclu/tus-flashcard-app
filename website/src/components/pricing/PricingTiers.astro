@@ -298,8 +298,13 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
     const show = (now: number) => {
       current = now;
       bars.forEach((bar, i) => bar.toggleAttribute('data-on', i === now));
+      // An arrow that reaches its end hides; if it had the focus, the other arrow takes it, so the
+      // keyboard does not fall back to the top of the page.
+      const hadFocus = document.activeElement;
       if (prev) prev.disabled = now === 0;
       if (next) next.disabled = now === tiers.length - 1;
+      if (hadFocus === next && next?.disabled) prev?.focus();
+      else if (hadFocus === prev && prev?.disabled) next?.focus();
       select(tiers[now]);
     };
     // While an arrow's scroll is under way its card stays chosen, even when the row is only a

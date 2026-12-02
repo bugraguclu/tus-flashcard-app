@@ -61,9 +61,11 @@ try {
     ].join('\n'));
   }
   if (write) {
-    await writeFile(examsPath, proposed);
+    // Both texts first: if the app file cannot be updated, neither file changes.
     const appDates = join(here, '../../lib/tusExamDates.ts');
-    await writeFile(appDates, withKnownExams(await readFile(appDates, 'utf8'), exams));
+    const appText = withKnownExams(await readFile(appDates, 'utf8'), exams);
+    await writeFile(examsPath, proposed);
+    await writeFile(appDates, appText);
     console.log('exams.json ve lib/tusExamDates.ts güncellendi.');
   }
   await note({ result: 'degisiklik-var', changes, seen });

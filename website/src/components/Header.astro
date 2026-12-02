@@ -347,6 +347,15 @@ const nextExam = exams.find((exam) => exam.days >= 0);
   document.addEventListener('click', (event) => {
     if (!(event.target as Element).closest('[data-nav-group]')) closeAll();
   });
+  // A panel opened with the mouse in Safari or Firefox on a Mac leaves the focus on the page, not
+  // on its button, so Escape reaches the document rather than the group.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    const open = parts.find((part) => !part.panel.hidden);
+    if (!open || open.group.contains(document.activeElement)) return;
+    setOpen(open, false);
+    open.trigger.focus();
+  });
 
   // Once the page has moved, the header lifts off the text (data-scrolled); over a photo hero
   // it also turns from see-through to solid (data-solid).

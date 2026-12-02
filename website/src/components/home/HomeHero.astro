@@ -74,7 +74,7 @@ const slides: Slide[] = [
         style={`--tone:${slide.tone};--focus:${slide.focus}%${slide.ratio === '4 / 3' ? '' : `;--ratio:${slide.ratio}`}${slide.copy === '38vw' ? '' : `;--copy:${slide.copy}`}${slide.focusY === undefined ? '' : `;--focus-y:${slide.focusY}%`}`}
         data-align={slide.align === 'end' ? 'end' : undefined}
         role="group"
-        aria-roledescription="slide"
+        aria-roledescription="slayt"
         aria-label={`${i + 1} / ${slides.length}`}
         data-slide
       >
