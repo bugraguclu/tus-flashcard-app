@@ -530,7 +530,7 @@ export default function StopwatchScreen() {
                         accessibilityRole="button"
                         accessibilityLabel={l('Geçmiş çalışma ekle', 'Add a past session')}
                     >
-                        <PlusIcon color={colors.info} size={18} />
+                        <PlusIcon color={colors.accent} size={18} />
                         <Text style={styles.addText}>{l('Çalışma ekle', 'Add session')}</Text>
                     </TouchableOpacity>
                 </View>
@@ -660,6 +660,6 @@ function createStyles(colors: ColorScheme, inset: number) {
         sectionTitle: { fontSize: FontSize.lg, fontWeight: '600', color: colors.textPrimary },
         signal: { paddingHorizontal: Spacing.lg + inset, paddingTop: Spacing.md },
         addButton: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs },
-        addText: { fontSize: FontSize.md, fontWeight: '600', color: colors.info },
+        addText: { fontSize: FontSize.md, fontWeight: '600', color: colors.accent },
     });
 }

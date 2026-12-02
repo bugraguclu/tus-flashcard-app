@@ -6,8 +6,9 @@ sheet, a dialog, a close button) has exactly one look and one behaviour, and it 
 Do not style a new button, row, card, sheet or dialog in a screen: use the part, or extend the part
 for everyone.
 
-The look is calm and neutral: white cards with hairlines on a light grey page, the app icon's teal
-for actions, orange for streaks and the Kronometre tools, and the grade colours as pale tints. The
+The look is calm and neutral: white cards with hairlines on a light grey page, the accent (the
+app icon's teal unless the learner picks another) for actions, the Kronometre and its tools
+included, orange for streaks and breaks, and the grade colours as pale tints. The
 owner chose it change by change on 13 November 2026 (TUSBuddy was the reference). The parts take
 their measurements from the variant the app already used most for each job, recorded in the
 design-language audit of 5 November 2026. On 16 November 2026 the owner went through the audit of
@@ -82,7 +83,7 @@ the photo editor's crop frame, which is drawn over the photo itself.
 | Centred form, picker or explanation | `AppDialog` | `components/ui/Dialog.tsx` |
 | ••• menu | `PopoverMenu` + `MenuItem` (`chevron` for a row that opens a submenu) | `components/ui/Menu.tsx` |
 | A long action menu centred over the screen (the deck row's •••) | `MenuDialog` + `MenuItem` | `components/ui/Menu.tsx` |
-| Floating button | `Fab` (`rounded`: the ＋ shape; `round` with `colors.studyTool`: the Kronometre's tools and the calendar's stopwatch); `FabFace` is its face alone, for a button that also holds a caption (the dock's raised ＋) | `components/ui/Fab.tsx` |
+| Floating button | `Fab` (`rounded`: the ＋ shape; `round`: the Kronometre's tools and the calendar's stopwatch, in the accent); `FabFace` is its face alone, for a button that also holds a caption (the dock's raised ＋) | `components/ui/Fab.tsx` |
 | Floating button that opens actions above itself | `SpeedDial` + `SpeedDialAction` (a label and a small button) or `SpeedDialCard` (a filled card with a title and what it does); `placement="center"` + `withButton={false}` turns the dock's raised ＋ into × and slides the actions up side by side over it, together like a drawer (names under their buttons) | `components/ui/Fab.tsx` |
 | A screen's shortcuts floating over its bottom edge, with its main action raised in the middle | `Dock` + `DockItem` (24 pt icon over a caption) and its `action` (the deck list's ＋); `useDockClearance` for the list under it, `useDockScroll` for when it gets out of the way | `components/ui/Dock.tsx` |
 | Bar of bulk actions along the bottom edge | `BottomBar` + `BottomBarItem` (icon over a caption) | `components/ui/Bars.tsx` |

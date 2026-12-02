@@ -656,7 +656,7 @@ export default function StudyCalendarScreen() {
             {/* The same floating button as the study tools above it. */}
             <Fab
                 shape="round"
-                color={colors.studyTool}
+                color={colors.accent}
                 style={[styles.stopwatchButton, { bottom: insets.bottom + Spacing.lg }]}
                 onPress={() => openOrReturnTo(router, navigation, 'stopwatch', '/stopwatch')}
                 accessibilityLabel={l('Kronometre', 'Stopwatch')}
@@ -741,7 +741,7 @@ function createStyles(colors: ColorScheme, stackedToolbar: boolean, inset: numbe
             fontWeight: '500',
             color: colors.textMuted,
         },
-        weekdayLabelToday: { color: colors.streak, fontWeight: '600' },
+        weekdayLabelToday: { color: colors.accent, fontWeight: '600' },
 
         grid: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: Spacing.sm + inset },
         weekChart: { paddingHorizontal: Spacing.sm + inset },

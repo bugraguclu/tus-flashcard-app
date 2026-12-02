@@ -1,4 +1,4 @@
-import { Circle, Path, Rect } from 'react-native-svg';
+import { Path, Rect } from 'react-native-svg';
 import BellGlyph from '../BellGlyph';
 import { IconFrame } from '../icons/IconFrame';
 import GearGlyph from '../GearGlyph';
@@ -120,29 +120,14 @@ export function BookIcon({ color, size = SIZE }: IconProps) {
     return <BookGlyph color={color} size={size} />;
 }
 
-/** Three bars, the middle one tallest: the study tools button's glyph. */
+/** Three rounded bars rising left to right on a baseline: the study tools button's glyph. */
 export function AnalyticsIcon({ color, size = SIZE }: IconProps) {
     return (
         <IconFrame size={size}>
-            <Rect x={4} y={12} width={4.4} height={9} rx={1.4} fill={color} />
-            <Rect x={9.8} y={4} width={4.4} height={17} rx={1.4} fill={color} />
-            <Rect x={15.6} y={9} width={4.4} height={12} rx={1.4} fill={color} />
-        </IconFrame>
-    );
-}
-
-/** A line with three rows beside it: the Study Calendar's timeline, in its menu card and its link. */
-export function TimelineListIcon({ color, size = SIZE }: IconProps) {
-    return (
-        <IconFrame size={size}>
-            <Path d="M4.6 4v16" fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" />
-            <Circle cx={4.6} cy={6.2} r={1.9} fill={color} />
-            <Circle cx={4.6} cy={12} r={1.9} fill={color} />
-            <Circle cx={4.6} cy={17.8} r={1.9} fill={color} />
-            <Rect x={8.6} y={3.8} width={12} height={4.8} rx={1.3} fill="none" stroke={color} strokeWidth={1.7} />
-            <Rect x={8.6} y={9.6} width={12} height={4.8} rx={1.3} fill="none" stroke={color} strokeWidth={1.7} />
-            <Rect x={8.6} y={15.4} width={12} height={4.8} rx={1.3} fill="none" stroke={color} strokeWidth={1.7} />
-            <Path d="M11.4 6.2h3.8M11.4 12h3.8M11.4 17.8h3.8" fill="none" stroke={color} strokeWidth={1.5} strokeLinecap="round" />
+            <Rect x={4} y={12.4} width={4.4} height={5.8} rx={2.2} fill={color} />
+            <Rect x={9.8} y={8.2} width={4.4} height={10} rx={2.2} fill={color} />
+            <Rect x={15.6} y={3.6} width={4.4} height={14.6} rx={2.2} fill={color} />
+            <Path d="M3.4 20.9h17.2" fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" />
         </IconFrame>
     );
 }

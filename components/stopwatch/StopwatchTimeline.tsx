@@ -14,7 +14,7 @@ import PlannedStudyCard from './PlannedStudyCard';
 import SleepingPanda from './SleepingPanda';
 import EmptyDayCard from './EmptyDayCard';
 import StudySessionCard from './StudySessionCard';
-import { HourglassIcon, TimelineListIcon } from './StopwatchIcons';
+import { CalendarIcon, HourglassIcon } from './StopwatchIcons';
 import { TIMELINE_LINE_X, timelineStyles } from './timelineStyles';
 import { Card } from '../ui/Card';
 import { ListRow } from '../ui/Rows';
@@ -113,7 +113,7 @@ export default function StopwatchTimeline({
                     ? l(`Sınava ${examLabel}. Hedeflediğin TUS'u değiştir.`, `${examLabel} until the exam. Change your target TUS.`)
                     : examLabel}
         >
-            <HourglassIcon color={colors.streak} sandColor={colors.streakBg} size={examHidden ? 18 : 16} />
+            <HourglassIcon color={colors.accent} sandColor={colors.accentLight} size={examHidden ? 18 : 16} />
             {examHidden ? null : <Text style={styles.examText}>{examLabel}</Text>}
         </TouchableOpacity>
     );
@@ -136,7 +136,7 @@ export default function StopwatchTimeline({
                         <View style={shared.row}>
                             <View style={shared.gutter}><View style={shared.line} /></View>
                             <View style={[shared.column, styles.todayEmpty]}>
-                                <SleepingPanda width={84} snoreColor={colors.info} />
+                                <SleepingPanda width={84} snoreColor={colors.accent} />
                                 <Text style={styles.todayEmptyText}>{l('Henüz çalışman yok', 'No study yet today')}</Text>
                             </View>
                         </View>
@@ -175,7 +175,7 @@ export default function StopwatchTimeline({
 
             <Card style={styles.calendarCard}>
                 <ListRow
-                    icon={<TimelineListIcon color={colors.streak} size={24} />}
+                    icon={<CalendarIcon color={colors.accent} size={24} />}
                     title={l('Çalışma takvimin', 'Your study calendar')}
                     summary={l('Tüm çalışmalarını takvimde gör', 'See all your sessions on the calendar')}
                     onPress={onOpenCalendar}

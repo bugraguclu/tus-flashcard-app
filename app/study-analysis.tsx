@@ -330,7 +330,7 @@ function createStyles(colors: ColorScheme) {
         barSlot: { flex: 1, height: '100%', alignItems: 'center' },
         barArea: { flex: 1, width: '100%', justifyContent: 'flex-end', alignItems: 'center' },
         bar: { width: '70%', maxWidth: 22, borderTopLeftRadius: 4, borderTopRightRadius: 4, backgroundColor: colors.accent },
-        barToday: { backgroundColor: colors.studyTool },
+        barToday: { backgroundColor: colors.accentHover },
         barLabel: { fontSize: FontSize.xs, color: colors.textMuted, marginTop: 4, height: 14 },
         chartEmpty: { fontSize: FontSize.sm, color: colors.textMuted },
         shareRow: { gap: 5 },

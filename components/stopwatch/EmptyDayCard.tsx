@@ -34,7 +34,7 @@ export default function EmptyDayCard({ kind }: EmptyDayCardProps) {
             </View>
             <View style={shared.column}>
                 <View style={[shared.card, styles.card]}>
-                    {noStudy ? <StethoscopeBear width={46} /> : <SleepingPanda width={50} snoreColor={colors.info} />}
+                    {noStudy ? <StethoscopeBear width={46} /> : <SleepingPanda width={50} snoreColor={colors.accent} />}
                     <Text style={[styles.text, { color: colors.textSecondary }]}>
                         {noStudy ? l('Hiç çalışman yok!', 'No study this day!') : l('Planlanmış çalışma yok!', 'Nothing planned!')}
                     </Text>

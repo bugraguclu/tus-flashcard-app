@@ -67,7 +67,7 @@ function PlannedStudyCard({ plan, onOpen, remainingMs, onStart }: PlannedStudyCa
                 </View>
                 <View style={[styles.nodeSlot, { pointerEvents: 'none' }]}>
                     <View style={styles.node}>
-                        <ClockIcon color={done ? colors.accent : colors.info} size={18} />
+                        <ClockIcon color={done ? colors.success : colors.accent} size={18} />
                     </View>
                 </View>
             </View>
