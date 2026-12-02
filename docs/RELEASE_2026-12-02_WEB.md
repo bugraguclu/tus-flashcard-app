@@ -36,3 +36,10 @@ Yayın çalışma alanında Node `24.16.0` ile:
 Tarayıcı kontrolleri mevcut Chrome ve kurulu WebKit 2359 üzerinde çalıştı. Test betiğinin
 WebKit konumunu seçmek için yalnız çalışma alanı dışındaki geçici başlatıcı kullanıldı;
 test beklentileri değiştirilmedi.
+
+## Temiz CI kurulumu
+
+GitHub'ın temiz çalışma alanında `lib/demoDeckMovement.test.ts`, web tarafındaki TypeScript
+modülünü dönüştürürken `website/tsconfig.json` dosyasının `astro/tsconfigs/strict` tabanını
+bulamadı. Kök bağımlılık kurulumu Astro'yu içermez. CI artık Vercel ile aynı şekilde hem kök
+hem `website/` bağımlılıklarını kurar; test beklentisi veya ürün davranışı değiştirilmedi.
