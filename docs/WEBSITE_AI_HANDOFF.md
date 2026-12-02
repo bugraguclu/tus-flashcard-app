@@ -4,6 +4,12 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **İçerik & kanıt sözleşmesi:** `docs/WEBSITE_CONTENT_RULES.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 2 Aralık 2026 — Seçili web yayın paketi
+
+- Mobil açılış, tablet demosu, kayan geri sayım ve puan sayfasının dinamik takvim başlığı
+  birlikte doğrulandı. Kapsam ve kontroller: `docs/RELEASE_2026-12-02_WEB.md`.
+- Kronometre değişiklikleri ve bildirim bağlantısı eksik ÖSYM izleyicisi bu pakete alınmadı.
+
 ## 2 Aralık 2026 — Kayan iki kartlı geri sayım ve ÖSYM takvim izleyicisi
 
 - Ana sayfadaki geri sayım her zaman iki kart gösterir: bugünden sonraki ilk iki sınav
