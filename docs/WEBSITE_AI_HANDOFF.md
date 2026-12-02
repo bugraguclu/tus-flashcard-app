@@ -4,6 +4,17 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **İçerik & kanıt sözleşmesi:** `docs/WEBSITE_CONTENT_RULES.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 2 Aralık 2026 — Kayan iki kartlı geri sayım
+
+- Ana sayfadaki geri sayım her zaman iki kart gösterir: bugünden sonraki ilk iki sınav
+  (`shownExamSlots`). Soldaki sınav geçince sağdaki sola kayar. Sağa, son tarihli dönemden
+  sonraki dönem gelir (`followingTusPeriods`) ve kartta "ÖSYM tarihi henüz açıklamadı" yazar.
+  Tarayıcı bu seçimi 00.00'da (Türkiye saati) yeniden yapar.
+- Ana sayfanın 88.000 baytlık HTML bütçesi yüzünden tarihsiz kartlar yalnız derleme
+  anında sırası gelmişse HTML'e yazılır. Diğerlerini betik `data-exam-after` değerinden ekler.
+- Kanıtlar: `output/countdown-rolling-2026-12-02/`. 30 tarayıcı senaryosu ve kayma
+  durumları Chromium ve WebKit'te geçti. Yayın yapılmadı.
+
 ## 1 Aralık 2026 — Mobil açılış bölümünün ekrana sığması
 
 - `HomeHero.astro` içindeki mobil slaytlar metne doğal yüksekliğini verir; görsel

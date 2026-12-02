@@ -28,3 +28,37 @@ export function readRememberedDays(isoDate: string, raw: string | null, now: Dat
     return null;
   }
 }
+
+/**
+ * Which slots a countdown shows, for slots in date order: up to `limit` exams still ahead, then
+ * periods ÖSYM has not dated yet (`null`) to fill the places left. Past exams are never shown, so
+ * when the left exam passes the right one moves left and the next period takes its place.
+ */
+export function shownExamSlots(dates: readonly (string | null)[], limit: number, now: Date = new Date()): boolean[] {
+  let left = limit;
+  const dated = dates.map((date) => {
+    if (date === null || left === 0 || daysUntil(date, now) < 0) return false;
+    left -= 1;
+    return true;
+  });
+  return dates.map((date, index) => {
+    if (dated[index]) return true;
+    if (date !== null || left === 0) return false;
+    left -= 1;
+    return true;
+  });
+}
+
+/** The `count` TUS periods after one ÖSYM calls "2027-TUS 2. Dönem": two a year, 1. then 2. */
+export function followingTusPeriods(name: string, count: number): string[] {
+  const match = /^(\d{4})-TUS (\d)\. ?Dönem$/.exec(name);
+  if (!match) throw new Error(`Unknown TUS period name: ${name}`);
+  let year = Number(match[1]);
+  let period = Number(match[2]);
+  const names: string[] = [];
+  for (let i = 0; i < count; i += 1) {
+    if (period === 2) { year += 1; period = 1; } else period = 2;
+    names.push(`${year}-TUS ${period}. Dönem`);
+  }
+  return names;
+}
