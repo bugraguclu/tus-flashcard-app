@@ -141,11 +141,12 @@ for (const [engine, type] of Object.entries({ chromium, webkit })) {
       assert.equal(await page.locator('.plan-count li:visible').count(),2);
       await page.clock.setFixedTime(new Date('2027-03-28T00:00:00+03:00'));
       await page.evaluate(() => dispatchEvent(new Event('focus')));
-      assert.equal(await page.locator('.plan-count li:visible').count(),1);
+      // Two slots always: August moves left, the undated next period fills the right.
+      assert.deepEqual(await page.locator('.plan-count li:visible h3').allTextContents(),['2027-TUS 2. Dönem','2028-TUS 1. Dönem']);
       assert.equal(await page.locator('[data-exam-group="next"] [data-exam-date]:visible').getAttribute('data-exam-date'),'2027-08-22');
       await page.clock.setFixedTime(new Date('2027-08-23T00:00:00+03:00'));
       await page.evaluate(() => dispatchEvent(new Event('focus')));
-      assert.equal(await page.locator('.plan-count').isVisible(),false);
+      assert.deepEqual(await page.locator('.plan-count li:visible h3').allTextContents(),['2028-TUS 1. Dönem','2028-TUS 2. Dönem']);
       assert.equal(await page.locator('[data-exam-fallback]').isVisible(),true);
       await context.close();
     });

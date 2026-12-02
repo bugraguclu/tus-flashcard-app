@@ -1,4 +1,4 @@
-import { daysUntil, millisecondsUntilTurkeyMidnight, readRememberedDays } from '../lib/examCountdown';
+import { daysUntil, followingTusPeriods, millisecondsUntilTurkeyMidnight, readRememberedDays, shownExamSlots } from '../lib/examCountdown';
 
 const STORAGE_PREFIX = 'tusankim:exam-countdown:last-seen:v1:';
 const HOLD_MS = 1000;
@@ -27,8 +27,32 @@ function readPrevious(date: string): number | null {
   }
 }
 
+// An undated period's slot, as HomePlan.astro renders it.
+function undatedSlot(name: string): HTMLLIElement {
+  const item = document.createElement('li');
+  item.dataset.examUndated = '';
+  item.hidden = true;
+  const title = Object.assign(document.createElement('h3'), { className: 'display', textContent: name });
+  const dash = Object.assign(document.createElement('p'), { className: 'plan-count-days display', textContent: '–' });
+  dash.setAttribute('aria-hidden', 'true');
+  const note = Object.assign(document.createElement('p'), { className: 'plan-count-date', textContent: 'ÖSYM tarihi henüz açıklamadı' });
+  item.append(title, dash, note);
+  return item;
+}
+
+// Add the undated periods the page did not render, so any of them can take a place later.
+for (const list of document.querySelectorAll<HTMLElement>('[data-exam-group] [data-exam-after]')) {
+  const limit = Number(list.closest<HTMLElement>('[data-exam-group]')!.dataset.examLimit) || 0;
+  const names = followingTusPeriods(list.dataset.examAfter!, limit);
+  for (const name of names.slice(list.querySelectorAll('[data-exam-undated]').length)) list.append(undatedSlot(name));
+}
+
+// A group shows at most `data-exam-limit` slots (the "next" strip one, otherwise all still ahead);
+// periods without a date yet (`data-exam-undated`) fill the places the dated exams leave.
 const groups = [...document.querySelectorAll<HTMLElement>('[data-exam-group]')].map(group => ({
   element: group,
+  limit: group.dataset.examGroup === 'next' ? 1 : Number(group.dataset.examLimit) || Infinity,
+  slots: [...group.querySelectorAll<HTMLElement>('[data-exam-date], [data-exam-undated]')],
   counters: [...group.querySelectorAll<HTMLElement>('[data-exam-date]')].map((item): Counter => {
     const date = item.dataset.examDate!;
     const remember = group.hasAttribute('data-exam-remember');
@@ -93,13 +117,12 @@ function replay(counter: Counter): void {
 let midnightTimer = 0;
 function refresh(): void {
   const now = new Date();
-  for (const { element, counters } of groups) {
-    let ahead = 0;
+  for (const { element, limit, slots, counters } of groups) {
+    const shown = shownExamSlots(slots.map(slot => slot.dataset.examDate ?? null), limit, now);
+    slots.forEach((slot, index) => { slot.hidden = !shown[index]; });
+    const ahead = counters.filter(counter => daysUntil(counter.date, now) >= 0).length;
     for (const counter of counters) {
-      const days = daysUntil(counter.date, now);
-      counter.item.hidden = days < 0 || (element.dataset.examGroup === 'next' && ahead > 0);
-      if (days >= 0) ahead += 1;
-      const current = Math.max(days, 0);
+      const current = Math.max(daysUntil(counter.date, now), 0);
       if (counter.accessible) counter.accessible.textContent = String(current);
       if (counter.current !== current) {
         const wasCompleted = counter.completed;

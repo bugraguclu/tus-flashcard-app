@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { daysUntil, millisecondsUntilTurkeyMidnight, readRememberedDays } from '../src/lib/examCountdown.ts';
+import { daysUntil, followingTusPeriods, millisecondsUntilTurkeyMidnight, readRememberedDays, shownExamSlots } from '../src/lib/examCountdown.ts';
 
 const EXAM = '2027-03-27';
 const DAY_MS = 86_400_000;
@@ -90,4 +90,24 @@ test('zero is a valid remembered value on and after the exam, while negative val
   assert.equal(readRememberedDays(EXAM, memory(0, examDay.getTime()), followingDay), 0);
   assert.equal(readRememberedDays(EXAM, memory(0, followingDay.getTime()), followingDay), 0);
   assert.equal(readRememberedDays(EXAM, memory(-1, followingDay.getTime()), followingDay), null);
+});
+
+test('two slots: the right exam moves left once the left one passes, an undated period fills the right', () => {
+  const slots = ['2027-03-27', '2027-08-22', null, null];
+  assert.deepEqual(shownExamSlots(slots, 2, new Date('2026-12-06T12:00:00+03:00')), [true, true, false, false]);
+  assert.deepEqual(shownExamSlots(slots, 2, new Date('2027-03-27T23:59:59+03:00')), [true, true, false, false]);
+  assert.deepEqual(shownExamSlots(slots, 2, new Date('2027-03-28T00:00:00+03:00')), [false, true, true, false]);
+  assert.deepEqual(shownExamSlots(slots, 2, new Date('2027-08-23T00:00:00+03:00')), [false, false, true, true]);
+});
+
+test('one slot shows only the nearest dated exam and nothing once all have passed', () => {
+  const slots = ['2027-03-27', '2027-08-22'];
+  assert.deepEqual(shownExamSlots(slots, 1, new Date('2026-12-06T12:00:00+03:00')), [true, false]);
+  assert.deepEqual(shownExamSlots(slots, 1, new Date('2027-09-01T12:00:00+03:00')), [false, false]);
+});
+
+test('the periods after the last dated one alternate 1. and 2. Dönem across years', () => {
+  assert.deepEqual(followingTusPeriods('2027-TUS 2. Dönem', 2), ['2028-TUS 1. Dönem', '2028-TUS 2. Dönem']);
+  assert.deepEqual(followingTusPeriods('2028-TUS 1.Dönem', 1), ['2028-TUS 2. Dönem']);
+  assert.throws(() => followingTusPeriods('TUS', 1));
 });
