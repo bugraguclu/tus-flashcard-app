@@ -16,6 +16,7 @@ import { Type } from '../components/ui/tokens';
 import { ChangePasswordPanel, DeleteAccountPanel, EditNamePanel } from '../components/account/AccountPanels';
 import AccountAvatar from '../components/account/AccountAvatar';
 import AccountSyncSection from '../components/account/AccountSyncSection';
+import MembershipSection from '../components/account/MembershipSection';
 import { useSync } from '../contexts/SyncContext';
 
 type OpenPanel = 'name' | 'password' | 'delete' | null;
@@ -102,6 +103,8 @@ export default function AccountScreen() {
                     </Notice>
                 ) : null}
                 {message ? <Notice tone="success">{message}</Notice> : null}
+
+                <MembershipSection />
 
                 <AccountSyncSection />
 
