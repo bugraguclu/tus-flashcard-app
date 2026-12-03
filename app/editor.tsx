@@ -1085,10 +1085,10 @@ function EditorScreen() {
             alert(
                 t('common.error'),
                 choiceProblem === 'options'
-                    ? l('En az iki şık yazın.', 'Write at least two options.')
+                    ? l('En az iki şık yaz.', 'Write at least two options.')
                     : choiceProblem === 'answer'
-                    ? l('Doğru şıkkı A–E arasından seçin.', 'Choose the correct option from A–E.')
-                    : l('Doğru olarak seçtiğiniz şık boş. Şıkkı yazın ya da başka bir harf seçin.', 'The option you marked as correct is empty. Write it or choose another letter.'),
+                    ? l('Doğru şıkkı A–E arasından seç.', 'Choose the correct option from A–E.')
+                    : l('Doğru olarak seçtiğin şık boş. Şıkkı yaz ya da başka bir harf seç.', 'The option you marked as correct is empty. Write it or choose another letter.'),
             );
             return;
         }

@@ -41,7 +41,7 @@ export function MultipleChoiceAnswerField({ value, editable, onChange, l }: Prop
             </View>
             {letter === null && value.trim() ? (
                 <Text style={[styles.hint, { color: colors.danger }]}>
-                    {l('Bu notun cevabı bir harf değil; A–E arasından seçin.', 'This note’s answer is not a letter; pick one of A–E.')}
+                    {l('Bu notun cevabı bir harf değil; A–E arasından seç.', 'This note’s answer is not a letter; pick one of A–E.')}
                 </Text>
             ) : null}
         </View>
