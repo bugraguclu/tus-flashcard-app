@@ -6,8 +6,8 @@
   "letterTitle": "TusAnkim hakkında",
   "letterParagraphs": [
     "TusAnkim, TUS’a kartla hazırlanan adaylar için kurulmuş bir aralıklı tekrar uygulamasıdır. Uygulama üç ihtiyaç için geliştirilmiştir: güvenilir bir hazır deste, iPhone’da rahat çalışma ve çalışma süresinin aynı yerde kaydı. TusAnkim; hazır koleksiyonu, kişisel kart yazmayı ve kişisel Anki destelerinin aktarımını aynı uygulamada sunmaktadır.",
-    "TusAnkim iPhone için geliştirilmektedir ve tarayıcıdan da kullanılabilmektedir. Kartlar, çalışma geçmişi ve kronometre kayıtları kullanıcının cihazında saklanmaktadır. FSRS-6 açıldığında her kartın bir sonraki tekrar günü bu yöntemle hesaplanmaktadır. Kronometre ve Çalışma Takvimi ise o gün fiilen ne kadar çalışıldığını göstermektedir.",
-    "TusAnkim, kartların kalitesini beyan yerine kartların TUS sorularıyla ilişkisini yayımlayarak göstermektedir. Soruyu doğrudan ya da dolaylı olarak çözdüren kartların sayısı, yalnızca konusu destede geçen soruların sayısından ayrı tutulmaktadır. Kayıtlar yapay zekâ destekli bir ön değerlendirmedir ve bağımsız hekim editör onayı henüz tamamlanmamıştır.",
+    "TusAnkim iPhone’da ve web’de birlikte çalışır. Hesap açıldığında kartlar, çalışma geçmişi ve kronometre kayıtları iPhone ile web arasında senkronize edilir; hesap açılmazsa kullanıcının cihazında saklanır. FSRS-6 açıldığında her kartın bir sonraki tekrar günü bu yöntemle hesaplanır. Kronometre ve Çalışma Takvimi ise o gün fiilen ne kadar çalışıldığını gösterir.",
+    "TusAnkim, kartların kalitesini beyan yerine kartların TUS sorularıyla ilişkisini yayımlayarak gösterir. Son 6 TUS’taki 1.195 sorunun 1.108’inin (%92,7) konusu kartlarda geçer. Oran, yapay zekâ desteğiyle son 6 TUS sınavı esas alınarak hesaplanmıştır.",
     "Gerçek kartlar, ödeme yapılmadan önce ana sayfadaki demoda incelenebilmektedir."
   ],
   "editorialPillars": [
@@ -17,11 +17,11 @@
     },
     {
       "title": "Sınav öncesi sürüm ve güncel sürüm",
-      "body": "2026/2 TUS’taki 200 sorunun 76’sını çözdüren bilgi sınav öncesi sürümde bulunmaktaydı; güncel sürümde bu sayı 82’dir. Sınavdan sonra güncellenen altı kayıt ayrıca işaretlenmektedir. Sayılar yalnızca 2026/2 sınavını kapsamaktadır ve sonraki sınavlar için bir tahmin değildir."
+      "body": "2026/2 TUS’taki 200 sorunun 76’sını çözdüren bilgi sınav öncesi sürümde bulunmaktaydı; güncel sürümde bu sayı 82’dir. Sınavdan sonra güncellenen 6 kayıt ayrıca işaretlenmektedir. Sayılar yalnızca 2026/2 sınavını kapsamaktadır ve sonraki sınavlar için bir tahmin değildir."
     },
     {
       "title": "Çıkmış soru kayıtları",
-      "body": "Çıkmış sorular sayfasında her dersin soru sayısı, çözüm desteği ve konu kapsamı gösterilmektedir. Soru metinleri ve şıkları yayımlanmamaktadır."
+      "body": "Çıkmış sorular sayfasında her dersin soru sayısı ve konu kapsamı gösterilir. Soru metinleri ve şıkları yayımlanmamaktadır."
     },
     {
       "title": "Hata bildirimi",

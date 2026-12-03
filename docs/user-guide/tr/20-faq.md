@@ -21,12 +21,12 @@ sorunlar için sayfanın sonundaki [Destek](#contact-support) bölümü kullanı
 ## Çalışma
 
 <a id="no-cards-today"></a>
-### Desteye dokundum ama kart gelmiyor, hemen "Bugünlük bitti" çıkıyor
+### Desteye dokunulduğunda kart gelmemesi ve "Bugünlük bitti" ekranı
 
 Bu ekran, o destede bugün çalışılacak kart kalmadığını göstermektedir. Olası nedenler şunlardır:
 
 - Destede yeni kart ve bugün vadesi gelen tekrar bulunmamaktadır. Deste listesindeki sayıların
-  sıfır olması bu durumu gösterir.
+  sıfır olması bu durumu göstermektedir.
 - Tekrar kartları için günlük sınıra ulaşılmıştır. Sınır **Deste seçenekleri › Günlük limitler**
   bölümünden değiştirilebilir. Bkz. [Deste seçenekleri](06-deck-options.md#daily-limits).
 - Kartlar askıya alınmış veya bugün için gömülmüş olabilir. Bu kartlar **Kartlarım** ekranında
@@ -36,47 +36,47 @@ Bu ekran, o destede bugün çalışılacak kart kalmadığını göstermektedir.
 oturumu açılabilir. Bkz. [Filtrelenmiş deste ve özel çalışma](11-filtered-decks.md).
 
 <a id="new-card-limit"></a>
-### Günde kaç yeni kart çalışmalıyım?
+### Günde kaç yeni kart çalışılmalıdır?
 
 TusAnkim yeni kartlara günlük sınır koymamakta, sayıyı kullanıcıya bırakmaktadır. Her yeni kart
 sonraki günlerde tekrar olarak geri döndüğü için bugün açılan yeni kartlar önümüzdeki haftaların
-tekrar yükünü belirler. Birkaç gün boyunca aynı sayıda yeni kart çalışılıp tekrar yükü izlendikten
+tekrar yükünü belirlemektedir. Birkaç gün boyunca aynı sayıda yeni kart çalışılıp tekrar yükü izlendikten
 sonra sayı artırılabilir veya azaltılabilir. [İstatistikler](12-statistics.md#future-due)
 ekranındaki **Gelecek vadeler** grafiği tekrar yükünü göstermektedir.
 
 <a id="midnight"></a>
-### Gece yarısını geçtim ama kartlarım hâlâ "bugün" sayılıyor
+### Gece yarısı geçtiği hâlde kartların "bugün" sayılması
 
 Uygulamada gün gece yarısı değil, **Sonraki günün başlangıcı** saatinde (varsayılan 04:00)
-değişmektedir. Saat **Ayarlar › İnceleme** bölümünden değiştirilir. Bkz.
+değişmektedir. Saat **Ayarlar › İnceleme** bölümünden değiştirilebilmektedir. Bkz.
 [Temel kavramlar](02-key-concepts.md#study-day).
 
 <a id="card-came-back-soon"></a>
-### Az önce cevapladığım kart birkaç dakika sonra yeniden geldi
+### Cevaplanan kartın birkaç dakika sonra yeniden gelmesi
 
 Öğrenme aşamasındaki kartlar dakikalarla ölçülen kısa adımlarla tekrar edilmektedir. Başka kart
 kalmadığında uygulama, kısa süre içinde vadesi gelecek bir öğrenme kartını beklemeden
-gösterebilir (önceden öğrenme sınırı, varsayılan 20 dakika). Bu davranış beklenen bir durumdur.
+gösterebilmektedir (önceden öğrenme sınırı, varsayılan 20 dakika). Bu davranış beklenen bir durumdur.
 Bkz. [Çalışma ekranı](05-studying.md).
 
 <a id="wrong-button"></a>
-### Yanlış düğmeye bastım
+### Yanlış cevap düğmesine basılması
 
 Çalışma ekranının üst çubuğundaki geri alma düğmesi (kıvrık ok) son cevabı geri almakta ve kartı
 yeniden göstermektedir. Düğmeye birden çok kez dokunulduğunda daha önceki işlemler de geri
-alınır. Bkz. [Çalışma ekranı](05-studying.md).
+alınmaktadır. Bkz. [Çalışma ekranı](05-studying.md).
 
 <a id="leech-card"></a>
-### Bir kartı sürekli unutuyorum
+### Sürekli unutulan kart
 
 Kart defalarca unutulduğunda uygulama kartı **Sürekli Unutulan Kart** olarak işaretlemektedir.
 Böyle bir kartın düzenleyicide daha kısa parçalara bölünmesi ya da karta bir örnek veya resim
-eklenmesi bir çözüm yoludur. Düzenleyici çalışma ekranından açılır. Bkz.
+eklenmesi bir çözüm yoludur. Düzenleyici çalışma ekranından açılmaktadır. Bkz.
 [Kart ekleme ve düzenleme](08-adding-and-editing.md) ve
 [Deste seçenekleri](06-deck-options.md#lapses).
 
 <a id="reminder-not-working"></a>
-### Günlük hatırlatma gelmiyor
+### Günlük hatırlatmanın gelmemesi
 
 1. **Ayarlar › Bildirimler** bölümünde **Bildirimler** anahtarının açık olduğu kontrol edilir.
 2. **Hatırlatma saati** ve **Şu durumda bildir** seçeneği kontrol edilir. O saatte çalışılacak
@@ -86,18 +86,18 @@ eklenmesi bir çözüm yoludur. Düzenleyici çalışma ekranından açılır. B
 
 Bkz. [Ayarlar](16-settings.md#notifications).
 
-> **Web sürümünde:** Hatırlatma tarayıcı bildirimiyle gelir; tarayıcının bu site için
-> bildirimlere izin vermesi ve sekmenin açık kalması gerekir.
+> **Web sürümünde:** Hatırlatma tarayıcı bildirimiyle gelmektedir; tarayıcının bu site için
+> bildirimlere izin vermesi ve sekmenin açık kalması gerekmektedir.
 
 <a id="cards"></a>
 ## Kartlar ve görünüm
 
 <a id="images-missing"></a>
-### İçe aktardığım destede resimler veya sesler görünmüyor
+### İçe aktarılan destede resim veya seslerin görünmemesi
 
 Paket medya olmadan dışa aktarılmış olabilir. Bu durumda paket, hazırlandığı uygulamada medyayı
 dahil etme seçeneği açılarak yeniden dışa aktarılmalı ve yeniden içe aktarılmalıdır; kartlar bu
-işlemde çoğalmaz. Eksik dosyalar **Yedekler** ekranındaki **Medyayı denetle** düğmesiyle
+işlemde çoğalmamaktadır. Eksik dosyalar **Yedekler** ekranındaki **Medyayı denetle** düğmesiyle
 görülebilmektedir. Bkz. [İçe ve dışa aktarma](14-import-export.md) ve
 [Yedekler ve bakım](15-backups-and-maintenance.md#check-media).
 
@@ -105,19 +105,19 @@ görülebilmektedir. Bkz. [İçe ve dışa aktarma](14-import-export.md) ve
 ### Paylaşılan bir destenin kartları Anki'deki gibi görünmüyor
 
 Bazı paylaşılan destelerin şablonlarında JavaScript kodu bulunmaktadır. TusAnkim güvenlik
-nedeniyle bu kodu çalıştırmadığı için kart sade hâlde görünebilir. Ayrıca `[latex]` görüntü
-formülleri gösterilmez. Bkz. [Anki ile birlikte kullanma](19-using-with-anki.md#differences).
+nedeniyle bu kodu çalıştırmadığı için kart sade hâlde görünebilmektedir. Ayrıca `[latex]` görüntü
+formülleri gösterilmemektedir. Bkz. [Anki ile birlikte kullanma](19-using-with-anki.md#differences).
 
 <a id="text-size"></a>
-### Kart yazıları çok küçük veya çok büyük
+### Kart yazılarının çok küçük veya çok büyük olması
 
 **Ayarlar › Erişilebilirlik › Kart** bölümündeki **Kart yakınlaştırma** kart metnini, **Görsel
 yakınlaştırma** ise resimleri büyütüp küçültmektedir. Bkz. [Ayarlar](16-settings.md#accessibility).
 
 <a id="find-a-card"></a>
-### Bir kartı bulamıyorum
+### Bir kartın bulunamaması
 
-Alt çubuktan açılan **Kartlarım** ekranında arama kutusuna kartın içinden bir kelime yazılır.
+Kart, alt çubuktan açılan **Kartlarım** ekranında arama kutusuna kartın içinden bir kelime yazılarak bulunmaktadır.
 Sonuçlar deste, etiket veya bayrağa göre de daraltılabilir. Bkz.
 [Kartlarım ve arama](10-browser-and-search.md).
 
@@ -125,40 +125,44 @@ Sonuçlar deste, etiket veya bayrağa göre de daraltılabilir. Bkz.
 ## Veriler
 
 <a id="new-phone"></a>
-### Telefon değiştiriyorum; kartlarımı nasıl taşırım?
+### Telefon değiştirirken kartlar nasıl taşınır?
 
-1. Eski telefonda **⋮ › Dışa aktar** ekranı açılır ve bütün desteler seçiliyken **Anki Koleksiyon
+Hesap eşitlemesi açıksa yeni telefonda aynı hesapla giriş yapılıp eşitleme açıldığında kartlar,
+çalışma geçmişi ve TUS Kartları paketindeki ilerleme hesapla gelmektedir; fotoğraf ve ses
+dosyaları eşitlenmemektedir. Eşitleme kullanılmıyorsa şu adımlar izlenir:
+
+1. Eski telefonda **Desteler › ••• › Dışa aktar** ekranı açılır ve bütün desteler seçiliyken **Anki Koleksiyon
    Paketi (.colpkg)** biçimiyle, **Medyayı dahil et** açık olarak dışa aktarma yapılır.
 2. Dosya AirDrop, iCloud Drive veya bilgisayar üzerinden yeni telefona aktarılır.
-3. Yeni telefonda TusAnkim kurulur ve dosya **⋮ › İçe aktar** ile açılır.
+3. Yeni telefonda TusAnkim kurulur ve dosya **Desteler › ••• › İçe aktar** ile açılır.
 
 Koleksiyon paketi yeni telefondaki mevcut kartların yerine geçmektedir; yeni bir kurulumda bu
-durum sorun oluşturmaz. **TUS Kartları** paketi bu dosyaya girmez; paket yeni telefonda **Kartları
-ücretsiz aç** ile yeniden kurulur ve paket kartları yeni kart olarak başlar. Bkz.
+durum sorun oluşturmamaktadır. **TUS Kartları** paketi bu dosyaya girmemektedir; paket yeni telefonda
+**Desteler › TUS Kartları** ekranındaki ana düğmeyle yeniden kurulmakta ve paket kartları yeni kart olarak başlamaktadır. Bkz.
 [İçe ve dışa aktarma](14-import-export.md#move-to-new-device) ve
 [TUS Kartları paketi](17-tus-card-pack.md#new-device).
 
 <a id="sync"></a>
-### Kartlarım iPhone ile bilgisayarım arasında eşitleniyor mu?
+### Kartlar iPhone ile bilgisayar arasında eşitlenmekte midir?
 
-Varsayılan olarak hayır; TusAnkim bütün verileri cihazda tutmaktadır. Hesap sunucusu tanımlanmış
-derlemelerde **Hesap** ekranında **Eşitlemeyi aç** seçildiğinde kartlar ve çalışma geçmişi iPhone
+Hesap açılmadıkça veriler yalnızca cihazda durmaktadır. Hesabın sunulduğu sürümlerde **Hesap**
+ekranında **Eşitlemeyi aç** seçildiğinde kartlar ve çalışma geçmişi iPhone
 ile web arasında eşitlenmektedir; ayrıntılar [Veriler nerede durur?](01-welcome.md#your-data)
 bölümündedir. Eşitleme açık değilse kartlar başka bir cihaza veya Anki'ye dosyayla taşınmaktadır. Bkz.
 [Anki ile birlikte kullanma](19-using-with-anki.md#using-both).
 
 <a id="delete-app"></a>
-### Uygulamayı silersem ne olur?
+### Uygulama silindiğinde ne olur?
 
-Uygulamanın silinmesi cihazdaki bütün verilerini de siler: kartlar, tekrar geçmişi, ayarlar ve
-uygulamanın kendi yedekleri. Silmeden önce koleksiyonun **⋮ › Dışa aktar** ile bir `.colpkg`
+Uygulamanın silinmesi cihazdaki bütün verileri de silmektedir: kartlar, tekrar geçmişi, ayarlar ve
+uygulamanın kendi yedekleri. Silmeden önce koleksiyonun **Desteler › ••• › Dışa aktar** ile bir `.colpkg`
 dosyası olarak **Dosyalar** uygulamasına veya bir bilgisayara kaydedilmesi gerekmektedir.
 
 <a id="undo-import"></a>
-### Yanlış bir dosyayı içe aktardım; geri dönebilir miyim?
+### Yanlış bir dosya içe aktarıldığında geri dönülebilir mi?
 
 Evet. Paketli her içe aktarmadan önce uygulama otomatik bir güvenlik yedeği almaktadır.
-**⋮ › Yedekten geri yükle** ile içe aktarmadan hemen önceki yedek seçilir. Bkz.
+**Desteler › ••• › Yedekten geri yükle** ile içe aktarmadan hemen önceki yedek seçilir. Bkz.
 [Yedekler ve bakım](15-backups-and-maintenance.md).
 
 <a id="reset-progress"></a>
@@ -166,13 +170,13 @@ Evet. Paketli her içe aktarmadan önce uygulama otomatik bir güvenlik yedeği 
 
 **Ayarlar › Veri yönetimi › Bakım › Koleksiyonu sıfırla**, tek tek kartları değil, koleksiyonun
 tamamını silmektedir: desteler, kartlar, tekrar geçmişi, Kronometre kayıtları ve uygulama
-ayarları. Uygulama ilk kurulduğu gibi açılır. İşlemden önce geri yüklenebilir bir güvenlik yedeği
-alınır. Yalnızca bazı kartları baştan almak için **Kartlarım** ekranında kartlar seçilip
+ayarları. Uygulama ilk kurulduğu gibi açılmakta, işlemden önce geri yüklenebilir bir güvenlik
+yedeği alınmaktadır. Yalnızca bazı kartları baştan almak için **Kartlarım** ekranında kartlar seçilip
 **Kartları sıfırla…** komutu kullanılmalıdır. Bkz.
 [Yedekler ve bakım](15-backups-and-maintenance.md#reset-progress).
 
 <a id="turkish-characters"></a>
-### İçe aktardığım metin dosyasında Türkçe harfler bozuk
+### İçe aktarılan metin dosyasında Türkçe harflerin bozuk görünmesi
 
 Dosya UTF-8 dışında bir kodlamayla kaydedilmiştir. Dosya Excel'de veya bir metin düzenleyicide
 "CSV UTF-8" ya da "UTF-8" olarak yeniden kaydedilmeli ve yeniden içe aktarılmalıdır. Bkz.
@@ -184,58 +188,58 @@ Dosya UTF-8 dışında bir kodlamayla kaydedilmiştir. Dosya Excel'de veya bir m
 <a id="is-it-free"></a>
 ### TUS Kartları paketi ücretli mi?
 
-Hayır. Paket bu sürümde ücretsizdir ve hesap veya ödeme gerektirmez. Paket, deste listesindeki
-**TUS Kartları** satırına dokunulup **Kartları ücretsiz aç** seçilerek kurulur. Bkz.
+Evet. Paket, Çalışma Kartları planına (tek seferlik 2.000 TL) dahildir. Paket, deste listesindeki
+**TUS Kartları** satırına dokunulup ana düğme seçilerek kurulur. Planlar web sitesindeki Fiyatlar sayfasında yer almaktadır. Bkz.
 [TUS Kartları paketi](17-tus-card-pack.md).
 
 <a id="pack-content"></a>
-### Paketteki bir kartta hata buldum
+### Paketteki bir kartta hata bulunması
 
 Kart cihazdaki kopyada düzenlenebilmektedir. Hata [Destek](#contact-support) bölümündeki yolla
-bildirilir; bildirimde kartın destesinin ve ön yüzünün yazılması incelemeyi kolaylaştırır.
+bildirilmektedir; bildirimde kartın destesinin ve ön yüzünün yazılması incelemeyi kolaylaştırmaktadır.
 Kartlar eğitim amaçlıdır; klinik kararlar için güncel kaynaklara başvurulmalıdır.
 
 <a id="problems"></a>
 ## Uygulama sorunları
 
 <a id="error-screen"></a>
-### "Beklenmeyen Bir Hata Oluştu" ekranı çıktı
+### "Beklenmeyen Bir Hata Oluştu" ekranı
 
 1. **Tekrar dene**'ye dokunulur; çoğu durumda bu yeterlidir.
 2. Sorun sürerse **Ana Ekrana Dön** ile deste listesine dönülür.
 3. Sorun yine sürerse uygulama tamamen kapatılıp yeniden açılır.
 
 Hata bildirilirken **Teknik detayları göster** ile açılan metin destek mesajına eklenmelidir. Bu
-ekran verileri etkilemez.
+ekran verileri etkilememektedir.
 
 Uygulama açılırken bu başlıkla yalnızca **Tekrar dene** düğmesi görünüyorsa uygulama
-başlatılamamıştır ve veriler silinmez; **Tekrar dene** başlatmayı yeniden çalıştırır. Açılışta
+başlatılamamıştır ve veriler silinmemektedir; **Tekrar dene** başlatmayı yeniden çalıştırmaktadır. Açılışta
 **Başlatma uzun sürüyor** yazıyorsa büyük bir koleksiyon hazırlanmaktadır; uygulama kapatılmamalıdır
-ve hazır olduğunda kendiliğinden açılır. **Beklemeye devam et** yalnızca beklemeyi uzatır, ikinci
-bir başlatma çalıştırmaz.
+ve hazır olduğunda kendiliğinden açılmaktadır. **Beklemeye devam et** yalnızca beklemeyi uzatmakta,
+ikinci bir başlatma çalıştırmamaktadır.
 
 <a id="app-slow"></a>
-### Uygulama yavaşladı veya arama tuhaf sonuçlar veriyor
+### Uygulamanın yavaşlaması veya aramanın beklenmeyen sonuçlar vermesi
 
 1. Koleksiyon **Ayarlar › Veri yönetimi › Bakım › Veritabanını kontrol et** ile denetlenir. Bu
-   komut hiçbir şeyi değiştirmez, yalnızca sorun olup olmadığını bildirir.
+   komut hiçbir şeyi değiştirmemekte, yalnızca sorun olup olmadığını bildirmektedir.
 2. Sorun bulunursa veya arama hâlâ beklenmeyen sonuçlar veriyorsa **Onar ve optimize et**
-   çalıştırılır. Komut önce denetim yapar ve onay ister; ardından güvenlik yedeği alır, bozuk
-   kayıtları onarır ve arama dizinini yeniler.
+   çalıştırılır. Komut önce denetim yapıp onay istemekte, ardından güvenlik yedeği alarak bozuk
+   kayıtları onarmakta ve arama dizinini yenilemektedir.
 
 Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md#check-database).
 
 <a id="contact-support"></a>
 ## Destek
 
-Burada yer almayan sorunlar web sitesindeki **Destek** sayfasından bildirilir. Mesajda şu
+Burada yer almayan sorunlar web sitesindeki **Destek** sayfasından bildirilmektedir. Mesajda şu
 bilgilerin bulunması incelemeyi kolaylaştırmaktadır:
 
 - iPhone modeli ve iOS sürümü (veya web sürümünde tarayıcı adı),
 - **Ayarlar › Hakkında** bölümünde "Sürüm" olarak görünen uygulama sürümü,
 - sorunun adımları ve varsa hata ekranındaki teknik ayrıntılar.
 
-Kartların veya yedek dosyalarının gönderilmesi gerekmez; gerekirse ayrıca istenir.
+Kartların veya yedek dosyalarının gönderilmesi gerekmemektedir; gerekirse ayrıca istenmektedir.
 
 ## İlgili konular
 

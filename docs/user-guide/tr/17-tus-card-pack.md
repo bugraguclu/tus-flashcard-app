@@ -1,7 +1,7 @@
 ---
 id: tus-cards
 title: TUS Kartları paketi
-summary: Hazır 9.575 kartlık TUS paketini ücretsiz kurma, çalışma, düzenleme, güncellemeler, yedekler ve yeni cihaza geçiş.
+summary: Hazır 9.575 kartlık TUS paketini kurma, çalışma, düzenleme, güncellemeler, yedekler ve yeni cihaza geçiş.
 order: 17
 web_path: /yardim/tus-kartlari
 app_help: help?article=tus-cards
@@ -16,8 +16,9 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 # TUS Kartları paketi
 
 **TUS Kartları**, uygulamayla birlikte gelen hazır bir kart paketidir ve temel ile klinik bilim
-derslerini kapsamaktadır. Paket isteğe bağlıdır ve ücretsizdir. Kurulum **Desteler** sekmesinin en
-üstündeki **TUS Kartları** satırından başlatılır.
+derslerini kapsamaktadır. Paket isteğe bağlıdır ve Çalışma Kartları planıyla (tek seferlik 2.000 TL)
+açılır. Kurulum **Desteler** sekmesinin en
+üstündeki **TUS Kartları** satırından başlatılmaktadır.
 
 <a id="what-is-included"></a>
 ## Pakette neler var?
@@ -25,7 +26,7 @@ derslerini kapsamaktadır. Paket isteğe bağlıdır ve ücretsizdir. Kurulum **
 <!-- Uygulamada: TUS Kartları ekranı › "Paket içeriği" bölümü (app/catalog.tsx:208) ve ⓘ bilgi sayfası (help.tusCards.sheet) "Daha fazla bilgi" → bu bölüm -->
 
 Paket aşağıdaki 12 ders destesinden ve bunların altındaki alt destelerden oluşmaktadır. Bütün
-kartlar **TUS Kartları** adlı tek bir üst destenin altında durur.
+kartlar **TUS Kartları** adlı tek bir üst destenin altında durmaktadır.
 
 | Ders | Kart | Alt deste |
 | --- | ---: | ---: |
@@ -45,11 +46,11 @@ kartlar **TUS Kartları** adlı tek bir üst destenin altında durur.
 
 - **Alt destelerin oluşumu:** Paketi hazırlayan kişi kartların bir kısmını konu etiketiyle
   işaretlemiştir ve bu kartlar etiketlerinin alt destesine girmektedir. Etiketsiz kartlar,
-  metinlerindeki konu terimlerine göre bir alt desteye yerleştirilir. Anatomi, FHE, Patoloji ve
+  metinlerindeki konu terimlerine göre bir alt desteye yerleştirilmektedir. Anatomi, FHE, Patoloji ve
   Farmakoloji'nin alt destelerinin tamamı bu ikinci yolla oluşmuştur.
 - **Hiçbir konuya yerleşmeyen kartlar** (toplam 2.612 kart) doğrudan ders destesinde kalmaktadır.
   **TUS Kartları** ekranında bir ders açıldığında bu kartlar **Konuya ayrılmamış kartlar**
-  satırında sayılır ve dersin destesi çalışıldığında bu kartlar da gelir.
+  satırında sayılmakta, dersin destesi çalışıldığında bu kartlar da gelmektedir.
 - Alt destelerin adları ve kart sayıları, kurulumdan önce **TUS Kartları** ekranında bir derse
   dokunularak görülebilmektedir.
 - Kartlar boşluk doldurma (cloze) kartları ve cevabı yazılan temel kartlardır; bazılarında resim
@@ -63,50 +64,53 @@ kartlar **TUS Kartları** adlı tek bir üst destenin altında durur.
 
 <!-- Uygulamada: Desteler › kilitli "TUS Kartları" satırı (app/(tabs)/decks.tsx:1383) → TUS Kartları ekranı (app/catalog.tsx) -->
 
-1. **Desteler** sekmesi açılır. Listenin en üstünde kilit simgeli **TUS Kartları** satırı ve
-   yanında **Ücretsiz aç** yazısı bulunmaktadır.
+1. **Desteler** sekmesi açılır. Listenin en üstünde kilit simgeli **TUS Kartları** satırı
+   bulunmaktadır.
 2. Satıra dokunulur ve içeriği, ders listesini ve kısa bilgileri gösteren **TUS Kartları** ekranı
    açılır.
-3. Alttaki **Kartları ücretsiz aç** düğmesine dokunulur. Ödeme, hesap veya internet bağlantısı
-   gerekmez; paket uygulamanın içinden kurulur.
+3. Alttaki ana düğmeye dokunulur ve Çalışma Kartları planı satın alınır. Paket uygulamanın
+   içinden kurulur.
 4. **Kartlar kuruluyor** penceresi birkaç saniye görünür ve kurulum bitince **Paket açıldı**
    mesajı gelir.
 5. **Tamam**'a dokunulduğunda deste listesine dönülür. **TUS Kartları** artık listede normal bir
    deste olarak yer almaktadır.
 
 Boş bir deste açıldığında **Bu Deste Henüz Boş** ekranındaki **Hazır TUS kartlarını ekle**
-düğmesi de paketi kurar. Kurulum bitince çalışma ekranı doğrudan **TUS Kartları** ile açılır.
+düğmesi de paketi kurmakta ve kurulum bitince çalışma ekranı doğrudan **TUS Kartları** ile
+açılmaktadır.
 İlk açılıştaki **Hoş geldin** sayfasının **Hazır TUS kartları** satırı ise **TUS Kartları**
 ekranını açmaktadır.
 
-Kurulum mevcut destelere, notlara ve tekrar geçmişine dokunmaz. Kurulum yarıda kalırsa koleksiyon
-olduğu gibi kalır ve uygulama kapatılıp yeniden açıldığında kurulum kendiliğinden yeniden denenir.
+Kurulum mevcut destelere, notlara ve tekrar geçmişine dokunmamaktadır. Kurulum yarıda kalırsa
+koleksiyon olduğu gibi kalmakta ve uygulama kapatılıp yeniden açıldığında kurulum kendiliğinden
+yeniden denenmektedir.
 
 Koleksiyonda **TUS Kartları** adlı başka bir deste varsa paket **TUS Kartları 2** adıyla
 kurulmakta, mevcut deste yerinde kalmaktadır.
 
 > **Web sürümünde:** Paket kurulurken tarayıcıya indirildiği için kurulum sırasında internet
-> bağlantısı gerekir.
+> bağlantısı gerekmektedir.
 
 <a id="studying-the-pack"></a>
 ## Paketi çalışma
 
 - Kurulumdan sonra **TUS Kartları** ve ders desteleri kapalı (katlanmış) gelmektedir. Satırın
-  solundaki oka dokunulduğunda dersler, bir derse dokunulduğunda alt desteleri açılır.
+  solundaki oka dokunulduğunda dersler, bir derse dokunulduğunda alt desteleri açılmaktadır.
 - Bir alt deste, bir ders veya paketin tamamı çalışılabilir. Üst deste çalışıldığında altındaki
   bütün kartlar gelmektedir.
-- Bütün kartlar **yeni** kart olarak geldiği için **Yeni** sütunu ilk gün büyük bir sayı gösterir.
+- Bütün kartlar **yeni** kart olarak geldiği için **Yeni** sütunu ilk gün büyük bir sayı
+  göstermektedir.
   TusAnkim'de yeni kartlar için günlük sınır bulunmadığından günde kaç yeni kart açılacağı
   kullanıcıya bırakılmıştır. Bkz. [Deste seçenekleri](06-deck-options.md#daily-limits).
 - Bir seferde tek bir ders veya alt deste seçilmesi ve günlük hedefe ulaşıldığında çalışmanın
   bırakılması yeni kart sayısını sınırlamanın bir yoludur. Ertesi gün tekrarlar öncelikli
   gelmektedir.
-- Paket kartları diğer kartlar gibi çalışılır: cevap düğmeleri, bayraklar, askıya alma, gömme,
-  **Özel çalışma** ve filtrelenmiş desteler aynı şekilde kullanılır. Tekrarlar istatistiklerde
-  görünür.
+- Paket kartları diğer kartlar gibi çalışılmaktadır: cevap düğmeleri, bayraklar, askıya alma,
+  gömme, **Özel çalışma** ve filtrelenmiş desteler aynı şekilde kullanılmakta, tekrarlar
+  istatistiklerde görünmektedir.
 - İstenmeyen bir ders silinemez, ancak kapalı tutulabilir veya kartları askıya alınabilir. Bunun
-  için **Kartlarım** ekranında `deck:"TUS Kartları::Anatomi"` gibi bir arama yapılır, **Tümünü
-  seç** ve ardından **Diğer › Askıya al / askıdan çıkar** seçilir. Bkz.
+  için **Kartlarım** ekranında `deck:"TUS Kartları::Anatomi"` gibi bir arama yapılmakta, **Tümünü
+  seç** ve ardından **Diğer › Askıya al / askıdan çıkar** seçilmektedir. Bkz.
   [Kartlarım ve arama](10-browser-and-search.md).
 
 <a id="editing"></a>
@@ -115,22 +119,22 @@ kurulmakta, mevcut deste yerinde kalmaktadır.
 <!-- Uygulamada: Not düzenleme ekranı, paket notu açıkken bilgi satırı (help.tusCards.editorHint, app/editor.tsx:1140 yakını) "Daha fazla bilgi" → bu bölüm -->
 
 Paket kartları diğer notlar gibi düzenlenebilmektedir. Not, çalışma ekranında kartın menüsündeki
-**Notu düzenle** ile veya **Kartlarım** ekranından açılır.
+**Notu düzenle** ile veya **Kartlarım** ekranından açılmaktadır.
 
 - Bütün alanların metni değiştirilebilir; biçimlendirme, resim ve ses eklenebilir, boşluk doldurma
   numarası eklenip çıkarılabilir.
 - Etiket eklenip çıkarılabilir, not işaretlenebilir ve kartlara bayrak konabilir.
-- Düzenleme kartların çalışma durumunu ve tekrar geçmişini değiştirmez. Bir boşluk numarası
-  silindiğinde o kart boş kalır ve **Boş kartlar** ile temizlenebilir.
+- Düzenleme kartların çalışma durumunu ve tekrar geçmişini değiştirmemektedir. Bir boşluk numarası
+  silindiğinde o kart boş kalmakta ve **Boş kartlar** ile temizlenebilmektedir.
 
 > **Dikkat:** Paket kartlarında yapılan metin değişiklikleri yedeklere ve dışa aktarılan dosyalara
-> girmez. Ayrıntı: [Yedekler ve dışa aktarma](#backups-and-export).
+> girmemektedir. Ayrıntı: [Yedekler ve dışa aktarma](#backups-and-export).
 
 <a id="what-you-cannot-change"></a>
 ## Değiştirilemeyenler
 
 Paketin yapısı korunmaktadır. Aşağıdaki işlemler paket kartlarında ve destelerinde kullanılamaz;
-ilgili seçenek menüde görünmez ya da dokunulduğunda kısa bir açıklama çıkar.
+ilgili seçenek menüde görünmemekte ya da dokunulduğunda kısa bir açıklama çıkmaktadır.
 
 | İşlem | Ne olur? |
 | --- | --- |
@@ -146,22 +150,23 @@ ilgili seçenek menüde görünmez ya da dokunulduğunda kısa bir açıklama ç
 ## İçerik güncellemeleri
 
 Kartlardaki düzeltmeler uygulama güncellemesiyle gelmektedir. Güncellemeden sonra uygulama ilk
-açıldığında paket kendiliğinden yenilenir; kullanıcının bir işlem yapması gerekmez.
+açıldığında paket kendiliğinden yenilenmekte, kullanıcının bir işlem yapması gerekmemektedir.
 
 **Korunanlar:**
 
 - Her kartın çalışma durumu: aralıklar, vadeler, bayraklar, askıya alınmış ve gömülmüş kartlar.
 - Tekrar geçmişi ve istatistikler.
-- Metni değiştirilmiş notlar: alanları, etiketleri ve kartları değiştirilmiş hâliyle kalır ve bu
-  notlara o güncellemedeki düzeltme uygulanmaz.
+- Metni değiştirilmiş notlar: alanları, etiketleri ve kartları değiştirilmiş hâliyle kalmakta ve
+  bu notlara o güncellemedeki düzeltme uygulanmamaktadır.
 
 **Paketteki hâline dönenler:**
 
 - Metni değiştirilmemiş notlar. Bu notlara eklenen etiketler ve işaretler de paketteki hâline
-  döner.
+  dönmektedir.
 - Paket destelerinin ayarları ve katlanma durumu. Bkz. [Ayar grupları](#presets).
 
-Yeni paket yüklenemezse eski paket yerinde kalır ve bir sonraki açılışta yeniden denenir.
+Yeni paket yüklenemezse eski paket yerinde kalmakta ve yükleme bir sonraki açılışta yeniden
+denenmektedir.
 
 <a id="backups-and-export"></a>
 ## Yedekler ve dışa aktarma
@@ -180,8 +185,8 @@ olarak girmemektedir. Çalışmanın ne kadarının korunduğu kullanılan yola 
 - Aynı cihazda bir yedek geri yüklendiğinde paket yeniden kurulmakta ve yedekteki çalışma durumu
   kartlara uygulanmaktadır.
 - Paket kartlarını içeren bir dosya (`.apkg`, `.colpkg` veya metin) içe aktarılamaz.
-- Bir `.colpkg` dosyası içe aktarılıp koleksiyon değiştirildiğinde paket baştan kurulur ve kartları
-  yeni olarak başlar. İçe aktarmadan önce alınan güvenlik yedeği geri yüklenerek eski duruma
+- Bir `.colpkg` dosyası içe aktarılıp koleksiyon değiştirildiğinde paket baştan kurulmakta ve
+  kartları yeni olarak başlamaktadır. İçe aktarmadan önce alınan güvenlik yedeği geri yüklenerek eski duruma
   dönülebilmektedir.
 
 Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md) ve
@@ -191,28 +196,31 @@ Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md) ve
 ## Yeni bir cihaza geçerken
 
 Uygulamanın yedekleri cihazın içinde durmaktadır. **Yedekler › Paylaş** ile gönderilen yedek bir
-Anki paketine çevrilir ve bu dosyada da paket kartları ve çalışma durumları bulunmaz. Paketteki
-ilerlemeyi bir dosyayla başka cihaza taşımanın uygulama içinde bir yolu yoktur.
+Anki paketine çevrilmekte ve bu dosyada da paket kartları ve çalışma durumları bulunmamaktadır.
+Paketteki ilerleme bir dosyayla başka cihaza taşınamamaktadır; hesap eşitlemesi açıksa ilerleme
+yeni cihaza hesapla gelmektedir.
 
-Yeni cihazda şu adımlar izlenir:
+Eşitleme kullanılmıyorsa yeni cihazda şu adımlar izlenir:
 
 1. Paket dışındaki desteler `.colpkg` dosyasıyla içe aktarılır. Bkz.
    [İçe ve dışa aktarma](14-import-export.md).
-2. Paket **Desteler › TUS Kartları › Kartları ücretsiz aç** ile yeniden kurulur.
+2. Paket **Desteler › TUS Kartları** ekranındaki ana düğmeyle yeniden kurulur; aynı Apple hesabıyla
+   yapılan satın alma geri yüklenir.
 3. Paket kartları yeni kart olarak başlar. Daha önce iyi bilinen dersler **Kolay** düğmesiyle
    hızlıca geçilebilir.
 
 <a id="remove-the-pack"></a>
 ## Paketi kaldırma
 
-Paketi tek başına kaldırmanın bir yolu yoktur; desteleri ve kartları silinemez. Çalışılmak
+Paket tek başına kaldırılamamaktadır; desteleri ve kartları silinemez. Çalışılmak
 istenmeyen bölümler kapalı tutulabilir veya askıya alınabilir
 (bkz. [Paketi çalışma](#studying-the-pack)).
 
 Paket yalnızca **Ayarlar › Veri yönetimi › Koleksiyonu sıfırla** ile kaldırılmaktadır. Bu komut
 paketle birlikte **koleksiyonun tamamını**, yani bütün desteleri, kartları ve tekrar geçmişini
-siler. Silmeden önce geri yüklenebilir bir güvenlik yedeği alınır. Sıfırlamadan sonra **TUS
-Kartları** yeniden kilitli görünür ve **Kartları ücretsiz aç** ile tekrar kurulabilir. Ayrıntılar:
+silmektedir. Silmeden önce geri yüklenebilir bir güvenlik yedeği alınmaktadır. Sıfırlamadan sonra
+**TUS Kartları** yeniden kilitli görünmekte ve paket ekranındaki ana düğmeyle tekrar
+kurulabilmektedir. Ayrıntılar:
 [Yedekler ve bakım](15-backups-and-maintenance.md#reset-progress).
 
 <a id="presets"></a>
@@ -222,11 +230,11 @@ Kartları** yeniden kilitli görünür ve **Kartları ücretsiz aç** ile tekrar
 
 Paket, **TUS Kartları** adlı kendi **ayar grubuyla** gelmektedir. Uygulamanın paket dışındaki
 destelere verdiği varsayılan ayar grubunun adı da **TUS Kartları**'dır. **Deste seçenekleri**'nin
-üstündeki **Ayar grubu** satırı adın yanında kaç destenin bu grubu kullandığını gösterir (**N
-deste**) ve iki grup bu sayıyla ayırt edilir.
+üstündeki **Ayar grubu** satırı adın yanında kaç destenin bu grubu kullandığını göstermekte (**N
+deste**) ve iki grup bu sayıyla ayırt edilmektedir.
 
 - Karışıklığı önlemek için paket dışındaki ayar grubu **Ayar grubu işlemleri › Ayar grubunu
-  yeniden adlandır** ile yeniden adlandırılabilir. Bu ad güncellemelerden etkilenmez.
+  yeniden adlandır** ile yeniden adlandırılabilmektedir. Bu ad güncellemelerden etkilenmemektedir.
 - Paketin ayar grubundaki değerler değiştirilebilir veya paket destelerine başka bir ayar grubu
   verilebilir. Ancak bir içerik güncellemesinden sonra paket desteleri yeniden paketin kendi ayar
   grubuna ve onun ilk değerlerine döndüğü için güncellemeden sonra ayarların kontrol edilmesi

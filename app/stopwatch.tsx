@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Animated, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../components/AppText';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation, useRouter } from 'expo-router';
@@ -19,9 +19,11 @@ import StopwatchAlertsSheet from '../components/stopwatch/StopwatchAlertsSheet';
 import SessionActionsMenu, { type SessionMenuItem } from '../components/stopwatch/SessionActionsMenu';
 import StudyToolsMenu, { STUDY_TOOLS_FAB_SIZE } from '../components/stopwatch/StudyToolsMenu';
 import { studyTypeLabel } from '../components/stopwatch/StudyTypeChips';
-import { BellIcon, CalendarIcon, GearIcon, PlusIcon } from '../components/stopwatch/StopwatchIcons';
+import { BellIcon, CalendarIcon, GearIcon } from '../components/stopwatch/StopwatchIcons';
+import { PlusIcon } from '../components/ui/icons';
+import { Type } from '../components/ui/tokens';
 import { useCenteredInset } from '../hooks/useCenteredInset';
-import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../constants/theme';
+import { Spacing, useThemeColors, type ColorScheme } from '../constants/theme';
 import { useAppSettings, useCollectionInvalidation } from '../contexts/AppContext';
 import { useDeferredScreenSnapshot } from '../hooks/useDeferredScreenSnapshot';
 import { useI18n } from '../hooks/useI18n';
@@ -524,16 +526,14 @@ export default function StopwatchScreen() {
 
                 <View style={styles.sectionHeader}>
                     <Text style={styles.sectionTitle} accessibilityRole="header">{l('Son çalışmaların', 'Recent study')}</Text>
-                    <TouchableOpacity
-                        style={styles.addButton}
+                    <Button
+                        variant="plain"
+                        label={l('Çalışma ekle', 'Add session')}
+                        icon={<PlusIcon color={colors.accent} size={20} />}
                         onPress={() => openEditor(null)}
-                        hitSlop={{ top: 12, right: 8, bottom: 12, left: 8 }}
-                        accessibilityRole="button"
                         accessibilityLabel={l('Geçmiş çalışma ekle', 'Add a past session')}
-                    >
-                        <PlusIcon color={colors.info} size={18} />
-                        <Text style={styles.addText}>{l('Çalışma ekle', 'Add session')}</Text>
-                    </TouchableOpacity>
+                        style={styles.addButton}
+                    />
                 </View>
 
                 {/* Pulling the timeline opens the refresh gap under the pinned title. */}
@@ -658,9 +658,9 @@ function createStyles(colors: ColorScheme, inset: number) {
             paddingTop: Spacing.lg,
             paddingBottom: Spacing.xs,
         },
-        sectionTitle: { fontSize: FontSize.lg, fontWeight: '600', color: colors.textPrimary },
+        sectionTitle: { ...Type.sectionTitle, color: colors.textPrimary },
         signal: { paddingHorizontal: Spacing.lg + inset, paddingTop: Spacing.md },
-        addButton: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs },
-        addText: { fontSize: FontSize.md, fontWeight: '600', color: colors.info },
+        // The kit's text button; its boxless hit area overlaps the header's padding.
+        addButton: { marginRight: -Spacing.md, marginVertical: -Spacing.sm },
     });
 }

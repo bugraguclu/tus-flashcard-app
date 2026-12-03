@@ -8,7 +8,10 @@ import { daysUntil } from '../lib/examCountdown';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isCurrent = (path: string) => currentPath === path || currentPath.startsWith(path + '/');
 const groups = NAV_GROUPS.map((group) => {
-  const items = group.items.map((item) => ({ ...page(item.id), hint: item.hint })).filter((p) => p.published);
+  const items = group.items
+    .filter((item) => !item.footerOnly)
+    .map((item) => ({ ...page(item.id), hint: item.hint }))
+    .filter((p) => p.published);
   return { ...group, items, active: items.some((item) => isCurrent(item.path)) };
 });
 const links = NAV_LINK_IDS.map(page);
@@ -28,7 +31,7 @@ const nextExam = exams.find((exam) => exam.days >= 0);
         ))}
         <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" data-exam-fallback hidden={Boolean(nextExam)}>
           <span>Günde 100 kart ücretsiz ve reklamsız</span>
-          <span class="top-bar-cta">Hemen dene<span class="sr-only"> (yeni sekmede açılır)</span></span>
+          <span class="top-bar-cta">Ücretsiz başla<span class="sr-only"> (yeni sekmede açılır)</span></span>
         </a>
       </p>
       <ul role="list" class="top-bar-links">
@@ -90,7 +93,7 @@ const nextExam = exams.find((exam) => exam.days >= 0);
       <button id="site-search-open" type="button" aria-label="Sitede ara" aria-haspopup="dialog" aria-controls="site-search" aria-keyshortcuts="Control+K Meta+K" hidden>
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 4 4" /></svg>
       </button>
-      <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="button-primary">Ücretsiz dene</a>
+      <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="button-primary">Ücretsiz başla</a>
       <button id="mobile-nav-open" type="button" aria-label="Menüyü aç" aria-haspopup="dialog" aria-controls="mobile-nav-dialog">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </button>
@@ -119,7 +122,7 @@ const nextExam = exams.find((exam) => exam.days >= 0);
     ))}
     {links.map((item) => <a href={link(item.path)} class="drawer-link" aria-current={isCurrent(item.path) ? 'page' : undefined}>{item.navLabel}</a>)}
   </nav>
-  <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="button-primary drawer-action">Uygulamayı dene</a>
+  <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="button-primary drawer-action">Ücretsiz başla</a>
 </dialog>
 <SiteSearch />
 <style>
@@ -146,7 +149,12 @@ const nextExam = exams.find((exam) => exam.days >= 0);
     /* border-box: the shade must not repeat into the bottom border row, or its darkest line shows there. */
     background: linear-gradient(to bottom, #080c1066, #080c1000) border-box; border-bottom-color: transparent;
   }
-  :global(html[data-hero-header]) .site-header:not([data-solid]) .top-bar { background: #0b5e55; }
+  /* Over the photo the strip takes the shown slide's colour (heroCarousel sets --hero-strip), so a
+     teal band does not sit on an orange or purple photo; it eases between colours with the slides. */
+  :global(html[data-hero-header]) .site-header:not([data-solid]) .top-bar { background: var(--hero-strip, #0b5e55); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-hero-header]) .top-bar { transition: background-color 500ms ease-in-out; }
+  }
   :global(html[data-hero-header]) .site-header:not([data-solid]) .brand img { filter: brightness(0) invert(1); }
   :global(html[data-hero-header]) .site-header:not([data-solid]) :is(.nav-trigger, #site-search-open, #mobile-nav-open) { color: #fff; }
   :global(html[data-hero-header]) .site-header:not([data-solid]) .header-actions .button-primary { background: #fff; color: #24292c; }

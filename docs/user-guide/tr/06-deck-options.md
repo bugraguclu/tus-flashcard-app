@@ -72,12 +72,12 @@ bir koleksiyonda adı **TUS Kartları**) silinememektedir. Yeni oluşturulan des
 grubunu değil, bu grubu kullanmaktadır.
 
 **Kaydet ve tüm alt destelere uygula** onay sormadan kaydetmektedir. Ardından destenin her düzeydeki
-alt destesi bu gruba geçer ve tekrar limiti için seçili sekme onlara da uygulanmaktadır:
+alt destesi bu gruba geçmekte ve tekrar limiti için seçili sekme onlara da uygulanmaktadır:
 
 - **Bu deste** veya **Yalnızca bugün** sekmesi seçiliyse bu destenin değerleri kopyalanmaktadır.
 - **Ayar grubu** sekmesi seçiliyse alt destelerin kendi limitleri kaldırılmaktadır.
 
-Filtrelenmiş desteler bu işlemden etkilenmez. İşlem sonunda kaç alt destenin gruba geçtiği
+Filtrelenmiş desteler bu işlemden etkilenmemektedir. İşlem sonunda kaç alt destenin gruba geçtiği
 gösterilmektedir.
 
 **Örnek:** Farmakoloji ve Patoloji aynı grubu kullanmaktadır. Patoloji'nin öğrenme adımları
@@ -101,9 +101,10 @@ sayısını yazmakta ve **Tekrar limitini artır** düğmesini göstermektedir.
 Limitin üç sekmesi bulunmaktadır:
 
 - **Ayar grubu:** Grubu kullanan bütün destelerin ortak değeri.
-- **Bu deste:** Yalnızca bu destenin kalıcı değeri. Boş bırakıldığında grubun değeri geçerli olur.
-- **Yalnızca bugün:** Yalnızca bugüne ait değer. Bir sonraki çalışma gününde, yani **Sonraki günün
-  başlangıcı** saatinde kendiliğinden kalkar. Bkz. [Temel kavramlar](02-key-concepts.md#study-day).
+- **Bu deste:** Yalnızca bu destenin kalıcı değeri. Boş bırakıldığında grubun değeri geçerli
+  olmaktadır.
+- **Yalnızca bugün:** Yalnızca bugün için geçerli değerdir; **Sonraki günün başlangıcı** saatinde
+  yeni çalışma günü başladığında kendiliğinden kalkmaktadır. Bkz. [Temel kavramlar](02-key-concepts.md#study-day).
 
 Kayıt sırasında seçili sekme sonucu etkilemektedir: **Ayar grubu** sekmesinde kaydedildiğinde bu
 destenin kendi ve bugünlük değerleri, **Bu deste** sekmesinde kaydedildiğinde ise bugünlük değer
@@ -111,7 +112,8 @@ kaldırılmaktadır. Ekran o an geçerli olan sekmede, çalışma ekranından a�
 sekmesinde açılmaktadır.
 
 **Örnek:** Patoloji'de bugün 320 tekrar birikmiş ve hepsinin bitirilmesi isteniyorsa **Yalnızca
-bugün** sekmesine 320 yazılıp **Kaydet**'e basılır; ertesi gün grubun değeri yeniden geçerli olur.
+bugün** sekmesine 320 yazılıp **Kaydet**'e basılır; ertesi gün grubun değeri yeniden
+geçerli olmaktadır.
 Aynı işlem **Özel çalışma › Bugünkü tekrar kart limitini artır** ile de yapılabilmektedir.
 
 <a id="limits-from-top"></a>
@@ -124,9 +126,9 @@ de ayrıca geçerli olmaktadır.
 **Limitler en üst desteden başlasın** (varsayılan kapalı, bütün ayar grupları için geçerli):
 
 - **Kapalıyken** bir alt deste doğrudan açıldığında yalnızca o alt destenin ve onun alt destelerinin
-  limitleri uygulanır.
-- **Açıkken** üst destelerin limitleri de uygulanır ve deste listesindeki sayılar da buna göre
-  gösterilir.
+  limitleri uygulanmaktadır.
+- **Açıkken** üst destelerin limitleri de uygulanmakta ve deste listesindeki sayılar da buna göre
+  gösterilmektedir.
 
 **Örnek:** Farmakoloji'nin limiti 100, Farmakoloji::Antibiyotikler'in limiti 80'dir ve bugün
 Farmakoloji'nin başka alt destelerinde 50 tekrar yapılmıştır. Anahtar kapalıyken Antibiyotikler
@@ -137,9 +139,9 @@ doğrudan açılırsa 80 tekrar gelebilmekte, anahtar açıkken en fazla 50 tekr
 <!-- Uygulamada: Deste seçenekleri › Yeni kartlar kartının ? düğmesi (app/deck-options.tsx:1168) "Daha fazla bilgi" → bu bölüm -->
 
 - **Öğrenme adımları** (varsayılan `1m 10m`): Yeni kartın mezun olmadan önce gösterileceği
-  aralıklardır. Adımlar boşlukla ayrılarak yazılır. Birimler `s` (saniye), `m` (dakika), `h` (saat)
-  ve `d` (gün) olup birimsiz sayı dakika sayılır: `1m 10m`, `10m 1h`, `30s 5m 1d`. Alan boş
-  bırakılırsa öğrenme adımı olmaz.
+  aralıklardır. Adımlar boşlukla ayrılarak yazılmaktadır. Birimler `s` (saniye), `m` (dakika),
+  `h` (saat) ve `d` (gün) olup birimsiz sayı dakika sayılmaktadır: `1m 10m`, `10m 1h`, `30s 5m 1d`.
+  Alan boş bırakılırsa öğrenme adımı uygulanmamaktadır.
 - Çalışma sırasında **Tekrar** düğmesi kartı ilk adıma döndürmekte, **İyi** bir sonraki adıma
   geçirmektedir. Son adımda **İyi** kartı mezun etmekte, **Kolay** ise kalan adımları atlamaktadır.
 - **Mezuniyet aralığı (gün)** (varsayılan 1): Son adımda **İyi**'ye basıldığında kartın aldığı ilk
@@ -164,15 +166,16 @@ belirlemektedir.
 Daha önce öğrenilmiş bir kartta **Tekrar** düğmesine basılması **unutma** sayılmaktadır.
 
 - **Yeniden öğrenme adımları** (varsayılan `10m`): Unutulan kart kısa aralıklarla yeniden
-  gösterilir. Alan boş bırakılırsa kart yeniden öğrenmeye girmez ve yeni aralığını hemen alır.
+  gösterilmektedir. Alan boş bırakılırsa kart yeniden öğrenmeye girmemekte ve yeni aralığını hemen
+  almaktadır.
 - **En az aralık (gün)** (varsayılan 1): Yeniden öğrenme bittiğinde kartın alabileceği en kısa
-  aralık. Yeni aralığın eski aralığa oranı **Gelişmiş** kartında ayarlanır. FSRS açıkken bu alan
-  gizlenir.
+  aralık. Yeni aralığın eski aralığa oranı **Gelişmiş** kartında ayarlanmaktadır. FSRS açıkken bu
+  alan gizlenmektedir.
 - **Sürekli unutulan kart eşiği** (varsayılan 8): Kart bu sayıda unutulduğunda **Sürekli Unutulan
-  Kart** olarak işaretlenir ve notuna `leech` etiketi eklenir. İşaret daha sonra eşiğin yarısı
-  kadar unutmada bir yinelenir (8 için 12., 16. …).
+  Kart** olarak işaretlenmekte ve notuna `leech` etiketi eklenmektedir. İşaret daha sonra eşiğin
+  yarısı kadar unutmada bir yinelenmektedir (8 için 12., 16. …).
 - **Eşiğe ulaşıldığında:** **Yalnızca etiketle** (varsayılan) veya **Etiketle ve askıya al**.
-  Askıya alınan kart geri açılana kadar çalışmada gelmez.
+  Askıya alınan kart geri açılana kadar çalışmada gösterilmemektedir.
 
 Bu kartlar **Kartlarım**'da `tag:leech` aramasıyla bulunabilmektedir. Kartın **Kart bilgisi**
 ekranı bu durumda soruyu ve cevabı kısaltmayı, kartı tek bir bilgiye bölmeyi veya konuyu yeniden
@@ -199,17 +202,18 @@ belirlemektedir.
 - **Yeni kart toplama sırası:** **Deste** (varsayılan; deste listesindeki sırayla, alt deste alt
   deste), **Deste, sonra rastgele notlar**, **Artan konum** (önce eklenen önce), **Azalan konum**
   (son eklenen önce), **Rastgele notlar**, **Rastgele kartlar**. Rastgele seçenekler gün içinde
-  aynı karışımı korur.
+  aynı karışımı korumaktadır.
 - **Yeni kart sıralaması:** Toplanan kartların sırası. Varsayılan değer **Kart türü, sonra toplanma
-  sırası**'dır; örneğin ön → arka kartlar ters kartlardan önce gelir.
+  sırası**'dır; örneğin ön → arka kartlar ters kartlardan önce
+  gelmektedir.
 - **Yeni / tekrar sırası:** **Tekrarlarla karıştır** (varsayılan), **Tekrarlardan önce göster**
   veya **Tekrarlardan sonra göster**.
 - **Gün aşan öğrenme / tekrar sırası:** Adımı ertesi güne kalan öğrenme kartları için aynı üç
   seçenek.
 - **Tekrar sıralaması:** Vadesi gelmiş tekrarlardan hangisinin önce geleceği. Varsayılan değer
   **Zamanı gelen, sonra rastgele**'dir. FSRS açıkken kolaylık sıralarının yerinde zorluk sıraları ve
-  **Hatırlanabilirlik artan / azalan** seçenekleri görünür. FSRS kapatıldığında hatırlanabilirlik
-  sırası **Göreli gecikmişlik** olur.
+  **Hatırlanabilirlik artan / azalan** seçenekleri görünmektedir. FSRS kapatıldığında
+  hatırlanabilirlik sırası **Göreli gecikmişlik** olmaktadır.
 
 Bir üst deste çalışıldığında bütün alt destelerin kartları üst destenin ayar grubundaki sırayla
 gelmektedir.
@@ -231,21 +235,24 @@ cevabını göstermemektedir.
 
 - **Yeni kardeş kartları göm**, **Tekrar kardeş kartları göm** ve **Gün aşan öğrenme kardeşlerini
   göm** birbirinden bağımsızdır ve üçü de varsayılan olarak kapalıdır.
-- Öğrenmedeki bir kart, yeni veya tekrar kardeşi nedeniyle gömülmez.
-- Gömülen kart silinmez ve askıya alınmaz; ertesi gün kendiliğinden gelir. Kart destenin genel
-  bakış ekranındaki **N gömülü kartı şimdi aç** düğmesiyle hemen geri getirilebilir. Bkz.
+- Öğrenmedeki bir kart, yeni veya tekrar kardeşi nedeniyle gömülmemektedir.
+- Gömülen kart silinmemekte ve askıya alınmamakta, ertesi gün kendiliğinden gelmektedir. Kart
+  destenin genel bakış ekranındaki **N gömülü kartı şimdi aç** düğmesiyle hemen geri
+  getirilebilmektedir. Bkz.
   [Desteler](04-decks.md).
 
 <a id="audio"></a>
 ## Ses
 <!-- Uygulamada: Deste seçenekleri › Ses kartının ? düğmesi (app/deck-options.tsx:1435) "Daha fazla bilgi" → bu bölüm -->
 
-- **Sesi otomatik oynat** (varsayılan açık): Kartın bir yüzü açıldığında o yüzdeki ses başlar. Bunun
+- **Sesi otomatik oynat** (varsayılan açık): Kartın bir yüzü açıldığında o yüzdeki ses
+  başlamaktadır. Bunun
   için **Ayarlar › İnceleme › Gelişmiş › Sesi otomatik oynat** da açık olmalıdır.
 - **Ses oynatma hızı** (varsayılan **1.0x**): Bu gruptaki kartların seslerinin hızı; **0.75x** ile
-  **2.0x** arasında seçilir.
+  **2.0x** arasında seçilebilmektedir.
 - **Cevabı yeniden oynatırken soruyu atla** (varsayılan kapalı): Cevap tarafında ses yeniden
-  oynatıldığında soru yüzünün sesleri çalmaz. Otomatik oynatmayı etkilemez.
+  oynatıldığında soru yüzünün sesleri çalmamaktadır. Ayar otomatik oynatmayı
+  etkilememektedir.
 
 Ses, zamanlayıcı ve otomatik ilerleme ayarları kartın bulunduğu destenin ayar grubundan
 okunmaktadır.
@@ -255,12 +262,12 @@ okunmaktadır.
 <!-- Uygulamada: Deste seçenekleri › Zamanlayıcılar kartının ? düğmesi (app/deck-options.tsx:1459) "Daha fazla bilgi" → bu bölüm -->
 
 - **En fazla cevap süresi** (varsayılan 60 sn): Bir cevap için istatistiklere en fazla bu kadar süre
-  yazılır ve ekran zamanlayıcısı da bu sürede durur. On dakikanın üzerindeki değerlerde ara verilen
-  süre de çalışma süresi sayılabilir.
+  yazılmakta ve ekran zamanlayıcısı da bu sürede durmaktadır. On dakikanın üzerindeki değerlerde ara
+  verilen süre de çalışma süresi sayılabilmektedir.
 - **Ekran zamanlayıcısını göster** (varsayılan kapalı): Çalışma sırasında kartta geçen süreyi
-  gösterir.
+  göstermektedir.
 - **Cevap gösterilince ekran zamanlayıcısını durdur** (varsayılan kapalı): Yalnızca görünen sayacı
-  dondurur; istatistiğe yazılan süre cevap düğmesine basılana kadar sayılmaya devam eder.
+  dondurmaktadır; istatistiğe yazılan süre cevap düğmesine basılana kadar sayılmaya devam etmektedir.
 
 <a id="auto-advance"></a>
 ## Otomatik ilerleme
@@ -272,17 +279,18 @@ ilerleme** açıkken çalışmakta, süreleri ise bu karttan almaktadır. İki s
 yapılmamaktadır.
 
 - **Soruyu gösterme süresi** ve **Cevabı gösterme süresi** (saniye, varsayılan 0): `0` o aşamayı
-  kapatır; `2,5` gibi ondalık değerler de yazılabilir.
+  kapatmaktadır; `2,5` gibi ondalık değerler de yazılabilmektedir.
 - **Soru süresi dolunca:** **Cevabı göster** (varsayılan) veya **Yalnızca süre uyarısı göster**.
 - **Cevap süresi dolunca:** **Kartı göm** (varsayılan), **Tekrar olarak yanıtla**, **Zor olarak
   yanıtla**, **İyi olarak yanıtla** veya **Yalnızca süre uyarısı göster**.
-- **Sesin bitmesini bekle** (varsayılan açık): O yüzdeki ses bitmeden işlem yapılmaz.
+- **Sesin bitmesini bekle** (varsayılan açık): O yüzdeki ses bitmeden işlem yapılmamaktadır.
 
 Bir menü veya çizim alanı açıkken ya da uygulama arka plandayken süre durmaktadır. Otomatik verilen
 cevaplar normal bir cevap gibi tekrar geçmişine yazılmaktadır.
 
 **Örnek:** Soru 8, cevap 5 saniye gösterilecek şekilde ayarlanıp iki işlemde de **Yalnızca süre
-uyarısı göster** seçildiğinde uygulama kullanıcı yerine cevap vermez. Bu durumda yalnızca
+uyarısı göster** seçildiğinde uygulama kullanıcı yerine cevap
+vermemektedir. Bu durumda yalnızca
 sürenin dolduğu hatırlatılmaktadır.
 
 <a id="easy-days"></a>
@@ -295,21 +303,22 @@ ayardır. Haftanın her günü için bir düğme bulunmaktadır (**Pzt** … **P
 hesaplanan aralıkların vadesi yakın günlere biraz kaydırılmaktadır. Bu özellik hem klasik
 zamanlayıcıda hem FSRS'te çalışmaktadır.
 
-- Mevcut vadeler yerinde kalır ve değişiklik bundan sonra hesaplanan aralıklara uygulanır. FSRS
-  açıkken **Değişiklikte kartları yeniden zamanla** ile mevcut vadeler de taşınabilir.
+- Mevcut vadeler yerinde kalmakta ve değişiklik bundan sonra hesaplanan aralıklara
+  uygulanmaktadır. FSRS açıkken **Değişiklikte kartları yeniden zamanla** ile mevcut vadeler de
+  taşınabilmektedir.
 - En az bir günün **Normal** kalması gerekmektedir.
 - Bütün günlerin aynı seviyeye indirilmesi toplam yükü azaltmamakta, yalnızca dağılımı
   değiştirmektedir.
 
-**Örnek:** Cumartesi günleri deneme sınavına giriliyorsa **Cmt** **Azaltılmış** yapılabilir; o güne
+**Örnek:** Cumartesi günleri deneme sınavına giriliyorsa **Cmt** **Azaltılmış** yapılabilmektedir; o güne
 düşecek tekrarların bir bölümü komşu günlere kaymaktadır.
 
 <a id="advanced"></a>
 ## Gelişmiş
 <!-- Uygulamada: Deste seçenekleri › Gelişmiş kartının ? düğmesi (app/deck-options.tsx:1549) "Daha fazla bilgi" → bu bölüm -->
 
-- **En fazla aralık (gün)** (varsayılan 36500): Hiçbir tekrar aralığı bu değerden uzun olmaz. 180
-  günün altındaki değerler iyi bilinen kartları da sık getirir.
+- **En fazla aralık (gün)** (varsayılan 36500): Hiçbir tekrar aralığı bu değerden uzun
+  olmamaktadır. 180 günün altındaki değerler iyi bilinen kartları da sık getirmektedir.
 
 Aşağıdaki ayarlar yalnızca FSRS kapalıyken görünmekte, FSRS açıkken yerlerinde kısa bir açıklama
 durmaktadır:
@@ -331,7 +340,7 @@ olduğu gibi kalmaktadır. Değişikliğin etkisinden emin olunmadığında vars
 
 **Deste açıklaması**, desteye ait serbest bir metin alanıdır. Yazılan metin destenin genel bakış ekranında **DESTE AÇIKLAMASI** başlığıyla,
 çalışma ekranında ise kart yokken iki satır olarak görünmektedir. Açıklama **Kaydet** ile
-kaydedilir ve **Desteler** sekmesindeki **••• › Açıklamayı düzenle** ile de
+kaydedilmekte ve **Desteler** sekmesindeki **••• › Açıklamayı düzenle** ile de
 değiştirilebilmektedir.
 
 <a id="saving"></a>

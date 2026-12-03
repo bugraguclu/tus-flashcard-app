@@ -11,8 +11,8 @@ export const PRICING_MODE: 'three-segment' | 'free-beta' = 'three-segment';
 
 /** Current access and future pricing are deliberately separate. */
 export const ACCESS = {
-  betaDescription: 'Ücretsiz plan ödeme ya da kart bilgisi istemeden kullanılır. Web ile senkronizasyon şu an açık değil.',
-  plannedLaunchDescription: 'Üç plan var: Ücretsiz (0 TL, günde 100 kart reklamsız; limiti aşınca reklam), Gold (aylık 100 TL, reklamsız ve kart limiti olmadan) ve Çalışma Kartları (tek seferlik 2.000 TL, 9.575 karta ömür boyu erişim).',
+  betaDescription: 'Ücretsiz plan, ödeme ya da kart bilgisi istenmeden kullanılır. Hesap açıldığında veriler iPhone ile web arasında senkronize edilir; hesap açılmazsa veriler cihazda saklanır.',
+  plannedLaunchDescription: 'Üç plan bulunmaktadır: Ücretsiz (0 TL; günde 100 kart reklamsızdır, limit aşıldığında reklam gösterilmektedir), Gold (aylık 100 TL; reklamsız ve kart limitsizdir) ve Çalışma Kartları (tek seferlik 2.000 TL; 9.575 karta ömür boyu erişim içermektedir).',
 } as const;
 
 /** Publish /gizlilik/, /kullanim-kosullari/, /destek/ routes and footer links. */
@@ -26,7 +26,7 @@ export const SITE = {
   domain: 'tusankim.com',
   tagline: 'TUS için günlük kart tekrarı.',
   description:
-    'TUS için 9.575 hazır kart, FSRS-6 aralıklı tekrar ve çalışma takibi. iPhone için geliştirilen TusAnkim’i tarayıcıda ücretsiz dene.',
+    'TUS için 9.575 hazır kart, FSRS-6 aralıklı tekrar ve çalışma takibi. TusAnkim iPhone’da ve web’de birlikte çalışır; kayıt olmadan ücretsiz başlanır.',
   disclaimer:
     'TusAnkim bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir.',
   webAppUrl,

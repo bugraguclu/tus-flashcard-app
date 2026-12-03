@@ -15,17 +15,17 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 **Ayarlar**, uygulamanın görünümünü ve çalışma ekranının davranışını belirlemektedir. Günlük
 limitler, öğrenme adımları ve zamanlayıcı gibi deste kuralları ise
-[Deste seçenekleri](06-deck-options.md) ekranında yer alır.
+[Deste seçenekleri](06-deck-options.md) ekranında yer almaktadır.
 
 <a id="open-settings"></a>
 ## Ayarları açma
 
-- **Desteler** ekranının altındaki **Ayarlar** düğmesi Ayarlar'ı açar.
+- Ayarlar, **Desteler** ekranının altındaki **Ayarlar** düğmesiyle açılmaktadır.
 - Çalışma sırasında gösterilecek kart kalmadığında (**Şimdilik hepsi bu kadar**) çıkan **Bekleme
   ayarları** düğmesi de Ayarlar'ı açmaktadır.
 
-Ayarlar sekiz kategoriden oluşmaktadır. Bir kategoriye dokunulduğunda sayfası açılır; sol üstteki
-geri oku kategori listesine döndürür.
+Ayarlar sekiz kategoriden oluşmaktadır. Bir kategoriye dokunulduğunda sayfası açılmakta, sol
+üstteki geri oku kategori listesine döndürmektedir.
 
 | Kategori | İçinde ne var? |
 | --- | --- |
@@ -39,44 +39,43 @@ geri oku kategori listesine döndürür.
 | **Hakkında** | Sürüm, yardım, gizlilik politikası, destek |
 
 > **Web sürümünde:** Geniş bir pencerede, çalışma ekranının yanındaki kenar çubuğunda da
-> **Ayarlar** düğmesi bulunur.
+> **Ayarlar** düğmesi bulunmaktadır.
 
 <a id="search-settings"></a>
 ## Ayar arama
 
 Kategori listesinin üstündeki **Ara…** kutusu kategori adlarında, kategorilerin altındaki
 başlıklarda ve sayfalardaki ayarların adlarında arama yapmaktadır. Bir ayarın adı yazıldığında (ör.
-"zaman kutusu" veya "ses hızı") ayarın bulunduğu kategori listelenir ve altında eşleşen ayarın adı
-yazar. Büyük/küçük harf ve Türkçe harfler fark etmez: "ice aktar" **İçe ve dışa aktar**'ı bulur.
-Yazılan her kelimenin bir kelimenin başıyla eşleşmesi gerekmektedir; bu nedenle "art" yazmak
-"kart"ı bulmaz.
+"zaman kutusu" veya "ses hızı") ayarın bulunduğu kategori listelenmekte ve altında eşleşen ayarın
+adı yer almaktadır. Büyük/küçük harf ve Türkçe harfler fark etmemektedir: "ice aktar" **İçe ve
+dışa aktar**'ı bulmaktadır. Yazılan her kelimenin bir kelimenin başıyla eşleşmesi gerekmektedir;
+bu nedenle "art" yazmak "kart"ı bulmamaktadır.
 
 <a id="saving"></a>
 ## Değişiklikleri kaydetme
 
-Ayarlar'da yapılan değişiklik hemen önizlenir; tema veya dil değiştirildiğinde ekran anında
-değişmektedir. Ancak değişiklik **Kaydet**'e dokunulana kadar saklanmaz.
+Ayarlar'da yapılan değişiklik hemen önizlenmekte, tema veya dil değiştirildiğinde ekran anında
+değişmektedir. Ancak değişiklik **Kaydet**'e dokunulana kadar saklanmamaktadır.
 
 1. Ayarlar değiştirilir.
 2. Sağ üstteki **Kaydet** düğmesine dokunulur. Düğme kısa bir süre **✓ Kaydedildi** olarak
-   görünür.
+   görünmektedir.
 
 Kaydetmeden çıkılmak istendiğinde **Kaydedilmemiş değişiklikler** sorusu gelmektedir. **Tamam**
-değişiklikleri atarak çıkar, **İptal** sayfada kalır.
+değişiklikleri atarak çıkmakta, **İptal** ise sayfada kalmaktadır.
 
-- iPhone'da ekranın sol kenarından geri kaydırmak Ayarlar'ı tamamen kapatır; kaydedilmemiş
-  değişiklik varsa ekran yerine döner ve önce soru sorar. Bir kategoriden listeye dönmek için sol
+- iPhone'da ekranın sol kenarından geri kaydırmak Ayarlar'ı tamamen kapatmaktadır; kaydedilmemiş
+  değişiklik varsa ekran yerine dönmekte ve önce soru sormaktadır. Bir kategoriden listeye dönmek için sol
   üstteki geri oku kullanılmalıdır.
-- **Varsayılan ayarlara dön** ve **Veri yönetimi** komutları **Kaydet** beklemez; onaylandıkları
+- **Varsayılan ayarlara dön** ve **Veri yönetimi** komutları **Kaydet** beklememekte, onaylandıkları
   anda çalışmaktadır.
-- **Bildirimler** anahtarı açıldığında izin sorusu hemen gelir; seçim yine **Kaydet** ile
-  saklanır.
+- **Bildirimler** anahtarı açıldığında izin sorusu hemen gelmekte, seçim yine **Kaydet** ile
+  saklanmaktadır.
 - Ayarlar cihazdaki koleksiyonla birlikte saklanmakta ve yedeklere girmektedir. Bir yedek geri
-  yüklendiğinde ayarlar da o yedekteki hâline döner. Yedek Ayarlar'dan açılan **Yedekler**
+  yüklendiğinde ayarlar da o yedekteki hâline dönmektedir. Yedek Ayarlar'dan açılan **Yedekler**
   ekranında geri yüklendiyse (ya da bir koleksiyon paketi içe aktarıldıysa) Ayarlar'a dönüldüğünde
-  sayfa geri gelen ayarları gösterir. Bu durumda yalnızca henüz kaydedilmemiş değişiklikler
-  korunur.
-  **Kaydet** geri yüklenen ayarların üzerine eski değerleri yazmaz.
+  sayfa geri gelen ayarları göstermektedir. Bu durumda yalnızca henüz kaydedilmemiş değişiklikler
+  korunmakta, **Kaydet** geri yüklenen ayarların üzerine eski değerleri yazmamaktadır.
 
 <a id="general"></a>
 ## Genel
@@ -86,13 +85,13 @@ değişiklikleri atarak çıkar, **İptal** sayfada kalır.
 
 Seçenekler **Sistem**, **Türkçe** ve **English**'tir. **Sistem** seçiliyken iPhone'un dili Türkçe
 ise uygulama Türkçe, başka bir dil ise İngilizce görünmektedir. Uygulama ilk açılışta Türkçe
-başlar. Çalışma hatırlatmalarının dili de bu seçime uyar.
+başlamakta, çalışma hatırlatmaları da seçilen dilde gelmektedir.
 
 <a id="theme"></a>
 ### Tema
 
 Seçenekler **Sistem**, **Açık** ve **Koyu**'dur (varsayılan: **Açık**). **Sistem**, iPhone'un
-açık/koyu görünüm ayarını izler. Seçilen tema klavyeye, sistem sayfalarına ve üstteki durum
+açık/koyu görünüm ayarını izlemektedir. Seçilen tema klavyeye, sistem sayfalarına ve üstteki durum
 çubuğuna da uygulanmaktadır.
 
 <a id="accent-colour"></a>
@@ -101,25 +100,26 @@ açık/koyu görünüm ayarını izler. Seçilen tema klavyeye, sistem sayfalar�
 Vurgu rengi düğmelerin, seçili sekmenin, anahtarların ve bağlantıların rengidir. Dokuz hazır
 renkten biri (varsayılan: **Turkuaz**) seçilebilir veya **+** ile özel bir renk belirlenebilir.
 Renk, açık ve koyu temada okunaklı kalacak şekilde ayarlanmaktadır. Yanıt düğmelerinin, kart
-durumlarının ve grafiklerin renkleri anlam taşıdığı için değişmez. Bu ayar cihazda kalır ve hesap
-eşitlemesiyle taşınmaz.
+durumlarının ve grafiklerin renkleri anlam taşıdığı için değişmemektedir. Bu ayar cihazda kalmakta,
+hesap eşitlemesiyle taşınmamaktadır.
 
 <a id="text-size"></a>
 ### Yazı boyutu
 
 Kaydırıcı sürüklendiğinde ya da çizgide bir yere dokunulduğunda değer **Küçük**, **Normal**
 (varsayılan), **Büyük** veya **Çok büyük** kademesine oturmaktadır. Sürükleme sırasında yalnızca
-alttaki örnek değişir; parmak kaldırıldığında tüm uygulama yeni boyuta geçer ve değer **Kaydet**
-ile saklanır. Menüler, listeler, düğmeler ve yazı kutuları bu boyutu kullanır; başlıklar ve büyük
-sayılar gövde metninden biraz daha az büyür.
+alttaki örnek değişmekte; parmak kaldırıldığında tüm uygulama yeni boyuta geçmekte ve değer
+**Kaydet** ile saklanmaktadır. Menüler, listeler, düğmeler ve yazı kutuları bu boyutu kullanmakta;
+başlıklar ve büyük sayılar gövde metninden biraz daha az büyümektedir.
 
 Ekranlar bu boyuta göre yerleşmektedir. Desteler'de uzun bir deste adı sayılarla aynı satıra
-sığmazsa sayılar adın altına, aynı sütunlara iner ve böylece bir kelime ortadan bölünmez.
-Kronometre halkası gibi sabit boyutlu çizimlerin içindeki yazılar tasarlandıkları boyutta kalır.
+sığmazsa sayılar adın altına, aynı sütunlara inmekte ve böylece bir kelime ortadan
+bölünmemektedir. Kronometre halkası gibi sabit boyutlu çizimlerin içindeki yazılar tasarlandıkları
+boyutta kalmaktadır.
 
-Kartların içeriği bu ayardan etkilenmez. Kartlar için **Erişilebilirlik** bölümündeki
+Kartların içeriği bu ayardan etkilenmemektedir. Kartlar için **Erişilebilirlik** bölümündeki
 [Kart yakınlaştırma](#accessibility) ayarı kullanılmaktadır. iPhone'un kendi metin boyutu (Ayarlar
-› Ekran ve Parlaklık › Metin Boyutu) bu kademenin üzerine eklenir.
+› Ekran ve Parlaklık › Metin Boyutu) bu kademenin üzerine eklenmektedir.
 
 <a id="editing-preferences"></a>
 ### Düzenleme ve kart tarayıcısı
@@ -139,7 +139,7 @@ Yazarak cevaplama [Çalışma ekranı](05-studying.md) makalesinde anlatılmış
 ## Yeni çalışma ekranı
 
 Bu sayfa çalışma ekranının görünümünü ayarlamaktadır. En üstteki **Yeni çalışma ekranını kullan**
-anahtarı (varsayılan kapalı) yenilenmiş ekranı açar. Yeni ekranda kalan kart sayılarını, süreyi ve
+anahtarı (varsayılan kapalı) yenilenmiş ekranı açmaktadır. Yeni ekranda kalan kart sayılarını, süreyi ve
 tahmini bitişi gösteren bir araç çubuğu bulunmaktadır. Cevaptan sonra beliren geri bildirim,
 **Tekrar**'da sola, diğer düğmelerde sağa kaymaktadır. Sayfadaki diğer seçenekler, **Araç çubuğu
 konumu** dışında, klasik ekranda da geçerlidir.
@@ -165,8 +165,8 @@ konumu** dışında, klasik ekranda da geçerlidir.
 
 **Otomatik ilerleme** anahtarı kartların kendiliğinden ilerlemesini sağlamaktadır. Soru ve cevabın
 gösterilme süresi (saniye) ile süre dolunca yapılacak işlem her deste için **Deste seçenekleri ›
-Otomatik ilerleme** bölümünde ayarlanır. Bu süreler 0 ise (ilk değer) anahtar açık olsa da hiçbir
-işlem yapılmaz. Bir menü açıkken, uygulama arka plandayken veya kartın üstüne çizim yapılırken
+Otomatik ilerleme** bölümünde ayarlanmaktadır. Bu süreler 0 ise (ilk değer) anahtar açık olsa da
+hiçbir işlem yapılmamaktadır. Bir menü açıkken, uygulama arka plandayken veya kartın üstüne çizim yapılırken
 sayaç beklemektedir. Bkz. [Deste seçenekleri](06-deck-options.md#auto-advance).
 
 <a id="reviewing"></a>
@@ -176,31 +176,32 @@ sayaç beklemektedir. Bkz. [Deste seçenekleri](06-deck-options.md#auto-advance)
 ### Sonraki günün başlangıcı
 
 Uygulamada gün gece yarısı değil, bu saatte değişmektedir (varsayılan **04:00**). Bu saatten önce
-çalışılan kartlar bir önceki güne sayılır. Günlük limitler, gömülen kartların geri gelmesi,
+çalışılan kartlar bir önceki güne sayılmaktadır. Günlük limitler, gömülen kartların geri gelmesi,
 istatistiklerdeki "bugün" ve hatırlatmadaki kart sayısı bu saate göre hesaplanmaktadır. Değer
-00:00 ile 23:00 arasında seçilir. Gece geç saatte çalışılıyorsa uyku saatinden sonraki bir saat
+00:00 ile 23:00 arasında seçilmektedir. Gece geç saatte çalışılıyorsa uyku saatinden sonraki bir saat
 seçilmelidir.
 
 <a id="learn-ahead"></a>
 ### Önceden öğrenme sınırı
 
 Öğrenme kartları kısa adımlarla (ör. 10 dakika sonra) yeniden gelmektedir. Çalışılacak başka kart
-kalmadığında, adımının bitmesine bu sınırdan az zaman kalan öğrenme kartları beklemeden gösterilir
-(varsayılan **20 dk.**, 0–120 arası, 5'er dakika). **0** önceden göstermeyi kapatır ve öğrenme
-kartları ancak zamanı gelince çıkar.
+kalmadığında, adımının bitmesine bu sınırdan az zaman kalan öğrenme kartları beklemeden gösterilmektedir
+(varsayılan **20 dk.**, 0–120 arası, 5'er dakika). **0** önceden göstermeyi kapatmakta ve öğrenme
+kartları ancak zamanı gelince çıkmaktadır.
 
 Daha uzun bekleyen kartlar varsa çalışma ekranında **Şimdilik hepsi bu kadar** yazısı ve bir geri
 sayım görünmektedir. Buradaki **Beklemeden çalış** düğmesi bekleyen öğrenme kartlarını hemen
-getirir; **Bekleme ayarları** düğmesi Ayarlar'ı açar ve ayar **İnceleme** sayfasında bulunur.
+getirmekte, **Bekleme ayarları** düğmesi ise Ayarlar'ı açmaktadır; ayar **İnceleme** sayfasında
+bulunmaktadır.
 
 <a id="timebox"></a>
 ### Zaman kutusu sınırı
 
 Zaman kutusu çalışmayı dakikalık bloklara bölmektedir (varsayılan **0**, yani kapalı). Değer 25
-olduğunda, 25 dakika dolduktan sonra cevaplanan ilk kartta **Zaman kutusu** penceresi açılır ve o
-blokta kaç kart çalışıldığını bildirir. **Devam** yeni bir blok başlatır, **Bitir** Desteler'e
-döndürür. Süre bloğun başından itibaren saatle ölçülmektedir; başka bir desteye geçmek yeni bir
-blok başlatır.
+olduğunda, 25 dakika dolduktan sonra cevaplanan ilk kartta **Zaman kutusu** penceresi açılmakta ve
+o blokta kaç kart çalışıldığını bildirmektedir. **Devam** yeni bir blok başlatmakta, **Bitir**
+Desteler'e döndürmektedir. Süre bloğun başından itibaren saatle ölçülmektedir; başka bir desteye
+geçmek yeni bir blok başlatmaktadır.
 
 <a id="study-audio"></a>
 ### Ekran ve ses
@@ -216,36 +217,37 @@ blok başlatır.
 ## Bildirimler
 <!-- Uygulamada: Ayarlar › Bildirimler grubunun ? düğmesi (yeni, app/settings.tsx:1236) → bilgi sayfasının "Daha fazla bilgi" bağlantısı → bu bölüm -->
 
-TusAnkim, zamanı gelmiş tekrar kartları varsa her gün seçilen saatte **Çalışma zamanı — 12 tekrar
-kartı seni bekliyor.** gibi bir hatırlatma göndermektedir. Bildirime dokunulduğunda Desteler
-açılır.
+TusAnkim, zamanı gelmiş tekrar kartları varsa her gün seçilen saatte bir hatırlatma
+göndermektedir. Hatırlatmanın başlığı "Çalışma zamanı", metni "12 tekrar kartı seni bekliyor"
+biçimindedir. Bildirime dokunulduğunda Desteler açılmaktadır.
 
-- **Bildirimler:** Hatırlatmayı açar veya kapatır (varsayılan açık).
+- **Bildirimler:** Hatırlatmayı açmakta veya kapatmaktadır (varsayılan açık).
 - **Şu durumda bildir:** **Bekleyen tekrar varsa** (en az bir kart; varsayılan), "10’dan fazla…"
   gibi bir sınır (10, 25, 50, 75, 100, 150, 200 veya 500) ya da **Asla bildirme** seçilebilir.
-  Sınır seçeneklerinde sayının aşılması gerekir; "10’dan fazla" en az 11 kart anlamına gelir.
-- **Hatırlatma saati:** Saat ve dakika ayrı ayrı yazılır (varsayılan 09:00). Bu alan yalnızca
-  bildirimler açıkken görünür.
+  Sınır seçeneklerinde sayının aşılması gerekmektedir; "10’dan fazla" en az 11 kart anlamına
+  gelmektedir.
+- **Hatırlatma saati:** Saat ve dakika ayrı ayrı yazılmaktadır (varsayılan 09:00). Bu alan yalnızca
+  bildirimler açıkken görünmektedir.
 
 Hatırlatmalarla ilgili ayrıntılar şunlardır:
 
 - Yalnızca **tekrar** durumundaki kartlar sayılmaktadır. Yeni kartlar ve öğrenme adımındaki
-  kartlar hatırlatmaya girmez; zamanı gelen tekrar yoksa o gün bildirim gelmez.
-- Hatırlatmalar birkaç hafta ileriye planlanır ve uygulama her açılıp kapatıldığında yeniden
-  hesaplanır; böylece bildirimdeki sayı son çalışmayı yansıtmaktadır.
-- İlk kurulumda iPhone bu hatırlatmaları sessizce, yalnızca Bildirim Merkezi'ne bırakabilir. Afiş
+  kartlar hatırlatmaya girmemekte, zamanı gelen tekrar yoksa o gün bildirim gelmemektedir.
+- Hatırlatmalar birkaç hafta ileriye planlanmakta ve uygulama her açılıp kapatıldığında yeniden
+  hesaplanmaktadır; böylece bildirimdeki sayı son çalışmayı yansıtmaktadır.
+- İlk kurulumda iPhone bu hatırlatmaları sessizce, yalnızca Bildirim Merkezi'ne bırakabilmektedir. Afiş
   ve ses için **iPhone Ayarları › Bildirimler › TusAnkim** bölümünden izin verilmelidir. Ses,
-  titreşim, kilit ekranında gösterme ve Odak modları da oradan yönetilir; uygulamanın ayrı bir
-  titreşim ayarı yoktur. Uygulama simgesinde sayı rozeti gösterilmez.
+  titreşim, kilit ekranında gösterme ve Odak modları da oradan yönetilmektedir; uygulamanın ayrı
+  bir titreşim ayarı bulunmamaktadır. Uygulama simgesinde sayı rozeti gösterilmemektedir.
 - Bildirim izni kapalıyken **Bildirimler** anahtarı açılırsa uygulama **Ayarları Aç** düğmesiyle
-  iPhone Ayarları'na yönlendirir.
+  iPhone Ayarları'na yönlendirmektedir.
 - [Kronometre](13-stopwatch-and-calendar.md) blok hatırlatmaları da aynı bildirim iznini
   kullanmaktadır.
 
-> **Web sürümünde:** Hatırlatma yalnızca uygulama bir tarayıcı sekmesinde açıkken gelir (sekme
-> arka planda olabilir). Tarayıcı izni **Bildirimler** anahtarı açıldığında istenir; hatırlatma
+> **Web sürümünde:** Hatırlatma yalnızca uygulama bir tarayıcı sekmesinde açıkken gelmektedir
+> (sekme arka planda olabilir). Tarayıcı izni **Bildirimler** anahtarı açıldığında istenmektedir; hatırlatma
 > gelmiyorsa anahtar kapatılıp yeniden açılmalı ve tarayıcının sorduğu izin verilmelidir. Tarayıcı
-> site bildirimlerini desteklemiyorsa **Bildirimler desteklenmiyor** uyarısı çıkar.
+> site bildirimlerini desteklemiyorsa **Bildirimler desteklenmiyor** uyarısı çıkmaktadır.
 
 <a id="controls"></a>
 ## Kontroller
@@ -253,24 +255,24 @@ Hatırlatmalarla ilgili ayrıntılar şunlardır:
 
 Bu sayfa, çalışma ekranında dokunma ve kaydırmanın ne yapacağını belirlemektedir; seçimler
 yalnızca çalışma ekranında geçerlidir. **Dokunma ve kaydırma** başlığının yanındaki **?** düğmesi
-kısa bir rehber açar.
+kısa bir rehber açmaktadır.
 
 <a id="tap-zones"></a>
 ### Dokunma bölgeleri
 
 **9 noktalı dokunma** (varsayılan açık) kart yüzeyini 3×3 bölgeye ayırmaktadır. **Kart tarafı**
-seçicisiyle **Soru** ve **Yanıt** tarafları ayrı ayrı ayarlanır; bir bölgeye dokunulur ve listeden
-bir işlem seçilir.
+seçicisiyle **Soru** ve **Yanıt** tarafları ayrı ayrı ayarlanmaktadır; bir bölgeye dokunulup
+listeden bir işlem seçilir.
 
-- Varsayılan olarak soru tarafında her bölge cevabı gösterir. Cevap tarafında sol sütun **Tekrar**,
-  sağ sütun **İyi** işlemini yapar, orta sütuna işlem atanmamıştır.
+- Varsayılan olarak soru tarafında her bölge cevabı göstermektedir. Cevap tarafında sol sütun
+  **Tekrar**, sağ sütun **İyi** işlemini yapmakta, orta sütuna işlem atanmamıştır.
 - Seçilebilecek işlemler şunlardır: cevabı göstermek, dört cevap düğmesi, son işlemi geri almak,
   not eklemek, notu düzenlemek, işaretlemek, kartı gömmek veya askıya almak, sesi yeniden
   oynatmak, bayrak seçiciyi ve araçları açmak, destelere dönmek.
-- Soru görünürken bir cevap işlemi önce cevabı açar; puan ancak cevap görünürken verilmektedir.
-  Böylece görülmemiş bir cevap yanlışlıkla puanlanmaz.
+- Soru görünürken bir cevap işlemi önce cevabı açmaktadır; puan ancak cevap görünürken
+  verildiğinden görülmemiş bir cevap yanlışlıkla puanlanmamaktadır.
 - Kartın içindeki bağlantılar, yazma kutuları ve ses düğmeleri kendi dokunuşlarını almaya devam
-  eder.
+  etmektedir.
 
 <a id="swipes"></a>
 ### Kaydırma hareketleri
@@ -278,24 +280,24 @@ bir işlem seçilir.
 **Kaydırma hareketlerini etkinleştir** (varsayılan kapalı) dört yönün her birine bir işlem
 atanmasını sağlamaktadır.
 
-- **Hazır düzenler:** **iPhone için dengeli** sola kaydırmayla araçları açar, sağa kaydırmayla
-  destelere döner. **Hızlı yanıt** sola **Tekrar**, sağa **İyi**, yukarı **Kolay**, aşağı **Zor**
-  verir. Düzen seçildikten sonra yönler tek tek değiştirilebilir.
+- **Hazır düzenler:** **iPhone için dengeli** sola kaydırmayla araçları açmakta, sağa kaydırmayla
+  destelere dönmektedir. **Hızlı yanıt** sola **Tekrar**, sağa **İyi**, yukarı **Kolay**, aşağı
+  **Zor** vermektedir. Düzen seçildikten sonra yönler tek tek değiştirilebilir.
 - **Yukarı ve aşağı kaydırma, ekranın sol veya sağ kenarından başlatıldığında** çalışmaktadır.
-  Kartın ortasındaki dikey kaydırma uzun kartları kaydırmaya devam eder. Sola ve sağa kaydırma
-  kartın her yerinde çalışır.
-- **Kaydırma hassasiyeti** (%1–%200, varsayılan %100): Yüksek değer kısa hareketleri de algılar,
-  düşük değer daha uzun ve belirgin bir kaydırma ister.
+  Kartın ortasındaki dikey kaydırma uzun kartları kaydırmaya devam etmektedir. Sola ve sağa
+  kaydırma kartın her yerinde çalışmaktadır.
+- **Kaydırma hassasiyeti** (%1–%200, varsayılan %100): Yüksek değer kısa hareketleri de
+  algılamakta, düşük değer daha uzun ve belirgin bir kaydırma istemektedir.
 
 **Yanıt düğmelerini göster** kapalıyken dokunma bölgeleri ile kaydırmanın ikisi birden kapatılırsa
 cevap düğmeleri kendiliğinden geri gelmektedir; böylece kartları cevaplamanın her zaman bir yolu
 kalır. Bölgelerin ve yönlerin işlemleri cevap veren hiçbir bölge veya yön bırakmayacak şekilde
-değiştirilirse sayfada **Kartları yanıtlamanın bir yolu kalmadı** uyarısı çıkar. Bu durumda **Kaydet**,
-cevap düğmelerini geri açarak kaydetmeyi önerir. Böyle bir ayar bir yedekten veya eski bir
-sürümden gelmişse çalışma ekranı cevap düğmelerini yine de gösterir.
+değiştirilirse sayfada **Kartları yanıtlamanın bir yolu kalmadı** uyarısı çıkmaktadır. Bu durumda **Kaydet**,
+cevap düğmelerini geri açarak kaydetmeyi önermektedir. Böyle bir ayar bir yedekten veya eski bir
+sürümden gelmişse çalışma ekranı cevap düğmelerini yine de göstermektedir.
 
 **Ekran kontrolü › Yüzen Araçlar düğmesini göster**, tek elle kullanım için çalışma ekranına sabit
-bir **Araçlar** düğmesi eklemektedir. **Düğme konumu** ile sol veya sağ taraf seçilir.
+bir **Araçlar** düğmesi eklemektedir. **Düğme konumu** ile sol veya sağ taraf seçilmektedir.
 
 <a id="keyboard"></a>
 ### Klavye
@@ -314,21 +316,24 @@ kullanılmaktadır:
 
 Bir tuş şu şekilde değiştirilir:
 
-1. Satırdaki **Değiştir**'e dokunulur; kutuda **Bir tuşa basın** yazar.
+1. Satırdaki **Değiştir**'e dokunulur; kutuda **Bir tuşa bas** yazısı görünmektedir.
 2. Klavyede yeni tuşa basılır. Vazgeçmek için **İptal**'e dokunulur veya Esc'ye basılır.
 3. **Kaydet**'e dokunulur.
 
 Her tuş yalnızca bir işleme atanmalıdır; aynı tuş iki işleme verilirse kısayollar kaydedilirken
-varsayılanlarına döner. **Kısayolları sıfırla** düğmesi bütün tuşları ilk hâline getirmektedir.
+varsayılanlarına dönmektedir. **Kısayolları sıfırla** düğmesi bütün tuşları ilk hâline getirmektedir.
 
 Değiştirilemeyen tuşlar da bulunmaktadır:
 
-- Esc çalışmadan çıkar.
-- Z veya U son işlemi geri alır (bu harfler başka bir işleme atanmadıysa).
-- Boşluk cevabı gösterme tuşuyken Enter da aynı işi yapar.
-Tam liste [Çalışma ekranı](05-studying.md#keyboard-shortcuts) makalesindedir.
+- Esc çalışmadan çıkmaktadır.
+- Z veya U son işlemi geri almaktadır (bu harfler başka bir işleme atanmadıysa).
+- Boşluk cevabı gösterme tuşuyken Enter da aynı işi yapmaktadır.
 
-> **Web sürümünde:** Ctrl/Cmd+Z son işlemi geri alır, Ctrl/Cmd+1–7 kartın bayrağını değiştirir.
+Tuşların tam listesi [Çalışma ekranı](05-studying.md#keyboard-shortcuts) makalesinde yer
+almaktadır.
+
+> **Web sürümünde:** Ctrl/Cmd+Z son işlemi geri almakta, Ctrl/Cmd+1–7 kartın bayrağını
+> değiştirmektedir.
 
 <a id="accessibility"></a>
 ## Erişilebilirlik
@@ -344,35 +349,35 @@ Tam liste [Çalışma ekranı](05-studying.md#keyboard-shortcuts) makalesindedir
 | **Yazı ölçeği** (Kart tarayıcısı) | %100 | **Kartlarım** listesindeki yazıyı %75–%175 arasında ölçekler. |
 
 Uygulamanın kendi yazıları iPhone'un yazı boyutu ayarını da izlemektedir; VoiceOver düğmelerin
-adlarını okur.
+adlarını okumaktadır.
 
 <a id="data-management"></a>
 ## Veri yönetimi
 
 - **Otomatik yedekleme** (varsayılan açık): Koleksiyonda değişiklik olduysa uygulama yaklaşık yarım
-  saatte bir yedek alır. **Yedekleri yönet** yedekleri gösterir ve geri yükler. Bkz.
+  saatte bir yedek almaktadır. **Yedekleri yönet** yedekleri göstermekte ve geri yüklemektedir. Bkz.
   [Yedekler ve bakım](15-backups-and-maintenance.md#automatic-backups).
 - **Verileri dışa aktar** ve **Deste ve verileri içe aktar** tam ekran içe/dışa aktarma ekranlarını
   açmaktadır. Bkz. [İçe ve dışa aktarma](14-import-export.md).
-- **Veritabanını kontrol et** hiçbir şeyi değiştirmeden sorun arar; **Onar ve optimize et** önce
-  bulduklarını gösterir, onaydan sonra yedek alır ve onarır. Bkz.
+- **Veritabanını kontrol et** hiçbir şeyi değiştirmeden sorun aramaktadır; **Onar ve optimize et**
+  önce bulduklarını göstermekte, onaydan sonra yedek alıp onarmaktadır. Bkz.
   [Veritabanını kontrol etme](15-backups-and-maintenance.md#check-database) ve
   [Onarma](15-backups-and-maintenance.md#repair).
-- **Koleksiyonu sıfırla** kartları, desteleri ve çalışma geçmişinin tamamını siler; önce bir
-  güvenlik yedeği alır. Bkz. [Koleksiyonu sıfırlama](15-backups-and-maintenance.md#reset-progress).
+- **Koleksiyonu sıfırla** kartları, desteleri ve çalışma geçmişinin tamamını silmekte, önce bir
+  güvenlik yedeği almaktadır. Bkz. [Koleksiyonu sıfırlama](15-backups-and-maintenance.md#reset-progress).
 
 <a id="about"></a>
 ## Hakkında
 
-- **Yardım ve kullanım kılavuzu** bu kılavuzu açmaktadır. Kılavuz uygulamayla birlikte gelir ve
-  internet gerektirmez.
-- **Gizlilik politikası** ve **Destek** tarayıcıda açılır. Destek kaydına kişisel sağlık verisi
+- **Yardım ve kullanım kılavuzu** bu kılavuzu açmaktadır. Kılavuz uygulamayla birlikte gelmekte ve
+  internet gerektirmemektedir.
+- **Gizlilik politikası** ve **Destek** tarayıcıda açılmaktadır. Destek kaydına kişisel sağlık verisi
   veya parola yazılmamalıdır.
-- Grubun açıklamasında uygulamanın sürüm numarası yazar; destek isterken bu numaranın belirtilmesi
+- Grubun açıklamasında uygulamanın sürüm numarası yer almaktadır; destek isterken bu numaranın belirtilmesi
   gerekmektedir.
 
-TusAnkim bağımsız bir projedir; Anki paketleriyle çalışır ama Anki veya Ankitects ile bağlantılı
-değildir.
+TusAnkim bağımsız bir projedir; Anki paketleriyle çalışmakta, ancak Anki veya Ankitects ile
+bağlantılı değildir.
 
 <a id="restore-defaults"></a>
 ## Varsayılan ayarlara dönme
@@ -380,13 +385,14 @@ değildir.
 **Genel** sayfasının en altındaki **↺ Varsayılan ayarlara dön** düğmesi onaydan sonra şu
 değişiklikleri yapmaktadır:
 
-- Bütün sayfalardaki ayarlar ilk değerlerine döner: dil **Türkçe**, tema **Açık**, yazı boyutu
+- Bütün sayfalardaki ayarlar ilk değerlerine dönmektedir: dil **Türkçe**, tema **Açık**, yazı boyutu
   **Normal**, hatırlatma 09:00, klavye kısayolları varsayılan tuşlar.
-- [Deste seçenekleri](06-deck-options.md#presets) değişmez. **Varsayılan** ayar grubunun günlük
-  limitleri, öğrenme adımları ve aralık ayarları olduğu gibi kalır; FSRS ve günlük limitlerin nasıl
-  sayılacağı gibi koleksiyon geneli seçenekler de değişmez. Yalnızca bu sayfada da görünen **Sesi
-  otomatik oynat** ve **Ses oynatma hızı** ilk değerlerine (açık, 1.0x) döner.
-- Kartlar, desteler ve çalışma geçmişi değişmez.
+- [Deste seçenekleri](06-deck-options.md#presets) değişmemektedir. **Varsayılan** ayar grubunun
+  günlük limitleri, öğrenme adımları ve aralık ayarları olduğu gibi kalmakta; FSRS ve günlük
+  limitlerin nasıl sayılacağı gibi koleksiyon geneli seçenekler de değişmemektedir. Yalnızca bu
+  sayfada da görünen **Sesi otomatik oynat** ve **Ses oynatma hızı** ilk değerlerine (açık, 1.0x)
+  dönmektedir.
+- Kartlar, desteler ve çalışma geçmişi değişmemektedir.
 
 ## İlgili konular
 

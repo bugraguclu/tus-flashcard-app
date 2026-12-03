@@ -5,6 +5,7 @@ import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import { formatHeroDuration } from '../../lib/stopwatch';
 import { formatPlanClock, type StudyPlanBlock } from '../../lib/studyPlans';
+import { Button } from '../ui/Button';
 import { CheckIcon, ChevronRightIcon } from '../ui/icons';
 import { ClockIcon, GearIcon } from './StopwatchIcons';
 import { studyTypeLabel } from './StudyTypeChips';
@@ -67,7 +68,7 @@ function PlannedStudyCard({ plan, onOpen, remainingMs, onStart }: PlannedStudyCa
                 </View>
                 <View style={[styles.nodeSlot, { pointerEvents: 'none' }]}>
                     <View style={styles.node}>
-                        <ClockIcon color={done ? colors.accent : colors.info} size={18} />
+                        <ClockIcon color={done ? colors.success : colors.accent} size={18} />
                     </View>
                 </View>
             </View>
@@ -121,16 +122,14 @@ function PlannedStudyCard({ plan, onOpen, remainingMs, onStart }: PlannedStudyCa
                                     )}
                                 </View>
                                 {startable ? (
-                                    <TouchableOpacity
-                                        style={local.start}
-                                        onPress={onStart}
-                                        hitSlop={{ top: 10, right: 8, bottom: 10, left: 8 }}
-                                        accessibilityRole="button"
+                                    <Button
+                                        variant="plain"
+                                        label={l('Başlat', 'Start')}
+                                        trailingIcon={<ChevronRightIcon color={colors.accent} size={16} />}
+                                        onPress={() => onStart?.()}
                                         accessibilityLabel={l(`${plan.subject} çalışmasını başlat`, `Start ${plan.subject}`)}
-                                    >
-                                        <Text style={[local.startText, { color: colors.accent }]}>{l('Başlat', 'Start')}</Text>
-                                        <ChevronRightIcon color={colors.accent} size={16} />
-                                    </TouchableOpacity>
+                                        style={local.start}
+                                    />
                                 ) : null}
                             </View>
                             {plan.note ? (
@@ -155,9 +154,8 @@ const local = StyleSheet.create({
     leftRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: Spacing.md },
     left: { fontSize: FontSize.md, fontWeight: '500' },
     done: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-    // "Başlat" after the time left: accent text with a chevron, not a filled button.
-    start: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingVertical: 3 },
-    startText: { fontSize: FontSize.md, fontWeight: '600' },
+    // "Başlat" after the time left: the kit's text button; its hit area overlaps the card's padding.
+    start: { marginHorizontal: -Spacing.md, marginVertical: -Spacing.md },
 });
 
 export default React.memo(PlannedStudyCard);

@@ -10,6 +10,8 @@ vi.mock('./db', () => ({
 
 import { buildExportText } from './exportNotes';
 import { parseDelimited } from './importDelimited';
+import { CatalogCopyBlockedError } from './catalogProtection';
+import { CATALOG_INSTALL_KEY } from './catalogRows';
 
 let SQL: Awaited<ReturnType<typeof initSqlJs>>;
 let db: SyncDb;
@@ -99,5 +101,21 @@ describe('Anki notes-in-plain-text export', () => {
 
         expect(() => buildExportText('TUS Kartları')).toThrow();
         expect(() => buildExportText(undefined, new Set([8002]))).toThrow();
+    });
+
+    it('refuses Gold-week catalog notes with the copyright notice and keeps own notes exportable', () => {
+        const catalogNote = {
+            id: 8002, guid: 'protected-bka-guid', noteTypeId: 77, mod: 1, usn: -1,
+            tags: ['tus'], fields: ['TUS Question', 'TUS Answer'],
+            sfld: 'TUS Question', csum: 1, flags: 0, catalogPack: 'bka-tus',
+        };
+        db.runSync('INSERT INTO notes (id, noteTypeId, sfld, csum, tags, data, updated_at, usn, tombstone) VALUES (?, ?, ?, ?, ?, ?, 0, -1, 0)', 8002, 77, catalogNote.sfld, 1, ' tus ', JSON.stringify(catalogNote));
+        db.runSync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', CATALOG_INSTALL_KEY, 'gold');
+
+        expect(() => buildExportText(undefined, new Set([8002]))).toThrow(CatalogCopyBlockedError);
+        // The learner's own note still leaves the app; the Gold-week catalog note never does.
+        const text = buildExportText();
+        expect(text).toContain('stable-guid');
+        expect(text).not.toContain('TUS Question');
     });
 });

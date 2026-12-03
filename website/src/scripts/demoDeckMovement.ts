@@ -58,11 +58,11 @@ export function setupDemoDeckMovement(screen: HTMLElement) {
   }
   function allow(item: Item) {
     if (item.locked) {
-      show('Bu deste taşınamaz', [demoElement('p', 'TUS Kartları destelerini taşıyamazsınız.'), demoButton('Tamam', close)]);
+      show('Bu deste taşınamaz', [demoElement('p', 'TUS Kartları desteleri taşınamaz.'), demoButton('Tamam', close)]);
       return false;
     }
     if (!enabled) {
-      show('Destelerini taşıma kapalı', [demoElement('p', 'Destelerini taşımak için Ayarlar’dan deste taşımayı açabilirsin.'), demoButton('Ayara git', settings)]);
+      show('Deste taşıma kapalı', [demoElement('p', 'Desteleri taşımak için Ayarlar’dan deste taşıma açılır.'), demoButton('Ayara git', settings)]);
       return false;
     }
     return true;

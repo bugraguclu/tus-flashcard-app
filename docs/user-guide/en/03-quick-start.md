@@ -48,7 +48,8 @@ You can use any or all of these three ways.
 ### Install the ready-made TUS pack
 
 1. In the deck list, tap the **TUS Kartları** row.
-2. Look through what the pack contains and tap **Unlock cards for free**.
+2. Look through what the pack contains and tap the main button. The pack comes with the
+   Çalışma Kartları plan (a one-off 2,000 TL); the button shows the price and **Buy**.
 3. Wait for installation; time depends on the device and, on web, downloading conditions. After
    closing the success message, you see 11 basic/clinical areas and **Deneme ve Soru**, with subdecks.
 
@@ -57,7 +58,7 @@ appears when you open an empty deck, installs the pack too; once it is done the 
 straight on **TUS Kartları**.
 
 The package shipped with the iPhone app can be installed locally; web may need internet to
-download it. The current free-beta configuration needs no payment or account. See [TUS card pack](17-tus-card-pack.md).
+download it. See [TUS card pack](17-tus-card-pack.md).
 
 <a id="create-own-cards"></a>
 ### Write your own cards

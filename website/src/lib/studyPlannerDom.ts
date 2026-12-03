@@ -255,9 +255,9 @@ export function renderRoadmapTableDom(
 
     const tdSupport = document.createElement('td');
     tdSupport.className = 'py-2.5 px-3 tabular-nums text-right';
-    if (item.course.destekOran !== null) {
+    if (item.course.kapsamOran !== null) {
       tdSupport.className += ' font-semibold text-teal';
-      tdSupport.textContent = formatTrPct(item.course.destekOran);
+      tdSupport.textContent = formatTrPct(item.course.kapsamOran);
     } else {
       tdSupport.className += ' text-inkMuted text-xs';
       tdSupport.textContent = 'Karma';

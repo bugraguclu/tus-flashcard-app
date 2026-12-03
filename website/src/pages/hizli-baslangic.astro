@@ -6,21 +6,21 @@ import { breadcrumbList } from '../lib/schema';
 import { dateModified, pageSources } from '../lib/lastmod';
 
 const origin = new URL(Astro.site!).origin;
-const title = 'Hızlı başlangıç rehberi';
-const lead = 'Anki’deki desteler 7 adımda TusAnkim’e aktarılmakta ve kartlar, çalışma geçmişi ve görsellerle birlikte gelmektedir. Her ekran görüntüsünde dokunulacak yer kırmızıyla işaretlenmiştir.';
+const title = 'Anki’den aktarma';
+const lead = 'Anki’deki desteler; kartlar, çalışma geçmişi ve görsellerle birlikte 7 adımda TusAnkim’e aktarılır. Her ekran görüntüsünde dokunulacak yer kırmızıyla işaretlenmiştir. TusAnkim’e ilk kez başlanıyorsa Yardım’daki hızlı başlangıç rehberi okunur.';
 const steps = ['Dışa aktarmanın açılması', 'Ayarların kontrolü ve kayıt', 'Dosyanın iPhone’a gönderilmesi', 'İçe aktarmanın açılması', 'Dosyanın seçilmesi', 'İçe aktarma', 'Tamamlanma'];
-const crumbs = breadcrumbList(origin, [{ name: 'Ana Sayfa', path: '/' }, { name: 'Hızlı Başlangıç Rehberi', path: '/hizli-baslangic' }]);
+const crumbs = breadcrumbList(origin, [{ name: 'Ana Sayfa', path: '/' }, { name: 'Anki’den Aktarma', path: '/hizli-baslangic' }]);
 const howTo = {
   '@context': 'https://schema.org', '@type': 'HowTo', name: 'Anki destelerini TusAnkim’e aktarma', description: lead,
   url: origin + '/hizli-baslangic/', inLanguage: 'tr-TR', ...dateModified(pageSources('hizli-baslangic')),
   step: steps.map((name, i) => ({ '@type': 'HowToStep', position: i + 1, name })),
 };
 ---
-<Layout title="Hızlı Başlangıç: Anki Destelerinin Aktarımı | TusAnkim" description="Anki destelerinin iPhone’da TusAnkim’e aktarımı; dışa aktarma, gönderme ve içe aktarma olmak üzere 7 adımda, işaretli ekran görüntüleriyle anlatılmaktadır." schema={[crumbs, howTo]}>
-  <PageIntro crumb="Hızlı Başlangıç" title={title} lead={lead} />
+<Layout title="Anki’den Aktarma: Desteleri Taşıma | TusAnkim" description="Anki destelerinin TusAnkim’e aktarımı; dışa aktarma, gönderme ve içe aktarma olmak üzere 7 adımda, işaretli ekran görüntüleriyle anlatılır." schema={[crumbs, howTo]}>
+  <PageIntro crumb="Anki’den Aktarma" title={title} lead={lead} />
   <div class="quick-start max-w-content mx-auto px-5 sm:px-6 lg:px-6">
     <AnkiImportSteps />
-    <p class="quick-start-more">Hangi verilerin aktarıldığı ve bilinen farklar <a class="text-link" href="/yardim/anki-ile-kullanma/">Anki ile birlikte kullanma</a> rehberinde açıklanmaktadır.</p>
+    <p class="quick-start-more">Hangi verilerin aktarıldığı ve bilinen farklar <a class="text-link" href="/yardim/anki-ile-kullanma/">Anki ile birlikte kullanma</a> rehberinde açıklanır. İlk adımlar için <a class="text-link" href="/yardim/hizli-baslangic/">hızlı başlangıç rehberi</a> okunur.</p>
   </div>
 </Layout>
 <style>

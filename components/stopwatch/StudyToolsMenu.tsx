@@ -9,7 +9,7 @@ import StatsGlyph from '../StatsGlyph';
 import { IconFrame, iconStroke, outline } from '../icons/IconFrame';
 import { TrashGlyph } from '../UiGlyphs';
 import { FAB_SIZE, SpeedDial, SpeedDialCard } from '../ui/Fab';
-import { AnalyticsIcon, TimelineListIcon } from './StopwatchIcons';
+import { AnalyticsIcon, CalendarIcon } from './StopwatchIcons';
 
 export const STUDY_TOOLS_FAB_SIZE = FAB_SIZE;
 
@@ -35,7 +35,7 @@ function PlanGlyph({ color, size }: { color: string; size: number }) {
 }
 
 function ToolGlyph({ tool, color }: { tool: StudyTool; color: string }) {
-    if (tool === 'calendar') return <TimelineListIcon color={color} size={TOOL_GLYPH_SIZE} />;
+    if (tool === 'calendar') return <CalendarIcon color={color} size={TOOL_GLYPH_SIZE} />;
     if (tool === 'analysis') return <StatsGlyph color={color} size={TOOL_GLYPH_SIZE} filled />;
     if (tool === 'planning') return <PlanGlyph color={color} size={TOOL_GLYPH_SIZE} />;
     return <TrashGlyph color={color} size={TOOL_GLYPH_SIZE} />;
@@ -52,10 +52,10 @@ interface StudyToolsMenuProps {
 }
 
 /**
- * The study tools button: the kit's speed dial as a round orange button that opens the study tools
- * as orange cards — "Çalışma Takvimi" (on the Kronometre), "Çalışma Analizin", "Çalışma Planlama"
- * and "Çalışmaları Temizle" — over a dimmed screen, as TUSBuddy does. Tapping outside the cards or
- * the button again closes them.
+ * The study tools button: the kit's speed dial as a round button in the app's accent that opens
+ * the study tools as accent-filled cards — "Çalışma Takvimi" (on the Kronometre), "Çalışma Analizin",
+ * "Çalışma Planlama" and "Çalışmaları Temizle" — over a dimmed screen, as TUSBuddy does. Tapping
+ * outside the cards or the button again closes them.
  */
 export default function StudyToolsMenu({ bottom, onOpenCalendar }: StudyToolsMenuProps) {
     // Kept at the edge of the centred column its screens use in a wide window.
@@ -66,7 +66,7 @@ export default function StudyToolsMenu({ bottom, onOpenCalendar }: StudyToolsMen
     const [open, setOpen] = useState(false);
     // A chosen tool's screen shows at once instead of after the cards sink back (useModalHandoff).
     const handoff = useModalHandoff(open);
-    const tint = colors.studyTool;
+    const tint = colors.accent;
 
     const tools: { tool: StudyTool; title: string; subtitle: string }[] = [
         ...(onOpenCalendar ? [{

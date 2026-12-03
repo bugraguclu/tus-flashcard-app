@@ -37,7 +37,7 @@ interface FabProps {
     /** The icon, in `colors.onAccent`. */
     children: React.ReactNode;
     shape?: FabShape;
-    /** The fill: the accent by default; `colors.studyTool` for the Kronometre's tools. May be animated. */
+    /** The fill: the accent by default. May be animated. */
     color?: Animated.WithAnimatedValue<string>;
     /** For a button that opens a menu: whether it is showing. */
     expanded?: boolean;

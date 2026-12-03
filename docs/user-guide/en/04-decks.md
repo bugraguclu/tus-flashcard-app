@@ -45,7 +45,7 @@ Expanded and collapsed subdeck states are saved and reused when you reopen the a
 decks have blue italic names; there is no separate deck icon to the left of the name.
 
 If the **TUS Kartları** pack is not installed, a locked pack row appears near the top:
-**TUS Kartları**, "9,575 cards · 12 courses · 106 subdecks" and **Unlock free**. The 12 groups
+**TUS Kartları** and "9,575 cards · 12 courses · 106 subdecks". The 12 groups
 are 11 basic/clinical study areas plus **Deneme ve Soru** (mixed practice questions). Tapping opens
 the pack screen; installation can show progress text. See [TUS card pack](17-tus-card-pack.md).
 

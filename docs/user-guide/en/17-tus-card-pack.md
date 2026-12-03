@@ -16,7 +16,7 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 # TUS card pack
 
 **TUS Kartları (TUS Cards)** is a ready-made card pack that ships with the app: 9,575 cards across
-12 basic and clinical science courses. The pack is optional and free. To install it, tap the
+12 basic and clinical science courses. The pack is optional and comes with the Çalışma Kartları plan (a one-off 2,000 TL). To install it, tap the
 **TUS Kartları** row at the top of the **Decks** tab.
 
 <a id="what-is-included"></a>
@@ -62,12 +62,11 @@ called **TUS Kartları**. Course and subdeck names are in Turkish.
 
 <!-- In the app: Decks › locked "TUS Kartları" row (app/(tabs)/decks.tsx:1383) → TUS Kartları screen (app/catalog.tsx) -->
 
-1. Open the **Decks** tab. At the top of the list you see the **TUS Kartları** row with a lock icon
-   and **Unlock free** next to it.
+1. Open the **Decks** tab. At the top of the list you see the **TUS Kartları** row with a lock icon.
 2. Tap the row. The **TUS Kartları** screen opens with the contents, the course list and a few
    notes.
-3. Tap **Unlock cards for free** at the bottom. No payment, account or internet connection is
-   needed; the pack is installed from inside the app.
+3. Tap the main button at the bottom and buy the Çalışma Kartları plan. The pack is installed from
+   inside the app.
 4. An **Installing cards** window shows for a few seconds, then **Package unlocked** appears.
 5. Tap **OK**; you are back on the deck list. **TUS Kartları** is now an ordinary deck in your list.
 
@@ -195,7 +194,8 @@ On the new device:
 
 1. Import your own decks from a `.colpkg` file. See
    [Import and export](14-import-export.md).
-2. Install the pack again with **Decks › TUS Kartları › Unlock cards for free**.
+2. Install the pack again with the main button on **Decks › TUS Kartları**; a purchase made
+   with the same Apple account is restored.
 3. Pack cards start as new cards. To move quickly through courses you already know well, you can
    use the **Easy** button.
 
@@ -209,7 +209,7 @@ the parts you do not want to study folded or suspended
 The pack is removed only by **Settings › Data Management › Reset collection**. This command deletes
 **your whole collection** together with the pack: your own decks, cards and review history. A
 restorable safety backup is made first. After the reset, **TUS Kartları** appears locked again;
-you can reinstall it with **Unlock cards for free** whenever you like. Details:
+you can reinstall it with the main button on the pack screen whenever you like. Details:
 [Backups and maintenance](15-backups-and-maintenance.md#reset-progress).
 
 <a id="presets"></a>

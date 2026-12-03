@@ -31,6 +31,7 @@ import { ListRow } from '../components/ui/Rows';
 import { Type } from '../components/ui/tokens';
 import { BKA_CATALOG_DEFAULT_ROOT_DECK, getBkaCatalogRootDeckName } from '../lib/bkaCatalog';
 import { getDeckByName } from '../lib/deckManager';
+import GoldStatusSection from '../components/gold/GoldStatusSection';
 
 /** Deep, near-black green: reads as premium in both themes and keeps the hero legible. */
 const HERO_TOP = '#0d3128';
@@ -265,6 +266,8 @@ export default function CatalogScreen() {
                         </View>
                     )}
                 </View>
+
+                <GoldStatusSection showInviteLink />
 
                 <Card
                     divided

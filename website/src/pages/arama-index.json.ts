@@ -11,9 +11,9 @@ export const GET: APIRoute = async () => {
   const subjectItems: WebsiteSearchEntry[] = getBranches().map((b) => ({
     type: 'TUS Ders',
     title: `${b.name} — TUS çıkmış soru analizi`,
-    sub: `Son 6 TUS: ${b.summary.destek}/${b.summary.soru} (%${b.summary.destekOran.toFixed(1).replace('.', ',')}) çözüm desteği · ${b.catalogCourse.cards.toLocaleString('tr-TR')} kart`,
+    sub: `Son 6 TUS: ${b.summary.soru} soru, %${b.summary.konuKapsamiOran.toFixed(1).replace('.', ',')} konu kapsamı · ${b.catalogCourse.cards.toLocaleString('tr-TR')} kart`,
     url: `/tus-cikmis-sorular-ve-analiz/#brans-${b.slug}`,
-    terms: `${b.name} ${b.catalogCourseName} çıkmış soru branş ders tus soru ${b.group} soru dağılımı konu kapsamı çözüm desteği`,
+    terms: `${b.name} ${b.catalogCourseName} çıkmış soru branş ders tus soru ${b.group} soru dağılımı konu kapsamı`,
   }));
 
   const rehberItems: WebsiteSearchEntry[] = REHBER_ARTICLES.map((r) => ({

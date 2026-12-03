@@ -20,6 +20,9 @@ import GoogleGlyph from '../GoogleGlyph';
 import { appleSignInAvailable } from '../../lib/appleSignIn';
 import { googleSignInAvailable } from '../../lib/googleSignIn';
 import { useSignInFlow, type SignInMode } from './useSignInFlow';
+import { GOLD_CARD_WINDOW_MS } from '../../lib/trialContract';
+
+const GOLD_CARD_HOURS = GOLD_CARD_WINDOW_MS / 3_600_000;
 
 interface SignInScreenProps {
     /** 'welcome' is the one-time first-run screen; 'modal' is opened from Settings. */
@@ -30,6 +33,11 @@ interface SignInScreenProps {
     onClose: () => void;
     /** Signed in, registered or verified. */
     onFinished: () => void;
+    /**
+     * Opened from the TUS cards: the first step offers the free trial (docs/DENEME_VE_DAVET.md),
+     * and the cards open by themselves once the account is ready.
+     */
+    trialOffer?: boolean;
 }
 
 /**
@@ -42,7 +50,7 @@ interface SignInScreenProps {
  * Both are the same outlined button with the brand's mark (Apple's "white with outline" style),
  * Apple's first, as App Review asks for it wherever Google is offered.
  */
-export default function SignInScreen({ variant, initialMode, sendCodeOnOpen, onClose, onFinished }: SignInScreenProps) {
+export default function SignInScreen({ variant, initialMode, sendCodeOnOpen, onClose, onFinished, trialOffer = false }: SignInScreenProps) {
     const { l, locale } = useI18n();
     const colors = useThemeColors();
     const insets = useSafeAreaInsets();
@@ -50,6 +58,7 @@ export default function SignInScreen({ variant, initialMode, sendCodeOnOpen, onC
     const flow = useSignInFlow({
         initialMode: initialMode ?? (variant === 'welcome' ? 'register' : 'login'),
         sendCodeOnOpen,
+        skipOptionalVerify: trialOffer,
         onFinished,
     });
     const { mode, values, fields, busy, refs } = flow;
@@ -85,14 +94,26 @@ export default function SignInScreen({ variant, initialMode, sendCodeOnOpen, onC
     const email = values.email.trim();
     const title: Record<SignInMode, string> = {
         login: l('Giriş yap', 'Sign in'),
-        register: welcome ? l('TusAnkim’e hoş geldin', 'Welcome to TusAnkim') : l('Hesap oluştur', 'Create an account'),
+        register: trialOffer
+            ? l('Ücretsiz dene', 'Try it free')
+            : welcome ? l('TusAnkim’e hoş geldin', 'Welcome to TusAnkim') : l('Hesap oluştur', 'Create an account'),
         forgot: l('Şifreni yenile', 'Reset your password'),
         reset: l('Yeni şifre belirle', 'Choose a new password'),
         verify: l('E-postanı doğrula', 'Verify your email'),
     };
     const subtitle: Record<SignInMode, string> = {
-        login: l('Kartların ve çalışma geçmişin bu cihazda kalır.', 'Your cards and study history stay on this device.'),
-        register: welcome
+        login: trialOffer
+            ? l(
+                'Deneme hakkın varsa TUS Kartları hemen açılır.',
+                'Sign in; if you have free trial time left, the TUS cards open right away.',
+            )
+            : l('Kartların ve çalışma geçmişin bu cihazda kalır.', 'Your cards and study history stay on this device.'),
+        register: trialOffer
+            ? l(
+                `Hesap aç, TUS Kartları ${GOLD_CARD_HOURS} saat ücretsiz açılsın.`,
+                `Create an account and the TUS cards open free for ${GOLD_CARD_HOURS} hours.`,
+            )
+            : welcome
             ? l(
                 'Hesap isteğe bağlıdır. Kartların ve çalışma geçmişin her durumda bu cihazda kalır.',
                 'An account is optional. Your cards and study history stay on this device either way.',

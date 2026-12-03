@@ -96,6 +96,17 @@ export function accountErrorMessage(code: AccountErrorCode, l: Localize, retryAf
                 'Cihazın saati yanlış görünüyor. Tarih ve saat ayarını kontrol et.',
                 'This device’s clock looks wrong. Check its date and time settings.',
             );
+        case 'invite_invalid':
+            return l('Bu davet kodu geçerli değil. Kodu kontrol et.', 'That invite code isn’t valid. Check the code.');
+        case 'invite_own_code':
+            return l('Kendi davet kodunu kullanamazsın.', 'You can’t use your own invite code.');
+        case 'invite_already_used':
+            return l(
+                'Bu hesap daha önce bir davet kodu kullandı. Her hesap tek bir kod kullanabilir.',
+                'This account has already used an invite code. Each account can use one code.',
+            );
+        case 'invite_exhausted':
+            return l('Bu davet kodunun hakları dolmuş.', 'This invite code has no invitations left.');
         case 'not_found':
         case 'payload_too_large':
         case 'server_error':

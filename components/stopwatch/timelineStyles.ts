@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { FontSize, Spacing, type ColorScheme } from '../../constants/theme';
-import { Radius } from '../ui/tokens';
+import { Radius, Shadow } from '../ui/tokens';
 
 /** Width of the column left of the cards, which holds the timeline line, its nodes and buttons. */
 const TIMELINE_GUTTER = 80;
@@ -80,17 +80,19 @@ function createTimelineStyles(colors: ColorScheme) {
             flexDirection: 'row',
             gap: Spacing.md,
             backgroundColor: colors.bgCard,
+            // The kit's Card surface (components/ui/Card): hairline edge and resting shadow.
             borderRadius: Radius.card,
-            borderWidth: StyleSheet.hairlineWidth,
+            borderWidth: 1,
             borderColor: colors.border,
+            ...Shadow.card,
             padding: Spacing.md,
         },
         body: { flex: 1, gap: Spacing.xs },
         titleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
         subject: { flex: 1, fontSize: FontSize.md, fontWeight: '600', color: colors.accent },
-        // The type ("1. Tekrar") as plain blue text beside the subject, not an outlined chip.
+        // The type ("1. Tekrar") as plain accent-coloured text beside the subject, not an outlined chip.
         chip: {},
-        chipText: { fontSize: FontSize.sm, fontWeight: '600', color: colors.info },
+        chipText: { fontSize: FontSize.sm, fontWeight: '600', color: colors.accent },
         metricsRow: { flexDirection: 'row' },
         metric: { flex: 1, gap: Spacing.xxs },
         metricLabel: { fontSize: FontSize.sm, fontWeight: '600', color: colors.success },

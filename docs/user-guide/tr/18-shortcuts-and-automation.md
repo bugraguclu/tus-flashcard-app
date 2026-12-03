@@ -28,17 +28,17 @@ Sık çalışılan bir deste Apple **Kestirmeler** uygulamasına eklenebilmekted
 1. **Desteler** ekranında destenin **•••** menüsü açılır ve **Kısayol oluştur**'a dokunulur.
 2. iPhone'un açtığı sayfada kestirme eklenir.
 3. Kestirme **Kestirmeler** uygulamasından, ana ekrana eklenen simgeden veya Siri'ye destenin adı
-   söylenerek çalıştırılır. TusAnkim o desteyle doğrudan çalışma ekranında açılır.
+   söylenerek çalıştırılır; TusAnkim o desteyle doğrudan çalışma ekranında açılmaktadır.
 
 Ayrıntılar: [Desteler](04-decks.md#deck-shortcut).
 
-> **Web sürümünde:** **Kısayol oluştur**, desteyi doğrudan açan bağlantıyı panoya kopyalar. Bu
-> bağlantı tarayıcının yer imlerine eklenebilir.
+> **Web sürümünde:** **Kısayol oluştur**, desteyi doğrudan açan bağlantıyı panoya kopyalamaktadır;
+> bu bağlantı tarayıcının yer imlerine eklenebilmektedir.
 
 <a id="url-automation"></a>
 ## tusankim:// bağlantıları
 
-iPhone'da `tusankim://` ile başlayan bir bağlantı TusAnkim'i açmaktadır. İki işlem desteklenir:
+iPhone'da `tusankim://` ile başlayan bir bağlantı TusAnkim'i açmaktadır. İki işlem desteklenmektedir:
 
 | İşlem | Bağlantı | Ne olur? |
 | --- | --- | --- |
@@ -47,11 +47,12 @@ iPhone'da `tusankim://` ile başlayan bir bağlantı TusAnkim'i açmaktadır. İ
 
 Bu bağlantılar Kestirmeler uygulamasındaki bir bağlantı açma eylemiyle, bir not uygulamasındaki
 bağlantıyla veya başka bir uygulamanın "bağlantıyı aç" özelliğiyle kullanılabilmektedir.
-Bağlantıdaki değerler URL kodlamasıyla yazılır: boşluk `%20`, alt deste ayıracı `::` ise `%3A%3A`
-olur. Kestirmeler'in metni bağlantı için kodlayan eylemi bu dönüşümü kendiliğinden yapar.
+Bağlantıdaki değerler URL kodlamasıyla yazılmaktadır: boşluk `%20`, alt deste ayıracı `::` ise
+`%3A%3A` olur. Kestirmeler'in metni bağlantı için kodlayan eylemi bu dönüşümü kendiliğinden
+yapmaktadır.
 
-> **Anki'den farkı:** AnkiMobile'ın bağlantı otomasyonuna benzer, ama adres `tusankim://` ile
-> başlar ve yalnızca not ekleme ile arama vardır.
+> **Anki'den farkı:** Bu bağlantılar AnkiMobile'ın bağlantı otomasyonuna benzemektedir; ancak
+> adres `tusankim://` ile başlamakta ve yalnızca not ekleme ile arama bulunmaktadır.
 
 <a id="add-note-url"></a>
 ### Not ekleme bağlantısı
@@ -82,14 +83,14 @@ Boşluk doldurma notu için örnek bağlantı şudur:
 tusankim://x-callback-url/addnote?type=Cloze&deck=Farmakoloji&fldText=%7B%7Bc1%3A%3AAspirin%7D%7D%20COX%20enzimini%20inhibe%20eder&fldBack%20Extra=NSAID
 ```
 
-TusAnkim şu durumlarda **Bağlantı açılamadı** uyarısıyla nedeni bildirir ve bulunduğu ekranda
-kalır:
+TusAnkim şu durumlarda **Bağlantı açılamadı** uyarısıyla nedeni bildirmekte ve bulunduğu ekranda
+kalmaktadır:
 
 - Bağlantı eksiktir (`type`, `deck` veya hiç alan yoktur).
 - Deste veya not türü bulunamamıştır ya da deste filtreli bir destedir.
 - Alanlardan hiçbiri not türünde yoktur.
 
-Eşleşmeyen alanlarda uyarı not türünün alanlarını da listeler. TUS Kartları paketindeki destelere
+Eşleşmeyen alanlarda uyarı not türünün alanlarını da listelemektedir. TUS Kartları paketindeki destelere
 bağlantıyla not eklenemez; böyle bir deste adı verildiğinde de aynı uyarı çıkmaktadır.
 
 <a id="search-url"></a>
@@ -100,14 +101,14 @@ tusankim://x-callback-url/search?query=deck%3AFarmakoloji%20is%3Adue
 ```
 
 **Kartlarım** ekranı `query` değerindeki aramayla açılmaktadır; bu örnek Farmakoloji destesinde
-zamanı gelmiş kartları getirir. Arama yazımı [Kartlarım ve arama](10-browser-and-search.md)
+zamanı gelmiş kartları getirmektedir. Arama yazımı [Kartlarım ve arama](10-browser-and-search.md)
 makalesinde anlatılmıştır.
 
 <a id="x-callback"></a>
 ### Geri dönüş bağlantısı ve güvenlik
 
 `x-success`, not kaydedildikten sonra başka bir yere, örneğin kestirmenin sonraki adımına
-yönlendirmektedir. Güvenlik nedeniyle yalnızca iki tür bağlantı kabul edilir:
+yönlendirmektedir. Güvenlik nedeniyle yalnızca iki tür bağlantı kabul edilmektedir:
 
 - `https://` ile başlayan bir web adresi (içinde kullanıcı adı veya parola olmadan),
 - `shortcuts://x-callback-url/…` ile başlayan bir Kestirmeler bağlantısı.
@@ -115,9 +116,9 @@ yönlendirmektedir. Güvenlik nedeniyle yalnızca iki tür bağlantı kabul edil
 Örnek: `x-success=shortcuts%3A%2F%2Fx-callback-url%2Frun-shortcut%3Fname%3DSonraki`
 
 Başka her bağlantı (`http://`, `file:`, `data:`, yeniden `tusankim://` gibi) sessizce yok
-sayılmaktadır; not yine kaydedilir, ancak geri dönüş olmaz. Not kaydedilmeden çıkılırsa geri
-dönüş bağlantısı açılmaz. Tabloda olmayan değerler (ör. `x-error`, `x-cancel`, `dupes`)
-kullanılmaz.
+sayılmaktadır; not yine kaydedilmekte, ancak geri dönüş yapılmamaktadır. Not kaydedilmeden
+çıkılırsa geri dönüş bağlantısı açılmamaktadır. Tabloda olmayan değerler (ör. `x-error`,
+`x-cancel`, `dupes`) kullanılmamaktadır.
 
 <a id="web-version"></a>
 ## Web sürümü
@@ -126,63 +127,65 @@ TusAnkim'in tarayıcıda çalışan bir önizlemesi bulunmaktadır: `tusankim.ve
 uygulamadır; koleksiyon tarayıcının kendi deposunda tutulur ve hiçbir yere yüklenmez. Asıl
 uygulama iPhone uygulamasıdır. Web sürümünde farklı olanlar şunlardır:
 
-- Deste kısayolları Apple Kestirmeler'e eklenmez, bağlantı olarak kopyalanır.
+- Deste kısayolları Apple Kestirmeler'e eklenmemekte, bağlantı olarak kopyalanmaktadır.
 - Not ekleme ve arama bağlantıları şu adresle çalışır:
   `tusankim.vercel.app/x-callback-url?action=addnote&type=Basic&deck=Farmakoloji&fldFront=Aspirin&fldBack=COX`
-  (`action=search&query=…` arama içindir). Eksik bir istek deste listesini açar.
-- Geniş bir pencerede çalışma ekranının yanında bir kenar çubuğu görünür.
+  (`action=search&query=…` arama içindir). Eksik bir istek deste listesini açmaktadır.
+- Geniş bir pencerede çalışma ekranının yanında bir kenar çubuğu görünmektedir.
 - Uygulama aynı anda iki sekmede açılırsa yalnızca ilk sekme kaydetmektedir. Öbür sekmenin üstünde
-  **⚠️ Uygulama başka bir sekmede açık — değişiklikler bu sekmede kaydedilmez.** yazar. İlk sekme
-  kapatıldığında öbür sekme yenilenip kaydeden sekme olur; o sırada yazılmakta olan not geri
-  getirilir ve **Taslak geri yüklendi** mesajından sonra kaydedilebilir.
-- Tarayıcının site verileri silindiğinde koleksiyon da silinir. Önemli çalışmaların
+  **Uygulama başka bir sekmede açık — değişiklikler bu sekmede kaydedilmez.** uyarısı
+  görünmektedir. İlk sekme kapatıldığında öbür sekme yenilenip kaydeden sekme olmakta; o sırada
+  yazılmakta olan not geri getirilmekte ve **Taslak geri yüklendi** mesajından sonra
+  kaydedilebilmektedir.
+- Tarayıcının site verileri silindiğinde koleksiyon da silinmektedir. Önemli çalışmaların
   [dışa aktarılarak](14-import-export.md) saklanması gerekmektedir.
 
 <a id="install-web-app"></a>
 ### Ana ekrana veya masaüstüne yükleme
 
 Web sürümü uygulama gibi yüklenebilmektedir: iPhone'da Safari'nin paylaş menüsünden ana ekrana
-eklenir, bilgisayarda tarayıcının adres çubuğundaki veya menüsündeki yükleme seçeneği kullanılır.
-Yüklenen uygulama kendi penceresinde açılır. Simgesinin kısayol menüsünde **Desteler**, **Kart
-ekle** ve **İstatistikler** bulunur. Bilgisayarda yüklü uygulamayla bir `.apkg`, `.colpkg`,
+eklenmekte, bilgisayarda tarayıcının adres çubuğundaki veya menüsündeki yükleme seçeneği
+kullanılmaktadır. Yüklenen uygulama kendi penceresinde açılmakta; simgesinin kısayol menüsünde
+**Desteler**, **Kart ekle** ve **İstatistikler** bulunmaktadır. Bilgisayarda yüklü uygulamayla bir `.apkg`, `.colpkg`,
 `.csv`, `.tsv` veya `.txt` dosyası açıldığında **İçe aktar** ekranı o dosyayla açılmaktadır.
 
 <a id="offline"></a>
 ### İnternetsiz açılış
 
 Site bir kez açıldıktan sonra uygulama internet bağlantısı olmadan da başlamaktadır. Bağlantı
-varken açıldığında yeni sürüm kendiliğinden gelir.
+varken açıldığında yeni sürüm kendiliğinden yüklenmektedir.
 
 <a id="web-reminders"></a>
 ### Hatırlatmalar
 
 Çalışma hatırlatması web sürümünde yalnızca uygulama bir sekmede açıkken gelmektedir (sekme arka
-planda olabilir). İzin **Ayarlar › Bildirimler** anahtarı açılarak verilir. Bkz.
+planda olabilir). İzin **Ayarlar › Bildirimler** anahtarı açılarak verilmektedir. Bkz.
 [Ayarlar](16-settings.md#notifications).
 
 <a id="drag-and-drop"></a>
 ### Sürükleyip bırakarak içe aktarma
 
-Bir deste dosyası tarayıcı penceresinin üstüne sürüklenir ve **İçe aktarmak için bırakın** yazısı
-çıkınca bırakılır; **İçe aktar** ekranı o dosyayla açılır. `.apkg`, `.colpkg`, `.zip`, `.csv`,
+Bir deste dosyası tarayıcı penceresinin üstüne sürüklenip **İçe aktarmak için bırakın** yazısı
+çıkınca bırakıldığında **İçe aktar** ekranı o dosyayla açılmaktadır. `.apkg`, `.colpkg`, `.zip`, `.csv`,
 `.tsv` ve `.txt` dosyaları kabul edilmektedir; başka bir dosya bırakıldığında **Bilinmeyen dosya
-biçimi** uyarısı çıkar. Bkz. [İçe ve dışa aktarma](14-import-export.md).
+biçimi** uyarısı çıkmaktadır. Bkz. [İçe ve dışa aktarma](14-import-export.md).
 
 <a id="web-panels"></a>
 ### Geniş pencerede paneller
 
 iPhone'da alttan açılan ve aşağı çekilerek kapanan paneller, tarayıcı penceresi genişken
 (bilgisayarda veya tablette) ekranın ortasında bir pencere olarak açılmaktadır. Pencere sağ
-üstteki **×** ile, Esc tuşuyla veya pencerenin dışına tıklanarak kapatılır. Panelin içinde bir
-liste ya da saat seçici açıksa Esc önce onu kapatır ve panel açık kalır. Dar bir pencerede (ör.
-telefonun tarayıcısında) paneller iPhone'daki gibi alttan açılır.
+üstteki **×** ile, Esc tuşuyla veya pencerenin dışına tıklanarak kapatılmaktadır. Panelin içinde
+bir liste ya da saat seçici açıksa Esc önce onu kapatmakta, panel açık kalmaktadır. Dar bir
+pencerede (ör. telefonun tarayıcısında) paneller iPhone'daki gibi alttan açılmaktadır.
 
 <a id="keyboard"></a>
 ## Klavye kısayolları
 
-Fiziksel bir klavyeyle çalışırken Boşluk cevabı gösterir, 1–4 cevap düğmelerini seçer; R sesi
-yeniden oynatır, - kartı gömer, @ askıya alır, * notu işaretler. Esc çalışmadan çıkar, Z veya U
-son işlemi geri alır. Web sürümünde Ctrl/Cmd+Z geri alır, Ctrl/Cmd+1–7 bayrak koyar.
+Fiziksel bir klavyede Boşluk cevabı göstermekte, 1–4 cevap düğmelerini seçmektedir; R sesi
+yeniden oynatmakta, - kartı gömmekte, @ kartı askıya almakta, * notu işaretlemektedir. Esc
+çalışmadan çıkmakta, Z veya U son işlemi geri almaktadır. Web sürümünde Ctrl/Cmd+Z geri almakta,
+Ctrl/Cmd+1–7 bayrak koymaktadır.
 
 - Tam liste: [Çalışma ekranı](05-studying.md#keyboard-shortcuts).
 - Tuşların değiştirilmesi: [Ayarlar › Kontroller › Klavye](16-settings.md#keyboard).
@@ -191,17 +194,18 @@ son işlemi geri alır. Web sürümünde Ctrl/Cmd+Z geri alır, Ctrl/Cmd+1–7 b
 ### Web sürümünde klavyeyle kullanım
 
 Web sürümü fare kullanılmadan da kullanılabilmektedir. Tab ve Shift+Tab denetimler arasında
-gezer, Enter veya Boşluk seçili düğmeyi çalıştırır; klavyeyle gezinirken seçili denetimin
-çevresinde bir çerçeve görünür. Menülerde ↑ ↓, sekme gruplarında (ör. İstatistikler'deki dönem
-seçimi) ← → ile ilerlenir; Esc menüyü veya pencereyi kapatır ve odağı açan düğmeye geri götürür.
+gezinmekte, Enter veya Boşluk seçili düğmeyi çalıştırmaktadır; klavyeyle gezinirken seçili
+denetimin çevresinde bir çerçeve görünmektedir. Menülerde ↑ ↓, sekme gruplarında (ör.
+İstatistikler'deki dönem seçimi) ← → ile ilerlenmektedir; Esc menüyü veya pencereyi kapatmakta ve
+odağı açan düğmeye geri götürmektedir.
 
-Renk seçimi gibi seçenek grupları tek bir Tab durağıdır: Tab odağı seçili seçeneğe getirir, oklar
-seçenekler arasında gezer, Boşluk veya Enter seçer. Üstünde açık bir pencere yokken Esc bir önceki
-ekrana döner (başlıktaki geri düğmesi gibi). Dönülen ekranda odak bırakılan düğmededir; yeni açılan
-bir ekranda ise ilk Tab ekranın ilk düğmesine gider ve ↑ ↓, Page Up/Down, Boşluk, Home ve End ekranı
-kaydırır.
+Renk seçimi gibi seçenek grupları tek bir Tab durağıdır: Tab odağı seçili seçeneğe getirmekte,
+oklar seçenekler arasında gezinmekte, Boşluk veya Enter seçmektedir. Üstünde açık bir pencere
+yokken Esc, başlıktaki geri düğmesi gibi bir önceki ekrana dönmektedir. Dönülen ekranda odak
+bırakılan düğmededir; yeni açılan bir ekranda ise ilk Tab ekranın ilk düğmesine gitmekte ve ↑ ↓,
+Page Up/Down, Boşluk, Home ve End ekranı kaydırmaktadır.
 
-Bir metin alanında yazılmıyorken şu harfler her ekranda çalışır:
+Bir metin alanında yazılmıyorken şu harfler her ekranda çalışmaktadır:
 
 | Tuş | Ne yapar |
 |---|---|
@@ -214,12 +218,12 @@ Bir metin alanında yazılmıyorken şu harfler her ekranda çalışır:
 | / | Ekrandaki arama alanına gider |
 | ? | Bütün kısayolların listesi |
 
-**Not ekle** ekranı imleci ilk alana koymaktadır; Ctrl+Enter (Mac'te Cmd+Enter) notu kaydeder.
-Kısayol listesi **Desteler › ••• › Klavye kısayolları** ile de açılır.
+**Not ekle** ekranı imleci ilk alana koymaktadır; Ctrl+Enter (Mac'te Cmd+Enter) notu
+kaydetmektedir. Kısayol listesi **Desteler › ••• › Klavye kısayolları** ile de açılabilmektedir.
 
 Bir desteyi sürüklemeden taşımak için satırındaki taşıma tutamacına Tab ile gelinir ve ↑ veya ↓
-tuşuna basılır. Deste, kardeşleri arasında bir sıra yukarı veya aşağı gider. Sayı alanlarında ↑ ↓
-değeri birer artırır veya azaltır.
+tuşuna basılır. Deste, kardeşleri arasında bir sıra yukarı veya aşağı gitmektedir. Sayı alanlarında ↑ ↓ değeri
+birer artırmakta veya azaltmaktadır.
 
 ## İlgili konular
 

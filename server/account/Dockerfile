@@ -10,6 +10,8 @@ ENV NODE_ENV=production \
 WORKDIR /app
 # Sunucu, ortak sözleşmeyi ../../lib yolundan okur; aynı düzen korunur.
 COPY lib/accountContract.ts lib/accountContract.ts
+COPY lib/syncContract.ts lib/syncContract.ts
+COPY lib/trialContract.ts lib/trialContract.ts
 COPY server/account/*.ts server/account/
 RUN rm -f server/account/*.test.ts server/account/testing.ts \
     && mkdir -p /data \

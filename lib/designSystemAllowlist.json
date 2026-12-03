@@ -17,9 +17,6 @@
   "app/editor.tsx": {
     "touch": 1
   },
-  "app/stopwatch.tsx": {
-    "touch": 1
-  },
   "app/study-calendar.tsx": {
     "touch": 1,
     "smallTouch": 1
@@ -178,11 +175,8 @@
     "touch": 1,
     "smallTouch": 1
   },
-  "components/stopwatch/NoStudyPlanCard.tsx": {
-    "touch": 1
-  },
   "components/stopwatch/PlannedStudyCard.tsx": {
-    "touch": 3,
+    "touch": 2,
     "smallTouch": 1
   },
   "components/stopwatch/SessionActionsMenu.tsx": {
@@ -191,7 +185,7 @@
     "modal": 1
   },
   "components/stopwatch/StopwatchHero.tsx": {
-    "touch": 3
+    "touch": 1
   },
   "components/stopwatch/StopwatchTimeline.tsx": {
     "touch": 1

@@ -4,6 +4,24 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **İçerik & kanıt sözleşmesi:** `docs/WEBSITE_CONTENT_RULES.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 2 Aralık 2026 — Görsel cilası ve yumuşak geçişler
+
+- 1. slayt: dizüstündeki Desteler ekranı neredeyse boştu. Turuncu vurgulu canlı uygulamadan
+  Temel ve Klinik Bilimler açık yeni bir masaüstü yakalaması ve aynı sayılarla telefon kartı
+  (`Deneme ve Soru` 771 · 2 · 10) aynı sahneye yerleştirildi.
+- 6. slayt: eski sahne korundu, defter sayfası sıfırdan çizildi. Yapay zekâ üretimi anlamsız
+  İngilizce el yazısı silinip onarılmadı (o denemeler "silindiği belli" görünüyordu); sayfanın yalnızca
+  üstüne düşen ışık mürekkepsiz olarak ölçüldü, kâğıt, dokusu ve perspektife oturtulan çizgiler yeniden
+  çizildi. Spiral olduğu gibi kaldı. Denenen açık ahşap masa sahnesi (`48-masa-ustten`) kalemi ve
+  mandal gibi duran nesnesi yüzünden bırakıldı.
+- Slaytlar uçtan uca döngüyle akar: 6 → 1 artık bütün slaytları geri sarmaz, kopya slayt
+  üzerinden ileri geçer (yerel `252138cf` commit'indeki döngü mantığı; o commit'in mobil ok
+  tasarımı alınmadı). `verify-hero-browser.mjs` gizli telefon oklarını atlar.
+- Fotoğrafın üstündeki ince şerit, gösterilen slaytın rengini alır (`--hero-strip`, 500 ms
+  geçiş); turuncu/mor fotoğrafın üstünde turkuaz bant kalmaz. Sayfa kayınca şerit turkuaza döner.
+- Kaynaklar ve araçlar: `dopinghafiza-fullscreen-design` çalışma ağacındaki
+  `website/design-sources/` (sahne: `50/01-hero-turkuaz.jpg`, `tur2/tk08.jpg`).
+
 ## 2 Aralık 2026 — Açılış slaytı ekranın %85'i
 
 - Sahibin isteği: hero tam ekran değil, ekranın yaklaşık %85'i; alttaki bölümün kenarı
@@ -708,6 +726,7 @@ Ana Expo / React Native uygulamasından tamamen izole, sıfır çalışma zaman�
    - **9.575 kart · 7.721 not · 12 ders · 106 konu alt destesi.**
 2. **Gerçek TUS Referans Rakamları (`docs/kartlar/referans-sistemi-2026-10-26/referanslar.json` & `RAPOR.md`):**
    - Son 6 TUS (`2024/1–2026/2`, **1.195 soru**): **521/1.195 (%43,6) çözüm desteği** (`333 Doğrudan` + `188 Dolaylı`) ve **1.108/1.195 (%92,7) konu kapsamı**.
+   - **Sahip kararı (3 Aralık 2026):** Site yalnızca konu kapsamını (%92,7) gösterir. %43,6 çözüm desteği oranı ve ders ders Doğrudan/Dolaylı sütunları siteden kaldırıldı; geri eklenmez. `2026/2` için 76/200 → 82/200 sınav öncesi/sonrası kaydı korunur.
    - `2026/2` Ağustos TUS: güncel katalogda **82/200 (%41,0)** (`51 Doğrudan + 31 Dolaylı`); sınavdan 2 gün önceki `git a78ae1f` (21 Ağustos 2026) sürümünde doğrulanmış **76/200 (%38,0)**; konu kapsamı **192/200 (%96,0)**.
    - **Yasaklar (`RAPOR.md`):**
      - Eski masaüstü Excel rakamları (`822/1195`, `%77,5`) **asla kullanılmaz**.

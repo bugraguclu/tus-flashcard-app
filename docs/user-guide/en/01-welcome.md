@@ -71,8 +71,8 @@ free.
 ## The ready-made TUS card pack
 
 The deck list offers an optional pack with 9,575 cards across 11 basic/clinical study areas and
-the **Deneme ve Soru** group. Installation does not require payment in the current free-beta
-configuration; personal cards are protected during installation. See [TUS card pack](17-tus-card-pack.md).
+the **Deneme ve Soru** group. The pack comes with the Çalışma Kartları plan
+(a one-off 2,000 TL); personal cards are protected during installation. See [TUS card pack](17-tus-card-pack.md).
 
 <a id="important"></a>
 ## Good to know

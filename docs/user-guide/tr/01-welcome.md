@@ -22,8 +22,8 @@ desteler ve ücretsiz kurulan hazır TUS kart paketi.
 <a id="what-you-can-do"></a>
 ## Neler yapılabilir?
 
-- **Çalışmak:** Kartın sorusu görülür, cevap açılır ve hatırlama düzeyi değerlendirme
-  düğmelerinden biriyle bildirilir. Uygulama kartın yeniden geleceği zamanı bu değerlendirmeye göre
+- **Çalışmak:** Kartın sorusu görülmekte, cevap açılmakta ve hatırlama düzeyi değerlendirme
+  düğmelerinden biriyle bildirilmektedir. Uygulama kartın yeniden geleceği zamanı bu değerlendirmeye göre
   hesaplamaktadır. Bkz. [Çalışma ekranı](05-studying.md).
 - **Kart yazmak:** Biçimlendirme, resim, ses kaydı, fotoğraf üzerine çizim ve boşluk doldurma
   (cloze) kartları desteklenmektedir. Bkz. [Kart ekleme ve düzenleme](08-adding-and-editing.md).
@@ -46,9 +46,8 @@ desteler ve ücretsiz kurulan hazır TUS kart paketi.
 ## Veriler nerede durur?
 
 - Koleksiyon iPhone'da yerel veritabanında, web önizlemesinde ise tarayıcı deposunda
-  tutulmaktadır. Uygulama hesap olmadan kullanılabilmektedir. Hesap sunucusu tanımlanmış
-  derlemelerde isteğe bağlı hesap özelliği ad, e-posta ve hesap bilgilerini sunucuya
-  göndermektedir. Kartlar ve çalışma geçmişi yalnızca **Ayarlar** ekranının ilk satırından açılan
+  tutulmaktadır. Uygulama hesap olmadan kullanılabilmektedir. İsteğe bağlı hesap açıldığında ad,
+  e-posta ve hesap bilgileri sunucuya gönderilmektedir. Kartlar ve çalışma geçmişi yalnızca **Ayarlar** ekranının ilk satırından açılan
   **Hesap** ekranında **Eşitlemeyi aç** seçildiğinde sunucuya gönderilmekte ve iPhone ile web
   arasında eşitlenmektedir.
 - Kurulu kartlarla yerel çalışma **çevrimdışı** yapılabilmektedir. Web sürümünün ilk yüklenmesi
@@ -72,9 +71,9 @@ desteler ve ücretsiz kurulan hazır TUS kart paketi.
 <a id="tus-card-pack"></a>
 ## Hazır TUS kart paketi
 
-Deste listesinde isteğe bağlı bir hazır paket yer almaktadır: 11 temel ve klinik çalışma alanı ile
-**Deneme ve Soru** grubunda toplam 9.575 kart bulunmaktadır. Güncel ücretsiz beta ayarında kurulum
-ödeme istememekte, kişisel kartlar da paket kurulumundan etkilenmemektedir.
+Deste listesinde isteğe bağlı bir hazır paket yer almaktadır. Paket, 11 temel ve klinik ders ile
+**Deneme ve Soru** destesinden oluşan 12 destede toplam 9.575 kart içermektedir. Paket Çalışma
+Kartları planıyla (tek seferlik 2.000 TL) açılır ve kurulum kişisel kartları etkilememektedir.
 Bkz. [TUS Kartları paketi](17-tus-card-pack.md).
 
 <a id="important"></a>
@@ -83,8 +82,8 @@ Bkz. [TUS Kartları paketi](17-tus-card-pack.md).
 - **Eğitim amaçlıdır.** TusAnkim ve içindeki kartlar yalnızca eğitim ve sınava hazırlık içindir;
   tıbbi tavsiye, tanı, tedavi önerisi veya klinik karar desteği değildir. Klinik kararlarda güncel
   resmî kaynaklara ve yetkili sağlık profesyonellerine başvurulmalıdır.
-- **Bağımsız bir projedir.** TusAnkim, Anki paketleriyle çalışır ama Anki'nin bir parçası
-  değildir; Anki veya Ankitects ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.
+- **Bağımsız bir projedir.** TusAnkim, Anki paketleriyle çalışmaktadır, ancak Anki'nin bir
+  parçası değildir; Anki veya Ankitects ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.
   Anki'den farklı çalışan yerler bu kılavuzda **Anki'den farkı** notlarıyla belirtilmektedir.
 - **Dil:** Uygulama Türkçe ve İngilizce kullanılabilmektedir. Dil **Ayarlar › Genel › Dil**
   bölümünden değiştirilmektedir.

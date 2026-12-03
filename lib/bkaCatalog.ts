@@ -73,7 +73,13 @@ export {
 export type { BkaCatalogScienceGroup, BkaCatalogSnapshot } from './bkaCatalogSnapshot';
 
 export const BKA_CATALOG_INSTALL_KEY = CATALOG_INSTALL_KEY;
-export type BkaCatalogTier = 'trial' | 'full';
+/**
+ * `gold`: the full catalog, installed only while a free Gold week's card hours run. It is the
+ * full package, but like `trial` it never unlocks editing or export, and copying is refused
+ * (lib/catalogProtection.ts). It is removed when the hours end; progress is stashed as on any
+ * removal, so a purchase continues where the learner stopped.
+ */
+export type BkaCatalogTier = 'trial' | 'full' | 'gold';
 const ROOT_DECK_NAME_KEY = 'bka_tus_catalog_root_deck_v5';
 const SEPARATE_TRIAL_LAYOUT_KEY = 'bka_tus_separate_trial_deck_v1';
 /**
@@ -132,7 +138,7 @@ export function getBkaCatalogTier(): BkaCatalogTier | null {
     const value = readSetting(BKA_CATALOG_INSTALL_KEY);
     // Builds before the trial tier stored a boolean marker after installing the paid catalog.
     if (value === 'true') return 'full';
-    return value === 'trial' || value === 'full' ? value : null;
+    return value === 'trial' || value === 'full' || value === 'gold' ? value : null;
 }
 
 export function isBkaCatalogInstalled(): boolean {
@@ -447,7 +453,7 @@ async function installBkaCatalogTier(tier: BkaCatalogTier): Promise<BkaCatalogIn
         return {
             installed: false,
             rootDeckName: getBkaCatalogRootDeckName(),
-            notes: tier === 'full' ? BKA_CATALOG_EXPECTED.notes : 0,
+            notes: tier !== 'trial' ? BKA_CATALOG_EXPECTED.notes : 0,
             cards: installedCards,
             decks: parseRows<Deck>('decks').filter((row) => isCatalogRow(row.value)).length,
             noteTypes: BKA_CATALOG_EXPECTED.noteTypes,
@@ -468,7 +474,7 @@ async function installBkaCatalogTier(tier: BkaCatalogTier): Promise<BkaCatalogIn
     let source: BkaCatalogSnapshot;
     try {
         const full = readBkaCatalog(reader, chooseRootDeckName());
-        source = tier === 'full' ? full : buildBkaTrialCatalog(full, chooseTrialRootDeckName());
+        source = tier !== 'trial' ? full : buildBkaTrialCatalog(full, chooseTrialRootDeckName());
     } finally {
         reader.close();
     }
@@ -507,7 +513,7 @@ async function installBkaCatalogTier(tier: BkaCatalogTier): Promise<BkaCatalogIn
     }
 
     console.log(
-        `[BKA] ${tier === 'full' ? 'Tam katalog' : 'Deneme'} kuruldu: ${snapshot.cards.length} kart, ${Math.round((Date.now() - startedAt) / 100) / 10}s `
+        `[BKA] ${tier === 'full' ? 'Tam katalog' : tier === 'gold' ? 'Gold denemesi' : 'Deneme'} kuruldu: ${snapshot.cards.length} kart, ${Math.round((Date.now() - startedAt) / 100) / 10}s `
         + `(paket ${Math.round((parsedAt - startedAt) / 100) / 10}s, medya ${Math.round((mediaAt - parsedAt) / 100) / 10}s, `
         + `veritabanı ${Math.round((writtenAt - mediaAt) / 100) / 10}s)`,
     );
@@ -549,7 +555,7 @@ export function ensureBkaCatalogTier(tier: BkaCatalogTier): Promise<BkaCatalogIn
         );
     }
 
-    const promise = tier === 'full' ? installBkaCatalog() : installBkaTrialCatalog();
+    const promise = tier === 'full' ? installBkaCatalog() : tier === 'gold' ? installBkaCatalogTier('gold') : installBkaTrialCatalog();
     const flight = { tier, promise };
     catalogTierFlight = flight;
     void promise.then(

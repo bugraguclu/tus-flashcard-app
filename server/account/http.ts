@@ -6,6 +6,7 @@ import { AccountError } from './service.ts';
 import type { AccountService, RequestBody, RequestContext } from './service.ts';
 import { SYNC_DEVICE_HEADER, SYNC_MAX_BODY_BYTES } from '../../lib/syncContract.ts';
 import type { SyncService } from './sync.ts';
+import type { TrialService } from './trial.ts';
 
 /*
  * HTTP in front of `AccountService`: routing, JSON in and out, CORS for the web build, and the
@@ -66,9 +67,21 @@ function syncRoutes(service: AccountService, sync: SyncService): Array<[string, 
     ];
 }
 
-function routesFor(service: AccountService, sync: SyncService | null): Map<string, Partial<Record<Method, Handler>>> {
+/** Gold weeks and invitations (server/account/trial.ts); every one needs a signed-in account. */
+function trialRoutes(service: AccountService, trial: TrialService): Array<[string, Partial<Record<Method, Handler>>]> {
+    const user = (token: string | null) => service.authenticatedUserId(token);
+    return [
+        ['/v1/gold/status', { POST: ({ token, body }) => ({ body: trial.status(user(token), body) }) }],
+        ['/v1/gold/start', { POST: ({ token, body }) => ({ body: trial.start(user(token), body) }) }],
+        ['/v1/gold/cards', { POST: ({ token, body }) => ({ body: trial.openCards(user(token), body) }) }],
+        ['/v1/invite/redeem', { POST: ({ token, body, context }) => ({ body: trial.redeem(user(token), body, context.ip) }) }],
+    ];
+}
+
+function routesFor(service: AccountService, sync: SyncService | null, trial: TrialService | null): Map<string, Partial<Record<Method, Handler>>> {
     return new Map<string, Partial<Record<Method, Handler>>>([
         ...(sync ? syncRoutes(service, sync) : []),
+        ...(trial ? trialRoutes(service, trial) : []),
         ['/v1/health', { GET: () => ({ body: { ok: true } }) }],
         ['/v1/session', { GET: ({ token }) => ({ body: service.sessionInfo(token) }) }],
         ['/v1/register', { POST: async ({ body, context }) => ({ status: 201, body: await service.register(body, context) }) }],
@@ -223,8 +236,9 @@ export function createAccountHandler(
     settings: HttpSettings,
     log: Logger,
     sync: SyncService | null = null,
+    trial: TrialService | null = null,
 ): (request: IncomingMessage, response: ServerResponse) => void {
-    const routes = routesFor(service, sync);
+    const routes = routesFor(service, sync, trial);
 
     async function handle(request: IncomingMessage, response: ServerResponse): Promise<void> {
         setCommonHeaders(response);

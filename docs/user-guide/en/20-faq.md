@@ -133,7 +133,7 @@ You can also narrow the list by deck, tag or flag. See
 
 A collection package replaces the cards already on the new phone; on a fresh install this is not
 a problem. The **TUS Kartları** pack is not included in this file: on the new phone you install
-the pack again with **Unlock cards for free**, and the pack's cards start as new cards. See
+the pack again with the main button on **Decks › TUS Kartları**, and the pack's cards start as new cards. See
 [Import and export](14-import-export.md#move-to-new-device) and
 [TUS card pack](17-tus-card-pack.md#new-device).
 
@@ -183,8 +183,9 @@ as "CSV UTF-8" or "UTF-8" and import it again. See
 <a id="is-it-free"></a>
 ### Does the TUS card pack cost anything?
 
-No. The pack is free in this version; it needs no account or payment. You install it by tapping
-the **TUS Kartları** row in the deck list and then **Unlock cards for free**. See
+Yes. The pack comes with the Çalışma Kartları plan (a one-off 2,000 TL). You install it by tapping
+the **TUS Kartları** row in the deck list and then the main button. The plans are on the website's
+Pricing page. See
 [TUS card pack](17-tus-card-pack.md).
 
 <a id="pack-content"></a>

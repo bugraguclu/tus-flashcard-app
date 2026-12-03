@@ -51,10 +51,70 @@ export function isPaidCatalogUnlocked(): boolean {
     }
 }
 
-/** A physically installed trial may be studied without granting content-edit permission. */
+function installedTierValue(): string | null {
+    try {
+        return getDB().getFirstSync<{ value: string }>('SELECT value FROM settings WHERE key = ?', CATALOG_INSTALL_KEY)?.value ?? null;
+    } catch {
+        return null;
+    }
+}
+
+/** A physically installed trial or Gold week may be studied without granting content-edit permission. */
 export function isCatalogStudyAvailable(): boolean {
     if (isPaidCatalogUnlocked()) return true;
-    return getDB().getFirstSync<{ value: string }>('SELECT value FROM settings WHERE key = ?', CATALOG_INSTALL_KEY)?.value === 'trial';
+    const tier = installedTierValue();
+    return tier === 'trial' || tier === 'gold';
+}
+
+// --- Copy protection during a free Gold week ------------------------------------------------
+
+/**
+ * True while the catalog on the device came from a free Gold week (docs/DENEME_VE_DAVET.md).
+ * Then no path may hand catalog text to the clipboard, a share sheet or a file. A purchase
+ * installs the `full` tier, which lifts this; the learner's own cards are never restricted.
+ */
+export function isCatalogCopyRestricted(): boolean {
+    return installedTierValue() === 'gold';
+}
+
+/** The text the learner sees when a copy or a screenshot of a Gold-week card is refused. */
+export function catalogCopyBlockedMessage(): string {
+    return translateActive('gold.copyBlocked');
+}
+
+export class CatalogCopyBlockedError extends PaidCatalogProtectionError {
+    readonly reason = 'GOLD_TRIAL_COPY_BLOCKED';
+
+    constructor() {
+        super(catalogCopyBlockedMessage());
+        this.name = 'CatalogCopyBlockedError';
+    }
+}
+
+/** Whether copying this card's, note's or note type's content is refused right now. */
+export function isCatalogCopyBlocked(owner: { catalogPack?: string; guid?: unknown } | null | undefined): boolean {
+    if (!owner || !isCatalogCopyRestricted()) return false;
+    return isCatalogOwned(owner) || isProtectedCatalogGuid(owner.guid);
+}
+
+/**
+ * The error an export of catalog content raises. Catalog cards never leave the app as a package or
+ * a text file; during a Gold week the refusal carries the copyright notice instead.
+ */
+export function catalogExportBlockedError(): PaidCatalogProtectionError {
+    return isCatalogCopyRestricted() ? new CatalogCopyBlockedError() : new PaidCatalogProtectionError(translateActive('catalog.exportBlocked'));
+}
+
+/**
+ * The data-layer gate for every path that turns card content into text leaving the app:
+ * clipboard writes, share sheets, exports. It throws for Gold-week catalog content, whatever
+ * screen or stale button asked.
+ */
+export function assertCatalogCopyAllowed(owners: Iterable<{ catalogPack?: string; guid?: unknown } | null | undefined>): void {
+    if (!isCatalogCopyRestricted()) return;
+    for (const owner of owners) {
+        if (isCatalogCopyBlocked(owner)) throw new CatalogCopyBlockedError();
+    }
 }
 
 function isTrialLearnerEdit(table: 'notes' | 'anki_cards' | 'decks', value: Note | AnkiCard | Deck, allowed: ReadonlySet<string>): boolean {

@@ -1,0 +1,489 @@
+---
+// Closing scores by specialty, as a small spreadsheet: search with number filters, column sorting,
+// "your score" against every branch, CSV export and a shareable address. Every row is rendered here,
+// so the full table reads without JavaScript; src/scripts/branchScoreTable.ts only hides and reorders.
+import { OSYM_BRANCH_PLACEMENTS, OSYM_PERIOD_COUNTS, type OsymPeriod } from '../../data/osymPlacement';
+import { FILTER_MENUS, foldTr, formatNumber, formatSigned, SORT_OPTIONS } from '../../lib/branchTable';
+import { BRANCH_ALIASES } from './branchAliases';
+
+const PERIODS: OsymPeriod[] = ['2026/2', '2026/1', '2025/2'];
+const previous: Partial<Record<OsymPeriod, OsymPeriod>> = { '2026/2': '2026/1', '2026/1': '2025/2' };
+const minBy = new Map(OSYM_BRANCH_PLACEMENTS.map((r) => [`${r.period}|${r.branch}`, r.minScore]));
+
+const rows = OSYM_BRANCH_PLACEMENTS.map((r, idx) => {
+  const prev = previous[r.period];
+  const prevMin = prev ? minBy.get(`${prev}|${r.branch}`) : undefined;
+  return { ...r, idx, delta: prevMin === undefined ? null : Math.round((r.minScore - prevMin) * 1e5) / 1e5 };
+});
+
+type HeadKey = 'branch' | 'period' | 'min' | 'max' | 'delta' | 'quota' | 'placed' | 'empty' | 'fill' | 'programs' | 'gap';
+const HEADS: Array<{ key: HeadKey; label: string; numeric: boolean; title?: string }> = [
+  { key: 'branch', label: 'Uzmanlık dalı', numeric: false },
+  { key: 'period', label: 'Dönem', numeric: false },
+  { key: 'gap', label: 'Puan farkı', numeric: true },
+  { key: 'min', label: 'En küçük puan', numeric: true },
+  { key: 'max', label: 'En büyük puan', numeric: true },
+  { key: 'delta', label: 'Değişim', numeric: true, title: 'En küçük puanın önceki döneme göre değişimi' },
+  { key: 'quota', label: 'Kontenjan', numeric: true },
+  { key: 'placed', label: 'Yerleşen', numeric: true },
+  { key: 'empty', label: 'Boş', numeric: true },
+  { key: 'fill', label: 'Doluluk', numeric: true },
+  { key: 'programs', label: 'Program', numeric: true },
+];
+
+const total = rows.length;
+const control = 'min-h-[2.75rem] rounded-lg border border-line bg-white px-3 text-sm text-ink';
+const CHEV_SVG =
+  '<svg aria-hidden="true" class="st-chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4" /></svg>';
+const CHECK_SVG =
+  '<svg aria-hidden="true" class="st-check" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7" /></svg>';
+---
+
+<div class="space-y-4 score-table" data-score-table>
+  <div class="space-y-3" data-st-tools hidden>
+    <div class="flex flex-col sm:flex-row gap-3">
+      <div class="flex-1 min-w-0">
+        <label for="st-search" class="block text-xs font-semibold text-inkMuted mb-1.5">Dal ara</label>
+        <input
+          id="st-search"
+          type="search"
+          inputmode="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Örn. göz, kbb, dahiliye"
+          aria-describedby="st-help"
+          class={`w-full ${control} placeholder:text-inkMuted`}
+        />
+        <p id="st-help" class="sr-only">Birden çok dal aranırken adlar virgülle ayrılır.</p>
+      </div>
+      <div class="sm:w-40">
+        <label for="st-score" class="block text-xs font-semibold text-inkMuted mb-1.5">Puan</label>
+        <input
+          id="st-score"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          placeholder="Örn. 66,5"
+          aria-describedby="st-score-help"
+          class={`w-full ${control} tabular-nums placeholder:text-inkMuted`}
+        />
+        <p id="st-score-help" class="sr-only">
+          Puan yazıldığında tabloya her dal için puanın yetip yetmediğini gösteren bir sütun eklenir.
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2" data-st-bar>
+      <div class="st-drop" data-st-drop="period">
+        <button type="button" class="st-drop-btn" aria-expanded="false" aria-controls="st-menu-period" data-st-drop-btn>
+          <span data-st-drop-label>Dönem</span>
+          <Fragment set:html={CHEV_SVG} />
+        </button>
+        <div id="st-menu-period" class="st-menu" data-st-menu hidden>
+          <fieldset>
+            <legend class="sr-only">Dönem</legend>
+            <label class="st-opt"><input class="st-radio" type="radio" name="st-period" value="all" checked /><Fragment set:html={CHECK_SVG} />Tümü<span class="st-opt-n" data-st-n>{total}</span></label>
+            {PERIODS.map((p) => (
+              <label class="st-opt"><input class="st-radio" type="radio" name="st-period" value={p} /><Fragment set:html={CHECK_SVG} />{p}<span class="st-opt-n" data-st-n>{OSYM_PERIOD_COUNTS[p]}</span></label>
+            ))}
+          </fieldset>
+        </div>
+      </div>
+
+      {FILTER_MENUS.map((m) => (
+        <div class="st-drop" data-st-drop={m.key}>
+          <button type="button" class="st-drop-btn" aria-expanded="false" aria-controls={`st-menu-${m.key}`} data-st-drop-btn>
+            <span data-st-drop-label>{m.label}</span>
+            <Fragment set:html={CHEV_SVG} />
+          </button>
+          <div id={`st-menu-${m.key}`} class="st-menu" data-st-menu hidden>
+            <fieldset>
+              <legend class="sr-only">{m.label}</legend>
+              <label class="st-opt"><input class="st-radio" type="radio" name={`st-${m.key}`} value="" checked /><Fragment set:html={CHECK_SVG} />Tümü<span class="st-opt-n" data-st-n></span></label>
+              {m.presets.map(([v, l]) => (
+                <label class="st-opt"><input class="st-radio" type="radio" name={`st-${m.key}`} value={v} /><Fragment set:html={CHECK_SVG} />{l}<span class="st-opt-n" data-st-n></span></label>
+              ))}
+              <div class="st-sep" aria-hidden="true"></div>
+              <label class="st-opt"><input class="st-radio" type="radio" name={`st-${m.key}`} value="custom" /><Fragment set:html={CHECK_SVG} />Özel aralık{m.unit ? ` (${m.unit})` : ''}</label>
+              <div class="flex items-center gap-1.5 px-3 pb-2">
+                <label class="sr-only" for={`st-${m.key}-from`}>{m.label}, en az</label>
+                <input id={`st-${m.key}-from`} type="text" inputmode="decimal" autocomplete="off" placeholder="En az" class="st-num" data-st-from />
+                <span aria-hidden="true" class="text-inkMuted shrink-0">–</span>
+                <label class="sr-only" for={`st-${m.key}-to`}>{m.label}, en çok</label>
+                <input id={`st-${m.key}-to`} type="text" inputmode="decimal" autocomplete="off" placeholder="En çok" class="st-num" data-st-to />
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      ))}
+
+      <div class="st-drop sm:ml-auto" data-st-drop="sort">
+        <button type="button" class="st-drop-btn" aria-expanded="false" aria-controls="st-menu-sort" data-st-drop-btn>
+          <span data-st-drop-label>Sırala</span>
+          <Fragment set:html={CHEV_SVG} />
+        </button>
+        <div id="st-menu-sort" class="st-menu st-menu-end" data-st-menu hidden>
+          <fieldset>
+            <legend class="sr-only">Sırala</legend>
+            {SORT_OPTIONS.map(([v, l]) => (
+              <label class="st-opt"><input class="st-radio" type="radio" name="st-sort" value={v} checked={v === ''} /><Fragment set:html={CHECK_SVG} />{l}</label>
+            ))}
+          </fieldset>
+        </div>
+      </div>
+    </div>
+
+    <label class="inline-flex items-center gap-2 min-h-[2.75rem] text-sm text-ink cursor-pointer" data-st-reach-wrap hidden>
+      <input type="checkbox" class="h-4 w-4 accent-teal" data-st-reach-only />
+      Yalnızca puanın yettiği dallar
+    </label>
+
+    <div class="flex flex-wrap items-center justify-between gap-x-4">
+      <p class="text-sm text-inkMuted tabular-nums" data-st-count>
+        <strong class="text-ink">{total}</strong> kayıt
+      </p>
+      <div class="flex items-center -mr-2">
+        <button type="button" class="st-link" data-st-reset hidden>Temizle</button>
+        <button type="button" class="st-link" data-st-csv>
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" /></svg>
+          Excel’e aktar
+        </button>
+      </div>
+    </div>
+    <p class="sr-only" aria-live="polite" data-st-live></p>
+  </div>
+
+  <div class="st-scroll border-y border-line" tabindex="0" role="region" aria-labelledby="st-caption">
+    <table class="w-full text-left border-collapse text-sm">
+      <caption id="st-caption" class="sr-only">
+        ÖSYM 2026/2, 2026/1 ve 2025/2 TUS Genel Kontenjan uzmanlık dallarının en küçük ve en büyük puanı, önceki döneme göre değişimi, kontenjanı, yerleşeni, boş kadrosu, doluluğu ve program sayısı
+      </caption>
+      <thead>
+        <tr class="text-xs font-semibold text-inkMuted">
+          {HEADS.map((h) => (
+            <th
+              scope="col"
+              class:list={['st-th', h.numeric && 'text-right', h.key === 'branch' && 'st-sticky']}
+              data-st-head={h.key}
+              title={h.title}
+              hidden={h.key === 'gap'}
+            >
+              <button type="button" class:list={['st-sort', h.numeric && 'justify-end']} data-st-sort={h.key}>
+                <span>{h.label}</span>
+                <svg aria-hidden="true" viewBox="0 0 12 16" width="10" height="14" class="st-arrows">
+                  <path class="st-up" d="M6 2 10 6.5H2z" />
+                  <path class="st-down" d="M6 14 2 9.5h8z" />
+                </svg>
+              </button>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody class="tabular-nums" data-st-body>
+        {rows.map((row) => (
+          <tr
+            data-st-row
+            data-idx={row.idx}
+            data-period={row.period}
+            data-branch={row.branch}
+            data-search={foldTr(`${row.branch} ${BRANCH_ALIASES[row.branch] ?? ''} ${row.period}`)}
+            data-programs={row.programs}
+            data-quota={row.quota}
+            data-placed={row.placed}
+            data-empty={row.empty}
+            data-fill={row.fillRate}
+            data-min={row.minScore}
+            data-max={row.maxScore}
+            data-delta={row.delta ?? ''}
+          >
+            <th scope="row" class="st-td st-sticky font-semibold text-ink">{row.branch}</th>
+            <td class="st-td text-inkMuted whitespace-nowrap">{row.period}</td>
+            <td class="st-td text-right whitespace-nowrap" data-st-gap hidden></td>
+            <td class="st-td text-right font-semibold text-teal" title={String(row.minScore).replace('.', ',')}>{formatNumber(row.minScore, 2)}</td>
+            <td class="st-td text-right text-ink" title={String(row.maxScore).replace('.', ',')}>{formatNumber(row.maxScore, 2)}</td>
+            <td class="st-td text-right text-ink whitespace-nowrap">
+              {row.delta === null ? (
+                <>
+                  <span aria-hidden="true" class="text-inkMuted shrink-0">–</span>
+                  <span class="sr-only">Önceki dönem tabloda yok</span>
+                </>
+              ) : (
+                formatSigned(row.delta, 2)
+              )}
+            </td>
+            <td class="st-td text-right text-ink">{formatNumber(row.quota, 0)}</td>
+            <td class="st-td text-right text-ink">{formatNumber(row.placed, 0)}</td>
+            <td class="st-td text-right text-inkMuted">{formatNumber(row.empty, 0)}</td>
+            <td class="st-td text-right text-ink">%{formatNumber(row.fillRate, 1)}</td>
+            <td class="st-td text-right text-inkMuted">{formatNumber(row.programs, 0)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="py-6 text-center text-sm text-inkMuted" data-st-empty hidden>
+    Bu koşullara uyan kayıt bulunmamaktadır. Bir koşul kaldırılabilir ya da dönem “Tümü” yapılabilir.
+  </p>
+</div>
+
+<style>
+  .st-scroll {
+    overflow: auto;
+    max-height: min(42rem, 78vh);
+    overscroll-behavior-x: contain;
+  }
+  .st-drop {
+    position: relative;
+  }
+  .st-drop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0 0.85rem;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: theme('colors.ink');
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px theme('colors.line');
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .st-drop-btn:hover,
+  .st-drop-btn[aria-expanded='true'] {
+    box-shadow: inset 0 0 0 1px theme('colors.tealGraphic');
+  }
+  .st-drop-btn[data-active] {
+    background: theme('colors.tint');
+    color: theme('colors.tealDark');
+    box-shadow: inset 0 0 0 1px theme('colors.tealGraphic');
+  }
+  :global(.st-chev) {
+    transition: transform var(--motion-popover, 200ms) var(--motion-ease-out, ease-out);
+  }
+  .st-drop-btn[aria-expanded='true'] :global(.st-chev) {
+    transform: rotate(180deg);
+  }
+  .st-menu {
+    position: absolute;
+    top: calc(100% + 0.375rem);
+    left: 0;
+    z-index: 20;
+    min-width: 14rem;
+    max-width: calc(100vw - 2rem);
+    padding: 0.375rem 0;
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px theme('colors.line'),
+      0 12px 32px -12px rgb(36 41 44 / 0.25);
+    transform-origin: top left;
+  }
+  .st-menu-end,
+  .st-menu-flip {
+    left: auto;
+    right: 0;
+    transform-origin: top right;
+  }
+  .st-menu-end.st-menu-start {
+    left: 0;
+    right: auto;
+    transform-origin: top left;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .st-menu:not([hidden]) {
+      animation: st-menu-in var(--motion-popover, 200ms) var(--motion-ease-out, ease-out);
+    }
+  }
+  @keyframes st-menu-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+  .st-opt {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin: 0 0.375rem;
+    padding: 0 0.75rem 0 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    color: theme('colors.ink');
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .st-opt:hover {
+    background: theme('colors.surfaceSoft');
+  }
+  /* The radio stays in the page for keyboards and screen readers; the row and the check mark show it. */
+  .st-radio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .st-opt:has(.st-radio:focus-visible) {
+    background: theme('colors.surfaceSoft');
+    box-shadow: inset 0 0 0 2px theme('colors.teal');
+  }
+  :global(.st-check) {
+    flex-shrink: 0;
+    color: theme('colors.teal');
+    visibility: hidden;
+  }
+  .st-opt:has(.st-radio:checked) {
+    font-weight: 600;
+    color: theme('colors.tealDark');
+  }
+  .st-opt:has(.st-radio:checked) :global(.st-check) {
+    visibility: visible;
+  }
+  .st-opt-n {
+    margin-left: auto;
+    padding-left: 1rem;
+    color: theme('colors.inkMuted');
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  .st-opt[data-none] {
+    color: theme('colors.inkMuted');
+  }
+  .st-opt[data-none] .st-opt-n {
+    opacity: 0.7;
+  }
+  .st-sep {
+    height: 1px;
+    margin: 0.375rem 0.75rem;
+    background: theme('colors.lineLight');
+  }
+  .st-num {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0 0.6rem;
+    border-radius: 0.5rem;
+    border: 1px solid theme('colors.line');
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: theme('colors.ink');
+  }
+  .st-num::placeholder {
+    color: theme('colors.inkMuted');
+  }
+  [aria-invalid='true'] {
+    border-color: theme('colors.gradeAgain');
+  }
+  .st-th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #fff;
+    padding: 0;
+    box-shadow: inset 0 -1px 0 theme('colors.line');
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+  .st-th.st-sticky {
+    z-index: 3;
+  }
+  .st-sticky {
+    position: sticky;
+    left: 0;
+    background: #fff;
+    min-width: 11rem;
+  }
+  td.st-td,
+  th.st-td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid theme('colors.lineLight');
+  }
+  th.st-td.st-sticky {
+    z-index: 1;
+    box-shadow: inset -1px 0 0 theme('colors.lineLight');
+  }
+  tbody tr:hover > * {
+    background: theme('colors.surfaceSoft');
+  }
+  .st-sort {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    cursor: pointer;
+  }
+  .st-sort:hover {
+    color: theme('colors.ink');
+  }
+  .st-sort:focus-visible {
+    outline: 2px solid theme('colors.teal');
+    outline-offset: -2px;
+  }
+  .st-arrows path {
+    fill: currentColor;
+    opacity: 0.3;
+  }
+  th[aria-sort] .st-sort {
+    color: theme('colors.ink');
+  }
+  th[aria-sort='ascending'] .st-up,
+  th[aria-sort='descending'] .st-down {
+    opacity: 1;
+  }
+  th[aria-sort='ascending'] .st-down,
+  th[aria-sort='descending'] .st-up {
+    opacity: 0;
+  }
+  .st-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: theme('colors.inkMuted');
+    cursor: pointer;
+  }
+  .st-link:hover {
+    color: theme('colors.tealDark');
+  }
+  .st-link:focus-visible {
+    outline: 2px solid theme('colors.teal');
+    outline-offset: -4px;
+    border-radius: 0.375rem;
+  }
+  .st-link:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  @media (max-width: 639px) {
+    .st-sticky {
+      min-width: 7.5rem;
+    }
+    td.st-td,
+    th.st-td {
+      padding: 0.6rem 0.75rem;
+    }
+    .st-sort {
+      padding: 0.5rem 0.75rem;
+    }
+  }
+</style>
+
+<script>
+  import { initBranchScoreTable } from '../../scripts/branchScoreTable';
+  document.querySelectorAll<HTMLElement>('[data-score-table]').forEach(initBranchScoreTable);
+</script>

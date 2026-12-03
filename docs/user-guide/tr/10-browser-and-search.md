@@ -22,12 +22,13 @@ Browser**'dır.
 <a id="open-browser"></a>
 ## Kartlarım'ı açma
 
-- **Desteler** sekmesinin alt çubuğundaki **Kartlarım** bütün koleksiyonu açar.
-- Deste satırındaki **•••** › **Kartlara göz at** o desteyi ve alt destelerini açar.
+- **Desteler** sekmesinin alt çubuğundaki **Kartlarım** bütün koleksiyonu açmaktadır.
+- Deste satırındaki **•••** › **Kartlara göz at** o desteyi ve alt destelerini
+  açmaktadır.
 - **İstatistikler**'deki **Eklenenler** grafiğinde bir sütuna dokunmak, o günlerde eklenen kartları
-  arama kutusu doldurulmuş olarak açar.
+  arama kutusu doldurulmuş olarak açmaktadır.
 - Bir kısayol `tusankim://x-callback-url/search?query=…` bağlantısıyla Kartlarım'ı bir aramayla
-  açabilir. Bkz. [Kısayollar ve otomasyon](18-shortcuts-and-automation.md).
+  açabilmektedir. Bkz. [Kısayollar ve otomasyon](18-shortcuts-and-automation.md).
 
 Ekrandan sol üstteki geri düğmesiyle veya ekranın sol kenarından sağa kaydırılarak çıkılmaktadır.
 
@@ -40,13 +41,14 @@ Ekrandan sol üstteki geri düğmesiyle veya ekranın sol kenarından sağa kayd
 <!-- Uygulamada: Kartlarım başlığının sağındaki ⓘ (yeni, app/browser.tsx:893) → help.browser.sheet → "Daha fazla bilgi" bu bölüm -->
 
 1. **Deste seçici ve sayaç:** Görüntülenen desteyi (**Tüm koleksiyon** veya deste adı) ve listedeki
-   kart sayısını gösterir. Yanında **＋ Yeni kart** ve **⋮** düğmeleri bulunur.
-2. **Arama kutusu:** Yazıldıkça liste süzülür. **✕** aramayı temizler, **?** arama terimlerini açar.
+   kart sayısını göstermektedir. Yanında **＋ Yeni kart** ve **⋮** düğmeleri bulunmaktadır.
+2. **Arama kutusu:** Yazıldıkça liste süzülmektedir. **✕** aramayı temizlemekte, **?** arama
+   terimlerini açmaktadır.
 3. **Filtre çipleri:** **Tümü**, **İşaretli** ve o an açık olan filtreler.
 4. **Liste:** Her satırda kartın sorusu, destesi ve durum etiketi (**Öğrenme** veya **Tekrar**; yeni
-   kartlarda etiket yoktur) görünür. Yıldız notun işaretli olduğunu, renkli bayrak kartın bayrağını,
-   duraklatma simgesi kartın askıda olduğunu gösterir. Askıdaki ve gömülü kartların satırları farklı
-   bir zemin rengiyle ayrılır.
+   kartlarda etiket yoktur) görünmektedir. Yıldız notun işaretli olduğunu, renkli bayrak kartın
+   bayrağını, duraklatma simgesi kartın askıda olduğunu göstermektedir. Askıdaki ve gömülü kartların
+   satırları farklı bir zemin rengiyle ayrılmaktadır.
 
 - Bir satıra dokunulduğunda satır açılmakta ve cevap, **Aralık**, **Kolaylık**, **Sonraki gösterim**
   ile **Askıya al** düğmesi görünmektedir.
@@ -84,10 +86,11 @@ değiştirmemektedir.
 
 Görünüm **⋮ › Seçenekler › Görünüm** bölümünden **Kartlar** veya **Notlar** olarak seçilmektedir.
 
-- **Kartlar:** Her kart ayrı bir satırdır; ters kartlı bir not iki satır olur.
-- **Notlar:** Her not tek satırdır. Satırda notun ilk kartı ve not türü görünür, sayaç notları sayar.
-  Bu görünümde yapılan her işlem notun **bütün kartlarına** uygulanır. Bayrak ve askı işaretleri
-  satırda gösterilmez.
+- **Kartlar:** Her kart ayrı bir satırdır; ters kartlı bir not iki satır
+  olmaktadır.
+- **Notlar:** Her not tek satırdır. Satırda notun ilk kartı ve not türü görünmekte, sayaç notları
+  saymaktadır. Bu görünümde yapılan her işlem notun **bütün kartlarına** uygulanmaktadır. Bayrak ve
+  askı işaretleri satırda gösterilmemektedir.
 
 Aynı penceredeki **Yanıt önizlemesini göster** her satıra cevabın kısa bir parçasını eklemekte,
 **Zamanlama ayrıntıları** ise "Son: … · Sonraki: …" satırını açıp kapatmaktadır. Seçimler
@@ -137,7 +140,7 @@ düzenle**, **Şimdi derecelendir**, **Kartları sıfırla…**, **Önizle**, **
 **Notları sil** bulunmaktadır. Bu işlemler aşağıdaki bölümlerde anlatılmaktadır.
 
 - Açıp kapatan işlemler (askı, gömme, bayrak) **en son dokunulan kartın** durumuna bakmaktadır: o
-  kart askıdaysa bütün seçim askıdan çıkar, değilse hepsi askıya alınmaktadır.
+  kart askıdaysa bütün seçim askıdan çıkarılmakta, değilse hepsi askıya alınmaktadır.
 - Hazır TUS kart paketindeki kartlar başka desteye taşınamaz, not türleri değiştirilemez,
   kartlar dışa aktarılamaz ve silinemez. Uygulama bu durumu **Katalog Korumalı** mesajıyla
   bildirmektedir. Bkz. [TUS Kartları paketi](17-tus-card-pack.md).
@@ -164,23 +167,25 @@ tarihini ayarla**, **Kartları sıfırla** ve **Şimdi derecelendir** geri alın
 ## Bul ve değiştir, yinelenenler, etiketi yeniden adlandırma
 
 - **Bul ve değiştir** (⋮ veya Diğer): **Bul**, **Şununla değiştir** ve **Konum** (tüm alanlar,
-  etiketler veya bir alan) seçilir. Not seçiliyse yalnızca seçili notlar, değilse bütün koleksiyon
-  değişir. **Büyük/küçük harfi yok say** açık, **Düzenli ifade** kapalı başlar. Onay penceresi kaç
-  notun değişeceğini gösterir; değişiklik önce yedek alınarak tek seferde yapılır. Geçersiz bir
-  düzenli ifade hiçbir şeyi değiştirmez. Kilitli TUS kataloğu notları atlanır.
-- **Yinelenenleri bul** (⋮): Bir alan seçilir ve gerekirse aramayla daraltılır; aynı metni taşıyan
-  notlar gruplanır. Bir gruba dokunmak o notları listede gösterir; **Yinelenenleri etiketle** onlara
-  önce onay isteyerek `duplicate` etiketini ekler.
+  etiketler veya bir alan) seçilir. Not seçiliyse yalnızca seçili notlar, değilse bütün
+  koleksiyon değişmektedir. **Büyük/küçük harfi yok say** açık, **Düzenli ifade** kapalı
+  başlamaktadır. Onay penceresi kaç notun değişeceğini göstermekte, değişiklik önce yedek alınarak
+  tek seferde yapılmaktadır. Geçersiz bir düzenli ifade hiçbir şeyi değiştirmemektedir. Kilitli TUS
+  kataloğu notları atlanmaktadır.
+- **Yinelenenleri bul** (⋮): Bir alan seçilir ve gerekirse aramayla daraltılır; aynı metni
+  taşıyan notlar gruplanmaktadır. Bir gruba dokunulduğunda o notlar listede gösterilmekte,
+  **Yinelenenleri etiketle** ise onlara önce onay isteyerek `duplicate` etiketini eklemektedir.
 - **Etiketi yeniden adlandırma:** **Etikete göre filtrele** listesinde etikete basılı tutulur. Alt
-  etiketler de değişir; var olan bir ad verildiğinde iki etiket birleşir. Boşluk içeren ad kabul
-  edilmez. Onay penceresi kaç notun değişeceğini gösterir ve işlemden önce yedek alınır.
+  etiketler de değişmekte, var olan bir ad verildiğinde iki etiket birleşmektedir. Boşluk içeren ad
+  kabul edilmemektedir. Onay penceresi kaç notun değişeceğini göstermekte ve işlemden önce yedek
+  alınmaktadır.
 
 <a id="change-deck"></a>
 ## Desteyi değiştirme
 
 1. Kartlar seçilir ve çubukta **Deste**'ye (veya **Diğer › Desteyi değiştir**'e) dokunulur.
-2. **Seçili Kartların Destesi** listesinden hedef seçilir. Üstteki kutuyla desteler süzülebilir,
-   **＋** ile yeni deste oluşturulup hemen seçilebilir.
+2. **Seçili Kartların Destesi** listesinden hedef seçilir. Üstteki kutuyla desteler
+   süzülebilmekte, **＋** ile yeni deste oluşturulup hemen seçilebilmektedir.
 
 Kartlar onay sorulmadan taşınmakta, vade ve aralıkları değişmemektedir. Filtrelenmiş desteler ve TUS
 kart paketinin desteleri hedef olarak listelenmemektedir. FSRS kullanılıyorsa taşınan kartların
@@ -200,8 +205,9 @@ uygulama önce onay istemekte, işlemden sonra **Geri al** sunmaktadır. Ayrınt
 1. Kartlar seçilir ve **Diğer › Etiketleri düzenle**'ye dokunulur.
 2. **Seçili notların etiketleri** penceresinde işaretli görünenler, seçili notların **hepsinde**
    ortak olan etiketlerdir.
-3. İşaretlenen etiket bütün seçili notlara eklenir, işareti kaldırılan etiket hepsinden çıkarılır.
-   Yalnızca bazı notlarda bulunan etiketler işaretsiz görünür ve değişmez.
+3. İşaretlenen etiket bütün seçili notlara eklenmekte, işareti kaldırılan etiket hepsinden
+   çıkarılmaktadır. Yalnızca bazı notlarda bulunan etiketler işaretsiz görünmekte ve
+   değişmemektedir.
 4. Yeni etiket için **＋**'ya dokunulur (birden fazla etiket boşlukla ayrılır), ardından **Onayla**
    seçilir.
 
@@ -231,10 +237,10 @@ bulunmaktadır.
 ## Askıya alma ve gömme
 
 - **Askıya almak:** Çubuktaki **Askı**, **Diğer › Askıya al / askıdan çıkar** veya açılmış satırdaki
-  **Askıya al** düğmesi kullanılır. Askıdaki kart **Askıdan çıkar**'a dokunulana kadar çalışmaya
-  gelmez.
-- **Gömmek:** **Diğer › Göm / gömmeden çıkar** kullanılır. Gömülü kart yalnızca o gün kenara konur
-  ve sonraki çalışma günü kendiliğinden döner. Askıdaki kartlar gömülmez.
+  **Askıya al** düğmesi kullanılmaktadır. Askıdaki kart **Askıdan çıkar**'a dokunulana kadar
+  çalışmada gösterilmemektedir.
+- **Gömmek:** **Diğer › Göm / gömmeden çıkar** kullanılmaktadır. Gömülü kart yalnızca o gün kenara
+  konmakta ve sonraki çalışma günü kendiliğinden dönmektedir. Askıdaki kartlar gömülmemektedir.
 
 <a id="reposition"></a>
 ## Yeni kartların sırasını değiştirme
@@ -245,10 +251,10 @@ gelmektedir. Bkz. [Deste seçenekleri](06-deck-options.md).
 
 1. Yeni kartlar seçilir ve **Diğer › Yeniden konumlandır**'a dokunulur.
 2. **Başlangıç konumu** ve **Adım** yazılır: ilk not başlangıç numarasını, sonraki her not bir adım
-   fazlasını alır. İstenirse **Sırayı rastgele yap** işaretlenir.
+   fazlasını almaktadır. İstenirse **Sırayı rastgele yap** işaretlenir.
 3. **Mevcut kartların konumunu kaydır** işaretliyse başlangıçtaki ve sonrasındaki diğer yeni kartlar
-   seçilen kart sayısı × adım kadar geriye itilir ve numaralar çakışmaz. Pencere her açıldığında bu
-   kutu işaretli gelir; kaydırma istenmiyorsa işaret kaldırılır.
+   seçilen kart sayısı × adım kadar geriye itilmekte ve numaralar çakışmamaktadır. Pencere her
+   açıldığında bu kutu işaretli gelmektedir; kaydırma istenmiyorsa işaret kaldırılır.
 4. **Uygula** düğmesine dokunulur.
 
 - Yalnızca yeni kartlar etkilenmektedir; seçimde yeni kart yoksa **Yeni kart yok** mesajı
@@ -264,10 +270,11 @@ gelmektedir. Bkz. [Deste seçenekleri](06-deck-options.md).
 
 1. Kartlar seçilir ve **Diğer › Vade tarihini ayarla**'ya dokunulur.
 2. Gün sayısı yazılıp **Uygula**'ya dokunulur:
-   - `0` bugün, `1` yarın, `5` beş gün sonra anlamına gelir.
-   - `3-7` her karta 3 ile 7 gün arasında rastgele bir gün verir ve yük günlere yayılır.
-   - Sona `!` eklendiğinde (`7!`) kartın aralığı da bu gün sayısına ayarlanır. FSRS açıkken `!`
-     etkisizdir; aralık, karta son bakılan günden yeni vadeye kadar geçecek süreye göre belirlenir.
+   - `0` bugün, `1` yarın, `5` beş gün sonra anlamına gelmektedir.
+   - `3-7` her karta 3 ile 7 gün arasında rastgele bir gün vermekte ve yük günlere yayılmaktadır.
+   - Sona `!` eklendiğinde (`7!`) kartın aralığı da bu gün sayısına ayarlanmaktadır. FSRS açıkken
+     `!` etkisizdir; aralık, karta son bakılan günden yeni vadeye kadar geçecek süreye göre
+     belirlenmektedir.
 
 Eksi sayı ve boşluk kabul edilmemekte, hatalı yazımda **Geçersiz vade** mesajı çıkmaktadır. Yeni
 kartlar dahil bütün seçili kartlar belirlenen günde vadesi gelen **tekrar kartı** olmaktadır. Yeni kartın eski
@@ -279,9 +286,9 @@ ile** satırı olarak yazılmakta ve geri alınamamaktadır.
 
 **Diğer › Kartları sıfırla…** seçili kartları yeniden **Yeni** yapmaktadır (Anki'de "Reset").
 
-- **Mümkünse ilk sırasına geri koy** (varsayılan açık): Kart ilk çalışılmadan önceki konumuna döner;
-  bu konum bilinmiyorsa yeni kartların sonuna eklenir.
-- **Tekrar ve unutma sayılarını sıfırla** (varsayılan kapalı): Sayaçları da sıfırlar.
+- **Mümkünse ilk sırasına geri koy** (varsayılan açık): Kart ilk çalışılmadan önceki konumuna
+  dönmekte, bu konum bilinmiyorsa yeni kartların sonuna eklenmektedir.
+- **Tekrar ve unutma sayılarını sıfırla** (varsayılan kapalı): Sayaçları da sıfırlamaktadır.
 
 **Sıfırla**'ya dokunulduğunda aralık, kolaylık ve FSRS hafıza bilgisi silinmekte; filtrelenmiş
 destedeki kartlar kendi destelerine dönmektedir. Tekrar geçmişi korunmaktadır. Seçimler bir sonraki
@@ -298,7 +305,7 @@ istatistiklerde gerçek tekrar sayılmakta ve geri alınamamaktadır.
 ## Önizleme ve dışa aktarma
 
 - **Diğer › Önizle** kartları çalışma sırasında göründükleri gibi göstermektedir. **Cevap** /
-  **Soru** ile yüz değiştirilir, **Önceki** / **Sonraki** ile kartlar arasında gezinilir ve
+  **Soru** ile yüz değiştirilmekte, **Önceki** / **Sonraki** ile kartlar arasında gezinilmekte ve
   önizleme aşağı kaydırılarak kapatılmaktadır.
 - **Diğer › Kartları dışa aktar** (Notlar görünümünde **Notları dışa aktar**) seçimi **Dışa aktar**
   ekranında açmaktadır. Bkz. [İçe ve dışa aktarma](14-import-export.md).
@@ -334,8 +341,8 @@ bırakıldığı gibi kalmaktadır. Bkz. [Filtrelenmiş deste ve özel çalışm
 - Birden fazla kelime yazıldığında kartta hepsinin bulunması gerekmektedir. Kelimeleri yan yana
   aramak için tırnak kullanılmaktadır: `"beta bloker"`.
 - Arama eksikse (örneğin `is:` yazılıp devamı getirilmediyse) kutunun altında **Son geçerli sonuçlar
-  gösteriliyor.** yazar ve liste değişmemektedir.
-- **?** sık kullanılan terimleri açar; dokunulan terim aramaya eklenmektedir. `deck:` gibi değer
+  gösteriliyor.** yazmakta ve liste değişmemektedir.
+- **?** sık kullanılan terimleri açmaktadır; dokunulan terim aramaya eklenmektedir. `deck:` gibi değer
   isteyen terimlerde açılan kutuya ad yazılıp **Aramaya ekle**’ye dokunulmaktadır. Filtre, mevcut
   aramadaki bütün alternatiflere uygulanmaktadır.
 - Bir kelimenin ortasından biçimlendirme geçiyorsa (yalnızca birkaç harfi kalın gibi) kelime yalnızca
@@ -386,7 +393,7 @@ bırakıldığı gibi kalmaktadır. Bkz. [Filtrelenmiş deste ve özel çalışm
 - Kart bilgisindeki yüzdeler FSRS terimlerine 0–1 aralığında yazılmaktadır: **Zorluk** %70 için
   `prop:d>0.7` kullanılmaktadır.
 - Yeniden öğrenilen kartlar `is:learn is:review` ile bulunmaktadır. `is:buried-manually`,
-  `is:buried-sibling` ve `sc:` (boşluk doldurma işaretlerini okuyarak arar) da çalışmaktadır.
+  `is:buried-sibling` ve `sc:` (boşluk doldurma işaretlerini okuyarak aramaktadır) da çalışmaktadır.
   `mid:`, `did:`, `dupe:`, `has-cd:` gibi ileri terimler uygulamada gösterilmeyen numaralar
   istediği için çoğu kullanıcıya gerekmemektedir.
 
@@ -455,7 +462,8 @@ konu adı (ör. "Genel") aranamamaktadır.
 Kart bilgisi, ekrandaki kartın bütün ayrıntılarını göstermektedir. Ekran, çalışma ekranında üstteki
 **⋮** düğmesine (ayarlara göre dişli **Araçlar** düğmesine) dokunulup **Kart bilgisi** seçilerek
 açılmaktadır. Kartlarım'da tek kart seçilip **Diğer › Kart bilgisi**'ne veya açılmış bir satırdaki
-**ⓘ Kart bilgisi**'ne dokunularak da açılabilmektedir (not görünümünde notun ilk kartı açılır).
+**ⓘ Kart bilgisi**'ne dokunularak da açılabilmektedir (not görünümünde notun ilk kartı
+açılmaktadır).
 Ekran aşağı kaydırılarak veya **Geri**'ye dokunularak kapatılmaktadır.
 
 | Bölüm | Gösterdikleri |
@@ -472,10 +480,11 @@ görünmektedir. Kayıtlı bilgi yoksa değerler tekrar geçmişinden hesaplanma
 kartı değiştirmemektedir.
 
 - **Hafıza gücü (stability):** Hatırlama olasılığının %90'a düşmesi için geçecek tahmini gün sayısı.
-- **Zorluk:** %0–100 arasında bir değer; yüksek değer kartın kullanıcı için zor olduğunu gösterir.
+- **Zorluk:** %0–100 arasında bir değer; yüksek değer kartın kullanıcı için zor olduğunu
+  göstermektedir.
 - **Hatırlanabilirlik:** Kartın şu anda hatırlanma olasılığı.
 - **Hedeflenen hatırlama:** Kart için hedeflenen hatırlama oranı (0.90 = %90); karta kayıtlıysa
-  görünür.
+  görünmektedir.
 
 **Çalışma geçmişi**ndeki **Tür** sütunu **Öğrenme**, **Tekrar**, **Yeniden öğrenme**,
 **Filtrelenmiş** veya **El ile** değerini almaktadır. **El ile** satırları vade ayarlama ve sıfırlama

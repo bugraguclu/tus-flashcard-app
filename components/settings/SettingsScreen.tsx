@@ -70,6 +70,7 @@ import { EmptyState, LoadingState, Notice } from '../ui/Feedback';
 import { SearchField } from '../ui/Fields';
 import { PRIVACY_URL, SUPPORT_URL } from '../../lib/legalLinks';
 import AccountSettingsRow from '../account/AccountSettingsRow';
+import InviteSettingsRow from '../gold/InviteSettingsRow';
 import { ListRow, SelectRow, SwitchRow, ValueRow } from '../ui/Rows';
 import { Stepper } from '../ui/Stepper';
 import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon, CheckIcon, ExternalLinkIcon, RefreshIcon } from '../ui/icons';
@@ -1503,6 +1504,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                 ) : (
                     <>
                         <AccountSettingsRow />
+                        <InviteSettingsRow />
                         <SearchField
                             value={search}
                             onChangeText={setSearch}

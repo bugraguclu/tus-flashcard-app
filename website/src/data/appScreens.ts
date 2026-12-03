@@ -20,7 +20,7 @@ const quickScreenshot = (file: string, alt: string) => ({
   src: `/images/uygulama/${file}.webp`, width: 402, height: 786, alt,
 });
 export const appScreens = {
-  quickCatalog: quickScreenshot('hizli-paket', 'TusAnkim hazır TUS kart paketi ekranı: 9.575 kart, 12 ders ve Kartları ücretsiz aç düğmesi.'),
+  quickCatalog: quickScreenshot('hizli-paket', 'TusAnkim hazır TUS kart paketi ekranı: 9.575 kart ve 12 ders.'),
   quickQuestion: quickScreenshot('hizli-soru', 'TusAnkim Farmakoloji destesindeki gerçek soru kartı ve Cevabı göster düğmesi.'),
   quickAnswer: quickScreenshot('hizli-cevap', 'TusAnkim soru kartının açık cevabı ve tekrar aralıklarıyla Tekrar, Zor, İyi, Kolay düğmeleri.'),
   decks: screenshot('desteler', 'Desteler ekranı. Temel ve Klinik Bilimler desteleri, yeni kart ve tekrar sayıları.'),

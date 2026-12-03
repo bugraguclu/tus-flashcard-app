@@ -18,8 +18,7 @@ import { extractMediaFilenames } from './mediaAttachment';
 import { LATEST_PACKAGE_META, mediaEntriesProtobuf, zstdStoredFrame } from './ankiPackageLatest';
 import { dayNumberToYmd, localDayNumber } from './ankiState';
 import { loadSettings } from './storage';
-import { isCatalogCard, isCatalogDeck, isCatalogNote, PaidCatalogProtectionError } from './catalogProtection';
-import { translateActive } from './i18n';
+import { isCatalogCard, isCatalogDeck, isCatalogNote, catalogExportBlockedError } from './catalogProtection';
 import { stringifyAnkiJson } from './ankiJson';
 import { collectionConf, rememberedCollection, type AnkiCollectionMeta } from './ankiCollectionConfig';
 import type { AppSettings } from './types';
@@ -121,22 +120,22 @@ function scopedData(
     const notes = source.notes.filter((note) => !protectedNoteIds.has(note.id));
     const cards = source.cards.filter((card) => !protectedNoteIds.has(card.noteId));
     const decks = source.decks.filter((deck) => !isCatalogDeck(deck));
-    const refuseCatalog = (picked: (card: AnkiCard) => boolean, message: string) => {
-        if (source.cards.some((card) => picked(card) && protectedNoteIds.has(card.noteId))) throw new PaidCatalogProtectionError(message);
+    const refuseCatalog = (picked: (card: AnkiCard) => boolean) => {
+        if (source.cards.some((card) => picked(card) && protectedNoteIds.has(card.noteId))) throw catalogExportBlockedError();
     };
     let picked: ((card: AnkiCard) => boolean) | null = null;
     if (selectedCardIds) {
         const selected = new Set(selectedCardIds);
         picked = (card) => selected.has(card.id);
-        refuseCatalog(picked, translateActive('catalog.exportBlocked'));
+        refuseCatalog(picked);
     } else if (selectedDeckIds || deckName) {
         const selected = new Set(selectedDeckIds
             ?? source.decks.filter((deck) => deck.name === deckName || deck.name.startsWith(`${deckName}::`)).map((deck) => deck.id));
         if (source.decks.some((deck) => selected.has(deck.id) && isCatalogDeck(deck))) {
-            throw new PaidCatalogProtectionError(translateActive('catalog.exportBlocked'));
+            throw catalogExportBlockedError();
         }
         picked = (card) => selected.has(card.deckId);
-        refuseCatalog(picked, translateActive('catalog.exportBlocked'));
+        refuseCatalog(picked);
     }
     const noteIds = new Set(cards.filter(picked ?? (() => true)).map((card) => card.noteId));
     const scopedCards = cards.filter((card) => noteIds.has(card.noteId));
@@ -313,7 +312,7 @@ async function buildPackage(
             ankiData: withoutPackageSchedulingData(card.ankiData),
         }));
     if (notes.some(isCatalogNote) || exportedCards.some(isCatalogCard) || decks.some(isCatalogDeck)) {
-        throw new PaidCatalogProtectionError(translateActive('catalog.exportBlocked'));
+        throw catalogExportBlockedError();
     }
 
     const { db, cleanup } = await openExportDatabase();

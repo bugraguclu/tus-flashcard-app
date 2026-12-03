@@ -14,23 +14,23 @@ export interface WebsiteSearchEntry {
 }
 
 const EXTRA_PAGE_TERMS: Record<string, string> = {
-  home: 'tusankim 9575 kart fsrs-6 aralıklı tekrar kronometre ücretsiz beta',
+  home: 'tusankim 9575 kart fsrs-6 aralıklı tekrar kronometre ücretsiz iphone web',
   'calisma-rehberi': 'tus çalışma rehberi 2027 plan tempo fsrs-6 11 branş zorluklar unutma tekrar borcu nöbet intörn deneme platosu %5 kesinti',
   'calisma-plani': 'çalışma planı tempo hesaplayıcı fsrs-6 günlük kart sınav tarihi takvim ics stajyer intörn mezun',
   puan: 'puan hesapla hedef net temel klinik %5 kesinti 45 baraj',
   rehber: 'rehber yazıları tus çalışma planı fsrs-6 puan kesintisi 2027 tarihler kaç kart anki uyumlu intörn son 1 ay',
   'taban-puanlari': 'taban puanları kontenjan yerleştirme ösym 2026 2025 uzmanlık dalı doluluk min max puan',
-  'cikmis-sorular': 'çıkmış sorular soru dağılımı analiz son 6 tus 1195 soru branş çözüm desteği konu kapsamı',
+  'cikmis-sorular': 'çıkmış sorular soru dağılımı analiz son 6 tus 1195 soru branş konu kapsamı',
   'spot-bilgiler': 'spot bilgiler aktif tekrar pdf demo kart 106 alt deste',
   'ankimobile-alternatifi': 'ankimobile alternatifi iphone anki ücretsiz apkg colpkg fsrs-6 karşılaştırma',
   ozellikler: 'özellikler fsrs-6 kronometre çalışma takvimi anki apkg colpkg içe aktarma puan hesaplayıcı çevrimdışı',
   fiyatlar: 'fiyat fiyatlandırma ücretsiz 0 tl gold 100 tl aylık çalışma kartları 2000 tl tek seferlik reklam limit erişim',
   hakkimizda: 'hakkımızda tusankim kart koleksiyonu referans değerlendirme',
   yardim: 'kılavuz rehber kurulum kullanım anki apkg colpkg fsrs kronometre yedek',
-  sss: 'sıkça sorulan sorular ücretsiz beta fiyat erişim android bulut',
+  sss: 'sıkça sorulan sorular ücretsiz fiyat erişim android senkronizasyon',
   destek: 'destek iletişim e-posta kart düzeltme teknik bildirim',
   gizlilik: 'gizlilik kvkk yerel offline çerez veri koruma',
-  kosullar: 'kullanım koşulları lisans telif ücretsiz beta fiyat bağımsız',
+  kosullar: 'kullanım koşulları lisans telif ücretsiz fiyat bağımsız',
 };
 
 export function websitePageEntries(ids?: readonly string[]): WebsiteSearchEntry[] {

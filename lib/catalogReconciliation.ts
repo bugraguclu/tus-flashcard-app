@@ -14,6 +14,8 @@ export function reconcileCatalogAccessWithInstall(
     return {
         ...next,
         hasAccess: true,
+        access: 'purchased',
+        gold: null,
         error: next.error
             ? `${next.error} Satın alma daha önce doğrulandığı için çevrimdışı erişim korunuyor.`
             : 'Satın alma daha önce doğrulandığı için çevrimdışı erişim korunuyor.',
@@ -36,8 +38,9 @@ export function catalogAccessAfterInstallFailure(
 ): CatalogAccessState {
     const message = error instanceof Error ? error.message : String(error);
     // Access was withdrawn but the cards could not be removed: still there, and reported.
-    if (!next.hasAccess) return { ...next, status: 'error', hasAccess: fullCatalogInstalled, error: message };
-    return { ...next, hasAccess: fullCatalogInstalled, installError: message };
+    const access = fullCatalogInstalled ? 'purchased' : next.access === 'purchased' ? 'none' : next.access;
+    if (!next.hasAccess) return { ...next, status: 'error', hasAccess: fullCatalogInstalled, access, error: message };
+    return { ...next, hasAccess: fullCatalogInstalled, access, installError: message };
 }
 
 export type CatalogPurchaseOutcome = 'cancelled' | 'unlocked' | 'pending' | 'installFailed' | 'storeError' | 'notEntitled';

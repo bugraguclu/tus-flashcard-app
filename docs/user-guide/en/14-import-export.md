@@ -18,8 +18,8 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 This article explains how to bring cards made elsewhere into TusAnkim (import) and how to save
 your own decks to a file (export). TusAnkim works with Anki's `.apkg` and `.colpkg` packages and
-with CSV/TSV/TXT text files. There is no automatic syncing between devices, so you also use these
-files when you move from one device to another.
+with CSV/TSV/TXT text files. Without account sync you also use these files when you move from one
+device to another.
 
 <a id="import"></a>
 ## Importing
@@ -278,7 +278,8 @@ unchanged after 100 passes between TusAnkim and Anki.
 ## Moving your collection to a new device
 <!-- In the app: Export (colpkg) app/export.tsx; Import (colpkg) app/import.tsx:449-458 -->
 
-TusAnkim does not sync between devices; you move the collection with a file.
+With an account, your collection syncs between iPhone and web. Without an account, you move the
+collection with a file.
 
 1. On the old device open **Decks › ••• › Export**. Keep all decks selected, the format on **Anki
    Collection Package (.colpkg)** and **Include media** on.
@@ -298,8 +299,8 @@ first and import them again after the move. You use the same route to move a bac
 device (see [Sharing a backup](15-backups-and-maintenance.md#share-backup)). If you are coming from
 Anki, see [Using TusAnkim with Anki](19-using-with-anki.md).
 
-> **Different from Anki:** There is no syncing through an AnkiWeb account. A move always uses a file
-> and replaces the collection on the target device.
+> **Different from Anki:** There is no syncing through an AnkiWeb account. Without a TusAnkim account a move
+> uses a file and replaces the collection on the target device.
 
 <a id="share-with-others"></a>
 ## Sharing a deck with someone

@@ -5,21 +5,23 @@ export const REHBER_PART_6: RehberArticle[] = [
     slug: 'tus-yuzde-5-puan-kesintisi',
     order: 16,
     published: '2026-11-26',
-    updated: '2026-12-02',
+    updated: '2026-12-03',
     category: 'Tercih ve Yerleştirme',
     tone: 'Markasız',
     questionH1: 'TUS’ta %5 puan kesintisi kimlere uygulanır?',
+    mythHeading: 'Kesintiyle ilgili eski bilgiler',
+    truthHeading: 'Yönetmeliğe göre kesinti',
     seoTitle: 'TUS’ta %5 puan kesintisi kimlere uygulanır? | TusAnkim',
     seoDescription:
       'TUS’ta %5 kesinti; eğitim sürerken sınava giren, istifa eden ve yerleşip eğitime başlamayan adaylara uygulanmaktadır. Hangi durumda her sınavda uygulanır?',
     directAnswer:
       'TUS’ta %5 puan kesintisi, yerleştirmeye esas puanın 0,95 ile çarpılarak düşürülmesidir. Kesinti; uzmanlık eğitimi sürerken sınava giren, eğitimden istifa eden ve bir programa yerleşip eğitime başlamayan adaylara uygulanmaktadır. Eğitim sürerken girilen her sınavda kesinti yapılmakta, istifa ve başlamama durumlarında ise yalnızca takip eden ilk sınavda uygulanmaktadır.',
     whyMisconceived: [
-      'İnternetteki yaygın inanışlar şu şekildedir: kesinti oranı hâlâ %2’dir ve takip eden ilk sınav, adayın başvuracağı ilk sınavdır. Bunlara ek olarak %5 kesintinin puandan 5 puan düşülmesi anlamına geldiği düşünülmektedir.',
+      'Kesinti oranının hâlâ %2 olduğu ve takip eden ilk sınavın adayın başvuracağı ilk sınav olduğu sanılmaktadır. Bunlara ek olarak %5 kesintinin puandan 5 puan düşülmesi anlamına geldiği düşünülmektedir.',
     ],
     truthParagraphs: [
       '[Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliğinin](https://www.resmigazete.gov.tr/eskiler/2022/09/20220903-2.htm) 13. maddesi puan kesintisi durumlarını tanımlamaktadır. Kesinti oranı [16 Mayıs 2024 tarihli değişiklikle](https://www.resmigazete.gov.tr/eskiler/2024/05/20240516-1.htm) %2’den %5’e çıkarılmış ve değişiklik yayımı tarihinde yürürlüğe girmiştir. [2026-TUS 2. dönem başvuru kılavuzunun](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) 1.5 maddesi aynı üç durumu saymaktadır. Uzmanlık eğitimine devam ederken sınava giren adayın puanı, girdiği her sınavda düşürülmektedir.',
-      'İstifa eden ve yerleştiği hâlde eğitime başlamayan adaylarda kesinti takip eden ilk sınavda uygulanmaktadır. Kılavuza göre takip eden ilk sınav, adayın başvuracağı ilk sınav değil, istifadan ya da eğitime başlanmayan süreden sonra yapılan ilk sınavdır. Kılavuz eğitimden feragat edenleri de istifa edenlerle aynı kurala bağlamaktadır. Kural, ek yerleştirmede bir programa yerleşip eğitime başlamayan adaylar ile sözleşmeli aile hekimleri için açılan aile hekimliği uzmanlık eğitimine yerleşenler için de geçerlidir.',
+      'İstifa eden ve yerleştiği hâlde eğitime başlamayan adaylarda kesinti takip eden ilk sınavda uygulanmaktadır. Kılavuza göre takip eden ilk sınav, adayın başvuracağı ilk sınav değil, istifadan ya da eğitime başlanmamasından sonra yapılan ilk sınavdır. Kılavuz eğitimden feragat edenleri de istifa edenlerle aynı kurala bağlamaktadır. Kural, ek yerleştirmede bir programa yerleşip eğitime başlamayan adaylar ile sözleşmeli aile hekimleri için açılan aile hekimliği uzmanlık eğitimine yerleşenler için de geçerlidir.',
       'Aday durumunu başvuru formunun Uzmanlık Öğrenciliği Durumu alanında beyan etmektedir. Bu alanda öğrenci olmama, eğitime devam etme, istifa ya da feragat, yerleştiği hâlde başlamama ve “Uzmanlık Eğitimimi Tamamladım” seçenekleri bulunmaktadır. Beyanlar Uzmanlık Eğitimi Yönetim Sistemi üzerinden denetlenmekte olup sistemdeki bilginin güncel tutulması adayın sorumluluğundadır.',
       'Başvuru süresi bittikten sonra sınav tarihine kadar önceki dönemin yerleştirmesi ya da ek yerleştirmesiyle bir programa yerleşen adayın puanı, başvuru formundaki beyanına bakılmaksızın %5 düşürülmektedir. Başvuru formunda doğru beyanda bulunmayan adayın durumu sınavdan sonra tespit edilirse aday sınavdan kazandığı bütün hakları kaybetmektedir.',
       'Kesinti, yerleştirmeye esas mesleki bilgi puanına uygulanmaktadır ve puandan 5 puan düşülmesi değil, puanın 0,95 ile çarpılmasıdır. Bu nedenle puan yükseldikçe kaybedilen puan da artmaktadır; örnek puanlar aşağıdaki tabloda verilmektedir. [TUS Puan Hesaplayıcı](/puan-hesapla/), %5 kesinti seçeneğiyle kesintinin hedef dala etkisini hesaplamaktadır.',
@@ -90,22 +92,24 @@ export const REHBER_PART_6: RehberArticle[] = [
     slug: 'tus-sinavinda-sure-yonetimi',
     order: 17,
     published: '2026-11-26',
-    updated: '2026-12-02',
+    updated: '2026-12-03',
     category: 'Sınav ve Takvim',
     tone: 'Markasız',
     questionH1: 'TUS’ta 135 dakika nasıl yönetilir?',
+    mythHeading: 'Sık verilen sınav içi tavsiyeler',
+    truthHeading: '135 dakikanın tur planı',
     seoTitle: 'TUS’ta 135 dakika nasıl yönetilir? Tur planı | TusAnkim',
     seoDescription:
       'TUS’ta her oturum 100 soru ve 135 dakikadır, soru başına ortalama 81 saniye düşmektedir. 95, 25 ve 15 dakikalık üç bloklu örnek plan ve puanlama kuralı.',
     directAnswer:
-      'TUS’ta her oturumda 100 soru için 135 dakika verilmekte ve soru başına ortalama 81 saniye düşmektedir. Bu sayfadaki örnek planda ilk 95 dakika bütün soruların görülmesine, sonraki 25 dakika işaretli sorulara, son 15 dakika cevap kâğıdının kontrolüne ayrılmaktadır.',
+      'TUS’ta her oturumda 100 soru için 135 dakika verilmekte ve soru başına ortalama 81 saniye düşmektedir. Bu yazıdaki örnek planda ilk 95 dakika bütün soruların görülmesine, sonraki 25 dakika işaretli sorulara, son 15 dakika cevap kâğıdının kontrolüne ayrılmaktadır.',
     whyMisconceived: [
-      'İnternetteki yaygın inanışlar şu şekildedir: zor bir soru çözülmeden bir sonrakine geçilmemeli ve cevap kâğıdı sınavın son dakikalarında toplu olarak doldurulmalıdır. Bunlara ek olarak emin olunmayan her sorunun işaretlenmesi ve sınavın erken bitirilmesi gerektiği düşünülmektedir.',
+      'Zor bir sorunun çözülmeden geçilmemesi ve cevap kâğıdının sınavın son dakikalarında toplu olarak doldurulması sıkça önerilmektedir. Bunlara ek olarak emin olunmayan her sorunun işaretlenmesi ve sınavın erken bitirilmesi gerektiği düşünülmektedir.',
     ],
     truthParagraphs: [
       '[2026-TUS 2. dönem başvuru kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre Temel ve Klinik testlerin her biri 100 sorudan oluşmakta ve 135 dakika sürmektedir. Ham puan, doğru cevap sayısından yanlış cevap sayısının dörtte biri çıkarılarak hesaplanmakta ve puanlamada cevaplama süresi kullanılmamaktadır. Sınavın ilk 100 dakikası ve son 15 dakikası boyunca salondan çıkılamamakta, herhangi bir nedenle çıkan aday salona yeniden alınmamaktadır.',
       'Örnek planın ilk bloğunda bütün sorular bir kez görülmekte ve emin olunan sorular cevaplanmaktadır. İki şık arasında kalınan ya da uzun işlem isteyen sorular kitapçıkta işaretlenerek geçilmektedir. Bu blokta soru başına yaklaşık 55–60 saniyelik bir hız hedeflenmekte ve cevaplar her sayfa bitiminde cevap kâğıdına aktarılmaktadır.',
-      'İkinci blokta yalnızca işaretlenen ve boş bırakılan sorulara dönülmektedir. Bu blokta kullanılan beklenen değer, aynı durum çok kez tekrarlandığında soru başına ortalama net kazançtır. Dört yanlış bir doğruyu götürdüğü için üç şıkkı kesin olarak elenmiş bir soruda kalan iki şıktan birini işaretlemenin beklenen değeri +0,375 nettir. Hiç şık elenemeyen bir soruda rastgele işaretlemenin beklenen değeri ise sıfırdır.',
+      'İkinci blokta yalnızca işaretlenen ve boş bırakılan sorulara dönülmektedir. Beklenen değer, aynı durum çok kez yaşandığında soru başına elde edilen ortalama net kazançtır. Dört yanlış bir doğruyu götürdüğü için üç şıkkı kesin olarak elenmiş bir soruda kalan iki şıktan birini işaretlemenin beklenen değeri +0,375 nettir. Hiç şık elenemeyen bir soruda rastgele işaretlemenin beklenen değeri ise sıfırdır.',
       'Son blokta cevap kâğıdındaki boş satırlar ve soru kitapçığı numarasının kodlanması kontrol edilmektedir. Kılavuza göre kitapçık numarasının cevap kâğıdına doğru kodlanmasından sınav görevlileri değil aday sorumludur. Aday ayrıca sınavın başında kitapçığın ve cevap kâğıdının Sınava Giriş Belgesindeki bilgilere uyduğunu kontrol etmek ve uymuyorsa salon başkanına bildirmek zorundadır. Bu planın sınav puanını artırdığını gösteren güvenilir bir kanıta rastlanmamıştır.',
     ],
     table: {
@@ -168,17 +172,19 @@ export const REHBER_PART_6: RehberArticle[] = [
     slug: 'tus-son-hafta-ve-son-3-gun',
     order: 18,
     published: '2026-11-26',
-    updated: '2026-12-02',
+    updated: '2026-12-03',
     category: 'Çalışma Planı',
     tone: 'Yumuşak',
     questionH1: 'TUS’tan önceki son hafta ve son 3 gün ne yapılır?',
+    mythHeading: 'Son hafta için sık yapılan öneriler',
+    truthHeading: 'Son hafta ve son 3 günün planı',
     seoTitle: 'TUS’tan önce son hafta ve son 3 gün planı | TusAnkim',
     seoDescription:
       'TUS’tan önceki son haftada yeni kaynak açılmamakta, tekrar kartları ve hata notları taranmaktadır. Son 3 gün için çalışma süresi, uyku ve belge hazırlığı planı.',
     directAnswer:
       'TUS’tan önceki son haftada yeni konu ya da yeni kaynak açılması önerilmemekte, yalnızca mevcut tekrar kartları ve kısa hata notları taranmaktadır. Bu planda son 3 günde tam deneme çözülmemektedir. Uyku saati 10.15’te başlayan Temel oturuma göre ayarlanmakta ve sınav belgeleri önceden hazırlanmaktadır.',
     whyMisconceived: [
-      'İnternetteki yaygın inanışlar şu şekildedir: son haftada eksik konular için yeni kitaplar açılmalı ve sınavdan önceki son 2 güne kadar art arda tam deneme çözülmelidir. Sınavdan önceki gece geç saate kadar çalışılması gerektiği de düşünülmektedir.',
+      'Son haftada eksik konular için yeni kitaplar açılması ve son 2 güne kadar art arda tam deneme çözülmesi sık verilen bir öneridir. Sınavdan önceki gece geç saate kadar çalışılması gerektiği de düşünülmektedir.',
     ],
     truthParagraphs: [
       'Aktif hatırlama, bilginin kaynağa bakılmadan kendini sınayarak hatırlanmasıdır. [Araştırmalar](https://doi.org/10.1111/j.1467-9280.2006.01693.x), aktif hatırlamanın aynı sürenin yeniden okumaya harcanmasından daha kalıcı olduğunu göstermektedir. Plan bu nedenle son haftada kitabın baştan okunmasına değil, vadesi gelen kartların hatırlanmasına dayanmaktadır ve son 7 günde yeni kart açılmamaktadır.',

@@ -13,6 +13,8 @@ export interface PlannerCourse {
   notes: number;
   topicSubdecks: number;
   destekOran: number | null;
+  /** Share of the last 6 TUS questions whose topic is in this course's cards (%), null for the mixed deck. */
+  kapsamOran: number | null;
   branchSlug: string | null;
 }
 
@@ -538,8 +540,8 @@ export function buildPlannerIcs(result: PlannerResult, startUtcMs: number): stri
   for (const item of result.roadmap) {
     if (item.remainingCards <= 0 || item.startDay > input.days) continue;
     const supportStr =
-      item.course.destekOran !== null
-        ? `Son 6 TUS çözüm desteği: ${formatTrPct(item.course.destekOran)}`
+      item.course.kapsamOran !== null
+        ? `Son 6 TUS konu kapsamı: ${formatTrPct(item.course.kapsamOran)}`
         : 'Karma pekiştirme destesi';
     addAllDayEvent(
       `course-${item.course.id}`,
