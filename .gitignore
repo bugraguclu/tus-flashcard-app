@@ -31,6 +31,8 @@ yarn-error.*
 *.pem
 
 # local analysis scratch (large exports, inspection dumps)
+# output/: before/after screenshots and browser-check evidence; kept on disk, never committed
+output/
 outputs/*
 !outputs/kart-duzeltme/
 outputs/kart-duzeltme/*

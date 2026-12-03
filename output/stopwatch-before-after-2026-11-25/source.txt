@@ -1,5 +1,0 @@
-Önce: git HEAD 3ce60118, ayrı geçici kopyadan üretim web derlemesi.
-Sonra: mevcut dist üretim web derlemesi.
-Aynı tarayıcı, yeni ve ayrı profiller, tr-TR, Europe/Istanbul, açık tema, 390x844.
-Oturumlu mod yeni sürüme eklendiği için yalnızca sonra tarafında seçildi.
-Gerçek ekran görüntüleri; temsili çizim kullanılmadı.
