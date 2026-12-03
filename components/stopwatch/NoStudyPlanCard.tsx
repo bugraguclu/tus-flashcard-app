@@ -1,11 +1,12 @@
 import React from 'react';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import { ClockIcon } from './StopwatchIcons';
 import { timelineStyles } from './timelineStyles';
 import { ChevronRightIcon } from '../ui/icons';
+import { Button } from '../ui/Button';
 
 interface NoStudyPlanCardProps {
     /** Whether the learner has plans for other days; then today only has none. */
@@ -40,16 +41,14 @@ function NoStudyPlanCard({ hasPlans, onPress }: NoStudyPlanCardProps) {
                         <Text style={[local.title, { color: colors.textPrimary }]} accessibilityRole="header">
                             {hasPlans ? l('Bugün için planın yok', 'Nothing planned for today') : l('Çalışma planın yok', 'You have no study plan')}
                         </Text>
-                        <TouchableOpacity
-                            style={local.button}
+                        <Button
+                            variant="plain"
+                            label={hasPlans ? l('Planlar', 'Plans') : l('Oluştur', 'Create')}
+                            trailingIcon={<ChevronRightIcon color={colors.accent} size={16} />}
                             onPress={onPress}
-                            hitSlop={{ top: 12, right: 8, bottom: 12, left: 8 }}
-                            accessibilityRole="button"
                             accessibilityLabel={hasPlans ? l('Çalışma planlarını aç', 'Open the study plans') : l('Çalışma planı oluştur', 'Create a study plan')}
-                        >
-                            <Text style={[local.buttonText, { color: colors.accent }]}>{hasPlans ? l('Planlar', 'Plans') : l('Oluştur', 'Create')}</Text>
-                            <ChevronRightIcon color={colors.accent} size={16} />
-                        </TouchableOpacity>
+                            style={local.button}
+                        />
                     </View>
                     <Text style={[local.hint, { color: colors.textSecondary }]}>
                         {hasPlans
@@ -69,8 +68,8 @@ const local = StyleSheet.create({
     card: { flexDirection: 'column', gap: Spacing.xs },
     titleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
     title: { flex: 1, fontSize: FontSize.md, fontWeight: '600' },
-    button: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingVertical: 3 },
-    buttonText: { fontSize: FontSize.md, fontWeight: '600' },
+    // The kit's text button; its boxless hit area overlaps the card's padding.
+    button: { marginRight: -Spacing.md, marginVertical: -Spacing.md },
     hint: { fontSize: FontSize.sm, lineHeight: 18 },
 });
 

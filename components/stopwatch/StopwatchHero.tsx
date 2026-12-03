@@ -3,6 +3,8 @@ import { StyleSheet, TouchableOpacity, View, useWindowDimensions } from 'react-n
 import { centeredInset } from '../../hooks/useCenteredInset';
 import { Text, useLayoutTextScale } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { Button } from '../ui/Button';
+import { ProgressBar } from '../ui/Feedback';
 import { Radius } from '../ui/tokens';
 import { useI18n } from '../../hooks/useI18n';
 import {
@@ -88,9 +90,7 @@ export default function StopwatchHero({
                             <Text style={styles.todayValue}>{goal}</Text>
                         </Text>
                     </View>
-                    <View style={styles.goalTrack}>
-                        <View style={[styles.goalFill, { width: `${progress * 100}%` }]} />
-                    </View>
+                    <ProgressBar value={progress} style={styles.goalTrack} />
                     {/* In capitals over the clock, as TUSBuddy shows it ("ANATOMİ"); Turkish rules keep the dotted İ. */}
                     <Text style={styles.runningSubject} numberOfLines={1}>
                         {running.subject.toLocaleUpperCase(locale === 'tr' ? 'tr-TR' : 'en-US')}
@@ -104,30 +104,23 @@ export default function StopwatchHero({
                     ) : null}
                 </View>
                 <View style={styles.runningButtons}>
-                    <TouchableOpacity
-                        style={styles.pill}
+                    <Button
+                        variant="secondary"
+                        size="compact"
+                        label={l('Sonlandır', 'Finish')}
+                        icon={<StopIcon color={colors.accent} size={18} />}
                         onPress={onFinish}
-                        hitSlop={{ top: 4, bottom: 4 }}
-                        accessibilityRole="button"
                         accessibilityLabel={l('Çalışmayı sonlandır ve kaydet', 'Finish and save the session')}
-                    >
-                        <View style={styles.pillIcon}>
-                            <StopIcon color={colors.accent} size={18} />
-                        </View>
-                        <Text style={styles.pillText}>{l('Sonlandır', 'Finish')}</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                        style={styles.pill}
+                        style={styles.runningButton}
+                    />
+                    <Button
+                        size="compact"
+                        label={onBreak ? l('Devam et', 'Resume') : l('Mola ver', 'Break')}
+                        icon={onBreak ? <PlayIcon color={colors.onAccent} size={18} /> : <PauseIcon color={colors.onAccent} size={18} />}
                         onPress={onBreak ? onResume : onPause}
-                        hitSlop={{ top: 4, bottom: 4 }}
-                        accessibilityRole="button"
                         accessibilityLabel={onBreak ? l('Moladan dön, devam et', 'End the break and resume') : l('Mola ver', 'Take a break')}
-                    >
-                        <View style={styles.pillIcon}>
-                            {onBreak ? <PlayIcon color={colors.accent} size={18} /> : <PauseIcon color={colors.accent} size={18} />}
-                        </View>
-                        <Text style={styles.pillText}>{onBreak ? l('Devam et', 'Resume') : l('Mola ver', 'Break')}</Text>
-                    </TouchableOpacity>
+                        style={styles.runningButton}
+                    />
                 </View>
             </View>
         );
@@ -246,32 +239,11 @@ function createStyles(colors: ColorScheme) {
         todayRow: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: Spacing.xs },
         todayLabel: { fontSize: FontSize.md, color: colors.textSecondary },
         todayValue: { color: colors.textPrimary, fontWeight: '600' },
-        goalTrack: { alignSelf: 'stretch', height: 8, borderRadius: 4, backgroundColor: colors.border, overflow: 'hidden' },
-        goalFill: { height: 8, borderRadius: 4, backgroundColor: colors.accent },
+        goalTrack: { alignSelf: 'stretch' },
         runningSubject: { marginTop: Spacing.xs, fontSize: FontSize.md, fontWeight: '600', color: colors.accent },
         bigClock: { fontSize: 54, lineHeight: 62, fontWeight: '600', color: colors.textPrimary, fontVariant: ['tabular-nums'] },
         breakLine: { fontSize: FontSize.md, fontWeight: '600', color: colors.streak, fontVariant: ['tabular-nums'] },
         runningButtons: { flexDirection: 'row', justifyContent: 'center', gap: Spacing.md },
-        pill: {
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: Spacing.sm,
-            minWidth: 118,
-            minHeight: 36,
-            backgroundColor: colors.bgCard,
-            borderWidth: StyleSheet.hairlineWidth,
-            borderColor: colors.border,
-            borderRadius: Radius.pill,
-            paddingLeft: 4,
-            paddingRight: Spacing.md,
-        },
-        pillIcon: {
-            width: 28,
-            height: 28,
-            borderRadius: 14,
-            alignItems: 'center',
-            justifyContent: 'center',
-        },
-        pillText: { fontSize: FontSize.lg, fontWeight: '600', color: colors.accent },
+        runningButton: { minWidth: 132 },
     });
 }

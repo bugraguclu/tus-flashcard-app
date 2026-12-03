@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { FontSize, Spacing, type ColorScheme } from '../../constants/theme';
-import { Radius } from '../ui/tokens';
+import { Radius, Shadow } from '../ui/tokens';
 
 /** Width of the column left of the cards, which holds the timeline line, its nodes and buttons. */
 const TIMELINE_GUTTER = 80;
@@ -80,9 +80,11 @@ function createTimelineStyles(colors: ColorScheme) {
             flexDirection: 'row',
             gap: Spacing.md,
             backgroundColor: colors.bgCard,
+            // The kit's Card surface (components/ui/Card): hairline edge and resting shadow.
             borderRadius: Radius.card,
-            borderWidth: StyleSheet.hairlineWidth,
+            borderWidth: 1,
             borderColor: colors.border,
+            ...Shadow.card,
             padding: Spacing.md,
         },
         body: { flex: 1, gap: Spacing.xs },

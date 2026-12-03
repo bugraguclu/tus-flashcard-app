@@ -128,7 +128,7 @@ copy them; change them only on the owner's word.
 | Deck list | The large "Desteler" title and the TUS Kartları strip. |
 | Deck picker (`components/DeckPickerModal.tsx`) | Its own window and 54 pt rows; the chosen deck ends in the kit's tick. Every screen that picks a deck opens this one picker. |
 | Browse | The card row (`BrowserCardRow`: its own boxed row with two detail lines), the deck scope selector under the header, and the search-help example rows. |
-| Kronometre | The hero (on the page background, colour only in its ring, clock and buttons), "Başla", the plan card's "Oluştur", "Sınav tarihi ekle", "Geçmiş çalışma ekle", the session card's ••• and the sleeping-panda empty state. Its sheets, selectors, steppers and fields are kit parts. |
+| Kronometre | The hero (on the page background: the ring, the running clock and the goal bar), its daily-goal stepper (`HeroStepper`) and "Başla", which the owner kept on 3 December 2026, "Sınav tarihi ekle", the session card's ••• and the sleeping-panda empty state. Its other controls are kit parts: while running, "Mola ver" / "Devam et" is a `primary` and "Sonlandır" a `secondary` compact `Button`, the goal bar is `ProgressBar`; "Çalışma ekle", the plan card's "Oluştur" and "Başlat" are `plain` `Button`s, and the timeline cards take `Card`'s edge and shadow. Its sheets, selectors, steppers and fields are kit parts. |
 
 ## Rules
 
