@@ -283,7 +283,8 @@ export const PAGES: PageEntry[] = [
 export interface NavGroup {
   id: string;
   label: string;
-  items: { id: string; hint: string }[];
+  /** footerOnly: listed in the footer column but kept out of the header menu and drawer. */
+  items: { id: string; hint: string; footerOnly?: boolean }[];
 }
 
 /** One menu for the header, the mobile drawer and the footer. */
@@ -295,7 +296,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { id: 'ozellikler', hint: 'FSRS-6, Kronometre, Anki aktarımı' },
       { id: 'hizli-baslangic', hint: 'Anki destelerinin 7 adımda aktarımı' },
       { id: 'fiyatlar', hint: 'Ücretsiz, Gold ve Çalışma Kartları' },
-      { id: 'ankimobile-alternatifi', hint: 'AnkiMobile ile karşılaştırma' },
+      { id: 'ankimobile-alternatifi', hint: 'AnkiMobile ile karşılaştırma', footerOnly: true },
     ],
   },
   {
@@ -307,7 +308,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { id: 'puan', hint: 'Netlerden Temel ve Klinik puan' },
       { id: 'taban-puanlari', hint: 'Uzmanlık dallarının taban puanları' },
       { id: 'cikmis-sorular', hint: 'Son 6 TUS’ta branş dağılımı' },
-      { id: 'spot-bilgiler', hint: 'Spot bilginin aktif tekrara çevrilmesi' },
+      { id: 'spot-bilgiler', hint: 'Spot bilginin aktif tekrara çevrilmesi', footerOnly: true },
       { id: 'rehber', hint: 'Tercih, dil şartı, sınav günü ve plan' },
     ],
   },

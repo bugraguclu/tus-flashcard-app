@@ -5,17 +5,19 @@ export const REHBER_PART_4: RehberArticle[] = [
     slug: 'tus-tercihi-nasil-yapilir',
     order: 9,
     published: '2026-11-26',
-    updated: '2026-12-02',
+    updated: '2026-12-03',
     category: 'Tercih ve Yerleştirme',
     tone: 'Markasız',
     questionH1: 'TUS tercihi nasıl yapılır?',
+    mythHeading: 'Tercih listesiyle ilgili yanlış bilinenler',
+    truthHeading: 'Kılavuza göre yerleştirme',
     seoTitle: 'TUS tercihi nasıl yapılır? 30 tercih kuralı | TusAnkim',
     seoDescription:
       'TUS tercihi ais.osym.gov.tr üzerinden en fazla 30 programla yapılmaktadır. 45 puan barajı, yabancı dil, eşit puan, kayıt süresi ve %5 kesinti kuralları.',
     directAnswer:
       'TUS tercihi, adayın yerleşmek istediği uzmanlık programlarını ais.osym.gov.tr üzerinden öncelik sırasıyla bildirdiği işlemdir. Bir aday en fazla 30 program seçebilmekte ve yalnızca programın istediği puan türünde en az 45 puan aldığı programlara yerleştirilebilmektedir. 2026-TUS 2. dönem başvuru kılavuzuna göre tercih listesi, tercih süresi bitene kadar değiştirilebilmektedir.',
     whyMisconceived: [
-      'İnternetteki yaygın inanışlar şu şekildedir: yerleştirmede yalnızca puana bakılmakta, programın listede kaçıncı sırada yazıldığı sonucu değiştirmemektedir ve 30 tercihin tamamı doldurulmalıdır. Bunlara ek olarak 45 puanın herhangi bir puan türünde geçilmesinin bütün dallara başvuru hakkı verdiği ve yerleşip eğitime başlamamanın bedelinin %2 kesinti olduğu düşünülmektedir.',
+      'Yerleştirmede yalnızca puana bakıldığı, programın listedeki sırasının sonucu değiştirmediği ve 30 tercihin tamamının doldurulması gerektiği sıkça söylenmektedir. Bunlara ek olarak 45 puanın herhangi bir puan türünde geçilmesinin bütün dallara başvuru hakkı verdiği ve yerleşip eğitime başlamamanın bedelinin %2 kesinti olduğu düşünülmektedir.',
     ],
     truthParagraphs: [
       '[2026-TUS 2. dönem başvuru kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre tercihler internet üzerinden yapılmakta ve bir aday en fazla 30 tercih yapabilmektedir; tercih haklarının tamamını kullanma zorunluluğu yoktur. Her programa, o program için belirtilen Klinik Tıp (K) ya da Temel Tıp (T) puan türünde 45 ve üzeri puan alan adaylar arasından seçme yapılmaktadır. Tercih listesi süre içinde değiştirilebilmekte ya da tümüyle silinip yeniden oluşturulabilmektedir. Süre bittikten sonra liste değiştirilememektedir.',
@@ -95,17 +97,19 @@ export const REHBER_PART_4: RehberArticle[] = [
     slug: 'tus-yabanci-dil-sarti',
     order: 10,
     published: '2026-11-26',
-    updated: '2026-12-02',
+    updated: '2026-12-03',
     category: 'Tercih ve Yerleştirme',
     tone: 'Markasız',
     questionH1: 'TUS’a yabancı dil puanı olmadan girilir mi?',
+    mythHeading: 'Dil belgesiyle ilgili yanlış bilinenler',
+    truthHeading: '50 puan ve 5 yıl kuralı',
     seoTitle: 'TUS yabancı dil şartı: 50 puan ve 5 yıl kuralı | TusAnkim',
     seoDescription:
       'Evet, yabancı dil puanı olmadan TUS’a girilebilmektedir; yerleştirme için ise son 5 yılda alınmış en az 50 puan gerekmektedir. Geçerli belgeler ve süreler.',
     directAnswer:
       'Evet, yabancı dil puanı olmadan TUS’a başvurulabilmekte ve sınava girilebilmektedir. Yabancı dil şartı, sınavda değil yerleştirme ve ek yerleştirme aşamasında aranan bir yeterliliktir. 2026-TUS 2. dönem başvuru kılavuzuna göre bu yeterlilik İngilizce, Fransızca ya da Almancadan alınmış en az 50 puanla sağlanmaktadır.',
     whyMisconceived: [
-      'İnternetteki yaygın inanışlar şu şekildedir: yabancı dil puanı olmayan aday TUS’a başvuramamakta, dil belgesi ise ancak hastanedeki kayıt gününde istenmektedir. Bunlara ek olarak dil sonucunun 5 yıllık süresinin TUS sınav günü ya da tercih günü esas alınarak hesaplandığı düşünülmektedir. Uluslararası bir dil belgesinin tercih döneminde sisteme kendiliğinden yansıdığı da sanılmaktadır.',
+      'Yabancı dil puanı olmayan adayın TUS’a başvuramadığı ve dil belgesinin ancak hastanedeki kayıt gününde istendiği sanılmaktadır. Bunlara ek olarak dil sonucunun 5 yıllık süresinin TUS sınav günü ya da tercih günü esas alınarak hesaplandığı düşünülmektedir. Uluslararası bir dil belgesinin tercih döneminde sisteme kendiliğinden yansıdığı da sanılmaktadır.',
     ],
     truthParagraphs: [
       '[2026-TUS 2. dönem başvuru kılavuzu](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf), sınava girmek için diploma tescilini, yerleştirme için ise yabancı dil yeterliliğini aramaktadır. Kılavuz bu kuralı [Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliğinin](https://www.resmigazete.gov.tr/eskiler/2022/09/20220903-2.htm) 12. maddesinin 4. fıkrasına dayandırmaktadır. Dil belgesi olmayan aday başvurusunu yapıp sınava girebilmektedir. Yeterlilik tercih aşamasında kontrol edilmekte, şartı sağlamayan adayın yerleştirmesi yapılsa bile ataması yapılmamaktadır.',
@@ -184,17 +188,19 @@ export const REHBER_PART_4: RehberArticle[] = [
     slug: 'tusa-2-ay-kala-ne-yapmali',
     order: 11,
     published: '2026-11-26',
-    updated: '2026-12-02',
+    updated: '2026-12-03',
     category: 'Çalışma Planı',
     tone: 'Yumuşak',
     questionH1: 'TUS’a 2 ay kala yeni kaynak açılır mı, nasıl çalışılır?',
+    mythHeading: 'Son 2 ayda sık yapılan hatalar',
+    truthHeading: 'Son 8 haftanın planı',
     seoTitle: 'TUS’a 2 ay kala ne yapmalı? 8 haftalık plan | TusAnkim',
     seoDescription:
       'TUS’a 2 ay kala yeni kaynak açılması önerilmemektedir. Plan, ilk 4 haftada 1–2 zayıf derste sınırlı yeni kart, son 4 haftada tekrar ve deneme içermektedir.',
     directAnswer:
       'Hayır, TUS’a 2 ay kala yeni bir kitap ya da tam bir kart destesi açılması önerilmemektedir. Bu planda ilk 4 haftada yalnızca seçilen 1–2 zayıf derste sınırlı sayıda yeni kart açılmakta, son 4 haftada ise yalnızca tekrar ve deneme yanlışları çalışılmaktadır.',
     whyMisconceived: [
-      'İnternetteki yaygın inanışlar şu şekildedir: son 2 ayda bütün dersler baştan taranmalı ve eksik konular için yeni bir kitap ya da soru bankası alınmalıdır. Sınava kadar yeni kart eklenmeye devam edilmesi gerektiği de yaygın bir görüştür. Çalışan hekim, intörn ve tam zamanlı hazırlanan mezun için aynı günlük saat hedefinin uygulanabileceği de düşünülmektedir.',
+      'Son 2 ayda bütün derslerin baştan taranması ve eksik konular için yeni bir kitap ya da soru bankası alınması sık verilen bir öneridir. Sınava kadar yeni kart eklenmeye devam edilmesi gerektiği de yaygın bir görüştür. Çalışan hekim, intörn ve tam zamanlı hazırlanan mezun için aynı günlük saat hedefinin uygulanabileceği de düşünülmektedir.',
     ],
     truthParagraphs: [
       '[Araştırmalar](https://doi.org/10.1037/0033-2909.132.3.354), aynı çalışma süresi tek seferde yoğunlaştırılmak yerine günlere yayıldığında öğrenilenin daha uzun süre hatırlandığını göstermektedir. TusAnkim’in FSRS-6 simülasyonu, 9.575 kartlık paketin kaç günde tamamlandığını %90 hatırlama hedefiyle hesaplamaktadır. Bu simülasyonda paket, günde 60 yeni kartla 160 günde tamamlanmaktadır. Simülasyondaki en yüksek tempo olan günde 140 yeni kartta bile ilk tur 69 gün sürdüğü için paketin 60 günde sıfırdan bitirilmesi mümkün görünmemektedir. Bu sonuçlar bir hesaplamaya dayanmakta olup tek tek adayların gerçek çalışma kayıtlarını yansıtmamaktadır.',

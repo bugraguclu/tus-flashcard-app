@@ -5,17 +5,19 @@ export const REHBER_PART_2: RehberArticle[] = [
     slug: 'tus-puani-nasil-hesaplanir',
     order: 4,
     published: '2026-11-21',
-    updated: '2026-12-02',
+    updated: '2026-12-03',
     category: 'Sınav ve Takvim',
     tone: 'Markasız',
     questionH1: 'TUS puanı nasıl hesaplanır? %5 kesinti ve 45 barajı',
-    seoTitle: 'TUS puanı nasıl hesaplanır? %5 kesinti kuralı | TusAnkim',
+    mythHeading: 'Puan hesabında karıştırılan noktalar',
+    truthHeading: 'Kılavuza göre puan hesabı',
+    seoTitle: 'TUS puan kuralları: %5 kesinti ve 45 barajı | TusAnkim',
     seoDescription:
       'TUS puanı nasıl hesaplanır? 4 yanlış 1 doğruyu götürür. Klinik puanı %40 Temel + %60 Klinik, Temel puanı %60 + %40 ağırlıklıdır. 45 barajı ve %5 kesinti.',
     directAnswer:
       'TUS puanı, Temel ve Klinik testlerin standart puanlarından hesaplanan ağırlıklı puandır. Klinik Tıp Puanı %40 Temel ve %60 Klinik, Temel Tıp Puanı ise %60 Temel ve %40 Klinik standart puanla hesaplanmaktadır. Her test 100 sorudan oluşmakta ve her testte 4 yanlış 1 doğruyu götürmektedir. Yerleştirme için ilgili puanın 45 ve üzerinde olması ve yabancı dil yeterliliği gerekmektedir. Belirli durumlarda puan %5 düşürülmektedir.',
     whyMisconceived: [
-      'İnternetteki yaygın inanışlar şu şekildedir: Klinik TUS puanını yalnızca Klinik testteki net belirlemektedir. Uzmanlık eğitimine devam eden, istifa eden ya da yerleşip başlamayan adaylarda puan kesintisinin eski mevzuattaki gibi %2 olduğu da sanılmaktadır. Deneme sonrasında internetteki hesaplayıcılardan çıkan puanın kesin puan olduğu da düşünülmektedir.',
+      'Adaylar arasında Klinik TUS puanını yalnızca Klinik testteki netin belirlediği görüşü yaygındır. Uzmanlık eğitimine devam eden, istifa eden ya da yerleşip başlamayan adaylarda puan kesintisinin eski mevzuattaki gibi %2 olduğu da sanılmaktadır. Deneme sonrasında internetteki hesaplayıcılardan çıkan puanın kesin puan olduğu da düşünülmektedir.',
     ],
     truthParagraphs: [
       '[2026-TUS 2. dönem başvuru kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre Temel Tıp Bilimleri Testi Anatomi, Fizyoloji, Histoloji ve Embriyoloji, Biyokimya, Mikrobiyoloji, Patoloji ve Farmakoloji alanlarını kapsamaktadır. Klinik Tıp Bilimleri Testi ise Dahiliye grubu, Pediatri, Cerrahi grubu ile Kadın Hastalıkları ve Doğum alanlarından oluşmaktadır. Soru dağılımının örnekleri [son 6 sınavın çıkmış soru analizinde](/tus-cikmis-sorular-ve-analiz/) yer almaktadır.',
@@ -75,17 +77,19 @@ export const REHBER_PART_2: RehberArticle[] = [
     slug: '2027-tus-tarihleri-ve-calisma-plani',
     order: 5,
     published: '2026-11-21',
-    updated: '2026-12-02',
+    updated: '2026-12-03',
     category: 'Sınav ve Takvim',
     tone: 'Markasız',
     questionH1: '2027 TUS tarihleri neler, kalan güne göre nasıl çalışılır?',
-    seoTitle: '2027 TUS tarihleri ve kalan güne göre plan | TusAnkim',
+    mythHeading: 'Okuma turlarına dayanan planlar',
+    truthHeading: '2027 takvimi ve kalan güne göre tempo',
+    seoTitle: '2027 TUS takvimi ve döneme göre tempo | TusAnkim',
     seoDescription:
       '2027 TUS tarihleri: 1. Dönem 27 Mart 2027, 2. Dönem 22 Ağustos 2027. Başvuru ve sonuç günleri ile 120–365 gün kalan adaylar için günlük kart ve tekrar planı.',
     directAnswer:
       '2027 yılı sınav takvimine göre 2027-TUS 1. Dönem 27 Mart 2027’de, 2027-TUS 2. Dönem ise 22 Ağustos 2027’de yapılacaktır. Bu yazıdaki planda sınava kalan gün sayısına göre günde 40–80 yeni kart açılmakta, sınavdan önceki son 30–60 gün deneme ile tekrara ayrılmaktadır.',
     whyMisconceived: [
-      'İnternetteki yaygın inanışlar şu şekildedir: TUS hazırlığı bütün kitapların üç kez baştan sona okunmasıyla tamamlanmaktadır. Sınava 4 ay (120 gün) kalan adayın da 12 aylık (365 gün) hazırlık temposunu sürdürebileceği düşünülmektedir. Bu planlar hangi konunun hatırlandığını ölçmemektedir ve günlük yeni kart sayısına ya da tekrar süresine bir sınır koymamaktadır.',
+      'Birçok hazırlık planı, TUS’a bütün kitapların üç kez baştan sona okunmasıyla hazırlanılacağını varsaymaktadır. Sınava 4 ay (120 gün) kalan adayın da 12 aylık (365 gün) hazırlık temposunu sürdürebileceği düşünülmektedir. Bu planlar hangi konunun hatırlandığını ölçmemektedir ve günlük yeni kart sayısına ya da tekrar süresine bir sınır koymamaktadır.',
     ],
     truthParagraphs: [
       'Tercih ve başvuru kuralları her dönemin [TUS kılavuzunda](https://www.osym.gov.tr/SinavGrubu/Menu/1889) yer almaktadır.',
@@ -148,7 +152,7 @@ export const REHBER_PART_2: RehberArticle[] = [
       },
     ],
     relatedLinks: [
-      { label: 'TUS puan ve hedef net hesaplayıcı', href: '/puan-hesapla/' },
+      { label: 'Günlük kart ve süre hesaplayıcı', href: '/calisma-plani/' },
       { label: 'TUS’ta kaç kart çalışılmalı?', href: '/rehber/tusta-kac-kart-calisilmali/' },
       { label: 'Kronometre ve çalışma takvimi rehberi', href: '/yardim/kronometre/' },
       { label: 'TUS başvurusu nasıl yapılır?', href: '/rehber/tus-basvurusu-nasil-yapilir/' },

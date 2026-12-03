@@ -97,6 +97,13 @@ const related = article.relatedLinks;
       <h1 class="display text-page-title tracking-tightest text-ink">
         {article.questionH1}
       </h1>
+      <p class="mt-3 text-sm text-inkMuted" data-article-byline>
+        Hazırlayan: TusAnkim içerik ekibi ·
+        Yayın: <time datetime={article.published}>{formatTrDate(article.published)}</time>
+        {article.updated !== article.published && (
+          <> · Güncelleme: <time datetime={article.updated}>{formatTrDate(article.updated)}</time></>
+        )}
+      </p>
     </div>
   </section>
 
@@ -106,17 +113,17 @@ const related = article.relatedLinks;
       <p class="text-base sm:text-lg text-ink leading-relaxed font-semibold" set:html={inlineHtml(article.directAnswer)} />
     </div>
 
-    <!-- Part 3: Yaygın inanışlar -->
+    <!-- Part 3: what is commonly believed, under the article's own heading -->
     <section class="help-prose" aria-labelledby="misconception-heading">
-      <h2 id="misconception-heading">Yaygın inanışlar</h2>
+      <h2 id="misconception-heading">{article.mythHeading}</h2>
       {article.whyMisconceived.map((p) => (
         <p set:html={inlineHtml(p)} />
       ))}
     </section>
 
-    <!-- Part 4: Doğrusu (+ HTML table) -->
+    <!-- Part 4: the evidence (+ HTML table), under the article's own heading -->
     <section class="help-prose" aria-labelledby="truth-heading">
-      <h2 id="truth-heading">Doğrusu</h2>
+      <h2 id="truth-heading">{article.truthHeading}</h2>
       {article.truthParagraphs.map((p) => (
         <p set:html={inlineHtml(p)} />
       ))}

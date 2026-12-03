@@ -53,6 +53,10 @@ export interface RehberArticle {
   /** Backstage editorial tracking only; do not display to readers. */
   tone: GuideTone;
   questionH1: string;
+  /** The article's own heading for the misconceptions section (no shared template heading). */
+  mythHeading: string;
+  /** The article's own heading for the evidence section. */
+  truthHeading: string;
   seoTitle: string;
   seoDescription: string;
   directAnswer: string;

@@ -8,7 +8,10 @@ import { daysUntil } from '../lib/examCountdown';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isCurrent = (path: string) => currentPath === path || currentPath.startsWith(path + '/');
 const groups = NAV_GROUPS.map((group) => {
-  const items = group.items.map((item) => ({ ...page(item.id), hint: item.hint })).filter((p) => p.published);
+  const items = group.items
+    .filter((item) => !item.footerOnly)
+    .map((item) => ({ ...page(item.id), hint: item.hint }))
+    .filter((p) => p.published);
   return { ...group, items, active: items.some((item) => isCurrent(item.path)) };
 });
 const links = NAV_LINK_IDS.map(page);

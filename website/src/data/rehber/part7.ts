@@ -5,17 +5,19 @@ export const REHBER_PART_7: RehberArticle[] = [
     slug: 'tus-basvurusu-nasil-yapilir',
     order: 19,
     published: '2026-11-26',
-    updated: '2026-12-02',
+    updated: '2026-12-03',
     category: 'Sınav ve Takvim',
     tone: 'Markasız',
     questionH1: 'TUS başvurusu nasıl yapılır?',
+    mythHeading: 'Başvuruda karıştırılan adımlar',
+    truthHeading: 'AİS’te başvuru adımları',
     seoTitle: 'TUS başvurusu nasıl yapılır? AİS ve tarihler | TusAnkim',
     seoDescription:
       'TUS başvurusu ais.osym.gov.tr üzerinden yapılmaktadır: 2027-TUS 1. dönemi 2–10 Şubat, 2. dönemi 5–13 Temmuz. Geç başvuru tek gündür ve ücret %50 fazladır.',
     directAnswer:
       'TUS başvurusu, başvuru süresi içinde ais.osym.gov.tr adresinden ya da Aday İşlemleri mobil uygulamasından oturum seçilip sınav ücreti yatırılarak tamamlanan kayıt işlemidir. 2027 yılı sınav takvimine göre 1. dönem başvuruları 2–10 Şubat 2027, 2. dönem başvuruları 5–13 Temmuz 2027 tarihlerinde alınacaktır.',
     whyMisconceived: [
-      'İnternetteki yaygın inanışlar şu şekildedir: başvuru bilgilerinin sisteme kaydedilmesi başvuru için yeterlidir, geç başvuru ise birkaç gün sürmekte ve normal ücretle yapılmaktadır. Klinik puan türü için yalnızca Klinik oturuma girilmesinin yeteceği de düşünülmektedir.',
+      'Bilgilerin sisteme kaydedilmesinin başvuru için yeterli olduğu sıkça düşünülmektedir. Geç başvurunun birkaç gün sürdüğü ve normal ücretle yapıldığı da sanılmaktadır. Klinik puan türü için yalnızca Klinik oturuma girilmesinin yeteceği de düşünülmektedir.',
     ],
     truthParagraphs: [
       'Başvuru [Aday İşlemleri Sistemi](https://ais.osym.gov.tr) üzerinden yapılmaktadır. [2026-TUS 2. dönem başvuru kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre fotoğraflı T.C. kimlik kartı olan ya da sistemde geçerli fotoğrafı ve eğitim bilgisi bulunan adaylar başvurularını internetten yapabilmektedir. Geçerli fotoğraf, T.C. kimlik kartı fotoğrafı ya da son 50 ay içinde bir başvuru merkezinde çekilmiş ve reddedilmemiş fotoğraftır. Sistemde geçerli fotoğrafı bulunmayan adaylar başvurularını bir başvuru merkezinden yapmaktadır.',
@@ -89,17 +91,19 @@ export const REHBER_PART_7: RehberArticle[] = [
     slug: 'tus-deneme-analizi-ve-hata-defteri',
     order: 20,
     published: '2026-11-26',
-    updated: '2026-12-02',
+    updated: '2026-12-03',
     category: 'Çalışma Planı',
     tone: 'Yumuşak',
     questionH1: 'TUS deneme yanlışları nasıl kalıcı hâle getirilir?',
+    mythHeading: 'Deneme sonrası sık yapılan hatalar',
+    truthHeading: 'Yanlışların karta çevrilmesi',
     seoTitle: 'TUS deneme analizi: yanlışları karta çevirme | TusAnkim',
     seoDescription:
       'Deneme yanlışları bilgi eksiği, iki şık arasında kalma ve dikkat hatası olarak üçe ayrılmakta, ilk iki gruptaki bilgi tekrar kartına dönüştürülmektedir.',
     directAnswer:
       'Deneme analizi, bir denemedeki yanlış cevapların nedenine göre ayrılması ve her nedene uygun düzeltmenin seçilmesidir. Bu yazıdaki yöntem yanlışları bilgi eksiği, iki şık arasında kalma ve dikkat hatası olarak üç gruba ayırmaktadır. İlk iki gruptaki ayırt edici bilgi, uzun bir defter notu yerine tek soruluk bir tekrar kartına dönüştürülmektedir.',
     whyMisconceived: [
-      'İnternetteki yaygın inanışlar şu şekildedir: deneme sonrasında yalnızca toplam nete bakmak yeterlidir ya da her yanlış sorunun bütün açıklaması bir deftere yazılmalıdır. Hata defterini haftalar sonra baştan sona okumanın aynı yanlışı önlediği ve her yanlışın aynı yöntemle düzeltilebileceği de düşünülmektedir.',
+      'Deneme sonrasında yalnızca toplam nete bakmanın yeterli olduğu ya da her yanlışın bütün açıklamasının deftere yazılması gerektiği sıkça söylenmektedir. Hata defterini haftalar sonra baştan sona okumanın aynı yanlışı önlediği ve her yanlışın aynı yöntemle düzeltilebileceği de düşünülmektedir.',
     ],
     truthParagraphs: [
       '[Araştırmalar](https://doi.org/10.1111/j.1467-9280.2006.01693.x), bilginin kendini sınayarak hatırlanmasının aynı sürenin notu yeniden okumaya harcanmasından daha kalıcı olduğunu göstermektedir. Aktif hatırlama ve aralıklı tekrar bu yöntemin temelini oluşturmaktadır. [2026-TUS 2. dönem başvuru kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre yanlış cevap sayısının dörtte biri doğru sayısından düşülmektedir. Bu nedenle bilinebilecek bir sorunun yanlış cevaplanması 1,25 net kayba yol açmaktadır.',
