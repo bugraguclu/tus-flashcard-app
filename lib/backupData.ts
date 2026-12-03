@@ -14,6 +14,7 @@ import { normalizeStopwatchPrefs, type StudySessionRow } from './stopwatch';
 import { replaceStudySessions, saveStopwatchPrefs } from './stopwatchStore';
 import { replaceStudyPlans } from './studyPlanStore';
 import {
+    FRESH_FSRS_DEFAULT_KEY,
     DEFAULT_SETTINGS,
     KEYS,
     clearLegacyCardStates,
@@ -244,6 +245,8 @@ function importCanonicalTables(data: any): void {
             if (isQueueBookkeepingEntry(key, value)) db.runSync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', key, value);
         }
 
+        // The restored collection is the learner's own: its FSRS switch is a choice, not a fresh default.
+        db.runSync('DELETE FROM settings WHERE key = ?', FRESH_FSRS_DEFAULT_KEY);
         if (data.settings) {
             const settings = writeSettingsRows(validateSettings(data.settings));
             if (data.sessionStats) writeSessionStatsRow(data.sessionStats as SessionStats, settings.dayRolloverHour);

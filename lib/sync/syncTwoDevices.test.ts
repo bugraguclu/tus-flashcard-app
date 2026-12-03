@@ -22,6 +22,8 @@ import { saveNoteType } from '../noteTypeStore';
 import { answerStudyCard, undoAnswer } from '../studyAnswer';
 import { setNoteTags } from '../noteTagStore';
 import { insertStudySession, deleteStudySession } from '../stopwatchStore';
+import { enableFsrsForFreshCollection } from '../freshCollectionDefaults';
+import { saveCollectionDeckOptions } from '../settingsStore';
 import { settings as studySettings } from '../../test/studyQueueFixtures';
 import { SyncWorld, TestClient, syncUntilQuiet } from '../../test/syncHarness';
 import { collectionSnapshot } from '../../test/syncSnapshot';
@@ -257,6 +259,38 @@ describe('settings and presets', () => {
         await syncUntilQuiet([phone, web]);
         expect(web.run(() => getDeckConfig(1).newPerDay)).toBe(55);
         expect(phone.run(() => getDeckConfig(1).newPerDay)).toBe(55);
+    });
+});
+
+describe('FSRS on a fresh install', () => {
+    const fsrs = (client: TestClient) => JSON.parse(client.db.getFirstSync<{ value: string }>("SELECT value FROM settings WHERE key = 'tus_app_settings_meta_v1'")?.value ?? '{}').fsrsEnabled;
+
+    it('does not turn FSRS on for an account whose learner switched it off', async () => {
+        phone.run(() => saveCollectionDeckOptions({ newCardsIgnoreReviewLimit: false, limitsStartFromTop: false, fsrsEnabled: false }));
+        await phone.link();
+        await phone.sync();
+        expect(web.run(() => enableFsrsForFreshCollection())).toBe(true);
+        await web.link();
+        await syncUntilQuiet([phone, web]);
+        // Off is the default, so neither side's switch travels: each device keeps its own.
+        expect(fsrs(phone)).toBe(false);
+    });
+
+    it('never carries the fresh default to a device that left FSRS at its default', async () => {
+        await phone.link();
+        await phone.sync();
+        web.run(() => enableFsrsForFreshCollection());
+        await web.link();
+        await syncUntilQuiet([phone, web]);
+        expect(fsrs(phone) ?? false).toBe(false);
+    });
+
+    it('syncs FSRS once the learner turns it off and on again themselves', async () => {
+        web.run(() => enableFsrsForFreshCollection());
+        web.run(() => saveCollectionDeckOptions({ newCardsIgnoreReviewLimit: false, limitsStartFromTop: false, fsrsEnabled: false }));
+        web.run(() => saveCollectionDeckOptions({ newCardsIgnoreReviewLimit: false, limitsStartFromTop: false, fsrsEnabled: true }));
+        await linkBoth();
+        expect(fsrs(phone)).toBe(true);
     });
 });
 

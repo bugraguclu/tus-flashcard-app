@@ -6,12 +6,14 @@
  * it from the first card. Anki leaves FSRS off until it is switched on, and so does every
  * collection that existed before this default: the stored switch is never reinterpreted. The
  * switch is only written where there is nothing to reinterpret — no saved settings (the learner,
- * a restore or an imported collection would have written them) and no review history.
+ * a restore or an imported collection would have written them) and no review history. It is
+ * marked as a fresh default (`FRESH_FSRS_DEFAULT_KEY`) so that sync never carries it over an
+ * account's own choice.
  */
 
 import { getDB } from './db';
-import { getDbSetting } from './dbSettings';
-import { APP_SETTINGS_META_KEY, loadSettings, saveCollectionDeckOptions } from './settingsStore';
+import { getDbSetting, setDbSetting } from './dbSettings';
+import { APP_SETTINGS_META_KEY, FRESH_FSRS_DEFAULT_KEY, loadSettings, saveCollectionDeckOptions } from './settingsStore';
 
 /** Turn FSRS on for a collection created just now. Returns whether it did. */
 export function enableFsrsForFreshCollection(): boolean {
@@ -19,6 +21,8 @@ export function enableFsrsForFreshCollection(): boolean {
     const reviewed = getDB().getFirstSync<{ found: number }>('SELECT EXISTS(SELECT 1 FROM revlog) AS found')?.found;
     if (reviewed) return false;
     const current = loadSettings();
+    // Marked first: sync reads the mark when it captures the write below.
+    setDbSetting(FRESH_FSRS_DEFAULT_KEY, '1');
     saveCollectionDeckOptions({
         newCardsIgnoreReviewLimit: current.newCardsIgnoreReviewLimit,
         limitsStartFromTop: current.limitsStartFromTop,

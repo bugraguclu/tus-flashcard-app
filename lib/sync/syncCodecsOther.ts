@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS } from '../settingsStore';
+import { DEFAULT_SETTINGS, FRESH_FSRS_DEFAULT_KEY } from '../settingsStore';
 import { normalizeStopwatchPrefs } from '../stopwatch';
 import { startOfStudyDayMs } from '../reviewLogger';
 import { hashValue } from './syncClock';
@@ -188,6 +188,10 @@ function defaultsFor(key: string): Record<string, unknown> {
     return {};
 }
 
+function freshFsrsDefault(ctx: CodecContext): boolean {
+    return ctx.db.getFirstSync<{ value: string }>('SELECT value FROM settings WHERE key = ?', FRESH_FSRS_DEFAULT_KEY)?.value === '1';
+}
+
 /** Groups for list-valued settings: one per entry, by the entry's id. */
 function listGroups(ctx: CodecContext, key: string, value: unknown): Groups {
     const groups: Groups = {};
@@ -225,6 +229,8 @@ export const settingCodec: Codec = {
                 groups[`s:${field}`] = stored[field];
                 if (fallback[field] !== undefined && hashValue(fallback[field]) === hashValue(stored[field])) defaults.add(`s:${field}`);
             }
+            // FSRS switched on by a fresh install, not by the learner: it never overrides an account.
+            if (lid === APP_SETTINGS_KEY && stored.fsrsEnabled === true && freshFsrsDefault(ctx)) defaults.add('s:fsrsEnabled');
         } else {
             groups = listGroups(ctx, lid, parseValue(raw));
         }
@@ -247,6 +253,9 @@ export const settingCodec: Codec = {
             for (const [name, value] of Object.entries(groups)) {
                 if (!name.startsWith('s:')) continue;
                 const field = name.slice(2);
+                if (id === APP_SETTINGS_KEY && field === 'fsrsEnabled') {
+                    ctx.db.runSync('DELETE FROM settings WHERE key = ?', FRESH_FSRS_DEFAULT_KEY);
+                }
                 if (id === APP_SETTINGS_KEY && !(COLLECTION_SETTINGS as readonly string[]).includes(field)) continue;
                 if (value === null || value === undefined) delete stored[field];
                 else stored[field] = value;

@@ -556,7 +556,24 @@ function loadAppSettingsMeta(): Partial<AppSettings> {
     }
 }
 
+/**
+ * Set while FSRS is on only because this collection was created with it on
+ * (`enableFsrsForFreshCollection`). Sync then treats that switch as an untouched default, so a
+ * new device never turns FSRS on across an account whose learner left it off. It is cleared once
+ * the switch is turned off here or arrives from another device; it is never synced itself.
+ */
+export const FRESH_FSRS_DEFAULT_KEY = 'tus_fresh_fsrs_default_v1';
+
+export function clearFreshFsrsDefault(): void {
+    try {
+        getDB().runSync('DELETE FROM settings WHERE key = ?', FRESH_FSRS_DEFAULT_KEY);
+    } catch (e) {
+        console.warn('[Storage] clearFreshFsrsDefault failed:', e);
+    }
+}
+
 function persistAppSettingsMeta(settings: AppSettings): void {
+    if (settings.fsrsEnabled !== true) clearFreshFsrsDefault();
     const meta = {
         language: settings.language,
         themeMode: settings.themeMode,
