@@ -114,6 +114,7 @@ import FilteredDeckOptionsModal from '../../components/FilteredDeckOptionsModal'
 import { deckDescriptionHtml } from '../../lib/deckDescription';
 import { chooseUnburyKind } from '../../lib/unburyChoice';
 import type { Deck } from '../../lib/models';
+import { isMultipleChoiceNoteType, multipleChoiceAnswerValue, multipleChoiceAutoGrade } from '../../lib/multipleChoiceNoteType';
 import GearGlyph from '../../components/GearGlyph';
 import FlameGlyph from '../../components/FlameGlyph';
 import FlagGlyph from '../../components/FlagGlyph';
@@ -408,6 +409,9 @@ export default function StudyScreen() {
     const [currentCard, setCurrentCard] = useState<StudyCard | null>(null);
     const [showingAnswer, setShowingAnswer] = useState(false);
     const [typedAnswer, setTypedAnswer] = useState('');
+    // The first option picked on a multiple-choice card; a later change of mind does not count.
+    const [optionPick, setOptionPick] = useState<string | null>(null);
+    const handleOptionPick = useCallback((letter: string) => setOptionPick((current) => current ?? letter), []);
     const [answerFeedback, setAnswerFeedback] = useState<{ nonce: number } | null>(null);
     // Anki's "Card was a leech." after the answer that made the card a leech.
     const [leechNotice, setLeechNotice] = useState<ReviewerLeechNoticeState | null>(null);
@@ -549,6 +553,7 @@ export default function StudyScreen() {
         setCurrentCard(null);
         setShowingAnswer(false);
         setTypedAnswer('');
+        setOptionPick(null);
         setUndoStack([]);
         setRedoStack([]);
         setWhiteboardHasContent(false);
@@ -845,6 +850,7 @@ export default function StudyScreen() {
         // A new card always starts on the question side, whichever path swapped it in.
         setShowingAnswer(false);
         setTypedAnswer('');
+        setOptionPick(null);
     }, [currentCard?.cardId]);
 
     // Anki reads Timers, Auto Advance and the audio replay rule from the deck the card lives in,
@@ -1184,6 +1190,7 @@ export default function StudyScreen() {
 
             setShowingAnswer(false);
             setTypedAnswer('');
+            setOptionPick(null);
             // Reset here as well as in the card-id effect. A single-card queue can
             // immediately deal the same id again after "Again", so its id does not change.
             answerTimerRef.current.reset(Date.now(), appIsActiveRef.current);
@@ -1702,6 +1709,12 @@ export default function StudyScreen() {
         const homeDeck = card.odid ? getDeck(card.odid) : deck;
         return { card, note, noteType, deck, homeDeck };
     }, [currentCard?.cardId, collectionVersion]);
+    // Settings › Answer buttons: a multiple-choice card graded from the option picked, behind one
+    // Continue button instead of the four grades.
+    const multipleChoiceGrading = settings.multipleChoiceAutoGrade && renderPayload && isMultipleChoiceNoteType(renderPayload.noteType)
+        ? multipleChoiceAutoGrade(optionPick, multipleChoiceAnswerValue(renderPayload.noteType, renderPayload.note.fields))
+        : null;
+    const multipleChoiceGrade = multipleChoiceGrading?.grade ?? null;
 
     const currentNoteMarked = renderPayload ? isNoteMarked(renderPayload.note) : false;
     const isCurrentCardCatalog = useMemo(
@@ -2430,7 +2443,7 @@ export default function StudyScreen() {
         }
         if (matchesShowAnswerKey(key, bindings.showAnswer)) {
             if (!showingAnswer) setShowingAnswer(true);
-            else void answerCard(3);
+            else void answerCard(multipleChoiceGrade ?? 3);
             return true;
         }
         if (!showingAnswer) return false;
@@ -2456,6 +2469,7 @@ export default function StudyScreen() {
         handleToggleMarkNote,
         showingAnswer,
         answerCard,
+        multipleChoiceGrade,
     ]);
 
     // Browser keys reach the same table through a DOM listener. It stands down while another
@@ -2700,6 +2714,7 @@ export default function StudyScreen() {
         onCardSwipe: Platform.OS === 'web' ? handleCardSwipe : undefined,
         audioPlaybackRate: cardDeckOptions.audioPlaybackRate,
         onAnswerAnchor: showingAnswer ? handleAnswerAnchor : undefined,
+        onOptionPick: !showingAnswer && multipleChoiceGrading ? handleOptionPick : undefined,
         onMediaPlayingChange: handleLiveMediaPlaying,
     } : null;
     const { liveKey: liveCardViewKey, carriedView: carriedCardView } = useCarriedCardSound({
@@ -2888,7 +2903,41 @@ export default function StudyScreen() {
         const presentation = gradePresentation[grade];
         return gradeButton(grade, presentation.label, presentation.time, presentation.color, presentation.background);
     }) : null;
-    const answerButtons = showingAnswer && gradePresentation && answerButtonsShown ? (
+    // One Continue button grades a multiple-choice card from the option picked; its colour and
+    // first line say how the pick went and which grade it gives.
+    const multipleChoiceButton = multipleChoiceGrading && gradePresentation ? (() => {
+        const { outcome, grade } = multipleChoiceGrading;
+        const presentation = gradePresentation[grade];
+        const verdict = outcome === 'correct'
+            ? l('Doğru', 'Correct')
+            : outcome === 'wrong' ? l('Yanlış', 'Wrong') : l('Şık seçilmedi', 'No option picked');
+        const detail = settings.showNextReviewTimes
+            ? `${verdict} · ${presentation.label} · ${presentation.time}`
+            : `${verdict} · ${presentation.label}`;
+        return (
+            <PressableScale
+                key="continue"
+                style={[
+                    styles.answerBtn,
+                    { backgroundColor: presentation.background, borderColor: presentation.background, minHeight: 56 * answerScale },
+                ]}
+                onPress={() => answerCard(grade)}
+                activeOpacity={0.78}
+                accessibilityRole="button"
+                accessibilityLabel={l(`Devam. ${detail}`, `Continue. ${detail}`)}
+            >
+                <Text numberOfLines={1} style={[styles.btnTime, { color: presentation.color, fontSize: FontSize.sm * answerScale }]}>{detail}</Text>
+                <Text numberOfLines={1} style={[styles.btnLabel, { color: presentation.color, fontSize: (isCompact ? 15 : 16) * answerScale }]}>{l('Devam', 'Continue')}</Text>
+            </PressableScale>
+        );
+    })() : null;
+    const answerButtons = showingAnswer && multipleChoiceButton ? (
+        <View style={styles.answerButtons}>
+            {toolsOnLeft ? toolsGradeButton : null}
+            {multipleChoiceButton}
+            {toolsOnLeft ? null : toolsGradeButton}
+        </View>
+    ) : showingAnswer && gradePresentation && answerButtonsShown ? (
         <View style={styles.answerButtons}>
             {toolsOnLeft ? toolsGradeButton : null}
             {settings.twoRowAnswerButtons ? <View style={styles.answerButtonsTwoRows}>{gradeButtons}</View> : gradeButtons}

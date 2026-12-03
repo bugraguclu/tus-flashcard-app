@@ -872,6 +872,15 @@ The Add screen offers it as the first segment of a two-part switch; the second s
 other note type in use (Basic by default) and opens every other note type in place under the
 switch. The editor shows the Answer field as an A–E segmented control and stores the bare letter.
 
+Settings › Answer buttons › "Grade multiple-choice cards automatically" (off by default; synced
+with the other study settings) is an app-only study aid with no Anki counterpart. When on, the
+revealed side of a multiple-choice card shows one Continue button instead of the four grades: the
+first option picked counts as Good when it is the correct letter, and Again when it is wrong or
+nothing was picked. The app reads the pick with its own bridge script (`MCQ:<letter>`), never a
+card script. The grade is an ordinary Good or Again, logged and scheduled like any other, so the
+review history stays valid for Anki and FSRS; gestures, tap zones and keys that name a grade still
+grade by hand, and the Show Answer key on the answer side gives the automatic grade.
+
 ## Study stopwatch (product-specific)
 
 This is an independent study tool, not an Anki capability or part of an `.apkg`. Public UI

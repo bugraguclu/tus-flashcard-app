@@ -31,6 +31,7 @@ import { containsMathDelimiters } from '../lib/mathjax';
 import { ANSWER_ANCHOR_REPORTER, HEIGHT_REPORTER, HINT_BINDER } from '../lib/cardDocumentScripts';
 import { typesetCardDocument, useMathJaxRuntime } from '../lib/mathjaxRuntime';
 import WebHtmlFrame from './WebHtmlFrame';
+import { bindMultipleChoicePickReporter, MULTIPLE_CHOICE_PICK_REPORTER, parseMultipleChoicePickMessage } from '../lib/multipleChoiceNoteType';
 import { useAttachmentViewer } from './AttachmentViewer';
 import { COPY_BLOCKED_MESSAGE, COPY_GUARD_CSS, attachWebCopyGuard, nativeCopyGuardScript } from '../lib/cardCopyGuard';
 import { notifyCopyBlocked } from '../lib/copyProtectionNotice';
@@ -104,6 +105,8 @@ interface CardWebViewProps {
      * card, once the side's images have loaded. Intrinsic frames only.
      */
     onAnswerAnchor?: (offsetY: number) => void;
+    /** Question side of a multiple-choice card: the letter of each option the learner picks. */
+    onOptionPick?: (letter: string) => void;
 }
 
 export default function CardWebView({
@@ -135,6 +138,7 @@ export default function CardWebView({
     onCardSwipe,
     audioPlaybackRate = 1.0,
     onAnswerAnchor,
+    onOptionPick,
 }: CardWebViewProps) {
     const colors = useThemeColors();
     const { l } = useI18n();
@@ -289,6 +293,9 @@ export default function CardWebView({
     const anchorScript = onAnswerAnchor && side === 'answer' && scrollMode === 'intrinsic'
         ? ANSWER_ANCHOR_REPORTER
         : '';
+    const optionPickRef = useRef(onOptionPick);
+    optionPickRef.current = onOptionPick;
+    const optionPickReporter = onOptionPick && side === 'question' ? MULTIPLE_CHOICE_PICK_REPORTER : '';
     const answerAnchorRef = useRef(onAnswerAnchor);
     answerAnchorRef.current = onAnswerAnchor;
     const audioSpeedScript = `(function(){
@@ -503,6 +510,7 @@ export default function CardWebView({
                     doc.addEventListener('keydown', forwardKey);
                     doc.addEventListener('keyup', forwardKey);
                     reportMediaPlayback(doc, (playing) => mediaPlayingRef.current?.(playing));
+                    if (side === 'question') bindMultipleChoicePickReporter(doc, (letter) => optionPickRef.current?.(letter));
                     // The iframe is sandboxed without allow-scripts, so the hint reveal is bound
                     // from here — the document is same-origin, which is all the binding needs.
                     doc.querySelectorAll('a.hint[data-hint-target]').forEach((link) => {
@@ -663,7 +671,7 @@ export default function CardWebView({
                 source={nativeSource}
                 dataDetectorTypes="none"
                 style={[styles.webView, { height: frameHeight }]}
-                injectedJavaScript={`${copyProtected ? nativeCopyGuardScript() : ''}${sizingScript}${anchorScript}${tapReporter}${typedAnswerBinder}${audioSpeedScript}${MEDIA_PLAYBACK_REPORTER}true;`}
+                injectedJavaScript={`${copyProtected ? nativeCopyGuardScript() : ''}${sizingScript}${anchorScript}${tapReporter}${typedAnswerBinder}${optionPickReporter}${audioSpeedScript}${MEDIA_PLAYBACK_REPORTER}true;`}
                 // iOS 14.5+: no selection loupe, no callout and no edit menu on a protected card.
                 textInteractionEnabled={!copyProtected}
                 suppressMenuItems={copyProtected ? ['copy', 'cut', 'share', 'select', 'selectAll', 'lookup', 'translate'] : undefined}
@@ -681,6 +689,11 @@ export default function CardWebView({
                     }
                     if (data.startsWith('MEDIA:')) {
                         mediaPlayingRef.current?.(data.slice(6) === '1');
+                        return;
+                    }
+                    const pick = parseMultipleChoicePickMessage(data);
+                    if (pick) {
+                        optionPickRef.current?.(pick);
                         return;
                     }
                     if (data.startsWith('ANSWER:')) {

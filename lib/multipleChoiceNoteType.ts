@@ -113,3 +113,57 @@ export function multipleChoiceProblem(fields: readonly string[]): MultipleChoice
     if (!filled(options[MULTIPLE_CHOICE_LETTERS.indexOf(letter)])) return 'emptyAnswerOption';
     return null;
 }
+
+/** How an automatically graded multiple-choice card went: the first option picked, or none. */
+export type MultipleChoiceOutcome = 'correct' | 'wrong' | 'none';
+
+/**
+ * The grade a multiple-choice card earns when the learner has the app grade it (Settings ›
+ * Answer buttons): Good when the first option picked is the correct one, Again when it is not
+ * or when the answer was shown without picking.
+ */
+export function multipleChoiceAutoGrade(pick: string | null, answerField: string): { outcome: MultipleChoiceOutcome; grade: 1 | 3 } {
+    if (!pick) return { outcome: 'none', grade: 1 };
+    const correct = multipleChoiceAnswerLetter(answerField);
+    return correct !== null && pick.toUpperCase() === correct
+        ? { outcome: 'correct', grade: 3 }
+        : { outcome: 'wrong', grade: 1 };
+}
+
+/** The Answer field of a multiple-choice note, by the type's own field order. */
+export function multipleChoiceAnswerValue(noteType: Pick<NoteType, 'fields'>, fields: readonly string[]): string {
+    const index = noteType.fields.findIndex((field) => field.name === MULTIPLE_CHOICE_ANSWER_FIELD);
+    return index >= 0 ? fields[index] ?? '' : '';
+}
+
+/**
+ * The app's own script for the native card WebView: reports the letter of each option the
+ * learner picks as `MCQ:<letter>`. Cards run no script of their own; this one only reads the
+ * radio buttons the multiple-choice template draws.
+ */
+export const MULTIPLE_CHOICE_PICK_REPORTER = `(function(){
+    document.addEventListener('change', function(event){
+        var input = event.target;
+        if (!input || !input.classList || !input.classList.contains('mcq-input') || !input.checked) return;
+        var label = input.nextElementSibling;
+        var letter = label && label.getAttribute ? label.getAttribute('data-letter') : null;
+        if (letter && window.ReactNativeWebView) window.ReactNativeWebView.postMessage('MCQ:' + letter);
+    }, true);
+})();`;
+
+/** The web reviewer's same-origin frame: the same report, bound from the page. */
+export function bindMultipleChoicePickReporter(doc: Document, onPick: (letter: string) => void): void {
+    doc.addEventListener('change', (event) => {
+        const input = event.target as HTMLInputElement | null;
+        if (!input?.classList?.contains('mcq-input') || !input.checked) return;
+        const letter = input.nextElementSibling?.getAttribute('data-letter');
+        if (letter) onPick(letter);
+    }, true);
+}
+
+/** A `MCQ:<letter>` bridge message's letter, or null for any other message. */
+export function parseMultipleChoicePickMessage(data: string): MultipleChoiceLetter | null {
+    if (!data.startsWith('MCQ:')) return null;
+    const letter = data.slice(4).toUpperCase();
+    return (MULTIPLE_CHOICE_LETTERS as readonly string[]).includes(letter) ? letter as MultipleChoiceLetter : null;
+}

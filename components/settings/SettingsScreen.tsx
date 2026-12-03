@@ -1053,6 +1053,15 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                 />
                 <SwitchRow title={l('Sonraki inceleme süresini göster', 'Show next review time above answer buttons')} value={settings.showNextReviewTimes} onValueChange={(value) => updateSetting('showNextReviewTimes', value)} />
                 <SwitchRow title={l('Zor ve Kolay düğmelerini gizle', 'Hide Hard and Easy buttons')} summary={l('Yalnızca Tekrar ve İyi gösterilir.', 'Only Again and Good are shown.')} value={Boolean(settings.hideHardAndEasy)} onValueChange={(value) => updateSetting('hideHardAndEasy', value)} />
+                <SwitchRow
+                    title={l('Çoktan seçmeli kartları otomatik değerlendir', 'Grade multiple-choice cards automatically')}
+                    summary={l(
+                        'Dört düğme yerine tek bir Devam düğmesi çıkar. İlk seçtiğin şık doğruysa kart İyi, yanlışsa ya da şık seçmediysen Tekrar sayılır.',
+                        'One Continue button replaces the four. The card counts as Good when the first option you pick is correct, and as Again when it is wrong or you pick none.',
+                    )}
+                    value={Boolean(settings.multipleChoiceAutoGrade)}
+                    onValueChange={(value) => updateSetting('multipleChoiceAutoGrade', value)}
+                />
                 <SwitchRow title={l('Otomatik ilerleme', 'Auto advance')} summary={l('Deste seçeneklerindeki Otomatik ilerleme sürelerini çalıştırır. Süreleri her deste için Deste seçenekleri › Otomatik ilerleme bölümünde ver; 0 saniye kapalı demektir.', 'Runs the Auto Advance times set in deck options. Set them per deck in Deck Options › Auto Advance; 0 seconds means off.')} value={settings.autoAdvance} onValueChange={(value) => updateSetting('autoAdvance', value)} />
             </Card>
         </>

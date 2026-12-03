@@ -262,6 +262,8 @@ export interface AppSettings {
     showAnswerFeedback?: boolean;
     showAnswerButtons?: boolean;
     hideHardAndEasy?: boolean;
+    /** Multiple-choice cards: one Continue button that grades from the option picked (Good / Again). */
+    multipleChoiceAutoGrade?: boolean;
     showStudyTopBar?: boolean;
     /** Compact reviewer toolbar placement; the answer controls remain in their fixed footer. */
     reviewerToolbarPosition?: 'top' | 'bottom';

@@ -88,7 +88,7 @@ Kural: **Öğrenmeyi değiştiren ayar senkronlanır. Ekran, el hareketi, klavye
 
 | Senkronlanır | Cihazda kalır |
 |---|---|
-| `language`, `dayRolloverHour`, `learnAheadMinutes`, `queueOrder`, `newCardsIgnoreReviewLimit`, `limitsStartFromTop`, `algorithm`, `fsrsEnabled`, `fsrsShortTermWithSteps`, `newCardDeckMode`, `timeboxMinutes`, `autoAdvance`, `showNextReviewTimes`, `showRemainingCount`, `hideHardAndEasy`, `neverTypeAnswer`, `typeAnswerInCard`, `interruptAudioOnAnswer`, `audioPlaybackRate` | `themeMode`, `textSizeLevel`, `keyBindings`, yakınlaştırma ve yazı ölçekleri, düğme yerleşimi ve araç çubukları, dokunma ve kaydırma hareketleri, `keepScreenOn`, `studyNotification*`, `autoBackup*` ve yedek kopya sayıları |
+| `language`, `dayRolloverHour`, `learnAheadMinutes`, `queueOrder`, `newCardsIgnoreReviewLimit`, `limitsStartFromTop`, `algorithm`, `fsrsEnabled`, `fsrsShortTermWithSteps`, `newCardDeckMode`, `timeboxMinutes`, `autoAdvance`, `showNextReviewTimes`, `showRemainingCount`, `hideHardAndEasy`, `multipleChoiceAutoGrade`, `neverTypeAnswer`, `typeAnswerInCard`, `interruptAudioOnAnswer`, `audioPlaybackRate` | `themeMode`, `textSizeLevel`, `keyBindings`, yakınlaştırma ve yazı ölçekleri, düğme yerleşimi ve araç çubukları, dokunma ve kaydırma hareketleri, `keepScreenOn`, `studyNotification*`, `autoBackup*` ve yedek kopya sayıları |
 
 Ayar grupları (deste seçenekleri) her zaman senkronlanır. Bugün Ayarlar ekranından yazılan `autoPlayAudio` gibi alanlar varsayılan ayar grubunda zaten bulunuyor.
 

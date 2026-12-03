@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { BUILTIN_NOTE_TYPES, type Note } from './models';
 import {
+    bindMultipleChoicePickReporter,
     isMultipleChoiceNoteType,
     MULTIPLE_CHOICE_NOTE_TYPE,
     MULTIPLE_CHOICE_NOTE_TYPE_ID,
+    MULTIPLE_CHOICE_PICK_REPORTER,
     multipleChoiceAnswerLetter,
+    multipleChoiceAnswerValue,
+    multipleChoiceAutoGrade,
     multipleChoiceProblem,
+    parseMultipleChoicePickMessage,
 } from './multipleChoiceNoteType';
 import { countCardsForNote, renderCardHtml } from './templates';
 
@@ -77,5 +82,43 @@ describe('multiple-choice note type', () => {
         expect(multipleChoiceProblem(['Q', 'Bir', 'İki', '', '', '', '', ''])).toBe('answer');
         expect(multipleChoiceProblem(['Q', 'Bir', 'İki', '', '', '', 'D', ''])).toBe('emptyAnswerOption');
         expect(multipleChoiceProblem(['Q', '<img src="a.png">', 'İki', '', '', '', 'a', ''])).toBeNull();
+    });
+});
+
+describe('multiple-choice automatic grading', () => {
+    it('gives Good for a correct first pick and Again for a wrong pick or none', () => {
+        expect(multipleChoiceAutoGrade('B', 'B')).toEqual({ outcome: 'correct', grade: 3 });
+        expect(multipleChoiceAutoGrade('b', '<b>B</b>')).toEqual({ outcome: 'correct', grade: 3 });
+        expect(multipleChoiceAutoGrade('C', 'B')).toEqual({ outcome: 'wrong', grade: 1 });
+        expect(multipleChoiceAutoGrade(null, 'B')).toEqual({ outcome: 'none', grade: 1 });
+        // A note whose answer is not a letter can never be picked correctly.
+        expect(multipleChoiceAutoGrade('A', 'Sefazolin')).toEqual({ outcome: 'wrong', grade: 1 });
+    });
+
+    it('reads the Answer field by name and the bridge message by its prefix', () => {
+        expect(multipleChoiceAnswerValue(MULTIPLE_CHOICE_NOTE_TYPE, FIELDS)).toBe('B');
+        expect(parseMultipleChoicePickMessage('MCQ:d')).toBe('D');
+        expect(parseMultipleChoicePickMessage('MCQ:F')).toBeNull();
+        expect(parseMultipleChoicePickMessage('TAP:0.5:0.5')).toBeNull();
+    });
+
+    it('reports the letter of a picked option, and nothing for any other field', () => {
+        let listener: ((event: Event) => void) | null = null;
+        const doc = { addEventListener: (_type: string, handler: (event: Event) => void) => { listener = handler; } } as unknown as Document;
+        const picks: string[] = [];
+        bindMultipleChoicePickReporter(doc, (letter) => picks.push(letter));
+        const input = (className: string, checked: boolean) => ({
+            classList: { contains: (name: string) => name === className },
+            checked,
+            nextElementSibling: { getAttribute: () => 'D' },
+        });
+        listener!({ target: input('mcq-input', true) } as unknown as Event);
+        listener!({ target: input('mcq-input', false) } as unknown as Event);
+        listener!({ target: input('other', true) } as unknown as Event);
+        expect(picks).toEqual(['D']);
+        // The native script reads the same markup the template draws.
+        expect(MULTIPLE_CHOICE_PICK_REPORTER).toContain("'MCQ:' + letter");
+        expect(renderCardHtml(MULTIPLE_CHOICE_NOTE_TYPE, note(FIELDS), 0, 'question'))
+            .toContain('<input class="mcq-input" type="radio" name="mcq" id="mcq-d"><label class="mcq-option" for="mcq-d" data-letter="D">');
     });
 });

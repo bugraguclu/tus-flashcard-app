@@ -99,6 +99,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     showAnswerFeedback: true,
     showAnswerButtons: true,
     hideHardAndEasy: false,
+    multipleChoiceAutoGrade: false,
     showStudyTopBar: true,
     reviewerToolbarPosition: 'top',
     showToolsOverlayButton: false,
@@ -497,6 +498,7 @@ function loadAppSettingsMeta(): Partial<AppSettings> {
             showAnswerFeedback: parsed.showAnswerFeedback !== false,
             showAnswerButtons: parsed.showAnswerButtons !== false,
             hideHardAndEasy: Boolean(parsed.hideHardAndEasy),
+            multipleChoiceAutoGrade: Boolean(parsed.multipleChoiceAutoGrade),
             showStudyTopBar: parsed.showStudyTopBar !== false,
             reviewerToolbarPosition: normalizeReviewerToolbarPosition(parsed.reviewerToolbarPosition),
             showToolsOverlayButton: Boolean(parsed.showToolsOverlayButton),
@@ -596,6 +598,7 @@ function persistAppSettingsMeta(settings: AppSettings): void {
         showAnswerFeedback: settings.showAnswerFeedback,
         showAnswerButtons: settings.showAnswerButtons,
         hideHardAndEasy: settings.hideHardAndEasy,
+        multipleChoiceAutoGrade: settings.multipleChoiceAutoGrade,
         showStudyTopBar: settings.showStudyTopBar,
         reviewerToolbarPosition: settings.reviewerToolbarPosition,
         showToolsOverlayButton: settings.showToolsOverlayButton,
@@ -846,6 +849,7 @@ export function validateSettings(settings: Record<string, unknown>): AppSettings
     validated.showAnswerFeedback = validated.showAnswerFeedback !== false;
     validated.showAnswerButtons = validated.showAnswerButtons !== false;
     validated.hideHardAndEasy = Boolean(validated.hideHardAndEasy);
+    validated.multipleChoiceAutoGrade = Boolean(validated.multipleChoiceAutoGrade);
     validated.showStudyTopBar = validated.showStudyTopBar !== false;
     validated.reviewerToolbarPosition = normalizeReviewerToolbarPosition(validated.reviewerToolbarPosition);
     validated.showToolsOverlayButton = Boolean(validated.showToolsOverlayButton);

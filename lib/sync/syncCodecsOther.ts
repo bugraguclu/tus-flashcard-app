@@ -133,7 +133,7 @@ export const sessionCodec: Codec = {
 export const COLLECTION_SETTINGS = [
     'language', 'dayRolloverHour', 'learnAheadMinutes', 'queueOrder', 'newCardsIgnoreReviewLimit',
     'limitsStartFromTop', 'algorithm', 'fsrsEnabled', 'fsrsShortTermWithSteps', 'newCardDeckMode', 'timeboxMinutes',
-    'autoAdvance', 'showNextReviewTimes', 'showRemainingCount', 'hideHardAndEasy', 'neverTypeAnswer', 'typeAnswerInCard',
+    'autoAdvance', 'showNextReviewTimes', 'showRemainingCount', 'hideHardAndEasy', 'multipleChoiceAutoGrade', 'neverTypeAnswer', 'typeAnswerInCard',
     'interruptAudioOnAnswer', 'audioPlaybackRate',
 ] as const;
 

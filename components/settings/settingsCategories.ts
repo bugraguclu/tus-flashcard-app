@@ -61,6 +61,7 @@ export function settingsCategories(
                 l('Yanıt düğmelerini göster', 'Show answer buttons'),
                 l('Sonraki inceleme süresini göster', 'Show next review time above answer buttons'),
                 l('Zor ve Kolay düğmelerini gizle', 'Hide Hard and Easy buttons'),
+                l('Çoktan seçmeli kartları otomatik değerlendir', 'Grade multiple-choice cards automatically'),
                 l('Otomatik ilerleme', 'Auto advance'),
             ],
         },
