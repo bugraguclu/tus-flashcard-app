@@ -114,6 +114,7 @@ import FilteredDeckOptionsModal from '../../components/FilteredDeckOptionsModal'
 import { deckDescriptionHtml } from '../../lib/deckDescription';
 import { chooseUnburyKind } from '../../lib/unburyChoice';
 import type { Deck } from '../../lib/models';
+import MultipleChoiceVerdict from '../../components/reviewer/MultipleChoiceVerdict';
 import { isMultipleChoiceNoteType, multipleChoiceAnswerValue, multipleChoiceAutoGrade } from '../../lib/multipleChoiceNoteType';
 import GearGlyph from '../../components/GearGlyph';
 import FlameGlyph from '../../components/FlameGlyph';
@@ -2903,34 +2904,33 @@ export default function StudyScreen() {
         const presentation = gradePresentation[grade];
         return gradeButton(grade, presentation.label, presentation.time, presentation.color, presentation.background);
     }) : null;
-    // One Continue button grades a multiple-choice card from the option picked; its colour and
-    // first line say how the pick went and which grade it gives.
-    const multipleChoiceButton = multipleChoiceGrading && gradePresentation ? (() => {
-        const { outcome, grade } = multipleChoiceGrading;
-        const presentation = gradePresentation[grade];
-        const verdict = outcome === 'correct'
-            ? l('Doğru', 'Correct')
-            : outcome === 'wrong' ? l('Yanlış', 'Wrong') : l('Şık seçilmedi', 'No option picked');
-        const detail = settings.showNextReviewTimes
-            ? `${verdict} · ${presentation.label} · ${presentation.time}`
-            : `${verdict} · ${presentation.label}`;
-        return (
-            <PressableScale
-                key="continue"
-                style={[
-                    styles.answerBtn,
-                    { backgroundColor: presentation.background, borderColor: presentation.background, minHeight: 56 * answerScale },
-                ]}
-                onPress={() => answerCard(grade)}
-                activeOpacity={0.78}
-                accessibilityRole="button"
-                accessibilityLabel={l(`Devam. ${detail}`, `Continue. ${detail}`)}
-            >
-                <Text numberOfLines={1} style={[styles.btnTime, { color: presentation.color, fontSize: FontSize.sm * answerScale }]}>{detail}</Text>
-                <Text numberOfLines={1} style={[styles.btnLabel, { color: presentation.color, fontSize: (isCompact ? 15 : 16) * answerScale }]}>{l('Devam', 'Continue')}</Text>
-            </PressableScale>
-        );
-    })() : null;
+    // One Continue button grades a multiple-choice card from the option picked; the verdict
+    // above the bar's line says how the pick went and which grade it gives.
+    const multipleChoiceButton = multipleChoiceGrading && gradePresentation ? (
+        <PressableScale
+            key="continue"
+            style={styles.showAnswerBtn}
+            onPress={() => answerCard(multipleChoiceGrading.grade)}
+            activeOpacity={0.82}
+            accessibilityRole="button"
+            accessibilityLabel={l(
+                `Devam, ${gradePresentation[multipleChoiceGrading.grade].label} olarak değerlendirilir`,
+                `Continue, graded ${gradePresentation[multipleChoiceGrading.grade].label}`,
+            )}
+        >
+            <Text style={styles.showAnswerText}>{l('Devam', 'Continue')}</Text>
+        </PressableScale>
+    ) : null;
+    const multipleChoiceVerdict = showingAnswer && multipleChoiceGrading && gradePresentation ? (
+        <MultipleChoiceVerdict
+            key={`${currentCard?.cardId}:${multipleChoiceGrading.outcome}`}
+            outcome={multipleChoiceGrading.outcome}
+            gradeLabel={gradePresentation[multipleChoiceGrading.grade].label}
+            time={settings.showNextReviewTimes ? gradePresentation[multipleChoiceGrading.grade].time : null}
+            haptic={settings.showAnswerFeedback !== false}
+            l={l}
+        />
+    ) : null;
     const answerButtons = showingAnswer && multipleChoiceButton ? (
         <View style={styles.answerButtons}>
             {toolsOnLeft ? toolsGradeButton : null}
@@ -3536,6 +3536,8 @@ export default function StudyScreen() {
 
             {newStudyScreenEnabled && toolbarPosition === 'bottom' ? reviewerToolbar : null}
 
+            {/* Just above the answer bar's line: how an automatically graded card went. */}
+            {answerBar ? multipleChoiceVerdict : null}
             {answerBar}
 
             {Platform.OS !== 'web' && pathname === '/' && !toolsMenuVisible && !flagMenuVisible && !deckPickerVisible && !catalogUnlockVisible && !customStudyOpen && (
