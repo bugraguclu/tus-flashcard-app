@@ -64,7 +64,8 @@ import RichTextEditor, {
     type RichTextEditorHandle,
     type RichTextCommand,
 } from '../components/RichTextEditor';
-import { isCatalogCard, isCatalogDeck, isPaidCatalogUnlocked } from '../lib/catalogProtection';
+import { isCatalogCard, isCatalogCopyRestricted, isCatalogDeck, isPaidCatalogUnlocked } from '../lib/catalogProtection';
+import GoldEditorBlocked from '../components/gold/GoldEditorBlocked';
 import TagPickerModal from '../components/TagPickerModal';
 import DeckPickerModal from '../components/DeckPickerModal';
 import NoteTypePickerModal from '../components/NoteTypePickerModal';
@@ -148,7 +149,18 @@ const PREVIEW_CHROME_HEIGHT = 152;
 const PREVIEW_BODY_MIN_HEIGHT = 180;
 const PREVIEW_BODY_MAX_HEIGHT = 380;
 
-export default function EditorScreen() {
+/**
+ * A free Gold-week catalog card opens no editor: its fields would show the card's text in a
+ * selectable, copyable editor (docs/DENEME_VE_DAVET.md). Every other note opens as before.
+ */
+export default function EditorRoute() {
+    const params = useLocalSearchParams();
+    const cardId = parseCardId(params.cardId) ?? parseCardId(params.id);
+    if (cardId !== null && isCatalogCopyRestricted() && isCatalogCard(cardId)) return <GoldEditorBlocked />;
+    return <EditorScreen />;
+}
+
+function EditorScreen() {
     const { t, l, locale } = useI18n();
     const router = useRouter();
     const params = useLocalSearchParams();

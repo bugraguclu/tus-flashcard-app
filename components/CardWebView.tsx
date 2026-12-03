@@ -32,6 +32,9 @@ import { ANSWER_ANCHOR_REPORTER, HEIGHT_REPORTER, HINT_BINDER } from '../lib/car
 import { typesetCardDocument, useMathJaxRuntime } from '../lib/mathjaxRuntime';
 import WebHtmlFrame from './WebHtmlFrame';
 import { useAttachmentViewer } from './AttachmentViewer';
+import { COPY_BLOCKED_MESSAGE, COPY_GUARD_CSS, attachWebCopyGuard, nativeCopyGuardScript } from '../lib/cardCopyGuard';
+import { notifyCopyBlocked } from '../lib/copyProtectionNotice';
+import { useCardCopyProtection, useScreenCaptureProtection } from '../hooks/useCardCopyProtection';
 
 /**
  * Anki's document classes. AnkiDroid ships `<html class="mobile android linux js">` and the
@@ -136,6 +139,10 @@ export default function CardWebView({
     const colors = useThemeColors();
     const { l } = useI18n();
     const isDark = useIsDarkTheme();
+    // A free Gold-week catalog card can be read, not copied or captured (docs/DENEME_VE_DAVET.md).
+    // Purchased catalogs and the learner's own cards are untouched.
+    const copyProtected = useCardCopyProtection(note, noteType);
+    useScreenCaptureProtection(copyProtected);
     const { height: windowHeight } = useWindowDimensions();
     // Scroll ownership is a usage-context decision, never a consequence of an asynchronous
     // height report. Reviewer cards grow intrinsically inside the outer ScrollView; a bounded
@@ -242,6 +249,7 @@ export default function CardWebView({
             secondaryText: colors.textSecondary,
             mutedText: colors.textMuted,
         }) : ''}
+        ${copyProtected ? COPY_GUARD_CSS : ''}
     </style>`;
     // Without a viewport tag WKWebView assumes a 980 px desktop page and scales the result down,
     // which renders every card at roughly 40% of its intended size on an iPhone.
@@ -490,6 +498,8 @@ export default function CardWebView({
                         });
                         if (!frame.dispatchEvent(replay)) event.preventDefault();
                     };
+                    // Bound first, so ⌘C on a protected card is refused before it is replayed.
+                    if (copyProtected) attachWebCopyGuard(doc, () => { notifyCopyBlocked(); });
                     doc.addEventListener('keydown', forwardKey);
                     doc.addEventListener('keyup', forwardKey);
                     reportMediaPlayback(doc, (playing) => mediaPlayingRef.current?.(playing));
@@ -653,11 +663,18 @@ export default function CardWebView({
                 source={nativeSource}
                 dataDetectorTypes="none"
                 style={[styles.webView, { height: frameHeight }]}
-                injectedJavaScript={`${sizingScript}${anchorScript}${tapReporter}${typedAnswerBinder}${audioSpeedScript}${MEDIA_PLAYBACK_REPORTER}true;`}
+                injectedJavaScript={`${copyProtected ? nativeCopyGuardScript() : ''}${sizingScript}${anchorScript}${tapReporter}${typedAnswerBinder}${audioSpeedScript}${MEDIA_PLAYBACK_REPORTER}true;`}
+                // iOS 14.5+: no selection loupe, no callout and no edit menu on a protected card.
+                textInteractionEnabled={!copyProtected}
+                suppressMenuItems={copyProtected ? ['copy', 'cut', 'share', 'select', 'selectAll', 'lookup', 'translate'] : undefined}
                 // MathJax runs as the app's own script; the card's CSP still refuses the card's.
                 injectedJavaScriptBeforeContentLoaded={mathJax.script ?? undefined}
                 onMessage={(event) => {
                     const data = String(event.nativeEvent.data);
+                    if (data === COPY_BLOCKED_MESSAGE) {
+                        if (copyProtected) notifyCopyBlocked();
+                        return;
+                    }
                     if (data.startsWith('AUDIO:')) {
                         audioActiveRef.current?.(data.slice(6) === '1');
                         return;

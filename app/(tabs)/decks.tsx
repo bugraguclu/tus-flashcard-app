@@ -395,8 +395,9 @@ export default function DecksScreen() {
 
     // The context learns the install state one effect after this screen first renders, which would
     // flash the locked row at a learner who already owns the pack; the collection itself is the
-    // authority on the first frame.
-    const fullCatalogPresent = catalogTier === 'full';
+    // authority on the first frame. A Gold week installs the whole pack too
+    // (docs/DENEME_VE_DAVET.md), so it gets no promotion row either.
+    const fullCatalogPresent = catalogTier === 'full' || catalogTier === 'gold';
     // Until the learner has a card of their own, the Default deck says what it is for.
     const showDefaultDeckHint = ownCardCount === 0;
 

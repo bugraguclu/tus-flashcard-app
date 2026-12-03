@@ -28,6 +28,10 @@ export const ERROR_MESSAGES: Record<AccountErrorCode, string> = {
     device_unknown: 'Cihaz tanınmadı; yeniden kaydedilecek.',
     quota_exceeded: 'Hesabındaki eşitleme alanı doldu.',
     batch_expired: 'Gönderimin parçaları eksik; yeniden gönderilecek.',
+    invite_invalid: 'Bu davet kodu geçerli değil.',
+    invite_own_code: 'Kendi davet kodunu kullanamazsın.',
+    invite_already_used: 'Bu hesap daha önce bir davet kodu kullandı.',
+    invite_exhausted: 'Bu davet kodunun hakları dolmuş.',
 };
 
 export interface AccountErrorDetails {

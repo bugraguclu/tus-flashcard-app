@@ -57,6 +57,10 @@ yayın derlemesinde hesap özellikleri tamamen gizlenir ve uygulama bugünkü gi
 | GET | `/v1/sync/pull?since=&cursor=` | `usn > since` olan nesneler, 2.000'lik sayfalar |
 | GET | `/v1/sync/wait?since=` | Uzun yoklama: başka cihaz değiştirince hemen, yoksa 20 sn sonra döner |
 | GET / DELETE | `/v1/sync/devices` | Cihazlarım; bir cihazı unutma |
+| POST | `/v1/gold/status` | Gold haftaları ve davet bilgisi; ilk çağrı hoş geldin haftasını başlatır; `purchased: true` satın almayı kalıcı kaydeder (`docs/DENEME_VE_DAVET.md`) |
+| POST | `/v1/gold/start` | Davetle kazanılmış bir haftayı başlatır; Gold sürüyorsa hafta onun sonuna eklenir |
+| POST | `/v1/gold/cards` | Haftanın 6 saatlik kart penceresini açar; çevrimdışı açılış `openedAt` ile bildirilir |
+| POST | `/v1/invite/redeem` | Davet kodu kullanır; iki tarafa bekleyen hafta ekler (hesap başına saatte 5, IP başına 20) |
 
 Hata gövdesi her zaman `{ "error": { "code", "message", "fields?", "retryAfter?" } }` biçimindedir;
 uygulama metni koda göre kendi dilinde gösterir. Ortak kurallar ve tipler

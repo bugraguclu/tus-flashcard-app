@@ -38,6 +38,7 @@ import { DialogHost } from '../components/DialogHost';
 import { AppProvider, useAppSettings, useStartupStatus } from '../contexts/AppContext';
 import { AccountProvider, useAccount } from '../contexts/AccountContext';
 import { SyncProvider } from '../contexts/SyncContext';
+import { GoldTrialProvider } from '../contexts/GoldTrialContext';
 import AccountFirstRunGate from '../components/account/AccountFirstRunGate';
 import SignedOutNotice from '../components/account/SignedOutNotice';
 import WelcomeGate from '../components/welcome/WelcomeGate';
@@ -739,6 +740,16 @@ function AppStack() {
                     }}
                 />
                 <Stack.Screen
+                    name="invite"
+                    options={{
+                        presentation: 'card',
+                        gestureEnabled: true,
+                        gestureDirection: 'horizontal',
+                        headerShown: false,
+                    }}
+                />
+                <Stack.Screen name="davet/[code]" options={{ headerShown: false, animation: 'none' }} />
+                <Stack.Screen
                     name="note-types"
                     options={{
                         ...dismissibleSheetPresentation,
@@ -779,17 +790,19 @@ export default function RootLayout() {
                     <AppProvider>
                         <AccountProvider>
                             <SyncProvider>
-                                <PageTitleLocaleContext.Provider value={setTitleLocale}>
-                                    <ThemeGate>
-                                        <StartupGate>
-                                            <WelcomeGate>
-                                                <AccountFirstRunGate>
-                                                    <AppStack />
-                                                </AccountFirstRunGate>
-                                            </WelcomeGate>
-                                        </StartupGate>
-                                    </ThemeGate>
-                                </PageTitleLocaleContext.Provider>
+                                <GoldTrialProvider>
+                                    <PageTitleLocaleContext.Provider value={setTitleLocale}>
+                                        <ThemeGate>
+                                            <StartupGate>
+                                                <WelcomeGate>
+                                                    <AccountFirstRunGate>
+                                                        <AppStack />
+                                                    </AccountFirstRunGate>
+                                                </WelcomeGate>
+                                            </StartupGate>
+                                        </ThemeGate>
+                                    </PageTitleLocaleContext.Provider>
+                                </GoldTrialProvider>
                             </SyncProvider>
                         </AccountProvider>
                     </AppProvider>

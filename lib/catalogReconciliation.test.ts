@@ -9,6 +9,8 @@ import {
 const state = (overrides: Partial<CatalogAccessState>): CatalogAccessState => ({
     status: 'ready',
     hasAccess: false,
+    access: 'none',
+    gold: null,
     previewAccess: false,
     configured: true,
     price: '₺2.000',

@@ -14,6 +14,7 @@ import { useAppStartup, type StartupIssue } from '../hooks/useAppStartup';
 import { useStudyNotifications } from '../hooks/useStudyNotifications';
 import {
     INITIAL_CATALOG_ACCESS,
+    combineCatalogAccess,
     loadCatalogAccess,
     purchaseBkaCatalog,
     restoreBkaCatalogPurchase,
@@ -33,6 +34,16 @@ import { invalidateSubjectsCache } from '../lib/subjects';
 import { rememberCurrentDeck } from '../lib/currentDeck';
 import { catalogAccessAfterInstallFailure, reconcileCatalogAccessWithInstall } from '../lib/catalogReconciliation';
 import { changesStudyQueue, DeferredSchedulingInvalidation, type CollectionChange } from '../lib/deferredInvalidation';
+import {
+    advanceGoldClock,
+    clearGoldCache,
+    goldAccessFromCache,
+    nextGoldChangeAt,
+    readGoldCache,
+    writeGoldCache,
+    type GoldTrialCache,
+} from '../lib/goldTrial';
+import type { BkaCatalogTier } from '../lib/bkaCatalog';
 
 /** Course + topic of the card currently on screen; drives the live sidebar highlight. */
 export type StudyPosition = { subject: string; topic: string } | null;
@@ -79,7 +90,15 @@ type StartupContextValue = {
 };
 
 type CatalogContextValue = {
+    /**
+     * The one catalog access state: the store's answer with a running Gold week laid over it
+     * (`access`: none, gold or purchased; docs/DENEME_VE_DAVET.md).
+     */
     catalogAccess: CatalogAccessState;
+    /** The device's copy of the account's Gold weeks; null without an account or before one answers. */
+    goldCache: GoldTrialCache | null;
+    /** Stores a new Gold picture (from lib/trialApi.ts or an offline card opening); null clears it. */
+    setGoldCache: (cache: GoldTrialCache | null) => void;
     /** True while either the trial or purchased catalog is physically present. */
     catalogInstalled: boolean;
     /** True while cards are being written to or removed from the collection. */
@@ -131,6 +150,8 @@ const StartupContext = createContext<StartupContextValue>({
 
 const CatalogContext = createContext<CatalogContextValue>({
     catalogAccess: INITIAL_CATALOG_ACCESS,
+    goldCache: null,
+    setGoldCache: () => { },
     catalogInstalled: false,
     catalogInstalling: false,
     refreshCatalogAccess: async () => INITIAL_CATALOG_ACCESS,
@@ -157,7 +178,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const [collectionVersion, setCollectionVersion] = useState(0);
     const schedulingInvalidationRef = useRef(new DeferredSchedulingInvalidation());
     const studyQueueRevisionRef = useRef(0);
-    const [catalogAccess, setCatalogAccess] = useState<CatalogAccessState>(INITIAL_CATALOG_ACCESS);
+    // The store's answer; `catalogAccess` lays the Gold week over it.
+    const [storeAccess, setStoreAccess] = useState<CatalogAccessState>(INITIAL_CATALOG_ACCESS);
+    const [goldCache, setGoldCacheState] = useState<GoldTrialCache | null>(null);
+    const goldCacheRef = useRef<GoldTrialCache | null>(null);
+    // Re-evaluates time-limited access: at each boundary, and each minute for the countdown.
+    const [goldTick, setGoldTick] = useState(() => Date.now());
     const [catalogInstalled, setCatalogInstalled] = useState(false);
     const [catalogInstalling, setCatalogInstalling] = useState(false);
 
@@ -193,12 +219,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } = useAppStartup(refreshSettings, invalidateCollection);
     useStudyNotifications(settings, isLoading);
 
+    /** The tier a free Gold week asks for right now: its card hours open the full catalog. */
+    const goldTier = useCallback((): BkaCatalogTier | null => (
+        goldAccessFromCache(goldCacheRef.current, Date.now()).cardsOpen ? 'gold' : null
+    ), []);
+
     /** Match physical catalog rows to entitlement without exposing partial installation state. */
     const matchCatalogToAccess = useCallback(async (hasAccess: boolean) => {
         setCatalogInstalling(true);
         try {
-            const changed = hasAccess
-                ? (await ensureBkaCatalogTier('full')).installed
+            const target: BkaCatalogTier | null = hasAccess ? 'full' : goldTier();
+            const changed = target
+                ? (await ensureBkaCatalogTier(target)).installed
                 : uninstallBkaCatalog().removed;
             if (changed) {
                 // The pack brings the sample cards' courses under the same names: drop the samples
@@ -212,20 +244,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         } finally {
             setCatalogInstalling(false);
         }
-    }, [invalidateCollection]);
+    }, [goldTier, invalidateCollection]);
 
     const applyAccessState = useCallback(async (raw: CatalogAccessState) => {
         const next = reconcileCatalogAccessWithInstall(raw, getBkaCatalogTier() === 'full');
         try {
             await matchCatalogToAccess(next.hasAccess);
-            setCatalogAccess(next);
+            setStoreAccess(next);
             return next;
         } catch (error) {
             // A purchase the store granted stays granted when the cards fail to install; the
             // catalog screen says so and offers the installation again.
             const failed = catalogAccessAfterInstallFailure(next, error, getBkaCatalogTier() === 'full');
             setCatalogInstalled(isBkaCatalogInstalled());
-            setCatalogAccess(failed);
+            setStoreAccess(failed);
             return failed;
         }
     }, [matchCatalogToAccess]);
@@ -248,9 +280,52 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
     useEffect(() => {
         if (isLoading || startupError) return;
+        // The Gold picture is read before the first reconciliation, so open card hours are not
+        // uninstalled and installed again on every launch.
+        goldCacheRef.current = readGoldCache();
+        setGoldCacheState(goldCacheRef.current);
         setCatalogInstalled(isBkaCatalogInstalled());
         void refreshCatalogAccess();
     }, [isLoading, startupError, refreshCatalogAccess]);
+
+    const setGoldCache = useCallback((cache: GoldTrialCache | null) => {
+        goldCacheRef.current = cache;
+        if (cache) writeGoldCache(cache);
+        else clearGoldCache();
+        setGoldCacheState(cache);
+        setGoldTick(Date.now());
+    }, []);
+
+    const goldAccess = useMemo(() => goldAccessFromCache(goldCache, goldTick), [goldCache, goldTick]);
+    const catalogAccess = useMemo(() => combineCatalogAccess(storeAccess, goldAccess), [storeAccess, goldAccess]);
+
+    // A running week ticks each minute (the countdown) and wakes at its next boundary, when the
+    // card hours or the week end. The high-water mark moves with it, so a clock set back later
+    // is caught (lib/goldTrial.ts).
+    useEffect(() => {
+        if (!goldCache) return;
+        const now = Date.now();
+        const advanced = advanceGoldClock(goldCache, now);
+        if (advanced !== goldCache) {
+            goldCacheRef.current = advanced;
+            writeGoldCache(advanced);
+        }
+        const boundary = nextGoldChangeAt(goldCache, now);
+        if (boundary === null && !goldAccess.gold) return;
+        const wait = Math.max(1000, Math.min(60_000, boundary === null ? 60_000 : boundary - now + 250));
+        const timer = setTimeout(() => setGoldTick(Date.now()), wait);
+        return () => clearTimeout(timer);
+    }, [goldCache, goldTick, goldAccess.gold]);
+
+    // Gold opens and closes the cards by itself; a purchase is reconciled by applyAccessState.
+    const goldCardsOpen = goldAccess.cardsOpen;
+    useEffect(() => {
+        if (isLoading || startupError || storeAccess.status === 'loading' || storeAccess.hasAccess) return;
+        const installedTier = getBkaCatalogTier();
+        const wanted = goldCardsOpen ? 'gold' : null;
+        if (installedTier === wanted || installedTier === 'full') return;
+        void matchCatalogToAccess(false).catch((error) => console.warn('[gold] catalog could not follow the Gold week:', error));
+    }, [goldCardsOpen, isLoading, startupError, storeAccess.status, storeAccess.hasAccess, matchCatalogToAccess]);
 
     const settingsValue = useMemo<SettingsContextValue>(() => ({
         settings,
@@ -293,6 +368,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
     const catalogValue = useMemo<CatalogContextValue>(() => ({
         catalogAccess,
+        goldCache,
+        setGoldCache,
         catalogInstalled,
         catalogInstalling,
         refreshCatalogAccess,
@@ -300,6 +377,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         restoreCatalogPurchase,
     }), [
         catalogAccess,
+        goldCache,
+        setGoldCache,
         catalogInstalled,
         catalogInstalling,
         refreshCatalogAccess,

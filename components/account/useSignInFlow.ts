@@ -76,11 +76,17 @@ function registration(values: SignInValues) {
 export function useSignInFlow({
     initialMode,
     sendCodeOnOpen = false,
+    skipOptionalVerify = false,
     onFinished,
 }: {
     initialMode: SignInMode;
     /** Ask for a code as soon as the screen opens (verifying from the account page). */
     sendCodeOnOpen?: boolean;
+    /**
+     * Finish right after sign-up when verifying the address is optional (the free trial goes
+     * straight to the cards; the account page can verify later). A required code still asks.
+     */
+    skipOptionalVerify?: boolean;
     onFinished: () => void;
 }) {
     const account = useAccount();
@@ -207,7 +213,7 @@ export function useSignInFlow({
                     return;
                 case 'register': {
                     const outcome = await account.register(registration(current));
-                    if (outcome.verification === 'none') {
+                    if (outcome.verification === 'none' || (outcome.verification === 'sent' && skipOptionalVerify)) {
                         finish();
                         return;
                     }
@@ -246,7 +252,7 @@ export function useSignInFlow({
                     return;
             }
         });
-    }, [account, finish, focusFirst, l, mode, run, setNotice, startCooldown, update, validate, values]);
+    }, [account, finish, focusFirst, l, mode, run, setNotice, skipOptionalVerify, startCooldown, update, validate, values]);
 
     /** Google's own sheet, then the account server; closing the sheet changes nothing. */
     const continueWithGoogle = useCallback(() => {

@@ -26,6 +26,7 @@ vi.mock('./catalogPurchases', () => {
         loadCatalogAccess: async () => state,
         purchaseBkaCatalog: async () => ({ hasAccess: false, cancelled: false, state }),
         restoreBkaCatalogPurchase: async () => ({ hasAccess: false, cancelled: false, state }),
+        combineCatalogAccess: (store: object) => store,
     };
 });
 

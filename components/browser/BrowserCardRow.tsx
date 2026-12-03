@@ -25,6 +25,7 @@ import { ClockGlyph, PauseGlyph, PlayGlyph } from '../UiGlyphs';
 import { Button, IconButton } from '../ui/Button';
 import { focusFaceProps } from '../ui/focusFace';
 import { Checkbox } from '../ui/Choice';
+import { isCatalogCopyBlocked } from '../../lib/catalogProtection';
 
 interface BrowserCardRowProps {
     item: StudyCard;
@@ -141,6 +142,9 @@ export function BrowserCardRow({
         }
         : null;
     const Body = bodyIsControl ? Pressable : View;
+    // A free Gold-week catalog card's text cannot be selected for copying in a browser
+    // (docs/DENEME_VE_DAVET.md); on iPhone a row's text is never selectable.
+    const copyBlocked = Platform.OS === 'web' && isCatalogCopyBlocked(item.rawNote);
 
     return (
         <TouchableOpacity
@@ -151,6 +155,7 @@ export function BrowserCardRow({
                 // comes last: while picking cards, what is selected matters more than why a
                 // row is out of the queue.
                 isSelected && styles.cardItemSelected,
+                copyBlocked && webNoSelect,
             ]}
             onPress={toggleRow}
             onLongPress={startSelection}
@@ -369,3 +374,5 @@ const local = StyleSheet.create({
     scheduleRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 1 },
     scheduleText: { flex: 1, minWidth: 0, marginTop: 0 },
 });
+
+const webNoSelect = { userSelect: 'none', WebkitUserSelect: 'none' } as unknown as object;

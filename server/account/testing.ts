@@ -5,6 +5,7 @@ import { RateLimiter } from './rateLimit.ts';
 import { AccountService } from './service.ts';
 import type { AccountServiceDeps, RequestContext } from './service.ts';
 import { AccountStore } from './store.ts';
+import { TrialService } from './trial.ts';
 import type { CodePurpose } from './store.ts';
 
 /* Test doubles shared by the account server's tests. Not part of the server (Docker skips it). */
@@ -72,8 +73,9 @@ export function createHarness(config: Partial<HarnessConfig> = {}, extra: Pick<A
         hasher: new PasswordHasher(FAST_COST),
         ...extra,
     });
+    const trial = new TrialService({ store, limiter, secret: settings.secret, now: clock.now });
     const context: RequestContext = { ip: '203.0.113.7', client: 'TusAnkim test' };
-    return { clock, store, mailer, settings, limiter, service, context };
+    return { clock, store, mailer, settings, limiter, service, trial, context };
 }
 
 export function registration(overrides: Record<string, unknown> = {}): Record<string, unknown> {

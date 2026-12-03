@@ -135,6 +135,37 @@ const MIGRATIONS = [
         UNIQUE (user_id, dev)
     );
     `,
+    // 5: Free Gold weeks and invitations (server/account/trial.ts, docs/DENEME_VE_DAVET.md).
+    // The claim tables hold keyed hashes of addresses, not addresses, and outlive a deleted
+    // account so that deleting and re-registering does not hand out the same week again.
+    `
+    ALTER TABLE users ADD COLUMN invite_code TEXT;
+    ALTER TABLE users ADD COLUMN purchased_at INTEGER;
+    CREATE UNIQUE INDEX users_by_invite_code ON users(invite_code) WHERE invite_code IS NOT NULL;
+    CREATE TABLE gold_grants (
+        id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        source TEXT NOT NULL CHECK (source IN ('welcome', 'invited', 'inviter')),
+        created_at INTEGER NOT NULL,
+        started_at INTEGER,
+        ends_at INTEGER,
+        cards_started_at INTEGER
+    );
+    CREATE INDEX gold_grants_by_user ON gold_grants(user_id, created_at);
+    CREATE UNIQUE INDEX gold_grants_one_welcome ON gold_grants(user_id) WHERE source = 'welcome';
+    CREATE TABLE invites (
+        invitee_id TEXT PRIMARY KEY,
+        invitee_hash TEXT NOT NULL UNIQUE,
+        inviter_id TEXT NOT NULL,
+        code TEXT NOT NULL,
+        created_at INTEGER NOT NULL
+    );
+    CREATE INDEX invites_by_inviter ON invites(inviter_id);
+    CREATE TABLE welcome_claims (
+        email_hash TEXT PRIMARY KEY,
+        claimed_at INTEGER NOT NULL
+    );
+    `,
 ];
 
 const USER_COLUMNS = `id, email, name, password_hash AS passwordHash, email_verified_at AS emailVerifiedAt,
@@ -154,6 +185,21 @@ export interface SyncDeviceRow {
     createdAt: number;
     lastSeenAt: number;
 }
+
+export type GoldGrantSourceColumn = 'welcome' | 'invited' | 'inviter';
+
+export interface GoldGrantRow {
+    id: string;
+    userId: string;
+    source: GoldGrantSourceColumn;
+    createdAt: number;
+    startedAt: number | null;
+    endsAt: number | null;
+    cardsStartedAt: number | null;
+}
+
+const GRANT_COLUMNS = `id, user_id AS userId, source, created_at AS createdAt, started_at AS startedAt,
+    ends_at AS endsAt, cards_started_at AS cardsStartedAt`;
 
 export class AccountStore {
     readonly path: string;
@@ -436,6 +482,88 @@ export class AccountStore {
         return this.run(
             "UPDATE sync_devices SET device_id = 'removed:' || dev, name = '' WHERE user_id = ? AND dev = ? AND device_id NOT LIKE 'removed:%'",
             userId, dev,
+        );
+    }
+
+    // --- Gold weeks and invitations ------------------------------------------------------
+
+    inviteCode(userId: string): string | null {
+        return this.one<{ code: string | null }>('SELECT invite_code AS code FROM users WHERE id = ?', userId)?.code ?? null;
+    }
+
+    /** False when another account already holds `code` (the unique index refused it). */
+    trySetInviteCode(userId: string, code: string): boolean {
+        try {
+            return this.run('UPDATE users SET invite_code = ? WHERE id = ? AND invite_code IS NULL', code, userId) === 1;
+        } catch (error) {
+            if (error instanceof Error && /UNIQUE constraint failed: users\.invite_code/.test(error.message)) return false;
+            throw error;
+        }
+    }
+
+    findUserIdByInviteCode(code: string): string | undefined {
+        return this.one<{ id: string }>('SELECT id FROM users WHERE invite_code = ?', code)?.id;
+    }
+
+    purchasedAt(userId: string): number | null {
+        return this.one<{ at: number | null }>('SELECT purchased_at AS at FROM users WHERE id = ?', userId)?.at ?? null;
+    }
+
+    markPurchased(userId: string, now: number): void {
+        this.run('UPDATE users SET purchased_at = COALESCE(purchased_at, ?) WHERE id = ?', now, userId);
+    }
+
+    listGoldGrants(userId: string): GoldGrantRow[] {
+        return this.all<GoldGrantRow>(
+            `SELECT ${GRANT_COLUMNS} FROM gold_grants WHERE user_id = ? ORDER BY created_at, rowid`,
+            userId,
+        );
+    }
+
+    findGoldGrant(userId: string, id: string): GoldGrantRow | undefined {
+        return this.one<GoldGrantRow>(`SELECT ${GRANT_COLUMNS} FROM gold_grants WHERE user_id = ? AND id = ?`, userId, id);
+    }
+
+    insertGoldGrant(grant: GoldGrantRow): void {
+        this.run(
+            `INSERT INTO gold_grants (id, user_id, source, created_at, started_at, ends_at, cards_started_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?)`,
+            grant.id, grant.userId, grant.source, grant.createdAt, grant.startedAt, grant.endsAt, grant.cardsStartedAt,
+        );
+    }
+
+    startGoldGrant(id: string, startedAt: number, endsAt: number): void {
+        this.run('UPDATE gold_grants SET started_at = ?, ends_at = ? WHERE id = ? AND started_at IS NULL', startedAt, endsAt, id);
+    }
+
+    setGoldCardsStarted(id: string, at: number): void {
+        this.run('UPDATE gold_grants SET cards_started_at = ? WHERE id = ?', at, id);
+    }
+
+    hasWelcomeClaim(emailHash: string): boolean {
+        return Boolean(this.one('SELECT 1 AS x FROM welcome_claims WHERE email_hash = ?', emailHash));
+    }
+
+    insertWelcomeClaim(emailHash: string, now: number): void {
+        this.run('INSERT OR IGNORE INTO welcome_claims (email_hash, claimed_at) VALUES (?, ?)', emailHash, now);
+    }
+
+    /** The code this account (or an earlier account with the same address) redeemed. */
+    redeemedInvite(userId: string, inviteeHash: string): string | null {
+        return this.one<{ code: string }>(
+            'SELECT code FROM invites WHERE invitee_id = ? OR invitee_hash = ? LIMIT 1',
+            userId, inviteeHash,
+        )?.code ?? null;
+    }
+
+    countSuccessfulInvites(inviterId: string): number {
+        return Number(this.one<{ count: number }>('SELECT COUNT(*) AS count FROM invites WHERE inviter_id = ?', inviterId)?.count ?? 0);
+    }
+
+    insertInvite(invite: { inviteeId: string; inviteeHash: string; inviterId: string; code: string; createdAt: number }): void {
+        this.run(
+            'INSERT INTO invites (invitee_id, invitee_hash, inviter_id, code, created_at) VALUES (?, ?, ?, ?, ?)',
+            invite.inviteeId, invite.inviteeHash, invite.inviterId, invite.code, invite.createdAt,
         );
     }
 

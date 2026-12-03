@@ -70,7 +70,15 @@ export type AccountErrorCode =
     /** Sync: the account's synced collection is full. */
     | 'quota_exceeded'
     /** Sync: the parts of a large push did not all arrive; the device sends them again. */
-    | 'batch_expired';
+    | 'batch_expired'
+    /** Gold invitations (lib/trialContract.ts): no account holds this code. */
+    | 'invite_invalid'
+    /** An account cannot redeem its own code. */
+    | 'invite_own_code'
+    /** This account (or an earlier one with its address) already redeemed a code. */
+    | 'invite_already_used'
+    /** The code's owner has had all their invitations redeemed. */
+    | 'invite_exhausted';
 
 export interface AccountUser {
     id: string;

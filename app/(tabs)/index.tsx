@@ -76,6 +76,7 @@ import ReviewerStatusItems from '../../components/reviewer/ReviewerStatusItems';
 import AnswerFeedbackBadge from '../../components/reviewer/AnswerFeedbackBadge';
 import PressableScale from '../../components/PressableScale';
 import CardContextCrumb from '../../components/reviewer/CardContextCrumb';
+import GoldCardTimer from '../../components/gold/GoldCardTimer';
 import { Button, IconButton } from '../../components/ui/Button';
 import { BackIcon, ChevronDownIcon, ChevronRightIcon, CloseIcon, UndoIcon, MoreIcon } from '../../components/ui/icons';
 import { EmptyState } from '../../components/ui/Feedback';
@@ -2773,7 +2774,7 @@ export default function StudyScreen() {
     // A new learner's first deck is empty, and the free pack is the quickest way to cards: it
     // installs over this screen and opens on the pack (CatalogUnlockSheet's onUnlocked).
     // Two short centred lines: the whole sentence wrapped on a phone and left "ekle" alone.
-    const emptyDeckCatalogOffer = isCatalogPurchaseSimulationEnabled() && catalogTier !== 'full' ? (
+    const emptyDeckCatalogOffer = isCatalogPurchaseSimulationEnabled() && catalogTier !== 'full' && catalogTier !== 'gold' ? (
         <View style={styles.catalogOffer}>
             <Button
                 variant="secondary"
@@ -3223,6 +3224,7 @@ export default function StudyScreen() {
                                         <Text style={styles.previewLabel} numberOfLines={1}>{`· ${l('Önizleme', 'Preview')}`}</Text>
                                     ) : null}
                                 </View>
+                                <GoldCardTimer owner={renderPayload?.noteType} />
                                 {newStudyScreenEnabled && streak.current > 0 ? (
                                     <View
                                         style={styles.streakChip}

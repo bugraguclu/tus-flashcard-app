@@ -11,6 +11,7 @@ import { AccountService } from './service.ts';
 import { AccountStore } from './store.ts';
 import { SyncService } from './sync.ts';
 import { SyncCollections } from './syncStore.ts';
+import { TrialService } from './trial.ts';
 
 /*
  * Entry point: `node server/account/main.ts` (Node 24 runs the TypeScript directly).
@@ -64,7 +65,8 @@ function main(): void {
         onAccountDeleted: sync ? (userId) => sync.deleteUser(userId) : undefined,
     });
 
-    const server = createServer(createAccountHandler(service, config, log, sync));
+    const trial = new TrialService({ store, limiter, secret: config.secret });
+    const server = createServer(createAccountHandler(service, config, log, sync, trial));
     server.requestTimeout = 15_000;
     server.headersTimeout = 10_000;
     server.keepAliveTimeout = 5_000;

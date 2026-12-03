@@ -55,7 +55,9 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
   sync code: triggers capture every write. A build without `EXPO_PUBLIC_ACCOUNT_API_URL` hides
   accounts and sync entirely.
 - Catalog and purchases: `lib/bkaCatalog.ts`, `lib/catalog*.ts`, `lib/catalogProtection.ts`,
-  `lib/purchasesSdk.ts`. App-wide state: `contexts/AppContext.tsx`. Theme: `constants/theme.ts`.
+  `lib/purchasesSdk.ts`. The free Gold week and invites (`docs/DENEME_VE_DAVET.md`):
+  `lib/trialContract.ts` (import-free, shared with `server/account/trial.ts`), `lib/goldTrial.ts`,
+  `contexts/GoldTrialContext.tsx`, `components/gold/`, `lib/cardCopyGuard.ts`. App-wide state: `contexts/AppContext.tsx`. Theme: `constants/theme.ts`.
   Copy: `lib/i18n.ts` keys and inline `l('Türkçe', 'English')`. Web-only code is in `*.web.ts`.
 - Motion: the rules and numbers in `lib/motion.ts`, as easings and springs in
   `constants/motion.ts`; `hooks/useReduceMotion.ts`, `hooks/usePresence.ts` (keep a surface

@@ -80,6 +80,23 @@ Run only the row touched by the change, plus the release smoke below for a relea
 | Account sign-in | Build with `EXPO_PUBLIC_ACCOUNT_API_URL` pointing at a test account server. On a fresh install the welcome screen comes before the deck list; in airplane mode, Hesapsız devam et reaches the deck list and the screen never returns. Create an account: iOS offers a strong password, the keyboard's Next/Go chain works, and the 6-digit code from Mail fills the code boxes from the QuickType bar and verifies on its own. Settings shows the name and email at the top. Kill and relaunch: still signed in. Change the password, sign out, sign in with the new one; Şifremi unuttum › code › new password signs in. Delete the account with its password: Settings offers Giriş yap again and every deck and card is still there. Delete and reinstall the app while signed in: it starts signed out. With VoiceOver, reach the terms and privacy links through the consent checkbox's actions |
 | Native configuration | Install a release build rather than relying only on Expo Go |
 | Data protection | On a passcode-protected device, create/import data, lock the device, then unlock and relaunch; confirm the collection remains readable and the release entitlement is `NSFileProtectionComplete` |
+| Gold week and invites | In a build with `EXPO_PUBLIC_ACCOUNT_API_URL`, signed out, open TUS Kartları and tap 6 saat ücretsiz dene: the sign-up screen opens titled Ücretsiz dene; create an account: the cards open by themselves and the deck list shows the TUS decks. Then Settings shows Arkadaşlarını davet et with 3 davet hakkın kaldı, and TUS Kartları shows the running Gold week. Tap Kartları 6 saatliğine aç: the catalog installs and the study screen shows `Deneme · 5 sa 59 dk` beside the topic on catalog cards only. On a Gold catalog card, long-press and try to select text: no menu or selection, and the copyright notice appears once; take a screenshot: the notice appears and the screenshot is blank; start a screen recording: the card area records blank; open the app switcher: the snapshot is blurred. A learner's own card still selects, copies and screenshots as before. Share the invite link and open it on a second device or simulator signed in to another account: the invite screen opens with the code filled in, Kodu kullan adds a pending week on both accounts, and Kullan beside Deneme paketi kazandın adds 7 days to Gold and 6 hours to the running card timer; the used code then shows faded and cannot be edited or copied. Turn the device clock back an hour: the catalog closes until the app reaches the server. In airplane mode, open the cards: they open and the opening is reported after reconnecting. Buy (sandbox): the timer and every copy/screenshot block disappear. [Behaviour](DENEME_VE_DAVET.md) |
+
+## App Store: Gold week and invites
+
+- Gold is not an in-app purchase or a subscription. The server grants a time-limited week, and the
+  only purchase is the existing StoreKit/RevenueCat catalog product. Do not describe Gold as a
+  "subscription" in App Store metadata, screenshots or review notes.
+- Review risk to settle before submission: Guideline 3.1.1 says a non-subscription app's free
+  time-based trial should be a zero-price non-consumable IAP named like "7-day Trial", and that apps
+  may not use their own mechanisms (for example codes) to unlock content. Invite codes unlock paid
+  catalog time. Before submitting, either register a zero-price "7-day Trial" non-consumable and
+  route the welcome week through it, or explain the referral reward in the review notes and be
+  ready to turn invites off. Check this against the current guidelines; it is not settled.
+- Review notes: give App Review a test account whose Gold week has not started, and say that
+  screenshots of trial cards come out blank on purpose (`expo-screen-capture`).
+- The account server must be deployed with migration 5 before the build that shows Gold reaches
+  review; a build without `EXPO_PUBLIC_ACCOUNT_API_URL` hides Gold and invites completely.
 
 ## Release candidate smoke
 

@@ -8,8 +8,7 @@ import { getAllAnkiCards, getAllNotes, getAllNoteTypes } from './noteManager';
 import { BUILTIN_NOTE_TYPES, type AnkiCard, type Deck, type Note, type NoteType } from './models';
 import { getDB } from './db';
 import { getAllDecks } from './deckManager';
-import { isCatalogDeck, isCatalogNote, PaidCatalogProtectionError } from './catalogProtection';
-import { translateActive } from './i18n';
+import { isCatalogDeck, isCatalogNote, catalogExportBlockedError } from './catalogProtection';
 import { decodeEntitiesLikeAnki } from './noteChecksum';
 
 function escapeField(value: string): string {
@@ -114,10 +113,10 @@ export function buildExportTextFromData(
     const withNotetype = options.withNotetype !== false;
     const withGuid = options.withGuid !== false;
     if (deckName && data.decks.some((deck) => (deck.name === deckName || deck.name.startsWith(`${deckName}::`)) && isCatalogDeck(deck))) {
-        throw new PaidCatalogProtectionError(translateActive('catalog.exportBlocked'));
+        throw catalogExportBlockedError();
     }
     if (selectedNoteIds && data.notes.some((note) => selectedNoteIds.has(note.id) && isCatalogNote(note))) {
-        throw new PaidCatalogProtectionError(translateActive('catalog.exportBlocked'));
+        throw catalogExportBlockedError();
     }
     const decks = new Map(data.decks.map((deck) => [deck.id, deck.name]));
     const scope = selectedNoteIds ?? (deckName
@@ -128,7 +127,7 @@ export function buildExportTextFromData(
         : null);
     const notes = data.notes.filter((note) => !isCatalogNote(note) && (!scope || scope.has(note.id)));
     if (notes.some((note) => isCatalogNote(note))) {
-        throw new PaidCatalogProtectionError(translateActive('catalog.exportBlocked'));
+        throw catalogExportBlockedError();
     }
     const cards = data.cards;
     const noteTypes = new Map(data.noteTypes.map((noteType) => [noteType.id, noteType]));

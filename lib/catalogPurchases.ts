@@ -3,6 +3,7 @@ import type { CustomerInfo, PurchasesPackage } from 'react-native-purchases';
 import Purchases, { LOG_LEVEL } from './purchasesSdk';
 import { getDB } from './db';
 import { CATALOG_INSTALL_KEY } from './catalogRows';
+import type { GoldAccess } from './trialContract';
 
 /** RevenueCat/App Store/Play Console identifiers that must match the store setup. */
 export const BKA_PRODUCT = {
@@ -19,9 +20,39 @@ const CATALOG_PAYMENT_REQUIRED = process.env.EXPO_PUBLIC_BKA_CATALOG_PAYMENT_REQ
 
 export type CatalogAccessStatus = 'loading' | 'ready' | 'unconfigured' | 'error';
 
+/**
+ * How the learner reaches the paid cards: not at all, through a free Gold week (time-limited,
+ * copy-protected; docs/DENEME_VE_DAVET.md) or through a purchase. `hasAccess` stays the
+ * purchase alone, so everything that unlocks editing or exporting keeps meaning "bought".
+ */
+export type CatalogAccessKind = 'none' | 'gold' | 'purchased';
+
+/** The running Gold week as the catalog sees it; times are on the server's clock (ms). */
+export interface GoldCatalogAccess {
+    grantId: string | null;
+    /** When the week ends. */
+    goldEndsAt: number | null;
+    /** The six card hours are running. */
+    cardsOpen: boolean;
+    /** When they end, once opened. */
+    cardsEndsAt: number | null;
+    /** Whole minutes of card time left; 0 when closed. */
+    cardMinutesLeft: number;
+    /** Some running or stacked week has card hours that have not been opened yet. */
+    canOpenCards: boolean;
+    /** Card hours opening the cards now would add (six per such week). */
+    cardHoursToOpen: number;
+    /** Gold runs and no card hours are left. */
+    cardsUsedUp: boolean;
+}
+
 export interface CatalogAccessState {
     status: CatalogAccessStatus;
+    /** Bought from the store (or granted by the local preview while payment is disabled). */
     hasAccess: boolean;
+    access: CatalogAccessKind;
+    /** Set while a Gold week runs and nothing was bought; null otherwise. */
+    gold: GoldCatalogAccess | null;
     /** Local access granted without contacting the store while payment is disabled. */
     previewAccess: boolean;
     configured: boolean;
@@ -47,6 +78,8 @@ export interface CatalogPurchaseResult {
 export const INITIAL_CATALOG_ACCESS: CatalogAccessState = {
     status: 'loading',
     hasAccess: false,
+    access: 'none',
+    gold: null,
     previewAccess: false,
     configured: false,
     price: BKA_PRODUCT.fallbackPrice,
@@ -68,6 +101,8 @@ function localAccessState(hasAccess: boolean): CatalogAccessState {
     return {
         status: 'ready',
         hasAccess,
+        access: hasAccess ? 'purchased' : 'none',
+        gold: null,
         previewAccess: hasAccess,
         configured: false,
         price: BKA_PRODUCT.fallbackPrice,
@@ -152,6 +187,8 @@ function unconfiguredState(): CatalogAccessState {
     return {
         status: 'unconfigured',
         hasAccess: false,
+        access: 'none',
+        gold: null,
         previewAccess: false,
         configured: false,
         price: BKA_PRODUCT.fallbackPrice,
@@ -203,6 +240,8 @@ export async function loadCatalogAccess(): Promise<CatalogAccessState> {
         return {
             status: 'ready',
             hasAccess: hasEntitlement(customerInfo),
+            access: hasEntitlement(customerInfo) ? 'purchased' : 'none',
+            gold: null,
             previewAccess: false,
             configured: true,
             price: catalogPackage?.product.priceString ?? BKA_PRODUCT.fallbackPrice,
@@ -213,6 +252,8 @@ export async function loadCatalogAccess(): Promise<CatalogAccessState> {
         return {
             status: 'error',
             hasAccess: false,
+            access: 'none',
+            gold: null,
             previewAccess: false,
             configured: true,
             price: BKA_PRODUCT.fallbackPrice,
@@ -243,7 +284,7 @@ export async function purchaseBkaCatalog(): Promise<CatalogPurchaseResult> {
         const { customerInfo } = await Purchases.purchasePackage(catalogPackage);
         const hasAccess = hasEntitlement(customerInfo);
         const state = await loadCatalogAccess();
-        return { hasAccess, cancelled: false, state: { ...state, hasAccess } };
+        return { hasAccess, cancelled: false, state: { ...state, hasAccess, access: hasAccess ? 'purchased' : 'none' } };
     } catch (error) {
         if (isCancelled(error)) {
             const state = await loadCatalogAccess();
@@ -256,6 +297,8 @@ export async function purchaseBkaCatalog(): Promise<CatalogPurchaseResult> {
         const state: CatalogAccessState = {
             status: 'error',
             hasAccess: false,
+            access: 'none',
+            gold: null,
             previewAccess: false,
             configured: true,
             price: catalogPackage?.product.priceString ?? BKA_PRODUCT.fallbackPrice,
@@ -280,11 +323,13 @@ export async function restoreBkaCatalogPurchase(): Promise<CatalogPurchaseResult
         const customerInfo = await Purchases.restorePurchases();
         const hasAccess = hasEntitlement(customerInfo);
         const state = await loadCatalogAccess();
-        return { hasAccess, cancelled: false, state: { ...state, hasAccess } };
+        return { hasAccess, cancelled: false, state: { ...state, hasAccess, access: hasAccess ? 'purchased' : 'none' } };
     } catch (error) {
         const state: CatalogAccessState = {
             status: 'error',
             hasAccess: false,
+            access: 'none',
+            gold: null,
             previewAccess: false,
             configured: true,
             price: catalogPackage?.product.priceString ?? BKA_PRODUCT.fallbackPrice,
@@ -293,4 +338,27 @@ export async function restoreBkaCatalogPurchase(): Promise<CatalogPurchaseResult
         };
         return { hasAccess: false, cancelled: false, state };
     }
+}
+
+/**
+ * The one access state the app acts on: the store's answer with the running Gold week laid over
+ * it. A purchase wins over Gold; Gold counts only while its week runs on the server's clock.
+ */
+export function combineCatalogAccess(store: CatalogAccessState, gold: GoldAccess | null): CatalogAccessState {
+    if (store.hasAccess) return { ...store, access: 'purchased', gold: null };
+    if (!gold?.gold) return { ...store, access: 'none', gold: null };
+    return {
+        ...store,
+        access: 'gold',
+        gold: {
+            grantId: gold.grantId,
+            goldEndsAt: gold.goldEndsAt,
+            cardsOpen: gold.cardsOpen,
+            cardsEndsAt: gold.cardsEndsAt,
+            cardMinutesLeft: gold.cardMinutesLeft,
+            canOpenCards: gold.canOpenCards,
+            cardHoursToOpen: gold.cardHoursToOpen,
+            cardsUsedUp: gold.cardsUsedUp,
+        },
+    };
 }
