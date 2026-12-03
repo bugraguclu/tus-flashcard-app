@@ -14,6 +14,12 @@ Kronometre/veri şeması/bildirim değişiklikleri ile ÖSYM takvim izleyicisi b
 `canliya-alinacaklar` dalında kalır. Uygulamanın ürün kodu, yerel yapılandırması ve koleksiyon
 şeması bu yayında değişmez.
 
+**Düzeltme (3 Aralık 2026):** Bu paket `0c4a04ba` ile, Kronometre ve izleyici işini taşıyan yerel
+`master`'a (`6e9b75ee`) birleştirildi; aynı gün 18:53'te `a665e4d5` push edilince Kronometre
+değişiklikleri (`6e9b75ee`, `study_sessions.breakSpans` sütunu dahil) ve ÖSYM takvim izleyicisi
+(`36a24a62`) de canlıya çıktı. Sütun eklemelidir ve varsayılanı boştur; eski satırlar ve eski
+sürümler etkilenmez. İnceleme ve düzeltmeler 3 Aralık yayınındadır.
+
 ## Doğrulama
 
 Yayın çalışma alanında Node `24.16.0` ile:

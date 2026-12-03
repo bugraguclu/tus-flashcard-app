@@ -19,6 +19,7 @@
 - Mobil açılış, tablet demosu, kayan geri sayım ve puan sayfasının dinamik takvim başlığı
   birlikte doğrulandı. Kapsam ve kontroller: `docs/RELEASE_2026-12-02_WEB.md`.
 - Kronometre değişiklikleri ve bildirim bağlantısı eksik ÖSYM izleyicisi bu pakete alınmadı.
+  Düzeltme: ikisi de `a665e4d5` push'u ile canlıya çıktı (ayrıntı yayın belgesinde).
 
 ## 2 Aralık 2026 — Kayan iki kartlı geri sayım ve ÖSYM takvim izleyicisi
 
