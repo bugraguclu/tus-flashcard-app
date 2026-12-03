@@ -1610,6 +1610,15 @@
       "useFor": ["empty-front and missing-cloze notice on both sides"]
     },
     {
+      "id": "anki-manual-template-fields",
+      "priority": 1,
+      "platform": "cross-platform note/card semantics",
+      "url": "https://docs.ankiweb.net/manual/templates/fields",
+      "useFor": [
+        "conditional sections and the text: filter used by the product-specific multiple-choice note type (lib/multipleChoiceNoteType.ts); lib/multipleChoiceNoteType.test.ts"
+      ]
+    },
+    {
       "id": "anki-manual-image-occlusion",
       "priority": 1,
       "platform": "cross-platform note/card semantics",

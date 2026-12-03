@@ -6,6 +6,7 @@ import type { ColorScheme } from '../constants/theme';
 import { getAllNoteTypes, getNoteType } from '../lib/noteManager';
 import { BUILTIN_NOTE_TYPES, isLegacyTusNoteType, type NoteType } from '../lib/models';
 import { localizeNoteTypeName } from '../lib/i18n';
+import { isMultipleChoiceNoteType } from '../lib/multipleChoiceNoteType';
 import { useI18n } from '../hooks/useI18n';
 import { Button } from './ui/Button';
 import { Divider } from './ui/Card';
@@ -33,7 +34,7 @@ type Props = {
 };
 
 /** A card split into front and back — the shape of a standard note type. */
-function StandardTypeIcon({ color, size = 22 }: { color: string; size?: number }) {
+export function StandardTypeIcon({ color, size = 22 }: { color: string; size?: number }) {
     const line = outline(color, iconStroke(size));
     return (
         <IconFrame size={size}>
@@ -44,7 +45,7 @@ function StandardTypeIcon({ color, size = 22 }: { color: string; size?: number }
 }
 
 /** Brackets around a hidden run of text — the shape of a cloze deletion. */
-function ClozeTypeIcon({ color, size = 22 }: { color: string; size?: number }) {
+export function ClozeTypeIcon({ color, size = 22 }: { color: string; size?: number }) {
     const width = iconStroke(size);
     return (
         <IconFrame size={size}>
@@ -52,6 +53,26 @@ function ClozeTypeIcon({ color, size = 22 }: { color: string; size?: number }) {
             {[9.25, 12, 14.75].map((cx) => <Circle key={cx} cx={cx} cy={12} r={width * 0.62} fill={color} />)}
         </IconFrame>
     );
+}
+
+/** Three option rows with the middle one ticked — the shape of a multiple-choice question. */
+export function MultipleChoiceTypeIcon({ color, size = 22 }: { color: string; size?: number }) {
+    const width = iconStroke(size);
+    const line = outline(color, width);
+    return (
+        <IconFrame size={size}>
+            {[6, 12, 18].map((cy) => <Circle key={cy} cx={6} cy={cy} r={2.25} {...line} />)}
+            <Circle cx={6} cy={12} r={width * 0.7} fill={color} />
+            {[6, 12, 18].map((y) => <Path key={y} d={`M11 ${y}h9`} {...line} />)}
+        </IconFrame>
+    );
+}
+
+/** The icon for a note type's shape. */
+export function NoteTypeIcon({ noteType, color }: { noteType: NoteType; color: string }) {
+    if (noteType.kind === 'cloze') return <ClozeTypeIcon color={color} />;
+    if (isMultipleChoiceNoteType(noteType)) return <MultipleChoiceTypeIcon color={color} />;
+    return <StandardTypeIcon color={color} />;
 }
 
 export default function NoteTypePickerModal({
@@ -121,7 +142,7 @@ export default function NoteTypePickerModal({
                             <ListRow
                                 title={label}
                                 summary={subtitle}
-                                icon={isCloze ? <ClozeTypeIcon color={glyphColor} /> : <StandardTypeIcon color={glyphColor} />}
+                                icon={<NoteTypeIcon noteType={noteType} color={glyphColor} />}
                                 accessory={isCloze ? <Badge label={l('Boşluk doldurma', 'Cloze')} tone="warning" /> : undefined}
                                 selected={selected}
                                 onPress={() => {

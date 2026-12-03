@@ -299,6 +299,7 @@ export function localizeNoteTypeName(locale: SupportedLocale, name: string): str
     if (name === 'Basic (type in the answer)') return 'Temel (yanıtı yazarak)';
     if (name === 'Cloze') return 'Boşluklu';
     if (name === 'Image Occlusion') return 'Görüntü Örtme';
+    if (name === 'Multiple Choice') return 'Çoktan Seçmeli';
     return name;
 }
 
@@ -314,6 +315,9 @@ export function localizeFieldName(locale: SupportedLocale, name: string): string
     if (name === 'Image') return 'Görsel';
     if (name === 'Header') return 'Başlık';
     if (name === 'Comments') return 'Yorumlar';
+    if (name === 'Question') return 'Soru';
+    if (name === 'Answer') return 'Cevap';
+    if (name === 'Explanation') return 'Açıklama';
     return name;
 }
 

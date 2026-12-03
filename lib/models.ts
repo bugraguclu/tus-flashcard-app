@@ -6,6 +6,7 @@ import {
     FSRS_DEFAULT_HISTORICAL_RETENTION,
 } from './fsrs';
 import { IMAGE_OCCLUSION_NOTE_TYPE } from './imageOcclusionNoteType';
+import { MULTIPLE_CHOICE_NOTE_TYPE } from './multipleChoiceNoteType';
 import type { AutoAdvanceAnswerAction, AutoAdvanceQuestionAction, NewCardGatherOrder, NewCardSortOrder, ReviewSortOrder } from './types';
 
 export type NoteTypeKind = 'standard' | 'cloze';
@@ -173,6 +174,7 @@ export const BUILTIN_NOTE_TYPES: NoteType[] = [
         mod: 0,
     },
     IMAGE_OCCLUSION_NOTE_TYPE,
+    MULTIPLE_CHOICE_NOTE_TYPE,
 ];
 
 // Mirrors Anki's notes table. One note generates one or more cards.

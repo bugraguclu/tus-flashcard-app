@@ -857,6 +857,21 @@ unchanged. Export the deck and import it into Anki: the masks match.
 **Next compatibility gate:** Run the Image Occlusion iPhone smoke on a device
 
 
+## Multiple-choice note type (product-specific)
+
+Anki has no stock multiple-choice note type; this one is the app's own (id 10, "Multiple
+Choice", shown as "Çoktan Seçmeli"). Its fields are Question, A–E, Answer (the correct letter)
+and Explanation, and it makes one card per note. It uses only Anki's template syntax
+(`{{#A}}…{{/A}}` leaves an empty option out, `{{text:Answer}}` puts the bare letter in a
+`data-answer` attribute; registry `anki-manual-template-fields`), HTML and CSS, so an exported
+deck keeps the same card in Anki. Card templates run no script here, so choosing an option on the
+question side is a hidden radio input and its label, and the green/red marking comes from CSS
+attribute selectors and `:has()`.
+
+The Add screen offers it as the first segment of a two-part switch; the second segment names the
+other note type in use (Basic by default) and opens every other note type in place under the
+switch. The editor shows the Answer field as an A–E segmented control and stores the bare letter.
+
 ## Study stopwatch (product-specific)
 
 This is an independent study tool, not an Anki capability or part of an `.apkg`. Public UI

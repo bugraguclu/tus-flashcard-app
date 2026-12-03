@@ -59,6 +59,8 @@ import { BUILTIN_NOTE_TYPES, isLegacyTusNoteType, type AnkiCard, type Note, type
 import MediaAttachButton from '../components/MediaAttachButton';
 import ImageOcclusionFieldPanel from '../components/image-occlusion/ImageOcclusionFieldPanel';
 import { imageOcclusionFields } from '../lib/imageOcclusionNoteType';
+import { isMultipleChoiceNoteType, MULTIPLE_CHOICE_ANSWER_FIELD, MULTIPLE_CHOICE_LETTERS, multipleChoiceProblem } from '../lib/multipleChoiceNoteType';
+import { MultipleChoiceAnswerField } from '../components/editor/MultipleChoiceAnswerField';
 import { parseOcclusionField } from '../lib/imageOcclusion';
 import RichTextEditor, {
     type RichTextEditorHandle,
@@ -304,6 +306,14 @@ function EditorScreen() {
         }
         return list;
     }, [dataVersion, selectedNoteType]);
+
+    // The Add screen offers a multiple-choice card first and every other note type behind the
+    // second segment, which names the last of them used (Basic until another is chosen).
+    const isMultipleChoice = isMultipleChoiceNoteType(selectedNoteType);
+    const [otherTypeId, setOtherTypeId] = useState(() => (isMultipleChoice ? 1 : cardTypeId));
+    useEffect(() => {
+        if (selectedNoteType && !isMultipleChoice) setOtherTypeId(selectedNoteType.id);
+    }, [selectedNoteType, isMultipleChoice]);
 
     // The stand-in pair only appears when the chosen note type has gone missing; it carries no
     // font or size of its own so those fall back to the editor's own preference rather than to a
@@ -638,6 +648,7 @@ function EditorScreen() {
         ? duplicateNote.deckName.replaceAll('::', ' › ')
         : null;
 
+    const leftTypeFieldsRef = useRef(new Map<number, string[]>());
     const handleSelectNoteType = (newId: number) => {
         if (newId === cardTypeId) {
             setShowCardTypePicker(false);
@@ -646,8 +657,12 @@ function EditorScreen() {
         const newType = getNoteType(newId) ?? BUILTIN_NOTE_TYPES.find((entry) => entry.id === newId);
         if (!newType) return;
 
+        // What was written under the type being left comes back if the learner returns to it, so
+        // a look at the other types does not cost the options of a multiple-choice question.
+        leftTypeFieldsRef.current.set(cardTypeId, [...fieldValuesRef.current]);
+        const stashed = leftTypeFieldsRef.current.get(newId) ?? [];
         const count = newType.fields.length;
-        const nextFields = new Array(count).fill('').map((_, i) => fieldValuesRef.current[i] || '');
+        const nextFields = new Array(count).fill('').map((_, i) => fieldValuesRef.current[i] || stashed[i] || '');
 
         const stickyDefaults = routeCardId ? {} : loadNoteTypeStickyFields(newId, newType);
         for (let i = 0; i < count; i++) {
@@ -913,6 +928,7 @@ function EditorScreen() {
             l('Sabitlenenler dahil bütün alanlar temizlensin mi? Bu işlem geri alınamaz.', 'Clear every field, pinned ones included? This cannot be undone.'),
             () => {
                 setFieldValues(fieldsToRender.map(() => ''));
+                leftTypeFieldsRef.current.clear();
                 fieldEditorRefs.current[0]?.focus();
             },
             { destructive: true },
@@ -986,6 +1002,7 @@ function EditorScreen() {
             pinnedFields.has(field.ord) ? (fieldValuesRef.current[index] || '') : ''
         ));
         setFieldValues(nextFields);
+        leftTypeFieldsRef.current.clear();
         setSavedNoteId(null);
         setActiveFieldIndex(0);
         resetDraftBaseline(draftFromFields(nextFields));
@@ -1060,6 +1077,18 @@ function EditorScreen() {
                 t('common.error'),
                 l(`“${firstFieldName}” alanı boş. Not eklemek için bu alanı doldur.`,
                     `The “${firstFieldName}” field is empty. Fill it in to add the note.`),
+            );
+            return;
+        }
+        const choiceProblem = isMultipleChoice ? multipleChoiceProblem(currentFields) : null;
+        if (choiceProblem) {
+            alert(
+                t('common.error'),
+                choiceProblem === 'options'
+                    ? l('En az iki şık yazın.', 'Write at least two options.')
+                    : choiceProblem === 'answer'
+                    ? l('Doğru şıkkı A–E arasından seçin.', 'Choose the correct option from A–E.')
+                    : l('Doğru olarak seçtiğiniz şık boş. Şıkkı yazın ya da başka bir harf seçin.', 'The option you marked as correct is empty. Write it or choose another letter.'),
             );
             return;
         }
@@ -1308,6 +1337,22 @@ function EditorScreen() {
                   */}
                 <EditorTargetRows
                     typeLabel={cardTypeLabel}
+                    typeChoice={{
+                        multipleChoice: availableNoteTypes.find((noteType) => isMultipleChoiceNoteType(noteType)) ?? null,
+                        others: availableNoteTypes.filter((noteType) => !isMultipleChoiceNoteType(noteType)),
+                        selectedId: cardTypeId,
+                        otherId: otherTypeId,
+                        nameOf: (noteType) => localizeNoteTypeName(locale, noteType.name),
+                        summaryOf: (noteType) => {
+                            const fieldCount = noteType.fields.length;
+                            const cardCount = noteType.templates.length;
+                            return noteType.kind === 'cloze'
+                                ? l(`${fieldCount} alan · boşluk başına 1 kart`, `${fieldCount} fields · 1 card per cloze`)
+                                : l(`${fieldCount} alan · ${cardCount} kart`, `${fieldCount} fields · ${cardCount} ${cardCount === 1 ? 'card' : 'cards'}`);
+                        },
+                        onSelect: handleSelectNoteType,
+                        onManage: () => router.push('/note-types'),
+                    }}
                     typeLocked={isEditing || isCatalog}
                     onPressType={() => {
                         if (isCatalog) {
@@ -1356,6 +1401,17 @@ function EditorScreen() {
                             />
                         );
                     }
+                    if (isMultipleChoice && field.name === MULTIPLE_CHOICE_ANSWER_FIELD) {
+                        return (
+                            <MultipleChoiceAnswerField
+                                key={`${selectedNoteType?.id ?? cardTypeId}-answer`}
+                                value={fieldValues[index] || ''}
+                                editable={!isContentReadOnly}
+                                onChange={(letter) => handleFieldChange(index, letter)}
+                                l={l}
+                            />
+                        );
+                    }
                     const localizedName = localizeFieldName(locale, field.name);
                     const isPinned = pinnedFields.has(field.ord);
                     // Anki stores a font, a size and a right-to-left flag on every field; the
@@ -1369,6 +1425,10 @@ function EditorScreen() {
                         ? l('Ters kart da istiyorsan herhangi bir şey yaz…', 'Type anything to also make the reverse card…')
                         : editorFieldRole(selectedNoteType, field.name) === 'typedAnswer'
                         ? l('Çalışırken yazacağın cevap…', 'The answer you will type when studying…')
+                        : isMultipleChoice && index === 0
+                        ? l('Soru kökünü yaz…', 'Enter the question…')
+                        : isMultipleChoice && (MULTIPLE_CHOICE_LETTERS as readonly string[]).includes(field.name)
+                        ? l(`${field.name} şıkkı…`, `Option ${field.name}…`)
                         : l(`${localizedName} yaz…`, `Enter ${localizedName}…`);
 
                     return (

@@ -124,6 +124,10 @@ export interface SegmentOption<T extends string> {
     label: string;
     /** Spoken instead of `label` when the visible text is an abbreviation such as "%95". */
     accessibilityLabel?: string;
+    /** Drawn after the label, e.g. a chevron on a segment that also opens a list of its own. */
+    trailing?: React.ReactNode;
+    /** For a segment that opens a list in place under the control: whether it is showing. */
+    expanded?: boolean;
 }
 
 interface SegmentedControlProps<T extends string> {
@@ -134,11 +138,13 @@ interface SegmentedControlProps<T extends string> {
     accessibilityLabel: string;
     /** Stretch across the row instead of hugging the labels. */
     fill?: boolean;
+    /** A press on the segment that is already chosen, e.g. to open the list behind its chevron. */
+    onPressSelected?: (value: T) => void;
     style?: StyleProp<ViewStyle>;
 }
 
 /** The iOS segmented control: a grey track with the chosen segment raised in white. */
-export function SegmentedControl<T extends string>({ options, value, onChange, accessibilityLabel, fill = false, style }: SegmentedControlProps<T>) {
+export function SegmentedControl<T extends string>({ options, value, onChange, accessibilityLabel, fill = false, onPressSelected, style }: SegmentedControlProps<T>) {
     const colors = useThemeColors();
     // The chosen segment's pill slides to a new choice, easing in and out, instead of jumping
     // there; Reduce Motion, the first placement and a layout change move it at once.
@@ -209,12 +215,14 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
                         ]}
                         onPress={() => {
                             if (!selected) onChange(option.value);
+                            else onPressSelected?.(option.value);
                         }}
                         hitSlop={{ top: 6, bottom: 6 }}
                         accessibilityRole="tab"
                         accessibilityLabel={option.accessibilityLabel ?? option.label}
-                        accessibilityState={{ selected }}
+                        accessibilityState={option.expanded === undefined ? { selected } : { selected, expanded: option.expanded }}
                         aria-selected={selected}
+                        aria-expanded={option.expanded}
                     >
                         <Text
                             style={[styles.segmentText, { color: selected ? colors.textPrimary : colors.textSecondary }, selected && styles.segmentTextSelected]}
@@ -223,6 +231,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
                         >
                             {option.label}
                         </Text>
+                        {option.trailing}
                     </Pressable>
                 );
             })}
@@ -348,7 +357,7 @@ const styles = StyleSheet.create({
     badgeText: Type.micro,
     track: { flexDirection: 'row', alignSelf: 'flex-start', padding: Spacing.xxs, borderRadius: Radius.inset },
     trackFill: { alignSelf: 'stretch' },
-    segment: { minHeight: 30, paddingHorizontal: 10, alignItems: 'center', justifyContent: 'center', borderRadius: Radius.inset - 2 },
+    segment: { minHeight: 30, paddingHorizontal: 10, flexDirection: 'row', gap: 4, alignItems: 'center', justifyContent: 'center', borderRadius: Radius.inset - 2 },
     segmentFill: { flex: 1, paddingHorizontal: 4 },
     segmentSelected: Shadow.card,
     // Drawn under the labels once the segments are measured.
