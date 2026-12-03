@@ -138,7 +138,7 @@ dosyaları eşitlenmemektedir. Eşitleme kullanılmıyorsa şu adımlar izlenir:
 
 Koleksiyon paketi yeni telefondaki mevcut kartların yerine geçmektedir; yeni bir kurulumda bu
 durum sorun oluşturmamaktadır. **TUS Kartları** paketi bu dosyaya girmemektedir; paket yeni telefonda
-**Kartları ücretsiz aç** ile yeniden kurulmakta ve paket kartları yeni kart olarak başlamaktadır. Bkz.
+**Desteler › TUS Kartları** ekranındaki ana düğmeyle yeniden kurulmakta ve paket kartları yeni kart olarak başlamaktadır. Bkz.
 [İçe ve dışa aktarma](14-import-export.md#move-to-new-device) ve
 [TUS Kartları paketi](17-tus-card-pack.md#new-device).
 
@@ -188,8 +188,8 @@ Dosya UTF-8 dışında bir kodlamayla kaydedilmiştir. Dosya Excel'de veya bir m
 <a id="is-it-free"></a>
 ### TUS Kartları paketi ücretli mi?
 
-Hayır. Paket bu sürümde ücretsizdir ve hesap veya ödeme gerektirmemektedir. Paket, deste listesindeki
-**TUS Kartları** satırına dokunulup **Kartları ücretsiz aç** seçilerek kurulur. Bkz.
+Evet. Paket, Çalışma Kartları planına (tek seferlik 2.000 TL) dahildir. Paket, deste listesindeki
+**TUS Kartları** satırına dokunulup ana düğme seçilerek kurulur. Planlar web sitesindeki Fiyatlar sayfasında yer almaktadır. Bkz.
 [TUS Kartları paketi](17-tus-card-pack.md).
 
 <a id="pack-content"></a>

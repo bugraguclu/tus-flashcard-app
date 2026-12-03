@@ -38,12 +38,12 @@
     {
       "cat": "genel",
       "q": "Kartların kalitesi satın almadan nasıl görülebilir?",
-      "a": "[Ana sayfadaki demoda](/#demo-heading) gerçek kartlar açılıp cevapları incelenebilmektedir. Demodaki 11 kart, 2026/2 TUS’tan önceki sürümden alınmıştır. Kartların hangi branşta kaç soruya karşılık geldiği, kartın altındaki bağlantıdan açılan [Çıkmış soru analizinde](/tus-cikmis-sorular-ve-analiz/) gösterilmektedir. Bu kayıtlar yapay zekâ destekli bir ön değerlendirmedir ve bağımsız hekim editör onayı henüz tamamlanmamıştır."
+      "a": "[Ana sayfadaki demoda](/#demo-bolumu) gerçek kartlar açılıp cevapları incelenebilmektedir. Demodaki 11 kart, 2026/2 TUS’tan önceki sürümden alınmıştır. Kartların hangi branşta kaç soruya karşılık geldiği, kartın altındaki bağlantıdan açılan [Çıkmış soru analizinde](/tus-cikmis-sorular-ve-analiz/) gösterilmektedir."
     },
     {
       "cat": "genel",
       "q": "İnternet olmadan çalışılabilir mi, veriler nerede saklanır?",
-      "a": "Evet, iPhone uygulamasında kart çalışması ve hazır TUS paketinin açılması internet bağlantısı olmadan yapılabilmektedir; tarayıcı sürümünün ilk açılışında ise bağlantı gerekmektedir. Kartlar, tekrar geçmişi ve Kronometre kayıtları kullanıcının kendi cihazında saklanmaktadır. Veri kaybına karşı [yedekleme rehberindeki](/yardim/yedekler/) adımların izlenmesi gerekmektedir."
+      "a": "İnternetsiz çalışma Gold planında yer alır; Gold’da kart çalışması internet bağlantısı olmadan sürer. Hesap açıldığında kartlar, tekrar geçmişi ve Kronometre kayıtları iPhone ile web arasında senkronize edilir; hesap açılmazsa veriler yalnızca kullanıcının cihazında saklanır. Veri kaybına karşı [yedekleme rehberindeki](/yardim/yedekler/) adımlar izlenir."
     },
     {
       "cat": "genel",
@@ -53,7 +53,7 @@
     {
       "cat": "referanslar",
       "q": "Kartlar son TUS sınavlarında kaç soruya karşılık gelmektedir?",
-      "a": "Son 6 TUS’ta (2024/1–2026/2) sorulan **1.195 sorunun 521’inde kartlar çözüme yardım etmektedir**; bu soruların 333’ünde destek doğrudan, 188’inde dolaylıdır. Konu kapsamı, yani konusu destede geçen soru sayısı ise 1.108’dir. Konunun destede geçmesi sorunun kartla çözülebildiği anlamına gelmediği için bu sayı ayrı tutulmaktadır. Sayım yöntemi ve branşlara göre dağılım [Çıkmış soru analizi](/tus-cikmis-sorular-ve-analiz/) sayfasında yer almaktadır. Sonuçlar yapay zekâ destekli bir ön değerlendirmedir ve bağımsız hekim editör onayı henüz tamamlanmamıştır."
+      "a": "Son 6 TUS’ta (2024/1–2026/2) sorulan **1.195 sorunun 1.108’inin (%92,7) konusu kartlarda geçer**. Sayım yöntemi ve branşlara göre dağılım [Çıkmış soru analizi](/tus-cikmis-sorular-ve-analiz/) sayfasında yer alır. Oran, yapay zekâ desteğiyle son 6 TUS sınavı esas alınarak hesaplanmıştır."
     },
     {
       "cat": "referanslar",
@@ -83,17 +83,17 @@
     {
       "cat": "fiyat",
       "q": "Ücretsiz deneme nasıl yapılır?",
-      "a": "Ücretsiz plan, ödeme ya da kart bilgisi istenmeden başlatılmaktadır. Ücretsiz planda günde 100 kart reklamsızdır; limit aşıldığında çalışma, kartların arasına reklam girerek sürmektedir. Plan; kişisel kart yazmayı, Anki destelerinin (.apkg / .colpkg) aktarımını, FSRS-6’yı, Kronometre’yi ve seçili demo sorularını kapsamaktadır. 9.575 hazır kart ise Çalışma Kartları planında yer almaktadır. İlk adımlar [Hızlı başlangıç rehberinde](/yardim/hizli-baslangic/) anlatılmaktadır."
+      "a": "Ücretsiz plan, ödeme ya da kart bilgisi istenmeden başlar. Ücretsiz planda günde 100 kart reklamsızdır; limit aşıldığında çalışma, kartların arasına reklam girerek sürer. Plan; kişisel kart yazmayı, Anki destelerinin (.apkg / .colpkg) aktarımını, FSRS-6’yı, Kronometre’yi ve seçili demo sorularını kapsar. 9.575 hazır kart ise Çalışma Kartları planında yer alır. İlk adımlar [Hızlı başlangıç rehberinde](/yardim/hizli-baslangic/) anlatılır."
     },
     {
       "cat": "fiyat",
       "q": "Hangi planlar vardır ve ücretleri nedir?",
-      "a": "Üç plan bulunmaktadır. **Ücretsiz (0 TL):** günde 100 kart reklamsızdır ve limit aşıldığında reklam gösterilmektedir; FSRS-6, Kronometre, seçili demo soruları ve .apkg / .colpkg aktarımı açıktır. **Gold (aylık 100 TL):** reklam ve kart limiti yoktur; internetsiz çalışma ve otomatik yedek bulunmaktadır, web ile senkronizasyon ise yakında eklenecektir. **Çalışma Kartları (tek seferlik 2.000 TL):** Gold’daki her şeye ek olarak 9.575 karta ömür boyu erişim ve destek taleplerinde öncelik sunmaktadır. Ayrıntılar [Fiyatlar](/fiyatlar/) sayfasında yer almaktadır."
+      "a": "Üç plan bulunur. **Ücretsiz (0 TL):** günde 100 kart reklamsızdır ve limit aşıldığında reklam gösterilir; FSRS-6, Kronometre, seçili demo soruları ve .apkg / .colpkg aktarımı açıktır. **Gold (aylık 100 TL):** reklam ve kart limiti yoktur; internetsiz çalışma ve otomatik yedek bulunur. **Çalışma Kartları (tek seferlik 2.000 TL):** Gold’daki her şeye ek olarak 9.575 karta ömür boyu erişim ve destek taleplerinde öncelik sunar. Hesap açıldığında veriler bütün planlarda iPhone ile web arasında senkronize edilir. Ayrıntılar [Fiyatlar](/fiyatlar/) sayfasında yer alır."
     },
     {
       "cat": "platform",
       "q": "TusAnkim hangi cihazlarda çalışır?",
-      "a": "TusAnkim iPhone için geliştirilmektedir ve Mac, Windows, iPad ile Android cihazlarda uyumlu bir tarayıcıyla kullanılabilmektedir. Android sürümü sunulmamaktadır. Cihazlar arası otomatik senkronizasyon da şu anda bulunmadığı için her cihazdaki veri ayrı saklanmaktadır. Cihaz değiştirmeden önce [hangi verilerin taşındığı ve hangilerinin taşınmadığı](/yardim/tus-kartlari/#new-device) kontrol edilmelidir."
+      "a": "TusAnkim, iPhone uygulaması ve web sürümüyle birlikte kullanılır; web sürümü Mac, Windows, iPad ve Android cihazlarda uyumlu bir tarayıcıyla açılır. Android sürümü sunulmamaktadır. Hesap açıldığında kartlar ve çalışma geçmişi iPhone ile web arasında senkronize edilir; hesap açılmazsa her cihazdaki veri o cihazda saklanır. Cihaz değiştirmeden önce [hangi verilerin taşındığı](/yardim/tus-kartlari/#new-device) kontrol edilir."
     },
     {
       "cat": "platform",

@@ -1,7 +1,7 @@
 ---
 id: tus-cards
 title: TUS Kartları paketi
-summary: Hazır 9.575 kartlık TUS paketini ücretsiz kurma, çalışma, düzenleme, güncellemeler, yedekler ve yeni cihaza geçiş.
+summary: Hazır 9.575 kartlık TUS paketini kurma, çalışma, düzenleme, güncellemeler, yedekler ve yeni cihaza geçiş.
 order: 17
 web_path: /yardim/tus-kartlari
 app_help: help?article=tus-cards
@@ -16,7 +16,8 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 # TUS Kartları paketi
 
 **TUS Kartları**, uygulamayla birlikte gelen hazır bir kart paketidir ve temel ile klinik bilim
-derslerini kapsamaktadır. Paket isteğe bağlıdır ve ücretsizdir. Kurulum **Desteler** sekmesinin en
+derslerini kapsamaktadır. Paket isteğe bağlıdır ve Çalışma Kartları planıyla (tek seferlik 2.000 TL)
+açılır. Kurulum **Desteler** sekmesinin en
 üstündeki **TUS Kartları** satırından başlatılmaktadır.
 
 <a id="what-is-included"></a>
@@ -63,12 +64,12 @@ kartlar **TUS Kartları** adlı tek bir üst destenin altında durmaktadır.
 
 <!-- Uygulamada: Desteler › kilitli "TUS Kartları" satırı (app/(tabs)/decks.tsx:1383) → TUS Kartları ekranı (app/catalog.tsx) -->
 
-1. **Desteler** sekmesi açılır. Listenin en üstünde kilit simgeli **TUS Kartları** satırı ve
-   yanında **Ücretsiz aç** yazısı bulunmaktadır.
+1. **Desteler** sekmesi açılır. Listenin en üstünde kilit simgeli **TUS Kartları** satırı
+   bulunmaktadır.
 2. Satıra dokunulur ve içeriği, ders listesini ve kısa bilgileri gösteren **TUS Kartları** ekranı
    açılır.
-3. Alttaki **Kartları ücretsiz aç** düğmesine dokunulur. Ödeme, hesap veya internet bağlantısı
-   gerekmez; paket uygulamanın içinden kurulur.
+3. Alttaki ana düğmeye dokunulur ve Çalışma Kartları planı satın alınır. Paket uygulamanın
+   içinden kurulur.
 4. **Kartlar kuruluyor** penceresi birkaç saniye görünür ve kurulum bitince **Paket açıldı**
    mesajı gelir.
 5. **Tamam**'a dokunulduğunda deste listesine dönülür. **TUS Kartları** artık listede normal bir
@@ -203,7 +204,8 @@ Eşitleme kullanılmıyorsa yeni cihazda şu adımlar izlenir:
 
 1. Paket dışındaki desteler `.colpkg` dosyasıyla içe aktarılır. Bkz.
    [İçe ve dışa aktarma](14-import-export.md).
-2. Paket **Desteler › TUS Kartları › Kartları ücretsiz aç** ile yeniden kurulur.
+2. Paket **Desteler › TUS Kartları** ekranındaki ana düğmeyle yeniden kurulur; aynı Apple hesabıyla
+   yapılan satın alma geri yüklenir.
 3. Paket kartları yeni kart olarak başlar. Daha önce iyi bilinen dersler **Kolay** düğmesiyle
    hızlıca geçilebilir.
 
@@ -217,7 +219,7 @@ istenmeyen bölümler kapalı tutulabilir veya askıya alınabilir
 Paket yalnızca **Ayarlar › Veri yönetimi › Koleksiyonu sıfırla** ile kaldırılmaktadır. Bu komut
 paketle birlikte **koleksiyonun tamamını**, yani bütün desteleri, kartları ve tekrar geçmişini
 silmektedir. Silmeden önce geri yüklenebilir bir güvenlik yedeği alınmaktadır. Sıfırlamadan sonra
-**TUS Kartları** yeniden kilitli görünmekte ve **Kartları ücretsiz aç** ile tekrar
+**TUS Kartları** yeniden kilitli görünmekte ve paket ekranındaki ana düğmeyle tekrar
 kurulabilmektedir. Ayrıntılar:
 [Yedekler ve bakım](15-backups-and-maintenance.md#reset-progress).
 

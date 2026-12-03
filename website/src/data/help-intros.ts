@@ -10,7 +10,7 @@ export const HELP_INTROS: Record<string, HelpIntro> = {
   'tusankim-nedir': {
     intro: 'TusAnkim, kartlarla aralıklı tekrar yapılan ve çalışma süresinin kaydedildiği bir uygulamadır. İlk adımda hazır TUS paketi açılabilir ya da kişisel kartlar eklenebilir.',
     steps: ['Desteler ekranından hazır paket kurulur, kişisel kart eklenir ya da bir Anki dosyası içe aktarılır.', 'Bir desteye dokunulduktan sonra soru yanıtlanır ve hatırlama düzeyi bir cevap düğmesiyle bildirilir.', 'Zamanı gelen kartlara düzenli olarak dönülür, konu çalışması ise Kronometre ile kaydedilir.'],
-    note: 'Veriler cihazda tutulmaktadır. Hesap eşitlemesi açık değilse cihaz dışı yedek kendiliğinden alınmamakta, dışa aktarma ile kullanıcı tarafından alınmaktadır.',
+    note: 'Hesap açıldığında veriler iPhone ile web arasında senkronize edilir; hesap açılmazsa veriler cihazda saklanır ve cihaz dışı yedek dışa aktarma ile alınır.',
     related: ['hizli-baslangic', 'temel-kavramlar', 'yedekler'],
     groups: [{ title: 'Uygulama ve veriler', from: 'Neler yapılabilir?' }, { title: 'Paket ve kullanım sınırları', from: 'Hazır TUS kart paketi' }, { title: 'Rehber kullanımı', from: 'Kılavuzun kullanımı' }],
   },
@@ -119,9 +119,9 @@ export const HELP_INTROS: Record<string, HelpIntro> = {
     groups: [{ title: 'Ayar arama ve kaydetme', from: 'Ayarları açma' }, { title: 'Görünüm ve çalışma tercihleri', from: 'Genel' }, { title: 'Bildirimler ve kontroller', from: 'Bildirimler' }, { title: 'Erişilebilirlik ve veri yönetimi', from: 'Erişilebilirlik' }],
   },
   'tus-kartlari': {
-    intro: 'Hazır TUS paketi 12 derste 9.575 kart içermektedir. Paket güncel betada ödeme ve hesap gerektirmeden açılır; ders ya da alt deste seçilerek çalışılmaktadır.',
+    intro: 'Hazır TUS paketi 12 derste 9.575 kart içerir ve Çalışma Kartları planıyla (tek seferlik 2.000 TL) açılır. Paket açıldıktan sonra ders ya da alt deste seçilerek çalışılır.',
     steps: ['Desteler ekranında TUS Kartları satırı açılır.', 'İçerik incelendikten sonra paket ekranındaki ana düğmeye dokunulur.', 'Kurulumdan sonra çalışmaya bir ders ya da alt deste seçilerek başlanır.'],
-    note: 'Hazır paket ve ilerlemesi dışa aktarılamaz; yedekten ya da otomatik eşitlemeyle başka cihaza da taşınamamaktadır. Kişisel metin değişiklikleri de yedeklere dâhil değildir.',
+    note: 'Hazır paket ve ilerlemesi dışa aktarılamaz ve yedekle taşınamaz; hesap açıldığında ilerleme yeni cihaza hesapla gelir. Kişisel metin değişiklikleri yedeklere dâhil değildir.',
     related: ['hizli-baslangic', 'calisma-ekrani', 'ice-disa-aktarma'],
     groups: [{ title: 'Paket içeriği, kurulum ve çalışma', from: 'Pakette neler var?' }, { title: 'Düzenleme ve içerik güncellemeleri', from: 'Kartları düzenleme' }, { title: 'Yedekler, cihaz değişimi ve kaldırma', from: 'Yedekler ve dışa aktarma' }],
   },

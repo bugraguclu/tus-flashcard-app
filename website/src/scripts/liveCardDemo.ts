@@ -74,7 +74,7 @@ export function initLiveCardDemos() {
       revealWrap.hidden = revealed || !card;
       grades.hidden = !revealed || !card;
       if (!card) {
-        body.textContent = 'Bu destede henüz kart yok. Örnek kartları çalışmak için başka bir deste seçebilirsin.';
+        body.textContent = 'Bu destede henüz kart yok. Örnek kartlar için başka bir deste seçilir.';
         extra.hidden = true; return;
       }
       for (const part of card.parts) {
@@ -96,7 +96,7 @@ export function initLiveCardDemos() {
       current = size ? (index + size) % size : 0;
       revealed = false; render();
       root.querySelector('[data-demo-scroll]')?.scrollTo({ top: 0 });
-      live.textContent = active() ? `${active().ders}. Kart ${current + 1} / ${size}.` : 'Yeni deste hazır. İlk kartını ekleyebilirsin.';
+      live.textContent = active() ? `${active().ders}. Kart ${current + 1} / ${size}.` : 'Yeni deste hazır. İlk kart eklenebilir.';
     }
     function selectDeck(id: string) { scope = id; select(0); showPage('study', !root.querySelector('dialog[open]')); }
     function reveal() {
@@ -163,7 +163,7 @@ export function initLiveCardDemos() {
         find<HTMLButtonElement>('[data-demo-scope]').disabled = false;
         render(); showPage(page); status.hidden = true;
       } catch {
-        status.textContent = 'Kartlar yüklenemedi. Yeniden deneyebilir veya çıkmış soru analizine bakabilirsin.'; retry.hidden = false;
+        status.textContent = 'Kartlar yüklenemedi. Yeniden denenebilir ya da çıkmış soru analizine bakılabilir.'; retry.hidden = false;
       }
     }
     retry.addEventListener('click', loadCards); void loadCards();

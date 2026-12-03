@@ -284,7 +284,7 @@ function setupDemoSimulator(root: HTMLElement, payload: Payload): void {
         if (completeDescEl) {
           completeDescEl.textContent = payload.cards.some((item) => leafSet.has(item.deckId))
             ? `“${deckMeta.title}” destesi için bu denemedeki tüm kartlar tamamlandı.`
-            : 'Bu destede henüz kart yok. Örnek kartları çalışmak için başka bir deste seçebilirsin.';
+            : 'Bu destede henüz kart yok. Örnek kartlar için başka bir deste seçilir.';
         }
         if (completeSubEl) {
           completeSubEl.textContent = `Bugün bu denemede ${reviewedToday} kart değerlendirdin.`;

@@ -113,7 +113,7 @@ export const BRANCH_STUDY_NOTES: BranchStudyNote[] = [
     catalogId: 'bka-farmakoloji',
     group: 'Temel',
     priorityTag: 'Kart ağırlıklı',
-    focus: 'Etki mekanizması, önemli yan etkiler ve kontrendikasyonlar çalışılmalıdır; Farmakoloji, son 6 TUS’ta kartların çözüm desteği oranının en yüksek olduğu derslerden biridir.',
+    focus: 'Etki mekanizması, önemli yan etkiler ve kontrendikasyonlar çalışılmalıdır; Farmakoloji, son 6 TUS’ta kartların konu kapsamının en yüksek olduğu derslerden biridir.',
   },
   {
     ders: 'Dahiliye',
@@ -186,8 +186,8 @@ export const TUS_STRUGGLES: StruggleItem[] = [
       'Klinik branş hedefleyen adaylar zamanın büyük bölümünü Dahiliye, Pediatri ve Genel Cerrahiye ayırıp Temel dersleri sona bırakabilmektedir. Oysa 2026-TUS 2. dönem başvuru kılavuzuna göre Klinik Tıp puanı 0,4 Temel + 0,6 Klinik ağırlıkla hesaplandığı için düşük Temel neti Klinik puanı da düşürmektedir.',
     steps: [
       'Temel ve Klinik çalışmalar Kronometre’de ders ders kaydedilmeli, haftalık Temel/Klinik dağılımı Çalışma Takvimi ve Çalışma Analizin ekranlarında izlenmelidir.',
-      'İlk tura son 6 TUS’ta çözüm desteği yüksek olan Farmakoloji, Biyokimya, Mikrobiyoloji ve Pediatri ile başlanabilir.',
-      'Çözüm desteği daha düşük olan Anatomi, Küçük Stajlar ve Genel Cerrahi gibi derslerde kart tekrarına görsel atlas ve klinik vaka soruları eklenmelidir.',
+      'İlk tura son 6 TUS’ta konu kapsamı yüksek olan Mikrobiyoloji, Farmakoloji, Kadın Doğum ve Pediatri ile başlanabilir.',
+      'Konu kapsamı daha düşük olan Dahiliye, Genel Cerrahi ve Küçük Stajlar gibi derslerde kart tekrarına görsel atlas ve klinik vaka soruları eklenmelidir.',
     ],
   },
   {
@@ -206,7 +206,7 @@ export const TUS_STRUGGLES: StruggleItem[] = [
       'Aynı ders için farklı kitaplar, PDF özetleri, video notları ve 25.000’den fazla kart içeren paylaşılan desteler birlikte yürütüldüğünde bunlardan hiçbirinin bitirilmesi güçleşmektedir. Öğrenme tekniklerini karşılaştıran bir derlemede altını çizme ve yeniden okuma, düşük yararlı teknikler arasında sayılmıştır.',
     steps: [
       `Her ders için tek bir ana konu kaynağı ve bitirilebilecek tek bir kart destesi seçilmelidir (örneğin ${totalCards} kartlık hazır TUS paketi).`,
-      `Son 6 TUS analizinde konu kapsamı ${pct(refSummary.overall.konuKapsamiOran)}, çözüm desteği ise ${pct(refSummary.overall.destekOran)} olarak ölçülmüştür. Aradaki fark, kartlarda konusu bulunan her soruda sorunun sorduğu ayırt edici bilginin bulunmadığını göstermektedir.`,
+      `Son 6 TUS analizinde soruların ${pct(refSummary.overall.konuKapsamiOran)} kadarının konusu hazır kartlarda geçmektedir; ek kaynaklar bu kapsamın dışında kalan konulara ayrılmalıdır.`,
       'Notlarda eksik görülen yerler, uzun paragraflar yerine tek bilgi soran kısa kartlara çevrilmelidir.',
     ],
   },
@@ -311,7 +311,7 @@ export const GUIDE_FAQS: GuideFaq[] = [
   },
   {
     q: 'TusAnkim hangi cihazlarda çalışır ve hazır TUS paketi dışa aktarılabilir mi?',
-    a: 'TusAnkim’in iPhone uygulaması geliştirilmektedir. Şu anda tarayıcıda (Mac, Windows, iPad, Android) çalışmakta; kartlar ve çalışma geçmişi cihazda saklanmaktadır. Kullanıcının kendi .apkg ve .colpkg desteleri içe ve dışa aktarılabilmekte, ancak hazır TUS paketi ve ilerlemesi dışa aktarılamamaktadır. Cihazlar arası senkronizasyon ve Android uygulaması henüz bulunmamaktadır.',
+    a: 'TusAnkim iPhone’da ve web’de birlikte çalışır; web sürümü Mac, Windows, iPad ve Android tarayıcılarında açılır. Hesap açıldığında kartlar ve çalışma geçmişi iPhone ile web arasında senkronize edilir; hesap açılmazsa cihazda saklanır. Kullanıcının kendi .apkg ve .colpkg desteleri içe ve dışa aktarılır, ancak hazır TUS paketi ve ilerlemesi dışa aktarılamaz. Android uygulaması bulunmamaktadır.',
   },
 ];
 
@@ -386,7 +386,7 @@ export const GUIDE_SEARCH_ENTRIES: WebsiteSearchEntry[] = [
   {
     type: 'Sayfa',
     title: 'TUS’ta 11 dersin soru dağılımı ve neye odaklanmalı',
-    sub: '6 Temel ve 5 Klinik derste son 6 TUS’taki ortalama soru sayısı, BKA kart sayısı, çözüm desteği ve her dersin çalışma odağı.',
+    sub: '6 Temel ve 5 Klinik derste son 6 TUS’taki ortalama soru sayısı, BKA kart sayısı, konu kapsamı ve her dersin çalışma odağı.',
     url: '/tus-calisma-rehberi/#brans-stratejisi',
     terms: 'tus dersleri hangi dersten kaç soru anatomi fizyoloji biyokimya mikrobiyoloji patoloji farmakoloji dahiliye pediatri genel cerrahi kadın doğum küçük stajlar',
   },

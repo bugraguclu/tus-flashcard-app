@@ -77,8 +77,7 @@ const o = refSummary.overall;
       <div class="bg-white p-5">
         <dt class="text-sm font-semibold text-inkMuted">Kartların son 6 TUS’taki karşılığı</dt>
         <dd class="mt-1.5 text-sm text-ink leading-relaxed">
-          {num(o.soru)} sorunun <strong>{o.destek} tanesinde çözüm desteği ({pct(o.destekOran)})</strong>: {o.dogrudan} doğrudan, {o.dolayli} dolaylı.
-          Konu kapsamı ayrı bir ölçüdür: {num(o.soru)} sorunun {num(o.konuKapsami)} tanesinin ({pct(o.konuKapsamiOran)}) konusu destede geçmektedir.
+          {num(o.soru)} sorunun <strong>{num(o.konuKapsami)} tanesinin ({pct(o.konuKapsamiOran)}) konusu destede geçer</strong>.
         </dd>
       </div>
       <div class="bg-white p-5">

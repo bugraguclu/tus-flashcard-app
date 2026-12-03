@@ -4,7 +4,7 @@ import { num } from '../../lib/format';
 
 // Topic coverage ("Konu Kapsamı"): questions whose topic appears in the deck, not questions the
 // cards help solve. 1,108 / 1,195 pooled over the last six exams; the six per-exam rates also
-// average 92.7 %. Kept apart from Doğrudan/Dolaylı solution support (521 / 1,195).
+// average 92.7 %. The site shows topic coverage only (owner decision, 2026-12-03).
 const o = ref.overall;
 const value = o.konuKapsamiOran;
 const shown = `%${value.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`;

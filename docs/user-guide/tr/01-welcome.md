@@ -72,8 +72,8 @@ desteler ve ücretsiz kurulan hazır TUS kart paketi.
 ## Hazır TUS kart paketi
 
 Deste listesinde isteğe bağlı bir hazır paket yer almaktadır. Paket, 11 temel ve klinik ders ile
-**Deneme ve Soru** destesinden oluşan 12 destede toplam 9.575 kart içermektedir. Güncel beta
-sürümünde paketin kurulumu ücretsizdir ve kurulum kişisel kartları etkilememektedir.
+**Deneme ve Soru** destesinden oluşan 12 destede toplam 9.575 kart içermektedir. Paket Çalışma
+Kartları planıyla (tek seferlik 2.000 TL) açılır ve kurulum kişisel kartları etkilememektedir.
 Bkz. [TUS Kartları paketi](17-tus-card-pack.md).
 
 <a id="important"></a>

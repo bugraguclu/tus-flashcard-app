@@ -1,5 +1,6 @@
 import fsrsPlanner from '../data/generated/fsrs-planner.json';
 import examsData from '../data/exams.json';
+import refsSummary from '../data/generated/references-summary.json';
 import {
   formatDurationTr,
   formatTrInt,
@@ -46,6 +47,10 @@ function canonicalOrderIndex(name: string): number {
   return 99;
 }
 
+const kapsamByCourse = new Map(
+  refsSummary.bySubject.map((s) => [s.ders === 'Fizyoloji-Histoloji-Embriyoloji' ? 'FHE' : s.ders, s.konuKapsamiOran]),
+);
+
 export const PLANNER_COURSES: PlannerCourse[] = [...fsrsPlanner.courses]
   .sort((a, b) => canonicalOrderIndex(a.name) - canonicalOrderIndex(b.name))
   .map((c) => ({
@@ -56,6 +61,7 @@ export const PLANNER_COURSES: PlannerCourse[] = [...fsrsPlanner.courses]
     notes: c.notes,
     topicSubdecks: c.topicSubdecks,
     destekOran: c.destekOran,
+    kapsamOran: c.destekOran === null ? null : (kapsamByCourse.get(c.name) ?? null),
     branchSlug: c.branchSlug,
   }));
 
@@ -451,10 +457,10 @@ export function orderCourses(courses: readonly PlannerCourse[], order: CourseOrd
   }
   if (order === 'high-yield') {
     return list.sort((a, b) => {
-      if (a.destekOran === null && b.destekOran === null) return 0;
-      if (a.destekOran === null) return 1;
-      if (b.destekOran === null) return -1;
-      return b.destekOran - a.destekOran;
+      if (a.kapsamOran === null && b.kapsamOran === null) return 0;
+      if (a.kapsamOran === null) return 1;
+      if (b.kapsamOran === null) return -1;
+      return b.kapsamOran - a.kapsamOran;
     });
   }
   return list.sort((a, b) => canonicalOrderIndex(a.name) - canonicalOrderIndex(b.name));

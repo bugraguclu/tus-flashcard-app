@@ -200,9 +200,9 @@ export const PAGES: PageEntry[] = [
   {
     id: 'hizli-baslangic',
     path: '/hizli-baslangic',
-    title: 'Hızlı Başlangıç Rehberi',
-    navLabel: 'Hızlı Başlangıç',
-    footerLabel: 'Hızlı Başlangıç Rehberi',
+    title: 'Anki’den Aktarma',
+    navLabel: 'Anki’den Aktarma',
+    footerLabel: 'Anki’den Aktarma',
     published: true,
     sitemap: true,
     sources: ['website/src/pages/hizli-baslangic.astro', 'website/src/components/help/AnkiImportSteps.astro'],

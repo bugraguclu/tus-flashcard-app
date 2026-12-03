@@ -33,35 +33,35 @@ const slides: Slide[] = [
     ...img('slayt-2'), tone: '#8a3409', focus: 92, focusY: 40, ratio: '1', copy: '31vw', align: 'start',
     alt: 'Turuncu zeminde bilgisayarda Anatomi kartı, tablette Desteler, telefonda Kronometre.',
     title: 'Telefonda, tablette, bilgisayarda',
-    text: 'TusAnkim, uyumlu tarayıcılarda ücretsiz çalışmakta ve internet olmadan da açılabilmektedir. iPhone uygulaması geliştirilmektedir.',
-    href: SITE.webAppUrl, cta: 'Tarayıcıda aç', external: true,
+    text: 'TusAnkim iPhone’da ve web’de birlikte çalışır. Hesap açıldığında kartlar ve çalışma geçmişi cihazlar arasında senkronize edilir.',
+    href: SITE.webAppUrl, cta: 'Ücretsiz başla', external: true,
   },
   {
     ...img('slayt-3'), tone: '#3a2a78', focus: 90, focusY: 12, ratio: '.8', copy: '38vw', align: 'start',
     alt: 'Mor zeminde elde tutulan telefonda TusAnkim Desteler ekranı ve TUS Kartları.',
     title: `${t.courses} ders ve ${num(t.topicSubdecks)} konu destesi`,
-    text: `${cards} kart, konu destelerine ayrılmıştır. Anki desteleri de görselleri ve tekrar geçmişiyle aktarılabilmektedir.`,
+    text: `${cards} kart, konu destelerine ayrılmıştır. Anki desteleri de görselleri ve tekrar geçmişiyle aktarılır.`,
     href: '/ozellikler/', cta: 'Özellikler',
   },
   {
     ...img('slayt-4'), tone: '#132238', focus: 100, ratio: '1', copy: '36vw', align: 'start',
     alt: 'Lacivert masadaki bilgisayarda Mikrobiyoloji kartı ve FSRS tekrar aralıkları.',
     title: 'FSRS-6 ile tekrar zamanlaması',
-    text: 'FSRS-6, kartın sonraki tekrar gününü verilen cevaplara ve hedeflenen hatırlama oranına göre hesaplayan zamanlama yöntemidir.',
+    text: 'FSRS-6, her kartı unutulmadan hemen önce yeniden gösterir; tekrar günü verilen cevaplara göre hesaplanır.',
     href: '/yardim/fsrs/', cta: 'FSRS nasıl çalışır?',
   },
   {
     ...img('slayt-5'), tone: '#111820', focus: 80, focusY: 30, ratio: '.8', copy: '38vw', align: 'start',
     alt: 'Akşam masasında elde tutulan iPhone’da TusAnkim Çalışma Takvimi.',
     title: 'Çalışma süresi kaydı',
-    text: 'Kronometreyle tutulan süreler ve kart tekrarları, çalışma takviminde gün gün gösterilmektedir.',
+    text: 'Kronometreyle tutulan süreler ve kart tekrarları, çalışma takviminde gün gün görünür.',
     href: '/yardim/kronometre/', cta: 'Kronometre',
   },
   {
     ...img('slayt-6'), tone: '#3b2a1a', focus: 0, focusY: 22, ratio: '4 / 3', copy: '30vw', align: 'end',
     alt: 'Ahşap masada bilgisayarda İstatistikler, telefonda Kronometre; yanında kitap ve boş bir defter.',
     title: 'Günlük çalışma planı',
-    text: 'Çalışma planı aracı, sınav tarihine, derslere ve çalışma günlerine göre günlük yeni kart, tekrar ve süreyi hesaplamaktadır.',
+    text: 'Çalışma planı aracı, sınav tarihine, derslere ve çalışma günlerine göre günlük yeni kart, tekrar ve süreyi hesaplar.',
     href: '/calisma-plani/', cta: 'Çalışma planı hesaplama',
   },
 ];
@@ -97,8 +97,7 @@ const slides: Slide[] = [
                   {cards} TUS kartı ile <em>aralıklı tekrar</em>
                 </h1>
                 <p data-speakable class="hero-slide-text">
-                  TusAnkim, her kartın tekrar gününü verilen cevaplara göre
-                  <span lang="en" class="whitespace-nowrap">FSRS-6</span> ile hesaplamaktadır.
+                  TusAnkim iPhone’da ve web’de çalışır; ücretsiz planla kayıt olmadan başlanır.
                 </p>
                 <div class="hero-slide-actions">
                   <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-primary">

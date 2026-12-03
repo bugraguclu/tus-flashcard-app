@@ -58,7 +58,7 @@ const covers = {
   yardim: ['Yardım Merkezi'],
   sss: ['Sıkça sorulan sorular'],
   ozellikler: ['TusAnkim’de neler var?'],
-  'hizli-baslangic': ['Hızlı başlangıç:', 'Anki destelerini 7 adımda getir'],
+  'hizli-baslangic': ['Anki’den aktarma:', 'Destelerin 7 adımda aktarımı'],
   fiyatlar: ['Fiyatlar: Ücretsiz, Gold', 've Çalışma Kartları'],
   hakkimizda: ['Neden TusAnkim’i kurduk?'],
   destek: ['Nasıl yardımcı olabiliriz?'],

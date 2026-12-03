@@ -20,7 +20,7 @@ export const REHBER_PART_1: RehberArticle[] = [
     truthParagraphs: [
       'Deste karşılaştırması, TusAnkim’in FSRS-6 simülasyonuyla yapılmıştır. Simülasyon [FSRS-6 algoritma şartnamesindeki](https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm) formülleri kullanmakta ve hedef hatırlama oranını %90 almaktadır. Simülasyonda günde 60 yeni kart açıldığında BKA TUS destesinin 180. günün sonunda 9.044 kartının (%94,5) hatırlanması beklenmektedir. 270. günde ise günlük tekrar 187 karta, yani yaklaşık 50 dakikaya inmektedir.',
       'Aynı tempoda 27.341 kartlık mega destenin 270. güne kadar yalnızca 16.200 kartı, yani %55,9’u açılmış olmaktadır. O gün 656 kartlık günlük tekrar yaklaşık 198 dakika sürmektedir. Mega destenin bir yıl içinde bitmesi için günde en az 80 yeni kart gerekmektedir. Günde 140 yeni kartla ise en yoğun gün 411 dakikaya çıkmaktadır.',
-      'Kart sayısı ile çıkmış sorulardaki karşılık oranı ayrı ölçülerdir. BKA TUS kataloğunda 12 ders, 7.721 not ve 106 konu alt destesi bulunmaktadır. Kartların 3.957’si 6 Temel Bilimler dersine, 4.812’si 5 Klinik Bilimler dersine, 806’sı ise karışık tekrar için hazırlanan Deneme ve Soru destesine aittir. Konu kapsamı, konusunu işleyen bir kart bulunan soruların oranıdır. [Son 6 TUS’un çıkmış soru analizine](/tus-cikmis-sorular-ve-analiz/) göre 11 dersteki 1.195 soruda konu kapsamı %92,7’dir (1.108 soru). Şıkları doğrudan ya da tek adımda ayıran çözüm desteği ise soruların %43,6’sında (521 soru) bulunmaktadır. Konu kapsamı, sorunun kartlarla çözülebileceği anlamına gelmemektedir.',
+      'Kart sayısı ile çıkmış sorulardaki karşılık oranı ayrı ölçülerdir. BKA TUS kataloğunda 12 ders, 7.721 not ve 106 konu alt destesi bulunmaktadır. Kartların 3.957’si 6 Temel Bilimler dersine, 4.812’si 5 Klinik Bilimler dersine, 806’sı ise karışık tekrar için hazırlanan Deneme ve Soru destesine aittir. Konu kapsamı, konusunu işleyen bir kart bulunan soruların oranıdır. [Son 6 TUS’un çıkmış soru analizine](/tus-cikmis-sorular-ve-analiz/) göre 11 dersteki 1.195 soruda konu kapsamı %92,7’dir (1.108 soru).',
     ],
     table: {
       caption: 'FSRS-6 simülasyonuna göre (%90 hatırlama hedefi) 9.575 kartlık deste ile 27.341 kartlık mega destenin karşılaştırması',
@@ -36,7 +36,7 @@ export const REHBER_PART_1: RehberArticle[] = [
     actionSteps: [
       'Günlük yeni kart sayısı, sınava kalan gün sayısı ile konu okumaya ve deneme çözmeye ayrılacak süre birlikte hesaplanarak belirlenmelidir.',
       'Deste seçilirken kartların kopya cümlelerden oluşup oluşmadığına ve her kartın tek bir ayırt edici bilgiyi sorup sormadığına bakılmalıdır.',
-      'Çözüm desteğinin düşük olduğu Anatomi (%28,2) ve Genel Cerrahi (%31,7) gibi branşlarda eksik konular için ek kart hazırlanmalıdır.',
+      'Konu kapsamının görece düşük olduğu Genel Cerrahi (%86,7) ve Küçük Stajlar (%86,5) gibi branşlarda eksik konular için ek kart hazırlanmalıdır.',
       'Günlük tekrar süresi sürekli olarak 120 dakikayı aştığında yeni kart açılmasına ara verilmeli, önce bekleyen tekrarlar ve deneme yanlışları tamamlanmalıdır.',
     ],
     boundaryNote:

@@ -20,7 +20,7 @@ const datasetSchema = {
   '@id': origin + '/tus-cikmis-sorular-ve-analiz/#dataset',
   name: 'Son 6 TUS (2024/1–2026/2) soru dağılımı ve BKA referans analizi',
   description:
-    'Son 6 TUS’taki 1.195 sorunun 11 TUS dersine ve sınav dönemine göre dağılımı; çözüm desteği (%43,6) ve konu kapsamı (%92,7) analizi. Telifli soru metni yayımlanmamaktadır.',
+    'Son 6 TUS’taki 1.195 sorunun 11 TUS dersine ve sınav dönemine göre dağılımı ve konu kapsamı (%92,7) analizi. Telifli soru metni yayımlanmamaktadır.',
   url: origin + '/tus-cikmis-sorular-ve-analiz/',
   inLanguage: 'tr-TR',
   isAccessibleForFree: true,
@@ -35,7 +35,7 @@ const pre = refSummary.preExam2026_2;
 ---
 <Layout
   title="TUS çıkmış sorular: son 6 sınavın dağılımı | TusAnkim"
-  description="TUS çıkmış soruların branşlara göre dağılımı: son 6 TUS’taki (2024/1–2026/2) 1.195 soru, kartların %43,6 çözüm desteği ve %92,7 konu kapsamı."
+  description="TUS çıkmış soruların branşlara göre dağılımı: son 6 TUS’taki (2024/1–2026/2) 1.195 soru ve kartların %92,7 konu kapsamı."
   modifiedTime={modDate}
   schema={[crumbs, datasetSchema]}
 >
@@ -60,8 +60,7 @@ const pre = refSummary.preExam2026_2;
       </h1>
       <p class="text-inkMuted mt-3 max-w-3xl leading-relaxed">
         Bu sayfada son 6 TUS’taki (<strong>2024/1–2026/2</strong>) <strong>1.195 sorunun</strong> 11 derse dağılımı yer almaktadır.
-        Her ders için 9.575 kartlık hazır TUS paketinin kaç soruda çözüm desteği verdiği ve kaç sorunun konusunu kapsadığı ayrı ayrı gösterilmektedir.
-        Çözüm desteği, cevabı kartlarda doğrudan ya da dolaylı bulunan soruların oranıdır. Konu kapsamı ise konusu kartlarda geçen soruların oranıdır ve cevabın kartlarda bulunduğu anlamına gelmemektedir.
+        Her ders için 9.575 kartlık hazır TUS paketinin kaç sorunun konusunu kapsadığı gösterilir. Konu kapsamı, konusu kartlarda geçen soruların oranıdır.
       </p>
     </div>
   </section>
@@ -83,24 +82,17 @@ const pre = refSummary.preExam2026_2;
   <section class="bg-white border-b border-line py-8" aria-labelledby="summary-metrics-heading">
     <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
       <h2 id="summary-metrics-heading" class="sr-only">Son 6 TUS referans özeti</h2>
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
         <div class="border-t border-line pt-5">
           <div class="text-xs font-semibold text-inkMuted">İncelenen çıkmış soru</div>
           <div class="display text-2xl sm:text-3xl text-ink mt-1 tabular-nums">{fmtInt(refSummary.overall.soru)}</div>
           <p class="text-xs text-inkMuted mt-1">Son 6 TUS (2024/1–2026/2)</p>
         </div>
         <div class="border-t border-line pt-5">
-          <div class="text-xs font-semibold text-inkMuted">Çözüm Desteği</div>
-          <div class="display text-2xl sm:text-3xl text-teal mt-1 tabular-nums">%{fmtDec1(refSummary.overall.destekOran)}</div>
-          <p class="text-xs text-inkMuted mt-1 tabular-nums">
-            {refSummary.overall.destek}/1.195 ({refSummary.overall.dogrudan} Doğrudan + {refSummary.overall.dolayli} Dolaylı)
-          </p>
-        </div>
-        <div class="border-t border-line pt-5">
           <div class="text-xs font-semibold text-inkMuted">Konu Kapsamı</div>
-          <div class="display text-2xl sm:text-3xl text-ink mt-1 tabular-nums">%{fmtDec1(refSummary.overall.konuKapsamiOran)}</div>
+          <div class="display text-2xl sm:text-3xl text-teal mt-1 tabular-nums">%{fmtDec1(refSummary.overall.konuKapsamiOran)}</div>
           <p class="text-xs text-inkMuted mt-1 tabular-nums">
-            {fmtInt(refSummary.overall.konuKapsami)}/1.195 ({refSummary.overall.konu} yalnız konu · {refSummary.overall.yok} yok)
+            {fmtInt(refSummary.overall.konuKapsami)}/1.195 soru
           </p>
         </div>
         <div class="border-t border-line pt-5">
@@ -138,7 +130,7 @@ const pre = refSummary.preExam2026_2;
       >
         <table class="w-full text-left border-collapse text-sm">
           <caption id="branches-dist-caption" class="sr-only">
-            11 TUS dersinde son 6 TUS’un soru sayısı, çözüm desteği, konu kapsamı ve katalogdaki kart sayısı
+            11 TUS dersinde son 6 TUS’un soru sayısı, konu kapsamı ve katalogdaki kart sayısı
           </caption>
           <thead>
             <tr class="border-b border-line text-xs font-semibold text-inkMuted">
@@ -146,8 +138,6 @@ const pre = refSummary.preExam2026_2;
               <th scope="col" class="py-3.5 px-4">Bölüm</th>
               <th scope="col" class="py-3.5 px-4 tabular-nums">6 sınavda soru</th>
               <th scope="col" class="py-3.5 px-4 tabular-nums">Sınav başına ort.</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Doğrudan + Dolaylı</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Çözüm Desteği</th>
               <th scope="col" class="py-3.5 px-4 tabular-nums">Konu Kapsamı</th>
               <th scope="col" class="py-3.5 px-4 tabular-nums">Katalog kartı</th>
             </tr>
@@ -161,11 +151,7 @@ const pre = refSummary.preExam2026_2;
                   <td class="py-3 px-4 text-xs text-inkMuted">{b.group}</td>
                   <td class="py-3 px-4 font-semibold text-ink">{b.summary.soru}</td>
                   <td class="py-3 px-4 text-inkMuted">~{fmtDec1(avgPerExam)}</td>
-                  <td class="py-3 px-4 text-inkMuted">
-                    {b.summary.dogrudan} + {b.summary.dolayli} = <strong class="text-ink">{b.summary.destek}</strong>
-                  </td>
-                  <td class="py-3 px-4 font-semibold text-teal">%{fmtDec1(b.summary.destekOran)}</td>
-                  <td class="py-3 px-4 text-ink">%{fmtDec1(b.summary.konuKapsamiOran)}</td>
+                  <td class="py-3 px-4 font-semibold text-teal">%{fmtDec1(b.summary.konuKapsamiOran)}</td>
                   <td class="py-3 px-4 text-inkMuted">{fmtInt(b.catalogCourse.cards)}</td>
                 </tr>
               );
@@ -193,17 +179,12 @@ const pre = refSummary.preExam2026_2;
       >
         <table class="w-full text-left border-collapse text-sm">
           <caption id="exams-dist-caption" class="sr-only">
-            2024/1–2026/2 arası son 6 TUS’ta sınav sınav soru, doğrudan, dolaylı, çözüm desteği ve konu kapsamı sayıları
+            2024/1–2026/2 arası son 6 TUS’ta sınav sınav soru ve konu kapsamı sayıları
           </caption>
           <thead>
             <tr class="border-b border-line text-xs font-semibold text-inkMuted">
               <th scope="col" class="py-3.5 px-4">Sınav dönemi</th>
               <th scope="col" class="py-3.5 px-4 tabular-nums">Soru</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Doğrudan</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Dolaylı</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Çözüm Desteği</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Çözüm %</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Yalnız konu</th>
               <th scope="col" class="py-3.5 px-4 tabular-nums">Konu Kapsamı</th>
               <th scope="col" class="py-3.5 px-4 tabular-nums">Kapsam %</th>
               <th scope="col" class="py-3.5 px-4 tabular-nums">Yok</th>
@@ -214,11 +195,6 @@ const pre = refSummary.preExam2026_2;
               <tr>
                 <th scope="row" class="py-3 px-4 font-semibold text-ink">{ex.sinav} TUS</th>
                 <td class="py-3 px-4 text-ink">{ex.soru}</td>
-                <td class="py-3 px-4 text-gradeGood font-semibold">{ex.dogrudan}</td>
-                <td class="py-3 px-4 text-warm font-semibold">{ex.dolayli}</td>
-                <td class="py-3 px-4 font-semibold text-ink">{ex.destek}</td>
-                <td class="py-3 px-4 font-semibold text-teal">%{fmtDec1(ex.destekOran)}</td>
-                <td class="py-3 px-4 text-inkMuted">{ex.konu}</td>
                 <td class="py-3 px-4 text-ink">{ex.konuKapsami}</td>
                 <td class="py-3 px-4 text-ink font-semibold">%{fmtDec1(ex.konuKapsamiOran)}</td>
                 <td class="py-3 px-4 text-inkMuted">{ex.yok}</td>
@@ -227,11 +203,6 @@ const pre = refSummary.preExam2026_2;
             <tr class="bg-surfaceSoft font-semibold">
               <th scope="row" class="py-3.5 px-4 text-ink">Toplam (6 TUS)</th>
               <td class="py-3.5 px-4 text-ink">{fmtInt(refSummary.overall.soru)}</td>
-              <td class="py-3.5 px-4 text-gradeGood">{refSummary.overall.dogrudan}</td>
-              <td class="py-3.5 px-4 text-warm">{refSummary.overall.dolayli}</td>
-              <td class="py-3.5 px-4 text-ink">{refSummary.overall.destek}</td>
-              <td class="py-3.5 px-4 text-teal">%{fmtDec1(refSummary.overall.destekOran)}</td>
-              <td class="py-3.5 px-4 text-inkMuted">{refSummary.overall.konu}</td>
               <td class="py-3.5 px-4 text-ink">{fmtInt(refSummary.overall.konuKapsami)}</td>
               <td class="py-3.5 px-4 text-ink">%{fmtDec1(refSummary.overall.konuKapsamiOran)}</td>
               <td class="py-3.5 px-4 text-inkMuted">{refSummary.overall.yok}</td>

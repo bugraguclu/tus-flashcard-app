@@ -50,7 +50,7 @@ const docSchema = {
     </nav>
     <h1 class="display text-page-title tracking-tightest text-ink">{title}</h1>
     <p class="help-intro">{intro.intro}</p>
-    {article.slug === 'anki-ile-kullanma' && <p class="help-product-faq">Ekran görüntüleriyle adım adım anlatım <a class="text-link" href="/hizli-baslangic/">hızlı başlangıç rehberinde</a> yer almaktadır.</p>}
+    {article.slug === 'anki-ile-kullanma' && <p class="help-product-faq">Ekran görüntüleriyle adım adım anlatım <a class="text-link" href="/hizli-baslangic/">Anki’den aktarma sayfasında</a> yer alır.</p>}
     {article.slug === 'sss' && <p class="help-product-faq">Fiyat, erişim ve ürünle ilgili yanıtlar <a class="text-link" href="/sss/">sık sorulan sorular</a> sayfasında yer almaktadır.</p>}
 
     <div class="help-section-bar">
@@ -75,7 +75,7 @@ const docSchema = {
         <p>{step}</p>
         {article.slug === 'hizli-baslangic' && <figure class="quick-step-screen">
           <AppScreenshot screen={quickScreens[index]} loading="lazy" />
-          <figcaption>{['Hazır paket: Kartları ücretsiz aç düğmesi.', 'Deste seçimi ve soru: Cevabı göster düğmesi.', 'Cevap kontrolü ve hatırlama değerlendirmesi.'][index]}</figcaption>
+          <figcaption>{['Hazır paket ekranı: 9.575 kart, 12 ders.', 'Deste seçimi ve soru: Cevabı göster düğmesi.', 'Cevap kontrolü ve hatırlama değerlendirmesi.'][index]}</figcaption>
         </figure>}
       </li>)}</ol>
       {intro.note && <p class="help-note">{intro.note}</p>}

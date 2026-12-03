@@ -700,6 +700,7 @@ Ana Expo / React Native uygulamasından tamamen izole, sıfır çalışma zaman�
    - **9.575 kart · 7.721 not · 12 ders · 106 konu alt destesi.**
 2. **Gerçek TUS Referans Rakamları (`docs/kartlar/referans-sistemi-2026-10-26/referanslar.json` & `RAPOR.md`):**
    - Son 6 TUS (`2024/1–2026/2`, **1.195 soru**): **521/1.195 (%43,6) çözüm desteği** (`333 Doğrudan` + `188 Dolaylı`) ve **1.108/1.195 (%92,7) konu kapsamı**.
+   - **Sahip kararı (3 Aralık 2026):** Site yalnızca konu kapsamını (%92,7) gösterir. %43,6 çözüm desteği oranı ve ders ders Doğrudan/Dolaylı sütunları siteden kaldırıldı; geri eklenmez. `2026/2` için 76/200 → 82/200 sınav öncesi/sonrası kaydı korunur.
    - `2026/2` Ağustos TUS: güncel katalogda **82/200 (%41,0)** (`51 Doğrudan + 31 Dolaylı`); sınavdan 2 gün önceki `git a78ae1f` (21 Ağustos 2026) sürümünde doğrulanmış **76/200 (%38,0)**; konu kapsamı **192/200 (%96,0)**.
    - **Yasaklar (`RAPOR.md`):**
      - Eski masaüstü Excel rakamları (`822/1195`, `%77,5`) **asla kullanılmaz**.

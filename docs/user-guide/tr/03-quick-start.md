@@ -48,8 +48,8 @@ Aşağıdaki üç yoldan biri veya hepsi kullanılabilmektedir.
 ### Hazır TUS paketi
 
 1. Deste listesinde **TUS Kartları** satırına dokunulur.
-2. Paketin içeriği incelendikten sonra alttaki ana düğmeye dokunulur. Düğmede yayın ayarına göre
-   **Kartları ücretsiz aç** ya da fiyatla birlikte **Satın al** yazmaktadır.
+2. Paketin içeriği incelendikten sonra alttaki ana düğmeye dokunulur. Paket Çalışma Kartları
+   planına (tek seferlik 2.000 TL) dahildir; düğmede fiyatla birlikte **Satın al** yazmaktadır.
 3. Kurulumun bitmesi beklenir; süre cihaza ve webde indirme koşullarına bağlıdır. Başarı mesajı
    kapatıldığında 11 temel ve klinik alan ile **Deneme ve Soru** grubu alt desteleriyle birlikte
    listede görünmektedir.
@@ -59,8 +59,7 @@ ekle** düğmesi de paketi kurmaktadır. Bu yolla kurulum bittiğinde çalışma
 **TUS Kartları** ile açılmaktadır.
 
 iPhone'da paket uygulamayla birlikte gelmekte ve yerel olarak kurulabilmektedir; webde paketin
-indirilmesi internet gerektirebilmektedir. Güncel ücretsiz beta ayarında ödeme veya hesap
-gerekmemektedir. Bkz. [TUS Kartları paketi](17-tus-card-pack.md).
+indirilmesi internet gerektirebilmektedir. Bkz. [TUS Kartları paketi](17-tus-card-pack.md).
 
 <a id="create-own-cards"></a>
 ### Kişisel kartlar

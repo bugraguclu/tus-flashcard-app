@@ -26,7 +26,7 @@ const branchRows = BRANCH_STUDY_NOTES.map((note) => {
   };
 });
 
-const destekPct = (ders: string) => pct(refBySubject.get(ders)!.destekOran);
+const kapsamPct = (ders: string) => pct(refBySubject.get(ders)!.konuKapsamiOran);
 
 const scoreBenchmarks = [
   { target: '55,0 puan', noPenaltyNet: '~95 net (~47–48 / oturum)', penaltyRaw: '~57,9 ham puan', penaltyNet: '~105 net' },
@@ -53,14 +53,13 @@ const scoreBenchmarks = [
 
     <div class="guide-table-wrap" tabindex="0" role="region" aria-labelledby="branches-heading">
       <table class="guide-table">
-        <caption class="sr-only">11 TUS dersinde oturum başına soru sayısı, BKA kart sayısı, son 6 TUS çözüm desteği, konu kapsamı ve çalışma odağı</caption>
+        <caption class="sr-only">11 TUS dersinde oturum başına soru sayısı, BKA kart sayısı, son 6 TUS konu kapsamı ve çalışma odağı</caption>
         <thead>
           <tr>
             <th scope="col">Ders</th>
             <th scope="col">Soru / sınav</th>
             <th scope="col">BKA kart / alt deste</th>
-            <th scope="col">Çözüm desteği (son 6 TUS)</th>
-            <th scope="col">Konu kapsamı</th>
+            <th scope="col">Konu kapsamı (son 6 TUS)</th>
             <th scope="col">Çalışma odağı</th>
           </tr>
         </thead>
@@ -75,11 +74,7 @@ const scoreBenchmarks = [
               <td data-col="BKA kart / alt deste" class="tabular-nums whitespace-nowrap">
                 {num(b.cards)} kart · {b.subdecks} alt deste
               </td>
-              <td data-col="Çözüm desteği (son 6 TUS)" class="tabular-nums whitespace-nowrap">
-                <strong class="text-ink">{pct(b.destekOran)}</strong>
-                <span class="block text-xs text-inkMuted">{b.dogrudan} doğrudan + {b.dolayli} dolaylı / {b.soru}</span>
-              </td>
-              <td data-col="Konu kapsamı" class="tabular-nums whitespace-nowrap">{pct(b.konuKapsamiOran)}</td>
+              <td data-col="Konu kapsamı (son 6 TUS)" class="tabular-nums whitespace-nowrap"><strong class="text-ink">{pct(b.konuKapsamiOran)}</strong></td>
               <td data-col="Çalışma odağı" class="guide-col-focus text-inkMuted leading-relaxed">{b.focus}</td>
             </tr>
           ))}
@@ -91,9 +86,9 @@ const scoreBenchmarks = [
       <div class="lg:col-span-7 space-y-2">
         <h3 class="display text-lg text-ink">Derslere göre çalışma önceliği</h3>
         <p class="text-sm text-inkMuted leading-relaxed">
-          Kartların en çok karşılık bulduğu dersler <strong>Farmakoloji ({destekPct('Farmakoloji')})</strong>, <strong>Biyokimya ({destekPct('Biyokimya')})</strong>,
-          <strong>Mikrobiyoloji ({destekPct('Mikrobiyoloji')})</strong> ve <strong>Pediatri ({destekPct('Pediatri')})</strong> dersleridir; bu nedenle ilk turda bu derslere öncelik verilebilir.
-          <strong>Anatomi ({destekPct('Anatomi')})</strong>, <strong>Küçük Stajlar ({destekPct('Küçük Stajlar')})</strong> ve <strong>Genel Cerrahi ({destekPct('Genel Cerrahi')})</strong>
+          Kartların konu kapsamının en yüksek olduğu dersler <strong>Mikrobiyoloji ({kapsamPct('Mikrobiyoloji')})</strong>, <strong>Farmakoloji ({kapsamPct('Farmakoloji')})</strong>,
+          <strong>Kadın Doğum ({kapsamPct('Kadın Doğum')})</strong> ve <strong>Pediatri ({kapsamPct('Pediatri')})</strong> dersleridir; bu nedenle ilk turda bu derslere öncelik verilebilir.
+          <strong>Dahiliye ({kapsamPct('Dahiliye')})</strong>, <strong>Genel Cerrahi ({kapsamPct('Genel Cerrahi')})</strong> ve <strong>Küçük Stajlar ({kapsamPct('Küçük Stajlar')})</strong>
           derslerinde ise kartlara görsel atlas, klinik algoritma ve çıkmış vaka soruları eklenmelidir.
         </p>
         <p class="text-xs text-inkMuted leading-relaxed">

@@ -49,7 +49,7 @@ Filtrelenmiş desteler mavi eğik adlarıyla ayırt edilmektedir; adlarının so
 simgesi bulunmamaktadır.
 
 **TUS Kartları paketi** kurulu değilse listenin üstünde kilitli paket satırı görünmektedir:
-**TUS Kartları**, "9.575 kart · 12 ders · 106 alt deste" ve **Ücretsiz aç**. Buradaki 12 grup, 11
+**TUS Kartları** ve "9.575 kart · 12 ders · 106 alt deste". Buradaki 12 grup, 11
 temel ve klinik çalışma alanı ile **Deneme ve Soru** grubudur. Satır paket ekranını açmakta, kurulum
 sürerken ilerleme metni gösterebilmektedir. Bkz. [TUS Kartları paketi](17-tus-card-pack.md).
 

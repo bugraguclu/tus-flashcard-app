@@ -201,10 +201,10 @@ test('Custom course selection & completed cards preserve exact card sums in road
   assert.equal(res.target.remainingCards, 1183 + 1506 + 827 - 500);
   const roadmapSum = res.roadmap.reduce((s, r) => s + r.remainingCards, 0);
   assert.equal(roadmapSum, res.target.remainingCards);
-  // High-yield order must be descending by destekOran
+  // High-yield order must be descending by topic coverage (kapsamOran)
   for (let i = 1; i < res.roadmap.length; i++) {
     assert.ok(
-      (res.roadmap[i - 1].course.destekOran ?? -1) >= (res.roadmap[i].course.destekOran ?? -1),
+      (res.roadmap[i - 1].course.kapsamOran ?? -1) >= (res.roadmap[i].course.kapsamOran ?? -1),
       'High-yield course order not descending',
     );
   }

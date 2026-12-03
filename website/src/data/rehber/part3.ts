@@ -11,7 +11,7 @@ export const REHBER_PART_3: RehberArticle[] = [
     questionH1: 'TUS çalışırken doğru bilinen 7 yanlış nedir?',
     seoTitle: 'TUS çalışırken doğru bilinen 7 yanlış | TusAnkim',
     seoDescription:
-      'TUS çalışırken doğru bilinen 7 yanlış: pasif okuma, mega deste, konu kapsamını çözüm desteği sanmak ve tekrarları son aya biriktirmek. Her birinin doğrusu.',
+      'TUS çalışırken doğru bilinen 7 yanlış: pasif okuma, mega deste, kartları bir kez okuyup geçmek ve tekrarları son aya biriktirmek. Her birinin doğrusu.',
     directAnswer:
       'TUS hazırlığında sık yapılan yanlışlar pasif okuma, bitirilemeyecek büyüklükte deste seçimi, konunun kartı olmasının soruyu çözmeye yeteceğinin düşünülmesi ve tekrarların son aya biriktirilmesidir. Yedi yanlışın her biri aşağıda verideki karşılığıyla birlikte açıklanmaktadır.',
     whyMisconceived: [
@@ -19,8 +19,8 @@ export const REHBER_PART_3: RehberArticle[] = [
     ],
     truthParagraphs: [
       'Birinci yanlış, konunun soru sorulup cevap hatırlanmaya çalışılmadan pasif olarak okunmasıdır. Aktif hatırlama, soru sorulup cevabın hatırlanmaya çalışıldığı çalışma biçimidir ve araştırmalar aktif hatırlamanın pasif çalışmadan çok daha etkili olduğunu göstermektedir. İkinci yanlış, bitirilemeyecek büyüklükte bir mega destenin seçilmesidir. TusAnkim’in FSRS-6 simülasyonunda 27.341 kartlık deste günde 60 yeni kartla 270 günde yalnızca %55,9 oranında açılmakta ve o gün tekrar 198 dakika sürmektedir. 9.575 kartlık deste ise aynı tempoda 160 günde bitmekte ve 270. günde günlük süre 50 dakikaya inmektedir.',
-      'Üçüncü yanlış, konu kapsamı ile çözüm desteğinin karıştırılmasıdır. Konu kapsamı, konusunu işleyen bir kart bulunan soruların oranıdır. [Son 6 TUS’un 1.195 sorusu için yapılan ön analize](/tus-cikmis-sorular-ve-analiz/) göre konu kapsamı %92,7’dir (1.108/1.195); 2026/2’de bu oran %96,0’dır (192/200). Çözüm desteği ise şıkları doğrudan veya tek adımla ayıran desteğin bulunduğu soruların oranıdır ve %43,6’dır (521/1.195 = 333 Doğrudan + 188 Dolaylı). 2026/2 sınavında çözüm desteği 200 sorunun 82’sinde bulunmaktadır; bu sayının 76’sı sınavdan önceki kartlarla, 6’sı sınavdan sonra güncellenen kartlarla sağlanmaktadır. Konu kapsamı, sorunun kartlarla çözülebileceği anlamına gelmemektedir. Bu nedenle konunun yanında ilk tetkik, ilk tedavi, kontrendikasyon ve ayırıcı tanı da çalışılmalıdır.',
-      'Dördüncü yanlış Temel Bilimleri sonraya bırakmaktır, oysa 2026-TUS 2. dönem başvuru kılavuzuna göre Klinik Tıp Puanının %40’ı Temel testin standart puanından gelmektedir. Beşinci yanlış tekrarları erteleyip son aya biriktirmektir. Altıncı yanlış, çözüm desteği yüksek derslerde fazla zaman geçirmektir: Farmakolojide bu oran %56,6, Biyokimyada %56,0, Mikrobiyolojide %55,6 ve Pediatride %52,0’dır. Bu sırada Anatomi (%28,2), Küçük Stajlar (%30,2) ve Genel Cerrahi (%31,7) gibi desteği düşük branşlar ihmal edilmektedir. Yedinci yanlış hedef hatırlama oranını %95–98’e çıkarmaktır. Hedef hatırlama oranı %90’ın üzerine çıktığında iş yükü çok hızlı artmakta, %97’nin üzerinde ise ağırlaşabilmektedir.',
+      'Üçüncü yanlış, kartları yalnızca bir kez okuyup geçmektir. Konu kapsamı, konusunu işleyen bir kart bulunan soruların oranıdır. [Son 6 TUS’un 1.195 sorusu için yapılan analize](/tus-cikmis-sorular-ve-analiz/) göre konu kapsamı %92,7’dir (1.108/1.195); 2026/2’de bu oran %96,0’dır (192/200). Kartların bu kapsamı sınava taşıması için kartlar FSRS-6 tekrarlarıyla düzenli çalışılır; konunun yanında ilk tetkik, ilk tedavi, kontrendikasyon ve ayırıcı tanı da tekrar edilir.',
+      'Dördüncü yanlış Temel Bilimleri sonraya bırakmaktır, oysa 2026-TUS 2. dönem başvuru kılavuzuna göre Klinik Tıp Puanının %40’ı Temel testin standart puanından gelmektedir. Beşinci yanlış tekrarları erteleyip son aya biriktirmektir. Altıncı yanlış, en sevilen derslerde fazla zaman geçirip diğerlerini ihmal etmektir: konu kapsamı Mikrobiyoloji ve Farmakolojide %97,2 iken Genel Cerrahide %86,7, Küçük Stajlarda %86,5’tir. Kapsamı görece düşük bu derslerde kartların yanına vaka sorusu ve klinik algoritma eklenir. Yedinci yanlış hedef hatırlama oranını %95–98’e çıkarmaktır. Hedef hatırlama oranı %90’ın üzerine çıktığında iş yükü çok hızlı artmakta, %97’nin üzerinde ise ağırlaşabilmektedir.',
     ],
     table: {
       caption: 'TUS hazırlığında doğru bilinen 7 yanlış ve verideki karşılıkları',
@@ -28,10 +28,10 @@ export const REHBER_PART_3: RehberArticle[] = [
       rows: [
         ['1. Kitabı baştan sona pasif okumak', 'Tanıdıklık hissi verir, hatırlamayı ölçmez', 'Kart ve soruyla aktif hatırlama yapılır'],
         ['2. En büyük (30.000+) desteyi seçmek', 'Günde 60 kartla 1 yılda bitmez', 'Bitirilebilir büyüklükte bir deste tamamlanır'],
-        ['3. Konunun kartı olmasını çözüm sanmak', 'Son 6 TUS’ta konu kapsamı %92,7, çözüm desteği %43,6', 'Ayırıcı tanı, ilk tetkik ve kontrendikasyon çalışılır'],
+        ['3. Kartları bir kez okuyup geçmek', 'Son 6 TUS’ta konu kapsamı %92,7; tekrar edilmeyen kart unutulur', 'Kartlar FSRS-6 tekrarlarıyla düzenli çalışılır'],
         ['4. Klinik için Temel’i boşlamak', 'Klinik puanın %40’ı Temel standart puanından gelir', 'Temel ve Klinik tekrarları birlikte yürütülür'],
         ['5. Günlük tekrarları biriktirmek', 'Bekleyen tekrar kuyruğu büyür', 'Yeni kart durdurulur, önce vadesi gelen tekrar bitirilir'],
-        ['6. Zayıf branşları ertelemek', 'Anatomi ve Küçük Stajlarda çözüm desteği düşüktür', 'Zayıf alt konulara kart eklenir'],
+        ['6. Zayıf branşları ertelemek', 'Genel Cerrahi ve Küçük Stajlarda konu kapsamı görece düşüktür', 'Zayıf alt konulara kart eklenir'],
         ['7. %95+ hedef hatırlama seçmek', '%90’ın üzerinde iş yükü hızla artar', 'Varsayılan %90 hedefi korunur'],
       ],
     },
@@ -84,8 +84,8 @@ export const REHBER_PART_3: RehberArticle[] = [
       'İnternetteki yaygın inanışlar şu şekildedir: hazır kart paketi ücretli olduğu için uygulamanın tamamı ücretlidir. Kişisel ya da Anki’den aktarılan desteleri çalışmak için de abonelik gerektiği sanılmaktadır. iPhone ve web sürümlerinin farklı özelliklere sahip olduğu ve internet kesildiğinde çalışma verilerine ulaşılamayacağı da düşünülmektedir.',
     ],
     truthParagraphs: [
-      'TusAnkim, kartları, tekrar geçmişini, Kronometre oturumlarını ve otomatik yedekleri yalnızca kullanıcının cihazında saklayan bir aralıklı tekrar uygulamasıdır. iPhone uygulaması geliştirme aşamasındadır ve dosyalar cihaz kilitliyken iOS dosya korumasıyla şifrelenecek biçimde yapılandırılmıştır. Uygulama bugün web tarayıcısında çalışmakta ve Mac, Windows, iPad ile iPhone Safari dahil mobil tarayıcılarda tusankim.vercel.app/uygulama adresinden açılmaktadır. Sitedeki 11 canlı deneme kartında kart düzeni uygulamayı açmadan incelenebilmektedir. Otomatik bulut eşitleme, Android uygulaması ve TUS Tercih Simülasyonu ise geliştirme aşamasındadır (Yakında).',
-      '**Ücretsiz (0 TL):** FSRS-6, Kronometre ve seçili demo soruları açıktır. Bu planda kişisel desteler ve notlar oluşturulabilmektedir. Kişisel desteler [Anki’nin açık paket biçimleri](https://docs.ankiweb.net/exporting.html#collection-colpkg) (.apkg / .colpkg) ve CSV/TSV dosyalarıyla içe ve dışa aktarılabilmektedir. **Gold (aylık 100 TL):** Gold, ücretsiz plandaki özelliklere ek olarak internetsiz çalışma ve cihazda otomatik yedek içermektedir. Web ile senkronizasyon bu plana eklenecektir ve şu anda açık değildir. **Çalışma Kartları (tek seferlik 2.000 TL):** BKA TUS koleksiyonunda 12 ders, 7.721 not ve 106 konu alt destesi yer almaktadır. Kartların 3.957’si Temel, 4.812’si Klinik, 806’sı Deneme ve Soru kartıdır.',
+      'TusAnkim, iPhone’da ve web’de birlikte çalışan bir aralıklı tekrar uygulamasıdır. Hesap açıldığında kartlar, tekrar geçmişi ve Kronometre oturumları iPhone ile web arasında senkronize edilir; hesap açılmazsa veriler yalnızca kullanıcının cihazında saklanır. Web sürümü Mac, Windows, iPad ve Android tarayıcılarında tusankim.vercel.app/uygulama adresinden açılır. Sitedeki 11 canlı deneme kartında kart düzeni uygulamayı açmadan incelenebilir. Android uygulaması ve TUS Tercih Simülasyonu ise geliştirme aşamasındadır.',
+      '**Ücretsiz (0 TL):** FSRS-6, Kronometre ve seçili demo soruları açıktır. Bu planda kişisel desteler ve notlar oluşturulabilmektedir. Kişisel desteler [Anki’nin açık paket biçimleri](https://docs.ankiweb.net/exporting.html#collection-colpkg) (.apkg / .colpkg) ve CSV/TSV dosyalarıyla içe ve dışa aktarılabilmektedir. **Gold (aylık 100 TL):** Gold, ücretsiz plandaki özelliklere ek olarak internetsiz çalışma ve cihazda otomatik yedek içerir. Hesapla iPhone–web senkronizasyonu bütün planlarda açıktır. **Çalışma Kartları (tek seferlik 2.000 TL):** BKA TUS koleksiyonunda 12 ders, 7.721 not ve 106 konu alt destesi yer almaktadır. Kartların 3.957’si Temel, 4.812’si Klinik, 806’sı Deneme ve Soru kartıdır.',
       'Uygulamanın bütün ekranları 21 Türkçe Yardım rehberinde adım adım anlatılmaktadır. Tıp fakültesi öğrenci toplulukları, çalışma grupları ve dönem temsilcileri iş birliği için destek@tusankim.com adresine başvurabilmektedir. Ücretsiz erişim gibi koşullar başvuru sahibiyle birlikte belirlenmektedir. Teknik sorunlar ve kart düzeltme önerileri de aynı adrese kart kimliğiyle bildirilebilmektedir.',
     ],
     table: {
@@ -99,7 +99,7 @@ export const REHBER_PART_3: RehberArticle[] = [
         ['FSRS-6 ve Kronometre', 'Açık', 'Açık', 'Açık'],
         ['İnternetsiz çalışma ve otomatik yedek', '—', 'Var', 'Var'],
         ['Destek taleplerinde öncelik', '—', '—', 'Var'],
-        ['Platform durumu', 'Web açık · iPhone geliştiriliyor', 'Web açık · iPhone geliştiriliyor · Web senkronu yakında', 'Web açık · iPhone geliştiriliyor · Web senkronu yakında'],
+        ['Platform', 'iPhone ve web · hesapla senkronizasyon', 'iPhone ve web · hesapla senkronizasyon', 'iPhone ve web · hesapla senkronizasyon'],
       ],
     },
     actionSteps: [

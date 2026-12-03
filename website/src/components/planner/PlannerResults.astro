@@ -351,7 +351,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
 
     <details class="planner-details pt-2 border-t border-lineLight">
       <summary class="cursor-pointer list-none flex items-center justify-between gap-2 min-h-[2.75rem] text-sm font-bold text-teal hover:text-tealDark select-none">
-        <span>Derslere göre gün dağılımı ve TUS çözüm desteği</span>
+        <span>Derslere göre gün dağılımı ve TUS konu kapsamı</span>
         <svg class="details-chevron shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="m6 9 6 6 6-6" />
         </svg>
@@ -362,7 +362,7 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
           {[
             { v: 'temel-first', l: 'Önce Temel' },
             { v: 'klinik-first', l: 'Önce Klinik' },
-            { v: 'high-yield', l: 'TUS çözüm desteğine göre' },
+            { v: 'high-yield', l: 'TUS konu kapsamına göre' },
           ].map((opt) => (
             <div>
               <input
@@ -382,13 +382,13 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
 
         <div class="overflow-x-auto rounded-lg border border-line" tabindex="0" role="region" aria-label="Ders ders çalışma takvimi">
           <table class="w-full text-left border-collapse text-sm">
-            <caption class="sr-only">Seçili derslerin günlük kart hızına göre tahmini gün aralığı ve TUS referans çözüm desteği</caption>
+            <caption class="sr-only">Seçili derslerin günlük kart hızına göre tahmini gün aralığı ve TUS konu kapsamı</caption>
             <thead>
               <tr class="bg-surfaceSoft text-inkMuted font-semibold">
                 <th scope="col" class="py-2.5 px-3">Ders</th>
                 <th scope="col" class="py-2.5 px-3 tabular-nums">Kart</th>
                 <th scope="col" class="py-2.5 px-3 tabular-nums">Gün aralığı</th>
-                <th scope="col" class="py-2.5 px-3 text-right tabular-nums">Çözüm desteği</th>
+                <th scope="col" class="py-2.5 px-3 text-right tabular-nums">Konu kapsamı</th>
                 <th scope="col" class="py-2.5 px-3 text-right">Süre</th>
               </tr>
             </thead>
@@ -401,8 +401,8 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
                   <td class="py-2.5 px-3 tabular-nums text-inkMuted">{formatTrInt(item.remainingCards)}</td>
                   <td class="py-2.5 px-3 tabular-nums text-ink whitespace-nowrap">{item.startDay}–{item.endDay}. gün</td>
                   <td class="py-2.5 px-3 tabular-nums text-right">
-                    {item.course.destekOran !== null ? (
-                      <span class="font-semibold text-teal">{formatTrPct(item.course.destekOran)}</span>
+                    {item.course.kapsamOran !== null ? (
+                      <span class="font-semibold text-teal">{formatTrPct(item.course.kapsamOran)}</span>
                     ) : (
                       <span class="text-inkMuted">Karma</span>
                     )}
@@ -416,8 +416,8 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
           </table>
         </div>
         <p class="text-xs text-inkMuted leading-relaxed">
-          Çözüm desteği, son 6 TUS’ta (2024/1–2026/2) 11 branşta cevabı kartlarda doğrudan ya da dolaylı bulunan soruların oranıdır.
-          Bu oran, dersin sınavdaki ağırlığını ya da beklenen neti göstermemektedir. Deneme ve Soru destesi karma bir pekiştirme destesidir.
+          Konu kapsamı, son 6 TUS’ta (2024/1–2026/2) 11 branşta konusu kartlarda geçen soruların oranıdır.
+          Bu oran, dersin sınavdaki ağırlığını ya da beklenen neti göstermez. Deneme ve Soru destesi karma bir pekiştirme destesidir.
         </p>
       </div>
     </details>
