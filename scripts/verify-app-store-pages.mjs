@@ -11,12 +11,12 @@ const failures = [];
 for (const { url, title } of pages) {
     try {
         const response = await fetch(url, {
-            headers: { 'user-agent': 'TusAnkiM-App-Store-readiness-check' },
+            headers: { 'user-agent': 'TusAnkim-App-Store-readiness-check' },
             signal: AbortSignal.timeout(15_000),
         });
         const body = await response.text();
         if (response.status !== 200) failures.push(`${url} returned HTTP ${response.status}`);
-        else if (!body.includes('TusAnkiM') || !inspectDocument(body).title.includes(title)) failures.push(`${url} does not contain the expected TusAnkiM page`);
+        else if (!body.includes('TusAnkim') || !inspectDocument(body).title.includes(title)) failures.push(`${url} does not contain the expected TusAnkim page`);
     } catch (error) {
         failures.push(`${url} could not be fetched: ${error instanceof Error ? error.message : String(error)}`);
     }

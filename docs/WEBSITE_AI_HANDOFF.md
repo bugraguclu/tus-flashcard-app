@@ -1,6 +1,6 @@
-# TusAnkiM Web Sitesi — AI Ajanları İçin Teknik Devir ve Mimari Rehberi
+# TusAnkim Web Sitesi — AI Ajanları İçin Teknik Devir ve Mimari Rehberi
 
-> **Amaç:** Bu doküman, `website/` dizinindeki TusAnkiM tanıtım ve ürün web sitesinde **neyin, neden ve nasıl** yapıldığını başka yapay zekâ ajanlarının (Claude, Codex, Gemini, Antigravity vb.) ve geliştiricilerin tek seferde anlayıp kırmadan geliştirebilmesi için hazırlanmıştır.
+> **Amaç:** Bu doküman, `website/` dizinindeki TusAnkim tanıtım ve ürün web sitesinde **neyin, neden ve nasıl** yapıldığını başka yapay zekâ ajanlarının (Claude, Codex, Gemini, Antigravity vb.) ve geliştiricilerin tek seferde anlayıp kırmadan geliştirebilmesi için hazırlanmıştır.
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **İçerik & kanıt sözleşmesi:** `docs/WEBSITE_CONTENT_RULES.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
@@ -222,7 +222,7 @@
   `.button-primary` / `.button-secondary` köşesindedir (hap biçimi yok); renkli zeminli
   rozet yerine düz renkli yazı; süs tiki yok; başlık sonunda nokta yok; kaydırınca belirme,
   çubuk büyümesi ve üzerine gelince yükselme animasyonu yok.
-- Ana sayfa: tek renk hero başlığı, düz hero ve son çağrı zemini, kutusuz "Neden TusAnkiM"
+- Ana sayfa: tek renk hero başlığı, düz hero ve son çağrı zemini, kutusuz "Neden TusAnkim"
   sütunları, çizgili plan bağlantıları, çerçevesiz Erişim metni, siyah KPI sayıları.
 - Alt sayfalar (ikinci tur): bilgi kartı yerine üstü çizgili kutusuz blok
   (`border-t border-line pt-5`, ızgarada `gap-x-10 gap-y-8`); tablo çerçevesi yerine yalnız
@@ -234,7 +234,7 @@
 ## 24 Kasım 2026 — Kısa ana sayfa, kategorili menü, yeni alt sayfalar
 
 - Ana sayfa 11 bölümden 6'ya indi (masaüstü ~8.400 px → ~4.700 px): Hero, canlı kart
-  denemesi (`#demo-bolumu`), Neden TusAnkiM (`HomeWhy`), kartların çıkmış sorulara
+  denemesi (`#demo-bolumu`), Neden TusAnkim (`HomeWhy`), kartların çıkmış sorulara
   karşılığı (`HomeEvidence`: 4 KPI + tıklanabilir 11 branş satırı, tam tablo
   `/referanslar/` üzerinde), plan yönlendirmesi (`HomePlan`) ve erişim + 3 soru + son
   çağrı (`HomeClose`). 76/200 – 82/200 – `a78ae1f` ayrımı KPI'da korunur.
@@ -270,7 +270,7 @@
   değildir; bu cümle `offer.json`, `config.ts` `ACCESS`, SSS ve `llms*.txt` içinde korunur.
   Uygulama içi Yardım (`docs/user-guide/`) bu modele göre değiştirilmedi: uygulamada henüz
   ₺2.000 satın alma veya reklam yok.
-- Yeni sayfalarda imza “Hazırlayan: TusAnkiM”dır; adı geçen bir hekimin incelediği iddiası
+- Yeni sayfalarda imza “Hazırlayan: TusAnkim”dır; adı geçen bir hekimin incelediği iddiası
   ve `Person` yazar şeması bilerek taşınmadı (`founder.json`: hekim editör onayı sürüyor).
 - Her sayfanın kendi sosyal kapağı vardır: `npm run assets:build` yeni sayfaları,
   branşları ve rehber yazılarını da üretir. `verify-site.mjs` 58 HTML / 57 sitemap URL'si
@@ -579,7 +579,7 @@ bölümü önceki sadeleştirmede kaldırılmıştı; yeniden eklenmedi.
   İlk soru JavaScript olmadan okunabilir; veri isteği başarısız olursa yeniden deneme
   ve referans bağlantısı görünür. Kart açma, ders seçimi, değerlendirme ve klavye korunur.
 - Ana sayfa/hesaplayıcı başlıkları zaten kısaydı. Uzun yardım başlıkları 58 karaktere
-  sığmıyorsa yalnızca `| TusAnkiM` son eki kullanılır; görünür yazı başlığı değişmez.
+  sığmıyorsa yalnızca `| TusAnkim` son eki kullanılır; görünür yazı başlığı değişmez.
   Temel kavramlar ve destek açıklamaları genişletildi, referans açıklaması kısaltıldı.
   Tüm indekslenebilir sayfalar 58 karakter başlık ve 90–160 karakter açıklama kapısından
   geçer; ana sayfa, hesaplayıcı ve temel kavramlar için açıklama hedefi 120–155’tir.
@@ -619,7 +619,7 @@ Fiziksel iPhone/VoiceOver çalıştırılmadı. Kök testler 3.535 başarılı /
 
 ## 21 Kasım 2026 — Güncel sadeleştirme
 
-Aşağıdaki ilk kurulum kaydı tarihsel bağlamdır. Güncel site, TusAnkiM’in beyaz
+Aşağıdaki ilk kurulum kaydı tarihsel bağlamdır. Güncel site, TusAnkim’in beyaz
 kartlarını, açık gri yüzeylerini, ince ayraçlarını ve yeşil eylem rengini kullanır.
 Yemek Takibi’nin kısa tanıtımı ve ferah iki sütunlu yerleşimi, Belif’in içerik
 hiyerarşisi referans alındı. Ticari font ve marka görseli alınmadı.
@@ -690,14 +690,14 @@ Ana Expo / React Native uygulamasından tamamen izole, sıfır çalışma zaman�
   - Kök `docs/{index,privacy,support,terms}.html` ve `docs/app-store/metadata-tr.md` dosyalarına **dokunulmadı**; çünkü `scripts/verify-ios-readiness.mjs` ve GitHub Pages bunları kontrol eder.
 
 ### 2.2. Belif Bileşenleri Nasıl Kullanıldı ve Neler Bilerek Değiştirildi?
-| Belif Kaynağı | TusAnkiM Karşılığı | Neden Değiştirildi / Ne Düzeltildi? |
+| Belif Kaynağı | TusAnkim Karşılığı | Neden Değiştirildi / Ne Düzeltildi? |
 | --- | --- | --- |
 | `astro.config.mjs`, `postcss.config.mjs`, `tailwind.css`, `schema.ts`, `sitemap.xml.ts`, `vercel.json` | Doğrudan `website/` içine taşındı | Astro 7 `@astrojs/tailwind` kullanmadığı için `postcss.config.mjs` + `tailwind.css` sırası korundu; `sitemap.xml.ts` Astro 7 yerleşik sitemap hatasına karşı korundu; LG/Beymen/Facebook meta etiketleri temizlendi. |
 | `Sansa Pro` fontları | **ALINMADI** → `@fontsource/plus-jakarta-sans` | **Lisans sınırı:** `Sansa Pro` LG/belif'in ticari lisanslı fontudur; kesinlikle kopyalanamaz. `@fontsource/plus-jakarta-sans` (latin + latin-ext) yerel paketlenerek hem Türkçe `İ/ı/ğ/ş/ö/ü/ç` tam desteği hem sıfır dış font çağrısı (katı CSP) sağlandı. |
 | `FaqTabs.astro` | Sıfırdan WAI-ARIA `tablist`/`tab`/`tabpanel` olarak yeniden yazıldı | Belif'in radyo-girdi yaklaşımında `global.css:596` klavye odağında tüm sekme etiketlerini aynı anda çerçeveliyordu. Yeni sürümde `hidden="until-found"` + `beforematch` + ok/Home/End tuşları var. |
 | `CatalogFilters.astro` | Yalnızca UX deseni alındı → `referanslar.astro` | Belif sürümü 21 kozmetik DOM kartını gizliyordu; 1.195 TUS sorusunu ilk HTML'e gömmek yerine SSR'da 24 örnek kart basılıp tam veri `/data/references.json` üzerinden çekiliyor. |
 | `BeforeAfter.astro`, `StoryBands.astro`, `Scroller.astro`, `Header.astro`, `Footer.astro` | Prop tabanlı temiz uyarlama | Kozmetik metinleri ve sabit `#01aef0` / `text-ink/45` (`3.19:1`, AA ihlali) kaldırıldı; `Header` ve `SearchModal` yerel `<dialog>` (`showModal()` + `closedby="any"`) standardına geçirildi. |
-| `src/config.ts` | `website/src/config.ts` | Belif'in gerçek boolean anahtar deseni (`PUBLIC`, `LEGAL_PAGES`) üzerine TusAnkiM anahtarları (`SHOW_SPONSORS`, `SHOW_PRICING_PROMO`, `PRICING_MODE`) kuruldu. |
+| `src/config.ts` | `website/src/config.ts` | Belif'in gerçek boolean anahtar deseni (`PUBLIC`, `LEGAL_PAGES`) üzerine TusAnkim anahtarları (`SHOW_SPONSORS`, `SHOW_PRICING_PROMO`, `PRICING_MODE`) kuruldu. |
 
 ### 2.3. Neden `<iframe>` Yerine Yerel Canlı Kart Demosu (`#demo`)?
 - Kök `vercel.json` (`https://tusankim.vercel.app/`) güvenlik gereği `X-Frame-Options: SAMEORIGIN` başlığı gönderir; cross-origin `<iframe>` tarayıcı tarafından engellenir.
@@ -718,7 +718,7 @@ Ana Expo / React Native uygulamasından tamamen izole, sıfır çalışma zaman�
    - `website/public/` veya `website/dist/` içine **asla** ham `.apkg` / `.tuspack` konmaz.
    - `Cloze-AnKingMaster`, `Basic (type in the answer)-26ee6` not türü adları, `[sound:...]` ve doğrulanmamış ham `<img>` etiketleri `build-data.mjs` tarafından temizlenir ve `verify-site.mjs` tarafından denetlenir.
 4. **Anki Marka & Ürün Gerçeği (`AGENTS.md` Kural #5):**
-   - Her sayfanın alt bilgisinde *"TusAnkiM bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir."* beyanı zorunludur.
+   - Her sayfanın alt bilgisinde *"TusAnkim bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir."* beyanı zorunludur.
    - Uygulama bugün **iPhone + Web tarayıcı (Mac, Windows, iPad, Android tarayıcı)** üzerinde aktiftir; `.apkg`/`.colpkg` taşınabilirliği **kişisel desteler** içindir (`docs/user-guide/tr/17-tus-card-pack.md` gereği BKA paketi ilerlemesi dışa aktarılmaz). **Otomatik Bulut Eşitleme, Yerel Android Uygulaması ve TUS Tercih Simülasyonu** dürüstçe *"Yakında"* rozetiyle işaretlenmiştir.
 5. **Güncel TUS Mevzuatı (`/puan-hesapla/`):**
    - Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliği uyarınca puan kesintisi **`%5`** (eski `%2` değil) olarak uygulanır ve hesaplayıcıda etkileşimli `#puan-kesinti` (`× 0,95`) anahtarı vardır.
@@ -828,7 +828,7 @@ komutu yerel dağıtım çıktısını da üretir.
 - Süreler ve eğriler `lib/motion.ts` kaynağından `website/src/layouts/Layout.astro`
   tarafından CSS değişkenlerine çevrilir; `dialog::backdrop` üzerinde de açıkça tanımlanır.
   Referanslar: Hisse Analizi `0fb5221` / `800b587`, Yemek Takibi `1dc787d3`,
-  TusAnkiM mobil `3f7a7de1` / `7c7bad41`, Belif `d3e9e78` / `069fb8e`.
+  TusAnkim mobil `3f7a7de1` / `7c7bad41`, Belif `d3e9e78` / `069fb8e`.
 - `website/src/styles/motion.css`: etkin düğmeler ve planlayıcı seçimleri %97 / 150 ms
   basma geri bildirimi verir. Native select korunur; alan ve gezinme çizgisi kısa geçişlerle
   yanıt verir. Kart cevabı, puan, sayaç ve hesaplama sonuçları animasyon beklemez.

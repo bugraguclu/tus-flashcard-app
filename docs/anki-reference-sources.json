@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastVerified": "2026-11-29",
-  "product": "TusAnkiM",
+  "product": "TusAnkim",
   "sources": [
     {
       "id": "tusbuddy-stopwatch-observed-11-7",
@@ -205,7 +205,7 @@
       "priority": 1,
       "platform": "cross-platform deck-option behavior",
       "url": "https://docs.ankiweb.net/manual/deck-options",
-      "useFor": ["presets", "rename current preset", "separate subdeck presets", "save to all subdecks", "daily limits", "deliberate TusAnkiM divergence: uncapped daily new cards with preserved package limit metadata", "learning and lapse steps", "display order", "burying", "audio", "timers", "auto advance", "easy days", "SM-2 advanced settings"]
+      "useFor": ["presets", "rename current preset", "separate subdeck presets", "save to all subdecks", "daily limits", "deliberate TusAnkim divergence: uncapped daily new cards with preserved package limit metadata", "learning and lapse steps", "display order", "burying", "audio", "timers", "auto advance", "easy days", "SM-2 advanced settings"]
     },
     {
       "id": "anki-manual-preferences",
@@ -291,21 +291,21 @@
       "priority": 1,
       "platform": "iOS and iPadOS deck list",
       "url": "https://docs.ankiweb.net/ankimobile/deck-list",
-      "useFor": ["tapping a deck switches to study mode", "deck actions kept off the tap target", "deck count categories; TusAnkiM column layout is product-specific", "short tap remains study; TusAnkiM product-specific 450 ms row hold is opt-in (default off), with a direct Settings link, locked catalog notice and accessible Move deck picker; existing move/reorder persistence, not an Anki gesture claim; lib/deckNameButton.test.ts, lib/deckMovementSafety.test.ts, lib/deckMovementUi.test.ts and lib/deckDropTarget.test.ts"]
+      "useFor": ["tapping a deck switches to study mode", "deck actions kept off the tap target", "deck count categories; TusAnkim column layout is product-specific", "short tap remains study; TusAnkim product-specific 450 ms row hold is opt-in (default off), with a direct Settings link, locked catalog notice and accessible Move deck picker; existing move/reorder persistence, not an Anki gesture claim; lib/deckNameButton.test.ts, lib/deckMovementSafety.test.ts, lib/deckMovementUi.test.ts and lib/deckDropTarget.test.ts"]
     },
     {
       "id": "ankimobile-study-screen",
       "priority": 1,
       "platform": "iOS and iPadOS reviewer layout",
       "url": "https://docs.ankiweb.net/ankimobile/study-screen",
-      "useFor": ["remaining counts at the bottom of the study screen", "count visibility; TusAnkiM title/time toolbar layout is product-specific", "answer buttons in the bottom area", "next times above the answer buttons", "tap anywhere to show the answer"]
+      "useFor": ["remaining counts at the bottom of the study screen", "count visibility; TusAnkim title/time toolbar layout is product-specific", "answer buttons in the bottom area", "next times above the answer buttons", "tap anywhere to show the answer"]
     },
     {
       "id": "ankimobile-preferences",
       "priority": 1,
       "platform": "iOS and iPadOS preferences",
       "url": "https://docs.ankiweb.net/ankimobile/preferences",
-      "useFor": ["review feedback", "tools overlay", "typed answers", "nine-zone question and answer taps", "interactive tap pass-through", "swipes", "general settings", "TusAnkiM-specific settings responsiveness: display/control/audio/notification changes retain the live queue; lib/studyDataSettings.test.ts, lib/appContextIsolation.test.ts, lib/settingsScreen.test.ts", "study notifications", "media maintenance"]
+      "useFor": ["review feedback", "tools overlay", "typed answers", "nine-zone question and answer taps", "interactive tap pass-through", "swipes", "general settings", "TusAnkim-specific settings responsiveness: display/control/audio/notification changes retain the live queue; lib/studyDataSettings.test.ts, lib/appContextIsolation.test.ts, lib/settingsScreen.test.ts", "study notifications", "media maintenance"]
     },
     {
       "id": "ankimobile-tts",
@@ -326,7 +326,7 @@
       "priority": 1,
       "platform": "cross-platform browser behavior",
       "url": "https://docs.ankiweb.net/manual/browsing#table-modes",
-      "useFor": ["card and note table modes", "selection scope", "browser row semantics", "row context for the local question/answer preview opened from a thumbnail (TusAnkiM-specific UI; no Anki parity claim)", "Notes-mode row aggregation and first-card semantics", "flag filtering", "rows matching the active search", "Change Deck out of a filtered deck", "Due column New #N for new cards", "Deck column naming the home deck of a filtered card", "App-specific contextual filter-count presentation uses the same live search scope; lib/browserFilterCounts.test.ts"]
+      "useFor": ["card and note table modes", "selection scope", "browser row semantics", "row context for the local question/answer preview opened from a thumbnail (TusAnkim-specific UI; no Anki parity claim)", "Notes-mode row aggregation and first-card semantics", "flag filtering", "rows matching the active search", "Change Deck out of a filtered deck", "Due column New #N for new cards", "Deck column naming the home deck of a filtered card", "App-specific contextual filter-count presentation uses the same live search scope; lib/browserFilterCounts.test.ts"]
     },
     {
       "id": "w3c-aria-checkbox-state",
@@ -551,7 +551,7 @@
       "url": "https://support.apple.com/en-ca/guide/iphone/iph0f3ebb1dd/ios",
       "useFor": [
         "manual cropping and standard preset ratio choices on iPhone",
-        "TusAnkiM product policy, independently implemented: fixed presets use the largest fitting frame, Original restores the whole turned photo, and Free preserves the current frame; lib/photoCrop.test.ts and lib/photoEdit.test.ts"
+        "TusAnkim product policy, independently implemented: fixed presets use the largest fitting frame, Original restores the whole turned photo, and Free preserves the current frame; lib/photoCrop.test.ts and lib/photoEdit.test.ts"
       ]
     },
     {
@@ -706,7 +706,7 @@
       "priority": 3,
       "platform": "cross-platform deck option ranges",
       "url": "https://github.com/ankitects/anki/blob/main/rslib/src/deckconfig/mod.rs",
-      "useFor": ["ensure_deck_config_values_valid: a preset value outside Anki's range is replaced by the default when read; TusAnkiM keeps a legacy stored value until it is edited (documented difference)", "the ranges the SM-2 oracle presets stay inside"]
+      "useFor": ["ensure_deck_config_values_valid: a preset value outside Anki's range is replaced by the default when read; TusAnkim keeps a legacy stored value until it is edited (documented difference)", "the ranges the SM-2 oracle presets stay inside"]
     },
     {
       "id": "anki-remaining-queue-reviewer",
@@ -1599,7 +1599,7 @@
       "priority": 1,
       "platform": "cross-platform card generation and maintenance behavior",
       "url": "https://docs.ankiweb.net/manual/templates/generation#card-generation-%26-deletion",
-      "useFor": ["saving a note type whose front changed or that gained a card type gives its notes the cards they are missing", "no other note-type save creates a card (fields added or moved, fields no front shows renamed or removed, names, backs, styling); measured in Anki 26.09.3 by scripts/anki-oracle/notetype_card_generation.py", "a generated card joins its siblings' home deck; Anki uses the Default deck when they are split, TusAnkiM the note's first card"]
+      "useFor": ["saving a note type whose front changed or that gained a card type gives its notes the cards they are missing", "no other note-type save creates a card (fields added or moved, fields no front shows renamed or removed, names, backs, styling); measured in Anki 26.09.3 by scripts/anki-oracle/notetype_card_generation.py", "a generated card joins its siblings' home deck; Anki uses the Default deck when they are split, TusAnkim the note's first card"]
     },
     {
       "id": "anki-source-render-card-empty-front",

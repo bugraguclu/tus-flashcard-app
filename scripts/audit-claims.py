@@ -394,7 +394,7 @@ def main():
             if not parts.hostname or parts.username or parts.password or port or parts.hostname in ('localhost', '127.0.0.1', '0.0.0.0') or re.search(r'\{|\}|\$|\*|…', url):
                 return {'id': row['id'], 'url': url, 'result': 'not-requested-nonpublic-or-template'}
             try:
-                req = Request(url, headers={'User-Agent': 'TusAnkiM-SourceAudit/1.0'})
+                req = Request(url, headers={'User-Agent': 'TusAnkim-SourceAudit/1.0'})
                 with urlopen(req, timeout=12) as res:
                     sample = res.read(16000)
                     return {'id': row['id'], 'url': url, 'status': res.status, 'finalUrl': res.url,

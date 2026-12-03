@@ -1,6 +1,6 @@
 {
   "date": "2026-10-22",
-  "scope": "Ankitus referans sayfasının 2026 Ağustos TUS olarak sunduğu 200 soruluk metin seti ve bu sayfada gösterilen kanıtlar ile güncel TusAnkiM/BKA kataloğunun geriye dönük karşılaştırması.",
+  "scope": "Ankitus referans sayfasının 2026 Ağustos TUS olarak sunduğu 200 soruluk metin seti ve bu sayfada gösterilen kanıtlar ile güncel TusAnkim/BKA kataloğunun geriye dönük karşılaştırması.",
   "catalog": {
     "notes": 7721,
     "cards": 9575,
@@ -202,7 +202,7 @@
   },
   "limitations": [
     "Bu 200 maddelik kaynak seti Ankitus sayfasından gelir; yalnız 20 maddenin resmi açık ÖSYM kitapçığı ile çapraz kontrolü vardır. Kalan 180 soru resmi tam kitapçık olarak bağımsız doğrulanmadı.",
-    "Soru ve kart metninin bugünkü hali değerlendirilir; sınavdan önce dondurulmuş Ankitus veya TusAnkiM sürümü doğrulanmadı.",
+    "Soru ve kart metninin bugünkü hali değerlendirilir; sınavdan önce dondurulmuş Ankitus veya TusAnkim sürümü doğrulanmadı.",
     "Ankitus hakkında ölçülen, yalnız bu sayfada gösterilen referansların işaretli cevabı metinsel olarak desteklemesidir. Satış destesinin tamamı, kartların orada bulunması veya tıbbi doğruluğu doğrulanmadı.",
     "AI destekli ön değerlendirmedir; bağımsız TUS uzmanı onayı yoktur.",
     "Kendi kataloğumuz metin araması ve hedefli görsel inceleme ile değerlendirildi; kapsamlı medya OCR yapılmadı.",

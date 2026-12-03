@@ -121,6 +121,6 @@ simulator and deterministic results above cover their stated environments only.
 - `npm run build:web`: PASS — final production export, including the permission fix.
 - Native Release build and the five-block keyboard/relaunch XCTest: passed as recorded above.
 
-Anki card-time integration and the collection's study-day rollover remain TusAnkiM product
+Anki card-time integration and the collection's study-day rollover remain TusAnkim product
 rules. This record establishes the listed stopwatch flows, not complete Anki compatibility or
 all OS integrations offered by another application.

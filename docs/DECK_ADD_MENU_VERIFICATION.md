@@ -16,7 +16,7 @@ footer keeps the original single-button clearance. On iOS, selecting an action
 waits for the menu's onDismiss before opening the existing form or editor, so UIKit
 does not receive two overlapping modal presentations.
 
-This is a TusAnkiM presentation change; it changes no Anki-facing capability,
+This is a TusAnkim presentation change; it changes no Anki-facing capability,
 scheduling, collection storage or action destination.
 
 ## Verification

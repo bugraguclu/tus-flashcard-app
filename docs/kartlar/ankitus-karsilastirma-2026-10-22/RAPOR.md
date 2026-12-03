@@ -1,10 +1,10 @@
-# Ankitus referansları ve TusAnkiM karşılaştırması
+# Ankitus referansları ve TusAnkim karşılaştırması
 
 **22 Ekim 2026 — 200 maddelik site seti, güncel 9.575 kart / 7.721 not.**
 
-**Sonuç: TusAnkiM kataloğunda 43 doğrudan + 10 tek adımlı = 53/200 soru (%26,5) için çözüm desteği bulundu. Tam soru kökü olarak birebir eşleşme: 0/200.** Bu iki ölçüm farklıdır: aynı soruyu çözdüren bilgi bulunması, uzun sınav sorusunun kartta birebir bulunması değildir.
+**Sonuç: TusAnkim kataloğunda 43 doğrudan + 10 tek adımlı = 53/200 soru (%26,5) için çözüm desteği bulundu. Tam soru kökü olarak birebir eşleşme: 0/200.** Bu iki ölçüm farklıdır: aynı soruyu çözdüren bilgi bulunması, uzun sınav sorusunun kartta birebir bulunması değildir.
 
-| TusAnkiM ölçütü | Soru | Oran |
+| TusAnkim ölçütü | Soru | Oran |
 |---|---:|---:|
 | Doğrudan çözüm desteği | 43 | %21,5 |
 | Tek adımlı çıkarımla destek | 10 | %5,0 |
@@ -74,7 +74,7 @@ Paket SHA-256: `7428ba681ef026f805ac73796798054f2da82150a7b12c8b51017b2bfd7865a9
 ## Ek sınırlamalar
 
 - Bu 200 maddelik kaynak seti Ankitus sayfasından gelir; yalnız 20 maddenin resmi açık ÖSYM kitapçığı ile çapraz kontrolü vardır. Kalan 180 soru resmi tam kitapçık olarak bağımsız doğrulanmadı.
-- Soru ve kart metninin bugünkü hali değerlendirilir; sınavdan önce dondurulmuş Ankitus veya TusAnkiM sürümü doğrulanmadı.
+- Soru ve kart metninin bugünkü hali değerlendirilir; sınavdan önce dondurulmuş Ankitus veya TusAnkim sürümü doğrulanmadı.
 - Ankitus hakkında ölçülen, yalnız bu sayfada gösterilen referansların işaretli cevabı metinsel olarak desteklemesidir. Satış destesinin tamamı, kartların orada bulunması veya tıbbi doğruluğu doğrulanmadı.
 - AI destekli ön değerlendirmedir; bağımsız TUS uzmanı onayı yoktur.
 - Kendi kataloğumuz metin araması ve hedefli görsel inceleme ile değerlendirildi; kapsamlı medya OCR yapılmadı.

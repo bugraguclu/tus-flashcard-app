@@ -8,7 +8,7 @@ Mevcut yorumlama/grade/undo ve kuyruk davranışı; kişisel öğrenme veya fizi
 
 Yerel kanıt: [lib/reviewerPresentation.ts](../../lib/reviewerPresentation.ts) — visibleReviewerGrades; Again failing, other grades passing; [lib/reviewerPresentation.test.ts](../../lib/reviewerPresentation.test.ts) — two-button mode and undo availability; [app/(tabs)/index.tsx](../../app/(tabs)/index.tsx) — showNextReviewTimes and answer controls; [lib/reviewerUndoSafety.test.ts](../../lib/reviewerUndoSafety.test.ts) — Undo durable/stale-step safety; [lib/studyQueue.dailyLimits.test.ts](../../lib/studyQueue.dailyLimits.test.ts) — Due limits and unlimited new cards.
 
-[Anki Manual — Studying](https://docs.ankiweb.net/manual/studying) — Answer Buttons ve Fuzz bölümleri okundu; Again/Hard/Good/Easy anlamı; bütün TusAnkiM seçeneklerinin uygulandığı anlamına gelmez.
+[Anki Manual — Studying](https://docs.ankiweb.net/manual/studying) — Answer Buttons ve Fuzz bölümleri okundu; Again/Hard/Good/Easy anlamı; bütün TusAnkim seçeneklerinin uygulandığı anlamına gelmez.
 
 ## START-MODEL
 
@@ -68,7 +68,7 @@ iPhone veritabanı/web deposu ve paket varlığı. İlk web yüklemesi/indirme a
 
 Yerel kanıt: [lib/db.ts](../../lib/db.ts) — Native database initialization; [lib/webDb.ts](../../lib/webDb.ts) — IndexedDB persistence; [lib/webDb.test.ts](../../lib/webDb.test.ts) — Durable browser write/reload safety; [lib/bkaCatalog.ts](../../lib/bkaCatalog.ts) — loadBundledPackage and asset.downloadAsync; [lib/bkaCatalogAsset.ts](../../lib/bkaCatalogAsset.ts) — Bundled tuspack require; [docs/IOS_RELEASE_CHECKLIST.md](../../docs/IOS_RELEASE_CHECKLIST.md) — Named offline/native release checks remain separate.
 
-[Apple — iPhone/iPad storage](https://support.apple.com/en-us/108429) — ABD resmî sayfasında Use your device to check its storage okundu; en-gb denemesi 429 verdi; Offload App veri korur; Delete App uygulama ve ilgili veriyi siler. Gerçek TusAnkiM cihaz silme testi değildir.
+[Apple — iPhone/iPad storage](https://support.apple.com/en-us/108429) — ABD resmî sayfasında Use your device to check its storage okundu; en-gb denemesi 429 verdi; Offload App veri korur; Delete App uygulama ve ilgili veriyi siler. Gerçek TusAnkim cihaz silme testi değildir.
 
 ## START-PACK
 

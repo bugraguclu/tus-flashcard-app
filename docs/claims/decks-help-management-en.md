@@ -536,13 +536,13 @@ Kanıt: [DECK-DRAG](decks-help-evidence.md#deck-drag).
 
 [docs/user-guide/en/04-decks.md:215](../../docs/user-guide/en/04-decks.md#L215) — **Metin/kapsam düzeltildi**.
 
-Metin: > **Different from Anki:** The official desktop Anki manual describes an alphabetical deck list. > TusAnkiM lets you reorder eligible siblings by dragging; new decks are appended.
+Metin: > **Different from Anki:** The official desktop Anki manual describes an alphabetical deck list. > TusAnkim lets you reorder eligible siblings by dragging; new decks are appended.
 
-Resmî Getting Started alfabetik listeyi tarif eder; her eklenti/gelecek sürüm için her zaman genellemesi kaldırıldı. TusAnkiM sibling order farklıdır.
+Resmî Getting Started alfabetik listeyi tarif eder; her eklenti/gelecek sürüm için her zaman genellemesi kaldırıldı. TusAnkim sibling order farklıdır.
 
 Kanıt: [DECK-NAMES](decks-help-evidence.md#deck-names).
 
-Önce: > **Different from Anki:** Anki on the desktop always sorts decks alphabetically. In TusAnkiM you > can drag decks on the same level into any order you like; new decks are added at the end.
+Önce: > **Different from Anki:** Anki on the desktop always sorts decks alphabetically. In TusAnkim you > can drag decks on the same level into any order you like; new decks are added at the end.
 
 ## DECKS-EN-081
 

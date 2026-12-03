@@ -1,4 +1,4 @@
-# TusAnkiM — son 5 TUS ile kart kapsamı ön incelemesi
+# TusAnkim — son 5 TUS ile kart kapsamı ön incelemesi
 
 **22 Ekim 2026. Güncel 9.575 kart / 7.721 not üzerinden.**
 

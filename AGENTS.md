@@ -1,4 +1,4 @@
-# TusAnkiM engineering contract
+# TusAnkim engineering contract
 
 This file applies to the entire repository. Every AI agent and human contributor must read
 `docs/ANKI_COMPATIBILITY.md` and `docs/IOS_RELEASE_CHECKLIST.md` before changing product
@@ -104,7 +104,7 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
 
 ## Product direction
 
-- TusAnkiM is an independent, local-first alternative to Anki, not an Anki-branded product.
+- TusAnkim is an independent, local-first alternative to Anki, not an Anki-branded product.
 - iPhone is the sole release target. Preserve iOS safe areas, native back gestures, file
   hand-off, keyboard behaviour, accessibility labels, and recoverable data flows.
 - Keep web working as the local/CI regression target. `vercel.json` also publishes it as the

@@ -166,13 +166,13 @@ Kanıt: [DECK-SHORTCUT](decks-help-evidence.md#deck-shortcut).
 
 [docs/user-guide/en/04-decks.md:292](../../docs/user-guide/en/04-decks.md#L292) — **Metin/kapsam düzeltildi**.
 
-Metin: Running the shortcut passes the deck link to TusAnkiM. Cancelling the add sheet creates no shortcut. See Shortcuts and automation for Siri/Home Screen use.
+Metin: Running the shortcut passes the deck link to TusAnkim. Cancelling the add sheet creates no shortcut. See Shortcuts and automation for Siri/Home Screen use.
 
 NSUserActivity deckURL route'u iletilir; cancel completion shortcut oluşturmaz. Siri/HomeScreen çalışma biçimi bağlı makalede ayrıca incelenecek.
 
 Kanıt: [DECK-SHORTCUT](decks-help-evidence.md#deck-shortcut); [DECK-NAV](decks-help-evidence.md#deck-nav).
 
-Önce: Running the shortcut opens TusAnkiM straight on that deck's study screen. If you close the window instead, nothing changes. To run the shortcut with Siri or from the Home Screen, see Shortcuts and automation.
+Önce: Running the shortcut opens TusAnkim straight on that deck's study screen. If you close the window instead, nothing changes. To run the shortcut with Siri or from the Home Screen, see Shortcuts and automation.
 
 ## DECKS-EN-105
 
@@ -288,13 +288,13 @@ Kanıt: [DECK-PICKER](decks-help-evidence.md#deck-picker); [DECK-NAV](decks-help
 
 [docs/user-guide/en/04-decks.md:329](../../docs/user-guide/en/04-decks.md#L329) — **Metin/kapsam düzeltildi**.
 
-Metin: > **In the web version:** At least 768 CSS px of width shows a permanent sidebar beside study. > **TusAnkiM** at the top returns to Decks. The middle shows the active deck tree (badges are total > cards), or **All Subjects** and subjects with no deck selected. The lower section links to > **Card Browser**, **Stats**, **Stopwatch**, **Study Calendar**, **Decks** and **Settings**. > Narrow screens have no permanent bar; a navigation drawer can be available depending on > settings and screen. The portrait iPhone release layout does not use the permanent wide bar.
+Metin: > **In the web version:** At least 768 CSS px of width shows a permanent sidebar beside study. > **TusAnkim** at the top returns to Decks. The middle shows the active deck tree (badges are total > cards), or **All Subjects** and subjects with no deck selected. The lower section links to > **Card Browser**, **Stats**, **Stopwatch**, **Study Calendar**, **Decks** and **Settings**. > Narrow screens have no permanent bar; a navigation drawer can be available depending on > settings and screen. The portrait iPhone release layout does not use the permanent wide bar.
 
 >=768 width ve Sidebar tree/navigation/badge kodu; dar drawer ayarı iPhone'da hiçsidebar yok genellemesini sınırlar. Geniş portrait release target ayrıdır.
 
 Kanıt: [DECK-NAV](decks-help-evidence.md#deck-nav).
 
-Önce: > **In the web version:** If the window is at least 768 pixels wide, a permanent sidebar appears to > the left of the study screen. **TusAnkiM** at the top returns to Decks. In the middle is the > tree of the deck you are studying (badges show total card counts), or **All Subjects** and the > subjects when no deck is selected. At the bottom are **Card Browser**, **Stats**, **Stopwatch**, > **Study Calendar**, **Decks** and **Settings**. The iPhone app has no sidebar.
+Önce: > **In the web version:** If the window is at least 768 pixels wide, a permanent sidebar appears to > the left of the study screen. **TusAnkim** at the top returns to Decks. In the middle is the > tree of the deck you are studying (badges show total card counts), or **All Subjects** and the > subjects when no deck is selected. At the bottom are **Card Browser**, **Stats**, **Stopwatch**, > **Study Calendar**, **Decks** and **Settings**. The iPhone app has no sidebar.
 
 ## DECKS-EN-116
 

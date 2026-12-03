@@ -200,7 +200,7 @@ Kanıt: [START-IMPORT](start-help-evidence.md#start-import).
 
 [docs/user-guide/en/03-quick-start.md:80](../../docs/user-guide/en/03-quick-start.md#L80) — **Kod/native sınırı**.
 
-Metin: 2. In the **Files** app, tap the file and choose TusAnkiM from the share menu. Or, in TusAnkiM, go to **⋮ › Import › Choose File**.
+Metin: 2. In the **Files** app, tap the file and choose TusAnkim from the share menu. Or, in TusAnkim, go to **⋮ › Import › Choose File**.
 
 Document types/URL handler ve Import route mevcut; iOS Files paylaşım smoke’u açık.
 
@@ -220,13 +220,13 @@ Kanıt: [START-IMPORT](start-help-evidence.md#start-import).
 
 [docs/user-guide/en/03-quick-start.md:84](../../docs/user-guide/en/03-quick-start.md#L84) — **Destructive işlem kapsamı**.
 
-Metin: If you want to move your whole Anki collection, read Using TusAnkiM with Anki first: a collection replacement replaces the existing cards. Check options and the affected scope; the app requires a safety backup and explicit confirmation before replacing the collection.
+Metin: If you want to move your whole Anki collection, read Using TusAnkim with Anki first: a collection replacement replaces the existing cards. Check options and the affected scope; the app requires a safety backup and explicit confirmation before replacing the collection.
 
 colpkg replace confirmAsync ve restorable safety snapshot zorunluluğu source/testte. Yedek almadan değiştirme önerilmez.
 
 Kanıt: [START-IMPORT](start-help-evidence.md#start-import); [START-BACKUP](start-help-evidence.md#start-backup).
 
-Önce: If you want to move your whole Anki collection, read Using TusAnkiM with Anki first: a collection package replaces the cards you already have.
+Önce: If you want to move your whole Anki collection, read Using TusAnkim with Anki first: a collection package replaces the cards you already have.
 
 ## START-QUICK-START-EN-22
 

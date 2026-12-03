@@ -270,13 +270,13 @@ Kanıt: [DECK-COUNT](decks-help-evidence.md#deck-count).
 
 [docs/user-guide/en/04-decks.md:79](../../docs/user-guide/en/04-decks.md#L79) — **Metin/kapsam düzeltildi**.
 
-Metin: > **Different from Anki:** TusAnkiM applies no daily quota to eligible new cards in regular decks; > **New** may number in the thousands in the TUS pack. Suspension, burying and filtered reservations > still affect eligibility. **Review** has daily caps. Filtered sessions have their own gathering > and count limits. See Deck options.
+Metin: > **Different from Anki:** TusAnkim applies no daily quota to eligible new cards in regular decks; > **New** may number in the thousands in the TUS pack. Suspension, burying and filtered reservations > still affect eligibility. **Review** has daily caps. Filtered sessions have their own gathering > and count limits. See Deck options.
 
 Uncapped-new ürün politikası normal uygun kartlar içindir; filtrelenmiş build/9999 sayım sınırları ayrıca var. Tüm Anki kuyruk eşitliği iddia edilmez.
 
 Kanıt: [DECK-COUNT](decks-help-evidence.md#deck-count).
 
-Önce: > **Different from Anki:** TusAnkiM has no daily limit for new cards. The **New** column therefore > shows every new card in the deck; for the TUS Kartları pack it can be in the thousands. The > **Review** column is capped by the daily review limit as in Anki. > See Deck options.
+Önce: > **Different from Anki:** TusAnkim has no daily limit for new cards. The **New** column therefore > shows every new card in the deck; for the TUS Kartları pack it can be in the thousands. The > **Review** column is capped by the daily review limit as in Anki. > See Deck options.
 
 ## DECKS-EN-026
 
@@ -304,13 +304,13 @@ Kanıt: [DECK-MENU](decks-help-evidence.md#deck-menu); [DECK-OVERVIEW](decks-hel
 
 [docs/user-guide/en/04-decks.md:94](../../docs/user-guide/en/04-decks.md#L94) — **Metin/kapsam düzeltildi**.
 
-Metin: > **Different from Anki:** Desktop Anki first shows the overview and **Study Now** button. > As in AnkiMobile, tapping a deck name in TusAnkiM opens study; a ready card's question appears > if one is available.
+Metin: > **Different from Anki:** Desktop Anki first shows the overview and **Study Now** button. > As in AnkiMobile, tapping a deck name in TusAnkim opens study; a ready card's question appears > if one is available.
 
 Anki masaüstü Study Overview ile resmî AnkiMobile tap-to-study metni karşılaştırıldı. Boş kuyrukta soru garantisi yok.
 
 Kanıt: [DECK-NAV](decks-help-evidence.md#deck-nav).
 
-Önce: > **Different from Anki:** In Anki on the desktop, clicking a deck first shows its overview. In > TusAnkiM, as in AnkiMobile, studying starts as soon as you tap.
+Önce: > **Different from Anki:** In Anki on the desktop, clicking a deck first shows its overview. In > TusAnkim, as in AnkiMobile, studying starts as soon as you tap.
 
 ## DECKS-EN-029
 

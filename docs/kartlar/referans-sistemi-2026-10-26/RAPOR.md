@@ -1,4 +1,4 @@
-# TusAnkiM referans sistemi — çıkmış TUS analizi
+# TusAnkim referans sistemi — çıkmış TUS analizi
 
 **26 Ekim 2026 · rea arşivi (54 sınav, 11.604 soru) · BKA TUS kataloğu (7.721 not / 9.575 kart) · Referans.pdf (Tusworld)**
 
@@ -38,7 +38,7 @@ bir cetvel; ayrıca sınav öncesi sürüm ve editör onayı sütunları var.
 | Sınav x Ders | 54 sınav × 11 ders soru sayısı ve destek oranı (son 6 sınav ölçüm, öncekiler "~" ile tahmin) |
 | Referans Şablonu | Yeni sınav dönemleri için boş şablon: açılır listeli rozet, güven, bayrak ve editör onayı |
 | 1 Anatomi … 11 Küçük Stajlar | Her ders için arşivin tüm soruları (2026/2 → 2000/1), 35 sütun: soru, cevap, rozet, ölçülen bilgi, kanıt kartı (not/kart ID, deste, ön/arka yüz), eksik adım, zaman ilişkisi, bayrak, editör onayı |
-| Tusworld Kontrolü | Referans.pdf'in 200 sorusu: referans türü, kitap/sayfa, önceki Excel ile karşılaştırma, Ankitus ve TusAnkiM rozetleri |
+| Tusworld Kontrolü | Referans.pdf'in 200 sorusu: referans türü, kitap/sayfa, önceki Excel ile karşılaştırma, Ankitus ve TusAnkim rozetleri |
 | Önceki Çalışma Bulguları | Masaüstündeki eski Excel + HTML için 11 bulgu, kanıt ve öneriyle |
 | Ders Analizleri | 11 ders ajanının raporları |
 | Yöntem | Kaynaklar, ölçütler, hakem adımı, sınırlar |
@@ -72,7 +72,7 @@ güncel katalogladır (master, fbd7d94); 2026/2 dışında kartların sınav tar
 - **"Yalnız konu" payı her derste büyük.** En yüksek Anatomi (%64), FHE (%58) ve Küçük Stajlar'da (%56). Kartlar
   konuyu biliyor ama sorulan ilişkiyi vermiyor (bölüm 5).
 - **2026/2'de dört ölçüm yan yana:** bu çalışma 82/200, sınav öncesi sürüm 76/200, 22 Ekim çalışması 53/200,
-  Ankitus beyanı 181/200. İki TusAnkiM çalışması 52 soruda birlikte destek buluyor; yalnız bu çalışmanın
+  Ankitus beyanı 181/200. İki TusAnkim çalışması 52 soruda birlikte destek buluyor; yalnız bu çalışmanın
   desteklediği 30 sorunun 23'ü Dolaylı, yalnız 22 Ekim'in desteklediği soru 1 (K002). Fark büyük ölçüde iki kartın
   birleşimiyle ya da eş anlamlı terimle kurulan tek adımdan geliyor (ör. "faktör III = doku faktörü"; "sertralin
   SSRI'dır" + "OKB'de ilk seçenek SSRI"). Yazılı ölçüt bunlara izin veriyor, 22 Ekim çalışması daha katı okumuş. 22 Ekim çalışması ayrıca farklı bir
@@ -174,7 +174,7 @@ her soruya bir sayfa göstermesi beklenir; bu yüzden %97,5 ile kart tabanlı or
 | 2024/1 | 184/198 (%92,9) | 75/198 (%37,9) |
 | **Son 6 sınav** | **1.108/1.195 (%92,7)** | **521/1.195 (%43,6)** |
 
-2026/2'de bu ölçüyle Tusworld'e çok yakınız: Tusworld içerik 195/200, sayfa numaralı 193/200, TusAnkiM 192/200.
+2026/2'de bu ölçüyle Tusworld'e çok yakınız: Tusworld içerik 195/200, sayfa numaralı 193/200, TusAnkim 192/200.
 Tusworld'ün referans bulamadığı 5 sorunun (T44 manganez, T88 remimazolam, K10 Zenker, K16 NTRK, K71 CDC73) 5'inde
 de bizde konu kartı var, ama hiçbiri soruyu çözdürmüyor. Bizde kart olmayan 8 soruda ise Tusworld sayfa gösteriyor:
 T004 (SA düğümün yeri), T070 (kedi tırmığı lenfadeniti), K005 (platipne), K023 (fototerapi endikasyonları), K042
@@ -193,7 +193,7 @@ kanıtını neden zorunlu tutmamız gerektiğinin en somut örneği.
 
 ## 4. Önceki referans çalışmamızın (masaüstündeki Excel + HTML) kontrolü
 
-Doğru olanlar: 2026/2 TusAnkiM rozetleri 22 Ekim çalışmasıyla 200/200 aynı; Ankitus rozetleri yayımlanan
+Doğru olanlar: 2026/2 TusAnkim rozetleri 22 Ekim çalışmasıyla 200/200 aynı; Ankitus rozetleri yayımlanan
 161/20/19 ile uyumlu; Tusworld sayfa referansları 193 soruda PDF ile birebir; "Rea Çıkmış Sınavlar Kataloğu"
 54/54 sınavda arşivle uyumlu; 2026/2 cevap anahtarı rea ile 200/200 aynı; bütün not/kart kimlikleri güncel
 katalogda var. Excel'in "195" sayısı içerik açısından doğru (K71'i de yakalamış), yalnız etiketi yanlış.

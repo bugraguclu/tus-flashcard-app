@@ -562,7 +562,7 @@ Kanıt: [FSRS-HELP-DIFFERENCES](fsrs-help-claims.md#fsrs-help-differences); [FSR
 
 [docs/user-guide/en/07-fsrs.md:191](../../docs/user-guide/en/07-fsrs.md#L191) — **Kod/test kapsamı**.
 
-Metin: > - FSRS does not change the daily limit for new cards: TusAnkiM has no daily limit for new cards. > See Deck options.
+Metin: > - FSRS does not change the daily limit for new cards: TusAnkim has no daily limit for new cards. > See Deck options.
 
 FSRS günlük yeni kota politikasını değiştirmez; simülatör metadata limitini kuyruk limiti gibi okumamak gerekir.
 
@@ -582,7 +582,7 @@ Kanıt: [FSRS-HELP-DIFFERENCES](fsrs-help-claims.md#fsrs-help-differences).
 
 [docs/user-guide/en/07-fsrs.md:196](../../docs/user-guide/en/07-fsrs.md#L196) — **Paket alt kümesi kapsamı**.
 
-Metin: In decks you bring from Anki, the parameters, the desired and historical retention and the **Ignore reviews before** date are kept; 17- or 19-number parameter lists from older FSRS versions are converted to 21 numbers. See Using TusAnkiM with Anki.
+Metin: In decks you bring from Anki, the parameters, the desired and historical retention and the **Ignore reviews before** date are kept; 17- or 19-number parameter lists from older FSRS versions are converted to 21 numbers. See Using TusAnkim with Anki.
 
 Test edilmiş kişisel paket ayarları korunur; eski 17/19 parametre normalize edilir. Katalog dışa aktarma veya full-parity iddiası değildir.
 
@@ -632,7 +632,7 @@ Kanıt: [FSRS-HELP-LINKS](fsrs-help-claims.md#fsrs-help-links).
 
 [docs/user-guide/en/07-fsrs.md:206](../../docs/user-guide/en/07-fsrs.md#L206) — **Yönlendirme**.
 
-Metin: - Using TusAnkiM with Anki
+Metin: - Using TusAnkim with Anki
 
 Anki ile kullanma rehber bağlantısı; tüm paket özellikleri burada onaylanmaz.
 

@@ -6,13 +6,13 @@
 
 [docs/user-guide/en/01-welcome.md:16](../../docs/user-guide/en/01-welcome.md#L16) — **Kapsam düzeltildi**.
 
-Metin: TusAnkiM is a flashcard app made for people preparing for TUS, the Turkish medical specialty exam. Its spaced-repetition scheduler plans cards from your answers and settings; it does not measure the exact moment you will forget. You can write your own cards, import decks you made in Anki, or install the ready-made TUS card pack for free.
+Metin: TusAnkim is a flashcard app made for people preparing for TUS, the Turkish medical specialty exam. Its spaced-repetition scheduler plans cards from your answers and settings; it does not measure the exact moment you will forget. You can write your own cards, import decks you made in Anki, or install the ready-made TUS card pack for free.
 
 TUS adı kapakla karşılaştırıldı; unutma anı ölçülmez. Kişisel kart/import ve ücretsiz beta mevcut alt kümedir.
 
 Kanıt: [START-MODEL](start-help-evidence.md#start-model); [START-PACK](start-help-evidence.md#start-pack); [START-IMPORT](start-help-evidence.md#start-import).
 
-Önce: TusAnkiM is a flashcard app made for people preparing for TUS, the Turkish medical specialty exam. It uses spaced repetition: it shows you each card just before you are about to forget it. You can write your own cards, import decks you made in Anki, or install the ready-made TUS card pack for free.
+Önce: TusAnkim is a flashcard app made for people preparing for TUS, the Turkish medical specialty exam. It uses spaced repetition: it shows you each card just before you are about to forget it. You can write your own cards, import decks you made in Anki, or install the ready-made TUS card pack for free.
 
 ## START-WELCOME-EN-02
 
@@ -72,13 +72,13 @@ Kanıt: [START-STATS](start-help-evidence.md#start-stats).
 
 [docs/user-guide/en/01-welcome.md:39](../../docs/user-guide/en/01-welcome.md#L39) — **Dışa aktarma kapsamı düzeltildi**.
 
-Metin: - **Exchange data with Anki:** You can import/export supported personal `.apkg` and `.colpkg` packages and text files; the ready-made TUS pack and its progress are not exported. See format and scope limits in Import and export and Using TusAnkiM with Anki.
+Metin: - **Exchange data with Anki:** You can import/export supported personal `.apkg` and `.colpkg` packages and text files; the ready-made TUS pack and its progress are not exported. See format and scope limits in Import and export and Using TusAnkim with Anki.
 
 Paket/metin işlemleri kişisel veri alt kümesidir; TUS içeriği/ilerlemesi dışa verilmez.
 
 Kanıt: [START-IMPORT](start-help-evidence.md#start-import); [START-BACKUP](start-help-evidence.md#start-backup); [START-PACK](start-help-evidence.md#start-pack).
 
-Önce: - **Exchange data with Anki:** You can import and export `.apkg` and `.colpkg` packages and CSV/TSV/TXT files. See Import and export and Using TusAnkiM with Anki.
+Önce: - **Exchange data with Anki:** You can import and export `.apkg` and `.colpkg` packages and CSV/TSV/TXT files. See Import and export and Using TusAnkim with Anki.
 
 ## START-WELCOME-EN-08
 
@@ -166,7 +166,7 @@ Kanıt: [START-PACK](start-help-evidence.md#start-pack).
 
 [docs/user-guide/en/01-welcome.md:79](../../docs/user-guide/en/01-welcome.md#L79) — **Yayıncı amaç beyanı**.
 
-Metin: - **For education only.** TusAnkiM and the cards in it are for learning and exam preparation only. They are not medical advice, diagnosis, treatment recommendations or clinical decision support. For clinical decisions, rely on current official sources and qualified healthcare professionals.
+Metin: - **For education only.** TusAnkim and the cards in it are for learning and exam preparation only. They are not medical advice, diagnosis, treatment recommendations or clinical decision support. For clinical decisions, rely on current official sources and qualified healthcare professionals.
 
 Eğitim amacı bildirilir; tıbbi içerik doğruluğu, ruhsat veya klinik kullanım uygunluğu onaylanmaz.
 
@@ -176,7 +176,7 @@ Kanıt: [START-PUBLISHER](start-help-evidence.md#start-publisher).
 
 [docs/user-guide/en/01-welcome.md:83](../../docs/user-guide/en/01-welcome.md#L83) — **Yayıncı kimlik beyanı**.
 
-Metin: - **An independent project.** TusAnkiM works with Anki packages but is not part of Anki. It is not affiliated with or endorsed by Anki or Ankitects. Places where the app behaves differently from Anki are marked in this guide with **Different from Anki** notes.
+Metin: - **An independent project.** TusAnkim works with Anki packages but is not part of Anki. It is not affiliated with or endorsed by Anki or Ankitects. Places where the app behaves differently from Anki are marked in this guide with **Different from Anki** notes.
 
 Bağımsız ürün kimliği korunur; paket alt kümesi full client parity değildir. Kurumsal sözleşme araştırması yapılmadı.
 
@@ -248,7 +248,7 @@ Kanıt: [START-HELP](start-help-evidence.md#start-help).
 
 [docs/user-guide/en/01-welcome.md:105](../../docs/user-guide/en/01-welcome.md#L105) — **Yönlendirme**.
 
-Metin: - Using TusAnkiM with Anki
+Metin: - Using TusAnkim with Anki
 
 İlgili doküman/web hedefi; bütün hedef içeriğin semantik onayı değildir.
 

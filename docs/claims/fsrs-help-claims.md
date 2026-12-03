@@ -66,7 +66,7 @@ Yerel kanıtlar: [lib/fsrsCardInputs.ts](../../lib/fsrsCardInputs.ts) — withFs
 
 ### FSRS-HELP-LIMITS
 
-TusAnkiM günlük yeni kart kotası uygulamaz; metadata/simülasyon girdisi ile kuyruk politikası ayrılır.
+TusAnkim günlük yeni kart kotası uygulamaz; metadata/simülasyon girdisi ile kuyruk politikası ayrılır.
 
 Yerel kanıtlar: [lib/studyQueue.dailyLimits.test.ts](../../lib/studyQueue.dailyLimits.test.ts) — Unlimited new cards and review quotas; [docs/ANKI_COMPATIBILITY_NOTES.md](../../docs/ANKI_COMPATIBILITY_NOTES.md) — Daily limits and FSRS simulator differences.
 
@@ -650,7 +650,7 @@ Kanıt: [FSRS-HELP-DIFFERENCES](#fsrs-help-differences); [FSRS-HELP-OPTIMIZER](#
 
 [docs/user-guide/tr/07-fsrs.md:194](../../docs/user-guide/tr/07-fsrs.md#L194) — **Kod/test kapsamı**.
 
-Metin: > - FSRS, yeni kartların günlük sınırını değiştirmez: TusAnkiM'de yeni kartlar için günlük sınır > yoktur. Bkz. Deste seçenekleri.
+Metin: > - FSRS, yeni kartların günlük sınırını değiştirmez: TusAnkim'de yeni kartlar için günlük sınır > yoktur. Bkz. Deste seçenekleri.
 
 FSRS günlük yeni kota politikasını değiştirmez; simülatör metadata limitini kuyruk limiti gibi okumamak gerekir.
 

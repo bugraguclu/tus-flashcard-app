@@ -4,7 +4,7 @@ Pod::Spec.new do |s|
   s.summary        = 'Creates deck-specific Apple Shortcuts.'
   s.description    = 'Expo module for presenting and opening deck-specific iOS Shortcuts.'
   s.license        = { :type => 'MIT' }
-  s.author         = 'TusAnkiM'
+  s.author         = 'TusAnkim'
   s.homepage       = 'https://tusankim.com'
   s.platforms      = { :ios => '15.1' }
   s.swift_version  = '5.9'

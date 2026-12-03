@@ -1,4 +1,4 @@
-"""Generate next-state vectors from the installed Anki (oracle for TusAnkiM's FSRS engine).
+"""Generate next-state vectors from the installed Anki (oracle for TusAnkim's FSRS engine).
 
 Every case puts one card into a chosen state, asks Anki's backend for the four answer outcomes
 and records inputs + outputs. No queue is built, so the load balancer is off and plain fuzz

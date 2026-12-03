@@ -1,6 +1,6 @@
 {
   "analysis_date": "2026-10-22",
-  "scope": "Güncel TusAnkiM/BKA kataloğunun son beş TUS dönemindeki resmen yayımlanan yüzde10 sorularına geriye dönük AI destekli ön eşleştirmesi. Tam sınav kapsamı veya sınav öncesi yakalama iddiası değildir.",
+  "scope": "Güncel TusAnkim/BKA kataloğunun son beş TUS dönemindeki resmen yayımlanan yüzde10 sorularına geriye dönük AI destekli ön eşleştirmesi. Tam sınav kapsamı veya sınav öncesi yakalama iddiası değildir.",
   "catalog": {
     "source": "assets/catalog/bka-tus-complete.apkg",
     "sha256": "7428ba681ef026f805ac73796798054f2da82150a7b12c8b51017b2bfd7865a9",

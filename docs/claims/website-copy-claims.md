@@ -12,7 +12,7 @@ Bu kayıt iki kaynak dosyasının alanlarını kapsar; bütün web sayfalarını
 
 - `website/src/data/faqs.json/items/8/a`: Önce (bağlantı etiketleriyle): “FSRS-6, verdiğin yanıtlara göre kartların tekrar zamanını belirler. Her gün zamanı gelen kartlara döner, yeni kartları kendi tempona göre eklersin. Hedef hatırlama oranını ve öğrenme adımlarını FSRS rehberinden öğrenebilirsin.” Sonra: “Deste seçeneklerinden FSRS-6’yı açtığında, verdiğin yanıtlara göre kartların tekrar zamanı hesaplanır. Her gün zamanı gelen kartlara döner, yeni kartları kendi tempona göre eklersin. Hedef hatırlama oranını ve öğrenme adımlarını FSRS rehberinden öğrenebilirsin.”
 
-- `website/src/data/faqs.json/items/13/a`: Önce (bağlantı etiketleriyle): “TusAnkiM iPhone için geliştiriliyor. Mac, Windows, iPad ve Android tarayıcılarda web önizlemesini deneyebilirsin. Yerel Android uygulaması ve otomatik bulut eşitleme şu anda yok; her cihazdaki veriler ayrı tutulur. Cihaz değiştirmeden önce taşıma sınırlarını incele.” Sonra: “TusAnkiM iPhone için geliştiriliyor. Mac, Windows, iPad ve Android’de uyumlu bir tarayıcıyla web önizlemesini deneyebilirsin. Yerel Android sürümü sunmuyoruz; otomatik bulut eşitleme yok ve her cihazdaki veriler ayrı tutulur. Cihaz değiştirmeden önce taşıma sınırlarını incele.”
+- `website/src/data/faqs.json/items/13/a`: Önce (bağlantı etiketleriyle): “TusAnkim iPhone için geliştiriliyor. Mac, Windows, iPad ve Android tarayıcılarda web önizlemesini deneyebilirsin. Yerel Android uygulaması ve otomatik bulut eşitleme şu anda yok; her cihazdaki veriler ayrı tutulur. Cihaz değiştirmeden önce taşıma sınırlarını incele.” Sonra: “TusAnkim iPhone için geliştiriliyor. Mac, Windows, iPad ve Android’de uyumlu bir tarayıcıyla web önizlemesini deneyebilirsin. Yerel Android sürümü sunmuyoruz; otomatik bulut eşitleme yok ve her cihazdaki veriler ayrı tutulur. Cihaz değiştirmeden önce taşıma sınırlarını incele.”
 
 ## COPY-FAQ-14a6f324aa5b
 
@@ -46,7 +46,7 @@ Kaynak: [website/src/data/faqs.json](../../website/src/data/faqs.json) · `/item
 
 - **FAQ-items-0-a-06 — Çalışma Takvimi çalışma kayıtlarını gösterir.** **Kod ve odaklı test kapsamı.** Kaynakta belirtilen işlev veya koşul görüldü; kanıtın kapsamı kaynak kaydındadır. [COPY-TIME](#copy-time).
 
-- **FAQ-items-0-a-07 — TusAnkiM bağımsızdır; Anki/Ankitects ile resmî bağlantı beyan etmez.** **Yayıncı beyanı.** Proje bu durumu/niyeti beyan ediyor; bağımsız dış onay veya gelecekte gerçekleşme kanıtı yok. [COPY-PUBLISHER](#copy-publisher).
+- **FAQ-items-0-a-07 — TusAnkim bağımsızdır; Anki/Ankitects ile resmî bağlantı beyan etmez.** **Yayıncı beyanı.** Proje bu durumu/niyeti beyan ediyor; bağımsız dış onay veya gelecekte gerçekleşme kanıtı yok. [COPY-PUBLISHER](#copy-publisher).
 
 ## COPY-FAQ-48218f9bd25e
 

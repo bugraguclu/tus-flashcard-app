@@ -25,7 +25,7 @@ gerçek fiyatı gösteren ayrı IAP inceleme görseli sağlanmalıdır.
 
 ## App Review notu
 
-TusAnkiM is a free, accountless, Anki-style spaced-repetition flashcard app. Every study feature is free and there is no launch paywall: the app opens straight into the deck list, where the user can create decks, import/export Anki packages, review, and see statistics without paying anything.
+TusAnkim is a free, accountless, Anki-style spaced-repetition flashcard app. Every study feature is free and there is no launch paywall: the app opens straight into the deck list, where the user can create decks, import/export Anki packages, review, and see statistics without paying anything.
 
 The current build contains no active purchase flow. To open the optional pre-made card pack: launch the app → Desteler (Decks) → tap “BKA TUS” → tap “Kartları ücretsiz aç” (Unlock cards for free). The full pack is installed locally without contacting Apple or RevenueCat.
 

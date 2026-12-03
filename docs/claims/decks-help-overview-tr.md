@@ -166,13 +166,13 @@ Kanıt: [DECK-SHORTCUT](decks-help-evidence.md#deck-shortcut).
 
 [docs/user-guide/tr/04-decks.md:296](../../docs/user-guide/tr/04-decks.md#L296) — **Metin/kapsam düzeltildi**.
 
-Metin: Kestirmeyi çalıştırmak ilgili deste bağlantısını TusAnkiM'e iletir. Ekleme penceresini iptal etmek kestirme oluşturmaz. Siri/ana ekran kullanımı için bkz. Kısayollar ve otomasyon.
+Metin: Kestirmeyi çalıştırmak ilgili deste bağlantısını TusAnkim'e iletir. Ekleme penceresini iptal etmek kestirme oluşturmaz. Siri/ana ekran kullanımı için bkz. Kısayollar ve otomasyon.
 
 NSUserActivity deckURL route'u iletilir; cancel completion shortcut oluşturmaz. Siri/HomeScreen çalışma biçimi bağlı makalede ayrıca incelenecek.
 
 Kanıt: [DECK-SHORTCUT](decks-help-evidence.md#deck-shortcut); [DECK-NAV](decks-help-evidence.md#deck-nav).
 
-Önce: Kestirmeyi çalıştırdığınızda TusAnkiM doğrudan o destenin çalışma ekranıyla açılır. Pencereyi kapatırsanız hiçbir şey değişmez. Kestirmeyi Siri'yle veya ana ekrandan çalıştırmak için bkz. Kısayollar ve otomasyon.
+Önce: Kestirmeyi çalıştırdığınızda TusAnkim doğrudan o destenin çalışma ekranıyla açılır. Pencereyi kapatırsanız hiçbir şey değişmez. Kestirmeyi Siri'yle veya ana ekrandan çalıştırmak için bkz. Kısayollar ve otomasyon.
 
 ## DECKS-TR-105
 
@@ -288,13 +288,13 @@ Kanıt: [DECK-PICKER](decks-help-evidence.md#deck-picker); [DECK-NAV](decks-help
 
 [docs/user-guide/tr/04-decks.md:333](../../docs/user-guide/tr/04-decks.md#L333) — **Metin/kapsam düzeltildi**.
 
-Metin: > **Web sürümünde:** En az 768 CSS px genişlikte çalışma ekranının solunda kalıcı kenar çubuğu > bulunur. Üstteki **TusAnkiM** Desteler'e döner. Ortada aktif deste ağacı (rozetleri toplam kart > sayısıdır) veya deste seçili değilken **Tüm dersler** ve dersler görünür. Alt bölümde > **Kartlarım**, **İstatistik**, **Kronometre**, **Çalışma Takvimi**, **Desteler** ve **Ayarlar** > bağlantıları vardır. Dar ekranda kalıcı çubuk yoktur; ayara ve ekrana göre açılır gezinme > çekmecesi bulunabilir. iPhone portre yayın düzeni kalıcı geniş çubuğu kullanmaz.
+Metin: > **Web sürümünde:** En az 768 CSS px genişlikte çalışma ekranının solunda kalıcı kenar çubuğu > bulunur. Üstteki **TusAnkim** Desteler'e döner. Ortada aktif deste ağacı (rozetleri toplam kart > sayısıdır) veya deste seçili değilken **Tüm dersler** ve dersler görünür. Alt bölümde > **Kartlarım**, **İstatistik**, **Kronometre**, **Çalışma Takvimi**, **Desteler** ve **Ayarlar** > bağlantıları vardır. Dar ekranda kalıcı çubuk yoktur; ayara ve ekrana göre açılır gezinme > çekmecesi bulunabilir. iPhone portre yayın düzeni kalıcı geniş çubuğu kullanmaz.
 
 >=768 width ve Sidebar tree/navigation/badge kodu; dar drawer ayarı iPhone'da hiçsidebar yok genellemesini sınırlar. Geniş portrait release target ayrıdır.
 
 Kanıt: [DECK-NAV](decks-help-evidence.md#deck-nav).
 
-Önce: > **Web sürümünde:** Pencere en az 768 piksel genişse çalışma ekranının solunda kalıcı bir kenar > çubuğu görünür. Üstteki **TusAnkiM** yazısı Desteler'e döner. Ortada çalıştığınız destenin > ağacı (rozetler toplam kart sayısını gösterir) veya deste seçili değilken **Tüm dersler** ve > dersler bulunur. Altta **Kartlarım**, **İstatistik**, **Kronometre**, **Çalışma Takvimi**, > **Desteler** ve **Ayarlar** düğmeleri vardır. iPhone'da bu çubuk yoktur.
+Önce: > **Web sürümünde:** Pencere en az 768 piksel genişse çalışma ekranının solunda kalıcı bir kenar > çubuğu görünür. Üstteki **TusAnkim** yazısı Desteler'e döner. Ortada çalıştığınız destenin > ağacı (rozetler toplam kart sayısını gösterir) veya deste seçili değilken **Tüm dersler** ve > dersler bulunur. Altta **Kartlarım**, **İstatistik**, **Kronometre**, **Çalışma Takvimi**, > **Desteler** ve **Ayarlar** düğmeleri vardır. iPhone'da bu çubuk yoktur.
 
 ## DECKS-TR-116
 

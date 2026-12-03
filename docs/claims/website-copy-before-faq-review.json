@@ -6,7 +6,7 @@
       "sha256": "e2980ef571e4602e1d316bb1842e546d9ca9c3bbb2e9018d10051c5198640d84",
       "json": {
         "page": {
-          "metaTitle": "TUS Kartları ve Ücretsiz Deneme | TusAnkiM SSS",
+          "metaTitle": "TUS Kartları ve Ücretsiz Deneme | TusAnkim SSS",
           "metaDescription": "9.575 TUS kartını ücretsiz dene. Kart kalitesi, sınav referansları, aralıklı tekrar, çalışma takibi, lansman planı ve cihazlar hakkında yanıtlar.",
           "kicker": "Ürün ve erişim",
           "title": "Sıkça sorulan sorular",
@@ -38,8 +38,8 @@
         "items": [
           {
             "cat": "genel",
-            "q": "TusAnkiM ile TUS hazırlığında neler yapabilirim?",
-            "a": "9.575 hazır kartla tekrar yapabilir, kendi kartlarını oluşturabilir ve çalışma süreni takip edebilirsin. FSRS-6 açıldığında tekrar zamanlarını yanıtlarına göre planlar; Kronometre ve Çalışma Takvimi günlük emeğini görünür kılar. TusAnkiM bağımsız bir uygulamadır; Anki veya Ankitects ile resmî bağlantısı yoktur."
+            "q": "TusAnkim ile TUS hazırlığında neler yapabilirim?",
+            "a": "9.575 hazır kartla tekrar yapabilir, kendi kartlarını oluşturabilir ve çalışma süreni takip edebilirsin. FSRS-6 açıldığında tekrar zamanlarını yanıtlarına göre planlar; Kronometre ve Çalışma Takvimi günlük emeğini görünür kılar. TusAnkim bağımsız bir uygulamadır; Anki veya Ankitects ile resmî bağlantısı yoktur."
           },
           {
             "cat": "genel",
@@ -104,7 +104,7 @@
           {
             "cat": "platform",
             "q": "Hangi cihazlarda çalışabilirim?",
-            "a": "TusAnkiM iPhone için geliştiriliyor. Mac, Windows, iPad ve Android tarayıcılarda web önizlemesini deneyebilirsin. Yerel Android uygulaması ve otomatik bulut eşitleme şu anda yok; her cihazdaki veriler ayrı tutulur. Cihaz değiştirmeden önce [taşıma sınırlarını](/yardim/tus-kartlari/#new-device) incele."
+            "a": "TusAnkim iPhone için geliştiriliyor. Mac, Windows, iPad ve Android tarayıcılarda web önizlemesini deneyebilirsin. Yerel Android uygulaması ve otomatik bulut eşitleme şu anda yok; her cihazdaki veriler ayrı tutulur. Cihaz değiştirmeden önce [taşıma sınırlarını](/yardim/tus-kartlari/#new-device) incele."
           },
           {
             "cat": "platform",
@@ -153,12 +153,12 @@
       "sha256": "31334d557e2111bf645645a15c5e708b3ef2c7f3fb42c51df09b3a092e1727ff",
       "json": {
         "kicker": "Hakkımızda",
-        "name": "TusAnkiM",
+        "name": "TusAnkim",
         "role": "TUS için aralıklı tekrar",
         "quote": "Kartları gör, hazırlama yaklaşımımızı tanı, günlük tekrar düzenini kur.",
-        "letterTitle": "Neden TusAnkiM’i kurduk?",
+        "letterTitle": "Neden TusAnkim’i kurduk?",
         "letterParagraphs": [
-          "TusAnkiM, TUS hazırlığında kart tekrarını ve çalışma takibini bir araya getiren bağımsız bir uygulama. Hazır koleksiyondan çalışabilir, kendi kartlarını oluşturabilir ve kişisel Anki destelerini aktarabilirsin.",
+          "TusAnkim, TUS hazırlığında kart tekrarını ve çalışma takibini bir araya getiren bağımsız bir uygulama. Hazır koleksiyondan çalışabilir, kendi kartlarını oluşturabilir ve kişisel Anki destelerini aktarabilirsin.",
           "Uygulamayı iPhone için geliştiriyoruz; tarayıcıda da deneyebilirsin. Kartların, çalışma geçmişin ve kronometre kayıtların cihazında saklanır. Deste seçeneklerinde FSRS-6’yı açarak tekrar zamanlamasını seçebilirsin; kronometre ve çalışma takvimi çalıştığın süreyi takip etmene yardımcı olur.",
           "Kartların TUS sorularıyla ilişkisini ayrıca yayımlıyoruz. Doğrudan ve dolaylı çözüm desteğini, yalnızca konu kapsamına giren eşleşmelerden ayırıyoruz. Bu kayıtlar yapay zekâ destekli bir ön değerlendirmedir; bağımsız hekim editör onayı henüz tamamlanmamıştır.",
           "Kartları kullanmadan önce gerçek demo kartlarını inceleyebilmeni istiyoruz. Bir eksik veya hata gördüğünde kart kimliği ve açıklamanla bize ulaşabilirsin. Böylece hangi bilginin gözden geçirilmesi gerektiğini somut bir kayıt üzerinden paylaşabilirsin."

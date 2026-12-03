@@ -270,13 +270,13 @@ Kanıt: [DECK-COUNT](decks-help-evidence.md#deck-count).
 
 [docs/user-guide/tr/04-decks.md:80](../../docs/user-guide/tr/04-decks.md#L80) — **Metin/kapsam düzeltildi**.
 
-Metin: > **Anki'den farkı:** TusAnkiM normal destelerde uygun yeni kartlara günlük kota uygulamaz; > **Yeni** sayısı TUS paketinde binlerce olabilir. Askı, gömme ve filtre rezervasyonu gibi uygunluk > kuralları sürer. **Tekrar** günlük limitlerle sınırlıdır. Filtrelenmiş oturumların ayrıca kendi > sayım ve toplama sınırları vardır. Bkz. Deste seçenekleri.
+Metin: > **Anki'den farkı:** TusAnkim normal destelerde uygun yeni kartlara günlük kota uygulamaz; > **Yeni** sayısı TUS paketinde binlerce olabilir. Askı, gömme ve filtre rezervasyonu gibi uygunluk > kuralları sürer. **Tekrar** günlük limitlerle sınırlıdır. Filtrelenmiş oturumların ayrıca kendi > sayım ve toplama sınırları vardır. Bkz. Deste seçenekleri.
 
 Uncapped-new ürün politikası normal uygun kartlar içindir; filtrelenmiş build/9999 sayım sınırları ayrıca var. Tüm Anki kuyruk eşitliği iddia edilmez.
 
 Kanıt: [DECK-COUNT](decks-help-evidence.md#deck-count).
 
-Önce: > **Anki'den farkı:** TusAnkiM'de yeni kartlar için günlük sınır yoktur. Bu yüzden **Yeni** > sütunu destedeki yeni kartların hepsini gösterir; TUS Kartları paketinde bu sayı binlerce > olabilir. **Tekrar** sütunu ise Anki'deki gibi günlük tekrar limitine göre kesilir. > Bkz. Deste seçenekleri.
+Önce: > **Anki'den farkı:** TusAnkim'de yeni kartlar için günlük sınır yoktur. Bu yüzden **Yeni** > sütunu destedeki yeni kartların hepsini gösterir; TUS Kartları paketinde bu sayı binlerce > olabilir. **Tekrar** sütunu ise Anki'deki gibi günlük tekrar limitine göre kesilir. > Bkz. Deste seçenekleri.
 
 ## DECKS-TR-026
 
@@ -304,13 +304,13 @@ Kanıt: [DECK-MENU](decks-help-evidence.md#deck-menu); [DECK-OVERVIEW](decks-hel
 
 [docs/user-guide/tr/04-decks.md:95](../../docs/user-guide/tr/04-decks.md#L95) — **Metin/kapsam düzeltildi**.
 
-Metin: > **Anki'den farkı:** Anki masaüstü önce Genel bakış ve **Şimdi çalış** düğmesini gösterir. > TusAnkiM'de AnkiMobile'daki gibi deste adına dokunmak çalışma ekranını açar; hazır kart varsa > sorusu gösterilir.
+Metin: > **Anki'den farkı:** Anki masaüstü önce Genel bakış ve **Şimdi çalış** düğmesini gösterir. > TusAnkim'de AnkiMobile'daki gibi deste adına dokunmak çalışma ekranını açar; hazır kart varsa > sorusu gösterilir.
 
 Anki masaüstü Study Overview ile resmî AnkiMobile tap-to-study metni karşılaştırıldı. Boş kuyrukta soru garantisi yok.
 
 Kanıt: [DECK-NAV](decks-help-evidence.md#deck-nav).
 
-Önce: > **Anki'den farkı:** Anki masaüstünde desteye tıklamak önce özet ekranını açar. TusAnkiM'de, > AnkiMobile'da olduğu gibi, dokunduğunuz anda çalışma başlar.
+Önce: > **Anki'den farkı:** Anki masaüstünde desteye tıklamak önce özet ekranını açar. TusAnkim'de, > AnkiMobile'da olduğu gibi, dokunduğunuz anda çalışma başlar.
 
 ## DECKS-TR-029
 

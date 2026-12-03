@@ -2,7 +2,7 @@
 
 ## Uygulama kaydı
 
-- Ad: `TusAnkiM`
+- Ad: `TusAnkim`
 - Alt başlık: `TUS için akıllı tekrar`
 - Bundle ID: `com.tusankim.app`
 - Sürüm: `1.0.0`
@@ -27,7 +27,7 @@
 
 ## Açıklama
 
-TusAnkiM, TUS hazırlığını Anki benzeri aralıklı tekrar sistemiyle iPhone’a taşır.
+TusAnkim, TUS hazırlığını Anki benzeri aralıklı tekrar sistemiyle iPhone’a taşır.
 
 Uygulamanın tamamı ücretsiz:
 • Kendi kartlarını ve destelerini oluştur
@@ -45,7 +45,7 @@ Uygulamanın tamamı ücretsiz:
 
 Hesap açmadan çalışmaya başlayabilirsin. Kartlar cihazında saklanır. Reklam yoktur.
 
-TusAnkiM yalnızca eğitim ve sınava hazırlık amaçlıdır; tıbbi tavsiye, tanı, tedavi önerisi veya klinik karar desteği değildir.
+TusAnkim yalnızca eğitim ve sınava hazırlık amaçlıdır; tıbbi tavsiye, tanı, tedavi önerisi veya klinik karar desteği değildir.
 
 ## Anahtar kelimeler (100 bayt altında)
 

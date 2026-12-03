@@ -1,4 +1,4 @@
-# TusAnkiM — İddialar, kanıt bağlantıları ve açık doğrulamalar
+# TusAnkim — İddialar, kanıt bağlantıları ve açık doğrulamalar
 
 Kontrol: **26–28 Kasım 2026 (Europe/Istanbul)**. Ana dizin: `claims.md`. Ayrıntılı kayıtlar bu dosyadan bağlantılıdır; web `public/` dizinine yayımlanmaz.
 

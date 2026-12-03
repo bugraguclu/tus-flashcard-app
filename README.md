@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="public/icons/icon-192.png" width="104" height="104" alt="TusAnkiM app icon">
+<img src="public/icons/icon-192.png" width="104" height="104" alt="TusAnkim app icon">
 
-# TusAnkiM
+# TusAnkim
 
 **Local-first spaced repetition for TUS and medical exam preparation.**
 
@@ -24,7 +24,7 @@ and planner. The same app runs in the browser.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/screenshots/decks-study-stats-dark.png">
-  <img src=".github/screenshots/decks-study-stats-light.png" alt="TusAnkiM at iPhone size: the deck list with new, learning and review counts, a pharmacology card on the answer side with its four answer buttons, and Statistics with today's summary, the study streak and a month of reviews">
+  <img src=".github/screenshots/decks-study-stats-light.png" alt="TusAnkim at iPhone size: the deck list with new, learning and review counts, a pharmacology card on the answer side with its four answer buttons, and Statistics with today's summary, the study streak and a month of reviews">
 </picture>
 
 <sub>Deck list, study screen and statistics at iPhone size, with a sample deck.</sub>
@@ -35,7 +35,7 @@ and planner. The same app runs in the browser.
 
 ## Overview
 
-TusAnkiM is a flashcard app for medical students preparing for TUS (Tıpta Uzmanlık Sınavı,
+TusAnkim is a flashcard app for medical students preparing for TUS (Tıpta Uzmanlık Sınavı,
 Turkey's medical specialty exam). It implements an Anki-compatible scheduling and package subset, described in the
 [compatibility matrix](docs/ANKI_COMPATIBILITY.md), and keeps the collection on the device. Local study works without an account or network connection; the browser needs an initial online
 load. Optional accounts are available in builds configured with an account server; they do not
@@ -52,7 +52,7 @@ and [Turkish](docs/user-guide/tr/01-welcome.md).
 
 ## Live preview
 
-The [TusAnkiM website][website] opens at the Vercel domain. [Ücretsiz dene][preview] opens the
+The [TusAnkim website][website] opens at the Vercel domain. [Ücretsiz dene][preview] opens the
 browser app. The repository’s Vercel build configuration assembles both into one deployment;
 automatic publication depends on the hosting project’s Git integration. The iPhone app is the release target, and the browser version is a preview of the same code.
 It opens with an empty collection: install the free TUS card pack from the deck list, or drop your
@@ -240,7 +240,7 @@ the app's [terms of use](docs/terms.html).
 Compatibility work follows Anki's documented behaviour and file formats. Anki and AnkiDroid are
 GPL-family projects, and their code is not copied into this MIT repository.
 
-TusAnkiM is an independent project. It is not affiliated with, or endorsed by, Anki or Ankitects.
+TusAnkim is an independent project. It is not affiliated with, or endorsed by, Anki or Ankitects.
 
 [website]: https://tusankim.vercel.app/
 [preview]: https://tusankim.vercel.app/uygulama/

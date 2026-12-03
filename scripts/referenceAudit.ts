@@ -105,7 +105,7 @@ export async function auditUrls(
             if (!request) {
                 request = (async () => {
                     const response = await fetcher(checkedUrl, {
-                        headers: { 'user-agent': 'TusAnkiM-reference-check/1.0' },
+                        headers: { 'user-agent': 'TusAnkim-reference-check/1.0' },
                         signal: AbortSignal.timeout(options.timeoutMs ?? 20_000),
                     });
                     return { response, body: await response.text() };

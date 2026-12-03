@@ -6,13 +6,13 @@
 
 [docs/user-guide/tr/01-welcome.md:16](../../docs/user-guide/tr/01-welcome.md#L16) — **Kapsam düzeltildi**.
 
-Metin: TusAnkiM, TUS'a (Tıpta Uzmanlık Eğitimi Giriş Sınavı) hazırlananlar için yapılmış bir bilgi kartı uygulamasıdır. Aralıklı tekrar zamanlayıcısı, verdiğiniz cevaplara ve ayarlarınıza göre kartları yeniden planlar; tam olarak ne zaman unutacağınızı ölçmez. Kendi kartlarınızı yazabilir, Anki'de hazırladığınız desteleri içe aktarabilir veya hazır TUS kart paketini ücretsiz kurabilirsiniz.
+Metin: TusAnkim, TUS'a (Tıpta Uzmanlık Eğitimi Giriş Sınavı) hazırlananlar için yapılmış bir bilgi kartı uygulamasıdır. Aralıklı tekrar zamanlayıcısı, verdiğiniz cevaplara ve ayarlarınıza göre kartları yeniden planlar; tam olarak ne zaman unutacağınızı ölçmez. Kendi kartlarınızı yazabilir, Anki'de hazırladığınız desteleri içe aktarabilir veya hazır TUS kart paketini ücretsiz kurabilirsiniz.
 
 TUS adı kapakla karşılaştırıldı; unutma anı ölçülmez. Kişisel kart/import ve ücretsiz beta mevcut alt kümedir.
 
 Kanıt: [START-MODEL](start-help-evidence.md#start-model); [START-PACK](start-help-evidence.md#start-pack); [START-IMPORT](start-help-evidence.md#start-import).
 
-Önce: TusAnkiM, TUS'a (Tıpta Uzmanlık Sınavı) hazırlananlar için yapılmış bir bilgi kartı uygulamasıdır. Kartlarınızı aralıklı tekrar yöntemiyle, yani tam unutmak üzereyken karşınıza çıkararak çalıştırır. Kendi kartlarınızı yazabilir, Anki'de hazırladığınız desteleri içe aktarabilir veya hazır TUS kart paketini ücretsiz kurabilirsiniz.
+Önce: TusAnkim, TUS'a (Tıpta Uzmanlık Sınavı) hazırlananlar için yapılmış bir bilgi kartı uygulamasıdır. Kartlarınızı aralıklı tekrar yöntemiyle, yani tam unutmak üzereyken karşınıza çıkararak çalıştırır. Kendi kartlarınızı yazabilir, Anki'de hazırladığınız desteleri içe aktarabilir veya hazır TUS kart paketini ücretsiz kurabilirsiniz.
 
 ## START-WELCOME-TR-02
 
@@ -166,7 +166,7 @@ Kanıt: [START-PACK](start-help-evidence.md#start-pack).
 
 [docs/user-guide/tr/01-welcome.md:81](../../docs/user-guide/tr/01-welcome.md#L81) — **Yayıncı amaç beyanı**.
 
-Metin: - **Eğitim amaçlıdır.** TusAnkiM ve içindeki kartlar yalnızca eğitim ve sınava hazırlık içindir; tıbbi tavsiye, tanı, tedavi önerisi veya klinik karar desteği değildir. Klinik kararlarda güncel resmî kaynaklara ve yetkili sağlık profesyonellerine başvurun.
+Metin: - **Eğitim amaçlıdır.** TusAnkim ve içindeki kartlar yalnızca eğitim ve sınava hazırlık içindir; tıbbi tavsiye, tanı, tedavi önerisi veya klinik karar desteği değildir. Klinik kararlarda güncel resmî kaynaklara ve yetkili sağlık profesyonellerine başvurun.
 
 Eğitim amacı bildirilir; tıbbi içerik doğruluğu, ruhsat veya klinik kullanım uygunluğu onaylanmaz.
 
@@ -176,7 +176,7 @@ Kanıt: [START-PUBLISHER](start-help-evidence.md#start-publisher).
 
 [docs/user-guide/tr/01-welcome.md:84](../../docs/user-guide/tr/01-welcome.md#L84) — **Yayıncı kimlik beyanı**.
 
-Metin: - **Bağımsız bir projedir.** TusAnkiM, Anki paketleriyle çalışır ama Anki'nin bir parçası değildir; Anki veya Ankitects ile bağlantılı değildir ve onlar tarafından onaylanmamıştır. Anki'den farklı çalışan yerler bu kılavuzda **Anki'den farkı** notlarıyla belirtilir.
+Metin: - **Bağımsız bir projedir.** TusAnkim, Anki paketleriyle çalışır ama Anki'nin bir parçası değildir; Anki veya Ankitects ile bağlantılı değildir ve onlar tarafından onaylanmamıştır. Anki'den farklı çalışan yerler bu kılavuzda **Anki'den farkı** notlarıyla belirtilir.
 
 Bağımsız ürün kimliği korunur; paket alt kümesi full client parity değildir. Kurumsal sözleşme araştırması yapılmadı.
 

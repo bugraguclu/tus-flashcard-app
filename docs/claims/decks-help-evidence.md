@@ -26,7 +26,7 @@ Create/rename/move ve sıra kalıcılığı kaynak ve gerçek SQLite testleriyle
 
 Yerel kanıt: [lib/deckStore.ts](../../lib/deckStore.ts) — createDeck L440; renameDeck L330; getAvailableDeckSubtreeName; moveDeckUnder L531; [lib/deckManager.options.test.ts](../../lib/deckManager.options.test.ts) — Full path rename, + collisions, default preset, new sibling append; [lib/deckNames.safety.test.ts](../../lib/deckNames.safety.test.ts) — Unicode/case normalization, exact subtree, retained Default; [lib/deckStore.legacyNames.test.ts](../../lib/deckStore.legacyNames.test.ts) — Batched legacy names and collisions.
 
-[Anki Manual — Getting Started, Decks](https://docs.ankiweb.net/manual/getting-started) — Decks bölümü okundu; :: hierarchy, Default hiding and alphabetical list; TusAnkiM new-card quota farklıdır.
+[Anki Manual — Getting Started, Decks](https://docs.ankiweb.net/manual/getting-started) — Decks bölümü okundu; :: hierarchy, Default hiding and alphabetical list; TusAnkim new-card quota farklıdır.
 
 ## DECK-DRAG
 
@@ -76,7 +76,7 @@ Kaynakta normal route/geri dönüş ve sidebar kapsamı; gerçek native geri har
 
 Yerel kanıt: [app/(tabs)/decks.tsx](../../app/(tabs)/decks.tsx) — handleStudyDeck, browser/stats/stopwatch/settings routes; [app/(tabs)/_layout.tsx](../../app/(tabs)/_layout.tsx) — isWide>=768, sidebarVisible and navigation drawer; [components/Sidebar.tsx](../../components/Sidebar.tsx) — Total badges, tree and destination links; [app/deck-overview.tsx](../../app/deck-overview.tsx) — handleStudyNow dismissTo; [app/stopwatch.tsx](../../app/stopwatch.tsx) — Session Go to deck route; [app/study-calendar.tsx](../../app/study-calendar.tsx) — Session Go to deck route; [app/editor.tsx](../../app/editor.tsx) — Manage note types route.
 
-[AnkiMobile Manual — The Deck List](https://docs.ankiweb.net/ankimobile/deck-list) — Deck list tap-to-study bölümü okundu; Deste adına dokunma study mode; TusAnkiM menu düzeniyle birebir tasarım iddiası değil.
+[AnkiMobile Manual — The Deck List](https://docs.ankiweb.net/ankimobile/deck-list) — Deck list tap-to-study bölümü okundu; Deste adına dokunma study mode; TusAnkim menu düzeniyle birebir tasarım iddiası değil.
 
 [AnkiMobile Manual — The Study Screen](https://docs.ankiweb.net/ankimobile/study-screen) — İlk paragraf okundu; Bekleyen kart varsa sorusu gösterilir.
 

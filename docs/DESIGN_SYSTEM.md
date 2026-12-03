@@ -1,4 +1,4 @@
-# TusAnkiM design system
+# TusAnkim design system
 
 Every screen draws its chrome from one set of parts in `components/ui/` and the tokens in
 `constants/theme.ts`. A job the app does in more than one place (a primary action, a list row, a

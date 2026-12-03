@@ -16,13 +16,13 @@ Kanıt: [START-HELP](start-help-evidence.md#start-help).
 
 [docs/user-guide/tr/02-key-concepts.md:22](../../docs/user-guide/tr/02-key-concepts.md#L22) — **Bilimsel kapsam düzeltildi**.
 
-Metin: Genel öğrenme araştırmaları kendini test etmeyi ve çalışmayı zamana yaymayı destekler. Bu, uygulamanın tam unutma anınızı bildiği veya belirli bir TUS puan artışı sağladığı anlamına gelmez. TusAnkiM cevaplarınız ve ayarlarınıza göre tekrar zamanı hesaplar:
+Metin: Genel öğrenme araştırmaları kendini test etmeyi ve çalışmayı zamana yaymayı destekler. Bu, uygulamanın tam unutma anınızı bildiği veya belirli bir TUS puan artışı sağladığı anlamına gelmez. TusAnkim cevaplarınız ve ayarlarınıza göre tekrar zamanı hesaplar:
 
 Genel retrieval/distributed practice desteği vardır; tam unutma anı/özel TUS etkisi yoktur.
 
 Kanıt: [START-LEARNING](start-help-evidence.md#start-learning); [START-MODEL](start-help-evidence.md#start-model).
 
-Önce: Bir bilgiyi tam unutmak üzereyken hatırlamaya çalışmak, onu her gün yeniden okumaktan çok daha kalıcıdır. TusAnkiM her kart için bu anı tahmin eder:
+Önce: Bir bilgiyi tam unutmak üzereyken hatırlamaya çalışmak, onu her gün yeniden okumaktan çok daha kalıcıdır. TusAnkim her kart için bu anı tahmin eder:
 
 ## START-CONCEPTS-TR-03
 
@@ -522,7 +522,7 @@ Kanıt: [START-STATE](start-help-evidence.md#start-state).
 
 [docs/user-guide/tr/02-key-concepts.md:164](../../docs/user-guide/tr/02-key-concepts.md#L164) — **Virtual üyelik kapsamı**.
 
-Metin: **Filtrelenmiş deste**, bir aramaya uyan kartları geçici olarak bir araya toplayan özel bir destedir; örneğin "son 7 günde unuttuklarım" veya "farmakoloji etiketli ve bayraklı kartlar". TusAnkiM'de kartların asıl destesi değişmez; bitirme veya boşaltma geçici üyeliği sonlandırır. Bkz. Filtrelenmiş deste ve özel çalışma.
+Metin: **Filtrelenmiş deste**, bir aramaya uyan kartları geçici olarak bir araya toplayan özel bir destedir; örneğin "son 7 günde unuttuklarım" veya "farmakoloji etiketli ve bayraklı kartlar". TusAnkim'de kartların asıl destesi değişmez; bitirme veya boşaltma geçici üyeliği sonlandırır. Bkz. Filtrelenmiş deste ve özel çalışma.
 
 Home deckId değişmez; filtered search geçici üyelik sağlar.
 
@@ -534,13 +534,13 @@ Kanıt: [START-DECKS](start-help-evidence.md#start-decks); [START-REVIEW](start-
 
 [docs/user-guide/tr/02-key-concepts.md:169](../../docs/user-guide/tr/02-key-concepts.md#L169) — **Uyumluluk sınırı**.
 
-Metin: > **Anki'den farkı:** TusAnkiM'de yeni kartlar için günlük sınır yoktur; çalışmak istediğiniz kadar > yeni kart açabilirsiniz. Tekrar sınırları uygulanır; desteklenen kapsam ve farklar ayrıca belgelenir. > Bkz. Deste seçenekleri.
+Metin: > **Anki'den farkı:** TusAnkim'de yeni kartlar için günlük sınır yoktur; çalışmak istediğiniz kadar > yeni kart açabilirsiniz. Tekrar sınırları uygulanır; desteklenen kapsam ve farklar ayrıca belgelenir. > Bkz. Deste seçenekleri.
 
 Unlimited new policy açık; review caps var fakat full Anki davranış eşitliği vaat edilmez.
 
 Kanıt: [START-REVIEW](start-help-evidence.md#start-review).
 
-Önce: > **Anki'den farkı:** TusAnkiM'de yeni kartlar için günlük sınır yoktur; çalışmak istediğiniz kadar > yeni kart açabilirsiniz. Tekrar kartlarının günlük sınırı ise Anki'deki gibi çalışır. > Bkz. Deste seçenekleri.
+Önce: > **Anki'den farkı:** TusAnkim'de yeni kartlar için günlük sınır yoktur; çalışmak istediğiniz kadar > yeni kart açabilirsiniz. Tekrar kartlarının günlük sınırı ise Anki'deki gibi çalışır. > Bkz. Deste seçenekleri.
 
 ## START-CONCEPTS-TR-50
 

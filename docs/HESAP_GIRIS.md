@@ -1,6 +1,6 @@
 # Hesap, kayıt ve giriş · 8 Kasım 2026
 
-Yemek Takibi'nin hesap ekranı ve altyapısı TusAnkiM'e taşındı ve iPhone için yeniden ele alındı.
+Yemek Takibi'nin hesap ekranı ve altyapısı TusAnkim'e taşındı ve iPhone için yeniden ele alındı.
 Hesap **isteğe bağlıdır**: kartlar, desteler, çalışma geçmişi, yedekler ve ayarlar yine yalnızca
 cihazda tutulur, hesap sunucusuna hiç gönderilmez. Ağ yokken veya sunucu kapalıyken çalışma hiçbir
 yerde beklemez. 19 Kasım 2026'da `canliya-alinacaklar` dalına alındı. Hesap sunucusu henüz

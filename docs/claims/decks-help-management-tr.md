@@ -536,13 +536,13 @@ Kanıt: [DECK-DRAG](decks-help-evidence.md#deck-drag).
 
 [docs/user-guide/tr/04-decks.md:218](../../docs/user-guide/tr/04-decks.md#L218) — **Metin/kapsam düzeltildi**.
 
-Metin: > **Anki'den farkı:** Resmî Anki masaüstü kılavuzu deste listesini alfabetik anlatır. TusAnkiM'de > aynı düzeydeki uygun desteleri sürükleyerek sıralayabilirsiniz; yeni desteler sona eklenir.
+Metin: > **Anki'den farkı:** Resmî Anki masaüstü kılavuzu deste listesini alfabetik anlatır. TusAnkim'de > aynı düzeydeki uygun desteleri sürükleyerek sıralayabilirsiniz; yeni desteler sona eklenir.
 
-Resmî Getting Started alfabetik listeyi tarif eder; her eklenti/gelecek sürüm için her zaman genellemesi kaldırıldı. TusAnkiM sibling order farklıdır.
+Resmî Getting Started alfabetik listeyi tarif eder; her eklenti/gelecek sürüm için her zaman genellemesi kaldırıldı. TusAnkim sibling order farklıdır.
 
 Kanıt: [DECK-NAMES](decks-help-evidence.md#deck-names).
 
-Önce: > **Anki'den farkı:** Anki masaüstü desteleri her zaman alfabetik sıralar. TusAnkiM'de aynı > düzeydeki desteleri sürükleyerek istediğiniz sıraya koyabilirsiniz; yeni desteler en sona > eklenir.
+Önce: > **Anki'den farkı:** Anki masaüstü desteleri her zaman alfabetik sıralar. TusAnkim'de aynı > düzeydeki desteleri sürükleyerek istediğiniz sıraya koyabilirsiniz; yeni desteler en sona > eklenir.
 
 ## DECKS-TR-081
 

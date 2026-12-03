@@ -200,7 +200,7 @@ Kanıt: [START-IMPORT](start-help-evidence.md#start-import).
 
 [docs/user-guide/tr/03-quick-start.md:79](../../docs/user-guide/tr/03-quick-start.md#L79) — **Kod/native sınırı**.
 
-Metin: 2. **Dosyalar** uygulamasında dosyaya dokunun ve paylaşım menüsünden TusAnkiM'i seçin. Ya da TusAnkiM'de **⋮ › İçe aktar › Dosya seç** yolunu kullanın.
+Metin: 2. **Dosyalar** uygulamasında dosyaya dokunun ve paylaşım menüsünden TusAnkim'i seçin. Ya da TusAnkim'de **⋮ › İçe aktar › Dosya seç** yolunu kullanın.
 
 Document types/URL handler ve Import route mevcut; iOS Files paylaşım smoke’u açık.
 

@@ -1,11 +1,11 @@
 {
   "ios": {
-    "CFBundleDisplayName": "TusAnkiM",
+    "CFBundleDisplayName": "TusAnkim",
     "NSPhotoLibraryUsageDescription": "Kartlarına görsel eklemek için fotoğraf kitaplığına erişim gerekir.",
     "NSCameraUsageDescription": "Kart oluştururken fotoğraf çekebilmek için kameranıza erişim gerekir.",
     "NSMicrophoneUsageDescription": "Kartlarına ses kaydı eklemek için mikrofonuna erişim gerekir."
   },
   "android": {
-    "app_name": "TusAnkiM"
+    "app_name": "TusAnkim"
   }
 }

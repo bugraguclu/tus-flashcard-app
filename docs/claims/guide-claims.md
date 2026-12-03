@@ -134,9 +134,9 @@ Dış kaynak: Gerekmez; yerel sayım, metin kapsamı veya öneri kararı..
 
 Konum: [website/src/data/studyGuide.ts:390](../../website/src/data/studyGuide.ts#L390). Karar: **Tarayıcı/yayın kapsamı**.
 
-Önce: a: 'TusAnkiM iPhone için geliştirilmektedir ve bugün web tarayıcısında (Mac, Windows, iPad, Android tarayıcı) ücretsiz beta olarak çalışır; kartların ve çalışma geçmişin cihazında saklanır. Kişisel .apkg ve .colpkg destelerini içe ve dışa aktarabilirsin; hazır BKA TUS paketi ve ilerlemesi dışa aktarılmaz. Otomatik bulut eşitleme, yerel Android uygulaması ve Tercih Simülasyonu şu anda sunulmuyor.',
+Önce: a: 'TusAnkim iPhone için geliştirilmektedir ve bugün web tarayıcısında (Mac, Windows, iPad, Android tarayıcı) ücretsiz beta olarak çalışır; kartların ve çalışma geçmişin cihazında saklanır. Kişisel .apkg ve .colpkg destelerini içe ve dışa aktarabilirsin; hazır BKA TUS paketi ve ilerlemesi dışa aktarılmaz. Otomatik bulut eşitleme, yerel Android uygulaması ve Tercih Simülasyonu şu anda sunulmuyor.',
 
-Sonra: a: 'TusAnkiM iPhone için geliştirilmektedir. Web önizlemesini Mac, Windows, iPad veya Android cihazda uyumlu bir tarayıcıyla ücretsiz beta olarak kullanabilirsin; kartların ve çalışma geçmişin cihazın tarayıcı deposunda saklanır. Kişisel .apkg ve .colpkg destelerini içe ve dışa aktarabilirsin; hazır BKA TUS paketi ve ilerlemesi dışa aktarılmaz. Otomatik bulut eşitleme, yayımlanmış bir yerel Android sürümü ve Tercih Simülasyonu şu anda sunulmuyor.',
+Sonra: a: 'TusAnkim iPhone için geliştirilmektedir. Web önizlemesini Mac, Windows, iPad veya Android cihazda uyumlu bir tarayıcıyla ücretsiz beta olarak kullanabilirsin; kartların ve çalışma geçmişin cihazın tarayıcı deposunda saklanır. Kişisel .apkg ve .colpkg destelerini içe ve dışa aktarabilirsin; hazır BKA TUS paketi ve ilerlemesi dışa aktarılmaz. Otomatik bulut eşitleme, yayımlanmış bir yerel Android sürümü ve Tercih Simülasyonu şu anda sunulmuyor.',
 
 Web tarayıcı deposu iPhone yerel depolamasından ayrıldı. Android kodu olması yayımlanmış Android ürünü sunulduğu anlamına gelmez.
 
@@ -164,7 +164,7 @@ Konum: [website/src/data/studyGuide.ts:418](../../website/src/data/studyGuide.ts
 
 Önce: note: 'FSRS algoritmasının akademik bellek ve optimizasyon temeli',
 
-Sonra: note: 'Aralıklı tekrar optimizasyonuna ilişkin akademik çalışma; TusAnkiM’in FSRS-6 uygulamasının veya TUS puan etkisinin doğrulaması değildir.',
+Sonra: note: 'Aralıklı tekrar optimizasyonuna ilişkin akademik çalışma; TusAnkim’in FSRS-6 uygulamasının veya TUS puan etkisinin doğrulaması değildir.',
 
 Yayıncı DOI 403 verdi. Bibliyografik atıf korunur; makale sonuçları, FSRS-6 uygulaması veya TUS etkisi bu erişimle doğrulanmış sayılmaz.
 
@@ -288,9 +288,9 @@ Dış kaynak: Gerekmez; yerel sayım, metin kapsamı veya öneri kararı..
 
 Konum: [website/src/components/guide/GuideFsrsAndWorkflow.astro:102](../../website/src/components/guide/GuideFsrsAndWorkflow.astro#L102). Karar: **Tarayıcı/yayın kapsamı**.
 
-Önce: <strong class="text-ink">Platform notu:</strong> TusAnkiM iPhone için geliştirilmekte olup bugün web tarayıcıda (Mac, Windows, iPad, Android tarayıcı) ücretsiz beta olarak çalışır. Kişisel desteler <code>.apkg</code> / <code>.colpkg</code> dosyalarıyla taşınır; hazır TUS paketi ve ilerlemesi dışa aktarılmaz. Otomatik bulut eşitleme, yerel Android uygulaması ve Tercih Simülasyonu şu anda sunulmuyor.
+Önce: <strong class="text-ink">Platform notu:</strong> TusAnkim iPhone için geliştirilmekte olup bugün web tarayıcıda (Mac, Windows, iPad, Android tarayıcı) ücretsiz beta olarak çalışır. Kişisel desteler <code>.apkg</code> / <code>.colpkg</code> dosyalarıyla taşınır; hazır TUS paketi ve ilerlemesi dışa aktarılmaz. Otomatik bulut eşitleme, yerel Android uygulaması ve Tercih Simülasyonu şu anda sunulmuyor.
 
-Sonra: <strong class="text-ink">Platform notu:</strong> TusAnkiM iPhone için geliştirilmektedir. Web önizlemesi Mac, Windows, iPad veya Android cihazda uyumlu bir tarayıcıyla ücretsiz beta olarak kullanılabilir. Kişisel desteler <code>.apkg</code> / <code>.colpkg</code> dosyalarıyla taşınır; hazır TUS paketi ve ilerlemesi dışa aktarılmaz. Otomatik bulut eşitleme, yayımlanmış bir yerel Android sürümü ve Tercih Simülasyonu şu anda sunulmuyor.
+Sonra: <strong class="text-ink">Platform notu:</strong> TusAnkim iPhone için geliştirilmektedir. Web önizlemesi Mac, Windows, iPad veya Android cihazda uyumlu bir tarayıcıyla ücretsiz beta olarak kullanılabilir. Kişisel desteler <code>.apkg</code> / <code>.colpkg</code> dosyalarıyla taşınır; hazır TUS paketi ve ilerlemesi dışa aktarılmaz. Otomatik bulut eşitleme, yayımlanmış bir yerel Android sürümü ve Tercih Simülasyonu şu anda sunulmuyor.
 
 Uyumlu tarayıcı gerekir; her cihaz/sürüm için doğrulama yoktur. Android kodunun yokluğu değil yayın kapsamı belirtilir.
 
@@ -404,7 +404,7 @@ Dış kaynak: Gerekmez; yerel sayım, metin kapsamı veya öneri kararı..
 
 Erişim: Makale kimliği, PDF özeti ve overall assessments okundu; yayıncı DOI/stoken timeout, PubMed 26173288 yalnız HHS kabuğu. Bölüm: PDF s.1–2 (dergi s.4–5), Summary ve utility classifications.
 
-Test etme ve zamana yayma için genel destek. Düşük utility her koşulda yararsız demek değildir. TusAnkiM/TUS puanı veya günlük süre deneyi değildir.
+Test etme ve zamana yayma için genel destek. Düşük utility her koşulda yararsız demek değildir. TusAnkim/TUS puanı veya günlük süre deneyi değildir.
 
 ### GUIDE-SRC-TESTING
 
@@ -436,7 +436,7 @@ Sürüm 6 teknik modelidir. Sayfanın başındaki FSRS-7 farklıdır. Uygulamaya
 
 Erişim: Desired Retention, FSRS Parameters ve Hard misuse okundu. Bölüm: Desired Retention; FSRS Parameters; Hard is a passing grade.
 
-Hedef/iş yükü takası ve geçmişten parametre uydurma semantiği; tüm Anki özelliklerinin TusAnkiM’de bulunduğunu veya TUS için optimum oranı kanıtlamaz.
+Hedef/iş yükü takası ve geçmişten parametre uydurma semantiği; tüm Anki özelliklerinin TusAnkim’de bulunduğunu veya TUS için optimum oranı kanıtlamaz.
 
 ### GUIDE-SRC-KDD
 
@@ -444,4 +444,4 @@ Hedef/iş yükü takası ve geçmişten parametre uydurma semantiği; tüm Anki 
 
 Erişim: Yayıncı DOI 403; tam metin bu tur erişilemedi. Bölüm: Rehberde mevcut bibliyografik DOI; makale içi konum doğrulanmadı.
 
-Makale sonuçları doğrulanmış sayılmadı. FSRS-6 uygulaması veya TusAnkiM TUS başarısı için doğrulayan kanıt olarak kullanılmaz.
+Makale sonuçları doğrulanmış sayılmadı. FSRS-6 uygulaması veya TusAnkim TUS başarısı için doğrulayan kanıt olarak kullanılmaz.

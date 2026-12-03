@@ -1,4 +1,4 @@
-"""Oracle for TusAnkiM's SM-2 engine: put one card into a chosen state with FSRS off, ask Anki's
+"""Oracle for TusAnkim's SM-2 engine: put one card into a chosen state with FSRS off, ask Anki's
 backend for the four answer outcomes and the English button labels, and record inputs + outputs.
 
 Deck options stay inside the ranges Anki accepts (it replaces anything else with its default when

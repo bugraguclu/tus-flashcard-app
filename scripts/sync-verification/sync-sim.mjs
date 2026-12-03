@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Randomized sync fuzzer for the TusAnkiM account-sync design.
+ * Randomized sync fuzzer for the TusAnkim account-sync design.
  *
  * Three devices (an iPhone and two browsers) edit one collection: answers and undos, flags,
  * suspensions, deck moves, settings, decks (create / rename / delete with clashing names) and

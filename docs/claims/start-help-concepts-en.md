@@ -6,7 +6,7 @@
 
 [docs/user-guide/en/02-key-concepts.md:16](../../docs/user-guide/en/02-key-concepts.md#L16) — **Editoryal giriş**.
 
-Metin: This page explains the words you will meet all over the app. If you have used Anki, most of them will be familiar; the places where TusAnkiM differs are pointed out.
+Metin: This page explains the words you will meet all over the app. If you have used Anki, most of them will be familiar; the places where TusAnkim differs are pointed out.
 
 Kavram rehberi açıklaması; bütün Anki davranışı eşitliği iddia edilmez.
 
@@ -16,13 +16,13 @@ Kanıt: [START-HELP](start-help-evidence.md#start-help).
 
 [docs/user-guide/en/02-key-concepts.md:22](../../docs/user-guide/en/02-key-concepts.md#L22) — **Bilimsel kapsam düzeltildi**.
 
-Metin: General learning research supports self-testing and distributing study over time. This does not mean the app knows your exact forgetting moment or produces a particular TUS score improvement. TusAnkiM calculates review times from your answers and settings:
+Metin: General learning research supports self-testing and distributing study over time. This does not mean the app knows your exact forgetting moment or produces a particular TUS score improvement. TusAnkim calculates review times from your answers and settings:
 
 Genel retrieval/distributed practice desteği vardır; tam unutma anı/özel TUS etkisi yoktur.
 
 Kanıt: [START-LEARNING](start-help-evidence.md#start-learning); [START-MODEL](start-help-evidence.md#start-model).
 
-Önce: Trying to recall something just before you forget it makes it stick far better than rereading it every day. TusAnkiM estimates that moment for every card:
+Önce: Trying to recall something just before you forget it makes it stick far better than rereading it every day. TusAnkim estimates that moment for every card:
 
 ## START-CONCEPTS-EN-03
 
@@ -522,7 +522,7 @@ Kanıt: [START-STATE](start-help-evidence.md#start-state).
 
 [docs/user-guide/en/02-key-concepts.md:164](../../docs/user-guide/en/02-key-concepts.md#L164) — **Virtual üyelik kapsamı**.
 
-Metin: A **filtered deck** is a special deck that temporarily gathers the cards matching a search; for example, "cards I forgot in the last 7 days" or "cards tagged pharmacology that are flagged". In TusAnkiM the home deck does not change; finishing or emptying ends the temporary membership. See Filtered decks and Custom Study.
+Metin: A **filtered deck** is a special deck that temporarily gathers the cards matching a search; for example, "cards I forgot in the last 7 days" or "cards tagged pharmacology that are flagged". In TusAnkim the home deck does not change; finishing or emptying ends the temporary membership. See Filtered decks and Custom Study.
 
 Home deckId değişmez; filtered search geçici üyelik sağlar.
 
@@ -534,13 +534,13 @@ Kanıt: [START-DECKS](start-help-evidence.md#start-decks); [START-REVIEW](start-
 
 [docs/user-guide/en/02-key-concepts.md:169](../../docs/user-guide/en/02-key-concepts.md#L169) — **Uyumluluk sınırı**.
 
-Metin: > **Different from Anki:** TusAnkiM has no daily limit for new cards; you can open as many new > cards as you want to study. Review limits are applied; supported scope and differences are documented separately. > See Deck options.
+Metin: > **Different from Anki:** TusAnkim has no daily limit for new cards; you can open as many new > cards as you want to study. Review limits are applied; supported scope and differences are documented separately. > See Deck options.
 
 Unlimited new policy açık; review caps var fakat full Anki davranış eşitliği vaat edilmez.
 
 Kanıt: [START-REVIEW](start-help-evidence.md#start-review).
 
-Önce: > **Different from Anki:** TusAnkiM has no daily limit for new cards; you can open as many new > cards as you want to study. The daily limit for review cards works as it does in Anki. > See Deck options.
+Önce: > **Different from Anki:** TusAnkim has no daily limit for new cards; you can open as many new > cards as you want to study. The daily limit for review cards works as it does in Anki. > See Deck options.
 
 ## START-CONCEPTS-EN-50
 
