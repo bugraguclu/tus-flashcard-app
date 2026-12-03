@@ -319,7 +319,8 @@ input:is([type="date"], [type="time"], [type="datetime-local"]):focus-within {
   -webkit-user-select: none;
   user-select: none;
 }
-img, svg { -webkit-user-drag: none; }
+/* An image marked data-allow-media-copy (VisualProtection.astro) stays draggable. */
+:where(img, svg):not([data-allow-media-copy], [data-allow-media-copy] *) { -webkit-user-drag: none; }
 :where(.brand, .footer-brand) img { pointer-events: none; }
 
 /* A link answers a press the way a button does: it dims at once and comes back when the
