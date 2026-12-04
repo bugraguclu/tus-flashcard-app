@@ -170,43 +170,6 @@ export const PET_THUMBS: Record<string, Record<number, ImageSourcePropType>> = {
     giraffe: { 1: require('../../assets/pets/thumbs/giraffe-1.webp'), 2: require('../../assets/pets/thumbs/giraffe-2.webp'), 3: require('../../assets/pets/thumbs/giraffe-3.webp'), 4: require('../../assets/pets/thumbs/giraffe-4.webp'), 5: require('../../assets/pets/thumbs/giraffe-5.webp') },
 };
 
-export const PET_HATS: ImageSourcePropType[] = [
-    require('../../assets/pets/hats/party-1.webp'),
-    require('../../assets/pets/hats/party-2.webp'),
-    require('../../assets/pets/hats/party-3.webp'),
-    require('../../assets/pets/hats/party-4.webp'),
-    require('../../assets/pets/hats/party-5.webp'),
-];
-
-/** Width over height of each hat, which is drawn as tall as its anchor says. */
-export const PET_HAT_ASPECT: readonly number[] = [0.8033,  0.8571,  0.7088,  0.7912,  0.8077];
-
-/** Animals drawn without a hat, so a hat can be put on them; the others wear the one they were drawn with. */
-export const PET_HATLESS: readonly string[] = ['bear',  'bunny',  'hamster',  'mouse',  'monkey',  'pig',  'koala',  'fox',  'sloth',  'panda',  'deer',  'sheep',  'penguin',  'cow',  'redpanda',  'hippo',  'squirrel',  'lion',  'capybara'];
-
-/** Where a hat sits, per animal and version, on the 384 px canvas: centre x, top and bottom. */
-export const PET_HAT_ANCHORS: Record<string, Record<number, { x: number; top: number; bottom: number }>> = {
-    bear: { 1: { x: 191.0, top: 4, bottom: 92 }, 2: { x: 192.0, top: 4, bottom: 92 }, 3: { x: 191.0, top: 4, bottom: 92 }, 4: { x: 191.5, top: 4, bottom: 91 }, 5: { x: 191.5, top: 4, bottom: 91 } },
-    bunny: { 1: { x: 191.0, top: 10, bottom: 108 }, 2: { x: 191.5, top: 10, bottom: 108 }, 3: { x: 191.5, top: 10, bottom: 108 }, 4: { x: 192.0, top: 10, bottom: 108 }, 5: { x: 191.0, top: 10, bottom: 108 } },
-    hamster: { 1: { x: 191.0, top: 6, bottom: 109 }, 2: { x: 190.5, top: 6, bottom: 107 }, 3: { x: 191.5, top: 6, bottom: 106 }, 4: { x: 192.0, top: 6, bottom: 107 }, 5: { x: 191.0, top: 6, bottom: 107 } },
-    mouse: { 1: { x: 183.0, top: 6, bottom: 106 }, 2: { x: 182.5, top: 6, bottom: 106 }, 3: { x: 182.0, top: 6, bottom: 104 }, 4: { x: 182.0, top: 6, bottom: 105 }, 5: { x: 182.5, top: 6, bottom: 105 } },
-    monkey: { 1: { x: 191.5, top: 9, bottom: 109 }, 2: { x: 191.5, top: 9, bottom: 110 }, 3: { x: 191.5, top: 9, bottom: 109 }, 4: { x: 191.0, top: 9, bottom: 109 }, 5: { x: 192.0, top: 9, bottom: 110 } },
-    pig: { 1: { x: 191.5, top: 8, bottom: 101 }, 2: { x: 190.5, top: 8, bottom: 101 }, 3: { x: 191.0, top: 8, bottom: 100 }, 4: { x: 191.5, top: 8, bottom: 101 }, 5: { x: 191.0, top: 8, bottom: 101 } },
-    koala: { 1: { x: 191.0, top: 5, bottom: 108 }, 2: { x: 191.5, top: 5, bottom: 108 }, 3: { x: 191.5, top: 5, bottom: 108 }, 4: { x: 191.0, top: 5, bottom: 108 }, 5: { x: 191.0, top: 5, bottom: 108 } },
-    fox: { 1: { x: 184.5, top: 10, bottom: 97 }, 2: { x: 184.5, top: 10, bottom: 97 }, 3: { x: 184.5, top: 10, bottom: 97 }, 4: { x: 185.5, top: 10, bottom: 96 }, 5: { x: 185.5, top: 10, bottom: 97 } },
-    sloth: { 1: { x: 191.5, top: 10, bottom: 97 }, 2: { x: 191.5, top: 10, bottom: 97 }, 3: { x: 191.5, top: 10, bottom: 97 }, 4: { x: 192.0, top: 10, bottom: 97 }, 5: { x: 191.0, top: 10, bottom: 97 } },
-    panda: { 1: { x: 191.5, top: 5, bottom: 96 }, 2: { x: 191.5, top: 5, bottom: 96 }, 3: { x: 191.5, top: 5, bottom: 95 }, 4: { x: 191.5, top: 5, bottom: 95 }, 5: { x: 191.5, top: 5, bottom: 95 } },
-    deer: { 1: { x: 191.5, top: 5, bottom: 96 }, 2: { x: 191.5, top: 5, bottom: 97 }, 3: { x: 191.5, top: 5, bottom: 97 }, 4: { x: 191.5, top: 5, bottom: 98 }, 5: { x: 191.5, top: 5, bottom: 96 } },
-    sheep: { 1: { x: 192.0, top: 9, bottom: 76 }, 2: { x: 190.5, top: 9, bottom: 76 }, 3: { x: 190.5, top: 9, bottom: 76 }, 4: { x: 190.5, top: 9, bottom: 76 }, 5: { x: 191.5, top: 9, bottom: 77 } },
-    penguin: { 1: { x: 191.0, top: 9, bottom: 83 }, 2: { x: 191.0, top: 9, bottom: 83 }, 3: { x: 191.0, top: 9, bottom: 84 }, 4: { x: 191.0, top: 9, bottom: 84 }, 5: { x: 192.0, top: 9, bottom: 84 } },
-    cow: { 1: { x: 191.0, top: 5, bottom: 102 }, 2: { x: 191.5, top: 4, bottom: 102 }, 3: { x: 191.5, top: 4, bottom: 102 }, 4: { x: 192.0, top: 4, bottom: 102 }, 5: { x: 192.0, top: 4, bottom: 102 } },
-    redpanda: { 1: { x: 183.5, top: 4, bottom: 108 }, 2: { x: 182.5, top: 4, bottom: 108 }, 3: { x: 183.0, top: 4, bottom: 109 }, 4: { x: 182.5, top: 4, bottom: 108 }, 5: { x: 182.5, top: 5, bottom: 108 } },
-    hippo: { 1: { x: 191.0, top: 10, bottom: 84 }, 2: { x: 191.0, top: 10, bottom: 84 }, 3: { x: 191.0, top: 10, bottom: 84 }, 4: { x: 191.5, top: 10, bottom: 85 }, 5: { x: 191.5, top: 10, bottom: 84 } },
-    squirrel: { 1: { x: 164.0, top: 10, bottom: 98 }, 2: { x: 165.0, top: 10, bottom: 98 }, 3: { x: 164.0, top: 10, bottom: 98 }, 4: { x: 165.0, top: 10, bottom: 98 }, 5: { x: 165.0, top: 10, bottom: 98 } },
-    lion: { 1: { x: 191.5, top: 5, bottom: 91 }, 2: { x: 191.5, top: 5, bottom: 91 }, 3: { x: 191.5, top: 5, bottom: 91 }, 4: { x: 192.0, top: 5, bottom: 91 }, 5: { x: 191.5, top: 5, bottom: 91 } },
-    capybara: { 1: { x: 191.5, top: 5, bottom: 100 }, 2: { x: 191.5, top: 5, bottom: 100 }, 3: { x: 191.5, top: 5, bottom: 98 }, 4: { x: 191.5, top: 5, bottom: 100 }, 5: { x: 191.5, top: 5, bottom: 100 } },
-};
-
 /** Face and body landmarks per animal and version on the 384 px canvas (face.py): eye line and centres,
  *  eye radius, neck line and width, skull top and head width, and the body centre. Accessories sit on these. */
 export interface PetFace { cx: number; eyeY: number; eyeL: number; eyeR: number; eyeSize: number; neckY: number; neckW: number; headTop: number; headW: number }

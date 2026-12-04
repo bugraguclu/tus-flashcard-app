@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-    choosePetHat,
     DEFAULT_STUDY_PET,
     PET_ANIMALS,
     normalizeStudyPet,
@@ -10,8 +9,9 @@ import {
     petMood,
     steppedPet,
     togglePetAccessory,
-    wearablePet,
+    type PetAccessory,
     type PetFrameKind,
+    type StudyPet,
 } from './pets';
 import { normalizeStopwatchPrefs } from './stopwatch';
 
@@ -19,17 +19,22 @@ const tr = (text: string) => text;
 
 describe('study pet choice', () => {
     it('keeps a valid choice and repairs broken fields', () => {
-        expect(normalizeStudyPet({ animal: 'fox', version: 3, hat: 2, accessories: ['glasses', 'stethoscope'] }))
-            .toEqual({ animal: 'fox', version: 3, hat: 2, accessories: ['stethoscope', 'glasses'] });
-        expect(normalizeStudyPet({ animal: 'fox', version: 9, hat: 7, accessories: ['crown', 3] }))
-            .toEqual({ animal: 'fox', version: 1, hat: null, accessories: [] });
-        expect(normalizeStudyPet({ animal: 'fox', version: '2', hat: 1.4, accessories: 'glasses' }))
-            .toEqual({ animal: 'fox', version: 2, hat: 1, accessories: [] });
+        expect(normalizeStudyPet({ animal: 'fox', version: 3, accessories: ['glasses', 'stethoscope'] }))
+            .toEqual({ animal: 'fox', version: 3, accessories: ['stethoscope', 'glasses'] });
+        expect(normalizeStudyPet({ animal: 'fox', version: 9, accessories: ['crown', 3] }))
+            .toEqual({ animal: 'fox', version: 1, accessories: [] });
+        expect(normalizeStudyPet({ animal: 'fox', version: '2', accessories: 'glasses' }))
+            .toEqual({ animal: 'fox', version: 2, accessories: [] });
     });
 
-    it('keeps one accessory per place, and no hat under a head accessory', () => {
-        expect(normalizeStudyPet({ animal: 'fox', version: 1, hat: 0, accessories: ['nurseCap', 'surgicalCap', 'glasses'] }))
-            .toEqual({ animal: 'fox', version: 1, hat: null, accessories: ['glasses', 'surgicalCap'] });
+    it('drops the party hat and the nurse cap an earlier version stored', () => {
+        expect(normalizeStudyPet({ animal: 'giraffe', version: 1, hat: 2, accessories: ['nurseCap', 'glasses'] }))
+            .toEqual({ animal: 'giraffe', version: 1, accessories: ['glasses'] });
+    });
+
+    it('keeps one accessory per place', () => {
+        expect(normalizeStudyPet({ animal: 'fox', version: 1, accessories: ['headLamp', 'surgicalCap', 'idBadge', 'stethoscope', 'surgicalMask'] }))
+            .toEqual({ animal: 'fox', version: 1, accessories: ['stethoscope', 'surgicalMask', 'surgicalCap'] });
     });
 
     it('has no choice without a known animal', () => {
@@ -45,7 +50,7 @@ describe('study pet choice', () => {
     });
 
     it('steps to the previous and next animal round the list, keeping what it wears', () => {
-        const first = { animal: PET_ANIMALS[0].id, version: 3 as const, hat: 1, accessories: ['glasses' as const] };
+        const first = { animal: PET_ANIMALS[0].id, version: 3 as const, accessories: ['glasses' as const] };
         expect(steppedPet(first, 1)).toEqual({ ...first, animal: PET_ANIMALS[1].id });
         expect(steppedPet(first, -1).animal).toBe(PET_ANIMALS[PET_ANIMALS.length - 1].id);
         expect(steppedPet(steppedPet(first, -1), 1)).toEqual(first);
@@ -54,37 +59,25 @@ describe('study pet choice', () => {
     it('is stored with the stopwatch preferences and survives a restore', () => {
         expect(normalizeStopwatchPrefs({}).pet).toBeUndefined();
         expect(normalizeStopwatchPrefs({ pet: { animal: 'dragon' } }).pet).toBeUndefined();
-        expect(normalizeStopwatchPrefs({ pet: { animal: 'koala', version: 4, hat: null, accessories: ['stethoscope'] } }).pet)
-            .toEqual({ animal: 'koala', version: 4, hat: null, accessories: ['stethoscope'] });
+        expect(normalizeStopwatchPrefs({ pet: { animal: 'koala', version: 4, accessories: ['stethoscope'] } }).pet)
+            .toEqual({ animal: 'koala', version: 4, accessories: ['stethoscope'] });
     });
 });
 
 describe('what the pet can wear', () => {
-    const hatless = (animal: string) => animal !== 'giraffe';
-    const bear = { animal: 'bear' as const, version: 1 as const, hat: null, accessories: [] };
+    const bear: StudyPet = { animal: 'bear', version: 1, accessories: [] };
 
-    it('wears a hat with a stethoscope and glasses', () => {
-        const pet = togglePetAccessory(togglePetAccessory(choosePetHat(bear, 0), 'stethoscope'), 'glasses');
-        expect(pet).toMatchObject({ hat: 0, accessories: ['stethoscope', 'glasses'] });
-        expect(wearablePet(pet, hatless)).toEqual(pet);
+    it('wears one thing in each place at once', () => {
+        const items: PetAccessory[] = ['surgicalCap', 'surgicalMask', 'glasses', 'stethoscope'];
+        const pet = items.reduce(togglePetAccessory, bear);
+        expect(pet.accessories).toEqual(['stethoscope', 'glasses', 'surgicalMask', 'surgicalCap']);
     });
 
     it('swaps what sits in the same place, and takes an accessory off on a second tap', () => {
         const capped = togglePetAccessory(bear, 'surgicalCap');
-        expect(togglePetAccessory(capped, 'nurseCap').accessories).toEqual(['nurseCap']);
+        expect(togglePetAccessory(capped, 'headLamp').accessories).toEqual(['headLamp']);
         expect(togglePetAccessory(capped, 'surgicalCap').accessories).toEqual([]);
-    });
-
-    it('lets a head accessory and a party hat take each other’s place', () => {
-        const hatted = choosePetHat(bear, 2);
-        const capped = togglePetAccessory(hatted, 'headMirror');
-        expect(capped).toMatchObject({ hat: null, accessories: ['headMirror'] });
-        expect(choosePetHat(capped, 1)).toMatchObject({ hat: 1, accessories: [] });
-    });
-
-    it('puts nothing on the head of an animal drawn with its own hat', () => {
-        expect(wearablePet({ animal: 'giraffe', version: 1, hat: 2, accessories: ['glasses', 'nurseCap'] }, hatless))
-            .toMatchObject({ hat: null, accessories: ['glasses'] });
+        expect(togglePetAccessory(togglePetAccessory(bear, 'stethoscope'), 'idBadge').accessories).toEqual(['idBadge']);
     });
 });
 

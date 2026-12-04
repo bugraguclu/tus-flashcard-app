@@ -1,6 +1,6 @@
 /**
  * The study pet ("çalışma arkadaşı"): the one animal the Kronometre shows, chosen by the learner
- * from 20 pixel-art animals in 5 versions each, with an optional party hat and a medical accessory.
+ * from 20 pixel-art animals in 5 versions each, with medical accessories to wear.
  * Pure data and rules only; the sprites are `components/pet/petAssets.ts`, the drawing
  * `components/pet/`. The choice is stored with the stopwatch preferences (`StopwatchPrefs.pet`).
  */
@@ -32,62 +32,46 @@ export type PetAnimal = typeof PET_ANIMALS[number]['id'];
 export const PET_VERSIONS = [1, 2, 3, 4, 5] as const;
 export type PetVersion = typeof PET_VERSIONS[number];
 
-/** Party hats, in the order of `PET_HATS` (purple, blue, pink, green, red). */
-export const PET_HAT_COLORS = [
-    { tr: 'Mor şapka', en: 'Purple hat' },
-    { tr: 'Mavi şapka', en: 'Blue hat' },
-    { tr: 'Pembe şapka', en: 'Pink hat' },
-    { tr: 'Yeşil şapka', en: 'Green hat' },
-    { tr: 'Kırmızı şapka', en: 'Red hat' },
-] as const;
-
 /**
- * Medical accessories worn on top of the sprite (drawn in `components/pet/PetAccessory.tsx`), one
- * per place: round the neck, on the face, on the head. The head is also where a party hat goes.
+ * Medical accessories worn on top of the sprite (drawn in `components/pet/accessoryArt.ts`), one
+ * per place: round the neck, over the eyes, over the mouth, on the head.
  */
 export const PET_ACCESSORIES = [
     { id: 'stethoscope', tr: 'Steteskop', en: 'Stethoscope', slot: 'neck' },
-    { id: 'glasses', tr: 'Gözlük', en: 'Glasses', slot: 'face' },
-    { id: 'headMirror', tr: 'Alın aynası', en: 'Head mirror', slot: 'head' },
+    { id: 'idBadge', tr: 'Yaka kartı', en: 'ID badge', slot: 'neck' },
+    { id: 'glasses', tr: 'Gözlük', en: 'Glasses', slot: 'eyes' },
+    { id: 'surgicalMask', tr: 'Cerrahi maske', en: 'Surgical mask', slot: 'mouth' },
     { id: 'surgicalCap', tr: 'Cerrahi bone', en: 'Surgical cap', slot: 'head' },
-    { id: 'nurseCap', tr: 'Hemşire şapkası', en: 'Nurse cap', slot: 'head' },
+    { id: 'headMirror', tr: 'Alın aynası', en: 'Head mirror', slot: 'head' },
+    { id: 'headLamp', tr: 'Kafa lambası', en: 'Headlamp', slot: 'head' },
 ] as const;
 export type PetAccessory = typeof PET_ACCESSORIES[number]['id'];
 export type PetAccessorySlot = typeof PET_ACCESSORIES[number]['slot'];
 
 const SLOT_OF = new Map<string, PetAccessorySlot>(PET_ACCESSORIES.map((item) => [item.id, item.slot]));
 export const accessorySlot = (accessory: PetAccessory): PetAccessorySlot => SLOT_OF.get(accessory)!;
-const onHead = (accessory: PetAccessory) => accessorySlot(accessory) === 'head';
 
 export interface StudyPet {
     animal: PetAnimal;
     version: PetVersion;
-    /** Index into the party hats, or null for none. */
-    hat: number | null;
     /** At most one per place, in the order of `PET_ACCESSORIES`. */
     accessories: PetAccessory[];
 }
 
 /** What the Kronometre shows before the learner picks: the panda it always had. */
-export const DEFAULT_STUDY_PET: StudyPet = { animal: 'panda', version: 1, hat: null, accessories: [] };
+export const DEFAULT_STUDY_PET: StudyPet = { animal: 'panda', version: 1, accessories: [] };
 
-/** One accessory per place (the later wins), in the order of `PET_ACCESSORIES`; a head accessory takes the hat off. */
-function settle(hat: number | null, wanted: PetAccessory[]): Pick<StudyPet, 'hat' | 'accessories'> {
+/** One accessory per place (the later wins), in the order of `PET_ACCESSORIES`. */
+function settle(wanted: readonly PetAccessory[]): PetAccessory[] {
     const bySlot = new Map<PetAccessorySlot, PetAccessory>();
     for (const accessory of wanted) bySlot.set(accessorySlot(accessory), accessory);
-    const accessories = PET_ACCESSORIES.map((item) => item.id).filter((id) => bySlot.get(accessorySlot(id)) === id);
-    return { hat: accessories.some(onHead) ? null : hat, accessories };
+    return PET_ACCESSORIES.map((item) => item.id).filter((id) => bySlot.get(accessorySlot(id)) === id);
 }
 
 /** Puts an accessory on, or takes it off if it is on; it replaces whatever sat in its place. */
 export function togglePetAccessory(pet: StudyPet, accessory: PetAccessory): StudyPet {
     if (pet.accessories.includes(accessory)) return { ...pet, accessories: pet.accessories.filter((item) => item !== accessory) };
-    return { ...pet, ...settle(pet.hat, [...pet.accessories, accessory]) };
-}
-
-/** Chooses a party hat (or none); a hat takes a head accessory off. */
-export function choosePetHat(pet: StudyPet, hat: number | null): StudyPet {
-    return { ...pet, hat, accessories: hat === null ? pet.accessories : pet.accessories.filter((item) => !onHead(item)) };
+    return { ...pet, accessories: settle([...pet.accessories, accessory]) };
 }
 
 const ANIMAL_IDS = new Set<string>(PET_ANIMALS.map((animal) => animal.id));
@@ -97,30 +81,23 @@ export function isPetAnimal(value: unknown): value is PetAnimal {
     return typeof value === 'string' && ANIMAL_IDS.has(value);
 }
 
-/** A stored or restored choice made usable, or null when there is no valid animal in it. */
+/**
+ * A stored or restored choice made usable, or null when there is no valid animal in it. What is no
+ * longer offered (the party hats, the nurse cap) is dropped.
+ */
 export function normalizeStudyPet(value: unknown): StudyPet | null {
     if (!value || typeof value !== 'object') return null;
     const raw = value as Record<string, unknown>;
     if (!isPetAnimal(raw.animal)) return null;
     const version = Math.round(Number(raw.version));
-    const hat = raw.hat === null || raw.hat === undefined ? null : Math.round(Number(raw.hat));
     const accessories = Array.isArray(raw.accessories)
         ? raw.accessories.filter((item): item is PetAccessory => typeof item === 'string' && ACCESSORY_IDS.has(item))
         : [];
     return {
         animal: raw.animal,
         version: (PET_VERSIONS as readonly number[]).includes(version) ? version as PetVersion : 1,
-        ...settle(hat !== null && Number.isInteger(hat) && hat >= 0 && hat < PET_HAT_COLORS.length ? hat : null, accessories),
+        accessories: settle(accessories),
     };
-}
-
-/**
- * The pet as it can be drawn: an animal drawn with its own hat cannot wear another one or a head
- * accessory, and a head accessory takes the hat's place.
- */
-export function wearablePet(pet: StudyPet, hatless: (animal: PetAnimal) => boolean): StudyPet {
-    if (hatless(pet.animal)) return { ...pet, ...settle(pet.hat, pet.accessories) };
-    return { ...pet, hat: null, accessories: settle(null, pet.accessories).accessories.filter((item) => !onHead(item)) };
 }
 
 /** The accessories' names, for a row that shows the choice. */

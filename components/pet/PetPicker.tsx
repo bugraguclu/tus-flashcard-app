@@ -4,11 +4,8 @@ import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import {
-    accessorySlot,
-    choosePetHat,
     PET_ACCESSORIES,
     PET_ANIMALS,
-    PET_HAT_COLORS,
     PET_VERSIONS,
     petAnimalName,
     togglePetAccessory,
@@ -19,19 +16,14 @@ import {
 import PressableScale from '../PressableScale';
 import { Chip } from '../ui/Choice';
 import { SectionLabel } from '../ui/Card';
-import { Radius, Type } from '../ui/tokens';
-import { drawablePet, petIsHatless } from './PetSprite';
-import { PET_HATS, PET_THUMBS } from './petAssets';
-
-const HAT_TILE = 44;
+import { Radius } from '../ui/tokens';
+import { PET_THUMBS } from './petAssets';
 
 /** One picture of a single choice, with an accent ring when chosen. */
-function Tile({ selected, onPress, label, size, children, disabled = false }: {
+function Tile({ selected, onPress, label, children, disabled = false }: {
     selected: boolean;
     onPress: () => void;
     label: string;
-    /** A fixed side; without one the tile takes one of the grid's five columns. */
-    size?: number;
     children: React.ReactNode;
     disabled?: boolean;
 }) {
@@ -47,7 +39,7 @@ function Tile({ selected, onPress, label, size, children, disabled = false }: {
             aria-checked={selected}
             style={[
                 styles.tile,
-                size === undefined ? styles.cell : { width: size, height: size },
+                styles.cell,
                 {
                     borderColor: selected ? colors.accent : colors.border,
                     backgroundColor: selected ? colors.accentLight : colors.bgCard,
@@ -62,11 +54,9 @@ function Tile({ selected, onPress, label, size, children, disabled = false }: {
 }
 
 /**
- * Chooses the study pet: the animal, which of its five looks, its medical accessories and a party
- * hat. It wears one accessory per place (neck, face, head); a hat and a head accessory share the
- * head, so choosing one takes the other off. An animal drawn with its own hat (the giraffe) offers
- * neither. Every tap changes the
- * choice at once; whoever shows the picker decides when it is kept.
+ * Chooses the study pet: the animal, which of its five looks and its medical accessories. It wears
+ * one accessory per place (neck, eyes, mouth, head), so choosing one takes off what sat there. Every
+ * tap changes the choice at once; whoever shows the picker decides when it is kept.
  */
 export default function PetPicker({ value, onChange, sections = 'all' }: {
     value: StudyPet;
@@ -76,13 +66,9 @@ export default function PetPicker({ value, onChange, sections = 'all' }: {
 }) {
     const colors = useThemeColors();
     const { l } = useI18n();
-    const canWearOnHead = petIsHatless(value.animal);
-    // What is worn shows as chosen; head wear kept for an animal that cannot wear it waits unshown.
-    const worn = drawablePet(value);
 
     const pickAnimal = (animal: PetAnimal) => onChange({ ...value, animal });
     const pickVersion = (version: PetVersion) => onChange({ ...value, version });
-    const pickHat = (hat: number | null) => onChange(choosePetHat(value, hat));
 
     return (
         <View style={styles.root}>
@@ -128,41 +114,17 @@ export default function PetPicker({ value, onChange, sections = 'all' }: {
                                     key={accessory.id}
                                     role="checkbox"
                                     label={l(accessory.tr, accessory.en)}
-                                    selected={worn.accessories.includes(accessory.id)}
-                                    disabled={!canWearOnHead && accessorySlot(accessory.id) === 'head'}
+                                    selected={value.accessories.includes(accessory.id)}
                                     onPress={() => onChange(togglePetAccessory(value, accessory.id))}
                                 />
                             ))}
                         </View>
                         <Text style={[styles.note, { color: colors.textMuted }]}>
                             {l(
-                                'Boyna, yüze ve başa birer tane takılır; başa takılan parti şapkasının yerini alır.',
-                                'One each for the neck, the face and the head; a head accessory takes the party hat’s place.',
+                                'Boyna, gözlere, ağza ve başa birer tane takılır; aynı yere ikincisini seçersen öncekinin yerini alır.',
+                                'One each for the neck, the eyes, the mouth and the head; a second one for the same place takes the first one’s place.',
                             )}
                         </Text>
-                    </View>
-
-                    <View>
-                        <SectionLabel>{l('Parti şapkası', 'Party hat')}</SectionLabel>
-                        {canWearOnHead ? (
-                            <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel={l('Parti şapkası', 'Party hat')}>
-                                <Tile selected={worn.hat === null} onPress={() => pickHat(null)} label={l('Şapka yok', 'No hat')} size={HAT_TILE}>
-                                    <Text style={[Type.caption, { color: colors.textSecondary }]}>{l('Yok', 'None')}</Text>
-                                </Tile>
-                                {PET_HAT_COLORS.map((hat, index) => (
-                                    <Tile key={hat.en} selected={worn.hat === index} onPress={() => pickHat(index)} label={l(hat.tr, hat.en)} size={HAT_TILE}>
-                                        <Image source={PET_HATS[index]} style={styles.hat} resizeMode="contain" accessibilityIgnoresInvertColors />
-                                    </Tile>
-                                ))}
-                            </View>
-                        ) : (
-                            <Text style={[styles.note, { color: colors.textMuted }]}>
-                                {l(
-                                    `${petAnimalName(value.animal, l)} kendi şapkasıyla geliyor; başına başka bir şey takılmıyor.`,
-                                    `The ${petAnimalName(value.animal, l).toLowerCase()} comes with its own hat; nothing else goes on its head.`,
-                                )}
-                            </Text>
-                        )}
                     </View>
                 </>
             ) : null}
@@ -176,11 +138,9 @@ const styles = StyleSheet.create({
     // lined up under the one above and under its section's label.
     grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: Spacing.sm },
     cell: { width: '18.5%', aspectRatio: 1 },
-    row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: Spacing.sm },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm, marginBottom: Spacing.sm },
     tile: { borderWidth: 1.5, borderRadius: Radius.button, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
     tileSelected: { borderWidth: 2.5 },
     thumb: { width: '92%', height: '92%' },
-    hat: { width: '70%', height: '80%' },
     note: { fontSize: FontSize.sm, lineHeight: 19, paddingHorizontal: Spacing.xs },
 });

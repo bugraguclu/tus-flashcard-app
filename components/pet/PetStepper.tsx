@@ -8,8 +8,8 @@ import { BackIcon, ForwardIcon } from '../ui/icons';
 
 /**
  * The big preview of the chosen pet with a previous and a next arrow either side, so the animals
- * can be leafed through one by one as well as picked from the grid. The arrows keep the look,
- * hat and accessories; the pet stays put in the middle.
+ * can be leafed through one by one as well as picked from the grid. The arrows keep the look and
+ * accessories; the pet stays put in the middle.
  */
 export default function PetStepper({ pet, onChange, children }: {
     pet: StudyPet;

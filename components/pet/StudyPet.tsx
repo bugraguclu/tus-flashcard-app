@@ -11,7 +11,7 @@ import { keyframes, MotionCurve } from '../../lib/motion';
 import { petAnimalName, petFrameFallback, type PetFrameKind, type PetMood, type StudyPet as StudyPetChoice } from '../../lib/pets';
 import { CONFETTI_COLORS, ConfettiBit, PixelHeart, PixelZed } from './PetParticles';
 import PetPop from './PetPop';
-import { drawablePet, PetWear } from './PetSprite';
+import { PetWear } from './PetSprite';
 import { PET_FACE, PET_FRAMES } from './petAssets';
 
 const CANVAS = 384;
@@ -61,7 +61,7 @@ interface StudyPetProps {
 }
 
 const samePet = (a: StudyPetChoice, b: StudyPetChoice) =>
-    a.animal === b.animal && a.version === b.version && a.hat === b.hat && a.accessories.join() === b.accessories.join();
+    a.animal === b.animal && a.version === b.version && a.accessories.join() === b.accessories.join();
 
 /** The stopwatch ticks every second; the pet only re-renders when what it shows changes. */
 export default React.memo(StudyPet, (a, b) =>
@@ -71,9 +71,8 @@ export default React.memo(StudyPet, (a, b) =>
 function StudyPet({ pet, mood, goalReached, goalMinutes, size, style }: StudyPetProps) {
     const { l } = useI18n();
     const reduceMotion = useReduceMotion();
-    const wear = drawablePet(pet);
-    const frames = PET_FRAMES[wear.animal]?.[wear.version] ?? PET_FRAMES.panda[1];
-    const face = PET_FACE[wear.animal]?.[wear.version];
+    const frames = PET_FRAMES[pet.animal]?.[pet.version] ?? PET_FRAMES.panda[1];
+    const face = PET_FACE[pet.animal]?.[pet.version];
 
     const [focused, setFocused] = useState(true);
     const [appActive, setAppActive] = useState(AppState.currentState === 'active');
@@ -251,7 +250,7 @@ function StudyPet({ pet, mood, goalReached, goalMinutes, size, style }: StudyPet
                 </View>
     ), [asleep, shot, moving, size, headX, headTop, heartSize, travel, zed, shotClock]);
 
-    const name = petAnimalName(wear.animal, l);
+    const name = petAnimalName(pet.animal, l);
     const [moodTr, moodEn] = MOOD_TEXT[mood];
 
     return (

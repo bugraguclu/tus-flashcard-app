@@ -12,7 +12,6 @@ import { Radius, Type } from '../ui/tokens';
 import PetPop from './PetPop';
 import PetSprite from './PetSprite';
 import PetPickerSheet from './PetPickerSheet';
-import { drawablePet } from './PetSprite';
 import { commitCollectionWrite } from '../../lib/collectionWrite';
 import { alert } from '../../lib/confirm';
 
@@ -42,7 +41,7 @@ export default function StudyPetSetting() {
     }, [l]);
 
     const shown = pet ?? DEFAULT_STUDY_PET;
-    const accessories = petAccessoryNames(drawablePet(shown), l);
+    const accessories = petAccessoryNames(shown, l);
     const name = petAnimalName(shown.animal, l);
     const colors = useThemeColors();
 
@@ -57,7 +56,7 @@ export default function StudyPetSetting() {
                         `Çalışma arkadaşı: ${name}${accessories.length > 0 ? `, ${accessories.join(', ')}` : ''}`,
                         `Study buddy: ${name}${accessories.length > 0 ? `, ${accessories.join(', ')}` : ''}`,
                     )}
-                    accessibilityHint={l('Hayvanı, görünümünü, aksesuarlarını ve şapkasını seç.', 'Choose the animal, its look, accessories and hat.')}
+                    accessibilityHint={l('Hayvanı, görünümünü ve aksesuarlarını seç.', 'Choose the animal, its look and accessories.')}
                 >
                     <View style={[styles.pet, { backgroundColor: colors.bgSecondary }]}>
                         <PetPop pet={shown} size={PET_SIZE}><PetSprite pet={shown} size={PET_SIZE} /></PetPop>

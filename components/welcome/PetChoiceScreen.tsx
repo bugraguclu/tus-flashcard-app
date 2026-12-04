@@ -16,7 +16,7 @@ import { Type } from '../ui/tokens';
 /**
  * A first-run page after the welcome: the study buddy that keeps the learner company on the
  * Kronometre. The big pet at the top is the preview; the arrows either side, the animal grid and its five
- * looks change it at once. Only Continue keeps the choice; hats and accessories wait in Settings.
+ * looks change it at once. Only Continue keeps the choice; accessories wait in Settings.
  */
 export default function PetChoiceScreen({ pet, onChange, onContinue, onBack }: {
     pet: StudyPet;
@@ -70,8 +70,8 @@ export default function PetChoiceScreen({ pet, onChange, onContinue, onBack }: {
                     <Button label={l('Devam et', 'Continue')} onPress={onContinue} style={styles.continue} />
                     <Text style={[Type.caption, styles.hint, { color: colors.textMuted }]}>
                         {l(
-                            'Şapka ve aksesuarları istediğin zaman Ayarlar’dan seçebilirsin.',
-                            'You can pick hats and accessories any time in Settings.',
+                            'Steteskop, bone, gözlük gibi aksesuarları istediğin zaman Ayarlar’dan seçebilirsin.',
+                            'You can pick accessories such as a stethoscope, a cap or glasses any time in Settings.',
                         )}
                     </Text>
                 </View>
