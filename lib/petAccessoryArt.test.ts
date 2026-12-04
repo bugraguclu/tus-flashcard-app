@@ -49,4 +49,25 @@ describe('the study pet’s accessories', () => {
             expect(Math.max(...glasses), name).toBeGreaterThan(face.eyeY);
         }
     });
+
+    it('are centred on the face: every cell has its mirror image across the midline', () => {
+        for (const { name, face } of every) {
+            const mid = (face.eyeL + face.eyeR) / 2;
+            for (const { id } of PET_ACCESSORIES) {
+                const cells = accessoryArt(id, face);
+                const at = new Set(cells.map(([x, y]) => `${Math.round((x - mid) * 2)},${y}`));
+                const lopsided = cells.filter(([x, y]) => !at.has(`${Math.round((mid - x) * 2)},${y}`));
+                expect(lopsided.length, `${id} on ${name}`).toBe(0);
+            }
+        }
+    });
+
+    it('grow and shrink with the animal: a wider neck or head gets a wider piece', () => {
+        const width = (cells: ArtCell[]) => Math.max(...cells.map(([x]) => x)) - Math.min(...cells.map(([x]) => x));
+        const base = every[0].face;
+        for (const id of ['stethoscope', 'idBadge', 'surgicalCap', 'headLamp'] as const) {
+            const wide = { ...base, neckW: base.neckW * 1.3, eyeL: base.eyeL - 15, eyeR: base.eyeR + 15, sideL: base.sideL - 30, sideR: base.sideR + 30 };
+            expect(width(accessoryArt(id, wide)), id).toBeGreaterThan(width(accessoryArt(id, base)));
+        }
+    });
 });
