@@ -31,11 +31,13 @@ export function settingsCategories(
 ): SettingsSearchCategory<SettingsSectionId>[] {
     return [
         {
-            id: 'general', title: l('Genel', 'General'), summary: l('Desteler • Dil • Tema • Vurgu rengi • Yazı boyutu • Düzenleme', 'Decks • Language • Theme • Accent colour • Text size • Editing'),
+            id: 'general', title: l('Genel', 'General'), summary: l('Desteler • Dil • Tema • Vurgu rengi • Yazı boyutu • Çalışma arkadaşı • Düzenleme', 'Decks • Language • Theme • Accent colour • Text size • Study buddy • Editing'),
             settings: [
                 l('Destelerini taşımaya izin ver', 'Allow moving decks'),
                 l('Uygulama metinleri', 'App text'),
                 l('Vurgu rengi', 'Accent colour'),
+                l('Çalışma arkadaşı', 'Study buddy'),
+                l('Aksesuarlar', 'Accessories'),
                 l('Yeni kartların destesi', 'Deck for new cards'),
                 l('Pano görsellerini PNG olarak yapıştır', 'Paste clipboard images as PNG'),
                 l('Yazarak cevap alanlarını devre dışı bırak', 'Never type answers'),

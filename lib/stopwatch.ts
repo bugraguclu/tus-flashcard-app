@@ -11,6 +11,7 @@ import { isStudyKind, normalizeCustomKinds, normalizeStudyKind, type CustomStudy
 import { normalizeStopwatchProgram, programPhasePosition, stopwatchBlockMinutes, type StopwatchProgram } from './stopwatchProgram';
 import { normalizeYmd } from './stopwatchDisplay';
 import { MAX_BREAK_SPANS, normalizeBreakSpans, validBreakSpans, type StudyBreakSpan } from './studyBreakSpans';
+import { normalizeStudyPet, type StudyPet } from './pets';
 
 const MINUTE_MS = 60_000;
 const DAY_MS = 86_400_000;
@@ -566,6 +567,8 @@ export interface StopwatchPrefs {
     customKinds: CustomStudyKind[];
     /** "Gizle": the timeline shows only an hourglass instead of the days left to the exam. */
     examHidden: boolean;
+    /** The learner's study pet (lib/pets.ts); absent until one is chosen, when the panda is shown. */
+    pet?: StudyPet;
 }
 
 const GOAL_STEP_MINUTES = 30;
@@ -605,8 +608,10 @@ export function normalizeStopwatchPrefs(value: unknown): StopwatchPrefs {
     const raw = (value && typeof value === 'object' ? value : {}) as Record<string, unknown>;
     const defaults = DEFAULT_STOPWATCH_PREFS;
     const program = normalizeStopwatchProgram(raw.program);
+    const pet = normalizeStudyPet(raw.pet);
     return {
         ...(program ? { program } : {}),
+        ...(pet ? { pet } : {}),
         dailyGoalMinutes: boundedMinutes(raw.dailyGoalMinutes, defaults.dailyGoalMinutes, MIN_GOAL_MINUTES, MAX_GOAL_MINUTES, false),
         examDate: normalizeYmd(raw.examDate),
         focusMinutes: boundedMinutes(raw.focusMinutes, defaults.focusMinutes, BLOCK_STEP_MINUTES, MAX_FOCUS_MINUTES, true),

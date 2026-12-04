@@ -44,6 +44,9 @@ export const FACE_ATTRIBUTE = 'data-focus-face';
 /** `dataSet` keys (React Native Web writes them as `data-hover-row` / `data-row-primary`). */
 export const HOVER_ROW_DATA = { hoverRow: 'true' } as const;
 export const ROW_PRIMARY_DATA = { rowPrimary: 'true' } as const;
+/** A control drawn without a box (a picture you can tap): a square tint would draw one round it. */
+export const NO_HOVER_TINT_DATA = { noHoverTint: 'true' } as const;
+const NO_HOVER_TINT_SELECTOR = '[data-no-hover-tint]';
 const HOVER_ROW_SELECTOR = '[data-hover-row]';
 const ROW_PRIMARY_SELECTOR = '[data-row-primary]';
 
@@ -98,6 +101,7 @@ export function installWebHover(doc: Document, overlay: string, scrollbarThumb?:
     const view = doc.defaultView;
     const hoverable = (element: Element | null): element is Element => Boolean(element
         && !isDisabledControl(element)
+        && !element.matches(NO_HOVER_TINT_SELECTOR)
         && view
         && isHoverableSize(element.getBoundingClientRect(), { width: view.innerWidth, height: view.innerHeight }));
     const onPointerOver = (event: PointerEvent) => {

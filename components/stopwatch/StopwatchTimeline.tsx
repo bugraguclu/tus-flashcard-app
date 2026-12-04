@@ -6,12 +6,13 @@ import { useI18n } from '../../hooks/useI18n';
 import { dayNumberToYmd } from '../../lib/ankiState';
 import { studySubjectKey } from '../../lib/stopwatch';
 import type { StudySession } from '../../lib/studyCalendar';
+import { petCaption, type PetMood, type StudyPet as StudyPetChoice } from '../../lib/pets';
+import StudyPet from '../pet/StudyPet';
 import type { StopwatchProgram } from '../../lib/stopwatchProgram';
 import type { StudyPlanBlock } from '../../lib/studyPlans';
 import LiveSessionCard, { type LiveSession } from './LiveSessionCard';
 import NoStudyPlanCard from './NoStudyPlanCard';
 import PlannedStudyCard from './PlannedStudyCard';
-import SleepingPanda from './SleepingPanda';
 import EmptyDayCard from './EmptyDayCard';
 import StudySessionCard from './StudySessionCard';
 import { CalendarIcon, HourglassIcon } from './StopwatchIcons';
@@ -52,6 +53,11 @@ interface StopwatchTimelineProps {
     onOpenPlans: () => void;
     onCreatePlan: () => void;
     onStartPlanned: (plan: StudyPlanBlock) => void;
+    /** The study pet that heads Today, and what it is doing. */
+    pet: StudyPetChoice;
+    petMood: PetMood;
+    petGoalReached: boolean;
+    goalMinutes: number;
 }
 
 /**
@@ -79,6 +85,10 @@ export default function StopwatchTimeline({
     onOpenPlans,
     onCreatePlan,
     onStartPlanned,
+    pet,
+    petMood,
+    petGoalReached,
+    goalMinutes,
 }: StopwatchTimelineProps) {
     const { l, localeTag } = useI18n();
     const colors = useThemeColors();
@@ -132,12 +142,12 @@ export default function StopwatchTimeline({
                         {index === 0 ? <View style={shared.dayHeaderAccessory}>{examChip}</View> : null}
                     </View>
 
-                    {index === 0 && day.sessions.length === 0 && !live ? (
+                    {index === 0 ? (
                         <View style={shared.row}>
                             <View style={shared.gutter}><View style={shared.line} /></View>
-                            <View style={[shared.column, styles.todayEmpty]}>
-                                <SleepingPanda width={84} snoreColor={colors.accent} />
-                                <Text style={styles.todayEmptyText}>{l('Henüz çalışman yok', 'No study yet today')}</Text>
+                            <View style={[shared.column, styles.todayPet]}>
+                                <StudyPet pet={pet} mood={petMood} goalReached={petGoalReached} goalMinutes={goalMinutes} size={96} />
+                                <Text style={styles.todayPetText}>{petCaption(petMood, pet.animal, l)}</Text>
                             </View>
                         </View>
                     ) : null}
@@ -169,7 +179,7 @@ export default function StopwatchTimeline({
                         <NoStudyPlanCard hasPlans={hasStudyPlans} onPress={hasStudyPlans ? onOpenPlans : onCreatePlan} />
                     ) : null}
 
-                    {index > 0 && day.sessions.length === 0 ? <EmptyDayCard kind="noStudy" /> : null}
+                    {index > 0 && day.sessions.length === 0 ? <EmptyDayCard kind="noStudy" pet={pet} /> : null}
                 </View>
             ))}
 
@@ -212,8 +222,8 @@ function createStyles(colors: ColorScheme) {
         // A square around the hourglass alone, as TUSBuddy shows a hidden countdown.
         examChipHidden: { paddingHorizontal: 0, width: 32, height: 32, justifyContent: 'center' },
         examText: { fontSize: FontSize.md, fontWeight: '500', color: colors.textPrimary },
-        todayEmpty: { alignItems: 'center', paddingVertical: Spacing.md, gap: Spacing.sm },
-        todayEmptyText: { fontSize: FontSize.md, fontWeight: '500', color: colors.textPrimary },
+        todayPet: { alignItems: 'center', paddingVertical: Spacing.sm, gap: Spacing.xs },
+        todayPetText: { fontSize: FontSize.md, fontWeight: '500', color: colors.textPrimary },
         calendarCard: { marginHorizontal: Spacing.lg, marginTop: Spacing.xxl },
     });
 }

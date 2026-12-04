@@ -5,6 +5,8 @@ export default defineConfig({
     test: {
         include: ['lib/**/*.test.ts', 'server/**/*.test.ts'],
         environment: 'node',
+        // Pictures required by screens (the study pet's sprites) load as stand-ins.
+        setupFiles: [path.resolve(__dirname, 'test/imageRequireStub.ts')],
     },
     resolve: {
         alias: [

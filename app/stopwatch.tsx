@@ -14,6 +14,8 @@ import StudyStartSheet, { type StudyChoice } from '../components/stopwatch/Study
 import SessionEditorSheet, { editorInitialFor, type SessionEditorInitial } from '../components/stopwatch/SessionEditorSheet';
 import RunningNoteSheet from '../components/stopwatch/RunningNoteSheet';
 import StopwatchSettingsSheet from '../components/stopwatch/StopwatchSettingsSheet';
+import PetPickerSheet from '../components/pet/PetPickerSheet';
+import { DEFAULT_STUDY_PET, petGoalReached, petMood } from '../lib/pets';
 import ExamTargetSheet from '../components/stopwatch/ExamTargetSheet';
 import StopwatchAlertsSheet from '../components/stopwatch/StopwatchAlertsSheet';
 import SessionActionsMenu, { type SessionMenuItem } from '../components/stopwatch/SessionActionsMenu';
@@ -178,6 +180,9 @@ export default function StopwatchScreen() {
     const [editor, setEditor] = useState<{ initial: SessionEditorInitial | null } | null>(null);
     const [noteOpen, setNoteOpen] = useState(false);
     const [settingsOpen, setSettingsOpen] = useState(false);
+    // The pet's picker opens from the settings sheet once that sheet has gone.
+    const [petOpen, setPetOpen] = useState(false);
+    const petAfterSettings = useRef(false);
     const [alertsOpen, setAlertsOpen] = useState(false);
     const [examOpen, setExamOpen] = useState(false);
     const [menuSession, setMenuSession] = useState<StudySession | null>(null);
@@ -580,6 +585,10 @@ export default function StopwatchScreen() {
                         onOpenPlans={() => router.push('/study-plans' as any)}
                         onCreatePlan={() => router.push('/study-plan-wizard' as any)}
                         onStartPlanned={handleStartPlanned}
+                        pet={prefs.pet ?? DEFAULT_STUDY_PET}
+                        petMood={petMood(todayStudyMs, running !== null && running.phase !== 'break', prefs.dailyGoalMinutes)}
+                        petGoalReached={petGoalReached(todayStudyMs, prefs.dailyGoalMinutes)}
+                        goalMinutes={prefs.dailyGoalMinutes}
                     />
                 </Animated.ScrollView>
                 <PullToRefreshIndicator binding={pull} />
@@ -620,6 +629,18 @@ export default function StopwatchScreen() {
                 prefs={prefs}
                 onChange={(patch) => { attempt(() => stopwatch.updatePrefs(patch)); }}
                 onClose={() => setSettingsOpen(false)}
+                onOpenPet={() => { petAfterSettings.current = true; setSettingsOpen(false); }}
+                onDismiss={() => {
+                    if (!petAfterSettings.current) return;
+                    petAfterSettings.current = false;
+                    setPetOpen(true);
+                }}
+            />
+            <PetPickerSheet
+                visible={petOpen}
+                pet={prefs.pet}
+                onChange={(pet) => { attempt(() => stopwatch.updatePrefs({ pet })); }}
+                onClose={() => setPetOpen(false)}
             />
             <ExamTargetSheet
                 visible={examOpen}

@@ -11,7 +11,10 @@ import {
     setPendingWelcomeRoute,
     shouldShowWelcomePage,
 } from '../../lib/deckListFirstRun';
+import { DEFAULT_STUDY_PET, type StudyPet } from '../../lib/pets';
+import { loadStopwatchPrefs, saveStopwatchPrefs } from '../../lib/stopwatchStore';
 import { WebKeyboardSupport } from '../account/AccountFirstRunGate';
+import PetChoiceScreen from './PetChoiceScreen';
 import WelcomeScreen, { type WelcomeChoice } from './WelcomeScreen';
 
 const CHOICE_ROUTE: Record<Exclude<WelcomeChoice, 'decks'>, string> = {
@@ -29,25 +32,48 @@ const CHOICE_ROUTE: Record<Exclude<WelcomeChoice, 'decks'>, string> = {
  *
  * It is the only welcome: leaving it also settles the account gate's one-time sign-in offer, so a
  * second welcome never follows. Where accounts exist, the page offers sign-in as a quiet link.
+ *
+ * Unless the learner signs in, the study buddy page follows before that screen opens: the animal
+ * that keeps them company on the Kronometre. Its Continue keeps the pet and retires the welcome
+ * for good, so a page closed halfway starts over next launch.
  */
 export default function WelcomeGate({ children }: { children: React.ReactNode }) {
     const isDark = useIsDarkTheme();
     const { status: accountStatus, resolveFirstRunPrompt } = useAccount();
-    const [visible, setVisible] = useState(() => shouldShowWelcomePage(collectionHasNotes(), isWelcomeDismissed()));
+    const [step, setStep] = useState<'welcome' | 'pet' | null>(
+        () => shouldShowWelcomePage(collectionHasNotes(), isWelcomeDismissed()) ? 'welcome' : null,
+    );
+    const [choice, setChoice] = useState<WelcomeChoice>('decks');
+    const [pet, setPet] = useState<StudyPet>(() => loadStopwatchPrefs().pet ?? DEFAULT_STUDY_PET);
 
-    const choose = useCallback((choice: WelcomeChoice) => {
+    const finish = useCallback((picked: WelcomeChoice, chosenPet: StudyPet | null) => {
+        if (chosenPet) saveStopwatchPrefs({ ...loadStopwatchPrefs(), pet: chosenPet });
         dismissWelcome();
         resolveFirstRunPrompt();
-        setPendingWelcomeRoute(choice === 'decks' ? null : CHOICE_ROUTE[choice]);
-        setVisible(false);
+        setPendingWelcomeRoute(picked === 'decks' ? null : CHOICE_ROUTE[picked]);
+        setStep(null);
     }, [resolveFirstRunPrompt]);
 
-    if (visible) {
+    // Signing in brings the learner's own settings, the pet among them, so it goes straight there.
+    const choose = useCallback((picked: WelcomeChoice) => {
+        if (picked === 'signIn') {
+            finish(picked, null);
+            return;
+        }
+        setChoice(picked);
+        setStep('pet');
+    }, [finish]);
+
+    if (step) {
         return (
             <>
                 <StatusBar style={isDark ? 'light' : 'dark'} />
                 {Platform.OS === 'web' ? <WebKeyboardSupport /> : null}
-                <WelcomeScreen onChoose={choose} offerSignIn={accountStatus !== 'disabled'} />
+                {step === 'welcome' ? (
+                    <WelcomeScreen onChoose={choose} offerSignIn={accountStatus !== 'disabled'} />
+                ) : (
+                    <PetChoiceScreen pet={pet} onChange={setPet} onContinue={() => finish(choice, pet)} onBack={() => setStep('welcome')} />
+                )}
             </>
         );
     }

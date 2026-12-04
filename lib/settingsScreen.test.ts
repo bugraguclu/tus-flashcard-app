@@ -64,7 +64,8 @@ vi.mock('react-native', async () => ({
     StyleSheet: { create: (styles: unknown) => styles, flatten: (styles: any): any => Array.isArray(styles) ? Object.assign({}, ...styles.map((style: any) => Array.isArray(style) ? Object.assign({}, ...style.filter(Boolean)) : style).filter(Boolean)) : styles, hairlineWidth: 1, absoluteFill: {} },
     ActivityIndicator: 'ActivityIndicator', KeyboardAvoidingView: 'KeyboardAvoidingView', Modal: 'Modal', Pressable: 'Pressable', ScrollView: 'ScrollView',
     Switch: 'Switch', Text: 'Text', TextInput: 'TextInput', TouchableOpacity: 'TouchableOpacity',
-    TouchableWithoutFeedback: 'TouchableWithoutFeedback', View: 'View',
+    TouchableWithoutFeedback: 'TouchableWithoutFeedback', View: 'View', Image: 'Image',
+    AppState: { addEventListener: () => ({ remove: () => {} }) },
 }));
 vi.mock('react-native-safe-area-context', () => ({ SafeAreaView: 'SafeAreaView' }));
 vi.mock('expo-constants', () => ({ default: { expoConfig: { version: '1.0.0' } } }));

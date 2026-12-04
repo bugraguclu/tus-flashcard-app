@@ -65,6 +65,7 @@ import { Button, HelpButton } from '../ui/Button';
 import { Card, Divider, SectionLabel } from '../ui/Card';
 import { SegmentedControl } from '../ui/Choice';
 import { AccentColorSetting } from './AccentColorSetting';
+import StudyPetSetting from '../pet/StudyPetSetting';
 import { AppDialog } from '../ui/Dialog';
 import { EmptyState, LoadingState, Notice } from '../ui/Feedback';
 import { SearchField } from '../ui/Fields';
@@ -919,6 +920,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
             <Card padded title={l('Yazı boyutu', 'Text size')}>
                 <TextSizeSlider value={settings.textSizeLevel} onChange={(level) => updateSetting('textSizeLevel', level)} />
             </Card>
+            <StudyPetSetting />
             <Card divided title={l('Düzenleme', 'Editing')}>
                 <ChoiceRow
                     label={l('Yeni kartların destesi', 'Deck for new cards')}

@@ -48,7 +48,7 @@ import { alert, confirm } from '../lib/confirm';
 import { dayNumberToYmd, localDayNumber, ymdToLocalDayNumber } from '../lib/ankiState';
 import { getStudiedDaysBetween } from '../lib/reviewLogger';
 import type { StudySessionDraft } from '../lib/stopwatch';
-import { deleteStudySession, updateStudySession } from '../lib/stopwatchStore';
+import { deleteStudySession, loadStopwatchPrefs, updateStudySession } from '../lib/stopwatchStore';
 import { readStudyPlansForDisplay } from '../lib/studyPlanStore';
 import { plansOnDay, type StudyPlanBlock } from '../lib/studyPlans';
 import {
@@ -467,13 +467,15 @@ export default function StudyCalendarScreen() {
     ), []);
 
     const openPlans = useCallback(() => router.push('/study-plans' as any), [router]);
+    // The study pet sleeps on the empty days; it is chosen on the Kronometre, which this screen sits over.
+    const pet = useMemo(() => loadStopwatchPrefs().pet, []);
     const renderSectionFooter = useCallback(({ section }: { section: StudyDaySection }) => (
         <View>
-            {section.noStudy ? <EmptyDayCard kind="noStudy" /> : null}
+            {section.noStudy ? <EmptyDayCard kind="noStudy" pet={pet} /> : null}
             {section.plans.map((plan) => <PlannedStudyCard key={plan.id} plan={plan} onOpen={openPlans} />)}
-            {section.noPlan ? <EmptyDayCard kind="noPlan" /> : null}
+            {section.noPlan ? <EmptyDayCard kind="noPlan" pet={pet} /> : null}
         </View>
-    ), [openPlans]);
+    ), [openPlans, pet]);
 
     const renderSectionHeader = useCallback(({ section }: { section: StudyDaySection }) => {
         const shared = timelineStyles(colors);

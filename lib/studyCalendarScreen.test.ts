@@ -89,7 +89,7 @@ vi.mock('../components/ui/Feedback', () => ({ EmptyState: 'EmptyState', LoadingS
 vi.mock('../components/ui/icons', () => ({ BackIcon: () => null, ForwardIcon: () => null, ChevronDownIcon: () => null }));
 vi.mock('./db', () => ({ getDB: () => { throw new Error('Unexpected database call'); } }));
 vi.mock('./bkaCatalog', () => ({ getBkaCatalogRootDeckName: () => null }));
-vi.mock('./stopwatchStore', () => ({ deleteStudySession: () => {}, updateStudySession: () => {}, fetchStudySessionsBetween: () => [] }));
+vi.mock('./stopwatchStore', () => ({ loadStopwatchPrefs: () => ({}), deleteStudySession: () => {}, updateStudySession: () => {}, fetchStudySessionsBetween: () => [] }));
 vi.mock('./studyPlanStore', () => ({ readStudyPlansForDisplay: () => h.plans }));
 vi.mock('./reviewLogger', () => ({ getStudiedDaysBetween: () => new Set(h.rows.map((row) => new Date(row.atMs).toISOString().slice(0, 10))) }));
 vi.mock('./confirm', () => ({ alert: () => {}, confirm: () => {} }));
