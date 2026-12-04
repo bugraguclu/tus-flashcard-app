@@ -1,12 +1,16 @@
 """Measures where the study pet's accessories sit on each animal and version, from the exported base frames,
 and writes components/pet/petWearPoints.ts. Run from the repo root after export_pets.py:
     python assets/stopwatch-animals/_pipeline/wear.py
-Per frame, on the 384 px canvas: the crown (top of the skull above the eyes' midpoint), the skull's sides a
-little under the crown, the head's sides on the eye line (where glasses' arms and a mask's loops end) and the
-skull's outline from the crown down, every 5 px, as half widths from the eyes' midpoint (where a cap fits and
-a head band ends). Ears that join the skull lower down are left out: where the outline jumps wider at once,
-it keeps widening only as the skull would."""
-import os, re, numpy as np
+Per frame, on the 384 px canvas:
+- mid: the face's midline, the axis about which the head (crown to chin) is most nearly its own mirror image.
+  Accessories are drawn symmetrically about it. The eye landmarks in PET_FACE sit up to 17 px off it on some
+  animals (monkey, fox, squirrel, lion), so they are measured again here;
+- eyeY, eyeL, eyeR: the eyes, found as a pair of small dark marks inside the face, mirrored about mid. Where a
+  frame's eyes cannot be told apart (closed, in a dark patch) the animal's other frames supply the gap;
+- the crown (top of the skull on mid), the skull's sides a little under it, the head's sides on the eye line
+  and the skull's outline from the crown down, every 5 px, as half widths from mid. Ears that join the skull
+  lower down are left out: where the outline jumps wider at once, it keeps widening only as the skull would."""
+import os, re, statistics, numpy as np
 from PIL import Image
 ROOT = os.getcwd()
 assets = open(os.path.join(ROOT, 'components/pet/petAssets.ts')).read()
@@ -14,6 +18,60 @@ faces = {}
 for animal, body in re.findall(r"^    (\w+): \{ (1: \{ cx.*) \},$", assets, re.M):
     for v, fields in re.findall(r"(\d): \{ ([^}]*) \}", body):
         faces[(animal, int(v))] = {k: float(x) for k, x in re.findall(r"(\w+): ([\d.]+)", fields)}
+
+def load(animal, v):
+    im = np.asarray(Image.open(os.path.join(ROOT, f'assets/pets/{animal}/{v}-base.webp')).convert('RGBA')).astype(float)
+    return im[..., 3] > 100, im[..., :3]
+
+def midline(opaque, rgb, f):
+    """The axis (a canvas x, on a pixel's edge or centre) about which the head mirrors best: silhouette first,
+    colours second, capped so a coloured patch on one side cannot outweigh the outline."""
+    x0 = int((f['eyeL'] + f['eyeR']) / 2)
+    col = np.where(opaque[:, x0])[0]
+    top = int(col[0]) if len(col) else int(f['eyeY']) - 60
+    rows = slice(top, min(383, int(f['eyeY'] + (f['neckY'] - f['eyeY']) * 0.7)))
+    best = None
+    for twice in range(300, 472):
+        err = 0.0
+        for d in range(2, 64):
+            l = twice // 2 - d; r = twice - 1 - l  # pixel l covers [l, l + 1]; its mirror about twice / 2
+            al, ar = opaque[rows, l], opaque[rows, r]
+            err += np.sum(al != ar) * 300 + np.sum(np.minimum(np.abs(rgb[rows, l] - rgb[rows, r]).sum(1), 120) * (al & ar))
+        if best is None or err < best[0]: best = (err, twice / 2)
+    return best[1]
+
+def marks(mask):
+    """Connected groups of pixels in mask, as arrays of (y, x)."""
+    seen = np.zeros(mask.shape, bool); out = []
+    h, w = mask.shape
+    for y, x in zip(*np.nonzero(mask)):
+        if seen[y, x]: continue
+        seen[y, x] = True; stack = [(y, x)]; pts = []
+        while stack:
+            cy, cx = stack.pop(); pts.append((cy, cx))
+            for yy, xx in ((cy + 1, cx), (cy - 1, cx), (cy, cx + 1), (cy, cx - 1)):
+                if 0 <= yy < h and 0 <= xx < w and mask[yy, xx] and not seen[yy, xx]:
+                    seen[yy, xx] = True; stack.append((yy, xx))
+        out.append(np.array(pts))
+    return out
+
+def eyes(opaque, rgb, f, mid):
+    """(eyeY, half gap) of the dark pair inside the face mirrored about mid, or None."""
+    ey = int(f['eyeY'])
+    dark = opaque & (rgb @ [0.3, 0.59, 0.11] < 95)
+    band = np.zeros_like(dark); band[max(0, ey - 30):ey + 30, int(mid - 80):int(mid + 80)] = True
+    inside = lambda c: all(opaque[max(0, y - 1):y + 2, max(0, x - 1):x + 2].all() for y, x in c)
+    found = [(c[:, 1].mean() + 0.5, c[:, 0].mean() + 0.5, len(c)) for c in marks(dark & band) if 6 <= len(c) <= 500 and inside(c)]
+    best = None
+    for xl, yl, nl in found:
+        for xr, yr, nr in found:
+            if not (xl < mid - 8 and xr > mid + 8) or abs((xl + xr) / 2 - mid) > 4 or abs(yl - yr) > 6 or abs((yl + yr) / 2 - f['eyeY']) > 22:
+                continue
+            score = abs((xl + xr) / 2 - mid) * 3 + abs(yl - yr) * 2 + abs((yl + yr) / 2 - f['eyeY']) \
+                + abs(nl - nr) / max(nl, nr) * 20 + abs((xr - xl) - (f['eyeR'] - f['eyeL'])) * 0.7
+            if best is None or score < best[0]: best = (score, (yl + yr) / 2, (xr - xl) / 2)
+    return best and best[1:]
+
 def run(row, x):
     """The opaque run of a row that holds x (or the nearest one)."""
     xs = np.where(row)[0]
@@ -22,33 +80,53 @@ def run(row, x):
     while l > 0 and row[l - 1]: l -= 1
     while r < len(row) - 1 and row[r + 1]: r += 1
     return (l, r)
-lines = ['// Generated by assets/stopwatch-animals/_pipeline/wear.py. Do not edit by hand.',
-         '/** Where accessories sit, per animal and version, on the 384 px canvas: the skull\'s top (crown), its sides',
-         ' *  a little under the crown (browL, browR) and the head\'s sides on the eye line (sideL, sideR);',
-         ' *  skull: half widths of the skull from the crown down, every 5 px. */',
-         'export interface PetWearPoints { crown: number; browL: number; browR: number; sideL: number; sideR: number; skull: readonly number[] }',
-         'export const PET_WEAR_POINTS: Record<string, Record<number, PetWearPoints>> = {']
+
 animals = []
 for (animal, v) in faces:
     if animal not in animals: animals.append(animal)
+lines = ['// Generated by assets/stopwatch-animals/_pipeline/wear.py. Do not edit by hand.',
+         '/** Where accessories sit, per animal and version, on the 384 px canvas: the face\'s midline (mid) and eyes',
+         ' *  measured about it (eyeY, eyeL, eyeR, which replace PET_FACE\'s), the skull\'s top (crown), its sides a',
+         ' *  little under the crown (browL, browR) and the head\'s sides on the eye line (sideL, sideR);',
+         ' *  skull: half widths of the skull from the crown down, every 5 px. */',
+         'export interface PetWearPoints {',
+         '    mid: number; eyeY: number; eyeL: number; eyeR: number;',
+         '    crown: number; browL: number; browR: number; sideL: number; sideR: number; skull: readonly number[];',
+         '}',
+         'export const PET_WEAR_POINTS: Record<string, Record<number, PetWearPoints>> = {']
 for animal in animals:
+    frames = {v: load(animal, v) for v in range(1, 6)}
+    mids = {v: midline(*frames[v], faces[(animal, v)]) for v in frames}
+    usual = statistics.median(mids.values())
+    mids = {v: (m if abs(m - usual) <= 3 else usual) for v, m in mids.items()}  # a patch of colour can pull it
+    seen = {v: eyes(*frames[v], faces[(animal, v)], mids[v]) for v in frames}
+    gaps = [g for e in seen.values() if e for g in [e[1]]]
+    gap = statistics.median(gaps) if gaps else None
+    if gap: gaps = [g for g in gaps if 0.8 < g / gap < 1.2]; gap = statistics.median(gaps) if gaps else None
+    shifts = [e[0] - faces[(animal, v)]['eyeY'] for v, e in seen.items() if e and (not gap or 0.8 < e[1] / gap < 1.2)]
+    shift = statistics.median(shifts) if shifts else 0
     parts = []
     for v in range(1, 6):
-        f = faces[(animal, v)]
-        a = np.asarray(Image.open(os.path.join(ROOT, f'assets/pets/{animal}/{v}-base.webp')).convert('RGBA'))[..., 3] > 100
-        mid = int(round((f['eyeL'] + f['eyeR']) / 2))
-        crown = int(np.argmax(a[:, mid]))
-        bl, br = run(a[crown + 20], mid)
-        sl, sr = run(a[int(f['eyeY'])], mid)
+        f = faces[(animal, v)]; opaque, _ = frames[v]; mid = mids[v]
+        half = gap or (f['eyeR'] - f['eyeL']) / 2
+        e = seen[v]
+        eye_y = e[0] if e and (not gap or 0.8 < e[1] / gap < 1.2) else f['eyeY'] + shift
+        x = int(np.floor(mid))
+        crown = int(np.argmax(opaque[:, x]))
+        bl, br = run(opaque[crown + 20], x)
+        sl, sr = run(opaque[int(eye_y)], x)
         skull = []
-        for y in range(crown, int(f['eyeY']), 5):
-            l, r = run(a[y], mid)
-            half = min(mid - l, r - mid)
+        for y in range(crown, int(eye_y), 5):
+            l, r = run(opaque[y], x)
+            w = min(mid - l, r + 1 - mid)
             # an ear (or mane) joining the skull widens the run at once; the skull itself widens gradually
-            if skull and half - skull[-1] > (40 if len(skull) < 2 else 16): half = skull[-1] + 3
-            skull.append(int(half))
-        parts.append(f'{v}: {{ crown: {crown}, browL: {bl}, browR: {br}, sideL: {sl}, sideR: {sr}, skull: [{", ".join(map(str, skull))}] }}')
-    lines.append(f'    {animal}: {{ ' + ', '.join(parts) + ' },')
+            if skull and w - skull[-1] > (40 if len(skull) < 2 else 16): w = skull[-1] + 3
+            skull.append(int(w))
+        parts.append(f'{v}: {{ mid: {mid}, eyeY: {eye_y:.1f}, eyeL: {mid - half:.1f}, eyeR: {mid + half:.1f}, '
+                     f'crown: {crown}, browL: {bl}, browR: {br + 1}, sideL: {sl}, sideR: {sr + 1}, skull: [{", ".join(map(str, skull))}] }}')
+    lines.append(f'    {animal}: {{')
+    lines += [f'        {p},' for p in parts]
+    lines.append('    },')
 lines.append('};'); lines.append('')
 open(os.path.join(ROOT, 'components/pet/petWearPoints.ts'), 'w').write('\n'.join(lines))
 print(len(animals), 'animals')

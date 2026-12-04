@@ -5,7 +5,7 @@
  * sprites have, shading from the top left, and the details a real one has: the stethoscope's ear tips
  * and chest piece, the head mirror's centre hole, the mask's pleats and nose wire.
  *
- * Every piece is symmetric about the face's midline (halfway between the eyes) and drawn on a grid
+ * Every piece is symmetric about the face's midline (halfway between the eyes, as wear.py measures them) and drawn on a grid
  * whose middle column sits exactly on it, so it is centred to the pixel on every animal. Every size
  * comes from that animal's own measurements (the eyes' distance, the head's and the neck's widths),
  * so a piece is as big on a small head as on a large one, in proportion.
@@ -42,7 +42,8 @@ const C = {
     // surgical cap: ceil blue with a white cross print
     cap: '#5c9ad6', capHi: '#8fbdea', capLo: '#3f78b5', capBand: '#4a86c4', print: '#e8f3fd',
     // surgical mask
-    mask: '#b7e0f0', maskHi: '#dff3fa', maskLo: '#8cc6dc', maskEdge: '#5b98b3', wire: '#f4fafc', loop: '#f2f6f8',
+    mask: '#a9d8ec', maskHi: '#d6f0fa', maskLo: '#86bfd8', maskFold: '#6fa9c4', maskTape: '#e8f6fb', maskEdge: '#3f7f9c',
+    wire: '#ffffff', loop: '#eef3f6',
     // head band, head mirror, head lamp
     band: '#3b3e48', bandHi: '#5d616d',
     lamp: '#41454f', lampHi: '#6d7380', bulb: '#ffe07a', bulbWarm: '#fff4c2', bulbHot: '#ffffff', glow: 'rgba(255, 228, 120, 0.6)',
@@ -263,28 +264,42 @@ function glasses(face: ArtFace): Grid {
 function surgicalMask(face: ArtFace): Grid {
     const { mid, side, u } = frame(face);
     const grid = new Grid(mid);
-    const w = Math.max(5, u(0.6));
-    const top = g(face.eyeY + Math.max(face.eyeSize, P * 2) + P * 1.2);
-    const h = Math.max(5, Math.min(u(0.46), g(neck(face).y) - top - 1));
+    // A pleated surgical mask from the bridge of the nose to under the chin, as wide as the cheeks.
+    const w = Math.max(5, Math.min(u(0.66), Math.round((side * 0.9) / P)));
+    const top = g(face.eyeY + Math.max(face.eyeSize * 0.8, P * 2) + P);
+    const h = Math.max(6, Math.min(u(0.5), g(neck(face).y) - top));
     const body = new Grid(mid);
-    for (let dj = 0; dj <= h; dj += 1) {
-        // A little narrower at the top (over the nose), rounding off at the chin.
-        const inset = dj === 0 ? 1 : dj === h ? 2 : dj === h - 1 ? 1 : 0;
-        for (let di = -w + inset; di <= w - inset; di += 1) {
-            const pleat = dj > 0 && dj < h && dj % 2 === 0;
-            const shade = dj >= h - 1 ? C.maskLo : di < -w + 2 + inset ? C.maskHi : pleat ? C.maskLo : C.mask;
-            body.put(di, top + dj, shade);
+    // The nose wire lifts the middle of the top edge; the fabric hangs a little lower under the chin.
+    const topAt = (di: number) => top + (Math.abs(di) > w * 0.42 ? 1 : 0);
+    const bottomAt = (di: number) => top + h - (Math.abs(di) > w * 0.62 ? 1 : 0) - (Math.abs(di) === w ? 1 : 0);
+    const folds = [0.34, 0.58, 0.8].map((k) => Math.round(h * k));
+    for (let di = -w; di <= w; di += 1) {
+        const edge = Math.abs(di) === w;
+        // Round the cheeks: the sides turn away from the light and darken.
+        const away = Math.abs(di) / w;
+        for (let j = topAt(di); j <= bottomAt(di); j += 1) {
+            const dj = j - top;
+            let color: string = away > 0.78 ? C.maskLo : di < -w * 0.35 && di > -w * 0.78 ? C.maskHi : C.mask;
+            if (folds.includes(dj)) color = C.maskFold;
+            else if (folds.includes(dj + 1) && !edge) color = C.maskHi;
+            if (edge) color = C.maskTape;
+            body.put(di, j, color);
         }
     }
-    for (let di = -w + 2; di <= w - 2; di += 1) body.put(di, top, C.wire);
+    // The nose wire along the lifted middle of the top edge.
+    for (let di = -w; di <= w; di += 1) if (Math.abs(di) <= w * 0.42 && Math.abs(di) < w - 1) body.put(di, top, C.wire);
     body.outline(C.maskEdge);
-    // Ear loops from the corners to the sides of the head, at the eye line.
-    const reach = Math.round(side / P) - 1;
+    // Elastic ear loops from the top and bottom corners, round to the sides of the head.
+    const reach = Math.max(w + 2, Math.round(side / P) - 1);
     const earJ = g(face.eyeY) + 1;
-    for (const s of [-1, 1]) {
-        grid.line(s * (w + 1), top, s * reach, earJ, C.loop);
-        grid.line(s * (w + 1), top + h, s * reach, earJ, C.loop);
-    }
+    const loop = (from: number) => {
+        const a: [number, number] = [(w + 1) * P, from * P];
+        const b: [number, number] = [reach * P, earJ * P];
+        tube(grid, a, [b[0], a[1]], b, C.loop);
+        tube(grid, [-a[0], a[1]], [-b[0], a[1]], [-b[0], b[1]], C.loop);
+    };
+    loop(topAt(w) + 1);
+    loop(bottomAt(w) - 1);
     grid.merge(body);
     return grid;
 }
@@ -353,31 +368,43 @@ function headLamp(face: ArtFace): Grid {
 function surgicalCap(face: ArtFace): Grid {
     const { mid, gap, side } = frame(face);
     const cap = new Grid(mid);
-    // A dome from just above the crown down over the upper forehead, as wide as the head at the rim,
-    // with a folded band at the rim and a print of little white crosses.
-    const rim = g(face.crown + (face.eyeY - face.crown) * 0.44);
-    const topJ = g(face.crown) - 1;
-    const rx = Math.min(side, gap * 1.05) * 0.96;
-    const ry = (rim - topJ + 0.6) * P;
-    let widest = 0;
+    // A scrub cap pulled down over the skull to the brow: a full, flat-topped dome as wide as the head,
+    // the same shape on every animal and sized from its face, with a turned-up band across the forehead.
+    const rim = g(face.eyeY - Math.max(gap * 0.36, face.eyeSize + P * 1.5));
+    const widest = Math.max(5, Math.round((Math.min(side, gap * 1.06) * 1.02) / P));
+    // It reaches the top of the head, but no higher than a well-proportioned dome (a mane stays outside).
+    const topJ = Math.max(g(face.crown) - 1, rim - Math.round(widest * 1.05));
+    const tall = rim - topJ;
+    const halves: number[] = [];
     for (let j = topJ; j <= rim; j += 1) {
-        const t = Math.min(1, ((rim + 0.6) * P - j * P) / ry);
-        const half = Math.max(2, Math.round((rx * Math.sqrt(1 - t * t)) / P));
-        widest = Math.max(widest, half);
+        const t = (rim - j) / (tall + 0.6);
+        halves.push(Math.max(2, Math.round(widest * Math.pow(1 - Math.pow(t, 2.6), 1 / 2.6))));
+    }
+    halves.forEach((half, n) => {
+        const j = topJ + n;
         for (let di = -half; di <= half; di += 1) {
-            const lit = di < -half * 0.3 && j < rim - 3;
-            const shade = j >= rim - 1 ? C.capBand : lit ? C.capHi : di > half * 0.55 ? C.capLo : C.cap;
+            const lit = di < -half * 0.2 && di > -half * 0.8 && j < rim - 3;
+            const shade = j >= rim - 1 ? C.capBand : lit ? C.capHi : di > half * 0.6 ? C.capLo : C.cap;
             cap.put(di, j, shade);
         }
+    });
+    // The band's top edge catches the light; its ends tuck round the sides.
+    for (let di = -widest; di <= widest; di += 1) if (cap.has(di, rim - 2)) cap.put(di, rim - 2, C.capHi);
+    cap.pair(widest, rim, C.capLo);
+    // Gathered folds at the top, where the fabric is drawn together.
+    const crownHalf = halves[Math.min(1, halves.length - 1)];
+    for (const k of [0.35, 0.72]) {
+        const i = Math.max(1, Math.round(crownHalf * k));
+        for (let j = topJ + 1; j <= topJ + 2; j += 1) if (cap.has(i, j) && cap.has(-i, j)) cap.pair(i, j, C.capLo);
     }
-    for (let di = -widest; di <= widest; di += 1) if (cap.has(di, rim - 2)) cap.put(di, rim - 1, C.capHi);
-    // The crosses: one on the middle, the rest mirrored either side of it.
+    // A print of small crosses, mirrored about the middle, on the body of the cap only.
     const plus = (i: number, j: number) => {
-        const inside = [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0]].every(([di, dj]) => cap.has(i + di * 2, j + dj * 2));
-        if (inside) for (const [di, dj] of [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0]]) cap.put(i + di, j + dj, C.print);
+        const spots = [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0]];
+        const inside = spots.every(([di, dj]) => cap.has(i + di * 2, j + dj) && j + dj < rim - 2 && cap.has(-i - di * 2, j + dj));
+        if (inside) for (const [di, dj] of spots) cap.pair(i + di, j + dj, C.print);
     };
-    for (let j = topJ + 2, row = 0; j <= rim - 4; j += 4, row += 1) {
-        for (let i = row % 2 ? 3 : 0; i <= widest - 2; i += 6) { plus(i, j); plus(-i, j); }
+    for (let j = topJ + 3, row = 0; j <= rim - 4; j += 4, row += 1) {
+        for (let i = row % 2 ? 3 : 0; i <= widest - 2; i += 6) plus(i, j);
     }
     cap.outline(C.ink);
     return cap;
