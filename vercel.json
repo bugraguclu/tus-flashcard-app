@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm ci && npm --prefix website ci",
-  "buildCommand": "export TUSANKIM_WEB_BASE=/uygulama && npm --prefix website run build && npm run build:web -- --output-dir .expo/vercel-web && node scripts/assemble-vercel.mjs",
+  "buildCommand": "export TUSANKIM_WEB_BASE=/uygulama EXPO_PUBLIC_ACCOUNT_API_URL=https://tusankim-hesap.hisse-analizi.duckdns.org && npm --prefix website run build && npm run build:web -- --output-dir .expo/vercel-web && node scripts/assemble-vercel.mjs",
   "outputDirectory": "dist/vercel",
   "cleanUrls": true,
   "headers": [
