@@ -1,4 +1,5 @@
-import { existsSync, mkdirSync, rmSync, statSync } from 'node:fs';
+import { randomInt } from 'node:crypto';
+import { existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import type { SQLInputValue, StatementSync } from 'node:sqlite';
@@ -39,6 +40,16 @@ const SCHEMA = `
     );
 `;
 
+/** A random positive integer below 2^47, kept in `meta` (whose values are integers). */
+export function newEpoch(): number {
+    return randomInt(1, 2 ** 47);
+}
+
+/** Writes `epoch` into an open collection database (a live file or a backup copy). */
+export function setEpoch(db: DatabaseSync, epoch: number): void {
+    db.prepare("INSERT INTO meta (k, v) VALUES ('epoch', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").run(epoch);
+}
+
 export class CollectionDb {
     private readonly db: DatabaseSync;
     private readonly statements = new Map<string, StatementSync>();
@@ -47,9 +58,13 @@ export class CollectionDb {
         this.db = new DatabaseSync(path);
         this.db.exec('PRAGMA busy_timeout = 5000');
         if (path !== ':memory:') this.db.exec('PRAGMA journal_mode = WAL');
+        // A commit is on disk before the push is answered; the WAL shrinks back after a big batch.
+        this.db.exec('PRAGMA synchronous = FULL');
+        this.db.exec(`PRAGMA journal_size_limit = ${4 * 1024 * 1024}`);
         // Each open file keeps at most about 1 MB of pages in memory (§9.2).
         this.db.exec('PRAGMA cache_size = -1024');
         this.db.exec(SCHEMA);
+        if (!this.one<{ v: number }>("SELECT v FROM meta WHERE k = 'epoch'")) setEpoch(this.db, newEpoch());
     }
 
     private statement(sql: string): StatementSync {
@@ -83,6 +98,28 @@ export class CollectionDb {
             this.db.exec('ROLLBACK');
             throw error;
         }
+    }
+
+    /**
+     * This copy's identity. A new file gets a random one, and every backup copy gets a new one
+     * (backup.ts), so a device can tell that the collection it synced with was replaced or rolled
+     * back, even when the change counter has since moved past where it was (docs/HESAP_SENKRON.md §8.5).
+     */
+    epoch(): number {
+        return Number(this.one<{ v: number }>("SELECT v FROM meta WHERE k = 'epoch'")?.v ?? 0);
+    }
+
+    /** Bytes the collection's rows take, without free pages or the write-ahead log (the quota). */
+    usedBytes(): number {
+        const pages = Number(this.one<{ n: number }>('SELECT page_count AS n FROM pragma_page_count()')?.n ?? 0);
+        const free = Number(this.one<{ n: number }>('SELECT freelist_count AS n FROM pragma_freelist_count()')?.n ?? 0);
+        const size = Number(this.one<{ n: number }>('SELECT page_size AS n FROM pragma_page_size()')?.n ?? 4096);
+        return Math.max(0, pages - free) * size;
+    }
+
+    /** Folds the write-ahead log back into the file and shrinks it (after a large batch). */
+    checkpoint(): void {
+        this.db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
     }
 
     usn(): number {
@@ -126,6 +163,10 @@ export class CollectionDb {
         );
     }
 
+    stagedBytes(batch: string): number {
+        return Number(this.one<{ n: number | null }>('SELECT SUM(length(body)) AS n FROM staged WHERE batch = ?', batch)?.n ?? 0);
+    }
+
     stagedParts(batch: string): Array<{ part: number; body: string }> {
         return this.all<{ part: number; body: string }>('SELECT part, body FROM staged WHERE batch = ? ORDER BY part', batch);
     }
@@ -136,6 +177,11 @@ export class CollectionDb {
 
     purgeStaged(before: number): void {
         this.run('DELETE FROM staged WHERE created_at < ?', before);
+    }
+
+    /** Writes a consistent copy of this collection to `path` (which must not exist yet). */
+    snapshotInto(path: string): void {
+        this.db.prepare('VACUUM INTO ?').run(path);
     }
 
     close(): void {
@@ -180,15 +226,33 @@ export class SyncCollections {
         return db;
     }
 
-    /** Bytes on disk for an account's collection (0 in memory). */
+    /**
+     * Bytes an account's collection takes (0 in memory). Counted from the rows, not the files: the
+     * write-ahead log and free pages come and go and must not lock anyone out.
+     */
     bytes(userId: string): number {
         if (this.dir === ':memory:') return 0;
-        let total = 0;
+        if (!existsSync(this.pathFor(userId))) return 0;
+        return this.get(userId).usedBytes();
+    }
+
+    /** Accounts that have a collection file on disk (none in memory). */
+    userIds(): string[] {
+        if (this.dir === ':memory:') return [];
+        return readdirSync(this.dir)
+            .filter((name) => /^[A-Za-z0-9_-]{1,100}\.sqlite$/.test(name))
+            .map((name) => name.slice(0, -'.sqlite'.length));
+    }
+
+    /** Last write to an account's collection file or its WAL, in ms (0 when there is none). */
+    modifiedAt(userId: string): number {
+        if (this.dir === ':memory:') return 0;
+        let latest = 0;
         for (const suffix of ['', '-wal']) {
             const path = `${this.pathFor(userId)}${suffix}`;
-            if (existsSync(path)) total += statSync(path).size;
+            if (existsSync(path)) latest = Math.max(latest, statSync(path).mtimeMs);
         }
-        return total;
+        return latest;
     }
 
     delete(userId: string): void {

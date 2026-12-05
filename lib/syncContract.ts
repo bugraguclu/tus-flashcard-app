@@ -24,6 +24,12 @@ export const SYNC_MAX_BODY_BYTES = 2 * 1024 * 1024;
 /** What the client aims for per push part, leaving room for JSON overhead. */
 export const SYNC_PART_BYTES = 768 * 1024;
 
+/**
+ * Most parts one batch carries: the server refuses to stage more than 64 MB for one batch, so a
+ * larger outbox goes as several batches (40 × 768 KB ≈ 30 MB, well inside the limit).
+ */
+export const SYNC_BATCH_PARTS = 40;
+
 /** How long a long poll waits for another device's change before answering "nothing new". */
 export const SYNC_WAIT_MS = 20_000;
 
@@ -103,6 +109,8 @@ export interface PushReply {
     win: WireObject[];
     /** Objects refused because the server holds a different object under the same id. */
     conflicts: SyncConflict[];
+    /** The collection copy's identity (changes when the server's collection is replaced or restored); absent from older servers. */
+    epoch?: number;
 }
 
 export interface PullReply {
@@ -112,6 +120,8 @@ export interface PullReply {
     /** Continue with this cursor; null when the client has everything up to `usn`. */
     next: string | null;
     now: number;
+    /** The collection copy's identity (changes when the server's collection is replaced or restored); absent from older servers. */
+    epoch?: number;
 }
 
 export interface SyncStateReply {
@@ -120,12 +130,16 @@ export interface SyncStateReply {
     dev: number;
     now: number;
     format: number;
+    /** The collection copy's identity (changes when the server's collection is replaced or restored); absent from older servers. */
+    epoch?: number;
 }
 
 export interface WaitReply {
     usn: number;
     now: number;
     changed: boolean;
+    /** The collection copy's identity (changes when the server's collection is replaced or restored); absent from older servers. */
+    epoch?: number;
 }
 
 export interface SyncDeviceInfo {

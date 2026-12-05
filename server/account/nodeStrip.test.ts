@@ -22,4 +22,20 @@ describe('account server source', () => {
         }
         expect(refused).toEqual([]);
     });
+
+    it('ships every shared file it imports in the Docker image', () => {
+        const dockerfile = readFileSync(join(ROOT, 'Dockerfile'), 'utf8');
+        const copied = new Set(
+            dockerfile.split('\n')
+                .filter((line) => line.startsWith('COPY '))
+                .flatMap((line) => line.split(/\s+/).slice(1, -1)),
+        );
+        const missing = new Set<string>();
+        for (const file of readdirSync(ROOT).filter((name) => name.endsWith('.ts') && !name.endsWith('.test.ts'))) {
+            for (const match of readFileSync(join(ROOT, file), 'utf8').matchAll(/from '\.\.\/\.\.\/(lib\/[\w.]+\.ts)'/g)) {
+                if (!copied.has(match[1])) missing.add(match[1]);
+            }
+        }
+        expect([...missing]).toEqual([]);
+    });
 });

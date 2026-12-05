@@ -112,7 +112,12 @@ export function targetsFor(table: string, rid: string): Target[] {
  * link: the first scan of a collection that existed before sync was turned on; rows keep the time
  * they were last changed, so the first link orders edits made on two devices by when they happened.
  */
-export type StampMode = 'normal' | 'derived' | 'link';
+/**
+ * `resend`: after the server went back in time (a restored backup, §8.5), every group that still
+ * matches the shadow is queued again with the stamp it already has, so the server regains what it
+ * lost without any value looking newer than it is.
+ */
+export type StampMode = 'normal' | 'derived' | 'link' | 'resend';
 
 export interface CaptureResult {
     /** Objects with at least one new version. */
@@ -162,7 +167,12 @@ export function captureObject(env: SyncEnv, codec: Codec, lid: string, mode: Sta
         shadow = shadowByLocalKey(db, codec.kinds, lid);
         // Never seen, a catalog row (uninstalling the catalog is not deleting progress), or a setting.
         if (!shadow || CATALOG_KINDS.has(shadow.kind) || shadow.kind === 'set') return false;
-        if (shadow.f.del?.[0] === DELETED_HASH) return false;
+        if (shadow.f.del?.[0] === DELETED_HASH) {
+            const stamp = shadow.f.del[1];
+            if (mode !== 'resend' || !(stamp > 0)) return false;
+            db.runSync('INSERT OR IGNORE INTO sync_out (kind, id, grp, v, hlc) VALUES (?, ?, ?, ?, ?)', shadow.kind, shadow.id, 'del', 'true', stamp);
+            return true;
+        }
         kind = shadow.kind;
         id = shadow.id;
         groups = { del: true };
@@ -181,7 +191,17 @@ export function captureObject(env: SyncEnv, codec: Codec, lid: string, mode: Sta
         const value = name in groups ? groups[name] : null;
         const hash = hashValue(value);
         const current = f[name];
-        if (current && current[0] === hash) continue;
+        if (current && current[0] === hash) {
+            if (mode === 'resend' && current[1] > 0) {
+                // A pending newer version of the group stays as it is.
+                db.runSync(
+                    'INSERT OR IGNORE INTO sync_out (kind, id, grp, v, hlc) VALUES (?, ?, ?, ?, ?)',
+                    kind, id, name, JSON.stringify(value ?? null), current[1],
+                );
+                changed = true;
+            }
+            continue;
+        }
         if (!current && value === null && name !== 'del') {
             // Absent and never seen: nothing to say.
             continue;
@@ -213,7 +233,8 @@ export function captureObject(env: SyncEnv, codec: Codec, lid: string, mode: Sta
 export function captureChanges(env: SyncEnv, options: { limit?: number; mode?: StampMode } = {}): CaptureResult {
     const { db } = env;
     const limit = options.limit ?? 5_000;
-    const mode = options.mode ?? (getMeta(db, 'linkScan') === '1' ? 'link' : 'normal');
+    const mode = options.mode
+        ?? (getMeta(db, 'resendScan') === '1' ? 'resend' : getMeta(db, 'linkScan') === '1' ? 'link' : 'normal');
     const last = db.getFirstSync<{ seq: number }>('SELECT seq FROM sync_dirty ORDER BY seq LIMIT 1 OFFSET ?', limit - 1);
     const upTo = last ? Number(last.seq) : Number(db.getFirstSync<{ s: number | null }>('SELECT MAX(seq) AS s FROM sync_dirty')?.s ?? 0);
     if (!upTo) return { changed: 0, more: false };
@@ -235,6 +256,7 @@ export function captureChanges(env: SyncEnv, options: { limit?: number; mode?: S
     });
     const more = Boolean(db.getFirstSync('SELECT 1 AS x FROM sync_dirty LIMIT 1'));
     if (!more && mode === 'link') deleteMeta(db, 'linkScan');
+    if (!more && mode === 'resend') deleteMeta(db, 'resendScan');
     return { changed, more };
 }
 

@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { runBackup } from './backup.ts';
 import { clearInterval, setInterval, setTimeout } from 'node:timers';
 import { ConfigError, loadConfig } from './config.ts';
 import type { ServerConfig } from './config.ts';
@@ -67,15 +68,47 @@ function main(): void {
 
     const trial = new TrialService({ store, limiter, secret: config.secret });
     const server = createServer(createAccountHandler(service, config, log, sync, trial));
-    server.requestTimeout = 15_000;
-    server.headersTimeout = 10_000;
-    server.keepAliveTimeout = 5_000;
+    // A 2 MB push part on a weak mobile uplink can take a while; the long poll answers in 20 s.
+    server.requestTimeout = 120_000;
+    // Longer than the proxy keeps an idle upstream connection, so Node never closes one it reuses.
+    server.keepAliveTimeout = 75_000;
+    server.headersTimeout = 80_000;
 
+    const sweepOrphans = () => {
+        // A collection whose account is gone (the process stopped between deleting the account
+        // and its file) holds personal data nobody can reach: remove it.
+        if (!collections) return;
+        for (const userId of collections.userIds()) {
+            if (!store.findUserById(userId)) {
+                collections.delete(userId);
+                log.info('[sync] removed a collection with no account');
+            }
+        }
+    };
     const maintenance = setInterval(() => {
-        limiter.sweep();
-        store.purgeExpired(Date.now());
+        try {
+            limiter.sweep();
+            store.purgeExpired(Date.now());
+            sweepOrphans();
+        } catch (error) {
+            log.error('[account] maintenance failed', error);
+        }
     }, MAINTENANCE_INTERVAL_MS);
     unref(maintenance);
+
+    const backup = () => {
+        if (!config.backupDirectory) return;
+        try {
+            const result = runBackup({ dir: config.backupDirectory, accounts: store, collections, log });
+            log.info(`[account] backup: ${result.collectionsCopied} collections copied, ${result.collectionsRemoved} removed, ${result.failures} failures, ${result.ms} ms`);
+        } catch (error) {
+            log.error('[account] backup failed', error);
+        }
+    };
+    const backups = config.backupDirectory ? setInterval(backup, config.backupIntervalMs) : null;
+    if (backups) unref(backups);
+    sweepOrphans();
+    backup();
 
     server.listen(config.port, config.host, () => {
         const address = server.address();
@@ -90,15 +123,29 @@ function main(): void {
         stopping = true;
         log.info(`[account] ${signal} received, stopping`);
         clearInterval(maintenance);
-        server.close(() => {
+        if (backups) clearInterval(backups);
+        const finish = () => {
+            // A last snapshot, so a planned restart or update loses nothing.
+            backup();
             collections?.closeAll();
             store.close();
             process.exit(0);
-        });
+        };
+        server.close(finish);
+        // Long polls would hold the close for 20 s: answer them now; the devices poll again.
+        sync?.releaseWaiters();
         server.closeIdleConnections();
-        // Requests still running after this are cut off rather than holding the process.
-        unref(setTimeout(() => process.exit(0), 5_000));
+        // Requests still running after this are cut off; the snapshot is still taken.
+        unref(setTimeout(() => {
+            server.closeAllConnections();
+            finish();
+        }, 5_000));
     };
+    process.on('uncaughtException', (error) => {
+        // State may be half-changed: log it and let Docker restart the process.
+        log.error('[account] uncaught exception, exiting', error);
+        process.exit(1);
+    });
     process.on('SIGINT', () => stop('SIGINT'));
     process.on('SIGTERM', () => stop('SIGTERM'));
 }

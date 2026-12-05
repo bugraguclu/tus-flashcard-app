@@ -1,10 +1,11 @@
 import React from 'react';
 import { ScrollViewStyleReset } from 'expo-router/html';
 import { FIELD_ROW_FOCUS_CSS } from '../lib/fieldRowFocus';
-import { WEB_APP_DEVELOPMENT_CSP, WEB_APP_PRODUCTION_CSP } from '../lib/webAppContentSecurityPolicy';
+import { accountApiUrl } from '../lib/accountConfig';
+import { WEB_APP_DEVELOPMENT_CSP, webAppProductionCsp } from '../lib/webAppContentSecurityPolicy';
 
 export default function Root({ children }: { children: React.ReactNode }) {
-    const csp = process.env.NODE_ENV === 'production' ? WEB_APP_PRODUCTION_CSP : WEB_APP_DEVELOPMENT_CSP;
+    const csp = process.env.NODE_ENV === 'production' ? webAppProductionCsp(accountApiUrl()) : WEB_APP_DEVELOPMENT_CSP;
     return (
         <html lang="tr">
             <head>

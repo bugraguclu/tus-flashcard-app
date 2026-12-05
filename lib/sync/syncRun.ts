@@ -1,5 +1,6 @@
 import {
     SYNC_FORMAT,
+    SYNC_BATCH_PARTS,
     SYNC_PART_BYTES,
     type PullReply,
     type PushReply,
@@ -8,7 +9,7 @@ import {
     type WaitReply,
 } from '../syncContract';
 import { applyRemote, countDeletions, emptySummary, type ApplySummary } from './syncApply';
-import { acknowledge, captureChanges, dropShadow, readOutbox, readShadow, type SyncEnv } from './syncCapture';
+import { acknowledge, captureChanges, dropShadow, markEverything, readOutbox, readShadow, type SyncEnv } from './syncCapture';
 import { getMeta, getNumberMeta, inTransaction, setMeta, withGuard } from './syncDb';
 import { reidLocalObject } from './syncReid';
 
@@ -52,6 +53,49 @@ function randomId(): string {
     return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
+/**
+ * Whether the server's collection is no longer the one this device synced with: its epoch changed
+ * (replaced, or restored from a backup copy) or its change counter went below what this device has
+ * already seen. Records the first epoch the device meets.
+ */
+export function serverWentBack(env: SyncEnv, epoch: number | undefined, usn: number): boolean {
+    const since = getNumberMeta(env.db, 'since', 0);
+    if (epoch === undefined) return usn < since;
+    const known = getMeta(env.db, 'epoch');
+    if (!known) {
+        setMeta(env.db, 'epoch', String(epoch));
+        return usn < since;
+    }
+    return known !== String(epoch) || usn < since;
+}
+
+/**
+ * After the server went back in time (§8.5): pull the whole collection again and queue every
+ * group this device holds with the stamp it already carries. Nothing local is dropped or made
+ * newer; the server simply regains what its copy lacks, and every device converges again.
+ */
+export function resyncAfterServerRollback(env: SyncEnv, epoch: number | undefined): void {
+    const { db } = env;
+    inTransaction(db, 'sync_rollback', () => {
+        if (epoch !== undefined) setMeta(db, 'epoch', String(epoch));
+        setMeta(db, 'since', '0');
+        db.runSync("DELETE FROM sync_meta WHERE k = 'cursor'");
+        // The resend starts once the whole copy is pulled (applying a page captures what is marked).
+        setMeta(db, 'resendPending', '1');
+    });
+}
+
+/** Queues the resend once the pull after a server rollback has finished. */
+function startPendingResend(env: SyncEnv): void {
+    const { db } = env;
+    if (getMeta(db, 'resendPending') !== '1') return;
+    inTransaction(db, 'sync_resend', () => {
+        setMeta(db, 'resendScan', '1');
+        db.runSync("DELETE FROM sync_meta WHERE k = 'resendPending'");
+    });
+    markEverything(db);
+}
+
 /** Captures everything marked so far. */
 export function captureAll(env: SyncEnv): number {
     let total = 0;
@@ -82,31 +126,13 @@ function restampOutbox(env: SyncEnv, serverNow: number): void {
     });
 }
 
-async function pushOutbox(env: SyncEnv, transport: SyncTransport, summary: ApplySummary, now: () => number): Promise<number> {
+/** Takes in the server's answer to one merged batch: objects that lost, and id conflicts. */
+function applyPushAnswer(env: SyncEnv, reply: PushReply, summary: ApplySummary): void {
     const { db } = env;
-    const { parts, entries } = readOutbox(db, SYNC_PART_BYTES);
-    if (parts.length === 0) return 0;
-    const batchId = parts.length > 1 ? randomId() : null;
-    let reply: PushReply | null = null;
-    for (let index = 0; index < parts.length; index += 1) {
-        const sentAt = now();
-        reply = await transport.push({
-            format: SYNC_FORMAT,
-            objs: parts[index],
-            ...(batchId ? { batch: { id: batchId, part: index, final: index === parts.length - 1 } } : {}),
-        });
-        env.clock.calibrate(reply.now, sentAt, now());
-    }
-    if (!reply) return 0;
-    const sent = entries.flat();
-    acknowledge(db, sent);
-    for (const entry of sent) env.clock.accepted(entry.hlc);
-    env.clock.save();
-
     // Objects the server holds under the same id are someone else's: move ours, take theirs.
     if (reply.conflicts.length > 0) {
         withGuard(db, () => inTransaction(db, 'sync_conflicts', () => {
-            for (const conflict of reply!.conflicts) {
+            for (const conflict of reply.conflicts) {
                 const shadow = readShadow(db, conflict.k, conflict.id);
                 if (shadow?.lid) reidLocalObject(env, conflict.k, shadow.lid);
                 dropShadow(db, conflict.k, conflict.id);
@@ -116,10 +142,42 @@ async function pushOutbox(env: SyncEnv, transport: SyncTransport, summary: Apply
         applyRemote(env, reply.conflicts.map((conflict) => ({ k: conflict.k, id: conflict.id, ident: conflict.ident, f: conflict.f })), summary);
     }
     if (reply.win.length > 0) applyRemote(env, reply.win, summary);
+}
 
-    // Nobody else wrote in between: this device has everything up to its own push.
+async function pushOutbox(env: SyncEnv, transport: SyncTransport, summary: ApplySummary, now: () => number): Promise<number> {
+    const { db } = env;
+    const { parts, entries } = readOutbox(db, SYNC_PART_BYTES);
+    if (parts.length === 0) return 0;
+    // A very large outbox (a first link of years of reviews) goes as several batches, each merged
+    // at once, acknowledged and answered on its own, within the server's limit on what one batch
+    // may stage.
+    let reply: PushReply | null = null;
+    for (let start = 0; start < parts.length; start += SYNC_BATCH_PARTS) {
+        const batchParts = parts.slice(start, start + SYNC_BATCH_PARTS);
+        const batchId = batchParts.length > 1 ? randomId() : null;
+        for (let index = 0; index < batchParts.length; index += 1) {
+            const sentAt = now();
+            reply = await transport.push({
+                format: SYNC_FORMAT,
+                objs: batchParts[index],
+                ...(batchId ? { batch: { id: batchId, part: index, final: index === batchParts.length - 1 } } : {}),
+            });
+            env.clock.calibrate(reply.now, sentAt, now());
+        }
+        const sent = entries.slice(start, start + SYNC_BATCH_PARTS).flat();
+        acknowledge(db, sent);
+        for (const entry of sent) env.clock.accepted(entry.hlc);
+        env.clock.save();
+        if (reply) applyPushAnswer(env, reply, summary);
+    }
+    if (!reply) return 0;
+
+    // Nobody else wrote in between: this device has everything up to its own push. (Not after
+    // several batches, nor when the server is another copy now: the pull that follows notices.)
     const since = getNumberMeta(db, 'since', 0);
-    if (reply.ownUsn !== null && reply.ownUsn !== undefined && reply.ownUsn === since + 1 && !getMeta(db, 'cursor')) {
+    const sameCopy = reply.epoch === undefined || getMeta(db, 'epoch') === String(reply.epoch);
+    const oneBatch = parts.length <= SYNC_BATCH_PARTS;
+    if (oneBatch && sameCopy && reply.ownUsn !== null && reply.ownUsn !== undefined && reply.ownUsn === since + 1 && !getMeta(db, 'cursor')) {
         setMeta(db, 'since', String(reply.ownUsn));
     }
     return entries.reduce((total, part) => total + part.length, 0);
@@ -155,8 +213,17 @@ async function pullAll(env: SyncEnv, transport: SyncTransport, summary: ApplySum
     let cursor = getMeta(db, 'cursor');
     let pulled = 0;
     let warned = false;
+    let restarted = false;
     for (let page = 0; page < 100_000; page += 1) {
         const reply = await transport.pull(since, cursor);
+        if (!restarted && serverWentBack(env, reply.epoch, reply.usn)) {
+            restarted = true;
+            resyncAfterServerRollback(env, reply.epoch);
+            summary.serverRollback = true;
+            since = 0;
+            cursor = null;
+            continue;
+        }
         if (!warned && hooks.beforeLargeDeletion) {
             const counts = countDeletions(reply.objs);
             if (counts.objects >= LARGE_DELETION.objects || counts.answers >= LARGE_DELETION.answers) {
@@ -190,6 +257,7 @@ export async function runSyncRound(env: SyncEnv, transport: SyncTransport, hooks
     captureAll(env);
     let pushed = await pushWithRecovery(env, transport, summary, now);
     const { pulled, usn } = await pullAll(env, transport, summary, hooks);
+    startPendingResend(env);
     // What waited for something local (the catalog installed since, a note written here) is tried
     // again even when nothing new came in.
     if (env.db.getFirstSync('SELECT 1 AS x FROM sync_parked LIMIT 1')) applyRemote(env, [], summary);
