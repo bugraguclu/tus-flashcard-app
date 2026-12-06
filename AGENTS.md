@@ -32,6 +32,10 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
   `lib/studyPlanStore.ts` (Çalışma Planlama, routes `study-plans`, `study-plan-wizard`),
   `lib/studyAnalysis.ts` (Çalışma Analizin, `study-analysis`) and `clearStudySessions` in
   `lib/stopwatchStore.ts` (Çalışmaları Temizle, `study-clear`).
+- Kart Planı (the third row of Çalışma Planlama, and where the website's "Web uygulamasında aç"
+  link lands): `lib/cardPlan.ts` (pure planner on the website's FSRS-6 kernels, `lib/cardPlanData.ts`),
+  `lib/cardPlanStore.ts` (apply to the decks' own limits and retention, undo), the five-page stack
+  `app/card-plan/` and `components/card-plan/`. It writes nothing until "Planı uygula".
 - Scheduling: `lib/scheduler.ts` (classic), `lib/fsrs*.ts` (FSRS), `lib/ankiState.ts` (card state,
   day numbers). Reviewer behaviour: `lib/reviewer*.ts`; card rendering `components/CardWebView.tsx`
   with `lib/templates.ts` and `lib/cardAppearance.ts`.

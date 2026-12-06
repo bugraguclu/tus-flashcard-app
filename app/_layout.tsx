@@ -649,6 +649,14 @@ function AppStack() {
                     }}
                 />
                 <Stack.Screen
+                    name="card-plan"
+                    options={{
+                        presentation: 'card',
+                        gestureEnabled: true,
+                        headerShown: false,
+                    }}
+                />
+                <Stack.Screen
                     name="study-clear"
                     options={{
                         presentation: 'card',

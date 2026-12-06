@@ -11,6 +11,7 @@ import { Button } from '../components/ui/Button';
 import { Card, Section, SectionLabel } from '../components/ui/Card';
 import { EmptyState, Notice } from '../components/ui/Feedback';
 import { ChevronDownIcon, ChevronUpIcon, DragHandleIcon, PlusIcon } from '../components/ui/icons';
+import { DeckGlyph } from '../components/UiGlyphs';
 import { ListRow } from '../components/ui/Rows';
 import { Radius, Type, READABLE_WIDTH } from '../components/ui/tokens';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../constants/theme';
@@ -259,6 +260,13 @@ export default function StudyPlansScreen() {
                             title: l('Detaylı Plan', 'Detailed Plan'),
                             summary: draftStep === null ? l('Derslerini, sürelerini ve haftalık kapasiteni gir; takvim hazırlansın.', 'Enter your courses, hours and weekly capacity to build a calendar.') : l(`Kaydedilmiş taslak · Adım ${draftStep + 1}`, `Saved draft · Step ${draftStep + 1}`),
                             onPress: () => router.push('/study-plan-wizard' as any),
+                        },
+                        {
+                            key: 'cards',
+                            icon: <DeckGlyph color={colors.accent} size={22} />,
+                            title: l('Kart Planı', 'Card Plan'),
+                            summary: l('Sınava göre günlük yeni kart sayını bul ve kart ayarlarına uygula.', 'Find your daily new cards for the exam and apply them to the card settings.'),
+                            onPress: () => router.push('/card-plan' as any),
                         },
                     ].map((action) => (
                         <ListRow

@@ -201,5 +201,11 @@
   "components/stopwatch/TimePickerPanel.tsx": {
     "touch": 3,
     "smallTouch": 1
+  },
+  "components/welcome/ScreensGoal.tsx": {
+    "input": 1
+  },
+  "components/welcome/Sink.tsx": {
+    "touch": 1
   }
 }

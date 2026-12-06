@@ -99,6 +99,8 @@ açık/koyu görünüm ayarını izlemektedir. Seçilen tema klavyeye, sistem sa
 
 Vurgu rengi düğmelerin, seçili sekmenin, anahtarların ve bağlantıların rengidir. Dokuz hazır
 renkten biri (varsayılan: **Turkuaz**) seçilebilir veya **+** ile özel bir renk belirlenebilir.
+Özel renk belirlendikten sonra aynı kutuda kalem simgesi görünmekte ve kutuya dokunulduğunda renk
+alanı yeniden açılmaktadır. Renk alanında sürükleme sırasında uygulamanın rengi anında değişmektedir.
 Renk, açık ve koyu temada okunaklı kalacak şekilde ayarlanmaktadır. Yanıt düğmelerinin, kart
 durumlarının ve grafiklerin renkleri anlam taşıdığı için değişmemektedir. Bu ayar cihazda kalmakta,
 hesap eşitlemesiyle taşınmamaktadır.

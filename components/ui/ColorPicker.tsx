@@ -6,7 +6,7 @@ import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { hexToHsv, hsvToHex, normalizeHex, type Hsv } from '../../lib/colorMath';
 import { TextField } from './Fields';
 import { useI18n } from '../../hooks/useI18n';
-import { CheckIcon, PlusIcon } from './icons';
+import { CheckIcon, PencilIcon, PlusIcon } from './icons';
 import { Radius } from './tokens';
 
 /** The rainbow under the hue slider: the six pure hues, back round to red. */
@@ -16,16 +16,22 @@ const PAD_HEIGHT = 168;
 const HUE_HEIGHT = 30;
 const THUMB = 26;
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+/** How often a drag reports its colour: about fifteen recolours a second. */
+const PREVIEW_EVERY_MS = 66;
 
 /**
  * A full colour picker: a saturation × brightness field for the chosen hue, a rainbow hue slider
  * under it, and the hex code to type or paste. The thumbs follow the finger at once; `onChange`
- * fires as the finger lifts (and for a typed code), so a whole-app recolour does not run on every
- * frame of a drag. Both fields are adjustable for VoiceOver (swipe up or down).
+ * fires as the finger lifts (and for a typed code). `onPreview` is told the colour under the
+ * finger while it moves, at most once every `PREVIEW_EVERY_MS`, so a whole-app recolour follows
+ * the drag without running on every frame. Both fields are adjustable for VoiceOver (swipe up or
+ * down).
  */
-export function ColorPicker({ value, onChange, accessibilityLabel, onDragChange }: {
+export function ColorPicker({ value, onChange, onPreview, accessibilityLabel, onDragChange }: {
     value: string;
     onChange: (hex: string) => void;
+    /** The colour under the finger during a drag; the release still ends with `onChange`. */
+    onPreview?: (hex: string) => void;
     accessibilityLabel: string;
     /**
      * Told when a finger lands on and leaves the picker. On iOS 26 a sideways drag anywhere on a
@@ -49,10 +55,16 @@ export function ColorPicker({ value, onChange, accessibilityLabel, onDragChange 
     onChangeRef.current = onChange;
     const dragRef = useRef(onDragChange);
     dragRef.current = onDragChange;
+    const previewRef = useRef(onPreview);
+    previewRef.current = onPreview;
+    const draggingRef = useRef(false);
+    const lastPreviewAt = useRef(0);
 
     // A new value from outside (a swatch, the other gradient stop) moves the thumbs, unless it is
     // the colour the thumbs already show.
     useEffect(() => {
+        // A previewed colour comes back as `value` a moment later; the finger has moved on by then.
+        if (draggingRef.current) return;
         if (normalizeHex(value) === hsvToHex(hsvRef.current)) return;
         const next = hexToHsv(value);
         // Black and greys have no hue of their own: keep the slider where it was.
@@ -63,7 +75,12 @@ export function ColorPicker({ value, onChange, accessibilityLabel, onDragChange 
     const current = hsvToHex(hsv);
     const pureHue = hsvToHex({ h: hsv.h, s: 1, v: 1 });
 
+    const startDrag = () => {
+        draggingRef.current = true;
+        dragRef.current?.(true);
+    };
     const commit = (next: Hsv) => {
+        draggingRef.current = false;
         dragRef.current?.(false);
         const hex = hsvToHex(next);
         setHexText(hex.toUpperCase());
@@ -74,7 +91,12 @@ export function ColorPicker({ value, onChange, accessibilityLabel, onDragChange 
         hsvRef.current = next;
         setHsv(next);
         setHexText(hsvToHex(next).toUpperCase());
-        if (done) commit(next);
+        if (done) {
+            commit(next);
+        } else if (previewRef.current && Date.now() - lastPreviewAt.current >= PREVIEW_EVERY_MS) {
+            lastPreviewAt.current = Date.now();
+            previewRef.current(hsvToHex(next));
+        }
     };
 
     // Claimed on touch start and never handed back, so the page's scroll view and the back swipe
@@ -89,7 +111,7 @@ export function ColorPicker({ value, onChange, accessibilityLabel, onDragChange 
         onPanResponderGrant: (event) => {
             const { locationX, locationY } = event.nativeEvent;
             padStart.current = { x: locationX, y: locationY };
-            dragRef.current?.(true);
+            startDrag();
             update({ s: clamp01(locationX / Math.max(1, widthRef.current)), v: 1 - clamp01(locationY / PAD_HEIGHT) }, false);
         },
         // From where the finger landed plus how far it moved: `locationX` is relative to whatever is
@@ -111,7 +133,7 @@ export function ColorPicker({ value, onChange, accessibilityLabel, onDragChange 
         onShouldBlockNativeResponder: () => true,
         onPanResponderGrant: (event) => {
             hueStart.current = event.nativeEvent.locationX;
-            dragRef.current?.(true);
+            startDrag();
             update({ h: clamp01(hueStart.current / Math.max(1, widthRef.current)) * 359.9 }, false);
         },
         onPanResponderMove: (_event, gesture) => update({ h: clamp01((hueStart.current + gesture.dx) / Math.max(1, widthRef.current)) * 359.9 }, false),
@@ -257,21 +279,24 @@ export interface AccentSwatch {
 /**
  * The accent colours to choose from, five to a row, and after them the learner's own colour. The
  * chosen one wears a ring of its own colour and a tick. `custom` is null until a colour has been
- * picked: the last cell is then an empty circle with a plus that opens the picker.
+ * picked: the last cell is then an empty circle with a plus that opens the picker. With
+ * `customEditable` the learner's own colour wears a pencil instead of the tick: a tap on it opens
+ * the picker, and its ring alone says it is the one in use.
  */
-export function AccentSwatches({ swatches, value, onSelect, custom, customLabel, onPressCustom }: {
+export function AccentSwatches({ swatches, value, onSelect, custom, customLabel, onPressCustom, customEditable = false }: {
     swatches: readonly AccentSwatch[];
     value: string;
     onSelect: (value: string) => void;
     custom: { color: string; selected: boolean } | null;
     customLabel: string;
     onPressCustom: () => void;
+    customEditable?: boolean;
 }) {
     const colors = useThemeColors();
-    const dot = (color: string, selected: boolean) => (
+    const dot = (color: string, selected: boolean, pencil = false) => (
         <View style={[swatchStyles.ring, selected && { borderColor: color }]}>
             <View style={[swatchStyles.dot, { backgroundColor: color }]}>
-                {selected ? <CheckIcon color={colors.onAccent} size={18} /> : null}
+                {pencil ? <PencilIcon color={colors.onAccent} size={17} /> : selected ? <CheckIcon color={colors.onAccent} size={18} /> : null}
             </View>
         </View>
     );
@@ -303,7 +328,7 @@ export function AccentSwatches({ swatches, value, onSelect, custom, customLabel,
                 accessibilityState={{ checked: custom?.selected ?? false }}
                 aria-checked={custom?.selected ?? false}
             >
-                {custom ? dot(custom.color, custom.selected) : (
+                {custom ? dot(custom.color, custom.selected, customEditable) : (
                     <View style={swatchStyles.ring}>
                         <View style={[swatchStyles.dot, swatchStyles.empty, { borderColor: colors.border }]}>
                             <PlusIcon color={colors.textSecondary} size={18} />

@@ -1,19 +1,24 @@
 import React, { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Text } from '../AppText';
 import { SheetNoDrag } from '../SwipeDismissSheet';
-import { FontSize, Spacing, resolveThemeColors, useIsDarkTheme, useThemeColors } from '../../constants/theme';
+import { Spacing, resolveThemeColors, useIsDarkTheme, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import { ACCENT_PRESETS, isCustomAccent, normalizeAccentColor } from '../../lib/accentTheme';
-import { Button } from '../ui/Button';
 import { AccentSwatches, ColorPicker } from '../ui/ColorPicker';
 import { AppSheet } from '../ui/Sheet';
 
 /**
- * Settings › General › Accent colour: nine ready colours and one of the learner's own. A tap
- * recolours the app at once (Settings previews its draft), so the app itself is the preview.
+ * Settings › General › Accent colour: nine ready colours and one of the learner's own, which
+ * wears a pencil and opens the colour field. No name or colour code is written under the grid. A tap
+ * recolours the app at once (Settings previews its draft), so the app itself is the preview. A
+ * drag in the colour field recolours it as the finger moves (`onPreview`, `onChange` by default).
  */
-export function AccentColorSetting({ value, onChange }: { value: string | undefined; onChange: (value: string) => void }) {
+export function AccentColorSetting({ value, onChange, onPreview = onChange }: {
+    value: string | undefined;
+    onChange: (value: string) => void;
+    /** The colour under the finger while it drags in the colour field. */
+    onPreview?: (value: string) => void;
+}) {
     const colors = useThemeColors();
     const isDark = useIsDarkTheme();
     const { l } = useI18n();
@@ -33,15 +38,13 @@ export function AccentColorSetting({ value, onChange }: { value: string | undefi
         color: resolveThemeColors(mode, mode, preset.id).colors.accent,
         label: l(preset.tr, preset.en),
     })), [l, mode]);
-    const chosenName = custom
-        ? `${l('Özel', 'Custom')} · ${accent.toUpperCase()}`
-        : swatches.find((swatch) => swatch.value === accent)?.label ?? '';
-
     const pressCustom = () => {
-        // A first tap on a colour picked earlier chooses it; the picker opens for a new colour, or
-        // to change the one in use.
-        if (ownColor && !custom) onChange(ownColor);
-        else openPicker();
+        // The learner's own colour wears a pencil: a tap chooses it if a preset is in use, and
+        // opens the picker either way.
+        if (ownColor && !custom) {
+            onChange(ownColor);
+            openPicker();
+        } else openPicker();
     };
 
     return (
@@ -53,19 +56,15 @@ export function AccentColorSetting({ value, onChange }: { value: string | undefi
                 custom={ownColor ? { color: resolveThemeColors(mode, mode, ownColor).colors.accent, selected: custom } : null}
                 customLabel={l('Özel renk', 'Custom colour')}
                 onPressCustom={pressCustom}
+                customEditable
             />
-            <View style={styles.footer}>
-                <Text style={[styles.name, { color: colors.textSecondary }]} numberOfLines={1}>{chosenName}</Text>
-                {custom ? (
-                    <Button variant="plain" size="compact" label={l('Rengi değiştir', 'Change colour')} onPress={openPicker} />
-                ) : null}
-            </View>
             {pickerBuilt ? (
             <AppSheet visible={pickerOpen} onClose={() => setPickerOpen(false)} title={l('Özel renk', 'Custom colour')}>
                 <SheetNoDrag style={styles.sheetBody}>
                     <ColorPicker
                         value={ownColor ?? colors.accent}
                         onChange={onChange}
+                        onPreview={onPreview}
                         accessibilityLabel={l('Özel renk', 'Custom colour')}
                     />
                 </SheetNoDrag>
@@ -77,7 +76,5 @@ export function AccentColorSetting({ value, onChange }: { value: string | undefi
 
 const styles = StyleSheet.create({
     root: { gap: Spacing.xs },
-    footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 28, gap: Spacing.sm },
-    name: { flexShrink: 1, fontSize: FontSize.md },
     sheetBody: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.lg, gap: Spacing.md },
 });

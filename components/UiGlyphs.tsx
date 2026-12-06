@@ -424,6 +424,11 @@ export function DeckGlyph(props: GlyphProps) {
     );
 }
 
+/** A pencil on its own: change what it sits on. */
+export function PencilGlyph(props: GlyphProps) {
+    return <LineGlyph {...props} d="M16.35 4.65a2.12 2.12 0 0 1 3 3L8.5 18.5l-4 1 1-4ZM14.25 6.75l3 3" />;
+}
+
 /** A sheet with a pencil: add or edit a note. */
 export function NoteGlyph(props: GlyphProps) {
     return (

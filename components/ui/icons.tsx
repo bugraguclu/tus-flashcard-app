@@ -16,6 +16,7 @@ import {
     GripGlyph,
     MinusGlyph,
     MoreGlyph,
+    PencilGlyph,
     PlusGlyph,
     RedoGlyph,
     RefreshGlyph,
@@ -75,6 +76,10 @@ export function CloseIcon({ color, size = 22 }: IconProps) {
 
 export function CheckIcon({ color, size = 20 }: IconProps) {
     return <CheckGlyph color={color} size={size} />;
+}
+
+export function PencilIcon({ color, size = 18 }: IconProps) {
+    return <PencilGlyph color={color} size={size} />;
 }
 
 export function PlusIcon({ color, size = 22 }: IconProps) {

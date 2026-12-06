@@ -56,23 +56,34 @@ deste, **Varsayılan**, 0/0/0 sayılarla (`lib/models.ts:469-471`). Altta yüzen
 bir metin yoktu; 2026-11-23'ten beri aşağıdaki ilk açılış sayfası ve **Varsayılan** ipucu bunu söyler.
 Boş **Varsayılan**, başka desteler olunca Anki'deki gibi listede gizlenir (`lib/deckListFirstRun.ts`).
 
-### help.decks.firstRun.page — İlk açılış sayfası (yeni)
+### help.decks.firstRun.page — İlk açılış akışı (2026-12-05'te yenilendi)
 - **Yer:** Navigasyondan önce, tam ekran (`components/welcome/WelcomeGate.tsx` →
-  `WelcomeScreen.tsx`, `app/_layout.tsx` içinde hesap kapısının üstünde). Deste listesinin eski
-  Hoş geldiniz kartının yerini alır (2026-11-23).
-- **Gösterim koşulu:** Koleksiyonda hiç not yoksa (`collectionHasNotes`) **ve** sayfa daha önce
-  geçilmediyse (`help_first_run_dismissed_v1`; eski kartı kapatmış olan da görmez). Bir kez
-  gösterilir.
-- **Bileşen:** gri sayfa; üst boşluğun ortasında açılış ekranındaki uygulama simgesi, ortalanmış
-  başlık ve tek cümle; "Nasıl başlamak istersiniz?" altında üç satırlık grup; en altta **Şimdilik
-  geç** ve hesaplı derlemede **Hesabınız var mı? Giriş yapın**. Numaralı adım yok; × yok.
-- **Eylemler:** her biri sayfayı kalıcı kapatır ve hesap kapısının tek seferlik teklifini de
+  `OnboardingFlow.tsx`, `app/_layout.tsx` içinde hesap kapısının üstünde). 2026-11-23'teki tek
+  sayfalık karşılamanın ve ardından gelen çalışma arkadaşı sayfasının yerini alır.
+- **Gösterim koşulu:** Koleksiyonda hiç not yoksa (`collectionHasNotes`) **ve** akış daha önce
+  bitirilmediyse ya da geçilmediyse (`help_first_run_dismissed_v1`). Yarıda kapatılırsa sonraki
+  açılışta baştan başlar.
+- **Bileşen:** önlüklü ayı ve konuşma balonuyla 17 ekran (kurallar `lib/onboarding.ts`, renkler
+  `constants/onboardingTheme.ts`): karşılama, hedef branş (ÖSYM 2026/2 tablosu,
+  `lib/onboardingBranches.ts`), branş künyesi, sınav tarihi, son deneme puanı, aradaki mesafe,
+  iki örnek kart (kayıt tutulmaz), kartların dönüş çizgisi, günlük yeni kart hedefi, görünüm ve çalışma
+  yoldaşı, vurgu rengi (Ayarlar › Genel’deki dokuz hazır renk ve artıyla (sonra kalemle) açılan renk alanından kendi
+  rengi; akış uygulamanın vurgu rengini kullanır: varsayılan turkuaz, seçilince seçilen renk), kart yazısı boyutu (%80–150, onar adım), hatırlatma, "Planın kuruluyor", hedef kartı, planlar. İlk ekran dışında üstte geri
+  düğmesi ve ilerleme çubuğu vardır.
+- **Yazdıkları** (`lib/onboardingApply.ts`): görünüm ve vurgu rengi seçildiği an (`themeMode`,
+  `accentColor`); kaydırıcı oynatıldıysa kart yazısı boyutu (`cardZoomPercent`); "Planın
+  kuruluyor" ekranında sınav tarihi ve yoldaş (Kronometre tercihleri), izin verildiyse
+  hatırlatma saati, hedef branş, deneme puanı ve günlük yeni kart hedefi
+  (`onboarding_profile_v1`; kuyrukta günlük yeni kart sınırı olmadığı için bir ayara yazılmaz). FSRS anahtarına dokunmaz; yalnızca durumunu yazar.
+- **Eylemler:** aşağıdakiler akışı kalıcı kapatır ve hesap kapısının tek seferlik teklifini de
   kapatır (ikinci bir karşılama gelmez). Seçilen ekranı deste listesi, açıldıktan sonra kendi
   üstünde açar (`takePendingWelcomeRoute`), geri dönüş listeye gider.
-  1. **Hazır TUS kartları** → `/catalog`
-  2. **Kendi kartımı yazayım** → `/editor`
-  3. **Anki’den deste getir** → `DATA_IMPORT_ROUTE` (kanonik `/import`)
-  - **Giriş yapın** → `/sign-in`; **Şimdilik geç** → Desteler
+  1. Son ekranda **Ücretsiz başla** → Desteler
+  2. Son ekranda **Çalışma Kartları** kartı → `/catalog`
+  3. Son ekranda **Anki’den deste getir** → `DATA_IMPORT_ROUTE` (kanonik `/import`);
+     **Kendi kartımı yazayım** → `/editor`
+  - İlk ekranda **Şimdilik geç** → Desteler (hiçbir şey yazılmaz); hesaplı derlemede **Hesabın
+    var mı? Giriş yap** → `/sign-in`
 - **Varsayılan ipucu:** paket dışında kart yokken **Varsayılan** altında kalır (sayfadan bağımsız).
 
 **TR**

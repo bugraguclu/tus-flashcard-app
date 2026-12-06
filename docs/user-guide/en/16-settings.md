@@ -95,7 +95,8 @@ appearance. The chosen theme also applies to the keyboard, system sheets and the
 ### Accent colour
 
 The colour of buttons, the selected tab, switches and links. Pick one of nine ready colours
-(default: **Teal**) or set your own with **+**. The colour is adjusted to stay legible in the light
+(default: **Teal**) or set your own with **+**. Once you have set one, its circle shows a pencil:
+tap it to open the colour field again. The app recolours as you drag in the field. The colour is adjusted to stay legible in the light
 and dark themes. Answer buttons, card states and charts keep their colours, because those colours
 carry meaning. This setting stays on the device; account sync does not carry it.
 
