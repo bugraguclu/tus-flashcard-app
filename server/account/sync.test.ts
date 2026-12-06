@@ -1,7 +1,7 @@
 import { createServer, request as httpRequest } from 'node:http';
 import type { IncomingMessage, Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { mkdtempSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, existsSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -10,7 +10,7 @@ import type { PushObject } from '../../lib/syncContract.ts';
 import { AccountError } from './errors.ts';
 import { createAccountHandler } from './http.ts';
 import type { Logger } from './mailer.ts';
-import { SyncService } from './sync.ts';
+import { MAX_GROUPS_PER_OBJECT, MAX_OBJECT_BYTES, PULL_PAGE_BYTES, SyncService } from './sync.ts';
 import { SyncCollections } from './syncStore.ts';
 import { createHarness, registration } from './testing.ts';
 
@@ -284,5 +284,70 @@ describe('over HTTP', () => {
             objs: [{ k: 'note', id: '9', ident: 'g', f: { tag: [1, (state.body.now + MAX_CLOCK_AHEAD_MS * 2) * HLC_SCALE] } }],
         });
         expect(ahead).toMatchObject({ status: 409, body: { error: { code: 'clock_ahead' } } });
+    });
+});
+
+describe('limits and restores', () => {
+    it('names its collection copy in every reply, the same until the copy is replaced', async () => {
+        const { push, sync, userId, stamp } = await setup();
+        const epoch = sync.state(userId, PHONE, 'iPhone', SYNC_FORMAT).epoch;
+        expect(epoch).toBeGreaterThan(0);
+        expect(push(PHONE, [card('5', { flag: [1, stamp(0)] })]).epoch).toBe(epoch);
+        expect(sync.pull(userId, PHONE, '0', null).epoch).toBe(epoch);
+        expect((await sync.wait(userId, WEB, '0')).epoch).toBe(epoch);
+    });
+
+    it('answers a long poll at once when the device has seen more than the server holds (a restore)', async () => {
+        const { sync, userId } = await setup();
+        const reply = await sync.wait(userId, PHONE, '40');
+        expect(reply).toMatchObject({ usn: 0, changed: true });
+        expect(sync.waitingCount()).toBe(0);
+    });
+
+    it('refuses an object with too many groups, or one that grows too large, without applying anything', async () => {
+        const { push, sync, userId, stamp } = await setup();
+        const many: Record<string, [unknown, number]> = {};
+        for (let index = 0; index <= MAX_GROUPS_PER_OBJECT; index += 1) many[`t:${index}`] = [1, stamp(0)];
+        expect(() => push(PHONE, [card('5', many)])).toThrow(expect.objectContaining({ code: 'payload_too_large' }));
+        const big = 'x'.repeat(MAX_OBJECT_BYTES / 2 + 10);
+        push(PHONE, [card('6', { a: [big, stamp(0)] })]);
+        expect(() => push(PHONE, [card('7', { a: [1, stamp(0)] }), card('6', { b: [big, stamp(1)] })]))
+            .toThrow(expect.objectContaining({ code: 'payload_too_large' }));
+        // The whole push was refused: card 7 was not stored either.
+        expect(sync.pull(userId, PHONE, '0', null).objs.map((obj) => obj.id)).toEqual(['6']);
+    });
+
+    it('ends a pull page early when its objects grow large, and still delivers every object once', async () => {
+        const { push, sync, userId, stamp } = await setup();
+        const big = 'y'.repeat(Math.floor(PULL_PAGE_BYTES / 3));
+        for (let index = 0; index < 5; index += 1) push(PHONE, [card(String(index), { a: [big, stamp(index)] })]);
+        const seen: string[] = [];
+        let cursor: string | null = null;
+        let pages = 0;
+        do {
+            const page = sync.pull(userId, PHONE, '0', cursor);
+            seen.push(...page.objs.map((obj) => obj.id));
+            cursor = page.next;
+            pages += 1;
+        } while (cursor);
+        expect(seen).toEqual(['0', '1', '2', '3', '4']);
+        expect(pages).toBeGreaterThan(1);
+    });
+
+    it('measures the quota from the rows, not the write-ahead log a big batch leaves behind', async () => {
+        const dir = mkdtempSync(join(tmpdir(), 'tusankim-quota-'));
+        try {
+            const { push, collections, userId, stamp } = await setup({ dir });
+            const big = 'z'.repeat(200_000);
+            const objs = Array.from({ length: 20 }, (_, index) => card(String(index), { a: [big, stamp(index)] }));
+            push(PHONE, objs.slice(0, 10), { batch: { id: 'batch-0001', part: 0, final: false } });
+            push(PHONE, objs.slice(10), { batch: { id: 'batch-0001', part: 1, final: true } });
+            const wal = join(dir, `${userId}.sqlite-wal`);
+            expect(existsSync(wal) ? statSync(wal).size : 0).toBeLessThanOrEqual(4 * 1024 * 1024);
+            expect(collections.bytes(userId)).toBeLessThan(8 * 1024 * 1024);
+            collections.closeAll();
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
     });
 });

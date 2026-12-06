@@ -213,6 +213,7 @@ export class AccountStore {
         this.db.exec('PRAGMA foreign_keys = ON');
         this.db.exec('PRAGMA busy_timeout = 5000');
         if (path !== ':memory:') this.db.exec('PRAGMA journal_mode = WAL');
+        this.db.exec('PRAGMA synchronous = FULL');
         this.migrate();
     }
 
@@ -262,6 +263,16 @@ export class AccountStore {
             this.db.exec('ROLLBACK');
             throw error;
         }
+    }
+
+    /** A trivial read, for the health check. */
+    ping(): void {
+        this.one<{ n: number }>('SELECT COUNT(*) AS n FROM sqlite_master');
+    }
+
+    /** Writes a consistent copy of the account database to `path` (which must not exist yet). */
+    snapshotInto(path: string): void {
+        this.db.prepare('VACUUM INTO ?').run(path);
     }
 
     close(): void {

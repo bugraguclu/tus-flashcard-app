@@ -124,9 +124,10 @@ uzantılı bir yönlendirme adresi verir; hesap o adresle açılır.
 
 4. Uygulamayı `EXPO_PUBLIC_ACCOUNT_API_URL=https://hesap.ornek.com` ile derleyin
    (EAS'ta `eas.json` içindeki ilgili profilin `env` bölümüne).
-5. Yedek: veritabanı tek bir SQLite dosyasıdır.
-   `docker compose -f server/account/compose.yaml exec account node -e "new (require('node:sqlite').DatabaseSync)('/data/accounts.sqlite').exec(\"VACUUM INTO '/data/yedek.sqlite'\")"`
-   ile tutarlı bir kopya alıp sunucu dışına taşıyın.
+5. Yedek klasörünü kapsayıcının kullanıcısına verin:
+   `sudo install -d -m 0700 -o 1000 -g 1000 /var/backups/tusankim-hesap` (başka yer için
+   `ACCOUNT_BACKUP_HOST_DIR`). Sunucu bu klasöre saatte bir tutarlı kopya yazar; aşağıdaki
+   **Yedekler** bölümüne bakın.
 
 Yayından önce gizlilik politikasının hesap bölümü (`docs/privacy.html`), App Store gizlilik
 etiketi (Ad ve E-posta, kullanıcıya bağlı, uygulama işlevi) ve gerçek bir gelen kutusuna kod
@@ -150,5 +151,28 @@ testleri de çalıştırır.
 | `ACCOUNT_SYNC_DIR` | veritabanının yanında `collections/` | Hesap başına koleksiyon dosyalarının klasörü |
 | `ACCOUNT_SYNC_QUOTA_MB` | `512` | Bir hesabın eşitlenen koleksiyonu için üst sınır (`quota_exceeded`) |
 
-Hesap silinince o hesabın koleksiyon dosyası da silinir. Koleksiyon dosyalarının yedeği
-(`VACUUM INTO`, saatlik) henüz bu sunucuda değil; yayına almadan önce kurulmalı (tasarım §8.5).
+Hesap silinince o hesabın koleksiyon dosyası da silinir.
+
+## Yedekler
+
+| Değişken | Varsayılan | Ne yapar |
+| --- | --- | --- |
+| `ACCOUNT_BACKUP_DIR` | boş (kapalı; `compose.yaml` `/backup` verir) | Tutarlı kopyaların klasörü. Üretimde boşsa açılışta uyarı yazılır |
+| `ACCOUNT_BACKUP_MINUTES` | `60` | Kopyaların yenilenme aralığı (5–1440 dk) |
+
+Sunucu açılışta, her `ACCOUNT_BACKUP_MINUTES` dakikada bir ve kapanırken (`backup.ts`):
+
+- `accounts.sqlite` dosyasını `VACUUM INTO` ile `<klasör>/accounts.sqlite` olarak yazar,
+- dosyası ya da WAL'ı son kopyadan sonra değişen her koleksiyonu `<klasör>/collections/<hesap>.sqlite`
+  olarak yazar,
+- silinen hesapların kopyalarını kaldırır.
+
+Canlı dosya hiç kopyalanmaz; her kopya önce `.yeni` adıyla yazılıp yerine taşınır, klasörde hep
+açılabilir, bütün veritabanları durur. Klasör yalnızca **son durumu** tutar: sürümleri, şifrelemeyi ve
+saklama süresini sunucunun yedek aracı üstlenir. abra'da bu `tusankim-hesap-yedek.timer`'dır: saatte
+bir klasörü şifreli restic deposuna koyar (48 saatlik, 7 günlük, 4 haftalık kopya), böylece silinen
+bir hesabın verisi en geç ~5 haftada yedeklerden de düşer.
+
+**Geri yükleme.** Sunucuyu durdurun, kopyaları `/data` birimine (`accounts.sqlite` ve
+`collections/`) koyun, yeniden başlatın. Geri yüklenen bir koleksiyonun `usn`'si cihazların son
+gördüğünden geride kalabilir; bu durumda ne olduğunu `docs/HESAP_SENKRON.md` §8.5 anlatır.

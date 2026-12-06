@@ -82,7 +82,8 @@ function routesFor(service: AccountService, sync: SyncService | null, trial: Tri
     return new Map<string, Partial<Record<Method, Handler>>>([
         ...(sync ? syncRoutes(service, sync) : []),
         ...(trial ? trialRoutes(service, trial) : []),
-        ['/v1/health', { GET: () => ({ body: { ok: true } }) }],
+        // Reads the account database, so a stuck or unreadable disk turns the container unhealthy.
+        ['/v1/health', { GET: () => ({ body: { ok: service.healthy() } }) }],
         ['/v1/session', { GET: ({ token }) => ({ body: service.sessionInfo(token) }) }],
         ['/v1/register', { POST: async ({ body, context }) => ({ status: 201, body: await service.register(body, context) }) }],
         ['/v1/login', { POST: async ({ body, context }) => ({ body: await service.login(body, context) }) }],

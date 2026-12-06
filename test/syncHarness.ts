@@ -36,12 +36,14 @@ const SILENT = { info: () => undefined, warn: () => undefined, error: () => unde
 
 export class SyncWorld {
     readonly accounts = new AccountStore(':memory:');
-    readonly collections = new SyncCollections(':memory:');
+    readonly collections: SyncCollections;
     readonly service: SyncService;
     readonly userId = 'user0000000001';
     serverNow: () => number = () => Date.now();
 
-    constructor() {
+    /** `dir`: keep the server's collections as files there (to back them up and restore them). */
+    constructor(dir = ':memory:') {
+        this.collections = new SyncCollections(dir);
         this.service = new SyncService({ accounts: this.accounts, collections: this.collections, log: SILENT, now: () => this.serverNow() });
         const now = Date.now();
         this.accounts.insertUser({

@@ -150,14 +150,24 @@ export class AccountService {
         this.onAccountDeleted = deps.onAccountDeleted ?? null;
     }
 
+    /** Throws when the account database cannot be read (the health check answers 500 then). */
+    healthy(): true {
+        this.store.ping();
+        return true;
+    }
+
     /** The signed-in account's id, for the sync endpoints; throws `unauthorized` otherwise. */
     authenticatedUserId(token: string | null): string {
         return this.authenticate(token).id;
     }
 
-    /** Per-account request budget shared with the sync endpoints. */
+    /**
+     * Per-account request budget for the sync endpoints, shared by all of the account's devices:
+     * one open device long-polls about 180 times an hour, so waits allow a dozen; a large first
+     * link sends a few hundred push parts.
+     */
     limitSync(userId: string, kind: 'push' | 'pull' | 'wait'): void {
-        const budget = kind === 'push' ? 600 : kind === 'pull' ? 1_200 : 600;
+        const budget = kind === 'push' ? 1_200 : kind === 'pull' ? 1_200 : 2_400;
         this.limit(`sync:${kind}:${userId}`, budget, HOUR);
     }
 

@@ -34,6 +34,8 @@ export interface ApplySummary {
     removedCards: Set<number>;
     parked: number;
     reIdentified: number;
+    /** The server turned out to be another copy (a restore): this round pulled everything again. */
+    serverRollback?: boolean;
 }
 
 export function emptySummary(): ApplySummary {

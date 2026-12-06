@@ -8,10 +8,8 @@ ENV NODE_ENV=production \
     ACCOUNT_DATABASE=/data/accounts.sqlite
 
 WORKDIR /app
-# Sunucu, ortak sözleşmeyi ../../lib yolundan okur; aynı düzen korunur.
-COPY lib/accountContract.ts lib/accountContract.ts
-COPY lib/syncContract.ts lib/syncContract.ts
-COPY lib/trialContract.ts lib/trialContract.ts
+# Sunucu, ortak sözleşmeleri ../../lib yolundan okur; aynı düzen korunur (nodeStrip.test.ts denetler).
+COPY lib/accountContract.ts lib/syncContract.ts lib/trialContract.ts lib/
 COPY server/account/*.ts server/account/
 RUN rm -f server/account/*.test.ts server/account/testing.ts \
     && mkdir -p /data \

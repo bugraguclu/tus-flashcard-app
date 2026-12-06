@@ -59,6 +59,10 @@ export interface ServerConfig {
     syncDirectory: string;
     /** ACCOUNT_SYNC_QUOTA_MB: the largest synced collection one account may keep. */
     syncQuotaBytes: number;
+    /** ACCOUNT_BACKUP_DIR: where consistent snapshots of every database are kept; empty turns them off. */
+    backupDirectory: string;
+    /** ACCOUNT_BACKUP_MINUTES: how often the snapshots are refreshed. */
+    backupIntervalMs: number;
     /** Things worth saying once at startup. */
     warnings: string[];
 }
@@ -207,6 +211,10 @@ export function loadConfig(env: Environment = process.env): ServerConfig {
     }
 
     const apple = appleClientIds(env);
+    const backupSetting = text(env, 'ACCOUNT_BACKUP_DIR');
+    if (production && !backupSetting) {
+        warnings.push('ACCOUNT_BACKUP_DIR is not set; the account and sync databases are not backed up.');
+    }
     const databaseSetting = text(env, 'ACCOUNT_DATABASE');
     const databasePath = !databaseSetting
         ? DEFAULT_DATABASE_PATH
@@ -237,6 +245,8 @@ export function loadConfig(env: Environment = process.env): ServerConfig {
             ? resolve(text(env, 'ACCOUNT_SYNC_DIR'))
             : databasePath === ':memory:' ? ':memory:' : resolve(dirname(databasePath), 'collections'),
         syncQuotaBytes: integer(env, 'ACCOUNT_SYNC_QUOTA_MB', 512, 16, 64 * 1024) * 1024 * 1024,
+        backupDirectory: backupSetting ? resolve(backupSetting) : '',
+        backupIntervalMs: integer(env, 'ACCOUNT_BACKUP_MINUTES', 60, 5, 24 * 60) * 60 * 1000,
         warnings,
     };
 }

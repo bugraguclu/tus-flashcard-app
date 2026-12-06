@@ -40,6 +40,13 @@ export const DEFAULT_COLLECTION_QUOTA_BYTES = 512 * 1024 * 1024;
 /** Most objects one request may carry; the client sends far fewer per part. */
 const MAX_OBJECTS_PER_PART = 50_000;
 const MAX_PARTS = 2_000;
+/** Most a multi-part push may stage before its final part; larger ones go in several pushes. */
+export const MAX_BATCH_BYTES = 64 * 1024 * 1024;
+/** Most groups one object may hold, and most bytes it may take as stored (§12 limits). */
+export const MAX_GROUPS_PER_OBJECT = 2_000;
+export const MAX_OBJECT_BYTES = 2 * 1024 * 1024;
+/** A pull page ends after this many bytes of objects, even below SYNC_PULL_PAGE objects. */
+export const PULL_PAGE_BYTES = 4 * 1024 * 1024;
 const DEVICE_NAME_LIMIT = 60;
 const TOUCH_INTERVAL_MS = 60_000;
 
@@ -85,7 +92,9 @@ export function validatePushObject(raw: unknown): PushObject {
     const fields = asObject(f);
     if (!fields) throw invalid('Alan grupları geçersiz.');
     const groups: Record<string, [unknown, number]> = {};
-    for (const [name, group] of Object.entries(fields)) {
+    const entries = Object.entries(fields);
+    if (entries.length > MAX_GROUPS_PER_OBJECT) throw new AccountError('payload_too_large', 413);
+    for (const [name, group] of entries) {
         if (!isValidGroupName(name)) throw invalid('Alan grubu adı geçersiz.');
         if (!Array.isArray(group) || group.length < 2 || !isValidStamp(group[1])) throw invalid('Alan grubu geçersiz.');
         groups[name] = [group[0] === undefined ? null : group[0], group[1]];
@@ -140,7 +149,8 @@ export class SyncService {
         const deviceId = cleanDeviceId(deviceIdHeader);
         const name = (clientLabel ?? '').slice(0, DEVICE_NAME_LIMIT) || 'Cihaz';
         const device = this.accounts.registerSyncDevice(userId, deviceId, name, this.now());
-        return { usn: this.collections.get(userId).usn(), dev: device.dev, now: this.now(), format: SYNC_FORMAT };
+        const db = this.collections.get(userId);
+        return { usn: db.usn(), dev: device.dev, now: this.now(), format: SYNC_FORMAT, epoch: db.epoch() };
     }
 
     private deviceNumber(userId: string, deviceIdHeader: string | null): { deviceId: string; dev: number } {
@@ -181,8 +191,13 @@ export class SyncService {
             if (id === null || part === null) throw invalid('Parça bilgisi geçersiz.');
             if (batch.final !== true) {
                 this.assertQuota(userId);
-                db.stagePart(id, part, JSON.stringify(objs), now);
-                return { usn: db.usn(), now, staged: true, ownUsn: null, win: [], conflicts: [] };
+                const body = JSON.stringify(objs);
+                if (db.stagedBytes(id) + body.length > MAX_BATCH_BYTES) {
+                    db.dropBatch(id);
+                    throw new AccountError('payload_too_large', 413);
+                }
+                db.stagePart(id, part, body, now);
+                return { usn: db.usn(), now, staged: true, ownUsn: null, win: [], conflicts: [], epoch: db.epoch() };
             }
             const parts = db.stagedParts(id);
             // Every part before the final one must have arrived, or the batch is sent again.
@@ -195,8 +210,10 @@ export class SyncService {
         }
         this.assertQuota(userId);
         const reply = db.transaction(() => this.merge(db, all, dev, now));
+        // A large batch leaves a large write-ahead log behind; fold it back in at once.
+        if (all !== objs) db.checkpoint();
         if (reply.ownUsn !== null) this.wake(userId, reply.usn, deviceId);
-        return reply;
+        return { ...reply, epoch: db.epoch() };
     }
 
     private assertQuota(userId: string): void {
@@ -231,8 +248,13 @@ export class SyncService {
             }
             const ident = stored?.ident ?? obj.ident;
             if (changed || (stored && stored.ident === null && ident !== null)) {
+                const json = JSON.stringify(fields);
+                // Refused as a whole (the transaction rolls back), so nothing is half-applied.
+                if (json.length > MAX_OBJECT_BYTES || Object.keys(fields).length > MAX_GROUPS_PER_OBJECT) {
+                    throw new AccountError('payload_too_large', 413);
+                }
                 if (newUsn === null) newUsn = usn + 1;
-                db.put(obj.k, obj.id, ident, newUsn, JSON.stringify(fields));
+                db.put(obj.k, obj.id, ident, newUsn, json);
             }
             if (Object.keys(lost).length > 0) win.push({ k: obj.k, id: obj.id, ident, f: lost });
         }
@@ -250,14 +272,25 @@ export class SyncService {
         const db = this.collections.get(userId);
         const usn = db.usn();
         const rows = db.page(since, afterUsn, afterRowid, SYNC_PULL_PAGE + 1);
-        const more = rows.length > SYNC_PULL_PAGE;
-        const page = more ? rows.slice(0, SYNC_PULL_PAGE) : rows;
+        let more = rows.length > SYNC_PULL_PAGE;
+        let page = more ? rows.slice(0, SYNC_PULL_PAGE) : rows;
+        // Big objects end a page early, so one reply stays a few MB whatever the collection holds.
+        let bytes = 0;
+        for (let index = 0; index < page.length; index += 1) {
+            bytes += page[index].fields.length + page[index].id.length + 64;
+            if (bytes > PULL_PAGE_BYTES && index > 0) {
+                page = page.slice(0, index);
+                more = true;
+                break;
+            }
+        }
         const last = page[page.length - 1];
         return {
             objs: page.map((row) => ({ k: row.kind as SyncKind, id: row.id, ident: row.ident, f: parseFields(row.fields) })),
             usn,
             next: more && last ? `${last.usn}:${last.rowid}` : null,
             now: this.now(),
+            epoch: db.epoch(),
         };
     }
 
@@ -265,8 +298,11 @@ export class SyncService {
     wait(userId: string, deviceIdHeader: string | null, sinceParam: string | null, signal?: AbortSignal): Promise<WaitReply> {
         const { deviceId } = this.deviceNumber(userId, deviceIdHeader);
         const since = parseSince(sinceParam);
-        const usn = this.collections.get(userId).usn();
-        if (usn > since) return Promise.resolve({ usn, now: this.now(), changed: true });
+        const db = this.collections.get(userId);
+        const usn = db.usn();
+        const epoch = db.epoch();
+        // `usn < since` means the collection was rolled back (a restore): the device must look now.
+        if (usn !== since) return Promise.resolve({ usn, now: this.now(), changed: true, epoch });
         return new Promise((resolve) => {
             let set = this.waiters.get(userId);
             if (!set) {
@@ -283,8 +319,18 @@ export class SyncService {
                 resolve(reply);
             };
             const waiter: Waiter = { since, deviceId, resolve: finish };
-            const onAbort = () => finish({ usn: this.collections.get(userId).usn(), now: this.now(), changed: false });
-            timer = setTimeout(() => finish({ usn: this.collections.get(userId).usn(), now: this.now(), changed: false }), SYNC_WAIT_MS);
+            // Runs outside any request: a failure to reopen the file (disk full, I/O error) must
+            // answer this poll, not take the process down.
+            const settle = () => {
+                try {
+                    finish({ usn: this.collections.get(userId).usn(), now: this.now(), changed: false, epoch });
+                } catch (error) {
+                    this.log.error('[sync] a long poll could not read its collection', error);
+                    finish({ usn: since, now: this.now(), changed: false, epoch });
+                }
+            };
+            const onAbort = settle;
+            timer = setTimeout(settle, SYNC_WAIT_MS);
             (timer as { unref?: () => void }).unref?.();
             signal?.addEventListener('abort', onAbort, { once: true });
             waiters.add(waiter);
@@ -297,7 +343,7 @@ export class SyncService {
         if (!set) return;
         for (const waiter of [...set]) {
             if (waiter.deviceId === pushingDeviceId) continue;
-            if (usn > waiter.since) waiter.resolve({ usn, now: this.now(), changed: true });
+            if (usn > waiter.since) waiter.resolve({ usn, now: this.now(), changed: true, epoch: this.collections.get(userId).epoch() });
         }
     }
 
@@ -326,6 +372,13 @@ export class SyncService {
         const set = this.waiters.get(userId);
         if (set) for (const waiter of [...set]) waiter.resolve({ usn: 0, now: this.now(), changed: false });
         this.log.info('[sync] a deleted account’s collection was removed');
+    }
+
+    /** Answers every pending long poll at once (shutdown): each device simply polls again. */
+    releaseWaiters(): void {
+        for (const set of [...this.waiters.values()]) {
+            for (const waiter of [...set]) waiter.resolve({ usn: waiter.since, now: this.now(), changed: false });
+        }
     }
 
     /** Pending long polls (for the shutdown path and tests). */

@@ -338,6 +338,12 @@ Sonuç uyuşmazsa 256 kovaya inilir ve yalnızca farklı kovaların satırları 
 - Son bir saatte `usn`'si değişen kullanıcılar saatlik, herkes gecelik yedeklenir. Yedekler şifrelenip tekilleştirilerek nesne deposuna yazılır. Saklama: 7 günlük, 4 haftalık ve 6 aylık kopya. Sunucu kaybında en fazla bir saatlik veri kaybolur; iPhone'lardaki tam kopya bunu da geri getirir.
 - Silinen hesaplar yedeklerden en geç 30 günde silinir.
 
+**Uygulanan (5 Aralık 2026):** Sunucu `ACCOUNT_BACKUP_DIR` klasörüne açılışta, saatte bir ve kapanırken `VACUUM INTO` ile tutarlı kopyalar yazar (`server/account/backup.ts`): değişen koleksiyonlar, sonra hesap veritabanı. Sürümleri, şifrelemeyi ve saklamayı sunucunun yedek aracı tutar (abra: saatlik restic, 48 saatlik + 7 günlük + 4 haftalık kopya). Sahipsiz koleksiyonlar hem canlıdan hem yedekten silinir.
+
+**Geri dönüş ve dönem (epoch).** Her koleksiyon dosyasının `meta` tablosunda rastgele bir `epoch` vardır; her yanıt onu taşır. Yedek kopyasına her seferinde **yeni** bir dönem yazılır. Yedekten geri dönülünce cihaz ya dönemin değiştiğini ya da sunucu `usn`'sinin kendi gördüğünün altına düştüğünü görür (`serverWentBack`, `lib/sync/syncRun.ts`). O zaman `since`'i sıfırlayıp kopyanın tamamını çeker, ardından gölgesiyle eşleşen her grubu **kendi eski damgasıyla** yeniden gönderir (`resend` kipi). Hiçbir yerel değer silinmez ya da yeniymiş gibi damgalanmaz; sunucu kopyanın kaybettiklerini geri alır, cihazlar yeniden aynı veride buluşur (`lib/sync/syncServerRestore.test.ts`). Uzun yoklama da `usn < since` gördüğünde hemen döner.
+
+**Sınırlar.** Bir partide en fazla 64 MB bekletilir (istemci 40 parçadan, yaklaşık 30 MB'tan büyük gönderimi ayrı partilere böler); bir nesnede en fazla 2.000 grup ve 2 MB; çekme sayfası 4 MB'ta biter. Kota satırlardan ölçülür (`page_count − freelist_count`), WAL `journal_size_limit` ile 4 MB'a döner ve büyük partiden sonra katlanır.
+
 ## 9. Doğrulama
 
 ### 9.1 Rastgele senkron simülasyonu
@@ -558,6 +564,7 @@ Zamanlama, cevap kaydı, içe aktarma ve geri yükleme AGENTS'ta veri güvenliğ
 - Faz 4: BKA erişim hakkının sunucudan verilmesi; webde katalog kurulu değilse katalog ilerlemesi park edilip kurulunca uygulanır.
 - Aynı kart iki cihazda çevrimdışı cevaplanınca `reps`/`lapses`/FSRS belleğinin birleşmiş cevap kaydından yeniden hesaplanması (§6.4 son satırlar) yok; zamanlama son cevaplayan cihazdan gelir, cevap kaydında iki cevap da durur.
 - "Bu cihazdakini at, hesaptakini indir" seçeneği yok; ilk bağlanma her zaman birleştirir.
-- Senkronlanan `timeZone` ayarı (§7.7), HttpOnly çerezli web oturumu (§14.2), sunucu yedekleri ve 180 günlük silme izi temizliği (§8.5, §6.3) yok.
+- Senkronlanan `timeZone` ayarı (§7.7), HttpOnly çerezli web oturumu (§14.2) ve 180 günlük silme izi temizliği (§6.3) yok. Sunucu yedekleri 5 Aralık 2026'da eklendi (§8.5).
+- 2 MB'tan büyük tek bir nesne (alanına satır içi büyük resim gömülmüş bir not) her turda `payload_too_large` alır ve o hesabın gönderimini durdurur; istemcinin böyle bir nesneyi atlayıp bildirmesi henüz yok.
 - Sunucu yayında değil (Faz 0); gizlilik metni (`docs/privacy.html`) eşitlemeyi anlatacak şekilde güncellendi, ama barındırma yeri ve KVKK aktarım bildirimi (§12) hukukçuyla netleştirilmeli.
 - iPhone'da (expo-sqlite) canlı deneme yapılmadı. Web'de iki ayrı koleksiyonla (aynı uygulama `localhost` ve `127.0.0.1` kökenlerinden, yani iki ayrı IndexedDB) yerel hesap sunucusuna karşı denendi: eşitlemeyi açma, düzenleyiciden eklenen notun diğer cihaza gelmesi, diğer cihazda düzenlenen alanın sayfa yenilenmeden dönmesi; bir cihazdaki yazmadan diğerinde görünmesine 2,4 sn. Bu deneme bir açık buldu ve kapattı: sql.js her IndexedDB kaydında bağlantıyı kapatıp açıyor ve TEMP tetikleyicileri siliyordu (`lib/webDb.ts` artık her dışa aktarmadan hemen sonra yeniden kurar).
