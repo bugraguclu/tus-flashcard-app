@@ -2,7 +2,8 @@
 import examData from '../../data/exams.json';
 import { daysUntil, followingTusPeriods, shownExamSlots } from '../../lib/examCountdown';
 import { page, link } from '../../data/pages';
-import SiteIcon from '../SiteIcon.astro';
+import { SITE } from '../../config';
+import '../../styles/home-plan.css';
 
 // Dates come from exams.json (ÖSYM's calendar); the browser recounts the days and picks the slots.
 // Two slots: the next two exams. When the left one passes the right one moves left, and the
@@ -16,9 +17,9 @@ const undated = followingTusPeriods(lastDated, SLOTS);
 const shown = shownExamSlots([...exams.map((exam) => exam.examDate), ...undated.map(() => null)], SLOTS);
 const undatedDue = undated.filter((_, index) => shown[exams.length + index]);
 
-// Free tools as a grid of solid and light tiles, alternating so no two neighbours match.
+// The other free tools, as a plain link row under the planner.
 const tools = [
-  { id: 'calisma-plani', title: 'Çalışma planı', note: 'Sınava kalan güne göre', icon: 'calendar', tone: 'teal' },
+  { id: 'calisma-plani', title: 'Ayrıntılı çalışma planı', note: 'Sınava kalan güne göre', icon: 'calendar', tone: 'teal' },
   { id: 'calisma-rehberi', title: 'TUS çalışma rehberi', note: 'Hazırlığa nereden başlanacağı', icon: 'book', tone: 'light' },
   { id: 'puan', title: 'TUS puan hesaplama', note: 'Netlerden K ve T puanı', icon: 'calculator', tone: 'light' },
   { id: 'taban-puanlari', title: 'Taban puanları ve kontenjan', note: 'Branşlara göre', icon: 'chart', tone: 'warm' },
@@ -54,22 +55,157 @@ const tools = [
       </ul>
     </div>
   </div>
-  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-14 sm:py-20">
-    <h2 id="plan-heading" class="display text-section tracking-tightest text-ink">
-      <span class="plan-lead">Ücretsiz araçlar</span>
-      TUS hazırlık araçları
-    </h2>
-    <ul role="list" class="plan-tiles">
-      {tools.map((tool) => (
-        <li>
-          <a href={link(tool.entry.path)} class="plan-tile" data-tone={tool.tone}>
-            <span class="plan-tile-top"><SiteIcon name={tool.icon} size={32} /><i aria-hidden="true"></i></span>
-            <strong class="display">{tool.title}</strong>
-            <span class="plan-tile-note">{tool.note}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+  <div class="pa" data-plan-asistan data-app-url={SITE.webAppUrl}>
+    <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12 sm:py-16">
+      <div class="pa-bas">
+        <h2 id="plan-heading" class="display"><span class="pa-lead">Ücretsiz araçlar</span><span>Çalışmanı şimdi planla</span></h2>
+        <p class="pa-alt">Üç soru. Sonunda tek bir plan kartı ve onu kart ayarlarına tek adımda uygulama.</p>
+      </div>
+      <div class="duzen" id="pa-duzen" data-adim="1">
+        <div class="yoldas" aria-live="polite">
+          <div class="balon" id="pa-balon"><strong></strong><span></span></div>
+          <div class="ayi"><img id="pa-ayi" src="/images/maskot/selam.webp" alt="Önlüklü ayı" width="248" height="248" loading="lazy" decoding="async" /></div>
+        </div>
+        <div class="sag">
+          <div class="adim-serit">
+            <ol class="adimlar" id="pa-adimlar" aria-label="Adımlar"></ol>
+            <button class="duz sifirla" id="pa-sifirla" type="button" hidden>Sıfırla</button>
+          </div>
+
+          <div class="soru-kart" data-panel="1" role="group" aria-labelledby="pa-s1">
+            <p class="soru-no">Soru 1 / 3</p>
+            <h3 id="pa-s1">Hangi sınava hazırlanıyorsun?</h3>
+            <div class="secenekler" id="pa-sinavlar" role="radiogroup" aria-labelledby="pa-s1"></div>
+            <div class="ozel-gun" id="pa-ozelGun" hidden>
+              <div class="ozel-bas"><span class="vt">Sınava kalan gün</span><b class="rakam"><span id="pa-ozelSay">180</span> gün</b></div>
+              <input class="kaydir" id="pa-ozelKaydir" type="range" min="30" max="400" step="1" value="180" aria-label="Sınava kalan gün" />
+              <div class="olcek" aria-hidden="true"><span>30</span><span>400</span></div>
+            </div>
+            <div class="kart-alt">
+              <p class="yardim">Tarihler ÖSYM takviminden. Plan 30–400 gün arası için hesaplanır.</p>
+              <button class="btn" id="pa-devam1" type="button" disabled>Devam</button>
+            </div>
+          </div>
+
+          <div class="soru-kart" data-panel="2" role="group" aria-labelledby="pa-s2" hidden>
+            <p class="soru-no">Soru 2 / 3</p>
+            <h3 id="pa-s2">Hangi dersleri çalışacaksın?</h3>
+            <div class="dilimler dort" id="pa-kapsamlar" role="group" aria-label="Hazır seçimler">
+              <button type="button" class="dilim" data-kapsam="all"><b>Tüm paket</b><small>12 ders</small></button>
+              <button type="button" class="dilim" data-kapsam="temel"><b>Temel Bilimler</b><small>6 ders</small></button>
+              <button type="button" class="dilim" data-kapsam="klinik"><b>Klinik Bilimler</b><small>5 ders</small></button>
+              <button type="button" class="dilim" data-kapsam="custom"><b>Kendim seçeyim</b><small>ders ders</small></button>
+            </div>
+            <div class="dersler" id="pa-dersler" role="group" aria-label="Dersler"></div>
+            <div class="kart-alt">
+              <p class="toplam"><span class="vt">Seçili</span><b class="rakam" id="pa-dersToplam"></b></p>
+              <button class="btn" id="pa-devam2" type="button">Devam</button>
+            </div>
+          </div>
+
+          <div class="soru-kart" data-panel="3" role="group" aria-labelledby="pa-s3" hidden>
+            <p class="soru-no">Soru 3 / 3</p>
+            <h3 id="pa-s3">Günde ne kadar?</h3>
+            <div class="dilimler iki" id="pa-modlar" role="group" aria-label="Planın ölçüsü">
+              <button type="button" class="dilim" data-mod="kart"><b>Yeni kart sayısıyla</b><small>Günde kaç yeni kart açacağını sen seç</small></button>
+              <button type="button" class="dilim" data-mod="sure"><b>Süreyle</b><small>Süreni söyle, kart sayısını ben bulayım</small></button>
+            </div>
+            <div class="ayar-kutu">
+              <div class="ayar-bas">
+                <span class="vt" id="pa-ayarEt">Günlük yeni kart</span>
+                <b class="rakam buyuk"><span id="pa-ayarSay">60</span><small id="pa-ayarBirim">kart</small></b>
+              </div>
+              <input class="kaydir" id="pa-ayarKaydir" type="range" min="5" max="160" step="1" value="60" aria-labelledby="pa-ayarEt" />
+              <div class="olcek" aria-hidden="true"><span id="pa-olcekMin">5</span><button class="oneri" id="pa-oneri" type="button"></button><span id="pa-olcekMax">160</span></div>
+            </div>
+            <dl class="canli" id="pa-canli" aria-live="polite">
+              <div><dt>İlk tur bitişi</dt><dd id="pa-cBitis"></dd></div>
+              <div><dt>Günlük ortalama</dt><dd id="pa-cOrt"></dd></div>
+              <div><dt>En yoğun gün</dt><dd id="pa-cTepe"></dd></div>
+            </dl>
+            <div class="ince" id="pa-ince">
+              <button class="ince-ac" id="pa-inceAc" type="button" aria-expanded="false" aria-controls="pa-inceIc">
+                <span>İnce ayar</span><em id="pa-inceOzet"></em><svg aria-hidden="true"><use href="/icons/plan.svg#i-asagi" /></svg>
+              </button>
+              <div class="ince-ic" id="pa-inceIc" hidden>
+                <div class="ince-satir">
+                  <span class="vt">Haftada kaç gün yeni kart</span>
+                  <div class="dilimler uc dar" id="pa-haftalar" role="group" aria-label="Haftada kaç gün">
+                    <button type="button" class="dilim" data-hafta="5"><b>5 gün</b></button>
+                    <button type="button" class="dilim" data-hafta="6"><b>6 gün</b></button>
+                    <button type="button" class="dilim" data-hafta="7"><b>7 gün</b></button>
+                  </div>
+                </div>
+                <div class="ince-satir">
+                  <span class="vt">Hedef hatırlama</span>
+                  <div class="dilimler uc dar" id="pa-hedefler" role="group" aria-label="Hedef hatırlama">
+                    <button type="button" class="dilim" data-hedef="85"><b>%85</b></button>
+                    <button type="button" class="dilim" data-hedef="90"><b>%90</b></button>
+                    <button type="button" class="dilim" data-hedef="93"><b>%93</b></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="kart-alt">
+              <p class="yardim">Rakamlar FSRS-6 simülasyonuna dayanan tahmindir.</p>
+              <button class="btn" id="pa-devam3" type="button">Planımı çıkar</button>
+            </div>
+          </div>
+
+          <div class="plan-alan" data-panel="plan" hidden>
+            <div class="hedef-kart" role="group" aria-labelledby="pa-pkBaslik">
+              <div class="hk-bas">
+                <span class="hk-et">Plan kartı · tahmin</span>
+                <h3 id="pa-pkBaslik"></h3>
+                <div class="hk-sinav"><span id="pa-pkSinav"></span><span class="hk-gun"><b class="rakam" id="pa-pkGun"></b> gün</span></div>
+              </div>
+              <dl>
+                <div><dt><svg class="ikon" aria-hidden="true"><use href="/icons/plan.svg#i-takvim" /></svg>Bitiş</dt><dd id="pa-pkBitis"></dd></div>
+                <div><dt><svg class="ikon" aria-hidden="true"><use href="/icons/plan.svg#i-kartlar" /></svg>Günlük yük</dt><dd id="pa-pkYuk"></dd></div>
+                <div><dt><svg class="ikon" aria-hidden="true"><use href="/icons/plan.svg#i-saat" /></svg>Süre</dt><dd id="pa-pkSure"></dd></div>
+                <div><dt><svg class="ikon" aria-hidden="true"><use href="/icons/plan.svg#i-hafiza" /></svg>Sınav günü akılda</dt><dd id="pa-pkAkil"></dd></div>
+              </dl>
+              <div class="egri">
+                <svg id="pa-egri" viewBox="0 0 320 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <p class="egri-alt"><span>Bugün</span><span id="pa-egriOrta"></span><span>Sınav</span></p>
+              </div>
+              <div class="hukum" id="pa-hukum" data-ton="good">
+                <em class="rozet" id="pa-hkRozet"></em>
+                <p class="hukum-b" id="pa-hkBaslik"></p>
+                <p class="hukum-d" id="pa-hkDetay"></p>
+                <button class="ikincil" id="pa-hkDuzelt" type="button" hidden></button>
+              </div>
+            </div>
+
+            <div class="uygula" id="pa-uygula" role="group" aria-labelledby="pa-uyBaslik">
+              <div class="uy-bas">
+                <h3 id="pa-uyBaslik">Kart ayarlarına uygula</h3>
+                <p id="pa-uyAlt"></p>
+              </div>
+              <div class="ayar-tablo" id="pa-ayarTablo" role="table" aria-label="Kart ayarları: önce ve sonra"></div>
+              <p class="kaynak" id="pa-planNot" hidden></p>
+              <div class="aktar">
+                <div class="aktar-web">
+                  <a class="btn" id="pa-webAc" href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer"><span>Web uygulamasında aç</span><svg class="ikon" aria-hidden="true"><use href="/icons/plan.svg#i-dis" /></svg><span class="sr-only"> (yeni sekmede açılır)</span></a>
+                  <p class="dipnot">Plan uygulamada onayına gelir. Ayarlar sen onaylayınca değişir ve geri alınabilir.</p>
+                </div>
+                <p class="aktar-not"><span>Başka bir cihazda açmak için:</span><button class="duz baglanti" id="pa-kopyala" type="button"><svg class="ikon" aria-hidden="true"><use href="/icons/plan.svg#i-baglanti" /></svg><span>Bağlantıyı kopyala</span></button></p>
+              </div>
+              <p class="durust" id="pa-ucretsiz" hidden><svg class="ikon" aria-hidden="true"><use href="/icons/plan.svg#i-bilgi" /></svg><span></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="araclar" aria-label="Diğer ücretsiz araçlar">
+        <span class="vt">Diğer ücretsiz araçlar</span>
+        <ul role="list">
+          {tools.map((tool) => (
+            <li><a href={link(tool.entry.path)}>{tool.title}<svg class="ikon" aria-hidden="true"><use href="/icons/plan.svg#i-ok" /></svg></a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
   </div>
 </section>
 
@@ -96,36 +232,10 @@ const tools = [
     .plan-count-list li { padding-inline: clamp(1.5rem, 4vw, 4rem); }
     .plan-count-list li:not([hidden]) ~ li { border-block-start: 0; padding-block-start: 0; border-inline-start: 1px solid #ffffff26; }
   }
-
-  .plan-lead { display: block; font-size: .5em; line-height: 1.5; letter-spacing: 0; color: #0e7469; font-weight: 600; }
-  .plan-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-block-start: 2rem; }
-  @media (min-width: 900px) { .plan-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
-  .plan-tile {
-    display: flex; flex-direction: column; block-size: 100%; min-block-size: 9.5rem;
-    padding: clamp(.875rem, 2.4vw, 1.5rem); border-radius: 1rem;
-    background: #eef3f6; color: #24292c;
-  }
-  .plan-tile[data-tone="teal"] { background: #0e7469; color: #fff; }
-  .plan-tile[data-tone="warm"] { background: #a3430a; color: #fff; }
-  .plan-tile[data-tone="blue"] { background: #205b94; color: #fff; }
-  .plan-tile-top { display: flex; align-items: flex-start; justify-content: space-between; margin-block-end: auto; padding-block-end: 1.25rem; }
-  /* Round arrow in the tile's corner, drawn in CSS. */
-  .plan-tile-top i { display: grid; place-items: center; inline-size: 2.125rem; block-size: 2.125rem; border-radius: 50%; background: #fff; color: #24292c; }
-  .plan-tile-top i::before { content: ""; inline-size: .5rem; block-size: .5rem; margin-inline-end: .15rem; border-block-start: 2px solid currentColor; border-inline-end: 2px solid currentColor; rotate: 45deg; }
-  .plan-tile:not([data-tone="light"]) .plan-tile-top i { background: #ffffff33; color: #fff; }
-  .plan-tile strong { font-size: clamp(1rem, 2.2vw, 1.1875rem); font-weight: 600; line-height: 1.3; text-wrap: balance; }
-  .plan-tile-note { margin-block-start: .25rem; font-size: .875rem; line-height: 1.4; color: #596166; }
-  .plan-tile:not([data-tone="light"]) .plan-tile-note { color: #ffffffe6; }
-  .plan-tile:focus-visible { outline: 2px solid #0e7469; outline-offset: 3px; }
-  @media (hover: hover) and (pointer: fine) {
-    .plan-tile:hover strong { text-decoration: underline; text-underline-offset: .2em; }
-  }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .plan-tile-top i { transition: translate 180ms cubic-bezier(.23, 1, .32, 1); }
-    .plan-tile:hover .plan-tile-top i { translate: .25rem 0; }
-  }
 </style>
 
 <script>
   import '../../scripts/examCountdown';
+  import { initHomePlanAssistant } from '../../scripts/homePlanAssistant';
+  initHomePlanAssistant();
 </script>

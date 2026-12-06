@@ -37,6 +37,14 @@ uyarı metinleri bu kuralın kapsamında değildir.
 - Uygulamanın kendi davranışını anlatan cümlenin kaynağı uygulamanın kodudur; cümle kodun
   yaptığından fazlasını söylemez.
 
+## İstisna: ana sayfa plan asistanı
+
+Ana sayfadaki “Çalışmanı şimdi planla” bölümünde (`website/src/components/home/HomePlan.astro`,
+`website/src/scripts/homePlanAssistant.ts`) ayı okura “sen” diye seslenir ve *-yor* / geniş zaman
+kullanır. Site sahibi bu dili 5 Aralık 2026’da, kurumsal sürümle yan yana görerek seçmiştir.
+İstisna yalnız bu bölüm içindir; sitenin geri kalanı, `/calisma-plani/` sayfası dahil, kurumsal
+dilde kalır.
+
 ## Sahibin sabitlediği cümleler
 
 Aşağıdaki cümleler site sahibinin kelimesi kelimesine belirlediği metindir. Yukarıdaki kurallara

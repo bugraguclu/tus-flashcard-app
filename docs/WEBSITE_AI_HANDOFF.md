@@ -867,3 +867,19 @@ komutu yerel dağıtım çıktısını da üretir.
   üretim çıktısında tekrarlanmadı. Bu kayıt fiziksel iPhone/VoiceOver testi yerine geçmez.
 - Son kök `npm run quality`: TypeScript temiz; 3.836 test geçti, 5 test atlandı; iOS
   yapılandırması ve kaynak kayıt doğrulaması geçti.
+
+## 7. Ana sayfa çalışma planı asistanı (2026-12-04)
+
+- Ana sayfadaki `#calisma-plani` bölümünde araç kutuları yerine üç soruluk plan asistanı vardır:
+  `src/components/home/HomePlan.astro` (işaretleme), `src/scripts/homePlanAssistant.ts` (mantık),
+  `src/styles/home-plan.css` (bütün kurallar `.pa` altında), `public/icons/plan.svg` (simgeler),
+  `public/images/maskot/*.webp` (ayı pozları, 496 px).
+- Bütün sayılar `/calisma-plani/` ile aynı `runPlanner` çekirdeğinden gelir; betik kendi hesabını yapmaz.
+- “Web uygulamasında aç” bağlantısı planı `…/uygulama/card-plan?gun=&hiz=&hafta=&hedef=&kapsam=[&dersler=]`
+  adresiyle uygulamaya taşır. Site hiçbir ayarı değiştirmez; onay ve geri alma uygulamadadır.
+- Bölümün metni “sen” dilindedir (ayı okura konuşur). Site sahibi bunu 5 Aralık 2026’da seçmiştir;
+  `docs/YAZIM_DILI.md` içindeki istisna maddesine bakılır. Kurumsal dil sürümü silinmiştir.
+  `?padim=2|3|plan` denetim için ileri bir adımı doğrudan açar.
+- Bölüm yeni `<section>`, `<header>` ya da `<iframe>` eklemez; ana sayfa 82.184 bayt, 973 öğedir
+  (sınır 88.000 bayt, 1.300 öğe). Sayfa açılışında kaydırma yapılmaz; telefonda yalnız okurun
+  “Devam” dokunuşu bölümü başa alır. Bütün denetimler en az 44 px yüksekliğindedir.
