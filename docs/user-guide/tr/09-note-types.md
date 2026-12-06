@@ -32,7 +32,7 @@ doldurma) yazmaktadır. Bir satıra dokunulduğunda **Not türünü düzenle** e
 iPhone'da ekran aşağı kaydırılarak kapatılmaktadır.
 
 <a id="add-note-type"></a>
-**+ Yeni not türü**, Anki'deki gibi başlangıç noktasını sormaktadır: **Ekle: Temel**, **Ekle:
+**+ Yeni not türü**, başlangıç noktasını sormaktadır: **Ekle: Temel**, **Ekle:
 Boşluklu** gibi hazır bir tür (uygulamayla geldiği hâliyle) veya **Kopyala: …** ile kullanıcının
 kendi türlerinden biri (alanları, şablonları ve stiliyle) seçilebilmektedir. Ardından yeni türe bir
 ad verilir ve **Oluştur** düğmesine dokunulur; aynı adda bir tür varsa ad kabul edilmemektedir. Yeni
@@ -74,7 +74,7 @@ Türkçe arayüzde alan adları çevrilmiş olarak görünmektedir (**Ön**, **A
 - **Kurallar:** Ad `#`, `^` veya `/` ile başlayamaz; `:`, `{`, `}` veya `"` içeremez. İki alan
   (büyük/küçük harf farkı gözetilmeden) aynı adı taşıyamaz. Her türde en az bir alan
   bulunmaktadır.
-- **Boşluklu türler:** Alanlar Anki'deki gibi eklenmekte, taşınmakta ve silinmektedir. Kartlar,
+- **Boşluklu türler:** Alanlar eklenmekte, taşınmakta ve silinmektedir. Kartlar,
   şablonun `cloze:` ile okuduğu alandaki boşluklardan oluşmaktadır; bu alan silinirken onay
   penceresi kartların boş kalacağını belirtmektedir.
 - **Görüntü Örtme ve TUS Kartları paketinin türleri:** Alan eklenemez, taşınamaz ve silinemez.

@@ -81,7 +81,7 @@ try {
           assert(!mainText.includes(unsupported), unsupported);
         }
         const sourceLinks = await page.locator('#kaynaklar a[href^="https://"]').evaluateAll((nodes) => nodes.map((node) => node.href));
-        for (const url of ['https://doi.org/10.1177/1529100612453266', 'https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm#fsrs-6', 'https://docs.ankiweb.net/manual/deck-options']) {
+        for (const url of ['https://doi.org/10.1177/1529100612453266', 'https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm#fsrs-6', 'https://github.com/open-spaced-repetition/srs-benchmark']) {
           assert(sourceLinks.includes(url), url);
         }
         const links = await page.locator('main a[href^="#"]').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));

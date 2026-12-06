@@ -211,8 +211,7 @@ edge. The subtree moves together; a name collision adds `+` until the target nam
 Filtered decks and TUS Kartları decks cannot be dragged; their handles are dimmed. A move has no
 undo button: if you dropped a deck in the wrong place, drag it again.
 
-> **Different from Anki:** The official desktop Anki manual describes an alphabetical deck list.
-> TusAnkim lets you reorder eligible siblings by dragging; new decks are appended.
+> **Note:** You can reorder eligible siblings by dragging; new decks are appended at the end.
 
 > **In the web version:** Dragging also works with the mouse. Hovering over the handle shows the
 > drop rules as a tooltip.

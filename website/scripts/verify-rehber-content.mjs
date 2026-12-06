@@ -95,6 +95,8 @@ export function verifyRehberContent({ dist, check }) {
       check(/^https:\/\//.test(src.url) || /^\/(?!\/)/.test(src.url), `rehber/${a.slug}: source URL must be https:// or site-relative: ${src.url}`);
     }
     const articleText = JSON.stringify(a);
+    check(!/docs\.anki(?:web|mobile)\.net/.test(articleText), `rehber/${a.slug}: Anki is a competitor, not a source; do not link its manual`);
+    check(!/Anki(?:['’]?(?:nin|deki|de))?\s+(?:kılavuz|gibi|önerir|ilkeler)/i.test(articleText), `rehber/${a.slug}: do not cite Anki as an authority ("Anki kılavuzuna göre", "Anki'deki gibi")`);
     check(!/https?:\/\/(?:www\.)?tusankim\.com/.test(articleText), `rehber/${a.slug}: link own pages site-relative (/referanslar/), not via an absolute tusankim.com URL`);
     for (const rule of KNOWN_WRONG) {
       check(!rule.re.test(articleText), `rehber/${a.slug}: ${rule.label}`);

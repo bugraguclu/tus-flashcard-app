@@ -102,7 +102,7 @@ görülebilmektedir. Bkz. [İçe ve dışa aktarma](14-import-export.md) ve
 [Yedekler ve bakım](15-backups-and-maintenance.md#check-media).
 
 <a id="card-looks-plain"></a>
-### Paylaşılan bir destenin kartları Anki'deki gibi görünmüyor
+### Paylaşılan bir destenin kartları sade görünüyor
 
 Bazı paylaşılan destelerin şablonlarında JavaScript kodu bulunmaktadır. TusAnkim güvenlik
 nedeniyle bu kodu çalıştırmadığı için kart sade hâlde görünebilmektedir. Ayrıca `[latex]` görüntü

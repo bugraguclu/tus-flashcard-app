@@ -162,7 +162,7 @@ export function LinkEditorModal({ visible, draft, onDraftChange, onConfirm, onCl
             <TextField
                 value={draft.url}
                 onChangeText={(url) => onDraftChange((draft) => ({ ...draft, url }))}
-                placeholder="https://docs.ankiweb.net"
+                placeholder="https://ornek.com"
                 autoCapitalize="none"
                 autoCorrect={false}
                 keyboardType="url"

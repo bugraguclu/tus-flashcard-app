@@ -64,7 +64,7 @@ tusankim://x-callback-url/addnote?type=Basic&deck=Farmakoloji&fldFront=Aspirin&f
 | Değer | Gerekli mi? | Anlamı |
 | --- | --- | --- |
 | `type` | Evet | Not türünün adı; büyük-küçük harf fark etmez. Hazır türlerde İngilizce ad ya da arayüzde görünen Türkçe ad yazılır: `Basic` veya `Temel`, `Cloze` veya `Boşluklu`, `Basic (and reversed card)`, `Basic (optional reversed card)`, `Basic (type in the answer)`. |
-| `deck` | Evet | Destenin adı; büyük-küçük harf fark etmez. Alt deste için `::` kullanılır: `TUS%3A%3AFarmakoloji`. Anki'deki gibi `Default`, **Varsayılan** desteyi açar. Filtrelenmiş bir deste olamaz. |
+| `deck` | Evet | Destenin adı; büyük-küçük harf fark etmez. Alt deste için `::` kullanılır: `TUS%3A%3AFarmakoloji`. `Default`, **Varsayılan** desteyi açar. Filtrelenmiş bir deste olamaz. |
 | `fld` + alan adı | En az bir alan | Alanın içeriği. Alan adı `fld`'nin hemen arkasına eklenir: `fldFront`, `fldBack`, `fldText`, `fldBack%20Extra`. Büyük-küçük harf fark etmez; hazır türlerde Türkçe arayüzde görünen ad da kullanılabilir (`fld%C3%96n` = **Ön**, `fldArka`, `fldMetin`, `fldArka%20Ek`). |
 | `tags` | Hayır | Boşlukla ayrılmış etiketler. |
 | `x-success` | Hayır | Not kaydedildikten sonra açılacak bağlantı. Bkz. [Geri dönüş bağlantısı](#x-callback). |

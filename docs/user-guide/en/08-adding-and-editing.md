@@ -245,7 +245,7 @@ and has no type-in box.
 ## Saving and undo
 
 Tap the check mark at the top right. Once a new note is saved, the screen stays open for the next
-one, as in Anki: pinned fields, deck, type and tags are kept, the other fields are cleared and the
+one: pinned fields, deck, type and tags are kept, the other fields are cleared and the
 cursor goes back to the first field. **Note added · N cards** shows briefly at the top; there is no
 window to dismiss. When you are done, leave with **‹** at the top left. After you have added at
 least one note, tapping the check mark on the empty form closes the screen as well.

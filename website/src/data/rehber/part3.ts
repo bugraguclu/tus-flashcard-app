@@ -47,9 +47,9 @@ export const REHBER_PART_3: RehberArticle[] = [
       'Örnek oranlar TusAnkim’in son 6 TUS (2024/1–2026/2) ön değerlendirme verisine ve FSRS-6 simülasyonuna dayanmaktadır. Adayların ön bilgisi farklı olduğu için sonuçlar kişiden kişiye değişmektedir. Bu yazı tıbbi veya resmî danışmanlığın yerini tutmamaktadır.',
     sources: [
       {
-        label: 'Anki Manual — Deck Options (FSRS ve hedef hatırlama oranı)',
-        url: 'https://docs.ankiweb.net/deck-options.html',
-        publisher: 'Anki Manual',
+        label: 'SRS Benchmark — FSRS ve SM-2 tahmin isabeti karşılaştırması',
+        url: 'https://github.com/open-spaced-repetition/srs-benchmark',
+        publisher: 'Open Spaced Repetition',
       },
       {
         label: 'TusAnkim — TUS çıkmış soru analizi (son 6 sınav, 1.195 soru)',
@@ -57,9 +57,9 @@ export const REHBER_PART_3: RehberArticle[] = [
         publisher: 'TusAnkim',
       },
       {
-        label: 'Anki Manual — Background (aktif hatırlama ve aralıklı tekrar)',
-        url: 'https://docs.ankiweb.net/background.html',
-        publisher: 'Anki Manual',
+        label: 'Cepeda ve ark. (2006), Distributed practice in verbal recall tasks',
+        url: 'https://doi.org/10.1037/0033-2909.132.3.354',
+        publisher: 'Psychological Bulletin',
       },
     ],
     relatedLinks: [
@@ -89,7 +89,7 @@ export const REHBER_PART_3: RehberArticle[] = [
     ],
     truthParagraphs: [
       'TusAnkim, iPhone’da ve web’de birlikte çalışan bir aralıklı tekrar uygulamasıdır. Hesap açıldığında kartlar, tekrar geçmişi ve Kronometre oturumları iPhone ile web arasında senkronize edilir; hesap açılmazsa veriler yalnızca kullanıcının cihazında saklanır. Web sürümü Mac, Windows, iPad ve Android tarayıcılarında tusankim.vercel.app/uygulama adresinden açılır. Sitedeki 11 canlı deneme kartında kart düzeni uygulamayı açmadan incelenebilir. Android uygulaması ve TUS Tercih Simülasyonu ise geliştirme aşamasındadır.',
-      '**Ücretsiz (0 TL):** FSRS-6, Kronometre ve seçili demo soruları açıktır. Bu planda kişisel desteler ve notlar oluşturulabilmektedir. Kişisel desteler [Anki’nin açık paket biçimleri](https://docs.ankiweb.net/exporting.html#collection-colpkg) (.apkg / .colpkg) ve CSV/TSV dosyalarıyla içe ve dışa aktarılabilmektedir. **Gold (aylık 100 TL):** Gold, ücretsiz plandaki özelliklere ek olarak internetsiz çalışma ve cihazda otomatik yedek içerir. Hesapla iPhone–web senkronizasyonu bütün planlarda açıktır. **Çalışma Kartları (tek seferlik 2.000 TL):** BKA TUS koleksiyonunda 12 ders, 7.721 not ve 106 konu alt destesi yer almaktadır. Kartların 3.957’si Temel, 4.812’si Klinik, 806’sı Deneme ve Soru kartıdır.',
+      '**Ücretsiz (0 TL):** FSRS-6, Kronometre ve seçili demo soruları açıktır. Bu planda kişisel desteler ve notlar oluşturulabilmektedir. Kişisel desteler [.apkg ve .colpkg paketleri](/yardim/ice-disa-aktarma/) ve CSV/TSV dosyalarıyla içe ve dışa aktarılabilmektedir. **Gold (aylık 100 TL):** Gold, ücretsiz plandaki özelliklere ek olarak internetsiz çalışma ve cihazda otomatik yedek içerir. Hesapla iPhone–web senkronizasyonu bütün planlarda açıktır. **Çalışma Kartları (tek seferlik 2.000 TL):** BKA TUS koleksiyonunda 12 ders, 7.721 not ve 106 konu alt destesi yer almaktadır. Kartların 3.957’si Temel, 4.812’si Klinik, 806’sı Deneme ve Soru kartıdır.',
       'Uygulamanın bütün ekranları 21 Türkçe Yardım rehberinde adım adım anlatılmaktadır. Tıp fakültesi öğrenci toplulukları, çalışma grupları ve dönem temsilcileri iş birliği için destek@tusankim.com adresine başvurabilmektedir. Ücretsiz erişim gibi koşullar başvuru sahibiyle birlikte belirlenmektedir. Teknik sorunlar ve kart düzeltme önerileri de aynı adrese kart kimliğiyle bildirilebilmektedir.',
     ],
     table: {
@@ -115,9 +115,9 @@ export const REHBER_PART_3: RehberArticle[] = [
       'TusAnkim bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir. Tanıtım sitesinde takip çerezi veya analitik betiği çalışmamaktadır.',
     sources: [
       {
-        label: 'Anki Manual — Açık Paket Biçimleri (.apkg / .colpkg)',
-        url: 'https://docs.ankiweb.net/exporting.html#collection-colpkg',
-        publisher: 'Anki Manual',
+        label: 'TusAnkim — İçe ve dışa aktarma kılavuzu (.apkg / .colpkg)',
+        url: '/yardim/ice-disa-aktarma/',
+        publisher: 'TusAnkim',
       },
       {
         label: 'Apple Complete File Protection (NSFileProtectionComplete)',
@@ -181,9 +181,9 @@ export const REHBER_PART_3: RehberArticle[] = [
         publisher: 'Open Spaced Repetition',
       },
       {
-        label: 'Anki Manual — Studying & Review Discipline',
-        url: 'https://docs.ankiweb.net/studying.html',
-        publisher: 'Anki Manual',
+        label: 'Cepeda ve ark. (2008), Spacing effects in learning: a temporal ridgeline of optimal retention',
+        url: 'https://doi.org/10.1111/j.1467-9280.2008.02209.x',
+        publisher: 'Psychological Science',
       },
       {
         label: 'TusAnkim — TUS çıkmış soru analizi (son 6 sınav, 1.195 soru)',

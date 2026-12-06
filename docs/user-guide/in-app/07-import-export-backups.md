@@ -194,7 +194,7 @@ beri `lib/i18n.ts` anahtarlarıdır (`translateActive`), İngilizce arayüzde İ
 | ID | Yer | Tür | TR | EN | Durum |
 | --- | --- | --- | --- | --- | --- |
 | help.emptyCards.intro | Ekranın üst açıklaması, `app/empty-cards.tsx` | açıklama | Mevcut metne ek: "Silmeden önce geri yüklenebilir bir güvenlik yedeği alınır; geri almak için o yedeği **Yedekler**'den geri yükleyin." | Add: "A restorable safety backup is taken before deleting; to undo, restore it from **Backups**." | Mevcut — genişlet |
-| help.emptyCards.keepNotesHint | **Geçerli kartı olmayan notları koru** anahtarının altı, `app/empty-cards.tsx` | ipucu | Kapalıyken, Anki'deki gibi, bütün kartları boş olan not da kartlarıyla birlikte silinir. Katalog notları silinmez. | When off, as in Anki, a note whose cards are all empty is deleted with them. Catalog notes are never deleted. | Yeni |
+| help.emptyCards.keepNotesHint | **Geçerli kartı olmayan notları koru** anahtarının altı, `app/empty-cards.tsx` | ipucu | Kapalıyken bütün kartları boş olan not da kartlarıyla birlikte silinir. Katalog notları silinmez. | When off, a note whose cards are all empty is deleted with them. Catalog notes are never deleted. | Yeni |
 
 ## Ayarlar › Veri yönetimi (`components/settings/SettingsScreen.tsx`)
 

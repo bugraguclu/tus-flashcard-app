@@ -31,7 +31,7 @@ Sonraki açılışlarda uygulama her zaman **Desteler** ekranıyla açılmaktad�
 - **TUS Kartları** — kilit simgeli ve "9.575 kart · 12 ders · 106 alt deste" yazan hazır paket.
   Paket henüz cihazda değildir; satıra dokunulduğunda tanıtım ekranı açılmaktadır.
 - **Varsayılan** — boş bir deste. Başka deste seçilmeden eklenen kartlar bu desteye gitmektedir.
-  Başka desteler bulunduğunda boş **Varsayılan** destesi listede gizlenmekte (Anki'deki gibi) ve
+  Başka desteler bulunduğunda boş **Varsayılan** destesi listede gizlenmekte ve
   içine kart eklenince yeniden görünmektedir.
 
 Ekranın altındaki yüzen çubukta **Kartlarım**, **Kronometre**, **İstatistik** ve **Ayarlar**

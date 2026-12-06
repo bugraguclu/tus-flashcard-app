@@ -119,6 +119,14 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
 - Prefer behavioural and package compatibility over copying another client's visual design.
 - Do not claim full Anki parity. A capability is “compatible” only when the matrix records it
   as implemented and an automated or named manual test supports the claim.
+- Anki is a competitor, never our authority. User-facing text (app copy, help guide, website,
+  store listing, e-mails) must not cite Anki, AnkiMobile or AnkiDroid as a source, a reason or a
+  model: no “Anki kılavuzuna göre”, “Anki’deki gibi”, “Anki önerir”, “as Anki does”, “inspired by
+  AnkiDroid”, and no link to `docs.ankiweb.net` or `docs.ankimobile.net` as a source. State the
+  behaviour in our own words; when a claim needs a source, cite research, the open FSRS project or
+  our own help pages. Naming the file formats we read and write (.apkg, .colpkg, “Anki’den deste
+  getir”) and the independence disclaimer stay. Code comments, tests and `docs/ANKI_*` may still
+  name the Anki behaviour they were checked against.
 
 ## Interaction architecture
 

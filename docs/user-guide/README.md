@@ -5,8 +5,8 @@ Aynı metinler hem **uygulamanın içinde** (Yardım merkezi, ⓘ bilgi sayfalar
 **web sitesinde** (yardım sayfaları) kullanılır. Bu dosya her parçanın **tam olarak nerede**
 kullanılacağını ve nasıl yayınlanacağını anlatır.
 
-Anki kılavuzu (`docs.ankiweb.net`) ve AnkiMobile kılavuzu yalnızca davranışın doğru anlatılması
-için kaynak olarak okundu. Metinlerin hepsi özgündür; Anki kılavuzundan kopya veya çeviri yoktur.
+Anki ve AnkiMobile belgeleri yalnızca davranışın doğru anlatılması için arka planda okundu; metinlerde
+kaynak, dayanak veya örnek olarak gösterilmez. Metinlerin hepsi özgündür; kopya veya çeviri yoktur.
 
 <!-- YERLEŞİM HARİTASI: aşağıdaki "Uygulamada nerede?" bölümü ekran ekran doldurulur. -->
 
@@ -222,9 +222,15 @@ ulaşılır. Web uygulaması (`tusankim.vercel.app`) yardım sayfalarını ayrı
 
 - **Kimlik:** TusAnkim bağımsız bir projedir. Anki adı ürünün adı veya kimliği olarak kullanılmaz;
   "Anki paketleriyle çalışır" denir. Her makale ve web sayfası bu ayrımı korur.
-- **Uyumluluk iddiası:** "Anki ile tam uyumlu" yazılmaz. Bir davranış "Anki'deki gibi" diye ancak
-  `docs/ANKI_COMPATIBILITY.md` onu uygulanmış olarak gösteriyorsa anlatılır. Kullanıcının fark
-  edeceği her fark `> **Anki'den farkı:**` kutusuyla yazılır.
+- **Uyumluluk iddiası:** "Anki ile tam uyumlu" yazılmaz. Paket uyumluluğu (.apkg, .colpkg) bir
+  özellik olarak anlatılabilir; uyumluluk yalnızca `docs/ANKI_COMPATIBILITY.md` onu uygulanmış
+  olarak gösteriyorsa iddia edilir. Kullanıcının fark edeceği her fark `> **Anki'den farkı:**`
+  kutusuyla yazılır.
+- **Anki dayanak değildir:** Anki rakip bir üründür. "Anki kılavuzuna göre", "Anki'deki gibi",
+  "Anki önerir", "as Anki does" gibi Anki'yi otorite, kaynak veya örnek gösteren ifadeler
+  yazılmaz; Anki ya da AnkiMobile kılavuzu kaynak olarak bağlanmaz. Davranış kendi cümlesiyle
+  anlatılır; dayanak gerekiyorsa bilimsel kaynak, FSRS'in açık belgeleri veya kendi yardım
+  sayfalarımız gösterilir.
 - **Tıbbi uyarı:** Uygulama ve kartlar eğitim amaçlıdır; tıbbi tavsiye değildir. Örneklerde TUS
   dersleri yalnızca örnek olarak geçer.
 - **Ödeme:** Bu sürümde ödeme kapalıdır (`EXPO_PUBLIC_BKA_CATALOG_PAYMENT_REQUIRED=false`).

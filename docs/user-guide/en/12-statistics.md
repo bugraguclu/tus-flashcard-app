@@ -164,7 +164,7 @@ split into **Learning** (learning, relearning and filtered-deck answers), **Youn
 - The three figures at the bottom (**Correct on learning cards**, **Correct on young cards**,
   **Correct on mature cards**) give the share of answers of that kind that were not **Again**. The
   mature figure is a rough sign of how well you keep long-interval cards.
-- With **Last month** selected, this chart counts the last 30 days (as Anki does).
+- With **Last month** selected, this chart counts the last 30 days.
 
 <a id="true-retention"></a>
 ## True Retention

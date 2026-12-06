@@ -362,9 +362,9 @@ export const OFFICIAL_SOURCES = [
     note: 'Algoritmanın izlediği üç değer (zorluk, kararlılık, hatırlanabilirlik) ve 21 parametre',
   },
   {
-    title: 'Anki Manual — Deck Options & FSRS',
-    url: 'https://docs.ankiweb.net/manual/deck-options',
-    note: 'Hedef hatırlama, öğrenme adımları ve parametre optimizasyonu belgeleri',
+    title: 'Open Spaced Repetition — SRS Benchmark',
+    url: 'https://github.com/open-spaced-repetition/srs-benchmark',
+    note: 'FSRS ile SM-2’nin hatırlama tahminlerini aynı veride karşılaştıran açık test',
   },
 ] as const;
 

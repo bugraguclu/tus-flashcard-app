@@ -275,7 +275,7 @@ geçiş sağlamaktadır. Önizleme yalnızca notun ilk kartını göstermekte (t
 <a id="save-and-undo"></a>
 ## Kaydetme ve geri alma
 
-Not sağ üstteki onay işaretiyle kaydedilmektedir. Yeni bir not kaydedildiğinde ekran, Anki'deki gibi
+Not sağ üstteki onay işaretiyle kaydedilmektedir. Yeni bir not kaydedildiğinde ekran
 bir sonraki not için açık kalmaktadır. Sabitlenen alanlar, deste, tür ve etiketler
 korunmakta, diğer alanlar temizlenmekte ve imleç ilk alana dönmektedir. Üstte kısa süre **Not eklendi · N kart**
 yazmaktadır; kapatılması gereken bir pencere çıkmamaktadır. Ekrandan sol üstteki **‹** ile

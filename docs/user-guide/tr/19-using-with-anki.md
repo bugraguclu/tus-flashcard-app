@@ -136,7 +136,7 @@ geliştirilmektedir, ancak Anki'nin her özelliğini içermemektedir. Başlıca 
 | Yedekler | Uygulamanın kendi yedekleridir, Anki'de doğrudan açılmaz. Bir yedek Anki'ye götürülmek için **Yedekler › Paylaş** ile pakete çevrilir. Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md). |
 | İstatistikler | Anki'nin grafiklerinin bir bölümü vardır. Bkz. [İstatistikler](12-statistics.md). |
 | Klavye kısayolları | Çalışma ekranının temel tuşları vardır; bazı Anki tuşları yoktur. Bkz. [Çalışma ekranı](05-studying.md). |
-| **Koleksiyonu sıfırla** | Ayarlar'daki bu komut Anki'deki gibi tek tek kartları değil, koleksiyonun tamamını siler. Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md#reset-progress). |
+| **Koleksiyonu sıfırla** | Ayarlar'daki bu komut tek tek kartları değil, koleksiyonun tamamını siler. Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md#reset-progress). |
 
 Yalnızca TusAnkim'de bulunan özellikler hazır [TUS Kartları paketi](17-tus-card-pack.md),
 [Kronometre ve çalışma takvimi](13-stopwatch-and-calendar.md), deste kısayolları ve

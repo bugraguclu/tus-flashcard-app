@@ -127,9 +127,9 @@ export const REHBER_PART_1: RehberArticle[] = [
         publisher: 'Open Spaced Repetition',
       },
       {
-        label: 'Anki Deste Seçenekleri — FSRS Kullanımı',
-        url: 'https://docs.ankiweb.net/deck-options.html',
-        publisher: 'Anki Manual',
+        label: 'SRS Benchmark — FSRS ve SM-2 tahmin isabeti karşılaştırması',
+        url: 'https://github.com/open-spaced-repetition/srs-benchmark',
+        publisher: 'Open Spaced Repetition',
       },
     ],
     relatedLinks: [
@@ -184,14 +184,14 @@ export const REHBER_PART_1: RehberArticle[] = [
       'TusAnkim bağımsız bir yazılımdır; Anki, AnkiMobile veya Ankitects ile ortaklığı ya da resmî bağı yoktur. Masaüstü eklentileri (add-on) iPhone’da ve web’de çalışmamaktadır; standart kart verileri ve şablonlar ise korunmaktadır.',
     sources: [
       {
-        label: 'Anki Manual — Giriş ve Paket Kavramları',
-        url: 'https://docs.ankiweb.net/intro.html',
-        publisher: 'Anki Manual',
+        label: 'TusAnkim — İçe ve dışa aktarma kılavuzu (.apkg / .colpkg)',
+        url: '/yardim/ice-disa-aktarma/',
+        publisher: 'TusAnkim',
       },
       {
-        label: 'Anki Manual — Koleksiyon Paketleri (.colpkg) ve Dışa Aktarma',
-        url: 'https://docs.ankiweb.net/exporting.html#collection-colpkg',
-        publisher: 'Anki Manual',
+        label: 'TusAnkim — Anki ile birlikte kullanma kılavuzu',
+        url: '/yardim/anki-ile-kullanma/',
+        publisher: 'TusAnkim',
       },
     ],
     relatedLinks: [

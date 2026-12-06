@@ -134,8 +134,8 @@ export default function FsrsEvaluateButton({ presetId, settings, paramsText, ign
             ) : (
                 <SettingHint>
                     {l(
-                        'Alandaki parametrelerin bu ayar grubunun geçmişini ne kadar iyi açıkladığını Anki gibi ölçer (log loss ve RMSE). Hiçbir şeyi değiştirmez.',
-                        'Measures, as Anki does, how well the parameters in the field explain this preset\'s history (log loss and RMSE). It changes nothing.',
+                        'Alandaki parametrelerin bu ayar grubunun geçmişini ne kadar iyi açıkladığını ölçer (log loss ve RMSE). Hiçbir şeyi değiştirmez.',
+                        'Measures how well the parameters in the field explain this preset\'s history (log loss and RMSE). It changes nothing.',
                     )}
                 </SettingHint>
             )}

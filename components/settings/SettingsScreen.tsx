@@ -425,7 +425,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                 l('Bildirimler desteklenmiyor', 'Notifications not supported'),
                 Platform.OS === 'web'
                     ? l('Bu tarayıcı site bildirimlerini desteklemiyor.', 'This browser does not support site notifications.')
-                    : l('Bu ayar AnkiMobile uyumlu iOS bildirimleri içindir.', 'This setting controls AnkiMobile-compatible iOS notifications.'),
+                    : l('Bu ayar iOS bildirimleri içindir.', 'This setting controls iOS notifications.'),
             );
             return;
         }
@@ -972,7 +972,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                 />
             </Card>
             {Platform.OS === 'android' ? (
-                <Card divided title={l('Android gezinme', 'Android navigation')} description={l('AnkiDroid’dan esinlenen, Android’e özgü isteğe bağlı davranışlar.', 'Optional Android-specific behaviors inspired by AnkiDroid.')}>
+                <Card divided title={l('Android gezinme', 'Android navigation')} description={l('Android’e özgü isteğe bağlı davranışlar.', 'Optional Android-specific behaviors.')}>
                     <SwitchRow title={l('Tam ekrandan sağa kaydırınca menüyü aç', 'Open menu with a full-screen right swipe')} value={Boolean(settings.fullScreenNavigationDrawer)} onValueChange={(value) => updateSetting('fullScreenNavigationDrawer', value)} />
                     <SwitchRow title={l('Geri/çıkış için iki kez geri bas', 'Press back twice to go back/exit')} value={Boolean(settings.doubleBackToExit)} onValueChange={(value) => updateSetting('doubleBackToExit', value)} />
                 </Card>

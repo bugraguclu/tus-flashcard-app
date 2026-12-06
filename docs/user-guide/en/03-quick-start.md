@@ -31,7 +31,7 @@ From then on the app opens on the **Decks** screen. Before your first card you s
 - **TUS Kartları** — the ready-made pack, with a lock icon and the line "9,575 cards · 12 courses ·
   106 subdecks". It is not on your device yet; tapping it opens its introduction screen.
 - **Varsayılan** — an empty deck (its name means "Default"). Cards you add without choosing another
-  deck go here. Once you have other decks it is hidden while empty (as in Anki) and comes back as
+  deck go here. Once you have other decks it is hidden while empty and comes back as
   soon as a card goes into it.
 
 A bar floating at the bottom of the screen holds the **Card Browser**, **Stopwatch**, **Stats** and **Settings**

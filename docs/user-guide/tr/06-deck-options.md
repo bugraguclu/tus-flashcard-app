@@ -91,7 +91,7 @@ ayar grubu oluştur** seçilir. Ardından adımlar değiştirilir ve **Kaydet**'
 > **Anki'den farkı:** TusAnkim'de yeni kartlar için günlük sınır bulunmamaktadır; bu bilinçli bir
 > ürün kararıdır ve istenen sayıda yeni kart açılabilmektedir. Anki'den gelen bir destedeki yeni
 > kart limiti uygulanmamakta, yalnızca dışa aktarmada korunmaktadır. Tekrar kartlarının günlük
-> limiti ise Anki'deki gibi çalışmaktadır.
+> limiti ise aşağıda anlatıldığı gibi çalışmaktadır.
 
 **Günlük en fazla tekrar** (varsayılan 200), bir çalışma gününde gösterilecek en fazla tekrar
 kartını belirlemektedir. Adımı ertesi güne kalan öğrenme kartları da bu limitten sayılmaktadır. Limit

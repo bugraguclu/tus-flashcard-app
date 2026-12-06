@@ -66,7 +66,7 @@ Her yazı aynı sırada ilerler. Ana gövde **450–900 kelime** olur (tablo dâ
   - ÖSYM soru kökü, şıkları ya da soru metni yazılmaz.
   - Kişi adı yazılmaz; imza `TusAnkim`. Bağımsız hekim editör onayı tamamlanana kadar `Person` ya da `reviewedBy` şeması eklenmez.
   - Fiyat geçerse `website/src/data/offer.json`'daki üç planla aynı olur: Ücretsiz 0 TL (günde 100 kart reklamsız, limit aşılınca reklam), Gold aylık 100 TL, Çalışma Kartları tek seferlik 2.000 TL. Web senkronu canlı derlemede açık olana kadar "yakında" yazılır. Eski *"ücretli seçenekler ve reklamlar henüz devrede değil"* cümlesi 29 Kasım 2026'da kaldırıldı; yeni metne yazılmaz.
-  - Anki'den söz edilirken bağımsızlık beyanı korunur; Anki kötülenmez.
+  - Anki'den söz edilirken bağımsızlık beyanı korunur; Anki kötülenmez, ama dayanak da gösterilmez: "Anki kılavuzuna göre", "Anki'deki gibi", "Anki önerir" yazılmaz ve Anki belgeleri kaynak olarak bağlanmaz.
   - `Doğrudan`, `Dolaylı` ve `Konu Kapsamı` sınıfları karıştırılmaz; bunun yapay zekâ destekli ön değerlendirme olduğu ve hekim editör onayının tamamlanmadığı yazılır.
   - Bilimsel bir genelleme (aralıklı tekrar, aktif hatırlama) yalnızca onu gerçekten gösteren kaynağa bağlanır. FSRS'nin ACM KDD '22 makalesi bir zamanlama optimizasyonu çalışmasıdır; "yeniden okuma işe yaramaz" iddiasının kaynağı değildir.
 
@@ -124,8 +124,9 @@ Son doğrulama: **26 Kasım 2026**. Belgeler tam metin okunarak doğrulandı (Ö
   - Aralıklı tekrar: Cepeda ve ark. (2006), *Psychological Bulletin* 132(3), `https://doi.org/10.1037/0033-2909.132.3.354`.
   - Kendini sınama (test etkisi): Roediger ve Karpicke (2006), *Psychological Science* 17(3), `https://doi.org/10.1111/j.1467-9280.2006.01693.x`.
   - FSRS: ACM KDD '22 (`https://dl.acm.org/doi/10.1145/3534678.3539081`) yalnızca FSRS'nin ne olduğu ve zamanlama yöntemi için; FSRS-6 şartnamesi (`https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm`).
-  - FSRS ile SM-2: Anki kılavuzunun FSRS bölümü (`https://docs.ankiweb.net/deck-options.html#fsrs`) FSRS'in aynı sürede daha fazla bilgiyi hatırlamaya *yardım edebileceğini* söyler; sayı vermez. Benchmark (`https://github.com/open-spaced-repetition/srs-benchmark`, 29 Kasım 2026): 9.999 Anki koleksiyonu; SM-2'ye karşı yüzde tabloda değil, yalnız görselde. "%X daha az tekrar" yazılmaz.
-  - Anki Manual (`https://docs.ankiweb.net/background.html` aktif hatırlama ve aralıklı tekrar; `studying.html`, `deck-options.html`), AnkiMobile Manual (`https://docs.ankimobile.net/`).
+  - FSRS ile SM-2: FSRS'in aynı sürede daha fazla bilgiyi hatırlamaya *yardım edebileceği* yazılır; sayı verilmez. Benchmark (`https://github.com/open-spaced-repetition/srs-benchmark`, 29 Kasım 2026): 9.999 Anki koleksiyonu; SM-2'ye karşı yüzde tabloda değil, yalnız görselde. "%X daha az tekrar" yazılmaz.
+  - Aktif hatırlama ve aralıklı tekrar: Roediger ve Karpicke 2006 (`https://doi.org/10.1111/j.1467-9280.2006.01693.x`), Cepeda ve ark. 2006 (`https://doi.org/10.1037/0033-2909.132.3.354`) ve 2008 (`https://doi.org/10.1111/j.1467-9280.2008.02209.x`).
+  - Anki, AnkiMobile ve AnkiDroid belgeleri kaynak olarak **kullanılmaz** (`docs.ankiweb.net`, `docs.ankimobile.net`); Anki rakiptir, dayanağımız değildir. "Anki kılavuzuna göre", "Anki'deki gibi", "Anki önerir" yazılmaz. `verify-rehber-content.mjs` bunu denetler.
 
 ---
 

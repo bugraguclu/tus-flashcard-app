@@ -86,8 +86,8 @@ export function FsrsOptionsCard({
                         placeholder={retentionScope === 'deck' ? formToSave.desiredRetention : undefined}
                         hint={retentionScope === 'preset'
                             ? l(
-                                '0,70–0,99. Yüksek değer daha sık tekrar demektir; Anki 0,90 önerir.',
-                                '0.70–0.99. A higher value means more frequent reviews; Anki recommends 0.90.',
+                                '0,70–0,99. Yüksek değer daha sık tekrar demektir; 0,90 çoğu kişi için iyi bir başlangıçtır.',
+                                '0.70–0.99. A higher value means more frequent reviews; 0.90 is a good starting point for most people.',
                             )
                             : l(
                                 'Yalnızca bu deste için; boş bırakılırsa ayar grubunun değeri geçerli olur.',
@@ -118,8 +118,8 @@ export function FsrsOptionsCard({
                         />
                         <SettingHint>
                             {l(
-                                'Bu ayar grubunun askıda olmayan kartlarının geçmişinden 21 parametreyi Anki\'nin eğitimiyle yeniden hesaplar. Sonuç yalnızca mevcut parametrelerden daha iyi tahmin ediyorsa alana yazılır.',
-                                'Refits the 21 parameters from the history of this preset\'s unsuspended cards, the way Anki trains them. The result is written to the field only when it predicts better than the current one.',
+                                'Bu ayar grubunun askıda olmayan kartlarının geçmişinden 21 parametreyi FSRS optimizasyonuyla yeniden hesaplar. Sonuç yalnızca mevcut parametrelerden daha iyi tahmin ediyorsa alana yazılır.',
+                                'Refits the 21 parameters from the history of this preset\'s unsuspended cards with the FSRS optimizer. The result is written to the field only when it predicts better than the current one.',
                             )}
                         </SettingHint>
                     </SettingBlock>

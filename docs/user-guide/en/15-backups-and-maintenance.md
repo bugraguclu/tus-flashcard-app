@@ -215,7 +215,7 @@ reason.
 
 - To delete one card, tap **✕** on its row; to delete them all, tap **Delete All (N)**.
 - **Keep notes with no valid cards** (on): if every card of a note is empty, its first card is
-  kept so that the note is not left without cards. When off, as in Anki, a note whose cards are
+  kept so that the note is not left without cards. When off, a note whose cards are
   all empty is deleted together with them; the confirmation and the result say how many notes go.
   Notes of the TUS card pack are never deleted: their first card stays.
 - Review history is kept. Before deleting, the app takes a restorable safety backup; if it cannot

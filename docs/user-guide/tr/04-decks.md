@@ -226,9 +226,8 @@ Filtrelenmiş desteler ve TUS Kartları desteleri sürüklenememekte, tutamaçla
 Taşımanın geri alma düğmesi yoktur; yanlış yere bırakılan deste yeniden sürüklenerek
 düzeltilmektedir.
 
-> **Anki'den farkı:** Resmî Anki masaüstü kılavuzu deste listesini alfabetik olarak
-> anlatmaktadır. TusAnkim'de aynı düzeydeki uygun desteler sürüklenerek sıralanabilmekte ve yeni
-> desteler sona eklenmektedir.
+> **Not:** Aynı düzeydeki uygun desteler sürüklenerek sıralanabilmekte ve yeni desteler sona
+> eklenmektedir.
 
 > **Web sürümünde:** Sürükleme fareyle de çalışmaktadır. İmleç tutamacın üzerinde durduğunda
 > bırakma kuralları ipucu olarak görünmektedir.

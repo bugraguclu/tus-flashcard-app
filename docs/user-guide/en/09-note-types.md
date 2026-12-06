@@ -30,7 +30,7 @@ Each row shows the type's name, its number of notes, fields and templates, and i
 cloze). Tap a row to open **Edit Note Type**. On iPhone, swipe the screen down to close it.
 
 <a id="add-note-type"></a>
-**+ New Note Type** asks what to start from, as Anki does: a stock type such as **Add: Basic** or
+**+ New Note Type** asks what to start from: a stock type such as **Add: Basic** or
 **Add: Cloze** (as the app ships it), or one of your own with **Clone: …** (its fields, templates and
 styling). Then name the new type and tap **Create**; a name another type already has is refused.
 The new type opens for editing straight away.
@@ -67,7 +67,7 @@ The **FIELDS** section lists each field's name, ↑ ↓ to reorder it and ✕ to
   deletes its content in every note; you are asked to confirm first.
 - **Rules:** a name cannot start with `#`, `^` or `/`, and cannot contain `:`, `{`, `}` or `"`. Two
   fields cannot share a name (ignoring upper and lower case). Every type keeps at least one field.
-- **Cloze types:** as in Anki, fields can be added, moved and deleted. Cards come from the clozes in
+- **Cloze types:** fields can be added, moved and deleted. Cards come from the clozes in
   the field the template reads through `cloze:`; deleting that field, the confirmation says the
   cards will be empty.
 - **Image Occlusion and the TUS card pack's types:** fields cannot be added, moved or deleted.

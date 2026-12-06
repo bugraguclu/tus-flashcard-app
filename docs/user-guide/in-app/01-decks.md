@@ -54,7 +54,7 @@ deste, **Varsayılan**, 0/0/0 sayılarla (`lib/models.ts:469-471`). Altta yüzen
 (`contexts/AppContext.tsx:172-186`). **Varsayılan** her zaman var olduğu için mevcut boş durum
 (`decks.tsx:2199-2211`) yeni kurulumda **hiç görünmez**. Yeni kullanıcıya ne yapacağını söyleyen
 bir metin yoktu; 2026-11-23'ten beri aşağıdaki ilk açılış sayfası ve **Varsayılan** ipucu bunu söyler.
-Boş **Varsayılan**, başka desteler olunca Anki'deki gibi listede gizlenir (`lib/deckListFirstRun.ts`).
+Boş **Varsayılan**, başka desteler olunca listede gizlenir (`lib/deckListFirstRun.ts`).
 
 ### help.decks.firstRun.page — İlk açılış akışı (2026-12-05'te yenilendi)
 - **Yer:** Navigasyondan önce, tam ekran (`components/welcome/WelcomeGate.tsx` →

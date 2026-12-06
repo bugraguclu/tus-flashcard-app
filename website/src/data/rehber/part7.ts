@@ -152,9 +152,9 @@ export const REHBER_PART_7: RehberArticle[] = [
         publisher: 'Psychological Science',
       },
       {
-        label: 'Anki Manual — Background (aktif hatırlama ve aralıklı tekrar)',
-        url: 'https://docs.ankiweb.net/background.html',
-        publisher: 'Anki Manual',
+        label: 'Cepeda ve ark. (2006), Distributed practice in verbal recall tasks',
+        url: 'https://doi.org/10.1037/0033-2909.132.3.354',
+        publisher: 'Psychological Bulletin',
       },
       {
         label: '2026-TUS 2. Dönem Başvuru Kılavuzu md. 4.2 (4 Yanlış 1 Doğru Kuralı)',

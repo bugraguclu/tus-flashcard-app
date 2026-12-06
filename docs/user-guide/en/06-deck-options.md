@@ -84,7 +84,7 @@ Deck**, change the steps and tap **Save**.
 > **Different from Anki:** TusAnkim has no daily limit for new cards; this is a deliberate product
 > decision. You can open as many new cards as you want to study. The new-card limit of a deck that
 > came from Anki is not applied; it is only kept for export. The daily limit for review cards works
-> as in Anki.
+> as described below.
 
 **Maximum reviews/day** (default 200) sets the most review cards shown in one study day. Learning
 cards whose next step falls on a later day also count toward this limit. When the limit is reached
