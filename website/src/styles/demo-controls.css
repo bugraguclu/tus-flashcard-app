@@ -44,6 +44,17 @@
 .home-demo .demo .demo-dialog-header h2 { font-size:1.125rem; }
 
 /* The device owns the scroll area; its toolbar and answer controls stay put. */
+/* The tablet fits the window under the sticky header: on a short window its screen gets shorter
+   and the frame narrows with it, keeping the landscape shape, so the whole device stays in view.
+   --ipad-chrome is the shell and bezel above and below the screen (IpadFrame.astro). */
+.ipad-frame { --ipad-chrome:20px; --ipad-room:calc(100vh - var(--site-header-height) - 2rem); max-inline-size:960px; }
+@supports (height:100svh) { .ipad-frame { --ipad-room:calc(100svh - var(--site-header-height) - 2rem); } }
+.ipad-screen { block-size:clamp(24rem, calc(var(--ipad-room) - var(--ipad-chrome)), 580px); }
+@media (min-width:640px) {
+  .ipad-frame { --ipad-chrome:32px; max-inline-size:min(960px, max(36rem, calc(var(--ipad-room) * 1.37))); }
+  .ipad-screen { block-size:clamp(24rem, calc(var(--ipad-room) - var(--ipad-chrome)), 630px); }
+}
+@media (min-width:1024px) { .ipad-screen { block-size:clamp(24rem, calc(var(--ipad-room) - var(--ipad-chrome)), 670px); } }
 .demo-viewport { position:relative; container:demo-screen / inline-size; isolation:isolate; }
 .demo-viewport:has(.demo-screen-dialog[open])::after { content:""; position:absolute; inset:0; z-index:5; border-radius:inherit; background:rgb(20 30 34 / .4); pointer-events:none; }
 .demo-dialog.demo-screen-dialog { position:fixed; inset:auto; left:var(--demo-dialog-left); top:var(--demo-dialog-top); width:var(--demo-dialog-width); height:var(--demo-dialog-height); max-width:none; max-height:none; margin:0; overflow:hidden; border-radius:16px; }
