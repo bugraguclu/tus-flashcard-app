@@ -272,6 +272,9 @@ html[data-focus-ring] :focus {
     outline-offset: 2px !important;
     box-shadow: 0 0 0 2px var(--tus-focus-halo) !important;
 }
+/* A link drawn as words underlines as the keyboard reaches it, as it does under the mouse (lib/webHover.ts). */
+html[data-focus-ring] span[role="link"]:focus { text-decoration-line: underline; text-underline-offset: 0.15em; }
+html[data-focus-ring] span[role="link"]:focus { border-radius: 4px; }
 html[data-focus-ring] input:focus, html[data-focus-ring] textarea:focus { outline-offset: 0 !important; box-shadow: none !important; }
 html[data-focus-ring] :is([data-focus-inset], [data-focus-clipped]):focus {
     outline-offset: -2px !important;

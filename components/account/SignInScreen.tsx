@@ -136,7 +136,9 @@ export default function SignInScreen({ variant, initialMode, sendCodeOnOpen, onC
     const showPassword = l('Şifreyi göster', 'Show password');
     const hidePassword = l('Şifreyi gizle', 'Hide password');
 
-    const linkStyle = [styles.link, { color: colors.accent }];
+    // A link inside the sentence keeps the sentence's weight: only its colour (and, under a mouse,
+    // an underline) marks it, so the sentence does not shout two bold phrases.
+    const linkStyle = { color: colors.accent };
     const terms = (
         <Text style={linkStyle} onPress={() => openPage(TERMS_URL)} accessibilityRole="link">
             {l('kullanım koşullarını', 'Terms of Use')}
@@ -401,7 +403,6 @@ const styles = StyleSheet.create({
     or: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md },
     // A divider stretches across its parent by default; here it is a short rule beside the word.
     orLine: { flex: 1, alignSelf: 'center' },
-    link: { fontWeight: '600' },
     // The way past an account sits at the bottom, apart from the form, so it is never mistaken
     // for one of its steps.
     skip: { marginTop: 'auto', paddingTop: Spacing.xxl, gap: Spacing.sm },

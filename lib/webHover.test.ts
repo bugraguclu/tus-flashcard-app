@@ -127,6 +127,12 @@ describe('installWebHover', () => {
         expect(sheet).toContain('[data-tus-hover] [data-focus-face]');
     });
 
+    it('underlines a text link under the mouse instead of tinting a box behind its words', () => {
+        const sheet = hoverStyleSheet('red');
+        expect(sheet).toContain(':not(span[role="link"]), [data-tus-hover] [data-focus-face] { background-image');
+        expect(sheet).toContain('span[role="link"][data-tus-hover] { text-decoration-line: underline;');
+    });
+
     it('brings thin scroll bars back for a mouse when given their colour', () => {
         expect(hoverStyleSheet('red')).not.toContain('scrollbar-width');
         const sheet = hoverStyleSheet('red', 'gray');

@@ -36,6 +36,12 @@ const ACTION_WIDTH = FAB_SIZE + 2 * Spacing.sm;
 /** Every caption's distance from the panel's bottom edge, the raised button's included. */
 const CAPTION_BOTTOM = Spacing.md;
 const HAIRLINE = StyleSheet.hairlineWidth;
+/**
+ * A shortcut's shape (its hover tint and keyboard ring in a browser) sits this far inside the
+ * panel, with corners that follow the panel's own: drawn to the panel's edge, a tint showed as a
+ * square block cut off by the rounded end beside "Kartlarım" and "Ayarlar".
+ */
+const ITEM_INSET = 6;
 /** In a browser, a shortcut's keyboard focus ring sits inside it, within the panel's edge. */
 const FOCUS_INSET_PROPS: object = Platform.OS === 'web' ? { dataSet: { focusInset: 'true' } } : {};
 /**
@@ -266,18 +272,20 @@ const styles = StyleSheet.create({
     wrap: { position: 'absolute' },
     column: { flex: 1, width: '100%', maxWidth: DOCK.maxWidth, alignSelf: 'center' },
     panel: { position: 'absolute', left: 0, right: 0, bottom: 0, height: DOCK.height },
-    row: { flex: 1, flexDirection: 'row', paddingHorizontal: Spacing.xs },
+    row: { flex: 1, flexDirection: 'row', paddingHorizontal: ITEM_INSET },
     item: {
         flex: 1,
         minWidth: 0,
-        height: DOCK.height,
+        height: DOCK.height - 2 * ITEM_INSET,
+        marginVertical: ITEM_INSET,
         alignItems: 'center',
         justifyContent: 'flex-end',
         gap: Spacing.xs,
         paddingHorizontal: Spacing.xxs,
-        paddingBottom: CAPTION_BOTTOM,
-        // The keyboard focus ring (web) follows these corners.
-        borderRadius: Radius.card,
+        // The caption stays CAPTION_BOTTOM above the panel's edge.
+        paddingBottom: CAPTION_BOTTOM - ITEM_INSET,
+        // The hover tint and keyboard ring (web) follow these corners, concentric with the panel's.
+        borderRadius: DOCK.topRadius - ITEM_INSET,
     },
     caption: { ...Type.micro, textAlign: 'center' },
     actionSlot: { width: ACTION_SLOT },

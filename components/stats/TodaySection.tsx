@@ -8,6 +8,7 @@ import { openOrDismissTo } from '../../lib/backNavigation';
 import type { StudyStreak, TodayAnswerStats } from '../../lib/reviewLogger';
 import WeekStreakStrip from '../WeekStreakStrip';
 import { Card } from '../ui/Card';
+import { Radius } from '../ui/tokens';
 import { ChevronRightIcon } from '../ui/icons';
 import type { TodayPlanProgress } from '../../lib/todayPlanProgress';
 import { ProgressBar, Notice } from '../ui/Feedback';
@@ -110,6 +111,10 @@ function createStyles(colors: ColorScheme) {
             alignItems: 'center',
             gap: 4,
             paddingVertical: 4,
+            // Room round the words for a mouse's tint and the keyboard ring, outside the layout.
+            paddingHorizontal: Spacing.sm,
+            marginRight: -Spacing.sm,
+            borderRadius: Radius.pill,
         },
         // The flame carries the streak's colour; the words stay in the text greys, with no pill.
         streakText: { color: colors.textSecondary, fontSize: FontSize.sm, fontWeight: '600' },

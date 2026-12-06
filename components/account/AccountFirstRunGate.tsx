@@ -1,15 +1,23 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { Platform } from 'react-native';
 import { useIsDarkTheme, useThemeColors } from '../../constants/theme';
 import { useAccount } from '../../contexts/AccountContext';
 import { useWebKeyboardNavigation } from '../../hooks/useWebKeyboardNavigation';
+import { installWebHover } from '../../lib/webHover';
 import SignInScreen from './SignInScreen';
 
-/** The web build's focus ring and keyboard handling, which `WebAppIntegrations` gives the navigator. */
+/**
+ * The web build's focus ring, keyboard handling and mouse hover feedback, which `WebAppIntegrations`
+ * gives the navigator: the first-run screens stand in for it, so they mount these themselves.
+ */
 export function WebKeyboardSupport() {
     const colors = useThemeColors();
     useWebKeyboardNavigation({ ringColor: colors.textPrimary, haloColor: colors.bgCard });
+    useEffect(
+        () => installWebHover(document, colors.hoverOverlay, colors.textMuted),
+        [colors.hoverOverlay, colors.textMuted],
+    );
     return null;
 }
 

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { Fragment, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
@@ -37,35 +37,37 @@ export default function DeckProgressSection({ title, decks, onSelectDeck }: Deck
                     { key: 'new', count: deck.newCount, color: colors.chartNew },
                 ].filter((part) => part.count > 0);
                 return (
-                    <Pressable
-                        key={deck.name}
-                        style={({ pressed }) => [styles.row, index > 0 && styles.rowDivider, pressed && styles.pressed]}
-                        onPress={() => onSelectDeck(deck.name)}
-                        accessibilityRole="button"
-                        accessibilityLabel={l(
-                            `${deck.displayName}: ${f.count(deck.total)} kart, ${f.percent(deck.pct)} çalışıldı. İstatistiklerini göster`,
-                            `${deck.displayName}: ${f.count(deck.total)} cards, ${f.percent(deck.pct)} studied. Show its statistics`,
-                        )}
-                    >
-                        <View style={styles.rowHeader}>
-                            <Text style={styles.name} numberOfLines={1}>{deck.displayName}</Text>
-                            <Text style={styles.pct} maxFontSizeMultiplier={1.3}>{f.percent(deck.pct)}</Text>
-                            <ChevronRightIcon color={colors.textMuted} size={16} />
-                        </View>
-                        <View style={styles.bar}>
-                            {parts.length > 0 ? parts.map((part) => (
-                                <View key={part.key} style={[styles.segment, { flexGrow: part.count, backgroundColor: part.color }]} />
-                            )) : <View style={[styles.segment, { flexGrow: 1, backgroundColor: colors.borderLight }]} />}
-                        </View>
-                        <Text style={styles.detail} numberOfLines={1}>
-                            {deck.total === 0
-                                ? l('Boş deste', 'Empty deck')
-                                : l(
-                                    `${f.count(deck.total)} kart · Olgun ${f.count(deck.matureCount)} · Genç ${f.count(deck.youngCount)} · Yeni ${f.count(deck.newCount)}`,
-                                    `${f.count(deck.total)} cards · Mature ${f.count(deck.matureCount)} · Young ${f.count(deck.youngCount)} · New ${f.count(deck.newCount)}`,
-                                )}
-                        </Text>
-                    </Pressable>
+                    <Fragment key={deck.name}>
+                        {index > 0 ? <View style={styles.rowDivider} /> : null}
+                        <Pressable
+                            style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+                            onPress={() => onSelectDeck(deck.name)}
+                            accessibilityRole="button"
+                            accessibilityLabel={l(
+                                `${deck.displayName}: ${f.count(deck.total)} kart, ${f.percent(deck.pct)} çalışıldı. İstatistiklerini göster`,
+                                `${deck.displayName}: ${f.count(deck.total)} cards, ${f.percent(deck.pct)} studied. Show its statistics`,
+                            )}
+                        >
+                            <View style={styles.rowHeader}>
+                                <Text style={styles.name} numberOfLines={1}>{deck.displayName}</Text>
+                                <Text style={styles.pct} maxFontSizeMultiplier={1.3}>{f.percent(deck.pct)}</Text>
+                                <ChevronRightIcon color={colors.textMuted} size={16} />
+                            </View>
+                            <View style={styles.bar}>
+                                {parts.length > 0 ? parts.map((part) => (
+                                    <View key={part.key} style={[styles.segment, { flexGrow: part.count, backgroundColor: part.color }]} />
+                                )) : <View style={[styles.segment, { flexGrow: 1, backgroundColor: colors.borderLight }]} />}
+                            </View>
+                            <Text style={styles.detail} numberOfLines={1}>
+                                {deck.total === 0
+                                    ? l('Boş deste', 'Empty deck')
+                                    : l(
+                                        `${f.count(deck.total)} kart · Olgun ${f.count(deck.matureCount)} · Genç ${f.count(deck.youngCount)} · Yeni ${f.count(deck.newCount)}`,
+                                        `${f.count(deck.total)} cards · Mature ${f.count(deck.matureCount)} · Young ${f.count(deck.youngCount)} · New ${f.count(deck.newCount)}`,
+                                    )}
+                            </Text>
+                        </Pressable>
+                    </Fragment>
                 );
             })}
             </View>
@@ -75,8 +77,17 @@ export default function DeckProgressSection({ title, decks, onSelectDeck }: Deck
 
 function createStyles(colors: ColorScheme) {
     return StyleSheet.create({
-        row: { gap: 7, paddingVertical: Spacing.md },
-        rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.borderLight },
+        // A row reaches a little past the card's text on each side, so a mouse's tint and the
+        // keyboard ring leave room round the words instead of touching them; the margin keeps
+        // the words where they were. The divider between rows stays at the text's width.
+        row: {
+            gap: 7,
+            paddingVertical: Spacing.md,
+            paddingHorizontal: Spacing.sm,
+            marginHorizontal: -Spacing.sm,
+            borderRadius: Radius.inset,
+        },
+        rowDivider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.borderLight },
         pressed: { opacity: 0.7 },
         rowHeader: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
         name: { flex: 1, color: colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },

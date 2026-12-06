@@ -70,12 +70,21 @@ export function isDisabledControl(element: Element): boolean {
 /** React Native Web's class for a scroll view without an indicator (`scrollbar-width: none`). */
 const HIDDEN_SCROLLBAR_SELECTOR = '[class*="r-scrollbarWidth-"]';
 
+/**
+ * A link drawn as words inside a sentence (`<Text onPress accessibilityRole="link">`, which React
+ * Native Web renders as a `<span>`). Under the mouse its words underline, as a web link does,
+ * instead of a tinted box: a box behind words in a sentence reads as a highlight, not a link.
+ */
+const TEXT_LINK_SELECTOR = 'span[role="link"]';
+
 export function hoverStyleSheet(overlay: string, scrollbarThumb?: string): string {
     const scrollbars = scrollbarThumb
         ? `\n  ${HIDDEN_SCROLLBAR_SELECTOR} { scrollbar-width: thin !important; scrollbar-color: ${scrollbarThumb} transparent !important; }`
         : '';
+    const tinted = `[${HOVER_ATTRIBUTE}]:not(:has([${FACE_ATTRIBUTE}])):not(${TEXT_LINK_SELECTOR}), [${HOVER_ATTRIBUTE}] [${FACE_ATTRIBUTE}]`;
     return `@media (hover: hover) and (pointer: fine) {
-  [${HOVER_ATTRIBUTE}]:not(:has([${FACE_ATTRIBUTE}])), [${HOVER_ATTRIBUTE}] [${FACE_ATTRIBUTE}] { background-image: linear-gradient(${overlay}, ${overlay}); }${scrollbars}
+  ${tinted} { background-image: linear-gradient(${overlay}, ${overlay}); }
+  ${TEXT_LINK_SELECTOR}[${HOVER_ATTRIBUTE}] { text-decoration-line: underline; text-underline-offset: 0.15em; }${scrollbars}
 }`;
 }
 
