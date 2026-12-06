@@ -26,7 +26,7 @@ sorunlar için sayfanın sonundaki [Destek](#contact-support) bölümü kullanı
 Bu ekran, o destede bugün çalışılacak kart kalmadığını göstermektedir. Olası nedenler şunlardır:
 
 - Destede yeni kart ve bugün vadesi gelen tekrar bulunmamaktadır. Deste listesindeki sayıların
-  sıfır olması bu durumu göstermektedir.
+  sıfır olması bu durumu gösterir.
 - Tekrar kartları için günlük sınıra ulaşılmıştır. Sınır **Deste seçenekleri › Günlük limitler**
   bölümünden değiştirilebilir. Bkz. [Deste seçenekleri](06-deck-options.md#daily-limits).
 - Kartlar askıya alınmış veya bugün için gömülmüş olabilir. Bu kartlar **Kartlarım** ekranında
@@ -40,7 +40,7 @@ oturumu açılabilir. Bkz. [Filtrelenmiş deste ve özel çalışma](11-filtered
 
 TusAnkim yeni kartlara günlük sınır koymamakta, sayıyı kullanıcıya bırakmaktadır. Her yeni kart
 sonraki günlerde tekrar olarak geri döndüğü için bugün açılan yeni kartlar önümüzdeki haftaların
-tekrar yükünü belirlemektedir. Birkaç gün boyunca aynı sayıda yeni kart çalışılıp tekrar yükü izlendikten
+tekrar yükünü belirler. Birkaç gün boyunca aynı sayıda yeni kart çalışılıp tekrar yükü izlendikten
 sonra sayı artırılabilir veya azaltılabilir. [İstatistikler](12-statistics.md#future-due)
 ekranındaki **Gelecek vadeler** grafiği tekrar yükünü göstermektedir.
 
@@ -48,7 +48,7 @@ ekranındaki **Gelecek vadeler** grafiği tekrar yükünü göstermektedir.
 ### Gece yarısı geçtiği hâlde kartların "bugün" sayılması
 
 Uygulamada gün gece yarısı değil, **Sonraki günün başlangıcı** saatinde (varsayılan 04:00)
-değişmektedir. Saat **Ayarlar › İnceleme** bölümünden değiştirilebilmektedir. Bkz.
+değişmektedir. Saat **Ayarlar › İnceleme** bölümünden değiştirilir. Bkz.
 [Temel kavramlar](02-key-concepts.md#study-day).
 
 <a id="card-came-back-soon"></a>
@@ -56,7 +56,7 @@ değişmektedir. Saat **Ayarlar › İnceleme** bölümünden değiştirilebilme
 
 Öğrenme aşamasındaki kartlar dakikalarla ölçülen kısa adımlarla tekrar edilmektedir. Başka kart
 kalmadığında uygulama, kısa süre içinde vadesi gelecek bir öğrenme kartını beklemeden
-gösterebilmektedir (önceden öğrenme sınırı, varsayılan 20 dakika). Bu davranış beklenen bir durumdur.
+gösterebilir (önceden öğrenme sınırı, varsayılan 20 dakika). Bu davranış beklenen bir durumdur.
 Bkz. [Çalışma ekranı](05-studying.md).
 
 <a id="wrong-button"></a>
@@ -64,14 +64,14 @@ Bkz. [Çalışma ekranı](05-studying.md).
 
 Çalışma ekranının üst çubuğundaki geri alma düğmesi (kıvrık ok) son cevabı geri almakta ve kartı
 yeniden göstermektedir. Düğmeye birden çok kez dokunulduğunda daha önceki işlemler de geri
-alınmaktadır. Bkz. [Çalışma ekranı](05-studying.md).
+alınır. Bkz. [Çalışma ekranı](05-studying.md).
 
 <a id="leech-card"></a>
 ### Sürekli unutulan kart
 
 Kart defalarca unutulduğunda uygulama kartı **Sürekli Unutulan Kart** olarak işaretlemektedir.
 Böyle bir kartın düzenleyicide daha kısa parçalara bölünmesi ya da karta bir örnek veya resim
-eklenmesi bir çözüm yoludur. Düzenleyici çalışma ekranından açılmaktadır. Bkz.
+eklenmesi bir çözüm yoludur. Düzenleyici çalışma ekranından açılır. Bkz.
 [Kart ekleme ve düzenleme](08-adding-and-editing.md) ve
 [Deste seçenekleri](06-deck-options.md#lapses).
 
@@ -86,8 +86,8 @@ eklenmesi bir çözüm yoludur. Düzenleyici çalışma ekranından açılmaktad
 
 Bkz. [Ayarlar](16-settings.md#notifications).
 
-> **Web sürümünde:** Hatırlatma tarayıcı bildirimiyle gelmektedir; tarayıcının bu site için
-> bildirimlere izin vermesi ve sekmenin açık kalması gerekmektedir.
+> **Web sürümünde:** Hatırlatma tarayıcı bildirimiyle gelir; tarayıcının bu site için
+> bildirimlere izin vermesi ve sekmenin açık kalması gerekir.
 
 <a id="cards"></a>
 ## Kartlar ve görünüm
@@ -97,7 +97,7 @@ Bkz. [Ayarlar](16-settings.md#notifications).
 
 Paket medya olmadan dışa aktarılmış olabilir. Bu durumda paket, hazırlandığı uygulamada medyayı
 dahil etme seçeneği açılarak yeniden dışa aktarılmalı ve yeniden içe aktarılmalıdır; kartlar bu
-işlemde çoğalmamaktadır. Eksik dosyalar **Yedekler** ekranındaki **Medyayı denetle** düğmesiyle
+işlemde çoğalmaz. Eksik dosyalar **Yedekler** ekranındaki **Medyayı denetle** düğmesiyle
 görülebilmektedir. Bkz. [İçe ve dışa aktarma](14-import-export.md) ve
 [Yedekler ve bakım](15-backups-and-maintenance.md#check-media).
 
@@ -117,7 +117,7 @@ yakınlaştırma** ise resimleri büyütüp küçültmektedir. Bkz. [Ayarlar](16
 <a id="find-a-card"></a>
 ### Bir kartın bulunamaması
 
-Kart, alt çubuktan açılan **Kartlarım** ekranında arama kutusuna kartın içinden bir kelime yazılarak bulunmaktadır.
+Alt çubuktan açılan **Kartlarım** ekranında arama kutusuna kartın içinden bir kelime yazılır.
 Sonuçlar deste, etiket veya bayrağa göre de daraltılabilir. Bkz.
 [Kartlarım ve arama](10-browser-and-search.md).
 
@@ -145,8 +145,8 @@ durum sorun oluşturmamaktadır. **TUS Kartları** paketi bu dosyaya girmemekted
 <a id="sync"></a>
 ### Kartlar iPhone ile bilgisayar arasında eşitlenmekte midir?
 
-Hesap açılmadıkça veriler yalnızca cihazda durmaktadır. Hesabın sunulduğu sürümlerde **Hesap**
-ekranında **Eşitlemeyi aç** seçildiğinde kartlar ve çalışma geçmişi iPhone
+Varsayılan olarak hayır; TusAnkim bütün verileri cihazda tutmaktadır. Hesap sunucusu tanımlanmış
+derlemelerde **Hesap** ekranında **Eşitlemeyi aç** seçildiğinde kartlar ve çalışma geçmişi iPhone
 ile web arasında eşitlenmektedir; ayrıntılar [Veriler nerede durur?](01-welcome.md#your-data)
 bölümündedir. Eşitleme açık değilse kartlar başka bir cihaza veya Anki'ye dosyayla taşınmaktadır. Bkz.
 [Anki ile birlikte kullanma](19-using-with-anki.md#using-both).
@@ -154,15 +154,15 @@ bölümündedir. Eşitleme açık değilse kartlar başka bir cihaza veya Anki'y
 <a id="delete-app"></a>
 ### Uygulama silindiğinde ne olur?
 
-Uygulamanın silinmesi cihazdaki bütün verileri de silmektedir: kartlar, tekrar geçmişi, ayarlar ve
-uygulamanın kendi yedekleri. Silmeden önce koleksiyonun **Desteler › ••• › Dışa aktar** ile bir `.colpkg`
+Uygulamanın silinmesi cihazdaki bütün verilerini de siler: kartlar, tekrar geçmişi, ayarlar ve
+uygulamanın kendi yedekleri. Silmeden önce koleksiyonun **⋮ › Dışa aktar** ile bir `.colpkg`
 dosyası olarak **Dosyalar** uygulamasına veya bir bilgisayara kaydedilmesi gerekmektedir.
 
 <a id="undo-import"></a>
 ### Yanlış bir dosya içe aktarıldığında geri dönülebilir mi?
 
 Evet. Paketli her içe aktarmadan önce uygulama otomatik bir güvenlik yedeği almaktadır.
-**Desteler › ••• › Yedekten geri yükle** ile içe aktarmadan hemen önceki yedek seçilir. Bkz.
+**⋮ › Yedekten geri yükle** ile içe aktarmadan hemen önceki yedek seçilir. Bkz.
 [Yedekler ve bakım](15-backups-and-maintenance.md).
 
 <a id="reset-progress"></a>
@@ -170,8 +170,8 @@ Evet. Paketli her içe aktarmadan önce uygulama otomatik bir güvenlik yedeği 
 
 **Ayarlar › Veri yönetimi › Bakım › Koleksiyonu sıfırla**, tek tek kartları değil, koleksiyonun
 tamamını silmektedir: desteler, kartlar, tekrar geçmişi, Kronometre kayıtları ve uygulama
-ayarları. Uygulama ilk kurulduğu gibi açılmakta, işlemden önce geri yüklenebilir bir güvenlik
-yedeği alınmaktadır. Yalnızca bazı kartları baştan almak için **Kartlarım** ekranında kartlar seçilip
+ayarları. Uygulama ilk kurulduğu gibi açılır. İşlemden önce geri yüklenebilir bir güvenlik yedeği
+alınır. Yalnızca bazı kartları baştan almak için **Kartlarım** ekranında kartlar seçilip
 **Kartları sıfırla…** komutu kullanılmalıdır. Bkz.
 [Yedekler ve bakım](15-backups-and-maintenance.md#reset-progress).
 
@@ -196,7 +196,7 @@ Evet. Paket, Çalışma Kartları planına (tek seferlik 2.000 TL) dahildir. Pak
 ### Paketteki bir kartta hata bulunması
 
 Kart cihazdaki kopyada düzenlenebilmektedir. Hata [Destek](#contact-support) bölümündeki yolla
-bildirilmektedir; bildirimde kartın destesinin ve ön yüzünün yazılması incelemeyi kolaylaştırmaktadır.
+bildirilir; bildirimde kartın destesinin ve ön yüzünün yazılması incelemeyi kolaylaştırır.
 Kartlar eğitim amaçlıdır; klinik kararlar için güncel kaynaklara başvurulmalıdır.
 
 <a id="problems"></a>
@@ -210,36 +210,36 @@ Kartlar eğitim amaçlıdır; klinik kararlar için güncel kaynaklara başvurul
 3. Sorun yine sürerse uygulama tamamen kapatılıp yeniden açılır.
 
 Hata bildirilirken **Teknik detayları göster** ile açılan metin destek mesajına eklenmelidir. Bu
-ekran verileri etkilememektedir.
+ekran verileri etkilemez.
 
 Uygulama açılırken bu başlıkla yalnızca **Tekrar dene** düğmesi görünüyorsa uygulama
-başlatılamamıştır ve veriler silinmemektedir; **Tekrar dene** başlatmayı yeniden çalıştırmaktadır. Açılışta
+başlatılamamıştır ve veriler silinmez; **Tekrar dene** başlatmayı yeniden çalıştırır. Açılışta
 **Başlatma uzun sürüyor** yazıyorsa büyük bir koleksiyon hazırlanmaktadır; uygulama kapatılmamalıdır
-ve hazır olduğunda kendiliğinden açılmaktadır. **Beklemeye devam et** yalnızca beklemeyi uzatmakta,
-ikinci bir başlatma çalıştırmamaktadır.
+ve hazır olduğunda kendiliğinden açılır. **Beklemeye devam et** yalnızca beklemeyi uzatır, ikinci
+bir başlatma çalıştırmaz.
 
 <a id="app-slow"></a>
 ### Uygulamanın yavaşlaması veya aramanın beklenmeyen sonuçlar vermesi
 
 1. Koleksiyon **Ayarlar › Veri yönetimi › Bakım › Veritabanını kontrol et** ile denetlenir. Bu
-   komut hiçbir şeyi değiştirmemekte, yalnızca sorun olup olmadığını bildirmektedir.
+   komut hiçbir şeyi değiştirmez, yalnızca sorun olup olmadığını bildirir.
 2. Sorun bulunursa veya arama hâlâ beklenmeyen sonuçlar veriyorsa **Onar ve optimize et**
-   çalıştırılır. Komut önce denetim yapıp onay istemekte, ardından güvenlik yedeği alarak bozuk
-   kayıtları onarmakta ve arama dizinini yenilemektedir.
+   çalıştırılır. Komut önce denetim yapar ve onay ister; ardından güvenlik yedeği alır, bozuk
+   kayıtları onarır ve arama dizinini yeniler.
 
 Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md#check-database).
 
 <a id="contact-support"></a>
 ## Destek
 
-Burada yer almayan sorunlar web sitesindeki **Destek** sayfasından bildirilmektedir. Mesajda şu
+Burada yer almayan sorunlar web sitesindeki **Destek** sayfasından bildirilir. Mesajda şu
 bilgilerin bulunması incelemeyi kolaylaştırmaktadır:
 
 - iPhone modeli ve iOS sürümü (veya web sürümünde tarayıcı adı),
 - **Ayarlar › Hakkında** bölümünde "Sürüm" olarak görünen uygulama sürümü,
 - sorunun adımları ve varsa hata ekranındaki teknik ayrıntılar.
 
-Kartların veya yedek dosyalarının gönderilmesi gerekmemektedir; gerekirse ayrıca istenmektedir.
+Kartların veya yedek dosyalarının gönderilmesi gerekmez; gerekirse ayrıca istenir.
 
 ## İlgili konular
 

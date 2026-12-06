@@ -164,8 +164,8 @@ değiştirilmektedir.
 `{{type:Back}}` ise yazılan cevapla doğru cevabın karşılaştırmasını göstermektedir. **Temel (yanıtı
 yazarak)** türü buna örnektir. Diğer biçimler şunlardır:
 
-- `{{type:cloze:Text}}`: Boşluk doldurma kartında gizlenen kısmı yazdırmaktadır.
-- `{{type:nc:Back}}`: Karşılaştırmada aksan işaretlerini dikkate almamaktadır.
+- `{{type:cloze:Text}}`: Boşluk doldurma kartında gizlenen kısmı yazdırır.
+- `{{type:nc:Back}}`: Karşılaştırmada aksan işaretlerini dikkate almaz.
 
 Bir kartta tek yazı kutusu bulunabilmektedir. Kutunun çalışma sırasındaki görünümü ve ilgili ayarlar
 [Çalışma ekranı](05-studying.md#typed-answer) bölümünde anlatılmaktadır.
@@ -186,7 +186,7 @@ seslerle yapılmaktadır. Okumanın çalışma sırasındaki davranışı için 
 **STİL (CSS)** kutusu bu türün bütün kartlarına uygulanmaktadır. Kullanılabilecek sınıflar
 şunlardır:
 
-- `.card`: Kartın tamamı; yazı tipi, boyut, renk ve zemin buraya yazılmaktadır.
+- `.card`: Kartın tamamı; yazı tipi, boyut, renk ve zemin buraya yazılır.
 - `.card1`, `.card2`: Yalnızca o kart türü.
 - `.nightMode`: Uygulama karanlık temadayken. Örnek: `.nightMode .cloze { color: lightblue; }`
 - `.iphone`: Kart iPhone'da gösterilirken.

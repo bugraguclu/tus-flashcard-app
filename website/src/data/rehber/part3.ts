@@ -5,7 +5,7 @@ export const REHBER_PART_3: RehberArticle[] = [
     slug: 'tus-calisirken-dogru-bilinen-7-yanlis',
     order: 6,
     published: '2026-11-21',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'Çalışma Planı',
     tone: 'Markasız',
     questionH1: 'TUS çalışırken doğru bilinen 7 yanlış nedir?',
@@ -17,7 +17,7 @@ export const REHBER_PART_3: RehberArticle[] = [
     directAnswer:
       'TUS hazırlığında sık yapılan yanlışlar pasif okuma, bitirilemeyecek büyüklükte deste seçimi, konunun kartı olmasının soruyu çözmeye yeteceğinin düşünülmesi ve tekrarların son aya biriktirilmesidir. Yedi yanlışın her biri aşağıda verideki karşılığıyla birlikte açıklanmaktadır.',
     whyMisconceived: [
-      'Kurul sınavından önceki hafta notları birkaç kez hızlıca okumanın TUS için de yeterli olduğu sıkça düşünülmektedir. “%97 referans” ya da “30.000 kart” gibi büyük sayıların da başarının ölçüsü olduğu düşünülmektedir. Kalabalık tekrar kuyruğundan çekinip tekrarları ertelemek ve yalnızca yeni konu okumak da yaygın bir çalışma biçimidir.',
+      'İnternetteki yaygın inanışlar şu şekildedir: kurul sınavından önceki hafta notları birkaç kez hızlıca okumak TUS için de yeterlidir. “%97 referans” ya da “30.000 kart” gibi büyük sayıların da başarının ölçüsü olduğu düşünülmektedir. Kalabalık tekrar kuyruğundan çekinip tekrarları ertelemek ve yalnızca yeni konu okumak da yaygın bir çalışma biçimidir.',
     ],
     truthParagraphs: [
       'Birinci yanlış, konunun soru sorulup cevap hatırlanmaya çalışılmadan pasif olarak okunmasıdır. Aktif hatırlama, soru sorulup cevabın hatırlanmaya çalışıldığı çalışma biçimidir ve araştırmalar aktif hatırlamanın pasif çalışmadan çok daha etkili olduğunu göstermektedir. İkinci yanlış, bitirilemeyecek büyüklükte bir mega destenin seçilmesidir. TusAnkim’in FSRS-6 simülasyonunda 27.341 kartlık deste günde 60 yeni kartla 270 günde yalnızca %55,9 oranında açılmakta ve o gün tekrar 198 dakika sürmektedir. 9.575 kartlık deste ise aynı tempoda 160 günde bitmekte ve 270. günde günlük süre 50 dakikaya inmektedir.',
@@ -39,12 +39,12 @@ export const REHBER_PART_3: RehberArticle[] = [
     },
     actionSteps: [
       'Çalışma süresinin en az yarısı okumaya değil, kart ve soru çözmeye ayrılmalıdır.',
-      '11 dersin referans sayfalarında “yalnız konu” oranı yüksek olan dersler belirlenmeli ve bu derslerde hedefli soru çözülmelidir.',
+      '11 branşın referans sayfalarında “yalnız konu” oranı yüksek olan branşlar belirlenmeli ve bu branşlarda hedefli soru çözülmelidir.',
       'Deneme yanlışları bekletilmeden kısa karşılaştırma kartlarına çevrilmelidir.',
       'Hedef hatırlama oranı değiştirilmeden önce yeni oranın günlük yüke etkisi Deste Seçenekleri’ndeki simülatörle incelenmelidir.',
     ],
     boundaryNote:
-      'Örnek oranlar TusAnkim’in son 6 TUS (2024/1–2026/2) ön değerlendirme verisine ve FSRS-6 simülasyonuna dayanmaktadır. Adayların ön bilgisi farklı olduğu için sonuçlar kişiden kişiye değişmektedir. Bu yazı tıbbi veya resmî danışmanlığın yerini tutmamaktadır.',
+      'Örnek oranlar TusAnkim’in son 6 TUS (2024/1–2026/2) ön değerlendirme verisine ve FSRS-6 simülasyonuna dayanmaktadır. Adayların ön bilgisi farklı olduğu için sonuçlar kişiden kişiye değişmekte olup bu yazı tıbbi veya resmî danışmanlığın yerini tutmamaktadır.',
     sources: [
       {
         label: 'SRS Benchmark — FSRS ve SM-2 tahmin isabeti karşılaştırması',
@@ -73,7 +73,7 @@ export const REHBER_PART_3: RehberArticle[] = [
     slug: 'tusankim-ucretsiz-mi-nasil-kullanilir',
     order: 7,
     published: '2026-11-21',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'FSRS-6 ve Uygulama',
     tone: 'Markalı',
     questionH1: 'TusAnkim ücretsiz mi, iPhone’da ve web’de nasıl kullanılır?',
@@ -83,9 +83,9 @@ export const REHBER_PART_3: RehberArticle[] = [
     seoDescription:
       'TusAnkim ücretsiz mi? Ücretsiz plan 0 TL (günde 100 kart reklamsız), Gold aylık 100 TL, 9.575 kartlık Çalışma Kartları tek seferlik 2.000 TL.',
     directAnswer:
-      'Evet, TusAnkim’in ücretsiz planı 0 TL’dir ve bu planda günde 100 kart reklamsız çalışılabilmektedir. Limit aşıldığında çalışma sürmekte ve kartların arasına reklam girmektedir. Aylık 100 TL olan Gold, reklamı ve kart limitini kaldırmaktadır. Tek seferlik 2.000 TL olan Çalışma Kartları ise Gold’daki her şeye ek olarak 9.575 hazır karta ömür boyu erişim ve destek taleplerinde öncelik içermektedir.',
+      'Evet, TusAnkim’in ücretsiz planı 0 TL’dir ve günde 100 kart reklamsız çalışılabilmektedir; limit aşıldığında çalışma sürmekte, kartların arasına reklam girmektedir. Aylık 100 TL olan Gold, reklamı ve kart limitini kaldırmaktadır. Tek seferlik 2.000 TL olan Çalışma Kartları ise Gold’daki her şeye ek olarak 9.575 hazır karta ömür boyu erişim ve destek taleplerinde öncelik içermektedir.',
     whyMisconceived: [
-      'Hazır kart paketi ücretli olduğu için uygulamanın tamamının ücretli olduğu sanılmaktadır. Kişisel ya da Anki’den aktarılan desteleri çalışmak için de abonelik gerektiği sanılmaktadır. iPhone ve web sürümlerinin farklı özelliklere sahip olduğu ve internet kesildiğinde çalışma verilerine ulaşılamayacağı da düşünülmektedir.',
+      'İnternetteki yaygın inanışlar şu şekildedir: hazır kart paketi ücretli olduğu için uygulamanın tamamı ücretlidir. Kişisel ya da Anki’den aktarılan desteleri çalışmak için de abonelik gerektiği sanılmaktadır. iPhone ve web sürümlerinin farklı özelliklere sahip olduğu ve internet kesildiğinde çalışma verilerine ulaşılamayacağı da düşünülmektedir.',
     ],
     truthParagraphs: [
       'TusAnkim, iPhone’da ve web’de birlikte çalışan bir aralıklı tekrar uygulamasıdır. Hesap açıldığında kartlar, tekrar geçmişi ve Kronometre oturumları iPhone ile web arasında senkronize edilir; hesap açılmazsa veriler yalnızca kullanıcının cihazında saklanır. Web sürümü Mac, Windows, iPad ve Android tarayıcılarında tusankim.vercel.app/uygulama adresinden açılır. Sitedeki 11 canlı deneme kartında kart düzeni uygulamayı açmadan incelenebilir. Android uygulaması ve TUS Tercih Simülasyonu ise geliştirme aşamasındadır.',
@@ -137,7 +137,7 @@ export const REHBER_PART_3: RehberArticle[] = [
     slug: '5-sinif-intorn-son-1-ay-tus-programi',
     order: 8,
     published: '2026-11-23',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'Çalışma Planı',
     tone: 'Markasız',
     questionH1: '5. sınıf, intörn ve son 1 ay için TUS çalışma programı nasıl kurulur?',
@@ -147,9 +147,9 @@ export const REHBER_PART_3: RehberArticle[] = [
     seoDescription:
       '5. sınıf, intörn ve son 1 ay için TUS çalışma programı: günlük yeni kart sayısı, tekrara ayrılacak süre ve 9.575 kartın hangi tempoda bitirileceği.',
     directAnswer:
-      'TUS çalışma programı, günlük yeni kart sayısının ve tekrar süresinin adayın bulunduğu döneme göre belirlendiği plandır. Bu yazıdaki örnek planda 5. sınıfta günde 25–35, intörnlükte ve nöbetli dönemde günde 40–50 yeni kart açılmaktadır. Son 1 ayda yeni kart açılmamaktadır; yalnızca tekrarlar, deneme yanlışları ve zayıf branşlar çalışılmaktadır.',
+      'TUS çalışma programı adayın bulunduğu döneme göre değişmektedir. Bu yazıdaki örnek planda 5. sınıfta günde 25–35, intörnlükte ve nöbetli dönemde günde 40–50 yeni kart açılmaktadır. Son 1 ayda yeni kart açılmamakta, yalnızca tekrarlar, deneme yanlışları ve zayıf branşlar çalışılmaktadır.',
     whyMisconceived: [
-      '“Günde 10 saat konu okuma” gibi tek tip çizelgelerin nöbet ve staj takvimine de uyduğu varsayılmaktadır. 5. sınıfta yalnızca ders notu okunmasının, intörnlükte ise bütün Temel ve Klinik kitaplarının sıfırdan bitirilmesinin gerektiği düşünülmektedir. Son 1 ayda yeni kaynak ya da yeni deste eklemenin eksikleri kapatacağı da sıkça önerilmektedir.',
+      'İnternetteki yaygın inanışlar şu şekildedir: “günde 10 saat konu okuma” gibi tek tip bir çizelge nöbet ve staj takvimine de uymaktadır. 5. sınıfta yalnızca ders notu okunmasının, intörnlükte ise bütün Temel ve Klinik kitaplarının sıfırdan bitirilmesinin gerektiği düşünülmektedir. Son 1 ayda yeni kaynak ya da yeni deste eklemenin eksikleri kapatacağı da sıkça önerilmektedir.',
     ],
     truthParagraphs: [
       'TusAnkim’in FSRS-6 simülasyonuna göre 9.575 kartlık deste günde 60 yeni kartla 160 günde bitmektedir. 270. günde günlük tekrar 187 karta (50 dk) inmektedir. Tekrarlar birikip geride kalındığında varsayılan olarak en uzun süredir bekleyen kartlar öne alınmaktadır; uzun bir aradan sonra çalışmaya dönmek de baştan başlamayı gerektirmemektedir.',

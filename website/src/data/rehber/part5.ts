@@ -5,7 +5,7 @@ export const REHBER_PART_5: RehberArticle[] = [
     slug: 'tus-sinav-gunu-ne-goturulur',
     order: 12,
     published: '2026-11-26',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'Sınav ve Takvim',
     tone: 'Markasız',
     questionH1: 'TUS sınav günü binaya neler götürülür, neler yasaktır?',
@@ -15,15 +15,15 @@ export const REHBER_PART_5: RehberArticle[] = [
     seoDescription:
       'TUS sınav binasına Sınava Giriş Belgesi, fotoğraflı kimliğin aslı ve şeffaf şişede su ile girilir. Son giriş saatleri, geçerli kimlikler ve yasaklı eşyalar.',
     directAnswer:
-      'TUS sınav binasına o oturuma ait Sınava Giriş Belgesi, geçerli fotoğraflı kimlik belgesinin aslı ve bandajı çıkarılmış şeffaf pet şişede su ile girilmektedir. Kurşun kalem, silgi, kalemtıraş ve peçete salonda dağıtıldığı için adayın bunları getirmesine gerek yoktur.',
+      'TUS sınav binasına o oturuma ait Sınava Giriş Belgesi, geçerli fotoğraflı kimlik belgesinin aslı ve bandajı çıkarılmış şeffaf pet şişede su ile girilmektedir. Kurşun kalem, silgi, kalemtıraş ve peçete salonda dağıtıldığı için adayın bunların dışında bir eşya getirmesine gerek yoktur.',
     whyMisconceived: [
-      'Sürücü belgesinin ve meslek kimliğinin T.C. kimlik kartının yerine geçtiği ve iki oturum için tek bir Sınava Giriş Belgesinin yettiği sanılmaktadır. Bunlara ek olarak basit bir kol saatiyle salona girilebildiği ve tuvalet için salondan kısa süreliğine çıkılıp geri dönülebildiği düşünülmektedir.',
+      'İnternetteki yaygın inanışlar şu şekildedir: sürücü belgesi ve meslek kimliği T.C. kimlik kartının yerine geçmektedir ve iki oturum için tek bir Sınava Giriş Belgesi yeterlidir. Bunlara ek olarak basit bir kol saatiyle salona girilebildiği ve tuvalet için salondan kısa süreliğine çıkılıp geri dönülebildiği düşünülmektedir.',
     ],
     truthParagraphs: [
       '[2026-TUS 2. dönem başvuru kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre Temel Tıp Bilimleri Testi saat 10.15’te, Klinik Tıp Bilimleri Testi ise saat 14.45’te başlamaktadır. Her iki test de 100 sorudan oluşmakta ve 135 dakika sürmektedir. Adaylar sabah oturumunda 10.00’dan, öğleden sonra oturumunda 14.30’dan sonra binaya alınmadığı için sınav saatinden en az 1 saat önce bina önünde bulunulması istenmektedir.',
       'Sınava Giriş Belgesi adaylara posta ile gönderilmemektedir; belge sınavdan yaklaşık 10 gün önce ais.osym.gov.tr adresinden sabah ve öğleden sonra oturumları için ayrı ayrı alınmaktadır. Sınava fotoğraflı T.C. kimlik kartı, fotoğraflı nüfus cüzdanı ya da süresi dolmamış fotoğraflı pasaportun aslı ile girilmektedir. Sürücü belgesi, meslek kimlik kartı ve öğrenci kimlik kartı geçerli kimlik belgesi olarak kabul edilmemektedir. Nüfus cüzdanında soğuk damga ile adayın kolayca tanınmasını sağlayacak güncel bir fotoğraf bulunması gerektiğinden kılavuz, eski nüfus cüzdanı olan adaylara T.C. kimlik kartı edinmelerini önermektedir.',
       'Sınav binalarında emanet hizmeti bulunmadığı için yasaklı eşyayla gelen aday binaya alınmamaktadır; yasaklı eşyayı bina içinde taşıdığı tespit edilen adayın sınavı ise geçersiz sayılmaktadır.',
-      'Sınav süresinin ilk 100 dakikasında ve son 15 dakikasında salondan ayrılmak yasaktır. Tuvalet ihtiyacı dâhil herhangi bir nedenle salondan çıkan aday salona yeniden alınmamaktadır.',
+      'Sınav süresinin ilk 100 dakikası ile son 15 dakikasında salondan ayrılmak yasaktır. Tuvalet ihtiyacı dâhil herhangi bir nedenle salondan çıkan aday salona yeniden alınmamaktadır.',
     ],
     table: {
       caption: '2026-TUS 2. dönem başvuru kılavuzuna göre sınav binasına alınmayan eşyalar ve istisnaları',
@@ -81,7 +81,7 @@ export const REHBER_PART_5: RehberArticle[] = [
     slug: 'tus-hangi-dersten-kac-soru-cikar',
     order: 13,
     published: '2026-11-26',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'Ders ve Soru Analizi',
     tone: 'Yumuşak',
     questionH1: 'TUS’ta hangi dersten kaç soru çıkar?',
@@ -91,15 +91,15 @@ export const REHBER_PART_5: RehberArticle[] = [
     seoDescription:
       'TUS, 100 Temel ve 100 Klinik olmak üzere 200 sorudan oluşmaktadır. Kılavuzun Tablo 1B dağılımı ve son 6 sınavdaki 1.195 sorunun derslere göre sayımı.',
     directAnswer:
-      'TUS, aynı gün iki oturumda sorulan 100 Temel Tıp ve 100 Klinik Tıp sorusundan oluşmaktadır. 2026-TUS 2. dönem başvuru kılavuzuna göre Temel testte Biyokimya, Mikrobiyoloji, Patoloji ve Farmakoloji 18’er soru, Klinik testte Dahiliye grubu 35 ve Cerrahi grubu 30 sorudur.',
+      'TUS, aynı gün iki oturumda sorulan 100 Temel Tıp ve 100 Klinik Tıp sorusundan oluşmaktadır. 2026-TUS 2. dönem başvuru kılavuzuna göre Temel testte Biyokimya, Mikrobiyoloji, Patoloji ve Farmakoloji 18’er soru, Klinik testte Dâhiliye grubu 35 ve Cerrahi grubu 30 sorudur.',
     whyMisconceived: [
-      'Dönem ve kaynak belirtmeyen dağılım tablolarının güncel sınavı yansıttığı sıkça varsayılmaktadır. Küçük Stajların ise kılavuzda ayrı bir satırı olmadığı için az soru içerdiği düşünülmektedir. Bunlara ek olarak son 6 sınavın toplamının 1.200 olmamasının bir kural değişikliğinden kaynaklandığı sanılmaktadır.',
+      'İnternetteki yaygın inanışlar şu şekildedir: dönem ve kaynak belirtmeyen dağılım tabloları güncel sınavı yansıtmaktadır. Küçük Stajların ise kılavuzda ayrı bir satırı olmadığı için az soru içerdiği düşünülmektedir. Bunlara ek olarak son 6 sınavın toplamının 1.200 olmamasının bir kural değişikliğinden kaynaklandığı sanılmaktadır.',
     ],
     truthParagraphs: [
-      '[2026-TUS 2. dönem başvuru kılavuzunun](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) Tablo 1B’si testlerin yaklaşık kapsamını vermektedir. Bu tabloya göre Temel Tıp Bilimleri Testinde Anatomiden 13, Fizyolojiden 7, Histoloji ve Embriyolojiden 8 soru sorulmaktadır. Klinik Tıp Bilimleri Testinde ise Pediatriden 25, Kadın Hastalıkları ve Doğumdan 10 soru sorulmaktadır. Klinik testteki soruların yaklaşık %5’i güncel sağlık konularından oluşmaktadır.',
-      'Küçük Stajlar; nöroloji, dermatoloji, göz, kulak burun boğaz ve psikiyatri gibi stajları kapsayan bir çalışma grubudur. Kılavuz Klinik testi dört grupla tanımlamakta ve Küçük Stajlar için ayrı bir satır vermemektedir. Bu stajların Dahiliye ve Cerrahi gruplarında sayıldığı kılavuzda yazılmamıştır; bu, ayrı satır bulunmamasından çıkarılan bir yorumdur.',
-      'TusAnkim’in [son 6 TUS (2024/1–2026/2) sayımında](/tus-cikmis-sorular-ve-analiz/) iptal edilen sorular çıkarılmış ve kalan 1.195 soru 11 çalışma dersine ayrılmıştır. Sayım geçmiş sınavları yansıtmakta olup sonraki sınavların dağılımını öngörmemektedir. Sayımın sonuçları aşağıdaki tabloda kılavuz dağılımıyla karşılaştırılmaktadır. Altı sınavın toplamında Küçük Stajlar, Genel Cerrahiden daha fazla soru almıştır. Pediatri ve Dahiliye birlikte Klinik oturumdaki soruların yaklaşık yarısını oluşturmuştur.',
-      'Temel oturumda 18’er soruluk dört ders testin 100 sorusunun 72’sini oluşturmaktadır. Her dersin dönemlere göre soru sayısı [TUS Çıkmış Sorular ve Analiz](/tus-cikmis-sorular-ve-analiz/) sayfasında, ders bazlı tekrar süresi ise [Çalışma Planı](/calisma-plani/) aracında yer almaktadır.',
+      '[2026-TUS 2. dönem başvuru kılavuzunun](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) Tablo 1B’si testlerin yaklaşık kapsamını vermektedir. Bu tabloya göre Temel Tıp Bilimleri Testinde Anatomi 13, Fizyoloji 7, Histoloji ve Embriyoloji 8 soru içermektedir. Klinik Tıp Bilimleri Testinde Pediatri 25, Kadın Hastalıkları ve Doğum 10 sorudur. Klinik testteki soruların yaklaşık %5’i güncel sağlık konularından oluşmaktadır.',
+      'Kılavuz Klinik testi dört grupla tanımlamakta ve Küçük Stajlar için ayrı bir satır vermemektedir. Nöroloji, dermatoloji, göz, kulak burun boğaz ve psikiyatri gibi stajların Dâhiliye ve Cerrahi gruplarında sayıldığı kılavuzun sözü değildir. Bu, tabloda ayrı satır bulunmamasından çıkan bir yorumdur.',
+      'TusAnkim’in [son 6 TUS (2024/1–2026/2) sayımında](/tus-cikmis-sorular-ve-analiz/) iptal edilen sorular çıkarılmış ve kalan 1.195 soru 11 çalışma dersine ayrılmıştır. Sayımın sonuçları aşağıdaki tabloda kılavuz dağılımıyla karşılaştırılmaktadır. Altı sınavın toplamında Küçük Stajlar, Genel Cerrahiden daha fazla soru almıştır. Pediatri ve Dâhiliye birlikte Klinik oturumdaki soruların yaklaşık yarısını oluşturmuştur.',
+      'Temel oturumda 18’er soruluk dört dersin toplamı 72 soruya ulaşmakta ve testin %72’sini oluşturmaktadır. Her dersin dönemlere göre soru sayısı [TUS Çıkmış Sorular ve Analiz](/tus-cikmis-sorular-ve-analiz/) sayfasında, ders bazlı tekrar süresi ise [Çalışma Planı](/calisma-plani/) aracında yer almaktadır.',
     ],
     table: {
       caption: '2026-TUS 2. dönem kılavuzu Tablo 1B ile son 6 TUS (2024/1–2026/2, 1.195 soru) sayımının karşılaştırması',
@@ -174,7 +174,7 @@ export const REHBER_PART_5: RehberArticle[] = [
     slug: 'tus-ders-ders-kart-destegi',
     order: 14,
     published: '2026-11-26',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'Ders ve Soru Analizi',
     tone: 'Yumuşak',
     questionH1: 'Hangi TUS dersinde kart tekrarı ne kadar işe yarar?',
@@ -186,7 +186,7 @@ export const REHBER_PART_5: RehberArticle[] = [
     directAnswer:
       'Kart tekrarının katkısı derse göre değişir. Bu katkı, konusu kartlarda geçen soruların oranı olan konu kapsamıyla ölçülür. Son 6 TUS’taki 1.195 soruda konu kapsamı Mikrobiyoloji ve Farmakolojide %97,2, Kadın Doğum ve FHE’de %96,7 iken Genel Cerrahide %86,7, Küçük Stajlarda %86,5’tir.',
     whyMisconceived: [
-      '11 TUS dersi aynı yöntemle çalışıldığında hepsinden aynı verimin alınacağı sanılmaktadır. Bir konuyu bir kez bitirmenin o konudaki soruları çözmeye yettiği de düşünülmektedir. Bunlara ek olarak dönem ve kaynak belirtmeyen alt konu listelerine göre konu elenebileceği sanılmaktadır.',
+      'İnternetteki yaygın inanışlar şu şekildedir: 11 TUS dersi aynı yöntemle çalışıldığında hepsinden aynı verim alınmaktadır. Bir konuyu bir kez bitirmenin o konudaki soruları çözmeye yettiği de düşünülmektedir. Bunlara ek olarak dönem ve kaynak belirtmeyen alt konu listelerine göre konu elenebileceği sanılmaktadır.',
     ],
     truthParagraphs: [
       'Konu kapsamı, TusAnkim’in [son 6 TUS (2024/1–2026/2, 1.195 soru) analizinde](/tus-cikmis-sorular-ve-analiz/) kullanılan ölçüdür ve konusu kartlarda geçen soruların bütün sorulara oranını gösterir. Oran, yapay zekâ desteğiyle son 6 TUS sınavı esas alınarak hesaplanmıştır.',
@@ -262,7 +262,7 @@ export const REHBER_PART_5: RehberArticle[] = [
     slug: 'tus-ek-yerlestirme-nedir',
     order: 15,
     published: '2026-11-26',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'Tercih ve Yerleştirme',
     tone: 'Markasız',
     questionH1: 'TUS ek yerleştirme nedir, kimler başvurabilir?',
@@ -274,7 +274,7 @@ export const REHBER_PART_5: RehberArticle[] = [
     directAnswer:
       'TUS ek yerleştirmesi, ilk yerleştirmeden sonra boş kalan uzmanlık kontenjanları için merkezi olarak yapılan ikinci bir tercih ve yerleştirme işlemidir. 2026-TUS 2. dönem başvuru kılavuzuna göre o döneme girmiş, hiçbir programa yerleşmemiş, ilgili puanı en az 45 olan ve yabancı dil şartını sağlayan adaylar başvurabilmektedir.',
     whyMisconceived: [
-      'İlk yerleştirmede bir programa yerleşip kayıt yaptırmayan adayın ek yerleştirmeye başvurabildiği sıkça düşünülmektedir. Ek yerleştirmede 45 puan barajının ve yabancı dil şartının gevşetildiği de düşünülmektedir. Bunlara ek olarak ek yerleştirmede çok az kontenjan kaldığı sanılmaktadır.',
+      'İnternetteki yaygın inanışlar şu şekildedir: ilk yerleştirmede bir programa yerleşip kayıt yaptırmayan aday ek yerleştirmeye başvurabilmektedir. Ek yerleştirmede 45 puan barajının ve yabancı dil şartının gevşetildiği de düşünülmektedir. Bunlara ek olarak ek yerleştirmede çok az kontenjan kaldığı sanılmaktadır.',
     ],
     truthParagraphs: [
       '[2026-TUS 2. dönem başvuru kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre ek yerleştirmeye yalnızca o sınav dönemine girmiş ve o dönemin sonucuyla hiçbir programa yerleşmemiş adaylar başvurabilmektedir. Adayın yerleştirmeye esas puanının da 45 ve üzeri olması gerekmektedir. Bu nedenle ilk yerleştirmede bir programa yerleşen aday, kayıt yaptırmasa bile ek yerleştirmeye katılamamaktadır. Kılavuz yabancı dil yeterliliğini ek yerleştirme için de aramaktadır.',

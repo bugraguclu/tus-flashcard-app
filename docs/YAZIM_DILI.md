@@ -54,7 +54,7 @@ Değişiklik yalnızca site sahibinin açık isteğiyle yapılır.
 
 - Ana sayfa, çıkmış soru bölümünün başlığı: *"Çıkmış sorulardaki performansımız"*
 - *"TUS çıkmış sorularında çıkan konuların ortalama {oran}’sini başarıyla karşılıyoruz."*
-- *"Son 6 TUS (2024/1–2026/2): {soru} sorunun {konu kapsamı} tanesinin konusu kartlarda geçiyor."*
+- *"Son 6 TUS’taki (2024/1–2026/2) {soru} sorunun {konu kapsamı} tanesinin konusu kartlarda geçmektedir."* (6 Aralık 2026’da sahibinin onayıyla bu biçime getirildi.)
 - *"TusAnkim, hesap açılmadan kullanılabilmektedir; bütün cihazlarda senkronizasyon için hesap
   oluşturulması tavsiye edilir."*
 

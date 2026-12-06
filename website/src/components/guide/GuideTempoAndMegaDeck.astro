@@ -73,7 +73,7 @@ const xTicks = [1, 60, 120, 180];
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
       <div class="max-w-2xl">
         <h2 id="tempo-heading" class="display text-section tracking-tightest text-ink">
-          Hazırlık süresine göre günlük tempo
+          Sınava kalan gün sayısına göre çalışma temposu
         </h2>
         <p class="text-inkMuted mt-3 leading-relaxed">
           Aşağıdaki sayılar, {num(catalog.totals.cards)} kartın tamamının TusAnkim’in
@@ -82,7 +82,7 @@ const xTicks = [1, 60, 120, 180];
         </p>
       </div>
       <a href="/calisma-plani/" class="button-primary shrink-0 self-start lg:self-auto">
-        Sınav tarihine göre planla
+        Sınav tarihine göre planla →
       </a>
     </div>
 
@@ -132,7 +132,7 @@ const xTicks = [1, 60, 120, 180];
               <div class="guide-meter" role="img" aria-label={`${H}. günde ${totalCardsLabel} kartın ${pct(mine.memorizedPct)} kadarı hafızada`}>
                 <span style={`width: ${mine.memorizedPct}%`}></span>
               </div>
-              <p class="mt-1 text-xs text-inkMuted">İlk tur {mine.finishDay ?? H}. günde bitmekte, kalan günler yalnızca tekrara ve denemeye ayrılmaktadır.</p>
+              <p class="mt-1 text-xs text-inkMuted">İlk tur {mine.finishDay ?? H}. günde biter; kalan günler yalnızca tekrara ve denemeye ayrılır.</p>
             </dd>
           </div>
           <div>
@@ -144,7 +144,7 @@ const xTicks = [1, 60, 120, 180];
               <div class="guide-meter guide-meter-warm" role="img" aria-label={`${H}. günde ${megaCardsLabel} kartın ${pct(mega.memorizedPct)} kadarı hafızada`}>
                 <span style={`width: ${mega.memorizedPct}%`}></span>
               </div>
-              <p class="mt-1 text-xs text-inkMuted">{H} günde ilk tur bitmemekte ve son güne kadar yeni kart açılmaktadır.</p>
+              <p class="mt-1 text-xs text-inkMuted">{H} günde ilk tur bitmez; son güne kadar yeni kart açılmaya devam edilir.</p>
             </dd>
           </div>
         </dl>

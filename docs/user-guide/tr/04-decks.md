@@ -114,8 +114,8 @@ görülebilmektedir (bkz. [Genel bakış](#deck-overview)).
 - Adın içine `::` yazıldığında alt deste oluşmaktadır: `Farmakoloji::Antibiyotikler`,
   **Farmakoloji**'nin altında açılmaktadır. Henüz olmayan üst desteler de birlikte
   oluşturulmaktadır.
-- Aynı adda bir deste zaten varsa (büyük/küçük harf farkı gözetilmemektedir) yeni
-  deste açılmamakta, mevcut deste kullanılmaktadır.
+- Aynı adda bir deste zaten varsa (büyük/küçük harf farkı gözetilmez) yeni deste açılmamakta,
+  mevcut deste kullanılmaktadır.
 - Yeni deste kardeşlerinin en sonuna eklenmekte ve varsayılan ayar grubuyla başlamaktadır. Farklı
   limit ve adımlar için bkz. [Deste seçenekleri](06-deck-options.md#presets).
 
@@ -176,8 +176,8 @@ Sağ üstteki **⋮** düğmesi koleksiyonun tamamıyla ilgili işlemleri açmak
 <a id="deck-menu"></a>
 ## Deste menüsü (•••)
 
-Her satırın sağındaki **•••** o deste için bir menü açmaktadır. Menünün başlığında destenin tam
-yolu yer almaktadır (örneğin "Farmakoloji › Antibiyotikler"). Görünen maddeler deste türüne bağlıdır:
+Her satırın sağındaki **•••** o deste için bir menü açmaktadır. Menünün başlığında destenin tam yolu
+yazmaktadır (örneğin "Farmakoloji › Antibiyotikler"). Görünen maddeler deste türüne bağlıdır:
 
 | Madde | Ne yapar? | Nerede görünür? |
 | --- | --- | --- |
@@ -194,8 +194,8 @@ yolu yer almaktadır (örneğin "Farmakoloji › Antibiyotikler"). Görünen mad
 | **Açıklamayı düzenle** | Bkz. [Deste açıklaması](#deck-description). | Kişisel normal desteler; filtrelenmiş ve TUS desteleri hariç |
 | **Desteyi sil** | Bkz. [Deste silmek](#delete-deck). | TUS Kartları hariç |
 
-TUS Kartları paketinin desteleri korumalıdır; bu desteler yeniden adlandırılamaz, taşınamaz,
-silinemez ve dışa aktarılamaz.
+TUS Kartları paketinin desteleri korunmaktadır: yeniden adlandırılamamakta, taşınamamakta,
+silinememekte ve dışa aktarılamamaktadır.
 
 <a id="rename-and-move"></a>
 ## Yeniden adlandırmak ve taşımak
@@ -277,7 +277,7 @@ Ekran yukarıdan aşağıya şu öğeleri içermektedir:
   girmesi vade, limit ve diğer uygunluk koşullarına da bağlı olmaktadır
   (bkz. [Temel kavramlar](02-key-concepts.md#study-day)).
 - **Şimdi çalış · … kart**; hazır kart yoksa **Çalışma ekranını aç**. Boşaltılmış filtrelenmiş
-  destede düğme **Deste boş — yeniden oluştur** olarak pasiftir. Genel bakıştan başlatılan normal
+  destede düğme **Deste boş — yeniden oluşturun** olarak pasiftir. Genel bakıştan başlatılan normal
   akışta çalışma ekranının geri düğmesi Desteler'e dönmektedir.
 - Normal destede **Özel çalışma** ve **Deste seçenekleri**; **Deste istatistikleri** filtrelenmiş
   destede de bulunmaktadır.
@@ -309,8 +309,8 @@ iPhone uygulamasında bir deste için Apple Kestirmeler kaydı şu adımlarla ol
 1. **••• › Kısayol oluştur** seçilir.
 2. Deste adıyla kestirme ekleme penceresi açılırsa onaylanır. Pencere açılamazsa bir uyarı
    görülebilir; işlem daha sonra yeniden denenebilir.
-3. Başarılı eklemeden sonra **Kestirme eklendi** mesajı çıkmakta ve kestirme
-   **Kestirmeler** uygulamasında yer almaktadır.
+3. Başarılı eklemeden sonra **Kestirme eklendi** mesajı çıkar ve kestirme **Kestirmeler**
+   uygulamasında yer alır.
 
 Kestirme çalıştırıldığında ilgili deste bağlantısı TusAnkim'e iletilmektedir. Ekleme penceresi iptal
 edildiğinde kestirme oluşturulmamaktadır. Siri ve ana ekran kullanımı için bkz.
@@ -329,9 +329,9 @@ işleme göre değişmektedir:
 
 - Çağıran ekranın aktif veya seçili deste dalı başa alınmakta ve açılmaktadır; hedef yoksa
   köklerin alt katmanı gösterilmektedir. Diğer destelerin göreli sırası deste listesindeki sıradır.
-- **Büyüteç** ile arama yapılmaktadır. Arama, destenin tam yolunda kelimelerin başına
-  bakmaktadır; büyük/küçük harf ve Türkçe karakter farkı önemsenmemektedir. Örneğin `tus anatomi`
-  yazıldığında "TUS Kartları › Anatomi" bulunmaktadır.
+- **Büyüteç** ile arama yapılmaktadır. Arama kelimelerin başına bakmakta, büyük/küçük harf ve Türkçe
+  karakter farkını önemsememekte ve destenin tam yolunda aramaktadır: `tus anatomi` yazıldığında
+  "TUS Kartları › Anatomi" bulunmaktadır.
 - **＋**, geçerli bir adla oluşturma başarılıysa desteyi seçicinin içinde oluşturmakta ve mevcut
   işlem için seçmektedir. Aynı ad varsa mevcut deste kullanılmakta, `::` ile alt deste
   oluşturulabilmektedir. Korumalı veya filtrelenmiş bir hedefin altına oluşturma gibi geçersiz
@@ -355,7 +355,7 @@ işleme göre değişmektedir:
 
 > **Web sürümünde:** En az 768 CSS px genişlikte çalışma ekranının solunda kalıcı kenar çubuğu
 > bulunmaktadır. Üstteki **TusAnkim** Desteler'e dönmektedir. Ortada aktif deste ağacı (rozetler
-> toplam kart sayısını göstermektedir) veya deste seçili değilken **Tüm dersler** ve dersler
+> toplam kart sayısını gösterir) veya deste seçili değilken **Tüm dersler** ve dersler
 > görünmektedir. Alt bölümde **Kartlarım**, **İstatistik**, **Kronometre**, **Çalışma Takvimi**,
 > **Desteler** ve **Ayarlar** bağlantıları ile **Yardım Merkezi** düğmesi yer almaktadır. Dar ekranda kalıcı çubuk bulunmamakta,
 > ayara ve ekrana göre açılır bir gezinme çekmecesi bulunabilmektedir. iPhone portre yayın düzeni

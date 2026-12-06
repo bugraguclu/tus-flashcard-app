@@ -13,7 +13,7 @@
   "editorialPillars": [
     {
       "title": "Hazır koleksiyon",
-      "body": "Hazır koleksiyon, 12 derse ayrılmış 9.575 karttan oluşmaktadır. Kartlara kişisel notlar eklenebilmektedir ve yeni kartların eklenme hızını kullanıcı belirlemektedir."
+      "body": "Hazır koleksiyon 12 derse ayrılmış 9.575 karttan oluşmaktadır. Kartlarla kişinin kendi hızında çalışılabilmekte ve kartlara kişisel notlar eklenebilmektedir."
     },
     {
       "title": "Sınav öncesi sürüm ve güncel sürüm",
@@ -25,7 +25,7 @@
     },
     {
       "title": "Hata bildirimi",
-      "body": "Kartlarda görülen eksik ya da hatalı bir bilgi, kartın kimliği ve hatanın açıklamasıyla destek adresine bildirildiğinde yeniden kontrol edilmektedir."
+      "body": "Eksik ya da düzeltilmesi gereken bir bilgi, kartın kimliğiyle birlikte destek adresine bildirilebilmektedir."
     }
   ]
 }

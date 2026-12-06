@@ -36,7 +36,7 @@ Sonraki açılışlarda uygulama her zaman **Desteler** ekranıyla açılmaktad�
 
 Ekranın altındaki yüzen çubukta **Kartlarım**, **Kronometre**, **İstatistik** ve **Ayarlar**
 düğmeleri, ortasında da yeni deste veya kart eklemek için yükseltilmiş **＋ Ekle** düğmesi
-bulunmaktadır. Sağ üstte **⋮** (Diğer seçenekler) menüsü yer almaktadır. Uzun bir listede aşağı
+bulunmaktadır; sağ üstte **⋮** (Diğer seçenekler) menüsü yer almaktadır. Uzun bir listede aşağı
 kaydırıldığında çubuk gizlenmekte, biraz yukarı kaydırıldığında geri gelmektedir.
 
 <a id="get-cards"></a>
@@ -55,7 +55,7 @@ Aşağıdaki üç yoldan biri veya hepsi kullanılabilmektedir.
    listede görünmektedir.
 
 Boş bir deste açıldığında çıkan **Bu Deste Henüz Boş** ekranındaki **Hazır TUS kartlarını
-ekle** düğmesi de paketi kurmaktadır. Bu yolla kurulum bittiğinde çalışma ekranı doğrudan
+ekleyin** düğmesi de paketi kurmaktadır; bu yolla kurulum bittiğinde çalışma ekranı doğrudan
 **TUS Kartları** ile açılmaktadır.
 
 iPhone'da paket uygulamayla birlikte gelmekte ve yerel olarak kurulabilmektedir; webde paketin
@@ -100,7 +100,7 @@ istemektedir.
 4. Hatırlama düzeyine göre **Tekrar**, **Zor**, **İyi** veya **Kolay** düğmesine dokunulur.
    Yanlışlıkla verilen son cevap geri alınabilmektedir.
 5. Mevcut kuyruk tamamlandığında bitiş ekranı görünür; bekleyen bir öğrenme kartı veya günlük
-   tekrar sınırı bunun yerine bir bekleme ya da sınır ekranı gösterebilmektedir. **Destelere dön**
+   tekrar sınırı bunun yerine bir bekleme ya da sınır ekranı gösterebilmektedir. **Destelere Dön**
    ile listeye dönülür.
 
 Düğmelerin anlamı [Temel kavramlar](02-key-concepts.md#answer-buttons), ekranın bütün araçları
@@ -112,8 +112,8 @@ Düğmelerin anlamı [Temel kavramlar](02-key-concepts.md#answer-buttons), ekran
 <a id="daily-habit"></a>
 ## 4. Günlük düzen
 
-- Her gün kısa çalışma blokları denenebilir; her gün çalışmanın herkes için en iyi program olduğu
-  kanıtlanmamıştır. Tamamlanmayan vadeli tekrarlar sonraki günlerde beklemeye devam etmektedir.
+- Her gün kısa çalışma blokları denenebilir; bu, herkes için en iyi program olduğu anlamına
+  gelmemektedir. Tamamlanmayan vadeli tekrarlar sonraki günlerde beklemeye devam etmektedir.
 - Yeni kartlarda günlük sınır bulunmamaktadır ve açılacak yeni kart sayısına kullanıcı karar
   vermektedir. Açılan her yeni kart ileride tekrar yükü oluşturduğu için tempo buna göre
   ayarlanmalıdır.

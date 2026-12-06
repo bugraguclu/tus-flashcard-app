@@ -15,17 +15,17 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 **Ayarlar**, uygulamanın görünümünü ve çalışma ekranının davranışını belirlemektedir. Günlük
 limitler, öğrenme adımları ve zamanlayıcı gibi deste kuralları ise
-[Deste seçenekleri](06-deck-options.md) ekranında yer almaktadır.
+[Deste seçenekleri](06-deck-options.md) ekranında yer alır.
 
 <a id="open-settings"></a>
 ## Ayarları açma
 
-- Ayarlar, **Desteler** ekranının altındaki **Ayarlar** düğmesiyle açılmaktadır.
-- Çalışma sırasında gösterilecek kart kalmadığında (**Şimdilik hepsi bu kadar**) çıkan **Bekleme
+- **Desteler** ekranının altındaki **Ayarlar** düğmesi Ayarlar'ı açar.
+- Çalışma sırasında gösterilecek kart kalmadığında (**Şimdilik hepsi bu kadar!**) çıkan **Bekleme
   ayarları** düğmesi de Ayarlar'ı açmaktadır.
 
-Ayarlar sekiz kategoriden oluşmaktadır. Bir kategoriye dokunulduğunda sayfası açılmakta, sol
-üstteki geri oku kategori listesine döndürmektedir.
+Ayarlar sekiz kategoriden oluşmaktadır. Bir kategoriye dokunulduğunda sayfası açılır; sol üstteki
+geri oku kategori listesine döndürür.
 
 | Kategori | İçinde ne var? |
 | --- | --- |
@@ -39,30 +39,30 @@ Ayarlar sekiz kategoriden oluşmaktadır. Bir kategoriye dokunulduğunda sayfas�
 | **Hakkında** | Sürüm, yardım, gizlilik politikası, destek |
 
 > **Web sürümünde:** Geniş bir pencerede, çalışma ekranının yanındaki kenar çubuğunda da
-> **Ayarlar** düğmesi bulunmaktadır.
+> **Ayarlar** düğmesi bulunur.
 
 <a id="search-settings"></a>
 ## Ayar arama
 
 Kategori listesinin üstündeki **Ara…** kutusu kategori adlarında, kategorilerin altındaki
 başlıklarda ve sayfalardaki ayarların adlarında arama yapmaktadır. Bir ayarın adı yazıldığında (ör.
-"zaman kutusu" veya "ses hızı") ayarın bulunduğu kategori listelenmekte ve altında eşleşen ayarın
-adı yer almaktadır. Büyük/küçük harf ve Türkçe harfler fark etmemektedir: "ice aktar" **İçe ve
-dışa aktar**'ı bulmaktadır. Yazılan her kelimenin bir kelimenin başıyla eşleşmesi gerekmektedir;
-bu nedenle "art" yazmak "kart"ı bulmamaktadır.
+"zaman kutusu" veya "ses hızı") ayarın bulunduğu kategori listelenir ve altında eşleşen ayarın adı
+yazar. Büyük/küçük harf ve Türkçe harfler fark etmez: "ice aktar" **İçe ve dışa aktar**'ı bulur.
+Yazılan her kelimenin bir kelimenin başıyla eşleşmesi gerekmektedir; bu nedenle "art" yazmak
+"kart"ı bulmaz.
 
 <a id="saving"></a>
 ## Değişiklikleri kaydetme
 
-Ayarlar'da yapılan değişiklik hemen önizlenmekte, tema veya dil değiştirildiğinde ekran anında
-değişmektedir. Ancak değişiklik **Kaydet**'e dokunulana kadar saklanmamaktadır.
+Ayarlar'da yapılan değişiklik hemen önizlenir; tema veya dil değiştirildiğinde ekran anında
+değişmektedir. Ancak değişiklik **Kaydet**'e dokunulana kadar saklanmaz.
 
 1. Ayarlar değiştirilir.
 2. Sağ üstteki **Kaydet** düğmesine dokunulur. Düğme kısa bir süre **✓ Kaydedildi** olarak
-   görünmektedir.
+   görünür.
 
 Kaydetmeden çıkılmak istendiğinde **Kaydedilmemiş değişiklikler** sorusu gelmektedir. **Tamam**
-değişiklikleri atarak çıkmakta, **İptal** ise sayfada kalmaktadır.
+değişiklikleri atarak çıkar, **İptal** sayfada kalır.
 
 - iPhone'da ekranın sol kenarından geri kaydırmak Ayarlar'ı tamamen kapatmaktadır; kaydedilmemiş
   değişiklik varsa ekran yerine dönmekte ve önce soru sormaktadır. Bir kategoriden listeye dönmek için sol
@@ -85,13 +85,13 @@ değişiklikleri atarak çıkmakta, **İptal** ise sayfada kalmaktadır.
 
 Seçenekler **Sistem**, **Türkçe** ve **English**'tir. **Sistem** seçiliyken iPhone'un dili Türkçe
 ise uygulama Türkçe, başka bir dil ise İngilizce görünmektedir. Uygulama ilk açılışta Türkçe
-başlamakta, çalışma hatırlatmaları da seçilen dilde gelmektedir.
+başlar. Çalışma hatırlatmalarının dili de bu seçime uyar.
 
 <a id="theme"></a>
 ### Tema
 
 Seçenekler **Sistem**, **Açık** ve **Koyu**'dur (varsayılan: **Açık**). **Sistem**, iPhone'un
-açık/koyu görünüm ayarını izlemektedir. Seçilen tema klavyeye, sistem sayfalarına ve üstteki durum
+açık/koyu görünüm ayarını izler. Seçilen tema klavyeye, sistem sayfalarına ve üstteki durum
 çubuğuna da uygulanmaktadır.
 
 <a id="accent-colour"></a>
@@ -110,9 +110,9 @@ hesap eşitlemesiyle taşınmamaktadır.
 
 Kaydırıcı sürüklendiğinde ya da çizgide bir yere dokunulduğunda değer **Küçük**, **Normal**
 (varsayılan), **Büyük** veya **Çok büyük** kademesine oturmaktadır. Sürükleme sırasında yalnızca
-alttaki örnek değişmekte; parmak kaldırıldığında tüm uygulama yeni boyuta geçmekte ve değer
-**Kaydet** ile saklanmaktadır. Menüler, listeler, düğmeler ve yazı kutuları bu boyutu kullanmakta;
-başlıklar ve büyük sayılar gövde metninden biraz daha az büyümektedir.
+alttaki örnek değişir; parmak kaldırıldığında tüm uygulama yeni boyuta geçer ve değer **Kaydet**
+ile saklanır. Menüler, listeler, düğmeler ve yazı kutuları bu boyutu kullanır; başlıklar ve büyük
+sayılar gövde metninden biraz daha az büyür.
 
 Ekranlar bu boyuta göre yerleşmektedir. Desteler'de uzun bir deste adı sayılarla aynı satıra
 sığmazsa sayılar adın altına, aynı sütunlara inmekte ve böylece bir kelime ortadan
@@ -167,8 +167,8 @@ konumu** dışında, klasik ekranda da geçerlidir.
 
 **Otomatik ilerleme** anahtarı kartların kendiliğinden ilerlemesini sağlamaktadır. Soru ve cevabın
 gösterilme süresi (saniye) ile süre dolunca yapılacak işlem her deste için **Deste seçenekleri ›
-Otomatik ilerleme** bölümünde ayarlanmaktadır. Bu süreler 0 ise (ilk değer) anahtar açık olsa da
-hiçbir işlem yapılmamaktadır. Bir menü açıkken, uygulama arka plandayken veya kartın üstüne çizim yapılırken
+Otomatik ilerleme** bölümünde ayarlanır. Bu süreler 0 ise (ilk değer) anahtar açık olsa da hiçbir
+işlem yapılmaz. Bir menü açıkken, uygulama arka plandayken veya kartın üstüne çizim yapılırken
 sayaç beklemektedir. Bkz. [Deste seçenekleri](06-deck-options.md#auto-advance).
 
 <a id="reviewing"></a>
@@ -178,9 +178,9 @@ sayaç beklemektedir. Bkz. [Deste seçenekleri](06-deck-options.md#auto-advance)
 ### Sonraki günün başlangıcı
 
 Uygulamada gün gece yarısı değil, bu saatte değişmektedir (varsayılan **04:00**). Bu saatten önce
-çalışılan kartlar bir önceki güne sayılmaktadır. Günlük limitler, gömülen kartların geri gelmesi,
+çalışılan kartlar bir önceki güne sayılır. Günlük limitler, gömülen kartların geri gelmesi,
 istatistiklerdeki "bugün" ve hatırlatmadaki kart sayısı bu saate göre hesaplanmaktadır. Değer
-00:00 ile 23:00 arasında seçilmektedir. Gece geç saatte çalışılıyorsa uyku saatinden sonraki bir saat
+00:00 ile 23:00 arasında seçilir. Gece geç saatte çalışılıyorsa uyku saatinden sonraki bir saat
 seçilmelidir.
 
 <a id="learn-ahead"></a>
@@ -200,10 +200,10 @@ bulunmaktadır.
 ### Zaman kutusu sınırı
 
 Zaman kutusu çalışmayı dakikalık bloklara bölmektedir (varsayılan **0**, yani kapalı). Değer 25
-olduğunda, 25 dakika dolduktan sonra cevaplanan ilk kartta **Zaman kutusu** penceresi açılmakta ve
-o blokta kaç kart çalışıldığını bildirmektedir. **Devam** yeni bir blok başlatmakta, **Bitir**
-Desteler'e döndürmektedir. Süre bloğun başından itibaren saatle ölçülmektedir; başka bir desteye
-geçmek yeni bir blok başlatmaktadır.
+olduğunda, 25 dakika dolduktan sonra cevaplanan ilk kartta **Zaman kutusu** penceresi açılır ve o
+blokta kaç kart çalışıldığını bildirir. **Devam** yeni bir blok başlatır, **Bitir** Desteler'e
+döndürür. Süre bloğun başından itibaren saatle ölçülmektedir; başka bir desteye geçmek yeni bir
+blok başlatır.
 
 <a id="study-audio"></a>
 ### Ekran ve ses
@@ -257,14 +257,14 @@ Hatırlatmalarla ilgili ayrıntılar şunlardır:
 
 Bu sayfa, çalışma ekranında dokunma ve kaydırmanın ne yapacağını belirlemektedir; seçimler
 yalnızca çalışma ekranında geçerlidir. **Dokunma ve kaydırma** başlığının yanındaki **?** düğmesi
-kısa bir rehber açmaktadır.
+kısa bir rehber açar.
 
 <a id="tap-zones"></a>
 ### Dokunma bölgeleri
 
 **9 noktalı dokunma** (varsayılan açık) kart yüzeyini 3×3 bölgeye ayırmaktadır. **Kart tarafı**
-seçicisiyle **Soru** ve **Yanıt** tarafları ayrı ayrı ayarlanmaktadır; bir bölgeye dokunulup
-listeden bir işlem seçilir.
+seçicisiyle **Soru** ve **Yanıt** tarafları ayrı ayrı ayarlanır; bir bölgeye dokunulur ve listeden
+bir işlem seçilir.
 
 - Varsayılan olarak soru tarafında her bölge cevabı göstermektedir. Cevap tarafında sol sütun
   **Tekrar**, sağ sütun **İyi** işlemini yapmakta, orta sütuna işlem atanmamıştır.
@@ -294,12 +294,12 @@ atanmasını sağlamaktadır.
 **Yanıt düğmelerini göster** kapalıyken dokunma bölgeleri ile kaydırmanın ikisi birden kapatılırsa
 cevap düğmeleri kendiliğinden geri gelmektedir; böylece kartları cevaplamanın her zaman bir yolu
 kalır. Bölgelerin ve yönlerin işlemleri cevap veren hiçbir bölge veya yön bırakmayacak şekilde
-değiştirilirse sayfada **Kartları yanıtlamanın bir yolu kalmadı** uyarısı çıkmaktadır. Bu durumda **Kaydet**,
-cevap düğmelerini geri açarak kaydetmeyi önermektedir. Böyle bir ayar bir yedekten veya eski bir
-sürümden gelmişse çalışma ekranı cevap düğmelerini yine de göstermektedir.
+değiştirilirse sayfada **Kartları yanıtlamanın bir yolu kalmadı** uyarısı çıkar ve **Kaydet**,
+cevap düğmelerini geri açarak kaydetmeyi önerir. Böyle bir ayar bir yedekten veya eski bir
+sürümden gelmişse çalışma ekranı cevap düğmelerini yine de gösterir.
 
 **Ekran kontrolü › Yüzen Araçlar düğmesini göster**, tek elle kullanım için çalışma ekranına sabit
-bir **Araçlar** düğmesi eklemektedir. **Düğme konumu** ile sol veya sağ taraf seçilmektedir.
+bir **Araçlar** düğmesi eklemektedir. **Düğme konumu** ile sol veya sağ taraf seçilir.
 
 <a id="keyboard"></a>
 ### Klavye
@@ -318,12 +318,12 @@ kullanılmaktadır:
 
 Bir tuş şu şekilde değiştirilir:
 
-1. Satırdaki **Değiştir**'e dokunulur; kutuda **Bir tuşa bas** yazısı görünmektedir.
+1. Satırdaki **Değiştir**'e dokunulur; kutuda **Bir tuşa basın** yazar.
 2. Klavyede yeni tuşa basılır. Vazgeçmek için **İptal**'e dokunulur veya Esc'ye basılır.
 3. **Kaydet**'e dokunulur.
 
 Her tuş yalnızca bir işleme atanmalıdır; aynı tuş iki işleme verilirse kısayollar kaydedilirken
-varsayılanlarına dönmektedir. **Kısayolları sıfırla** düğmesi bütün tuşları ilk hâline getirmektedir.
+varsayılanlarına döner. **Kısayolları sıfırla** düğmesi bütün tuşları ilk hâline getirmektedir.
 
 Değiştirilemeyen tuşlar da bulunmaktadır:
 
@@ -351,31 +351,31 @@ almaktadır.
 | **Yazı ölçeği** (Kart tarayıcısı) | %100 | **Kartlarım** listesindeki yazıyı %75–%175 arasında ölçekler. |
 
 Uygulamanın kendi yazıları iPhone'un yazı boyutu ayarını da izlemektedir; VoiceOver düğmelerin
-adlarını okumaktadır.
+adlarını okur.
 
 <a id="data-management"></a>
 ## Veri yönetimi
 
 - **Otomatik yedekleme** (varsayılan açık): Koleksiyonda değişiklik olduysa uygulama yaklaşık yarım
-  saatte bir yedek almaktadır. **Yedekleri yönet** yedekleri göstermekte ve geri yüklemektedir. Bkz.
+  saatte bir yedek alır. **Yedekleri yönet** yedekleri gösterir ve geri yükler. Bkz.
   [Yedekler ve bakım](15-backups-and-maintenance.md#automatic-backups).
 - **Verileri dışa aktar** ve **Deste ve verileri içe aktar** tam ekran içe/dışa aktarma ekranlarını
   açmaktadır. Bkz. [İçe ve dışa aktarma](14-import-export.md).
-- **Veritabanını kontrol et** hiçbir şeyi değiştirmeden sorun aramaktadır; **Onar ve optimize et**
-  önce bulduklarını göstermekte, onaydan sonra yedek alıp onarmaktadır. Bkz.
+- **Veritabanını kontrol et** hiçbir şeyi değiştirmeden sorun arar; **Onar ve optimize et** önce
+  bulduklarını gösterir, onaydan sonra yedek alır ve onarır. Bkz.
   [Veritabanını kontrol etme](15-backups-and-maintenance.md#check-database) ve
   [Onarma](15-backups-and-maintenance.md#repair).
-- **Koleksiyonu sıfırla** kartları, desteleri ve çalışma geçmişinin tamamını silmekte, önce bir
-  güvenlik yedeği almaktadır. Bkz. [Koleksiyonu sıfırlama](15-backups-and-maintenance.md#reset-progress).
+- **Koleksiyonu sıfırla** kartları, desteleri ve çalışma geçmişinin tamamını siler; önce bir
+  güvenlik yedeği alır. Bkz. [Koleksiyonu sıfırlama](15-backups-and-maintenance.md#reset-progress).
 
 <a id="about"></a>
 ## Hakkında
 
-- **Yardım ve kullanım kılavuzu** bu kılavuzu açmaktadır. Kılavuz uygulamayla birlikte gelmekte ve
-  internet gerektirmemektedir.
-- **Gizlilik politikası** ve **Destek** tarayıcıda açılmaktadır. Destek kaydına kişisel sağlık verisi
+- **Yardım ve kullanım kılavuzu** bu kılavuzu açmaktadır. Kılavuz uygulamayla birlikte gelir ve
+  internet gerektirmez.
+- **Gizlilik politikası** ve **Destek** tarayıcıda açılır. Destek kaydına kişisel sağlık verisi
   veya parola yazılmamalıdır.
-- Grubun açıklamasında uygulamanın sürüm numarası yer almaktadır; destek isterken bu numaranın belirtilmesi
+- Grubun açıklamasında uygulamanın sürüm numarası yazar; destek isterken bu numaranın belirtilmesi
   gerekmektedir.
 
 TusAnkim bağımsız bir projedir; Anki paketleriyle çalışmakta, ancak Anki veya Ankitects ile

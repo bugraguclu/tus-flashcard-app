@@ -75,7 +75,7 @@ const docSchema = {
         <p>{step}</p>
         {article.slug === 'hizli-baslangic' && <figure class="quick-step-screen">
           <AppScreenshot screen={quickScreens[index]} loading="lazy" />
-          <figcaption>{['Hazır paket ekranı: 9.575 kart, 12 ders.', 'Deste seçimi ve soru: Cevabı göster düğmesi.', 'Cevap kontrolü ve hatırlama değerlendirmesi.'][index]}</figcaption>
+          <figcaption>{['Hazır paketin açılması: Kartları ücretsiz aç düğmesi.', 'Deste seçimi ve sorunun okunması: Cevabı göster düğmesi.', 'Cevabın kontrolü ve hatırlama durumunun değerlendirilmesi.'][index]}</figcaption>
         </figure>}
       </li>)}</ol>
       {intro.note && <p class="help-note">{intro.note}</p>}
@@ -92,7 +92,7 @@ const docSchema = {
 
     <section aria-labelledby="help-details-heading" class="help-detail-list">
       <h2 id="help-details-heading">Ayrıntılı anlatım</h2>
-      <p class="help-detail-hint">Her konu, başlığına dokunulduğunda açılmaktadır.</p>
+      <p class="help-detail-hint">Her konu başlığına dokunularak açılmaktadır.</p>
       {groups.map((group, index) => (
         <details data-help-detail>
           <summary id={`rehber-bolum-${index + 1}`}>{group.title}</summary>

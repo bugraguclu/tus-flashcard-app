@@ -144,7 +144,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
       <div class="lg:col-span-7 border-t border-line pt-5">
         <h3 class="display text-subsection text-ink">Doğru ve yanlış sayıları</h3>
         <p class="text-xs text-inkMuted mt-1">
-          Net, doğru sayısından yanlış sayısının dörtte biri çıkarılarak bulunmaktadır; 65 doğru ve 20 yanlış 60,00 net etmektedir. Her oturum 100, sınavın tamamı 200 sorudan oluşmaktadır.
+          4 yanlış 1 doğruyu götürür. Her oturum 100 sorudan, sınav toplam 200 sorudan oluşur.
         </p>
 
         <div class="mt-4 inline-flex flex-wrap gap-2 border-t border-line pt-4" role="group" aria-label="Giriş şekli">
@@ -422,7 +422,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
             Sonuç <em>yaklaşık ±1,5 puan</em> sapabilen bir tahmindir ve resmî sonuç belgesinin yerini tutmamaktadır.
           </p>
           <p>
-            <strong class="text-ink">Sıralama bandı da tahmindir.</strong> Sınava giren toplam aday sayısı ÖSYM tarafından yerleştirme sonuçlarında açıklanmamıştır. Bantlar 2026/2’deki 37.109 KTBT başvurusundan, 8.637 kontenjan ve 7.625 ilk yerleşenden ve ikincil bir kaynak olan AİS sonuç belgesindeki yaklaşık 34.129 geçerli adaydan türetilmiştir.
+            <strong class="text-ink">Sıralama bandı da tahmindir.</strong> Sınava giren toplam aday sayısı resmî yerleştirme PDF’lerinde yer almamaktadır. Bantlar 2026/2’deki 37.109 KTBT başvurusundan, 8.637 kontenjan ve 7.625 ilk yerleşenden ve ikincil bir kaynak olan AİS sonuç belgesindeki yaklaşık 34.129 geçerli adaydan türetilmiştir.
           </p>
         </div>
       </div>
@@ -462,7 +462,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
             <span class="text-inkMuted">Oturum başına ortalama (Temel / Klinik)</span>
             <strong class="font-bold text-ink tabular-nums" data-req-each>~65 / 100</strong>
           </div>
-          <div class="pt-3 border-t border-lineLight text-xs text-inkMuted leading-relaxed" data-req-tip>FSRS-6 simülasyonunda günde 60 yeni kartla 9.575 kartın ilk turu 160 gün sürmektedir. Kalan süre deneme eksiklerine ayrılabilir.</div>
+          <div class="pt-3 border-t border-lineLight text-xs text-inkMuted leading-relaxed" data-req-tip>FSRS-6 simülasyonuna göre günde 60 yeni kartla 9.575 kartın ilk turu 160 günde bitmekte, kalan süre deneme eksiklerine ayrılabilmektedir.</div>
         </div>
 
         <a
@@ -569,13 +569,13 @@ const OSYM_2026_2_BRANCH_ROWS = [
         <div class="border-t border-line pt-5">
           <h3 class="display text-base text-ink">YDS veya TIPDİL puanı</h3>
           <p class="text-xs text-inkMuted mt-2 leading-relaxed">
-            Yerleştirme için YDS’den ya da Sağlık Bakanlığı veya YÖK’ün yaptığı ya da yaptırdığı dil sınavından (TIPDİL) en az 50 puan gerekmektedir. Sonuç 5 yıl geçerlidir ve tercih aşamasında denetlenmektedir.
+            Yerleştirme için YDS’den ya da Sağlık Bakanlığı veya YÖK’ün yaptığı ya da yaptırdığı dil sınavından (TIPDİL) en az 50 puan alınmış olması gerekmektedir; sonuç 5 yıl geçerlidir ve tercih aşamasında kontrol edilmektedir.
           </p>
         </div>
         <div class="border-t border-line pt-5">
           <h3 class="display text-base text-ink">Dönemler arası taban puan farkı</h3>
           <p class="text-xs text-inkMuted mt-2 leading-relaxed">
-            Aynı dalın taban puanı dönemden döneme değişebilir. Bu nedenle önceki dönemlerin taban puanları, o dönemin sıralaması ve kontenjanıyla birlikte değerlendirilmelidir.
+            Aynı dalın taban puanı dönemden döneme değişebilmektedir; bu nedenle önceki dönemlerin taban puanları sıralama ve o dönemin kontenjanıyla birlikte değerlendirilmelidir.
           </p>
         </div>
         <div class="border-t border-line pt-5">
@@ -587,7 +587,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
         <div class="border-t border-line pt-5">
           <h3 class="display text-base text-ink">%5 Puan Kesintisi Kuralı</h3>
           <p class="text-xs text-inkMuted mt-2 leading-relaxed">
-            Uzmanlık eğitimi yönetmeliğine göre eğitime devam ederken sınava girenlerin yerleştirmeye esas puanından %5 düşülmektedir. Eğitimdeyken istifa edenlerde ve yerleştiği hâlde eğitime başlamayanlarda kesinti, takip eden ilk sınavda uygulanmaktadır. Örneğin kesinti öncesi 47,4 olan Klinik puanı, 47,4 × 0,95 hesabıyla 45,0 barajına inmektedir.
+            Uzmanlık eğitimine devam ederken sınava girenlerin yerleştirmeye esas puanından %5 düşülmektedir. Eğitimdeyken istifa edenlerde ve yerleştiği hâlde eğitime başlamayanlarda kesinti, takip eden ilk sınavda uygulanmaktadır. Kuralın dayanağı uzmanlık eğitimi yönetmeliğidir.
           </p>
         </div>
       </div>
@@ -959,7 +959,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
             '70 ve üzeri Klinik puanı, tahmini sıralama bantlarında ilk ~1.100 adaya karşılık gelmektedir.';
         } else if (target >= 60) {
           baseTip =
-            'FSRS-6 simülasyonunda günde 60 yeni kartla 9.575 kartın ilk turu 160 gün sürmektedir. Kalan süre deneme eksiklerine ayrılabilir.';
+            'FSRS-6 simülasyonuna göre günde 60 yeni kartla 9.575 kartın ilk turu 160 günde bitmekte, kalan süre deneme eksiklerine ayrılabilmektedir.';
         } else {
           baseTip =
             '45–60 puan aralığında ilk turda, son 6 TUS’ta konu kapsamı yüksek olan derslere öncelik verilebilir.';

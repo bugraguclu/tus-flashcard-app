@@ -56,7 +56,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
         TUS spot bilgiler nasıl kalıcı çalışılır?
       </h1>
       <p class="text-inkMuted mt-3 max-w-3xl leading-relaxed">
-        Bu sayfa, TUS spot bilgilerinin kartla çalışılmasını anlatmaktadır; 11 örnek spot kartı sayfada denenebilir.
+        Spot bilgi kartla çalışıldığında cevap gizli olduğu için bilginin önce akıldan getirilmesi gerekmektedir. Aşağıdaki 11 örnek spot kartı sayfada denenebilmektedir.
         Kartlar <strong>{fmtInt(catalog.totals.cards)} kart</strong>, <strong>{fmtInt(catalog.totals.notes)} not</strong>,
         <strong>{catalog.totals.courses} ders</strong> ve <strong>{catalog.totals.topicSubdecks} konu alt destesi</strong> içeren arşivin
         2026/2 sınavı öncesindeki sürümünden seçilmiştir.
@@ -78,15 +78,15 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
 
       <div class="mt-6 grid md:grid-cols-3 gap-x-10 gap-y-8">
         <div class="border-t border-line pt-5 space-y-2">
-          <h3 class="display text-base text-ink">Aktif hatırlama</h3>
+          <h3 class="display text-base text-ink">Önce cevabın gizlenmesi ve hatırlanması</h3>
           <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-            Aktif hatırlama, bilginin cevap görülmeden akıldan getirilmesidir. Boşluk doldurma kartı ilk tetkik, özgül antikor ya da anatomik seviye gibi kritik bir ayrımı gizlemektedir; kart önce yanıtlanmakta, ardından cevap kontrol edilmektedir.
+            Boşluk doldurma kartı ilk tetkik, özgül antikor ya da anatomik seviye gibi kritik bir ayrımı gizlemektedir. Kart önce yanıtlanmakta, ardından cevap kontrol edilmektedir.
           </p>
         </div>
         <div class="border-t border-line pt-5 space-y-2">
           <h3 class="display text-base text-ink">Aralıklı tekrar</h3>
           <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-            FSRS-6, bir kartın bir sonraki tekrar gününü hesaplayan zamanlama yöntemidir. İyi bilinen kartların aralığı haftalara uzamakta, karıştırılan kartlar ise daha sık gösterilmektedir. Günde 60 yeni kartla 9.575 kartın ilk turu 160 gün sürmektedir.
+            FSRS-6 iyi bilinen kartların aralığını haftalara uzatmakta, karıştırılan kartları ise daha sık göstermektedir. Günde 60 yeni kartla 9.575 kartın ilk turu 160 günde bitmektedir.
           </p>
         </div>
         <div class="border-t border-line pt-5 space-y-2">
@@ -109,7 +109,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
           </h2>
           <p class="text-sm text-inkMuted mt-2 leading-relaxed">
             11 kartın tamamı TusAnkim tarafından hazırlanmıştır ve telifli soru metni ya da şık içermemektedir.
-            Boşluk önce akıldan yanıtlanmalı, ardından “Cevabı göster” ile kontrol edilmelidir.
+            Boşluk önce akıldan yanıtlanmalı, ardından “Cevabı Göster” ile kontrol edilmelidir.
           </p>
         </div>
         <div class="flex flex-wrap gap-2" role="group" aria-label="Temel veya Klinik kartları filtrele">
@@ -210,7 +210,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
     <div class="pt-8 border-t border-line space-y-4">
       <div class="max-w-3xl">
         <h2 class="display text-section tracking-tightest text-ink">
-          9.575 kartın derslere dağılımı
+          9.575 kart derslere nasıl dağılmaktadır?
         </h2>
         <p class="text-sm text-inkMuted mt-2 leading-relaxed">
           Katalogda <strong>12 ders</strong> bulunmaktadır: <strong>{fmtInt(catalog.totals.temelCards)} Temel</strong>, <strong>{fmtInt(catalog.totals.klinikCards)} Klinik</strong> ve

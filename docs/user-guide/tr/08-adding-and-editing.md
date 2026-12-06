@@ -20,8 +20,8 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 # Kart ekleme ve düzenleme
 
-Kartlar **Not ekle** ekranında yazılan nottan üretilmektedir; uygulama, seçilen not türüne göre bir
-nottan bir veya daha fazla kart oluşturmaktadır (bkz.
+Kartlar **Not ekle** ekranında yazılmaktadır. Bu ekranda bir not yazılmakta, uygulama da seçilen not
+türüne göre nottan bir veya daha fazla kart üretmektedir (bkz.
 [Temel kavramlar](02-key-concepts.md#notes-and-cards)). Var olan bir not düzenlenirken aynı ekran
 **Kartı düzenle** adıyla açılmaktadır.
 
@@ -32,7 +32,7 @@ nottan bir veya daha fazla kart oluşturmaktadır (bkz.
 Yeni not eklemek için şu yollar kullanılmaktadır:
 
 - **Desteler** sekmesinde alt çubuğun ortasındaki **＋** düğmesi › **Kart ekle**.
-- Bir destenin **•••** düğmesi › **Kart ekle**; not doğrudan o desteye eklenmektedir.
+- Bir destenin **•••** düğmesi › **Kart ekle**; not doğrudan o desteye gider.
 - **Kartlarım** ekranında **＋ Yeni not** (veya **＋ Yeni kart**) düğmesi.
 - Çalışma sırasında üstteki **⋮** düğmesi veya **Araçlar** › **Not ekle**.
 
@@ -47,12 +47,12 @@ varsa **Değişiklikler atılsın mı?** sorusu gelmektedir; boş bir yeni notta
 
 Ekranın en üstünde iki satır bulunmaktadır:
 
-- **Tür:** Notun türü (örneğin **Temel** veya **Boşluklu**); dokunularak değiştirilmektedir.
-  Listenin altındaki **Not türlerini yönet…** [Not türleri](09-note-types.md#note-types-list)
-  ekranını açmaktadır. Uygulama her deste için en son kullanılan türü hatırlamaktadır.
-- **Deste:** Kartların gideceği deste. Dokunulduğunda deste ağacı açılmaktadır; ağaçta arama
-  yapılabilmekte veya **＋** ile yeni bir deste oluşturulup hemen seçilebilmektedir. Filtrelenmiş
-  desteler ve TUS Kartları desteleri bu listede yer almamaktadır.
+- **Tür:** Notun türü (örneğin **Temel** veya **Boşluklu**); dokunularak değiştirilir. Listenin
+  altındaki **Not türlerini yönet…** [Not türleri](09-note-types.md#note-types-list) ekranını açar.
+  Uygulama her deste için en son kullanılan türü hatırlar.
+- **Deste:** Kartların gideceği deste. Dokunulduğunda deste ağacı açılır; ağaçta arama yapılabilir
+  veya **＋** ile yeni bir deste oluşturulup hemen seçilebilir. Filtrelenmiş desteler ve TUS
+  Kartları desteleri listede yer almaz.
 
 Ekran bir destenin menüsünden açıldıysa o desteyle açılmaktadır. Diğer durumlarda **Ayarlar › Genel
 › Düzenleme › Yeni kartların destesi** ayarına göre çalışılan deste (**Geçerli deste**) veya
@@ -206,8 +206,8 @@ sürece sekmeden sekmeye aynı yerde, aynı boyutta kalmaktadır.
   metin **Kenarlı**, renkli plaka üzerinde **Etiket** ya da **Düz** olabilmektedir. Metin dokunularak
   değiştirilmekte, sürüklenerek taşınmakta ve köşesindeki 🗑 ile silinmektedir.
 
-Sekmeler istenen sırayla kullanılabilmekte ve yeniden açılabilmektedir. Kırpma sonradan
-genişletilebilmekte, çizimler fotoğrafla birlikte taşınmakta ve döndürülmektedir. Kırpmanın dışında kalan
+Sekmeler istenen sırayla kullanılabilmekte ve yeniden açılabilmektedir: kırpma sonradan
+genişletilebilmekte, çizimler fotoğrafla birlikte taşınmakta ve dönmektedir. Kırpmanın dışında kalan
 çizimler eklenen görsele girmemektedir. Saat düğmesiyle orijinal fotoğrafa dönüş de geri
 alınabilmektedir. **Ekle** fotoğrafı alana eklemektedir: hiç değiştirilmemiş bir fotoğraf seçildiği
 gibi, tam çözünürlükte, düzenlenmiş fotoğraf ise uzun kenarı en çok 2000 piksel olacak şekilde
@@ -219,15 +219,15 @@ eklenmektedir. **Vazgeç** değişiklikleri atmadan önce onay istemektedir.
 📎 › **Boş tuvale çiz** çizim sayfasını doğrudan, son çizimdeki kağıtla açmaktadır. Çizim parmakla
 yapılmakta, alttaki çubukta **Kalem**, yarı saydam **Fosforlu**, dokunduğu yeri silen **Silgi**,
 **Metin** ve **Diğer** araçları bulunmaktadır. Araçların altında renkler ve üç boy yer almakta, her
-araç kendi renk ve boyunu hatırlamaktadır. Sayfanın üstündeki ↶ geri almakta, ↷ yinelemekte, 🗑
-ise onay istedikten sonra sayfayı temizlemektedir (bu işlem de geri alınabilmektedir).
+araç kendi renk ve boyunu hatırlamaktadır. Sayfanın üstündeki ↶ ve ↷ geri almakta ve yinelemekte,
+🗑 ise onay istedikten sonra sayfayı temizlemektedir (bu işlem de geri alınabilir).
 
 **Metin** seçiliyken sayfaya dokunulur, metin yazılır ve **Ekle** düğmesine dokunulur. Metin
-sürüklenerek taşınmakta ve dokunularak değiştirilmektedir. Seçili metnin rengi ve boyu alttan
-değiştirilmekte, metin köşesindeki 🗑 ile silinmektedir. **Diğer**'de **Ok**, **Dikdörtgen**, **Elips**,
+sürüklenerek taşınmakta, dokunularak değiştirilmekte; seçili metnin rengi ve boyu alttan
+değiştirilmekte ve köşesindeki 🗑 ile silinmektedir. **Diğer**'de **Ok**, **Dikdörtgen**, **Elips**,
 bir yeri dolu kutuyla kapatan **Ört** ve galeriden **Görsel ekle** bulunmaktadır. Şekiller sayfada
-sürüklenerek çizilmektedir. Eklenen görsel sürüklenerek taşınmakta, alttaki üç boyla
-büyütülüp küçültülmekte ve köşesindeki 🗑 ile silinmektedir; silgi görselleri etkilememektedir.
+sürüklenerek çizilmektedir. Eklenen görsel sürüklenerek taşınmakta, alttaki üç boyla büyütülüp
+küçültülmekte ve köşesindeki 🗑 ile silinmektedir; silgi görselleri etkilememektedir.
 
 Başlığın altındaki sayfa satırına (ör. **Düz · Beyaz · Yatay**) dokunularak **Kağıt** (Düz, Kareli,
 Çizgili, Noktalı), **Zemin** (Beyaz, Krem, Koyu) ve **Biçim** (Yatay, Kare, Dikey)
@@ -240,11 +240,11 @@ düzenle** seçilmektedir.
 <a id="tags"></a>
 ## Etiketler
 
-Etiketler, notlara verilen serbest adlardır ve **Etiketler:** satırından eklenmektedir. Listede
-etiketler işaretlenmekte, aramayla süzülmekte veya **＋** ile yeni etiket yazılmaktadır; birden fazla etiket
-boşlukla ayrılmaktadır. Alt etiket için `::` kullanılmaktadır: `farmakoloji::antibiyotik` listede
+Etiketler **Etiketler:** satırından eklenmektedir. Listeden etiketler işaretlenebilmekte, aramayla
+süzülebilmekte veya **＋** ile yeni etiket yazılabilmektedir; birden fazla etiket boşlukla
+ayrılmaktadır. Alt etiket için `::` kullanılmaktadır: `farmakoloji::antibiyotik` listede
 **farmakoloji › antibiyotik** olarak görünmektedir. `marked` etiketi notu yıldızlı (işaretli)
-yapmaktadır. **Onayla** seçimi nota uygulamaktadır. Etiketler not kaydedildiğinde saklanmakta ve
+yapmaktadır. **Onayla** seçimi nota uygulamaktadır; etiketler not kaydedildiğinde saklanmakta ve
 kayıttan sonra yazılan bir sonraki nota da geçmektedir.
 
 <a id="sticky-fields"></a>
@@ -269,8 +269,8 @@ bulunabilmektedir.
 ## Önizleme
 
 Üstteki göz düğmesi notu kartta görüneceği gibi göstermekte ve **Soru** ile **Cevap** arasında
-geçiş sağlamaktadır. Önizleme yalnızca notun ilk kartını göstermekte (ters kartı veya
-`c2` boşluğunu göstermemektedir) ve yazarak cevap kutusunu içermemektedir.
+geçiş sağlamaktadır. Önizleme yalnızca notun ilk kartını göstermekte (ters kartı veya `c2`
+boşluğunu göstermemekte) ve yazarak cevap kutusunu içermemektedir.
 
 <a id="save-and-undo"></a>
 ## Kaydetme ve geri alma
@@ -308,8 +308,8 @@ geçerlidir; **Bitti**'ye dokunulduktan sonra silme geri alınamamaktadır.
 <a id="catalog-notes"></a>
 ## TUS Kartları notları
 
-Hazır TUS Kartları paketindeki notlar başka bir desteye taşınamaz, türleri değiştirilemez ve bu
-notlar silinemez. Paket tam kurulu değilse yalnızca etiketleri değiştirilebilmektedir; alanlar salt
+Hazır TUS Kartları paketindeki notlar başka bir desteye taşınamamakta, türleri değiştirilememekte
+ve silinememektedir. Paket tam kurulu değilse yalnızca etiketleri değiştirilebilmekte, alanlar salt
 okunur kalmaktadır. Ayrıntılar: [TUS Kartları paketi](17-tus-card-pack.md#editing).
 
 ## İlgili konular

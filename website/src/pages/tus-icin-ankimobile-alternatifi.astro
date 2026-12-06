@@ -34,7 +34,7 @@ const COMPARISON_ROWS = [
   },
   {
     feature: 'Seçili demo soruları',
-    ankimobile: 'Boş gelmektedir; hazır TUS sorusu ya da destesi bulunmamaktadır',
+    ankimobile: 'Boş gelir; hazır TUS sorusu ya da destesi bulunmaz',
     tusankim: 'Üç seçenekte de açık',
   },
   {
@@ -114,10 +114,10 @@ const COMPARISON_ROWS = [
     <!-- Main Comparison Table -->
     <div class="space-y-4">
       <h2 class="display text-section tracking-tightest text-ink">
-        AnkiMobile ve TusAnkim arasındaki farklar
+        AnkiMobile ile TusAnkim arasındaki farklar nelerdir?
       </h2>
       <p class="text-sm text-inkMuted max-w-3xl leading-relaxed">
-        İki uygulama da Anki’nin açık dosya biçimlerini (<code>.apkg</code>, <code>.colpkg</code>) okumaktadır; aralarındaki temel farklar fiyat, hazır TUS kartları ve senkronizasyondur.
+        İki uygulama da Anki’nin açık dosya biçimlerini (<code>.apkg</code>, <code>.colpkg</code>) okumaktadır; aralarındaki temel farklar fiyat, hazır TUS kartları ve eşitlemedir.
       </p>
 
       <div
@@ -153,7 +153,7 @@ const COMPARISON_ROWS = [
     <!-- 3-Segment Access Summary -->
     <div class="space-y-4 pt-6 border-t border-line">
       <h2 class="display text-section tracking-tightest text-ink">
-        TusAnkim fiyat seçenekleri
+        TusAnkim ücretli midir?
       </h2>
       <p class="text-sm text-inkMuted leading-relaxed">Kişisel destelerle ücretsiz çalışılabilmektedir. Üç planın ayrıntıları <a href="/fiyatlar/" class="text-link">Fiyatlar</a> sayfasında yer almaktadır.</p>
       <div class="grid md:grid-cols-3 gap-x-10 gap-y-8">
@@ -161,22 +161,22 @@ const COMPARISON_ROWS = [
           <div class="text-xs font-bold text-teal">0 TL</div>
           <h3 class="display text-lg text-ink">Ücretsiz</h3>
           <p class="text-sm text-inkMuted leading-relaxed">
-            Kişisel desteler <code>.apkg</code>/<code>.colpkg</code> dosyalarıyla içe ve dışa aktarılmaktadır. Günde 100 kart
-            reklamsız çalışılmakta, limit aşıldığında reklam gösterilmektedir. FSRS-6, Kronometre ve seçili demo soruları açıktır.
+            Kişisel desteler <code>.apkg</code>/<code>.colpkg</code> dosyalarıyla içe ve dışa aktarılır. Günde 100 kart
+            reklamsız çalışılır, limit aşıldığında reklam gösterilir. FSRS-6, Kronometre ve seçili demo soruları açıktır.
           </p>
         </div>
         <div class="border-t border-line pt-5 space-y-2">
           <div class="text-xs font-bold text-teal">Aylık 100 TL</div>
           <h3 class="display text-lg text-ink">Gold</h3>
           <p class="text-sm text-inkMuted leading-relaxed">
-            Reklam ve kart limiti bulunmaz. İnternetsiz çalışma ve cihazda otomatik yedek içerir.
+            Reklam ve kart limiti bulunmaz. İnternetsiz çalışma ve cihazda otomatik yedek içerir; web ile senkronizasyon yakında eklenecektir.
           </p>
         </div>
         <div class="border-t-2 border-ink pt-5 space-y-2">
           <div class="text-xs font-bold text-teal">Tek seferlik 2.000 TL</div>
           <h3 class="display text-lg text-ink">Çalışma Kartları</h3>
           <p class="text-sm text-inkMuted leading-relaxed">
-            Gold’daki özelliklere ek olarak 12 ders ve 106 alt destedeki <strong>9.575 karta</strong> (7.721 not) ömür boyu erişim ve destek taleplerinde öncelik içermektedir.
+            Gold’daki özelliklere ek olarak 12 ders ve 106 alt destedeki <strong>9.575 karta</strong> (7.721 not) ömür boyu erişim ve destek taleplerinde öncelik içerir.
           </p>
         </div>
       </div>
@@ -185,7 +185,7 @@ const COMPARISON_ROWS = [
     <!-- Android & Desktop Web Preview Bridge + Honest Limitations -->
     <div class="grid lg:grid-cols-2 gap-x-10 gap-y-8">
       <div class="border-t border-line pt-5 space-y-3">
-        <h2 class="display text-lg text-ink">Android, Mac ve Windows’ta kullanım</h2>
+        <h2 class="display text-lg text-ink">Android, Mac ya da Windows’ta nasıl kullanılır?</h2>
         <p class="text-sm text-inkMuted leading-relaxed">
           Bu cihazlarda TusAnkim tarayıcıdan kullanılır; <strong>iPhone</strong> uygulaması ve web sürümü birlikte çalışır. Android uygulaması bulunmamaktadır.
           Web sürümü Android telefonda, iPad’de ve bilgisayarda kurulum yapılmadan açılır. Hesap açıldığında desteler ve çalışma geçmişi iPhone ile web arasında senkronize edilir; hesap açılmazsa veriler kullanılan cihazda saklanır. Seçili demo soruları da aynı uygulamada denenebilir.
@@ -209,7 +209,7 @@ const COMPARISON_ROWS = [
       </div>
 
       <div class="border-t border-line pt-5 space-y-3">
-        <h2 class="display text-lg text-ink">AnkiMobile’ın daha uygun olduğu durumlar</h2>
+        <h2 class="display text-lg text-ink">AnkiMobile hangi durumlarda daha uygundur?</h2>
         <ul class="space-y-2 text-sm text-inkMuted list-disc pl-5 leading-relaxed">
           <li>
             <strong class="text-ink">Anki masaüstüyle AnkiWeb üzerinden senkronizasyon gerektiğinde.</strong> TusAnkim kendi hesabıyla iPhone ile web arasında senkronize eder;
@@ -220,7 +220,7 @@ const COMPARISON_ROWS = [
             betikleri çalıştırmamaktadır ve Anki’nin bütün özelliklerini karşıladığını iddia etmemektedir.
           </li>
           <li>
-            <strong class="text-ink">Hazır BKA TUS paketindeki ilerlemenin dışa aktarılması gerektiğinde.</strong> Kişisel desteler dışa aktarılabilir;
+            <strong class="text-ink">Hazır BKA TUS paketindeki ilerlemenin dışa aktarılması gerektiğinde.</strong> Kişisel desteler dışa aktarılabilmekte,
             hazır BKA TUS paketindeki ilerleme ise <code>.apkg</code>/<code>.colpkg</code> olarak dışa aktarılamamaktadır.
           </li>
         </ul>

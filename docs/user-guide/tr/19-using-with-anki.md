@@ -1,7 +1,7 @@
 ---
 id: anki
 title: Anki ile birlikte kullanma
-summary: Anki'deki destelerin TusAnkim'e taşınması, Anki'ye geri götürülmesi ve iki uygulama arasındaki başlıca farklar.
+summary: Anki'deki destelerin TusAnkim'e taşınması, Anki'ye geri götürülmesi ve iki uygulama arasındaki farklar.
 order: 19
 web_path: /yardim/anki-ile-kullanma
 app_help: help?article=anki
@@ -15,7 +15,7 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 TusAnkim, Anki'nin paket dosyalarını okumakta ve yazmaktadır. Anki masaüstü, AnkiMobile veya
 AnkiDroid'de hazırlanan desteler TusAnkim'e getirilebilir, TusAnkim'de çalışılan desteler de
-yeniden Anki'ye götürülebilir. Taşıma dosyayla yapılmaktadır; iki uygulama arasında otomatik eşitleme
+yeniden Anki'ye götürülebilir. Taşıma dosyayla yapılır; iki uygulama arasında otomatik eşitleme
 bulunmamaktadır.
 
 > TusAnkim bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir. "Anki" adı burada
@@ -31,7 +31,7 @@ bulunmamaktadır.
 | `.csv`, `.tsv`, `.txt` | Metin satırları; Anki'nin `#` ile başlayan başlık satırları desteklenir | Seçilen not türü ve desteye notlar olarak eklenir veya mevcut notları günceller. |
 
 `.zip` uzantılı bir deste paketi de dosya seçiciden veya web sürümünde sürükleyip bırakarak
-açılabilmektedir; uygulama bu dosyayı `.apkg` gibi okumaktadır.
+açılabilmektedir; uygulama bu dosyayı `.apkg` gibi okur.
 
 <a id="move-whole-collection"></a>
 ## Anki'deki koleksiyonun tamamını taşımak
@@ -43,16 +43,16 @@ Anki'deki bütün içeriğin TusAnkim'e getirilmesi için şu adımlar izlenir:
 2. Dosya AirDrop, iCloud Drive veya bilgisayardan **Dosyalar** uygulamasına kopyalama yoluyla
    iPhone'a aktarılır.
 3. **Dosyalar**'da dosyaya dokunulur ve paylaşım menüsünden TusAnkim seçilir. Aynı işlem
-   TusAnkim'de **Desteler › ••• › İçe aktar › Dosya seç** yoluyla da yapılabilir.
+   TusAnkim'de **Desteler › ⋮ › İçe aktar › Dosya seç** yoluyla da yapılabilir.
 4. **Koleksiyon değiştirilsin mi?** sorusu onaylandığında TusAnkim önce mevcut koleksiyonun bir
    güvenlik yedeğini alır, ardından paketi yükler.
 5. İşlem bitince **İçe aktarma günlüğü** kaç kartın, tekrar kaydının ve medya dosyasının
    geldiğini gösterir. Ekrandan **Tamamlandı** ile çıkılır.
 
 Koleksiyon paketi yalnızca kartları, desteleri ve geçmişi değiştirmektedir. Uygulama ayarları,
-Kronometre oturumları ve cihazdaki medya dosyaları yerinde kalmaktadır.
+Kronometre oturumları ve cihazdaki medya dosyaları yerinde kalır.
 
-> **Dikkat:** TusAnkim'de daha önce çalışılmış kartlar varsa koleksiyon paketi bu kartları silmektedir.
+> **Dikkat:** TusAnkim'de daha önce çalışılmış kartlar varsa koleksiyon paketi bu kartları siler.
 > Yalnızca bazı destelerin eklenmesi için bir sonraki bölümdeki deste paketi kullanılmalıdır.
 
 <a id="bring-some-decks"></a>
@@ -73,25 +73,25 @@ Kronometre oturumları ve cihazdaki medya dosyaları yerinde kalmaktadır.
 3. **İçe aktar** düğmesine dokunulur. Paketli her içe aktarmadan önce otomatik bir güvenlik yedeği
    alınmaktadır.
 
-Aynı paketin ikinci kez içe aktarılması kartları çoğaltmamaktadır, çünkü notlar benzersiz kimlikleriyle
-tanınmaktadır. Güncelleme yalnızca not içeriğini ve etiketleri değiştirmekte, TusAnkim'deki çalışma
-durumu korunmaktadır.
+Aynı paketin ikinci kez içe aktarılması kartları çoğaltmaz, çünkü notlar benzersiz kimlikleriyle
+tanınmaktadır. Güncelleme yalnızca not içeriğini ve etiketleri değiştirir; TusAnkim'deki çalışma
+durumu korunur.
 
 <a id="shared-decks"></a>
 ## Başkalarının paylaştığı desteler
 
 İnternetten indirilen bir `.apkg` dosyası da aynı yolla içe aktarılmaktadır. Desteyi hazırlayan
 kişinin çalışma geçmişiyle başlanmaması için **Çalışma ilerlemesini içe aktar** seçeneği
-kapatıldığında kartlar yeni olarak gelmektedir.
+kapatılır ve kartlar yeni olarak gelir.
 
 Bazı paylaşılan destelerin kart şablonlarında JavaScript kodu bulunmaktadır. TusAnkim güvenlik
-nedeniyle kartlardaki kodları çalıştırmamaktadır; bu tür kartlar sade hâlde görünebilmektedir. Bkz.
+nedeniyle kartlardaki kodları çalıştırmaz; bu tür kartlar sade hâlde görünebilir. Bkz.
 [Not türleri ve kart şablonları](09-note-types.md).
 
 <a id="back-to-anki"></a>
 ## TusAnkim'den Anki'ye götürmek
 
-1. **Desteler › ••• › Dışa aktar** ekranı açılır.
+1. **Desteler › ⋮ › Dışa aktar** ekranı açılır.
 2. Biçim seçilir:
    - Bütün desteler seçiliyken **Anki Koleksiyon Paketi (.colpkg)**, koleksiyonun tamamını çalışma
      geçmişiyle birlikte taşır.
@@ -110,7 +110,7 @@ kartlar kendi destelerinde dışa aktarılmaktadır. Ayrıntılar: [İçe ve dı
 
 TusAnkim ile Anki arasında eşitleme olmadığı için aynı kartlar iki yerde çalışıldığında iki ayrı
 geçmiş oluşmakta ve bu geçmişler birleştirilememektedir. Bir deste paketinin yeniden içe
-aktarılması not içeriğini güncellemekte, ancak TusAnkim'deki çalışma durumunu değiştirmemektedir. Bu nedenle
+aktarılması not içeriğini günceller, ancak TusAnkim'deki çalışma durumunu değiştirmez. Bu nedenle
 şu yol izlenmelidir:
 
 - Kartlar **tek bir ana uygulamada** çalışılır.
@@ -121,7 +121,7 @@ aktarılması not içeriğini güncellemekte, ancak TusAnkim'deki çalışma dur
 ## Anki'den farklı çalışan yerler
 
 TusAnkim, Anki'nin dosya biçimleriyle ve temel çalışma davranışıyla uyumlu olacak şekilde
-geliştirilmektedir, ancak Anki'nin her özelliğini içermemektedir. Başlıca farklar şunlardır:
+geliştirilmektedir, ancak Anki'nin her özelliğini içermez. Başlıca farklar şunlardır:
 
 | Konu | TusAnkim'de |
 | --- | --- |
@@ -147,8 +147,8 @@ Yalnızca TusAnkim'de bulunan özellikler hazır [TUS Kartları paketi](17-tus-c
 
 Boyut sınırları [İçe ve dışa aktarma](14-import-export.md#limits) makalesinde listelenmiştir.
 Metin dosyalarının UTF-8 olarak kaydedilmesi gerekmektedir; başka bir kodlamayla kaydedilen
-dosyalarda Türkçe harfler bozuk görünmektedir. Çok büyük paketlerin içe aktarılması birkaç dakika
-sürebilmekte ve bu sırada uygulamanın açık tutulması gerekmektedir.
+dosyalarda Türkçe harfler bozuk görünür. Çok büyük paketlerin içe aktarılması birkaç dakika
+sürebilir ve bu sırada uygulamanın açık tutulması gerekir.
 
 ## İlgili konular
 

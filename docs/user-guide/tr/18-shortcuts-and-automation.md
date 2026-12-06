@@ -28,7 +28,7 @@ Sık çalışılan bir deste Apple **Kestirmeler** uygulamasına eklenebilmekted
 1. **Desteler** ekranında destenin **•••** menüsü açılır ve **Kısayol oluştur**'a dokunulur.
 2. iPhone'un açtığı sayfada kestirme eklenir.
 3. Kestirme **Kestirmeler** uygulamasından, ana ekrana eklenen simgeden veya Siri'ye destenin adı
-   söylenerek çalıştırılır; TusAnkim o desteyle doğrudan çalışma ekranında açılmaktadır.
+   söylenerek çalıştırılır. TusAnkim o desteyle doğrudan çalışma ekranında açılır.
 
 Ayrıntılar: [Desteler](04-decks.md#deck-shortcut).
 
@@ -38,7 +38,7 @@ Ayrıntılar: [Desteler](04-decks.md#deck-shortcut).
 <a id="url-automation"></a>
 ## tusankim:// bağlantıları
 
-iPhone'da `tusankim://` ile başlayan bir bağlantı TusAnkim'i açmaktadır. İki işlem desteklenmektedir:
+iPhone'da `tusankim://` ile başlayan bir bağlantı TusAnkim'i açmaktadır. İki işlem desteklenir:
 
 | İşlem | Bağlantı | Ne olur? |
 | --- | --- | --- |
@@ -101,14 +101,14 @@ tusankim://x-callback-url/search?query=deck%3AFarmakoloji%20is%3Adue
 ```
 
 **Kartlarım** ekranı `query` değerindeki aramayla açılmaktadır; bu örnek Farmakoloji destesinde
-zamanı gelmiş kartları getirmektedir. Arama yazımı [Kartlarım ve arama](10-browser-and-search.md)
+zamanı gelmiş kartları getirir. Arama yazımı [Kartlarım ve arama](10-browser-and-search.md)
 makalesinde anlatılmıştır.
 
 <a id="x-callback"></a>
 ### Geri dönüş bağlantısı ve güvenlik
 
 `x-success`, not kaydedildikten sonra başka bir yere, örneğin kestirmenin sonraki adımına
-yönlendirmektedir. Güvenlik nedeniyle yalnızca iki tür bağlantı kabul edilmektedir:
+yönlendirmektedir. Güvenlik nedeniyle yalnızca iki tür bağlantı kabul edilir:
 
 - `https://` ile başlayan bir web adresi (içinde kullanıcı adı veya parola olmadan),
 - `shortcuts://x-callback-url/…` ile başlayan bir Kestirmeler bağlantısı.
@@ -116,9 +116,9 @@ yönlendirmektedir. Güvenlik nedeniyle yalnızca iki tür bağlantı kabul edil
 Örnek: `x-success=shortcuts%3A%2F%2Fx-callback-url%2Frun-shortcut%3Fname%3DSonraki`
 
 Başka her bağlantı (`http://`, `file:`, `data:`, yeniden `tusankim://` gibi) sessizce yok
-sayılmaktadır; not yine kaydedilmekte, ancak geri dönüş yapılmamaktadır. Not kaydedilmeden
-çıkılırsa geri dönüş bağlantısı açılmamaktadır. Tabloda olmayan değerler (ör. `x-error`,
-`x-cancel`, `dupes`) kullanılmamaktadır.
+sayılmaktadır; not yine kaydedilir, ancak geri dönüş olmaz. Not kaydedilmeden çıkılırsa geri
+dönüş bağlantısı açılmaz. Tabloda olmayan değerler (ör. `x-error`, `x-cancel`, `dupes`)
+kullanılmaz.
 
 <a id="web-version"></a>
 ## Web sürümü
@@ -144,40 +144,40 @@ uygulama iPhone uygulamasıdır. Web sürümünde farklı olanlar şunlardır:
 ### Ana ekrana veya masaüstüne yükleme
 
 Web sürümü uygulama gibi yüklenebilmektedir: iPhone'da Safari'nin paylaş menüsünden ana ekrana
-eklenmekte, bilgisayarda tarayıcının adres çubuğundaki veya menüsündeki yükleme seçeneği
-kullanılmaktadır. Yüklenen uygulama kendi penceresinde açılmakta; simgesinin kısayol menüsünde
-**Desteler**, **Kart ekle** ve **İstatistikler** bulunmaktadır. Bilgisayarda yüklü uygulamayla bir `.apkg`, `.colpkg`,
+eklenir, bilgisayarda tarayıcının adres çubuğundaki veya menüsündeki yükleme seçeneği kullanılır.
+Yüklenen uygulama kendi penceresinde açılır. Simgesinin kısayol menüsünde **Desteler**, **Kart
+ekle** ve **İstatistikler** bulunur. Bilgisayarda yüklü uygulamayla bir `.apkg`, `.colpkg`,
 `.csv`, `.tsv` veya `.txt` dosyası açıldığında **İçe aktar** ekranı o dosyayla açılmaktadır.
 
 <a id="offline"></a>
 ### İnternetsiz açılış
 
 Site bir kez açıldıktan sonra uygulama internet bağlantısı olmadan da başlamaktadır. Bağlantı
-varken açıldığında yeni sürüm kendiliğinden yüklenmektedir.
+varken açıldığında yeni sürüm kendiliğinden gelir.
 
 <a id="web-reminders"></a>
 ### Hatırlatmalar
 
 Çalışma hatırlatması web sürümünde yalnızca uygulama bir sekmede açıkken gelmektedir (sekme arka
-planda olabilir). İzin **Ayarlar › Bildirimler** anahtarı açılarak verilmektedir. Bkz.
+planda olabilir). İzin **Ayarlar › Bildirimler** anahtarı açılarak verilir. Bkz.
 [Ayarlar](16-settings.md#notifications).
 
 <a id="drag-and-drop"></a>
 ### Sürükleyip bırakarak içe aktarma
 
-Bir deste dosyası tarayıcı penceresinin üstüne sürüklenip **İçe aktarmak için bırakın** yazısı
-çıkınca bırakıldığında **İçe aktar** ekranı o dosyayla açılmaktadır. `.apkg`, `.colpkg`, `.zip`, `.csv`,
+Bir deste dosyası tarayıcı penceresinin üstüne sürüklenir ve **İçe aktarmak için bırakın** yazısı
+çıkınca bırakılır; **İçe aktar** ekranı o dosyayla açılır. `.apkg`, `.colpkg`, `.zip`, `.csv`,
 `.tsv` ve `.txt` dosyaları kabul edilmektedir; başka bir dosya bırakıldığında **Bilinmeyen dosya
-biçimi** uyarısı çıkmaktadır. Bkz. [İçe ve dışa aktarma](14-import-export.md).
+biçimi** uyarısı çıkar. Bkz. [İçe ve dışa aktarma](14-import-export.md).
 
 <a id="web-panels"></a>
 ### Geniş pencerede paneller
 
 iPhone'da alttan açılan ve aşağı çekilerek kapanan paneller, tarayıcı penceresi genişken
 (bilgisayarda veya tablette) ekranın ortasında bir pencere olarak açılmaktadır. Pencere sağ
-üstteki **×** ile, Esc tuşuyla veya pencerenin dışına tıklanarak kapatılmaktadır. Panelin içinde
-bir liste ya da saat seçici açıksa Esc önce onu kapatmakta, panel açık kalmaktadır. Dar bir
-pencerede (ör. telefonun tarayıcısında) paneller iPhone'daki gibi alttan açılmaktadır.
+üstteki **×** ile, Esc tuşuyla veya pencerenin dışına tıklanarak kapatılır. Panelin içinde bir
+liste ya da saat seçici açıksa Esc önce onu kapatır ve panel açık kalır. Dar bir pencerede (ör.
+telefonun tarayıcısında) paneller iPhone'daki gibi alttan açılır.
 
 <a id="keyboard"></a>
 ## Klavye kısayolları
@@ -218,12 +218,12 @@ Bir metin alanında yazılmıyorken şu harfler her ekranda çalışmaktadır:
 | / | Ekrandaki arama alanına gider |
 | ? | Bütün kısayolların listesi |
 
-**Not ekle** ekranı imleci ilk alana koymaktadır; Ctrl+Enter (Mac'te Cmd+Enter) notu
-kaydetmektedir. Kısayol listesi **Desteler › ••• › Klavye kısayolları** ile de açılabilmektedir.
+**Not ekle** ekranı imleci ilk alana koymaktadır; Ctrl+Enter (Mac'te Cmd+Enter) notu kaydeder.
+Kısayol listesi **Desteler › ••• › Klavye kısayolları** ile de açılır.
 
 Bir desteyi sürüklemeden taşımak için satırındaki taşıma tutamacına Tab ile gelinir ve ↑ veya ↓
-tuşuna basılır. Deste, kardeşleri arasında bir sıra yukarı veya aşağı gitmektedir. Sayı alanlarında ↑ ↓ değeri
-birer artırmakta veya azaltmaktadır.
+tuşuna basılır; deste kardeşleri arasında bir sıra yukarı veya aşağı gider. Sayı alanlarında ↑ ↓
+değeri birer artırır veya azaltır.
 
 ## İlgili konular
 

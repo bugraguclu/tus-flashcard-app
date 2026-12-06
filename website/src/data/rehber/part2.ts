@@ -5,7 +5,7 @@ export const REHBER_PART_2: RehberArticle[] = [
     slug: 'tus-puani-nasil-hesaplanir',
     order: 4,
     published: '2026-11-21',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'Sınav ve Takvim',
     tone: 'Markasız',
     questionH1: 'TUS puanı nasıl hesaplanır? %5 kesinti ve 45 barajı',
@@ -15,15 +15,15 @@ export const REHBER_PART_2: RehberArticle[] = [
     seoDescription:
       'TUS puanı nasıl hesaplanır? 4 yanlış 1 doğruyu götürür. Klinik puanı %40 Temel + %60 Klinik, Temel puanı %60 + %40 ağırlıklıdır. 45 barajı ve %5 kesinti.',
     directAnswer:
-      'TUS puanı, Temel ve Klinik testlerin standart puanlarından hesaplanan ağırlıklı puandır. Klinik Tıp Puanı %40 Temel ve %60 Klinik, Temel Tıp Puanı ise %60 Temel ve %40 Klinik standart puanla hesaplanmaktadır. Her test 100 sorudan oluşmakta ve her testte 4 yanlış 1 doğruyu götürmektedir. Yerleştirme için ilgili puanın 45 ve üzerinde olması ve yabancı dil yeterliliği gerekmektedir. Belirli durumlarda puan %5 düşürülmektedir.',
+      'TUS’ta Temel ve Klinik testlerin her biri 100 sorudan oluşmakta ve her testte 4 yanlış 1 doğruyu götürmektedir. Klinik Tıp Puanı %40 Temel ve %60 Klinik, Temel Tıp Puanı ise %60 Temel ve %40 Klinik standart puanla hesaplanmaktadır. Yerleştirme için ilgili puanın 45 ve üzerinde olması ve yabancı dil yeterliliği gerekmekte, belirli durumlarda puan %5 düşürülmektedir.',
     whyMisconceived: [
-      'Adaylar arasında Klinik TUS puanını yalnızca Klinik testteki netin belirlediği görüşü yaygındır. Uzmanlık eğitimine devam eden, istifa eden ya da yerleşip başlamayan adaylarda puan kesintisinin eski mevzuattaki gibi %2 olduğu da sanılmaktadır. Deneme sonrasında internetteki hesaplayıcılardan çıkan puanın kesin puan olduğu da düşünülmektedir.',
+      'İnternetteki yaygın inanışlar şu şekildedir: Klinik TUS puanını yalnızca Klinik testteki net belirlemektedir. Uzmanlık eğitimine devam eden, istifa eden ya da yerleşip başlamayan adaylarda puan kesintisinin eski mevzuattaki gibi %2 olduğu da sanılmaktadır. Deneme sonrasında internetteki hesaplayıcılardan çıkan puanın kesin puan olduğu da düşünülmektedir.',
     ],
     truthParagraphs: [
-      '[2026-TUS 2. dönem başvuru kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre Temel Tıp Bilimleri Testi Anatomi, Fizyoloji, Histoloji ve Embriyoloji, Biyokimya, Mikrobiyoloji, Patoloji ve Farmakoloji alanlarını kapsamaktadır. Klinik Tıp Bilimleri Testi ise Dahiliye grubu, Pediatri, Cerrahi grubu ile Kadın Hastalıkları ve Doğum alanlarından oluşmaktadır. Soru dağılımının örnekleri [son 6 sınavın çıkmış soru analizinde](/tus-cikmis-sorular-ve-analiz/) yer almaktadır.',
-      'Ham puan, bir testteki doğru sayısından yanlış sayısının dörtte birinin çıkarılmasıyla bulunan nettir. Her testin ham puanı ayrı ayrı ortalaması 50, standart sapması 10 olan standart puana dönüştürülmektedir. Ağırlıklı puanlar ise kılavuzdaki dönüşüm formülüyle en yükseği 85 olan K ve T puanlarına çevrilmektedir. Örnek olarak Temel testte 65 doğru ve 20 yanlış (60,00 net), Klinik testte 68 doğru ve 18 yanlış (63,50 net) yapan adayın toplam neti 123,50’dir. TusAnkim puan hesaplayıcısı bu aday için yaklaşık 63,3 K ve 62,9 T puanı tahmin etmektedir. Hesaplayıcı dönemin ortalamasını ve standart sapmasını bilmediği için bu değerler tahmindir ve resmî sonucu göstermemektedir.',
-      'Puan kesintisi, [Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliği’nde](https://www.resmigazete.gov.tr/eskiler/2022/09/20220903-2.htm) düzenlenen ve belirli adayların puanını düşüren kuraldır. Kesinti oranı [16 Mayıs 2024 tarihli değişiklikle](https://www.resmigazete.gov.tr/eskiler/2024/05/20240516-1.htm) %2’den %5’e çıkarılmıştır. Kılavuza göre uzmanlık eğitimine devam ederken sınava giren adayın puanı %5 düşürülmektedir. Eğitimden istifa eden ya da bir programa yerleştiği hâlde eğitime başlamayan adayda ise kesinti, bu durumu takip eden ilk sınavda uygulanmaktadır. Takip eden ilk sınav, adayın başvurduğu ilk sınav değil, istifadan ya da eğitime başlanmamasından sonra yapılan ilk sınavdır.',
-      'Kesinti uygulandığında 65,0 olarak hesaplanan puan 61,75’e inmektedir (× 0,95). Kesintiden sonra 65 puana ulaşmak için yaklaşık 68,4 puan gerekmektedir. Hesaplayıcının tahminine göre bu puan yaklaşık 143 toplam nete karşılık gelmektedir. Yabancı dil yeterliliği için YDS ya da TIPDİL gibi kılavuzda sayılan sınavlardan en az 50 puan veya buna denk kabul edilen uluslararası bir belge gerekmektedir. Dil sınavı sonuçları sınav tarihinden itibaren beş yıl geçerlidir.',
+      '[2026-TUS 2. dönem başvuru kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre Temel Tıp Bilimleri Testi Anatomi, Fizyoloji, Histoloji ve Embriyoloji, Biyokimya, Mikrobiyoloji, Patoloji ve Farmakoloji alanlarını kapsamaktadır. Klinik Tıp Bilimleri Testi ise Dâhiliye grubu, Pediatri, Cerrahi grubu ile Kadın Hastalıkları ve Doğum alanlarından oluşmaktadır. Soru dağılımının örnekleri [son 6 sınavın çıkmış soru analizinde](/tus-cikmis-sorular-ve-analiz/) yer almaktadır.',
+      'Her testin ham puanı ayrı ayrı ortalaması 50, standart sapması 10 olan standart puana dönüştürülmektedir. Ağırlıklı puanlar ise kılavuzdaki dönüşüm formülüyle en yükseği 85 olan K ve T puanlarına çevrilmektedir. Örnek olarak Temel testte 65 doğru ve 20 yanlış (60,00 net), Klinik testte 68 doğru ve 18 yanlış (63,50 net) yapan adayın toplam neti 123,50’dir. TusAnkim puan hesaplayıcısı bu aday için yaklaşık 63,3 K ve 62,9 T puanı tahmin etmektedir. Hesaplayıcı dönemin ortalamasını ve standart sapmasını bilmediği için bu değerler tahmindir.',
+      'Puan kesintisi [Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliği’nde](https://www.resmigazete.gov.tr/eskiler/2022/09/20220903-2.htm) yer almakta, oranı ise [16 Mayıs 2024 tarihli değişiklikle](https://www.resmigazete.gov.tr/eskiler/2024/05/20240516-1.htm) %2’den %5’e çıkarılmıştır. Kılavuza göre uzmanlık eğitimine devam ederken sınava giren adayın puanı %5 düşürülmektedir. Eğitimden istifa eden ya da bir programa yerleştiği hâlde eğitime başlamayan adayda ise kesinti, bu durumu takip eden ilk sınavda uygulanmaktadır. Takip eden ilk sınav, adayın başvurduğu ilk sınav değil, bu süre içinde yapılan ilk sınavdır.',
+      'Kesinti uygulandığında 65,0 olarak hesaplanan puan 61,75’e inmektedir (× 0,95). Kesintiden sonra 65 puana ulaşmak için yaklaşık 68,4 puan gerekmekte, bu da hesaplayıcının tahminine göre yaklaşık 143 toplam nete karşılık gelmektedir. Yerleştirmede puanla birlikte tercih sırası ve programların kontenjanları da dikkate alınmakta ve adaylar en fazla 30 tercih yapabilmektedir. Yabancı dil yeterliliği için YDS ya da TIPDİL gibi kılavuzda sayılan sınavlardan en az 50 puan veya buna denk kabul edilen uluslararası bir belge gerekmektedir. Dil sınavı sonuçları sınav tarihinden itibaren beş yıl geçerlidir.',
     ],
     table: {
       caption: '2026-TUS 2. dönem başvuru kılavuzuna göre TUS ağırlıkları, baraj ve kesinti kuralları',
@@ -77,7 +77,7 @@ export const REHBER_PART_2: RehberArticle[] = [
     slug: '2027-tus-tarihleri-ve-calisma-plani',
     order: 5,
     published: '2026-11-21',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'Sınav ve Takvim',
     tone: 'Markasız',
     questionH1: '2027 TUS tarihleri neler, kalan güne göre nasıl çalışılır?',
@@ -87,9 +87,9 @@ export const REHBER_PART_2: RehberArticle[] = [
     seoDescription:
       '2027 TUS tarihleri: 1. Dönem 27 Mart 2027, 2. Dönem 22 Ağustos 2027. Başvuru ve sonuç günleri ile 120–365 gün kalan adaylar için günlük kart ve tekrar planı.',
     directAnswer:
-      '2027 yılı sınav takvimine göre 2027-TUS 1. Dönem 27 Mart 2027’de, 2027-TUS 2. Dönem ise 22 Ağustos 2027’de yapılacaktır. Bu yazıdaki planda sınava kalan gün sayısına göre günde 40–80 yeni kart açılmakta, sınavdan önceki son 30–60 gün deneme ile tekrara ayrılmaktadır.',
+      '2027 yılı sınav takvimine göre 2027-TUS 1. Dönem 27 Mart 2027’de, 2027-TUS 2. Dönem ise 22 Ağustos 2027’de yapılacaktır. Sınava kalan gün sayısına göre günde 40–80 yeni kart açılması ve sınavdan önceki son 30–60 günün deneme ile tekrara ayrılması önerilmektedir.',
     whyMisconceived: [
-      'Birçok hazırlık planı, TUS’a bütün kitapların üç kez baştan sona okunmasıyla hazırlanılacağını varsaymaktadır. Sınava 4 ay (120 gün) kalan adayın da 12 aylık (365 gün) hazırlık temposunu sürdürebileceği düşünülmektedir. Bu planlar hangi konunun hatırlandığını ölçmemektedir ve günlük yeni kart sayısına ya da tekrar süresine bir sınır koymamaktadır.',
+      'İnternetteki yaygın inanışlar şu şekildedir: TUS hazırlığı bütün kitapların üç kez baştan sona okunmasıyla tamamlanmaktadır. Sınava 4 ay (120 gün) kalan adayın da 12 aylık (365 gün) hazırlık temposunu sürdürebileceği düşünülmektedir. Bu planlarda hangi konunun hatırlandığı ölçülmemekte, günlük yeni kart sayısına ve tekrar süresine de bir sınır konmamaktadır.',
     ],
     truthParagraphs: [
       'Tercih ve başvuru kuralları her dönemin [TUS kılavuzunda](https://www.osym.gov.tr/SinavGrubu/Menu/1889) yer almaktadır.',
@@ -121,7 +121,7 @@ export const REHBER_PART_2: RehberArticle[] = [
       },
       {
         q: '2027 TUS geç başvuru günü ne zaman?',
-        a: 'Geç başvuru günü 1. dönem için 17 Şubat 2027, 2. dönem için 22 Temmuz 2027’dir. Başvuru ücreti bu gün saat 23.59’a kadar artırımlı olarak ödenmektedir.',
+        a: 'Geç başvuru günü 1. dönem için 17 Şubat 2027, 2. dönem için 22 Temmuz 2027’dir. Bu günde başvuru ücreti artırımlı olarak aynı gün saat 23.59’a kadar ödenmektedir.',
       },
       {
         q: '2027 TUS tercih tarihleri belli mi?',

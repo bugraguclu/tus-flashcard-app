@@ -64,7 +64,7 @@ const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
         2025–2026 TUS taban puanları ve kontenjanlar
       </h1>
       <p class="text-inkMuted mt-3 max-w-3xl leading-relaxed">
-        Bu sayfadaki kapanış puanları ve kontenjanlar, son 3 tam yerleştirme döneminin resmî yerleştirme PDF’lerinden derlenmiştir:
+        Bu sayfada uzmanlık dallarının kapanış puanları ve kontenjanları, son 3 tam yerleştirme döneminin resmî yerleştirme PDF’lerinden derlenmiştir:
         <strong>{OSYM_BRANCH_PLACEMENTS.length} uzmanlık dalı kaydı</strong> (2026/2: {OSYM_PERIOD_COUNTS['2026/2']} dal,
         2026/1: {OSYM_PERIOD_COUNTS['2026/1']} dal, 2025/2: {OSYM_PERIOD_COUNTS['2025/2']} dal).
         Toplam kontenjanlar ve resmî başvuru sayıları da aşağıda yer almaktadır.
@@ -111,7 +111,7 @@ const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
           </h2>
           <p class="text-sm text-inkMuted mt-2 leading-relaxed">
             Tabloda <strong>2026/2</strong>, <strong>2026/1</strong> ve <strong>2025/2</strong> ilk yerleştirmelerindeki
-            bütün Genel Kontenjan dallarının en küçük ve en büyük puanı yer almaktadır. Dallar adıyla aranabilir; tablonun üstündeki menülerle dönem, puan, kontenjan ve doluluğa göre filtrelenip sıralanabilir. Puan girildiğinde her dal için bu puanın yetip yetmediği gösterilmektedir.
+            bütün Genel Kontenjan dallarının en küçük ve en büyük puanı yer almaktadır. Dönem ve dal adıyla filtrelenerek karşılaştırma yapılabilir.
           </p>
         </div>
         <a
@@ -154,11 +154,11 @@ const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
     <!-- 3 · Macro Placement & Ek Yerleştirme Table -->
     <div class="pt-8 border-t border-line space-y-4">
       <h2 class="display text-section tracking-tightest text-ink">
-        Toplam kontenjan ve doluluk değişimi
+        Toplam kontenjan ve doluluk nasıl değişmiştir?
       </h2>
       <p class="text-sm text-inkMuted max-w-3xl leading-relaxed">
         İlk yerleştirme kontenjanı 2025/2’deki 10.439’dan 2026/2’de 8.637’ye inmiş, ilk yerleştirme doluluğu ise aynı dönemde %80,9’dan %88,3’e yükselmiştir.
-        2026/2 ek yerleştirme tercihleri 20 Kasım 2026’da 1.442 kadro için açılmıştır. Ek yerleştirme sonuçları bu tabloya henüz eklenmediği için yerleşen sütununda “Beklemede” yazmaktadır.
+        2026/2 ek yerleştirme tercihleri 20 Kasım 2026’da 1.442 kadro için açılmıştır; ek yerleştirme sonuçları tabloya eklenene kadar yerleşen sütununda “Beklemede” yazmaktadır.
         Son sütunda K kontenjanı, Y yerleşeni, B boş kalanı göstermektedir; parantezdeki yüzde Genel Kontenjan doluluğudur.
       </p>
 
@@ -205,7 +205,7 @@ const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
     <!-- 4 · Official Applicant Growth & Uzmanlık Dalı Değişikliği -->
     <div class="pt-8 border-t border-line space-y-4">
       <h2 class="display text-section tracking-tightest text-ink">
-        Başvuru ve yerleşen sayıları
+        Kaç kişi başvurmuş, kaç kişi yerleşmiştir?
       </h2>
       <p class="text-sm text-inkMuted max-w-3xl leading-relaxed">
         KTBT (Klinik Tıp Bilimleri Testi) başvuruları 2025/1’den 2026/2’ye 30.945’ten 37.109’a çıkmıştır. Başvuru sayıları 2025 faaliyet raporundan ve

@@ -18,8 +18,8 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 # Çalışma ekranı
 
-Çalışma ekranı, kartların tek tek gösterildiği, cevabın açıldığı ve hatırlama düzeyinin
-bildirildiği ekrandır. Uygulama her cevaptan sonra kartın yeniden geleceği zamanı hesaplamaktadır.
+Çalışma ekranında kartlar tek tek gösterilmekte, cevap açılmakta ve hatırlama düzeyi
+bildirilmektedir. Uygulama her cevaptan sonra kartın yeniden geleceği zamanı hesaplamaktadır.
 
 <a id="open-study"></a>
 ## Çalışmaya başlama
@@ -45,7 +45,7 @@ dönmektedir.
 
 Üst çubukta destenin adına (▾ işaretli alan) dokunulduğunda **Deste seç** penceresi açılmaktadır.
 
-- Bir desteye dokunulduğunda çalışma o desteyle sürmektedir; ekran kapanmamakta, yalnızca kartlar
+- Bir desteye dokunulduğunda çalışma o desteyle sürmekte; ekran kapanmamakta, yalnızca kartlar
   değişmektedir.
 - **Tüm desteler** bütün desteleri birlikte çalıştırmakta ve başlıkta **Bugünün kartları**
   yazmaktadır.
@@ -154,8 +154,8 @@ Sayıların yanında şu göstergeler çıkabilmektedir:
 <a id="undo-redo"></a>
 ## Geri alma ve yineleme
 
-Yanlış düğmeye basıldığında üst çubuktaki **↶** düğmesi kullanılmaktadır. Geri alınan kart
-sorusuyla yeniden gösterilmekte, cevap tekrar geçmişinden silinmekte ve sayılar eski hâline dönmektedir.
+Yanlış düğmeye basıldığında üst çubuktaki **↶** düğmesi kullanılmaktadır. Kart sorusuyla geri
+gelmekte, cevap tekrar geçmişinden silinmekte ve sayılar eski hâline dönmektedir.
 
 - Geri alma, çalışma sırasında yapılan gömme, askıya alma, işaretleme, bayrak, etiket,
   **Son tarihi ayarla** ve **Kartı sıfırla** işlemlerini de sırayla geri almaktadır. ⋮ menüsünde
@@ -197,9 +197,9 @@ sorusuyla yeniden gösterilmekte, cevap tekrar geçmişinden silinmekte ve sayı
 
 - **Bayrak:** Üst çubuktaki **⚑** düğmesi **Bayrak rengi** menüsünü açmaktadır: **Kırmızı
   bayrak**, **Turuncu bayrak**, **Yeşil bayrak**, **Mavi bayrak**, **Pembe bayrak**, **Turkuaz
-  bayrak**, **Mor bayrak** veya **Bayrak yok**. Bayrak yalnızca bu karta konmaktadır; düğme ve kartın
+  bayrak**, **Mor bayrak** veya **Bayrak yok**. Bayrak yalnızca bu karta konmakta; düğme ve kartın
   üst köşesi bayrağın rengini almaktadır.
-- **İşaret:** ⋮ › **Notu işaretle** notu yıldızlar (`marked` etiketi) ve kartın köşesinde ★
+- **İşaret:** ⋮ › **Notu işaretle** notu yıldızlamakta (`marked` etiketi) ve kartın köşesinde ★
   göstermektedir. İşaret **Not işaretini kaldır** ile kaldırılmaktadır.
 - Bayraklı veya işaretli kartlar **Kartlarım**'da bulunabilmektedir.
   Bkz. [Kartlarım ve arama](10-browser-and-search.md).
@@ -216,7 +216,7 @@ sorusuyla yeniden gösterilmekte, cevap tekrar geçmişinden silinmekte ve sayı
   bütün kartlarına uygulanmaktadır.
 - Gömülen kartlar bitiş ekranındaki **gömülü kartı şimdi aç** düğmesiyle beklemeden geri
   getirilebilmektedir ([Bitiş ekranı](#finished)).
-- Askıdaki kart **Kartlarım**'da `is:suspended` aramasıyla bulunup **Askıdan çıkar** ile geri
+- Askıdaki kart **Kartlarım**'da `is:suspended` aramasıyla bulunup **Askıdan Çıkar** ile geri
   açılmaktadır.
 - Bu işlemler için onay sorulmamakta, ikisi de **↶** ile geri alınabilmektedir.
 
@@ -251,7 +251,7 @@ Bu kartlar **Kartlarım**'da `tag:leech` ile bulunabilmektedir. **Kart bilgisi**
   Etiketler notun bütün kartlarına uygulanmakta, açık cevap kapanmamaktadır.
 - **Son tarihi ayarla…:** Kartın kaç gün sonra geleceği yazılır: `0` bugün, `1` yarın, `3-7` bu
   aralıkta rastgele bir gün anlamına gelmektedir. Sona `!` eklendiğinde (`3-7!`) kartın aralığı da
-  bu değere ayarlanmaktadır. Eksi sayı ve boşluk kabul edilmemektedir; geçersiz değerde **Kaydet**
+  bu değere ayarlanmaktadır. Eksi sayı ve boşluk kabul edilmemekte, geçersiz değerde **Kaydet**
   soluk kalmaktadır.
 - **Kartı sıfırla…:** Kartı yeniden **Yeni** yapmakta ve tekrar geçmişini korumaktadır. **Mümkünse
   ilk sırasına geri koy** (varsayılan açık) ve **Tekrar ve unutma sayılarını sıfırla** (varsayılan
@@ -269,7 +269,7 @@ Bu kartlar **Kartlarım**'da `tag:leech` ile bulunabilmektedir. **Kart bilgisi**
   olmalıdır (ikisi de varsayılan olarak açıktır). Cevap açıldığında yalnızca cevap tarafının sesi
   çalmaktadır.
 - **Sesi yeniden oynat** (⋮ menüsü veya `R`) soru tarafında sorunun sesini, cevap tarafında önce
-  soru, sonra cevap sesini çalmaktadır. Destede **Cevabı yeniden oynatırken soruyu atla** açıksa
+  soru, sonra cevap sesini çalmaktadır; destede **Cevabı yeniden oynatırken soruyu atla** açıksa
   yalnızca cevabın sesi çalınmaktadır. Bkz. [Deste seçenekleri](06-deck-options.md#audio).
 - Karttaki her ses oynatıcısının yanında bir hız düğmesi (`1x`) bulunmaktadır; düğmeye her
   dokunuşta hız 0.75x, 1x, 1.25x, 1.5x ve 2x arasında değişmektedir. Başlangıç hızı destenin **Ses
@@ -296,7 +296,7 @@ kutusu görünmektedir. Kutu ve **Cevabı göster** klavyenin hemen üstünde du
    - Tamamı yeşilse cevap doğru yazılmıştır.
    - Üstte yazılan satır, `↓` ve altta doğru cevap görünüyorsa yeşil harfler eşleşen, kırmızı
      harfler yanlış veya fazla, gri harfler eksik kalan harflerdir. Eksik yerler yazılan satırda
-     `-` ile gösterilmektedir.
+     `-` ile gösterilir.
    - Yalnızca doğru cevap görünüyorsa hiçbir şey yazılmamıştır.
 4. Puan kullanıcı tarafından verilir: karşılaştırmaya bakılarak uygun cevap düğmesine basılır.
 
@@ -344,8 +344,8 @@ bulunmaktadır:
   işlem yapmamaktadır.
 - Bağlantılar, ses oynatıcıları, yazı kutuları ve seçili metin kendi dokunmalarını almaktadır.
 
-**Kaydırma hareketleri** varsayılan olarak kapalıdır. Açıldığında sola kaydırma ⋮ menüsünü açmakta, sağa
-kaydırma **Desteler**'e dönmektedir; yukarı ve aşağı kaydırmaya bir işlem atanmamıştır.
+**Kaydırma hareketleri** varsayılan olarak kapalıdır. Açıldığında sola kaydırma ⋮ menüsünü açmakta,
+sağa kaydırma **Desteler**'e dönmekte, yukarı ve aşağı kaydırmaya ise bir işlem atanmamaktadır.
 Yatay kaydırma kartın her yerinde çalışmaktadır. Yukarı ve aşağı kaydırma ise uzun kartın
 kaydırılabilmesi için yalnızca ekranın sol veya sağ kenarından başladığında sayılmaktadır.
 
@@ -419,7 +419,7 @@ duraklamaktadır. Bkz. [Deste seçenekleri](06-deck-options.md#auto-advance).
 ## Öğrenme kartlarını beklerken
 <!-- Uygulamada: Çalışma ekranı › bekleme durumu › "Şimdilik hepsi bu kadar" başlığının yanındaki ⓘ (yeni, app/(tabs)/index.tsx:3167) → bilgi sayfası; "Daha fazla bilgi" → bu bölüm -->
 
-Hazır kartlar bitmiş, ancak öğrenme adımı süren kartlar varsa **Şimdilik hepsi bu kadar** ekranı
+Hazır kartlar bitmiş, ancak öğrenme adımı süren kartlar varsa **Şimdilik hepsi bu kadar!** ekranı
 ve büyük bir geri sayım görünmektedir. Geri sayım bittiğinde sıradaki kart kendiliğinden
 gelmektedir.
 
@@ -437,14 +437,14 @@ gelmektedir.
 ## Bitiş ekranı (Bugünlük bitti)
 <!-- Uygulamada: Çalışma ekranı › bitiş durumu › "Bugünlük bitti" başlığının yanındaki ⓘ (yeni, app/(tabs)/index.tsx:3260) → bilgi sayfası; "Daha fazla bilgi" → bu bölüm -->
 
-Bugün gösterilecek kart kalmadığında **Bugünlük bitti** ekranı açılmaktadır. Yeni kart sınırı
+Bugün gösterilecek kart kalmadığında **Tebrikler!** ekranı açılmaktadır. Yeni kart sınırı
 bulunmadığı için bu ekran, destedeki yeni kartlar da bittiğinde gelmektedir.
 
 - Yarın vadesi gelecek kartlar varsa büyük sayaç yeni çalışma gününe kalan süreyi göstermektedir.
 - **Günlük tekrar limiti doldu** yazıyorsa bekleyen tekrar kartları vardır; **Tekrar limitini
   artır** deste ayarlarında ilgili alanı açmaktadır
   ([Deste seçenekleri](06-deck-options.md#daily-limits)).
-- **Özel çalışma** ek bir çalışma oturumu kurmakta ve aynı ekranda başlatmaktadır
+- **🎯 Özel çalışma** ek bir çalışma oturumu kurmakta ve aynı ekranda başlatmaktadır
   ([Özel çalışma](11-filtered-decks.md#custom-study)).
 - **… gömülü kartı şimdi aç** bugün gömülen kartları hemen geri getirmektedir.
 - Filtrelenmiş bir deste bittiğinde **Yeniden oluştur** desteyi kayıtlı kurallarıyla yeniden

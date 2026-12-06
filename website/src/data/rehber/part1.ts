@@ -5,7 +5,7 @@ export const REHBER_PART_1: RehberArticle[] = [
     slug: 'tusta-kac-kart-calisilmali',
     order: 1,
     published: '2026-11-21',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'FSRS-6 ve Uygulama',
     tone: 'Markalı',
     questionH1: 'TUS’ta kaç kart çalışılmalı? 9.575 mi, 30.000 mi?',
@@ -17,7 +17,7 @@ export const REHBER_PART_1: RehberArticle[] = [
     directAnswer:
       'TusAnkim’in FSRS-6 simülasyonuna göre 9.575 kartlık BKA TUS destesi günde 60 yeni kartla 160 günde bitmektedir. 27.341 kartlık bir mega deste ise aynı tempoda bir yılda bitmemekte ve 270. günde günlük tekrar süresi 3 saati aşmaktadır.',
     whyMisconceived: [
-      'Kart sayısı arttıkça TUS puanının da arttığı sık duyulan bir görüştür. Konu kitaplarındaki her cümleyi ve dipnotu ayrı karta bölen 25.000–35.000 kartlık mega desteler de hiçbir ayrıntıyı atlamadığı için daha güvenli görülmektedir. Bu görüş, bir kartın asıl maliyetinin ilk çalışıldığı gün değil, sonraki aylarda biriken günlük tekrarlar olduğunu hesaba katmamaktadır.',
+      'İnternetteki yaygın inanışlar şu şekildedir: kart sayısı arttıkça TUS puanı da artmaktadır. Konu kitaplarındaki her cümleyi ve dipnotu ayrı karta bölen 25.000–35.000 kartlık mega desteler de hiçbir ayrıntıyı atlamadığı için daha güvenli görülmektedir. Bu görüşte bir kartın asıl maliyetinin ilk çalışıldığı gün değil, sonraki aylarda biriken günlük tekrarlar olduğu göz ardı edilmektedir.',
     ],
     truthParagraphs: [
       'Deste karşılaştırması, TusAnkim’in FSRS-6 simülasyonuyla yapılmıştır. Simülasyon [FSRS-6 algoritma şartnamesindeki](https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm) formülleri kullanmakta ve hedef hatırlama oranını %90 almaktadır. Simülasyonda günde 60 yeni kart açıldığında BKA TUS destesinin 180. günün sonunda 9.044 kartının (%94,5) hatırlanması beklenmektedir. 270. günde ise günlük tekrar 187 karta, yani yaklaşık 50 dakikaya inmektedir.',
@@ -38,11 +38,11 @@ export const REHBER_PART_1: RehberArticle[] = [
     actionSteps: [
       'Günlük yeni kart sayısı, sınava kalan gün sayısı ile konu okumaya ve deneme çözmeye ayrılacak süre birlikte hesaplanarak belirlenmelidir.',
       'Deste seçilirken kartların kopya cümlelerden oluşup oluşmadığına ve her kartın tek bir ayırt edici bilgiyi sorup sormadığına bakılmalıdır.',
-      'Konu kapsamının görece düşük olduğu Genel Cerrahi (%86,7) ve Küçük Stajlar (%86,5) gibi branşlarda eksik konular için ek kart hazırlanmalıdır.',
+      'Kart desteğinin düşük olduğu Anatomi (%28,2) ve Genel Cerrahi (%31,7) gibi branşlarda eksik konular için ek kart hazırlanmalıdır.',
       'Günlük tekrar süresi sürekli olarak 120 dakikayı aştığında yeni kart açılmasına ara verilmeli, önce bekleyen tekrarlar ve deneme yanlışları tamamlanmalıdır.',
     ],
     boundaryNote:
-      'Süre ve kart tahminleri TusAnkim’in FSRS-6 simülasyonundaki varsayımlara dayanmaktadır. Gerçek süre okuma hızına, kartların zorluğuna ve tekrar düzenine göre değişmektedir. Bu yazı resmî sınav kılavuzunun yerini tutmamaktadır.',
+      'Süre ve kart tahminleri TusAnkim’in FSRS-6 simülasyonundaki varsayımlara dayanmaktadır. Gerçek süre okuma hızına, kartların zorluğuna ve tekrar düzenine göre değişmekte olup bu yazı resmî sınav kılavuzunun yerini tutmamaktadır.',
     sources: [
       {
         label: 'A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling (ACM KDD ’22)',
@@ -72,7 +72,7 @@ export const REHBER_PART_1: RehberArticle[] = [
     slug: 'tus-icin-fsrs-6-nedir',
     order: 2,
     published: '2026-11-21',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'FSRS-6 ve Uygulama',
     tone: 'Yumuşak',
     questionH1: 'TUS için FSRS-6 nedir, SM-2’den farkı nedir?',
@@ -84,7 +84,7 @@ export const REHBER_PART_1: RehberArticle[] = [
     directAnswer:
       'FSRS-6, her kartın hatırlanma olasılığını tahmin eden ve tekrarı bu olasılık seçilen hedefin altına inmeden planlayan bir aralıklı tekrar algoritmasıdır. FSRS, unutulacak bilgi miktarını daha doğru belirlediği için aynı sürede daha fazla bilginin hatırlanmasına yardımcı olabilmektedir.',
     whyMisconceived: [
-      'Aralıklı tekrar uygulamalarının hepsinin “1–3–7–21 gün” gibi sabit bir takvimle ya da SM-2’nin kolaylık çarpanlarıyla çalıştığı sanılmaktadır. FSRS-6’nın SM-2’ye göre %20–30 daha az tekrar gerektirdiği de sıkça yazılmaktadır. Bazı adaylar ise FSRS-6 günde daha az kart gösterdiği için sınav günü daha az bilgi hatırlayacaklarını düşünmektedir.',
+      'İnternetteki yaygın inanışlar şu şekildedir: bütün aralıklı tekrar uygulamaları “1–3–7–21 gün” gibi sabit bir takvimle ya da SM-2’nin kolaylık çarpanlarıyla çalışmaktadır. FSRS-6’nın SM-2’ye göre %20–30 daha az tekrar gerektirdiği de sıkça yazılmaktadır. Bazı adaylar ise FSRS-6 günde daha az kart gösterdiği için sınav günü daha az bilgi hatırlayacaklarını düşünmektedir.',
     ],
     truthParagraphs: [
       'FSRS (Free Spaced Repetition Scheduler), [algoritma şartnamesine](https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm) göre her kart için üç değer izleyen bir zamanlayıcıdır. Geri çağrılabilirlik, kartın belirli bir anda hatırlanma olasılığıdır. Kararlılık, hatırlanma olasılığının %90’a indiği aralığın gün cinsinden uzunluğudur. Zorluk ise 1 ile 10 arasında bir değerdir. FSRS’nin bellek modeli, tekrar zamanlamasını toplam tekrar maliyetini azaltacak biçimde planlayan [bir araştırmaya](https://dl.acm.org/doi/10.1145/3534678.3539081) dayanmaktadır.',
@@ -105,7 +105,7 @@ export const REHBER_PART_1: RehberArticle[] = [
     actionSteps: [
       'Hedef hatırlama oranı değiştirilmeden önce yeni oranın günlük tekrar yüküne etkisi Deste Seçenekleri’ndeki simülatörle incelenmelidir.',
       'Yanıt düğmeleri tutarlı kullanılmalıdır: hatırlanamayan kart için “Tekrar”, zorlanarak hatırlanan kart için “Zor”, normal hatırlanan kart için “İyi” seçilmelidir.',
-      'Birkaç yüzden az tekrarı olan geçmişlerde FSRS iyi sonuç vermeyebildiği için parametreler tekrar sayısı arttıktan sonra yeniden hesaplatılmalıdır.',
+      'Kılavuz birkaç yüzden az tekrarı olan geçmişlerde FSRS’nin iyi sonuç vermeyebileceğini belirttiği için parametreler tekrar sayısı arttıktan sonra yeniden hesaplatılmalıdır.',
       'Yoğun dönemlerde günlük yeni kart sayısı 40–60 arasında tutulmalıdır, çünkü yeni kartlar açıldıkça sonraki haftaların tekrar yükü de artmaktadır.',
     ],
     boundaryNote:
@@ -143,7 +143,7 @@ export const REHBER_PART_1: RehberArticle[] = [
     slug: 'tus-icin-anki-uyumlu-sistem',
     order: 3,
     published: '2026-11-21',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'FSRS-6 ve Uygulama',
     tone: 'Yumuşak',
     questionH1: 'TUS için Anki uyumlu sistem nasıl kullanılır?',
@@ -153,9 +153,9 @@ export const REHBER_PART_1: RehberArticle[] = [
     seoDescription:
       'TUS için Anki uyumlu sistem nasıl kullanılır? .apkg dosyası deste ekler, .colpkg dosyası bütün koleksiyonun yerini alır. Görseller, etiketler ve FSRS-6.',
     directAnswer:
-      'Anki uyumlu sistem, kartların, şablonların, görsellerin ve tekrar geçmişinin .apkg (deste) ya da .colpkg (koleksiyon) paketiyle cihazlar arasında taşındığı çalışma düzenidir. TusAnkim bu iki dosya türünü açan, FSRS-6 ile zamanlama yapan ve verileri cihazda tutan Türkçe arayüzlü bağımsız bir uygulamadır.',
+      'Anki uyumlu bir düzende kartlar, şablonlar, görseller ve tekrar geçmişi .apkg (deste) ya da .colpkg (koleksiyon) paketiyle cihazlar arasında taşınmaktadır. TusAnkim bu iki dosya türünü açan, FSRS-6 ile zamanlama yapan ve verileri cihazda tutan Türkçe arayüzlü bağımsız bir uygulamadır.',
     whyMisconceived: [
-      'Aralıklı tekrara başlamak için İngilizce ayar ekranlarının, HTML/CSS şablon kodunun ve masaüstü eklentilerinin öğrenilmesi gerektiği sıkça düşünülmektedir. Cihaz ya da uygulama değiştirildiğinde tekrar geçmişinin, etiketlerin ve anatomi ile histoloji görsellerinin kaybolacağı da düşünülmektedir. .apkg ile .colpkg dosyalarının aynı işi yaptığı sanılmaktadır; bu karışıklık tam yedek yerine tek deste alınmasına ya da koleksiyonun üzerine yazılmasına yol açabilmektedir.',
+      'İnternetteki yaygın inanışlar şu şekildedir: aralıklı tekrara başlamak için İngilizce ayar ekranları, HTML/CSS şablon kodu ve masaüstü eklentileri öğrenilmelidir. Cihaz ya da uygulama değiştirildiğinde tekrar geçmişinin, etiketlerin ve anatomi ile histoloji görsellerinin kaybolacağı da düşünülmektedir. .apkg ile .colpkg dosyalarının aynı işi yaptığı sanıldığında ise tam yedek yerine tek deste alınabilmekte ya da koleksiyonun üzerine yazılabilmektedir.',
     ],
     truthParagraphs: [
       '.apkg, seçilen desteleri notları, kartları, not türleri ve medya dosyalarıyla birlikte mevcut koleksiyona ekleyen deste paketidir. Tekrar geçmişinin pakete girip girmeyeceği dışa aktarma sırasında seçilmektedir. .colpkg dosyası ise bütün desteleri zamanlama bilgileriyle içeren koleksiyonun kendisidir ve içe aktarıldığında mevcut kartların yerini almaktadır.',
@@ -181,7 +181,7 @@ export const REHBER_PART_1: RehberArticle[] = [
       'Sınavdan önceki son 30 gün için branş ya da zorluk etiketlerine göre bir Filtrelenmiş Deste kurulmalı ve haftalık .colpkg yedeği cihaz dışında saklanmalıdır.',
     ],
     boundaryNote:
-      'TusAnkim bağımsız bir yazılımdır; Anki, AnkiMobile veya Ankitects ile ortaklığı ya da resmî bağı yoktur. Masaüstü eklentileri (add-on) iPhone’da ve web’de çalışmamaktadır; standart kart verileri ve şablonlar ise korunmaktadır.',
+      'TusAnkim bağımsız bir yazılımdır; Anki, AnkiMobile veya Ankitects ile ortaklığı ya da resmî bağı yoktur. Masaüstü eklentileri (add-on) iPhone’da ve web’de çalışmamakta, standart kart verileri ve şablonlar ise korunmaktadır.',
     sources: [
       {
         label: 'TusAnkim — İçe ve dışa aktarma kılavuzu (.apkg / .colpkg)',

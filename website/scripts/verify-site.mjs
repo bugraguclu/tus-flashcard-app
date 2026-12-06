@@ -240,7 +240,7 @@ check(indexHtml.includes('1.195') && indexHtml.includes('1.108') && indexHtml.in
 for (const [pattern, name] of [
   [/>Çıkmış sorulardaki performansımız</, 'evidence heading'],
   [/TUS çıkmış sorularında çıkan konuların ortalama %\d+,\d’sini başarıyla karşılıyoruz\./, 'evidence sentence'],
-  [/Son 6 TUS \(2024\/1–2026\/2\): [\d.]+ sorunun [\d.]+ tanesinin konusu kartlarda geçiyor\./, 'evidence totals sentence'],
+  [/Son 6 TUS’taki \(2024\/1–2026\/2\) [\d.]+ sorunun [\d.]+ tanesinin konusu kartlarda geçmektedir\./, 'evidence totals sentence'],
   [/TusAnkim, hesap açılmadan kullanılabilmektedir; bütün cihazlarda senkronizasyon için hesap oluşturulması tavsiye edilir\./, 'account sentence'],
 ]) {
   check(pattern.test(indexHtml), `index.html: owner-fixed ${name} changed`);

@@ -69,7 +69,7 @@ işi olduğu için öğrenme adımlarının bir günden kısa tutulması gerekme
 daha uzun adımlar için uyarı göstermektedir.
 
 FSRS'i **kapatmak** için aynı anahtar kapatılıp **Kaydet**'e basılır. Kartlar klasik zamanlayıcıya
-dönmekte ve vadeleri yerinde kalmaktadır; kartların FSRS hafıza bilgisi ise silinmektedir. FSRS yeniden
+dönmekte, vadeleri yerinde kalmakta ve kartların FSRS hafıza bilgisi silinmektedir. FSRS yeniden
 açıldığında bu bilgi tekrar geçmişinden yeniden hesaplanmaktadır. **Tekrar sıralaması**
 hatırlanabilirliğe göreyse FSRS kapandığında sıralama **Göreli gecikmişlik** olmaktadır.
 
@@ -83,7 +83,7 @@ hatırlanabilirliğe göreyse FSRS kapandığında sıralama **Göreli gecikmiş
 olasılığı için belirlenen hedeftir ve 0,70 ile 0,99 arasında bir değer alabilmektedir. Hedef,
 gerçekleşecek hatırlama veya sınav başarısı için bir garanti değildir.
 
-- **Yüksek değer** modelde daha sık tekrar ve daha az unutma hedeflemektedir. Kişisel sonuç ve yük
+- **Yüksek değer** modelde daha sık tekrar ve daha az unutma hedeflemektedir; kişisel sonuç ve yük
   artışı kişiden kişiye değişmektedir. 0,95'in üstündeki değerlerde uygulama uyarı göstermektedir.
 - **Düşük değer** modelde daha az tekrar ve daha çok unutma hedeflemektedir. 0,80'in altında uyarı
   çıkmaktadır.
@@ -112,14 +112,14 @@ geçmişine göre yeniden hesaplamaktadır.
    durmaktadır.
 2. Sonuç bir pencerede görünür:
    - **Parametreler güncellendi:** Yeni parametreler hesaplanmıştır. Pencerede aynı geçmiş
-     üzerindeki tahmin hatasının (log loss) eski ve yeni değeri yer almaktadır; düşük değer o veriye daha
-     iyi uyum anlamına gelmektedir. Birden çok gün içi yeniden öğrenme adımındaki özel kabul kuralı
-     nedeniyle hata her zaman azalmamakta, bu değer de gelecekteki başarıyı ölçmemektedir.
+     üzerindeki tahmin hatasının (log loss) eski ve yeni değeri yazar; düşük değer o veriye daha iyi
+     uyum anlamına gelir. Birden çok gün içi yeniden öğrenme adımındaki özel kabul kuralı nedeniyle
+     hata her zaman azalmaz ve bu değer gelecekteki başarıyı ölçmez.
    - **Parametreler değişmedi:** Sonuç mevcut parametrelerle dört ondalıkta aynıdır. Bu durum,
-     mevcut parametrelerin bütün olası parametreler içinde en iyisi olduğunu kanıtlamamaktadır.
+     mevcut parametrelerin bütün olası parametreler içinde en iyisi olduğunu kanıtlamaz.
    - **Eğitilecek tekrar yok:** Bu gruptaki kartlarda henüz kullanılabilecek tekrar yoktur.
 3. Sonucu uygulamak için **Kaydet** düğmesine basılır; kaydetmeden çıkıldığında yeni parametreler
-   kullanılmamaktadır.
+   kullanılmaz.
 
 Optimizasyon bu ayar grubunu kullanan bütün destelerin askıya alınmamış kartlarının geçmişini
 kullanmaktadır. Veri azsa varsayılanlar veya ilk kararlılık tahminleri kullanılabilmekte, sonuç
@@ -141,8 +141,8 @@ Değerlendirme optimizasyonun kullandığı geçmişin aynısına bakmakta, çal
 durmaktadır.
 
 **FSRS simülatörü**, seçilen gün sayısı ve sınırlarla günlük tekrar sayısını, çalışma süresini ve
-ezberlenen kart sayısını tahmin eden araçtır. Sonuç haftalık veya aylık çubuklar ve toplamlar olarak
-gösterilmektedir. Yeni kartlar için günlük sınır bulunmadığından simülatör tahmin için ayar grubunda
+ezberlenen kart sayısını tahmin etmekte; sonucu haftalık veya aylık çubuklar ve toplamlar olarak
+göstermektedir. Yeni kartlar için günlük sınır bulunmadığından simülatör tahmin için ayar grubunda
 kayıtlı değeri (varsayılan 20) kullanmaktadır. Değerlendirme ve simülatör hiçbir ayarı veya kartı
 değiştirmemektedir.
 
@@ -178,13 +178,13 @@ değişiklikten önce yedek alınması önerilmektedir.
   ve kolaylık çarpanından tahmin edilmektedir. **Geçmiş hatırlama oranı** (varsayılan 0,90;
   0,50–1,00) bu tahminde geçmişteki hatırlama düzeyi için yapılan varsayımdır.
 - **Şu tarihten önceki tekrarları yok say** (YYYY-AA-GG, varsayılan boş): Bu tarihten önceki
-  tekrarlar hesaba katılmamaktadır. Örneğin kartlar uzun bir aradan sonra baştan çalışılmaya
-  başlandıysa kullanılabilmektedir. Bugünden sonraki bir tarih bugüne çekilmekte; alan boş
+  tekrarlar hesaba katılmamaktadır; örneğin kartlar uzun bir aradan sonra baştan çalışılmaya
+  başlandıysa kullanılabilmektedir. Bugünden sonraki bir tarih bugüne çekilmekte, alan boş
   bırakıldığında tarih kesintisi uygulanmamaktadır. Diğer geçmiş uygunluk kuralları yine
   geçerlidir.
 - Bu iki alanın tek başına değiştirilmesi kartların durumunu hemen yeniden hesaplamamaktadır.
-  Optimizasyon tarih sınırını hemen kullanmaktadır. **Geçmiş hatırlama oranı** ise optimizasyon
-  verisine eklenmemekte ve yalnızca eksik geçmişten hafıza durumu tahmininde kullanılmaktadır.
+  Optimizasyon tarih sınırını hemen kullanmakta; **Geçmiş hatırlama oranı** ise optimizasyon
+  verisine eklenmemekte, yalnızca eksik geçmişten hafıza durumu tahmininde kullanılmaktadır.
 - Bir kart başka bir desteye taşındığında FSRS açıksa hafıza durumu hedef destenin ayarlarıyla
   yeniden hesaplanmaktadır.
 
@@ -196,7 +196,7 @@ değişiklikten önce yedek alınması önerilmektedir.
 - **Hedeflenen hatırlama oranı**, modelde tekrar yükü ile unutma arasındaki dengenin
   ayarlanmasını sağlamaktadır; diğer ayarlar ve çalışma alışkanlıkları da sonucu etkilemektedir.
 - Tekrar geçmişi biriktikçe optimizasyon parametreleri kişiye göre ayarlamaktadır. Yeni
-  başlayanlar varsayılan parametrelerle başlayabilmektedir. Optimizasyonu yeniden denemek için geçen
+  başlayanlar varsayılan parametrelerle başlayabilir. Optimizasyonu yeniden denemek için geçen
   haftadan daha fazla kullanılabilir tekrar geçmişinin birikmesi beklenebilir; birkaç haftalık süre
   tek başına yeterli verinin garantisi değildir.
 - Klasik zamanlayıcıdan memnun olan kullanıcıların FSRS'e geçmesi zorunlu değildir. FSRS denenip
@@ -218,7 +218,7 @@ değişiklikten önce yedek alınması önerilmektedir.
 >   küçük sayısal farklar olabilmektedir.
 
 Anki'den aktarılan destelerde parametreler, hedeflenen ve geçmiş hatırlama oranı ve **Şu tarihten
-önceki tekrarları yok say** tarihi korunmaktadır. Eski FSRS sürümlerinin 17 veya 19 sayılık
+önceki tekrarları yok say** tarihi korunmaktadır; eski FSRS sürümlerinin 17 veya 19 sayılık
 parametreleri uygulamada 21 sayıya çevrilmektedir. Bkz. [Anki ile birlikte kullanma](19-using-with-anki.md).
 
 ## İlgili konular

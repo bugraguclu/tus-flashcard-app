@@ -106,7 +106,7 @@ ve tekrar kartlarını göstermektedir.
 
 > **Dikkat — "Tekrar" iki anlamda kullanılır:** Kart durumu olarak **Tekrar**, daha
 > önce öğrenilmiş kartın durumudur; vadesinin gelmiş olması şart değildir. Cevap düğmesi olarak
-> **Tekrar** ise "hatırlanamadı" anlamına gelmektedir. Kılavuzda iki anlamın karışmaması için düğmeden
+> **Tekrar** ise "hatırlanamadı" anlamına gelir. Kılavuzda iki anlamın karışmaması için düğmeden
 > "**Tekrar** düğmesi" diye söz edilmektedir.
 
 <a id="answer-buttons"></a>
@@ -179,7 +179,7 @@ bölümünden değiştirilebilmektedir.
 ## Filtrelenmiş deste
 
 **Filtrelenmiş deste**, bir aramaya uyan kartları geçici olarak bir araya toplayan özel bir
-destedir. Örneğin son 7 günde unutulan kartlar veya farmakoloji etiketli ve bayraklı kartlar bu
+destedir; örneğin son 7 günde unutulan kartlar veya farmakoloji etiketli ve bayraklı kartlar bu
 şekilde toplanabilmektedir. Kartların asıl destesi değişmemekte, deste bitirildiğinde veya
 boşaltıldığında geçici üyelik sona ermektedir.
 Bkz. [Filtrelenmiş deste ve özel çalışma](11-filtered-decks.md).

@@ -15,23 +15,23 @@ verified_against: local d6b3cf3 (2026-11-27; içerik denetimi, docs/claims/start
 
 TusAnkim, TUS'a (Tıpta Uzmanlık Eğitimi Giriş Sınavı) hazırlananlar için geliştirilmiş bir bilgi
 kartı uygulamasıdır. Aralıklı tekrar zamanlayıcısı kartları verilen cevaplara ve ayarlara göre
-yeniden planlamaktadır; unutmanın tam olarak ne zaman gerçekleşeceğini ölçmemektedir. Kartlar
-üç kaynaktan gelebilmektedir: kişisel olarak yazılan kartlar, Anki'de hazırlanıp içe aktarılan
-desteler ve ücretsiz kurulan hazır TUS kart paketi.
+yeniden planlamaktadır; unutmanın tam olarak ne zaman gerçekleşeceğini ölçmemektedir. Uygulamada
+kişisel kart yazılabilmekte, Anki'de hazırlanmış desteler içe aktarılabilmekte ve hazır TUS kart
+paketi ücretsiz kurulabilmektedir.
 
 <a id="what-you-can-do"></a>
 ## Neler yapılabilir?
 
-- **Çalışmak:** Kartın sorusu görülmekte, cevap açılmakta ve hatırlama düzeyi değerlendirme
-  düğmelerinden biriyle bildirilmektedir. Uygulama kartın yeniden geleceği zamanı bu değerlendirmeye göre
+- **Çalışmak:** Kartın sorusu görülür, cevap açılır ve hatırlama düzeyi değerlendirme
+  düğmelerinden biriyle bildirilir. Uygulama kartın yeniden geleceği zamanı bu değerlendirmeye göre
   hesaplamaktadır. Bkz. [Çalışma ekranı](05-studying.md).
 - **Kart yazmak:** Biçimlendirme, resim, ses kaydı, fotoğraf üzerine çizim ve boşluk doldurma
   (cloze) kartları desteklenmektedir. Bkz. [Kart ekleme ve düzenleme](08-adding-and-editing.md).
 - **Desteleri düzenlemek:** Kartlar ders ve konu destelerine, alt destelere ayrılabilmekte ve her
   deste için ayrı çalışma ayarı kullanılabilmektedir. Bkz. [Desteler](04-decks.md) ve
   [Deste seçenekleri](06-deck-options.md).
-- **Aramak ve toplu işlem yapmak:** **Kartlarım** ekranında bütün kartlar üzerinde arama,
-  etiketleme, bayraklama, taşıma ve askıya alma işlemleri yapılabilmektedir. Hazır TUS
+- **Aramak ve toplu işlem yapmak:** **Kartlarım** ekranında bütün kartlar aranabilmekte,
+  etiketlenebilmekte, bayraklanabilmekte, taşınabilmekte veya askıya alınabilmektedir. Hazır TUS
   kartlarında bazı düzenleme ve taşıma işlemleri sınırlıdır.
   Bkz. [Kartlarım ve arama](10-browser-and-search.md).
 - **İlerlemeyi izlemek:** İstatistikler, günlük seri, çalışma takvimi ve ders çalışma süresini

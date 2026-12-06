@@ -36,11 +36,11 @@ if (!exam1 || !exam2) throw new Error('Missing 2027 exams in exams.json');
 export const GUIDE_META = {
   title: 'TUS Çalışma Rehberi 2027: Plan ve FSRS-6 | TusAnkim',
   description:
-    '2027 TUS çalışma rehberi: sınav tarihleri, hazırlık süresine göre günlük kart sayısı, 11 dersin ağırlığı, puan hesabı ve sık takılınan 7 durum.',
+    '2027 TUS çalışma rehberi: günlük kart sayısı, 11 dersin puana etkisi, puan hesabı, sınav tarihleri ve TUS hazırlığındaki 7 zorluk için çalışma önerileri.',
   kicker: 'TUS çalışma rehberi · 2027',
   h1: 'TUS’a nasıl çalışılır? 2027 çalışma rehberi',
   lead:
-    'Günlük çalışma temposu sınava kalan gün sayısına göre belirlenmektedir. Her gün önce kart tekrarları bitirilmeli, kalan zaman konuya, soruya ve denemeye ayrılmalıdır. Bu sayfada bunun için gereken tarihler, sayılar ve kurallar yer almaktadır.',
+    'Günlük çalışma temposu sınava kalan gün sayısına göre belirlenmektedir. Bu rehberde 2027 sınav takvimi, sınavdan önceki son 30 günün planı, 11 dersin puana etkisi ve TUS hazırlığındaki 7 zorluk için öneriler yer almaktadır.',
 } as const;
 
 export interface GuideTocItem {
@@ -78,7 +78,7 @@ export const BRANCH_STUDY_NOTES: BranchStudyNote[] = [
     catalogId: 'bka-anatomi',
     group: 'Temel',
     priorityTag: 'Atlas ve vaka da gerekir',
-    focus: 'Baş-boyun, nöroanatomi ve komşuluk konularında kartlar görsel atlasla birlikte çalışılmalıdır.',
+    focus: 'Baş-boyun, nöroanatomi ve komşuluk konularında kartlarla birlikte görsel atlas ve Görüntü Örtme kartları kullanılmalıdır.',
   },
   {
     ders: 'Fizyoloji-Histoloji-Embriyoloji',
@@ -141,14 +141,14 @@ export const BRANCH_STUDY_NOTES: BranchStudyNote[] = [
     catalogId: 'bka-kadin-dogum',
     group: 'Klinik',
     priorityTag: 'Kart ve soru dengeli',
-    focus: 'Obstetri, jinekolojik onkolojide evreleme ve gebelikteki acil durumların yönetimi çalışılmalıdır. Soru sayısı az olduğu için kartlara çıkmış vaka soruları eklenmelidir.',
+    focus: 'Obstetri, jinekolojik onkolojide evreleme ve gebelikteki acil durumların yönetimi çalışılmalıdır.',
   },
   {
     ders: 'Küçük Stajlar',
     catalogId: 'bka-kucuk-stajlar',
     group: 'Klinik',
     priorityTag: 'Atlas ve vaka da gerekir',
-    focus: 'Nöroloji, göz, dermatoloji, KBB ve psikiyatri gibi birçok küçük daldan gelen ders, son haftaya bırakılmadan küçük parçalar hâlinde tekrar edilmelidir.',
+    focus: 'Nöroloji, göz, dermatoloji, KBB ve psikiyatri gibi alanları içeren ders, BKA TUS paketinde 15 konu alt destesine ayrılmıştır; son haftaya bırakılmadan küçük parçalar hâlinde tekrar edilmelidir.',
   },
 ];
 
@@ -160,9 +160,9 @@ export interface StruggleItem {
 
 export const TUS_STRUGGLES: StruggleItem[] = [
   {
-    title: 'Unutulan bilgi ve 11 dersin aynı anda akılda tutulması',
+    title: 'Okunan bilginin unutulması ve 11 dersin aynı anda akılda tutulamaması',
     why:
-      'Fakültedeki komite sınavları 2–4 haftalık konuyu ölçmektedir; TUS ise 6 Temel ve 5 Klinik dersin ayrıntılarını aynı gün 200 soruyla ölçmektedir. Konu kitaplarının baştan sona yeniden okunması aylar sürdüğü için ilk çalışılan ders sınav ayına kadar büyük ölçüde unutulabilmektedir.',
+      'Fakültedeki komite sınavları birkaç haftalık konuyu ölçmektedir; TUS ise Temel ve Klinik bilimlerin ayrıntılarını aynı gün 200 soruyla ölçmektedir. Konu kitaplarının baştan sona yeniden okunması aylar sürdüğü için ilk çalışılan ders sınav ayına kadar büyük ölçüde unutulabilmektedir.',
     steps: [
       'Bir konunun okunduğu gün o konunun alt destesindeki boşluk doldurma kartları açılmalı ve cevap görülmeden hatırlanmaya çalışılmalıdır.',
       'Kartların ne zaman gösterileceğini FSRS-6 belirlemektedir; tekrar aralığı kartın zorluğuna ve verilen cevaplara göre dakikalardan aylara kadar uzamaktadır.',
@@ -170,7 +170,7 @@ export const TUS_STRUGGLES: StruggleItem[] = [
     ],
   },
   {
-    title: 'Tekrar birikmesi ve günde 800–1.000 kartı aşan yük',
+    title: 'Tekrarların birikmesi ve günlük kart sayısının 800–1.000’i aşması',
     why:
       `Günde 100’den fazla yeni kart açıldığında, ${megaCards} ve daha fazla kart içeren büyük destelerle çalışıldığında, hedef hatırlama %95’in üzerine çekildiğinde ya da tekrarlar birkaç gün üst üste atlandığında vadesi gelen kart sayısı hızla artmaktadır. Bir noktadan sonra vadesi gelen kartlar aynı gün içinde bitirilememektedir.`,
     steps: [
@@ -191,17 +191,17 @@ export const TUS_STRUGGLES: StruggleItem[] = [
     ],
   },
   {
-    title: 'Nöbet ve ağır staj haftalarında aksayan program',
+    title: 'Nöbet ve ağır staj haftalarında programın tamamen bırakılması',
     why:
       'Haftanın 7 gününe aynı yüksek hedefi koyan bir program nöbet, sınav haftası ya da hastalık gibi ilk aksamada bozulabilmektedir. Tek bir günün aksaması da çoğu zaman haftanın geri kalanının bırakılmasıyla sonuçlanmaktadır.',
     steps: [
       'Çalışma Planı aracında haftada 5 ya da 6 gün yeni kart açılacak şekilde plan kurulmalı, nöbet ve dinlenme günlerinde yalnızca tekrar yapılmalıdır.',
       'Kronometre’deki 50 dakika çalışma ve 10 dakika mola hatırlatıcısı kullanılabilir; günlük çalışma süresi için ayrıca bir üst sınır belirlenmelidir.',
-      'Nöbet ertesinde konu okumaya zorlanmak yerine 15–20 dakikada vadesi gelen kartlar bitirilmeli, ertesi gün kalınan yerden devam edilmelidir.',
+      'Nöbet ertesinde konu okumak yerine 15–20 dakikada vadesi gelen kartların bitirilmesi, tekrar takviminin aksamasını önlemektedir.',
     ],
   },
   {
-    title: 'Kaynak dağınıklığı ve altı çizilen metin',
+    title: 'Çok sayıda kaynak arasında dağılmak ve altı çizilen metni öğrenilmiş saymak',
     why:
       'Aynı ders için farklı kitaplar, PDF özetleri, video notları ve 25.000’den fazla kart içeren paylaşılan desteler birlikte yürütüldüğünde bunlardan hiçbirinin bitirilmesi güçleşmektedir. Öğrenme tekniklerini karşılaştıran bir derlemede altını çizme ve yeniden okuma, düşük yararlı teknikler arasında sayılmıştır.',
     steps: [
@@ -211,9 +211,9 @@ export const TUS_STRUGGLES: StruggleItem[] = [
     ],
   },
   {
-    title: 'Yerinde sayan deneme netleri',
+    title: 'Deneme netlerinin aynı aralıkta kalması',
     why:
-      'Haftada çözülen soru sayısı artırılırken yanlışların nedeni incelenmediğinde, aynı iki şık arasında kalınan klinik ayrımlar düzeltilmez ve netler aynı aralıkta kalabilmektedir.',
+      'Haftada çözülen soru sayısı artırılırken yanlışların nedeni incelenmediğinde, aynı iki şık arasında kalınan klinik ayrımlar düzeltilmemekte ve netler aynı aralıkta kalabilmektedir.',
     steps: [
       'Her denemeden sonra yanlış ve boş bırakılan sorular, deneme analizi bölümündeki üç gruba (bilgi eksiği, iki şıkta kalma, dikkat ve süre) ayrılmalıdır.',
       'Karıştırılan iki hastalığı ya da ilacı karşılaştıran tek cümlelik kartlar yazılmalı ve “deneme-yanlis” etiketiyle toplanmalıdır.',
@@ -223,7 +223,7 @@ export const TUS_STRUGGLES: StruggleItem[] = [
   {
     title: 'Son ayda açılan yeni kaynak ve yeni kartlar',
     why:
-      'Son ayda artan kaygı yeni özet kitapçıklara ya da yüzlerce yeni karta yönelmeye yol açabilmektedir. Son 3–4 haftada açılan kartların tekrar aralıkları sınava kadar uzayamaz; yeni kartların yükü nedeniyle mevcut tekrarlar da aksamaktadır.',
+      'Son ayda artan kaygı yeni özet kitapçıklara ya da yüzlerce yeni karta yönelmeye yol açabilmektedir. Son 3–4 haftada açılan kartların tekrar aralıkları sınava kadar uzayamamakta, yeni kartların yükü nedeniyle mevcut tekrarlar da aksamaktadır.',
     steps: [
       'İlk turun bitişi ile sınav arasında yeni kart açılmayan, yalnızca tekrar yapılan bir tampon dönem bırakılmalıdır.',
       'Son 2–3 haftada tekrar takvimini bozmadan hedefli çalışmak için Filtrelenmiş Deste’nin Önizleme modu ve Özel Çalışma seçenekleri kullanılabilir.',
@@ -243,15 +243,15 @@ export interface WorkflowStep {
 export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     step: '01',
-    name: 'Sınav tarihine göre tempo ve tampon süresi',
-    summary: 'Yeni kart temposu sınav tarihine ve tampon süresine göre seçilmektedir.',
+    name: 'Sınav tarihine göre tempo ve tampon süresinin belirlenmesi',
+    summary: 'Kart tekrarına günde 60–125 dakika ayrılmakta, kalan çalışma süresi konuya ve soruya bırakılmaktadır.',
     detail:
-      'Günlük yeni kart sayısı sınava kalan gün sayısına, çalışılacak derslere ve haftada kaç gün yeni kart açılabileceğine göre seçilmelidir. Sınavdan önceki tampon süresi yeni kart açılmadan tekrara ve denemeye ayrılmalıdır.',
+      'Günlük yeni kart sayısı sınava kalan gün sayısına, çalışılacak derslere ve haftada kaç gün yeni kart açılabileceğine göre seçilmelidir. Sınavdan önceki son 14–30 gün yeni kart açılmadan tekrara ve denemeye ayrılmalıdır.',
     href: '/calisma-plani/',
   },
   {
     step: '02',
-    name: 'Önce vadesi gelen tekrarlar, sonra yeni kartlar',
+    name: 'Her gün önce vadesi gelen tekrarların, sonra yeni kartların çalışılması',
     summary: 'Tekrar zamanlaması %90 hedef hatırlamayla FSRS-6’ya bırakılmaktadır.',
     detail:
       'Cevap açılmadan önce akılda söylenmeli, hatırlanamayan kartta Zor yerine Tekrar düğmesine basılmalıdır. Nöbet ya da yoğun staj günlerinde yeni kart sayısı 0 yapılarak yalnızca vadesi gelen tekrarlar bitirilebilir.',
@@ -259,7 +259,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   },
   {
     step: '03',
-    name: 'Konu, soru ve deneme süreleri için ortak Kronometre takvimi',
+    name: 'Konu, soru ve deneme sürelerinin Kronometre ile aynı takvimde toplanması',
     summary: 'Kart dışındaki çalışmalar ve Temel/Klinik dengesi aynı yerde görülmektedir.',
     detail:
       'Konu okuma, çıkmış soru ve deneme süreleri Kronometre’de ders ders kaydedildiğinde Çalışma Takvimi bu oturumları kart tekrarlarıyla birlikte, aynı süreyi iki kez saymadan göstermektedir.',
@@ -267,7 +267,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   },
   {
     step: '04',
-    name: 'Deneme yanlışlarından etiketli kartlar',
+    name: 'Deneme yanlışlarının etiketli kartlara çevrilmesi ve son ayda filtrelenmesi',
     summary: 'Deneme netleri yerinde sayıyorsa önce yanlışların kapatılması gerekmektedir.',
     detail:
       'Her denemede iki şık arasında kalınan ayrımlar kısa kartlara yazılmalıdır. Sınavdan önceki son haftalarda bu kartlar Filtrelenmiş Deste’nin Önizleme moduyla taranabilir; Önizleme modu mevcut tekrar takvimini değiştirmemektedir.',
@@ -294,8 +294,8 @@ export const GUIDE_FAQS: GuideFaq[] = [
     a: '2026-TUS 2. dönem başvuru kılavuzuna göre TUS aynı gün iki oturumda yapılmaktadır; 100 soruluk Temel Tıp Bilimleri Testi ve 100 soruluk Klinik Tıp Bilimleri Testi için ayrı ayrı 135 dakika verilmektedir. Ham puan, doğru sayısından yanlış sayısının dörtte biri çıkarılarak bulunmaktadır. Standart puanlar üzerinden Klinik Tıp puanı (K) 0,4 Temel + 0,6 Klinik, Temel Tıp puanı (T) ise 0,6 Temel + 0,4 Klinik ağırlıkla hesaplanmaktadır. Bu nedenle Klinik branş hedefleyen adayın puanının %40’ı Temel testten gelmektedir.',
   },
   {
-    q: 'TUS’ta %5 puan kesintisi kimlere uygulanır ve net hedefini nasıl değiştirir?',
-    a: 'Uzmanlık eğitimine devam ederken sınava girenlerde, girilen her sınavda puandan %5 düşülmektedir (× 0,95). Eğitimdeyken istifa edenlerde ve bir programa yerleştiği hâlde eğitime başlamayanlarda kesinti, ÖSYM’nin yaptığı takip eden ilk sınavda uygulanmaktadır. Dayanağı Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliği md. 13/3 ve oranı %2’den %5’e çıkaran 16 Mayıs 2024 değişikliğidir. Kesinti yokken 65 Klinik puanı yaklaşık 130 net etmekte, %5 kesintiyle aynı 65 puan için yaklaşık 68,4 ham puan (~143 net) gerekmektedir. Kesin kurallar için sınava girilecek dönemin ÖSYM kılavuzuna bakılmalıdır.',
+    q: 'TUS’ta %5 puan kesintisi kimlere uygulanır?',
+    a: '2026-TUS 2. dönem başvuru kılavuzuna göre yerleştirmeye esas puan üç durumda %5 oranında düşürülmektedir (× 0,95). Bunlar uzmanlık eğitimine devam ederken sınava girilmesi, eğitimdeyken istifa edilmesi ve bir programa yerleşildiği hâlde eğitime başlanmamasıdır. İstifa ve eğitime başlamama durumlarında kesinti, takip eden ilk sınavda uygulanmaktadır. Oran, uzmanlık eğitimi yönetmeliğinde 16 Mayıs 2024 tarihli değişiklikle %2’den %5’e çıkarılmıştır; kesintinin hedef nete etkisi puan ve mevzuat bölümündeki tabloda gösterilmektedir.',
   },
   {
     q: 'FSRS-6’da hedef hatırlama oranı TUS için kaç olmalıdır?',
@@ -406,7 +406,7 @@ export const GUIDE_SEARCH_ENTRIES: WebsiteSearchEntry[] = [
   },
   {
     type: 'Sayfa',
-    title: 'TUS çalışırken sık takılınan 7 durum ve ne yapmalı',
+    title: 'TUS çalışmasında 7 zorluk ve çözüm önerileri',
     sub: 'Okunan bilginin unutulması, biriken tekrarlar, Temel/Klinik dengesi, nöbet haftaları, yerinde sayan deneme netleri ve son ay.',
     url: '/tus-calisma-rehberi/#zorluklar',
     terms: 'tus zorluklar unutma tekrar yığılması kart birikmesi tekrar borcu nöbet intörnlük tükenmişlik deneme platosu 55 65 puan son ay panik kaynak dağınıklığı leech',

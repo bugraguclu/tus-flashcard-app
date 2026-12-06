@@ -1,7 +1,7 @@
 {
   "page": {
     "metaTitle": "TUS Kartları ve Ücretsiz Deneme | TusAnkim SSS",
-    "metaDescription": "TusAnkim’in ücretsiz denenmesi, planlar ve fiyatlar, kartların kalitesi, son TUS sorularıyla ilişkisi ve günlük kart sayısı bu sayfada yanıtlanmaktadır.",
+    "metaDescription": "TusAnkim’in ücretsiz denenmesi, planlar ve fiyatlar, kartların kalitesi, son TUS sorularıyla ilişkisi ve günlük kart sayısı hakkında kısa ve açık yanıtlar.",
     "kicker": "Ürün ve erişim",
     "title": "Sıkça sorulan sorular",
     "lead": "",
@@ -33,7 +33,7 @@
     {
       "cat": "genel",
       "q": "TusAnkim ile TUS’a hazırlanırken neler yapılabilir?",
-      "a": "TusAnkim; 9.575 hazır kartla tekrarı, kişisel kart yazmayı ve çalışma süresi kaydını tek uygulamada sunmaktadır. Deste seçeneklerinden FSRS-6 açıldığında hangi kartın hangi gün tekrar edileceği verilen cevaplara göre hesaplanmaktadır. Kronometre ve Çalışma Takvimi ise o gün ne kadar çalışıldığını göstermektedir."
+      "a": "TusAnkim’de 9.575 hazır kartla tekrar yapılabilmekte, kişisel kartlar yazılabilmekte ve çalışma süresi takip edilebilmektedir. Deste seçeneklerinden FSRS-6 açıldığında hangi kartın hangi gün tekrar edileceği verilen cevaplara göre hesaplanmaktadır. Kronometre ve Çalışma Takvimi ise o gün ne kadar çalışıldığını göstermektedir. TusAnkim bağımsız bir uygulamadır ve Anki veya Ankitects ile resmî bir bağlantısı yoktur."
     },
     {
       "cat": "genel",
@@ -43,32 +43,32 @@
     {
       "cat": "genel",
       "q": "İnternet olmadan çalışılabilir mi, veriler nerede saklanır?",
-      "a": "İnternetsiz çalışma Gold planında yer alır; Gold’da kart çalışması internet bağlantısı olmadan sürer. Hesap açıldığında kartlar, tekrar geçmişi ve Kronometre kayıtları iPhone ile web arasında senkronize edilir; hesap açılmazsa veriler yalnızca kullanıcının cihazında saklanır. Veri kaybına karşı [yedekleme rehberindeki](/yardim/yedekler/) adımlar izlenir."
+      "a": "Kartlar, tekrar geçmişi ve Kronometre kayıtları kullanıcının kendi cihazında saklanmaktadır. iPhone uygulamasında kart çalışması ve hazır TUS paketinin açılması internet bağlantısı olmadan yapılabilmektedir; tarayıcı sürümünün ilk açılışında ise internet bağlantısı gerekmektedir. Verilerin kaybolmaması için [yedekleme rehberindeki](/yardim/yedekler/) adımlar izlenmelidir."
     },
     {
       "cat": "genel",
       "q": "Kurulumda ya da bir kartta sorun yaşandığında kime yazılır?",
-      "a": "Sorular ve hata bildirimleri [Destek ve iletişim](/destek/) sayfasındaki e-posta adresine gönderilmektedir. Kartlardaki bir hata bildirilirken kartın kimliği ile neyin yanlış olduğu yazılmalıdır. Teknik bir sorun bildirilirken ise sorunun hangi adımda ortaya çıktığı belirtilmelidir."
+      "a": "Kurulum, kullanım ve iş birliği soruları [Destek ve iletişim](/destek/) sayfasındaki adrese iletilmektedir. Kartlardaki bir hata bildirilirken kartın kimliği ile neyin yanlış olduğu, teknik bir sorun bildirilirken ise sorunun hangi adımda ortaya çıktığı yazılmalıdır."
     },
     {
       "cat": "referanslar",
       "q": "Kartlar son TUS sınavlarında kaç soruya karşılık gelmektedir?",
-      "a": "Son 6 TUS’ta (2024/1–2026/2) sorulan **1.195 sorunun 1.108’inin (%92,7) konusu kartlarda geçer**. Sayım yöntemi ve branşlara göre dağılım [Çıkmış soru analizi](/tus-cikmis-sorular-ve-analiz/) sayfasında yer alır. Oran, yapay zekâ desteğiyle son 6 TUS sınavı esas alınarak hesaplanmıştır."
+      "a": "Son 6 TUS’ta (2024/1–2026/2) sorulan **1.195 sorunun 521’inde kartlar çözüme yardım etmektedir**; bu soruların 333’ünde destek doğrudan, 188’inde dolaylıdır. Bunlardan ayrı olarak 1.108 sorunun konusu destede geçmektedir; ancak konunun destede geçmesi sorunun kartla çözülebildiği anlamına gelmediği için bu sayı ayrı tutulmaktadır. Sayım yöntemi ve branşlara göre dağılım [Çıkmış soru analizi](/tus-cikmis-sorular-ve-analiz/) sayfasında yer almaktadır. Sonuçlar yapay zekâ destekli bir ön değerlendirmedir ve bağımsız hekim editör onayı henüz tamamlanmamıştır."
     },
     {
       "cat": "referanslar",
       "q": "2026/2 TUS’tan önce kartlarda hangi bilgiler vardı?",
-      "a": "**200 sorunun 76’sını** çözdüren bilgi, 21 Ağustos 2026 tarihli sınav öncesi sürümde bulunmaktaydı; güncel sürümde bu sayı 82’dir. Sınavdan sonra güncellenen 6 kayıt ayrıca işaretlendiği için sonradan eklenen bilgi ayırt edilebilmektedir. İki sürümün karşılaştırması [Çıkmış soru analizi](/tus-cikmis-sorular-ve-analiz/) sayfasında yer almaktadır. Değerlendirme bağımsız hekim editör onayından henüz geçmemiştir."
+      "a": "**200 sorunun 76’sını** çözdüren bilgi, 21 Ağustos 2026 tarihli sınav öncesi sürümde bulunmaktaydı; güncel sürümde bu sayı 82’dir. Sınavdan sonra güncellenen 6 kayıt ayrıca işaretlendiği için sonradan eklenen bilgi ayırt edilebilmektedir. İki sürümün karşılaştırması [Çıkmış soru analizi](/tus-cikmis-sorular-ve-analiz/) sayfasında yer almaktadır ve bu değerlendirme bağımsız hekim editör onayından henüz geçmemiştir."
     },
     {
       "cat": "referanslar",
       "q": "Kartlar güncellenmekte midir, kişisel notlara ne olur?",
-      "a": "Evet, koleksiyonun yeni sürümleri uygulama güncellemeleriyle gelmektedir. Yeni paket kurulurken aynı karta denk gelen kartların çalışma durumu korunmaktadır. Tam paket güncellemesinde notun kimliği ve türü aynı kalmışsa, kullanıcının metnini değiştirdiği notlar olduğu gibi bırakılmakta ve yeni sürümdeki düzeltmeyi almamaktadır. Hazır paket kartlarındaki kişisel metin değişiklikleri yedeklere ve dışa aktarılan dosyalara girmemektedir; ayrıntılar [TUS Kartları rehberinde](/yardim/tus-kartlari/) açıklanmaktadır."
+      "a": "Evet, koleksiyonun yeni sürümleri uygulama güncellemeleriyle gelmektedir. Yeni paket kurulurken aynı karta denk gelen kartların çalışma durumu korunmaktadır. Tam paket güncellemesinde notun kimliği ve türü aynı kalmışsa metni kullanıcı tarafından değiştirilmiş notlar olduğu gibi bırakılmakta, bu nedenle bu notlara yeni sürümdeki düzeltme uygulanmamaktadır. Hazır paket kartlarındaki kişisel metin değişiklikleri yedeklere ve dışa aktarılan dosyalara girmemektedir. Ayrıntılar [TUS Kartları rehberinde](/yardim/tus-kartlari/) açıklanmaktadır."
     },
     {
       "cat": "fsrs",
       "q": "Aralıklı tekrar günlük çalışmayı nasıl planlar?",
-      "a": "Uygulama, zamanı gelen kartları her gün o günün çalışma sırasına almaktadır. Deste seçeneklerinden FSRS-6 açıldığında tekrar günleri verilen cevaplara göre belirlenmektedir. Kolay hatırlanan kart uzun aralıkla, zorlanılan kart ise kısa aralıkla yeniden gösterilmektedir. Yeni kartların eklenme hızını kullanıcı belirlemektedir; hedef hatırlama oranı ve öğrenme adımları [FSRS rehberinde](/yardim/fsrs/) açıklanmaktadır."
+      "a": "Uygulama her gün açıldığında o gün zamanı gelen kartlar çalışma sırasına alınmaktadır. Deste seçeneklerinden FSRS-6 açıldığında bu günler verilen cevaplara göre belirlenmektedir: kolay hatırlanan kart uzun süre gelmemekte, zorlanılan kart ise kısa süre içinde yeniden gelmektedir. Yeni kartların eklenme hızını kullanıcı belirlemektedir. Hedef hatırlama oranı ve öğrenme adımları [FSRS rehberinde](/yardim/fsrs/) açıklanmaktadır."
     },
     {
       "cat": "fsrs",
@@ -78,17 +78,17 @@
     {
       "cat": "fsrs",
       "q": "Kronometre ve Çalışma Planlama ne işe yarar?",
-      "a": "Kronometre, konu çalışırken ve deneme çözerken geçen süreyi ölçen araçtır. Çalışma Takvimi, Kronometre oturumlarını kart tekrarlarıyla birlikte göstermekte ve hangi gün ne kadar çalışıldığını tek ekranda toplamaktadır. Çalışma Planlama, sınav tarihine göre haftalık hedef konulmasını sağlayan araçtır. Başlangıç adımları [Kronometre rehberinde](/yardim/kronometre/) yer almaktadır."
+      "a": "Kronometre, konu çalışırken ve deneme çözerken geçen süreyi ölçmektedir. Çalışma Takvimi bu oturumları kart tekrarlarıyla birlikte göstererek hangi gün ne kadar çalışıldığını tek ekranda toplamaktadır. Çalışma Planlama ile sınav tarihine göre haftalık hedef konulabilmektedir. Başlangıç adımları [Kronometre rehberinde](/yardim/kronometre/) yer almaktadır."
     },
     {
       "cat": "fiyat",
       "q": "Ücretsiz deneme nasıl yapılır?",
-      "a": "Ücretsiz plan, ödeme ya da kart bilgisi istenmeden başlar. Ücretsiz planda günde 100 kart reklamsızdır; limit aşıldığında çalışma, kartların arasına reklam girerek sürer. Plan; kişisel kart yazmayı, Anki destelerinin (.apkg / .colpkg) aktarımını, FSRS-6’yı, Kronometre’yi ve seçili demo sorularını kapsar. 9.575 hazır kart ise Çalışma Kartları planında yer alır. İlk adımlar [Hızlı başlangıç rehberinde](/yardim/hizli-baslangic/) anlatılır."
+      "a": "Ücretsiz planla başlamak için ödeme ya da kart bilgisi istenmemektedir. Bu planda günde 100 karta kadar reklamsız çalışılmakta, limit aşıldığında ise araya reklam girerek çalışma sürmektedir. Ücretsiz planda kişisel kartlar yazılabilmekte, Anki desteleri (.apkg / .colpkg) aktarılabilmekte, FSRS-6 ve Kronometre kullanılabilmekte ve seçili demo soruları çözülebilmektedir. 9.575 hazır kart ise Çalışma Kartları planında yer almaktadır. İlk adımlar [Hızlı başlangıç rehberinde](/yardim/hizli-baslangic/) anlatılmaktadır."
     },
     {
       "cat": "fiyat",
       "q": "Hangi planlar vardır ve ücretleri nedir?",
-      "a": "Üç plan bulunur. **Ücretsiz (0 TL):** günde 100 kart reklamsızdır ve limit aşıldığında reklam gösterilir; FSRS-6, Kronometre, seçili demo soruları ve .apkg / .colpkg aktarımı açıktır. **Gold (aylık 100 TL):** reklam ve kart limiti yoktur; internetsiz çalışma ve otomatik yedek bulunur. **Çalışma Kartları (tek seferlik 2.000 TL):** Gold’daki her şeye ek olarak 9.575 karta ömür boyu erişim ve destek taleplerinde öncelik sunar. Hesap açıldığında veriler bütün planlarda iPhone ile web arasında senkronize edilir. Ayrıntılar [Fiyatlar](/fiyatlar/) sayfasında yer alır."
+      "a": "Üç plan bulunmaktadır. **Ücretsiz (0 TL):** günde 100 kart reklamsızdır ve limit aşıldığında reklam gösterilmektedir; FSRS-6, Kronometre, seçili demo soruları ve .apkg / .colpkg aktarımı açıktır. **Gold (aylık 100 TL):** reklam ve kart limiti yoktur; internetsiz çalışma ve otomatik yedek bulunmaktadır, web ile senkronizasyon ise yakında eklenecektir. **Çalışma Kartları (tek seferlik 2.000 TL):** Gold’daki her şeye ek olarak 9.575 karta ömür boyu erişim ve destek taleplerinde öncelik sunmaktadır. Ayrıntılar [Fiyatlar](/fiyatlar/) sayfasında yer almaktadır."
     },
     {
       "cat": "platform",
@@ -103,12 +103,12 @@
     {
       "cat": "referanslar",
       "q": "Kartları kim ve nasıl hazırlamaktadır?",
-      "a": "Kartlar TusAnkim ekibi tarafından hazırlanmaktadır. Projenin kuruluş amacı ve kartların çıkmış sorularla karşılaştırılma biçimi [Hakkımızda](/hakkimizda/) sayfasında açıklanmaktadır. Kartların kalitesi gerçek demo kartları ve çıkmış soru analizi üzerinden incelenebilmektedir. Bağımsız hekim editör onayı henüz tamamlanmamıştır."
+      "a": "Projenin kuruluş amacı ve kartların hazırlanma yöntemi [Hakkımızda](/hakkimizda/) sayfasında açıklanmaktadır. Kartların kalitesi gerçek demo kartları ve çıkmış soru analizi üzerinden doğrudan incelenebilmektedir. Bağımsız hekim editör onayı henüz tamamlanmamıştır."
     },
     {
       "cat": "fsrs",
       "q": "Günde kaç kart çalışılmalıdır?",
-      "a": "Herkese uyan tek bir sayı yoktur. Önce o gün zamanı gelen tekrarların bitirilmesi, ardından ayrılabilen süre kadar yeni kart eklenmesi önerilmektedir; tekrarlar birikmeye başladığında yeni kart sayısı azaltılmalıdır. Kişisel çalışma hızı Kronometre ve İstatistikler ekranında görülebilmektedir. Günlük düzenin kurulması [Çalışma ekranı rehberinde](/yardim/calisma-ekrani/) anlatılmaktadır."
+      "a": "Herkese uyan tek bir sayı yoktur. Önce o gün zamanı gelen tekrarların bitirilmesi, ardından ayrılabilen süre kadar yeni kart eklenmesi önerilmektedir; tekrarlar birikmeye başladığında yeni kart sayısı azaltılmalıdır. Kronometre ve İstatistikler kişinin kendi çalışma hızını görmesini sağlamaktadır. Günlük düzenin kurulması [Çalışma ekranı rehberinde](/yardim/calisma-ekrani/) anlatılmaktadır."
     },
     {
       "cat": "fsrs",
@@ -118,32 +118,32 @@
     {
       "cat": "fsrs",
       "q": "Kartlara görsel ve kişisel not eklenebilir mi?",
-      "a": "Evet, “Notu düzenle” ekranında metin değiştirilebilmekte, görsel ve ses eklenebilmektedir; eklenen görsel aynı ekranda düzenlenebilmektedir. Adımlar [Kart ekleme ve düzenleme rehberinde](/yardim/kart-ekleme/) yer almaktadır. Hazır TUS paketi kartlarındaki metin değişiklikleri yedeğe ve dışa aktarılan dosyalara girmemektedir; ayrıntılar [paket rehberinde](/yardim/tus-kartlari/#backups-and-export) açıklanmaktadır."
+      "a": "Evet, “Notu düzenle” ekranında metin değiştirilebilmekte, görsel ve ses eklenebilmekte ve görsel düzenlenebilmektedir. Adımlar [Kart ekleme ve düzenleme rehberinde](/yardim/kart-ekleme/) yer almaktadır. Hazır TUS paketi kartlarındaki metin değişiklikleri yedeğe ve dışa aktarılan dosyalara girmemektedir; ayrıntılar [paket rehberinde](/yardim/tus-kartlari/#backups-and-export) açıklanmaktadır."
     },
     {
       "cat": "fsrs",
       "q": "FSRS ile klasik SM-2 arasındaki fark nedir?",
-      "a": "Klasik SM-2, verilen cevaba göre kartın aralığını ve kolaylık değerini değiştirmektedir; FSRS-6 ise aralığı hedeflenen hatırlama oranına göre seçmektedir. FSRS-6, uygun aralığı bulmak için cevap geçmişinden kartın zorluğunu, bilginin kalıcılığını ve o gün hatırlanma olasılığını tahmin etmektedir. İki yöntemde de cevabın dürüst değerlendirilmesi gerekmektedir. FSRS-6’nın açılması, hedefin belirlenmesi ve bilinen farklar [FSRS rehberinde](/yardim/fsrs/) açıklanmaktadır."
+      "a": "Klasik SM-2, verilen cevaba göre kartın aralığını ve kolaylık değerini değiştirmektedir. FSRS-6 ise cevap geçmişinden kartın kişi için ne kadar zor olduğunu, bilginin ne kadar kalıcı olduğunu ve o gün hatırlanma olasılığını tahmin etmekte ve aralığı hedeflenen hatırlama oranına göre seçmektedir. İki yöntemde de cevabın dürüst değerlendirilmesi gerekmektedir. FSRS-6’nın nasıl açılacağı, hedefin nasıl belirleneceği ve bilinen farklar [FSRS rehberinde](/yardim/fsrs/) açıklanmaktadır."
     },
     {
       "cat": "fiyat",
       "q": "Ödeme tek seferlik midir, aylık abonelik midir?",
-      "a": "Gold aylık abonelik, Çalışma Kartları ise tek seferlik ödemedir. Gold aylık 100 TL’dir ve istenildiği zaman bırakılabilmektedir. Çalışma Kartları tek seferlik 2.000 TL’dir; bu ödemeyle 9.575 karta ömür boyu erişim sağlanmakta ve Gold’daki her şey plana dâhil olmaktadır."
+      "a": "İki seçenek de bulunmaktadır. Gold aylık 100 TL’dir ve istenildiği zaman bırakılabilmektedir. Çalışma Kartları tek seferlik 2.000 TL’dir; bu ödemeyle 9.575 karta ömür boyu erişim sağlanmakta ve Gold’daki her şey plana dâhil olmaktadır. Ücretsiz plan 0 TL’dir; günde 100 kart reklamsız çalışılmakta, limit aşıldığında çalışma reklamlı olarak sürmektedir."
     },
     {
       "cat": "fiyat",
       "q": "Fakülte toplulukları ve sosyal medya hesaplarıyla iş birliği yapılmakta mıdır?",
-      "a": "Evet, fakülte temsilcileri, öğrenci kulüpleri ve içerik üreten hesaplar [Destek ve iletişim](/destek/) sayfasındaki adrese başvurabilmektedir. Başvuruda topluluğun adı, planlanan etkinlik ve erişim istenen kişi sayısı belirtilmelidir. Ücretsiz erişim gibi koşullar başvuru sahibiyle birlikte belirlenmektedir."
+      "a": "Evet, fakülte temsilcileri, öğrenci kulüpleri ve içerik üreten hesaplar [Destek ve iletişim](/destek/) sayfasındaki adrese başvurabilmektedir. Başvuruda topluluğun adı, kullanım amacı ve iletişim bilgisi belirtilmelidir; ücretsiz erişim gibi koşullar başvuru sahibiyle birlikte belirlenmektedir."
     },
     {
       "cat": "fsrs",
       "q": "Aralıklı tekrar nedir, TUS’ta neden işe yarar?",
-      "a": "Aralıklı tekrar, bir bilginin unutulmaya yakın olduğu dönemde yeniden hatırlanmaya çalışılmasıdır. Aralıklı tekrarda bilinen kart seyrek, zorlanılan kart sık gösterildiği için zaman zaten bilinen konulara harcanmamaktadır. TUS, binlerce ayrıntının aylarca akılda tutulmasını gerektirdiği için yöntem, toplu tekrar okumaya göre daha kısa sürede daha çok bilginin akılda kalmasına yardım etmektedir. Aralıklı tekrar, kart açılmadan önce cevabın akıldan geçirilmesi anlamına gelen aktif hatırlamayla birlikte uygulanmaktadır."
+      "a": "Aralıklı tekrar, bir bilginin unutulmaya yakın olduğu dönemde yeniden hatırlanmaya çalışılmasıdır. Bu yöntemde bilinen kart seyrek, zorlanılan kart sık gösterildiği için zaman zaten bilinen konulara harcanmamaktadır. TUS binlerce ayrıntının aylarca akılda tutulmasını gerektirdiği için yöntem, toplu tekrar okumaya göre daha kısa sürede daha çok bilginin akılda kalmasına yardım etmektedir. Yöntemin diğer yarısı aktif hatırlamadır, yani kart açılmadan önce cevabın akıldan geçirilmesidir."
     },
     {
       "cat": "genel",
       "q": "TusAnkim, Anki’nin kendisi midir?",
-      "a": "Hayır, TusAnkim bağımsız bir projedir ve Anki veya Ankitects ile bağlantılı değildir. Anki’nin açık dosya biçimleri olan .apkg ve .colpkg okunup yazılabildiği için kişisel Anki desteleri TusAnkim’e aktarılabilmekte ve yeniden Anki’ye götürülebilmektedir. TusAnkim tam bir Anki eşdeğeri değildir; farklar [Anki ile birlikte kullanma rehberinde](/yardim/anki-ile-kullanma/) açıklanmaktadır."
+      "a": "Hayır. TusAnkim bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir. Anki’nin açık dosya biçimleri olan .apkg ve .colpkg okunup yazılabildiği için kişisel Anki desteleri TusAnkim’e aktarılabilmekte ve yeniden Anki’ye götürülebilmektedir. TusAnkim tam bir Anki eşdeğeri değildir; farklar [Anki ile birlikte kullanma rehberinde](/yardim/anki-ile-kullanma/) açıklanmaktadır."
     }
   ]
 }

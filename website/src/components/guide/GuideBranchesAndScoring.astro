@@ -41,7 +41,7 @@ const scoreBenchmarks = [
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
       <div class="max-w-3xl">
         <h2 id="branches-heading" class="display text-section tracking-tightest text-ink">
-          11 TUS dersinde soru sayısı ve çalışma odağı
+          11 TUS dersinde kaç soru çıkar, hangi konulara odaklanılmalıdır?
         </h2>
         <p class="text-inkMuted mt-3 leading-relaxed">
           Tabloda her dersin son {examCount} TUS’taki ({refSummary.sinavlar.at(-1)}–{refSummary.sinavlar[0]}) ortalama soru sayısı, paketteki kart sayısı,
@@ -98,7 +98,7 @@ const scoreBenchmarks = [
       </div>
       <div class="lg:col-span-5 text-xs text-inkMuted leading-relaxed space-y-2 lg:border-l lg:border-lineLight lg:pl-6">
         <p>
-          <strong class="text-ink">Sayıların kaynağı:</strong> Katalogda 12 ders bulunmaktadır (11 TUS dersi + {karmaCourse ? `${num(karmaCourse.cards)} kartlık karma Deneme ve Soru` : 'karma Deneme ve Soru'}).
+          <strong class="text-ink">Şeffaflık notu:</strong> Katalogda 12 ders bulunmaktadır (11 TUS dersi + {karmaCourse ? `${num(karmaCourse.cards)} kartlık karma Deneme ve Soru` : 'karma Deneme ve Soru'}).
           Referans oranları 11 TUS dersi üzerinden, <code>{refSummary.katalogCommit}</code> sürümünde hesaplanmıştır.
           Bu hesap yapay zekâ destekli bir ön değerlendirmedir ve bağımsız hekim editör onayı tamamlanmamıştır.
           {catalog.catalogShaShort !== refSummary.katalogShaShort && ' Dağıtılan paketin içerik özeti bu analizden farklıdır.'}
@@ -144,17 +144,17 @@ const scoreBenchmarks = [
         </dl>
 
         <ul class="space-y-2 text-sm text-inkMuted leading-relaxed list-disc pl-5">
-          <li><strong class="text-ink">Baraj:</strong> Tercih yapılabilmesi için ilgili puan türünde (T ya da K) en az 45 puan alınması gerekmektedir.</li>
-          <li><strong class="text-ink">Yabancı dil:</strong> Yerleştirme için YDS’den, Sağlık Bakanlığı ya da YÖK’ün yaptığı bir sınavdan (TIPDİL gibi) ya da ÖSYM’nin denk saydığı bir belgeden en az <strong>50 puan</strong> gerekmektedir. Sonuç 5 yıl geçerlidir. Sınava girmek için aranmamakta, tercih aşamasında kontrol edilmektedir.</li>
-          <li><strong class="text-ink">%5 kesinti (× 0,95):</strong> Uzmanlık eğitimine devam ederken girilen her sınavda uygulanmaktadır. Eğitimden istifa edenlerde ve bir programa yerleştiği hâlde eğitime başlamayanlarda ÖSYM’nin yaptığı takip eden ilk sınavda uygulanmaktadır.</li>
+          <li><strong class="text-ink">45 puan barajı:</strong> Tercih yapılabilmesi için ilgili puan türünde (T veya K) en az 45 puan alınması gerekmektedir.</li>
+          <li><strong class="text-ink">Yabancı dil şartı:</strong> Yerleştirme için İngilizce, Fransızca ya da Almanca dillerinden YDS’den ya da Sağlık Bakanlığı veya YÖK’ün yaptığı ya da yaptırdığı sınavdan (TIPDİL) en az <strong>50 puan</strong> ya da buna denk kabul edilen uluslararası bir belge gerekmektedir. Sonuçlar sınav tarihinden itibaren 5 yıl geçerlidir ve şartı sağlamayan adayın TUS puanı yüksek olsa bile yerleştirmesi yapılmamaktadır.</li>
+          <li><strong class="text-ink">%5 puan kesintisi (× 0,95):</strong> Uzmanlık eğitimine devam ederken sınava girenlerin yerleştirmeye esas puanından %5 düşülmektedir. Eğitimdeyken istifa edenlerde ve bir programa yerleştiği hâlde eğitime başlamayanlarda kesinti, takip eden ilk sınavda uygulanmaktadır.</li>
         </ul>
       </div>
 
       <div class="lg:col-span-5 border-t border-line pt-5 space-y-4">
-        <h3 class="display text-lg text-ink">%5 kesintinin hedef nete etkisi</h3>
+        <h3 class="display text-lg text-ink">%5 kesinti hedef neti nasıl değiştirmektedir?</h3>
         <p class="text-sm text-inkMuted leading-relaxed">
-          Aşağıdaki satırlar son dönem dağılımlarına dayanan yaklaşık değerlerdir (±1,5 puan); yalnız planlama içindir ve resmî yerleştirme belgesinin yerini tutmaz.
-          Kişisel doğru ve yanlış sayılarıyla hesaplama puan hesaplayıcısında yapılabilmektedir.
+          Aşağıdaki satırlar son dönem dağılımlarına dayanan yaklaşık değerlerdir (±1,5 puan); planlama amacıyla hazırlanmıştır ve resmî yerleştirme belgesinin yerini tutmaz.
+          Kişisel doğru ve yanlış sayılarıyla hesap puan hesaplayıcısında yapılabilir.
         </p>
         <div class="guide-table-wrap" tabindex="0" role="region" aria-label="Hedef TUS Klinik puanına göre kesintisiz ve %5 kesintili yaklaşık net tablosu">
           <table class="guide-table guide-table-compact">

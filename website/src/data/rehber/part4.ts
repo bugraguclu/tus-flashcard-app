@@ -5,7 +5,7 @@ export const REHBER_PART_4: RehberArticle[] = [
     slug: 'tus-tercihi-nasil-yapilir',
     order: 9,
     published: '2026-11-26',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'Tercih ve Yerleştirme',
     tone: 'Markasız',
     questionH1: 'TUS tercihi nasıl yapılır?',
@@ -15,15 +15,15 @@ export const REHBER_PART_4: RehberArticle[] = [
     seoDescription:
       'TUS tercihi ais.osym.gov.tr üzerinden en fazla 30 programla yapılmaktadır. 45 puan barajı, yabancı dil, eşit puan, kayıt süresi ve %5 kesinti kuralları.',
     directAnswer:
-      'TUS tercihi, adayın yerleşmek istediği uzmanlık programlarını ais.osym.gov.tr üzerinden öncelik sırasıyla bildirdiği işlemdir. Bir aday en fazla 30 program seçebilmekte ve yalnızca programın istediği puan türünde en az 45 puan aldığı programlara yerleştirilebilmektedir. 2026-TUS 2. dönem başvuru kılavuzuna göre tercih listesi, tercih süresi bitene kadar değiştirilebilmektedir.',
+      'TUS tercihi, programın istediği puan türünde en az 45 puan alan adaylarca ais.osym.gov.tr üzerinden en fazla 30 program seçilerek yapılmaktadır. 2026-TUS 2. dönem başvuru kılavuzuna göre tercih listesi, tercih süresi bitene kadar değiştirilebilmektedir.',
     whyMisconceived: [
-      'Yerleştirmede yalnızca puana bakıldığı, programın listedeki sırasının sonucu değiştirmediği ve 30 tercihin tamamının doldurulması gerektiği sıkça söylenmektedir. Bunlara ek olarak 45 puanın herhangi bir puan türünde geçilmesinin bütün dallara başvuru hakkı verdiği ve yerleşip eğitime başlamamanın bedelinin %2 kesinti olduğu düşünülmektedir.',
+      'İnternetteki yaygın inanışlar şu şekildedir: yerleştirmede yalnızca puana bakılmakta, programın listede kaçıncı sırada yazıldığı sonucu değiştirmemektedir ve 30 tercihin tamamı doldurulmalıdır. Bunlara ek olarak 45 puanın herhangi bir puan türünde geçilmesinin bütün dallara başvuru hakkı verdiği ve yerleşip eğitime başlamamanın bedelinin %2 kesinti olduğu düşünülmektedir.',
     ],
     truthParagraphs: [
-      '[2026-TUS 2. dönem başvuru kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre tercihler internet üzerinden yapılmakta ve bir aday en fazla 30 tercih yapabilmektedir; tercih haklarının tamamını kullanma zorunluluğu yoktur. Her programa, o program için belirtilen Klinik Tıp (K) ya da Temel Tıp (T) puan türünde 45 ve üzeri puan alan adaylar arasından seçme yapılmaktadır. Tercih listesi süre içinde değiştirilebilmekte ya da tümüyle silinip yeniden oluşturulabilmektedir. Süre bittikten sonra liste değiştirilememektedir.',
-      'Yerleştirme, adayların puanlarına, tercih sıralarına ve programların kontenjanlarına göre bilgisayarla yapılmaktadır. Puanı eşit olan adaylardan programı daha üst sırada tercih edene öncelik verilmekte, puanı ve tercih sırası aynı olan adaylar ise birlikte yerleştirilmektedir. Kılavuz bu nedenle programların en çok istenenden başlanarak sıralanmasını önermektedir. Kontenjanlar genel ve yabancı uyruklu olarak ayrılmakta, T.C. uyruklu adaylar yalnızca genel kontenjanları tercih edebilmektedir.',
+      '[2026-TUS 2. dönem başvuru kılavuzuna](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf) göre tercihler internet üzerinden yapılmakta ve bir aday en fazla 30 tercih yapabilmektedir; tercih haklarının tamamını kullanma zorunluluğu yoktur. Her programa, o program için belirtilen Klinik Tıp (K) ya da Temel Tıp (T) puan türünde 45 ve üzeri puan alan adaylar arasından seçme yapılmaktadır. Tercihler süre içinde değiştirilebilmekte ya da tümüyle silinip yeniden yapılabilmekte, süre bittikten sonra ise değiştirilememektedir.',
+      'Adaylar puanlarına, tercih sıralarına ve programların kontenjanlarına göre bilgisayarla yerleştirilmektedir. Puanı eşit olan adaylardan programı daha üst sırada tercih edene öncelik verilmekte, puanı ve tercih sırası aynı olan adaylar ise birlikte yerleştirilmektedir. Kılavuz bu nedenle programların en çok istenenden başlanarak sıralanmasını önermektedir. Kontenjanlar genel ve yabancı uyruklu olarak ayrılmakta, T.C. uyruklu adaylar yalnızca genel kontenjanları tercih edebilmektedir.',
       'Yabancı dil yeterliliği tercih aşamasında kontrol edilmekte ve bu şartı sağlamayan adayın yerleştirmesi yapılsa bile ataması yapılmamaktadır. Programın istediği özel koşulları taşımadan o programa yerleşen aday da programca kabul edilmemekte ve yerleştirmeden doğan bütün haklarını yitirmektedir.',
-      'Puan kesintisi, yerleşilen programda eğitime başlanmaması ya da eğitim sürerken sınava girilmesi durumunda puandan yapılan düşüştür. Kesinti oranı [16 Mayıs 2024 tarihli yönetmelik değişikliğiyle](https://www.resmigazete.gov.tr/eskiler/2024/05/20240516-1.htm) %2’den %5’e çıkarılmıştır. Bir programa yerleştiği hâlde eğitime başlamayan adayın puanı, adayın başvuracağı ilk sınavda değil, bu durumdan sonra yapılan ilk sınavda %5 düşürülmektedir. Eğitime devam ederken sınava giren adayın puanı ise girdiği her sınavda düşürülmektedir. [Uzmanlık eğitimi yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2022/09/20220903-2.htm) bu durumları 13. maddesinde düzenlemektedir.',
+      '[16 Mayıs 2024 tarihli yönetmelik değişikliğiyle](https://www.resmigazete.gov.tr/eskiler/2024/05/20240516-1.htm) puan kesintisi %2’den %5’e çıkarılmıştır. Bir programa yerleştiği hâlde eğitime başlamayan adayın puanı, adayın başvuracağı ilk sınavda değil, bu durumdan sonra yapılan ilk sınavda %5 düşürülmektedir. Eğitime devam ederken sınava giren adayın puanı ise girdiği her sınavda düşürülmektedir. [Uzmanlık eğitimi yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2022/09/20220903-2.htm) bu durumları 13. maddesinde düzenlemektedir.',
     ],
     table: {
       caption: '2026-TUS 2. döneminin tercih ve yerleştirme takvimi',
@@ -46,7 +46,7 @@ export const REHBER_PART_4: RehberArticle[] = [
     faq: [
       {
         q: 'TUS’ta 30 tercihin tamamını doldurmak zorunlu mudur?',
-        a: 'Hayır, 30 tercih bir üst sınırdır ve kılavuza göre adaylar tercih haklarının tamamını kullanmak zorunda değildir. Listeye yalnızca eğitimine başlanacak programların yazılması gerekmektedir, çünkü yerleşilip eğitime başlanmayan program sonraki ilk sınavda %5 puan kesintisine yol açmaktadır.',
+        a: 'Hayır, 30 tercih bir üst sınırdır ve kılavuza göre adaylar tercih haklarının tamamını kullanmak zorunda değildir. Yerleşilip eğitimine başlanmayan program, sonraki sınavda %5 puan kesintisine yol açmaktadır.',
       },
       {
         q: 'Tercih listesi gönderildikten sonra değiştirilebilir mi?',
@@ -97,7 +97,7 @@ export const REHBER_PART_4: RehberArticle[] = [
     slug: 'tus-yabanci-dil-sarti',
     order: 10,
     published: '2026-11-26',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'Tercih ve Yerleştirme',
     tone: 'Markasız',
     questionH1: 'TUS’a yabancı dil puanı olmadan girilir mi?',
@@ -107,15 +107,15 @@ export const REHBER_PART_4: RehberArticle[] = [
     seoDescription:
       'Evet, yabancı dil puanı olmadan TUS’a girilebilmektedir; yerleştirme için ise son 5 yılda alınmış en az 50 puan gerekmektedir. Geçerli belgeler ve süreler.',
     directAnswer:
-      'Evet, yabancı dil puanı olmadan TUS’a başvurulabilmekte ve sınava girilebilmektedir. Yabancı dil şartı, sınavda değil yerleştirme ve ek yerleştirme aşamasında aranan bir yeterliliktir. 2026-TUS 2. dönem başvuru kılavuzuna göre bu yeterlilik İngilizce, Fransızca ya da Almancadan alınmış en az 50 puanla sağlanmaktadır.',
+      'Evet, yabancı dil puanı olmadan TUS’a başvurulabilmekte ve sınava girilebilmektedir. 2026-TUS 2. dönem başvuru kılavuzuna göre yerleştirme ve ek yerleştirme için ise İngilizce, Fransızca ya da Almancadan en az 50 puan alınmış olması gerekmektedir.',
     whyMisconceived: [
-      'Yabancı dil puanı olmayan adayın TUS’a başvuramadığı ve dil belgesinin ancak hastanedeki kayıt gününde istendiği sanılmaktadır. Bunlara ek olarak dil sonucunun 5 yıllık süresinin TUS sınav günü ya da tercih günü esas alınarak hesaplandığı düşünülmektedir. Uluslararası bir dil belgesinin tercih döneminde sisteme kendiliğinden yansıdığı da sanılmaktadır.',
+      'İnternetteki yaygın inanışlar şu şekildedir: yabancı dil puanı olmayan aday TUS’a başvuramamakta, dil belgesi ise ancak hastanedeki kayıt gününde istenmektedir. Bunlara ek olarak dil sonucunun 5 yıllık süresinin TUS sınav günü ya da tercih günü esas alınarak hesaplandığı düşünülmektedir. Uluslararası bir dil belgesinin tercih döneminde sisteme kendiliğinden yansıdığı da sanılmaktadır.',
     ],
     truthParagraphs: [
       '[2026-TUS 2. dönem başvuru kılavuzu](https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-rn15c8-30102957.pdf), sınava girmek için diploma tescilini, yerleştirme için ise yabancı dil yeterliliğini aramaktadır. Kılavuz bu kuralı [Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliğinin](https://www.resmigazete.gov.tr/eskiler/2022/09/20220903-2.htm) 12. maddesinin 4. fıkrasına dayandırmaktadır. Dil belgesi olmayan aday başvurusunu yapıp sınava girebilmektedir. Yeterlilik tercih aşamasında kontrol edilmekte, şartı sağlamayan adayın yerleştirmesi yapılsa bile ataması yapılmamaktadır.',
       'Yeterlilik İngilizce, Fransızca ya da Almanca dillerinden biriyle belgelenmektedir. Kabul edilen sonuçlar YDS’de ya da Bakanlık veya YÖK tarafından yapılan veya yaptırılan bir sınavda 100 üzerinden en az 50 puandır. Kılavuz Bakanlık sınavı olarak TÖMER TIPDİL’i anmaktadır. Bu puana denk sayılan uluslararası belgeler [yabancı dil sınavları eşdeğerlikleri](https://www.osym.gov.tr/esdegerlikler) listesinde yayımlanmaktadır. Kılavuza göre uluslararası sınavların eşdeğerliği, kanun gereği uzman raporlarına dayanan bir yönetim kurulu kararıyla belirlenmektedir.',
       'Dil sınavı sonucu, sınav tarihinden itibaren 5 yıl geçerlidir. Sürenin dolup dolmadığı TUS sınav günü ya da tercih günü değil, ilgili TUS döneminin başvuru süresinin ilk günü esas alınarak hesaplanmaktadır. [2027 yılı sınav takvimine](https://dokuman.osym.gov.tr/web/2026/10/osym-2027-yili-sinav-takvimi-7d09wi-28090734.pdf) göre bu gün 2027-TUS 1. dönemi için 2 Şubat 2027, 2. dönemi için 5 Temmuz 2027’dir.',
-      'Tercihten önce yapılması gereken işlem belgenin türüne göre değişmektedir. YDS sonuçları sisteme kendiliğinden yansımaktadır. Diğer sonuçlarda ise sonucun ilgili kurumca bildirilmesi ya da belgenin adayca gönderilmesi gerekmektedir. Bu işlemler aşağıdaki tabloda belge türüne göre verilmektedir.',
+      'Belgenin türüne göre tercihten önce yapılması gereken işlem değişmektedir. YDS dışındaki sonuçlar sisteme kendiliğinden yansımadığı için sonucun ilgili kurumca bildirilmesi ya da belgenin adayca gönderilmesi gerekmektedir. Bu işlemler aşağıdaki tabloda belge türüne göre verilmektedir.',
     ],
     table: {
       caption: '2026-TUS 2. dönem başvuru kılavuzuna göre dil belgesinin türüne göre tercihten önce yapılması gereken işlemler',
@@ -129,7 +129,7 @@ export const REHBER_PART_4: RehberArticle[] = [
       ],
     },
     actionSteps: [
-      'Dil sınavı sonucu henüz yoksa sınav TUS sonuçlarının sonrasına bırakılmamalıdır. 2026-TUS 2. döneminde sonuçların açıklanması (17 Eylül) ile tercih döneminin başlangıcı (30 Eylül) arasında yalnızca yaklaşık 2 hafta bulunmaktadır.',
+      'Dil sınavı sonucu henüz yoksa sınav TUS sonuçlarının sonrasına bırakılmamalıdır, çünkü 2026-TUS 2. döneminde sınav ile tercih dönemi arasında yaklaşık 5 hafta bulunmaktadır.',
       'Uluslararası bir belge kullanılacaksa belgenin güncel eşdeğerlik listesinde yer aldığı tercih döneminden önce doğrulanmalıdır.',
       'YDS sonucunun Aday İşlemleri Sistemindeki kayıtlarda göründüğü tercih döneminden önce kontrol edilmelidir.',
       'Belgenin 5 yıllık süresi hedeflenen dönemin başvurusundan önce dolacaksa yeni bir dil sınavı bu tarihten önce planlanmalıdır.',
@@ -188,7 +188,7 @@ export const REHBER_PART_4: RehberArticle[] = [
     slug: 'tusa-2-ay-kala-ne-yapmali',
     order: 11,
     published: '2026-11-26',
-    updated: '2026-12-03',
+    updated: '2026-12-02',
     category: 'Çalışma Planı',
     tone: 'Yumuşak',
     questionH1: 'TUS’a 2 ay kala yeni kaynak açılır mı, nasıl çalışılır?',
@@ -200,7 +200,7 @@ export const REHBER_PART_4: RehberArticle[] = [
     directAnswer:
       'Hayır, TUS’a 2 ay kala yeni bir kitap ya da tam bir kart destesi açılması önerilmemektedir. Bu planda ilk 4 haftada yalnızca seçilen 1–2 zayıf derste sınırlı sayıda yeni kart açılmakta, son 4 haftada ise yalnızca tekrar ve deneme yanlışları çalışılmaktadır.',
     whyMisconceived: [
-      'Son 2 ayda bütün derslerin baştan taranması ve eksik konular için yeni bir kitap ya da soru bankası alınması sık verilen bir öneridir. Sınava kadar yeni kart eklenmeye devam edilmesi gerektiği de yaygın bir görüştür. Çalışan hekim, intörn ve tam zamanlı hazırlanan mezun için aynı günlük saat hedefinin uygulanabileceği de düşünülmektedir.',
+      'İnternetteki yaygın inanışlar şu şekildedir: son 2 ayda bütün dersler baştan taranmalı ve eksik konular için yeni bir kitap ya da soru bankası alınmalıdır. Sınava kadar yeni kart eklenmeye devam edilmesi gerektiği de yaygın bir görüştür. Çalışan hekim, intörn ve tam zamanlı hazırlanan mezun için aynı günlük saat hedefinin uygulanabileceği de düşünülmektedir.',
     ],
     truthParagraphs: [
       '[Araştırmalar](https://doi.org/10.1037/0033-2909.132.3.354), aynı çalışma süresi tek seferde yoğunlaştırılmak yerine günlere yayıldığında öğrenilenin daha uzun süre hatırlandığını göstermektedir. TusAnkim’in FSRS-6 simülasyonu, 9.575 kartlık paketin kaç günde tamamlandığını %90 hatırlama hedefiyle hesaplamaktadır. Bu simülasyonda paket, günde 60 yeni kartla 160 günde tamamlanmaktadır. Simülasyondaki en yüksek tempo olan günde 140 yeni kartta bile ilk tur 69 gün sürdüğü için paketin 60 günde sıfırdan bitirilmesi mümkün görünmemektedir. Bu sonuçlar bir hesaplamaya dayanmakta olup tek tek adayların gerçek çalışma kayıtlarını yansıtmamaktadır.',

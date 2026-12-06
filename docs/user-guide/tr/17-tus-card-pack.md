@@ -26,7 +26,7 @@ açılır. Kurulum **Desteler** sekmesinin en
 <!-- Uygulamada: TUS Kartları ekranı › "Paket içeriği" bölümü (app/catalog.tsx:208) ve ⓘ bilgi sayfası (help.tusCards.sheet) "Daha fazla bilgi" → bu bölüm -->
 
 Paket aşağıdaki 12 ders destesinden ve bunların altındaki alt destelerden oluşmaktadır. Bütün
-kartlar **TUS Kartları** adlı tek bir üst destenin altında durmaktadır.
+kartlar **TUS Kartları** adlı tek bir üst destenin altında durur.
 
 | Ders | Kart | Alt deste |
 | --- | ---: | ---: |
@@ -46,11 +46,11 @@ kartlar **TUS Kartları** adlı tek bir üst destenin altında durmaktadır.
 
 - **Alt destelerin oluşumu:** Paketi hazırlayan kişi kartların bir kısmını konu etiketiyle
   işaretlemiştir ve bu kartlar etiketlerinin alt destesine girmektedir. Etiketsiz kartlar,
-  metinlerindeki konu terimlerine göre bir alt desteye yerleştirilmektedir. Anatomi, FHE, Patoloji ve
+  metinlerindeki konu terimlerine göre bir alt desteye yerleştirilir. Anatomi, FHE, Patoloji ve
   Farmakoloji'nin alt destelerinin tamamı bu ikinci yolla oluşmuştur.
 - **Hiçbir konuya yerleşmeyen kartlar** (toplam 2.612 kart) doğrudan ders destesinde kalmaktadır.
   **TUS Kartları** ekranında bir ders açıldığında bu kartlar **Konuya ayrılmamış kartlar**
-  satırında sayılmakta, dersin destesi çalışıldığında bu kartlar da gelmektedir.
+  satırında sayılır ve dersin destesi çalışıldığında bu kartlar da gelir.
 - Alt destelerin adları ve kart sayıları, kurulumdan önce **TUS Kartları** ekranında bir derse
   dokunularak görülebilmektedir.
 - Kartlar boşluk doldurma (cloze) kartları ve cevabı yazılan temel kartlardır; bazılarında resim
@@ -119,22 +119,22 @@ kurulmakta, mevcut deste yerinde kalmaktadır.
 <!-- Uygulamada: Not düzenleme ekranı, paket notu açıkken bilgi satırı (help.tusCards.editorHint, app/editor.tsx:1140 yakını) "Daha fazla bilgi" → bu bölüm -->
 
 Paket kartları diğer notlar gibi düzenlenebilmektedir. Not, çalışma ekranında kartın menüsündeki
-**Notu düzenle** ile veya **Kartlarım** ekranından açılmaktadır.
+**Notu düzenle** ile veya **Kartlarım** ekranından açılır.
 
 - Bütün alanların metni değiştirilebilir; biçimlendirme, resim ve ses eklenebilir, boşluk doldurma
   numarası eklenip çıkarılabilir.
 - Etiket eklenip çıkarılabilir, not işaretlenebilir ve kartlara bayrak konabilir.
-- Düzenleme kartların çalışma durumunu ve tekrar geçmişini değiştirmemektedir. Bir boşluk numarası
-  silindiğinde o kart boş kalmakta ve **Boş kartlar** ile temizlenebilmektedir.
+- Düzenleme kartların çalışma durumunu ve tekrar geçmişini değiştirmez. Bir boşluk numarası
+  silindiğinde o kart boş kalır ve **Boş kartlar** ile temizlenebilir.
 
 > **Dikkat:** Paket kartlarında yapılan metin değişiklikleri yedeklere ve dışa aktarılan dosyalara
-> girmemektedir. Ayrıntı: [Yedekler ve dışa aktarma](#backups-and-export).
+> girmez. Ayrıntı: [Yedekler ve dışa aktarma](#backups-and-export).
 
 <a id="what-you-cannot-change"></a>
 ## Değiştirilemeyenler
 
 Paketin yapısı korunmaktadır. Aşağıdaki işlemler paket kartlarında ve destelerinde kullanılamaz;
-ilgili seçenek menüde görünmemekte ya da dokunulduğunda kısa bir açıklama çıkmaktadır.
+ilgili seçenek menüde görünmez ya da dokunulduğunda kısa bir açıklama çıkar.
 
 | İşlem | Ne olur? |
 | --- | --- |
@@ -150,19 +150,19 @@ ilgili seçenek menüde görünmemekte ya da dokunulduğunda kısa bir açıklam
 ## İçerik güncellemeleri
 
 Kartlardaki düzeltmeler uygulama güncellemesiyle gelmektedir. Güncellemeden sonra uygulama ilk
-açıldığında paket kendiliğinden yenilenmekte, kullanıcının bir işlem yapması gerekmemektedir.
+açıldığında paket kendiliğinden yenilenir; kullanıcının bir işlem yapması gerekmez.
 
 **Korunanlar:**
 
 - Her kartın çalışma durumu: aralıklar, vadeler, bayraklar, askıya alınmış ve gömülmüş kartlar.
 - Tekrar geçmişi ve istatistikler.
-- Metni değiştirilmiş notlar: alanları, etiketleri ve kartları değiştirilmiş hâliyle kalmakta ve
-  bu notlara o güncellemedeki düzeltme uygulanmamaktadır.
+- Metni değiştirilmiş notlar: alanları, etiketleri ve kartları değiştirilmiş hâliyle kalır ve bu
+  notlara o güncellemedeki düzeltme uygulanmaz.
 
 **Paketteki hâline dönenler:**
 
 - Metni değiştirilmemiş notlar. Bu notlara eklenen etiketler ve işaretler de paketteki hâline
-  dönmektedir.
+  döner.
 - Paket destelerinin ayarları ve katlanma durumu. Bkz. [Ayar grupları](#presets).
 
 Yeni paket yüklenemezse eski paket yerinde kalmakta ve yükleme bir sonraki açılışta yeniden
@@ -185,8 +185,8 @@ olarak girmemektedir. Çalışmanın ne kadarının korunduğu kullanılan yola 
 - Aynı cihazda bir yedek geri yüklendiğinde paket yeniden kurulmakta ve yedekteki çalışma durumu
   kartlara uygulanmaktadır.
 - Paket kartlarını içeren bir dosya (`.apkg`, `.colpkg` veya metin) içe aktarılamaz.
-- Bir `.colpkg` dosyası içe aktarılıp koleksiyon değiştirildiğinde paket baştan kurulmakta ve
-  kartları yeni olarak başlamaktadır. İçe aktarmadan önce alınan güvenlik yedeği geri yüklenerek eski duruma
+- Bir `.colpkg` dosyası içe aktarılıp koleksiyon değiştirildiğinde paket baştan kurulur ve kartları
+  yeni olarak başlar. İçe aktarmadan önce alınan güvenlik yedeği geri yüklenerek eski duruma
   dönülebilmektedir.
 
 Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md) ve
@@ -200,7 +200,7 @@ Anki paketine çevrilmekte ve bu dosyada da paket kartları ve çalışma duruml
 Paketteki ilerleme bir dosyayla başka cihaza taşınamamaktadır; hesap eşitlemesi açıksa ilerleme
 yeni cihaza hesapla gelmektedir.
 
-Eşitleme kullanılmıyorsa yeni cihazda şu adımlar izlenir:
+Yeni cihazda şu adımlar izlenir:
 
 1. Paket dışındaki desteler `.colpkg` dosyasıyla içe aktarılır. Bkz.
    [İçe ve dışa aktarma](14-import-export.md).
@@ -212,7 +212,7 @@ Eşitleme kullanılmıyorsa yeni cihazda şu adımlar izlenir:
 <a id="remove-the-pack"></a>
 ## Paketi kaldırma
 
-Paket tek başına kaldırılamamaktadır; desteleri ve kartları silinemez. Çalışılmak
+Paketi tek başına kaldırmanın bir yolu yoktur; desteleri ve kartları silinemez. Çalışılmak
 istenmeyen bölümler kapalı tutulabilir veya askıya alınabilir
 (bkz. [Paketi çalışma](#studying-the-pack)).
 
@@ -230,11 +230,11 @@ kurulabilmektedir. Ayrıntılar:
 
 Paket, **TUS Kartları** adlı kendi **ayar grubuyla** gelmektedir. Uygulamanın paket dışındaki
 destelere verdiği varsayılan ayar grubunun adı da **TUS Kartları**'dır. **Deste seçenekleri**'nin
-üstündeki **Ayar grubu** satırı adın yanında kaç destenin bu grubu kullandığını göstermekte (**N
-deste**) ve iki grup bu sayıyla ayırt edilmektedir.
+üstündeki **Ayar grubu** satırı adın yanında kaç destenin bu grubu kullandığını gösterir (**N
+deste**) ve iki grup bu sayıyla ayırt edilir.
 
 - Karışıklığı önlemek için paket dışındaki ayar grubu **Ayar grubu işlemleri › Ayar grubunu
-  yeniden adlandır** ile yeniden adlandırılabilmektedir. Bu ad güncellemelerden etkilenmemektedir.
+  yeniden adlandır** ile yeniden adlandırılabilir. Bu ad güncellemelerden etkilenmez.
 - Paketin ayar grubundaki değerler değiştirilebilir veya paket destelerine başka bir ayar grubu
   verilebilir. Ancak bir içerik güncellemesinden sonra paket desteleri yeniden paketin kendi ayar
   grubuna ve onun ilk değerlerine döndüğü için güncellemeden sonra ayarların kontrol edilmesi

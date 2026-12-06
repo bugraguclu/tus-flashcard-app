@@ -25,7 +25,7 @@ değilse bir cihazdan diğerine geçişte de bu dosyalar kullanılmaktadır.
 ## İçe aktarma
 <!-- Uygulamada: İçe aktar ekranı başlığındaki ⓘ (yeni, app/import.tsx:643-647) → help.import.sheet → "Daha fazla bilgi" → bu bölüm -->
 
-**İçe aktar** ekranı bütün dosya türlerini içe aktarmaktadır. Ekran şu yollarla açılmaktadır:
+**İçe aktar** ekranı bütün dosya türlerini içe aktarmaktadır. Ekran şu yollarla açılır:
 
 - **Desteler** ekranında sağ üstteki **•••** düğmesi › **İçe aktar**
 - **Ayarlar › Veri yönetimi › Deste ve verileri içe aktar**
@@ -45,7 +45,7 @@ değilse bir cihazdan diğerine geçişte de bu dosyalar kullanılmaktadır.
 
 Başka bir dosya türü seçildiğinde **Bilinmeyen dosya biçimi** uyarısı çıkmaktadır. Büyük
 paketlerin içe aktarılması zaman alabilir; düğmedeki gösterge dönerken uygulamanın açık tutulması
-gerekmektedir. Her paket içe aktarmasından önce otomatik bir güvenlik yedeği alınmaktadır (bkz.
+gerekmektedir. Her paket içe aktarmasından önce otomatik bir güvenlik yedeği alınır (bkz.
 [Yedekler ve bakım](15-backups-and-maintenance.md#backup-safety)).
 
 <a id="open-from-files"></a>
@@ -55,7 +55,7 @@ gerekmektedir. Her paket içe aktarmasından önce otomatik bir güvenlik yedeğ
 iPhone'da bir `.apkg`, `.colpkg`, `.csv`, `.tsv` veya `.txt` dosyası doğrudan TusAnkim'e
 gönderilebilmektedir. **Dosyalar** uygulamasında dosyaya basılı tutulur (Mail'deki ekte ve
 AirDrop'la gelen dosyada da aynı yol izlenir), **Paylaş**'a dokunulur ve listeden **TusAnkim**
-seçilir; **İçe aktar** ekranı dosya seçilmiş olarak açılmaktadır. `.zip` uzantılı bir paket ise
+seçilir. **İçe aktar** ekranı dosya seçilmiş olarak açılır. `.zip` uzantılı bir paket ise
 uygulamanın içinden **Dosya seç** ile açılmaktadır.
 
 > **Web sürümünde:** Dosya tarayıcı penceresinin üzerine sürüklenip bırakılmaktadır; bu sırada
@@ -80,8 +80,8 @@ içeriği koleksiyona eklenmekte, var olan kartlardan hiçbiri silinmemektedir. 
   değişmemektedir.
 - **GÜNCELLEMELER › Notları güncelle** ve **Not türlerini güncelle**: Paketteki bir not veya not
   türü koleksiyonda da varsa ne olacağını belirlemektedir. **Yeniyse** (varsayılan) yalnızca
-  paketteki sürüm koleksiyondakinden sonra değiştirilmişse güncellemektedir. **Her zaman** her
-  durumda paketteki sürümü yazmakta, **Asla** ise koleksiyondaki sürümü olduğu gibi bırakmaktadır.
+  paketteki sürüm koleksiyondakinden sonra değiştirilmişse günceller. **Her zaman** her durumda
+  paketteki sürümü yazar. **Asla** koleksiyondaki sürümü olduğu gibi bırakır.
 
 | Paketteki öğe | Ne olur? |
 | --- | --- |
@@ -186,9 +186,9 @@ Atropinin etki mekanizması?	Muskarinik reseptör antagonisti	farmakoloji
   sütundan gelmelidir.
 - **ÖNİZLEME:** İlk satırların nasıl bölündüğünü göstermektedir.
 
-**İçe aktar**'a dokunulduğunda var olan notlardan bazıları güncellenecekse önce **Mevcut notlar
-güncellensin mi?** sorusu açılmaktadır. Bu soru kaç notun ekleneceğini, güncelleneceğini ve
-atlanacağını göstermekte, uygulama onaydan sonra bir güvenlik yedeği almaktadır. Yalnızca yeni not ekleyen bir içe aktarma
+**İçe aktar**'a dokunulduğunda var olan notlardan bazıları güncellenecekse uygulama önce **Mevcut
+notlar güncellensin mi?** sorusuyla kaç notun ekleneceğini, güncelleneceğini ve atlanacağını
+gösterir ve onaydan sonra bir güvenlik yedeği alır. Yalnızca yeni not ekleyen bir içe aktarma
 yedek almamaktadır.
 
 <a id="import-log"></a>
@@ -240,7 +240,7 @@ deste ve not türü bilgisi okunamadığı için notların basit not türleriyle
    gönderilebilir. Ekranda kaç not, kart ve medya dosyasının dışa aktarıldığı yazar.
 
 TUS Kartları paketi ve filtrelenmiş desteler bu listede yer almamaktadır. Dışa aktarılan dosya
-şifrelenmemektedir; bu nedenle yalnızca güvenilen kişilere ve yerlere gönderilmelidir.
+şifrelenmez; bu nedenle yalnızca güvenilen kişilere ve yerlere gönderilmelidir.
 
 > **Web sürümünde:** Dosya bilgisayara indirilmektedir. Telefon veya tablet tarayıcısında paylaşım
 > sayfası açılabilmektedir.
@@ -257,8 +257,8 @@ TUS Kartları paketi ve filtrelenmiş desteler bu listede yer almamaktadır. Dı
 | **Düz Metin Kartları (.txt)** | Her kart bir satırda: soru ve cevap, kartta göründüğü hâliyle. | Okumak veya yazdırmak için; not türü bilgisi taşımaz. |
 
 Dosya adı seçime göre verilmektedir: bütün koleksiyon için `koleksiyon.colpkg`, bir deste için
-destenin adı, **Kartlarım** seçimi için `secili-kartlar.apkg`. Metin dosyalarında adın sonuna
-`-notlar` veya `-kartlar` eklenmektedir.
+destenin adı, **Kartlarım** seçimi için `secili-kartlar.apkg`; metin dosyalarında adın sonuna
+`-notlar` veya `-kartlar` eklenir.
 
 <a id="export-options"></a>
 ## Dahil edilecekler
@@ -267,7 +267,7 @@ destenin adı, **Kartlarım** seçimi için `secili-kartlar.apkg`. Metin dosyala
 Paketlerde şu seçenekler bulunmaktadır:
 
 - **Medyayı dahil et** (açık): Kartların kullandığı ve bu cihazda bulunan resim ve ses dosyaları
-  pakete eklenmektedir.
+  pakete eklenir.
 - **Çalışma programını dahil et** (yalnızca .apkg; açık, ekran tek bir desteden açıldığında
   kapalı): Açıkken kartlar ilerlemeleri, tekrar geçmişleri ve bayraklarıyla gitmektedir.
   Kapalıyken kartlar yeni kart olarak gitmekte; geçmiş, bayraklar, `marked` ve `leech` etiketleri
@@ -310,13 +310,13 @@ koleksiyon bir dosyayla taşınmaktadır.
 
 Taşınanlar desteler, notlar, kartlar, not türleri, ayar grupları, medya, çalışma ilerlemesi ve
 tekrar geçmişidir. Uygulama ayarları (dil, tema, bildirimler), Kronometre kayıtları, yedekler ve
-TUS Kartları paketi taşınmamaktadır. TUS Kartları paketi yeni cihazda yeniden
-kurulmakta; paketteki kartların çalışma durumu bu yolla taşınmamaktadır.
+TUS Kartları paketi taşınmamaktadır. TUS Kartları paketi yeni cihazda yeniden kurulur; paketteki
+kartların çalışma durumu bu yolla taşınmaz.
 
 Yeni cihaza daha önce eklenmiş kartlar bu işlemde silinmektedir. Bu kartların korunması için
 bulundukları desteler önce **.apkg** olarak dışa aktarılmalı, taşımadan sonra geri içe
 aktarılmalıdır. Eski
-cihazdaki bir yedek de aynı yolla taşınabilmektedir (bkz.
+cihazdaki bir yedek de aynı yolla taşınır (bkz.
 [Yedeği paylaşma](15-backups-and-maintenance.md#share-backup)). Anki'den geçiş
 [Anki ile birlikte kullanma](19-using-with-anki.md) makalesinde anlatılmıştır.
 
@@ -332,7 +332,7 @@ cihazdaki bir yedek de aynı yolla taşınabilmektedir (bkz.
    dahil et** açık bırakılır.
 3. **Dışa aktar**'a dokunulur ve dosya gönderilir.
 
-Alıcı dosyayı TusAnkim'de **İçe aktar** ile açabilmektedir; Anki de bu paketleri açmaktadır. Kişisel not
+Alıcı dosyayı TusAnkim'de **İçe aktar** ile açabilmektedir; Anki de bu paketleri açar. Kişisel not
 veya etiket içeren destelerin paylaşılmadan önce gözden geçirilmesi gerekmektedir. TUS Kartları
 paketindeki desteler paylaşılamaz.
 
@@ -351,11 +351,11 @@ paketindeki desteler paylaşılamaz.
 
 Dosyanın kendisi sınırı aşıyorsa **Dosya çok büyük. Paketler en fazla 400 MB, metin dosyaları en
 fazla 50 MB olabilir.** uyarısı, paketin içindeki bir sınır aşılıyorsa **Paket veya içindeki bir
-dosya güvenli boyut sınırını aşıyor.** uyarısı çıkmaktadır. İki durumda da koleksiyon değişmemektedir.
+dosya güvenli boyut sınırını aşıyor.** uyarısı çıkmaktadır. İki durumda da koleksiyon değişmez.
 
 TUS Kartları paketinden kart içeren bir dosya içe aktarılamaz; paket yalnızca uygulamanın içinden
 kurulmaktadır (bkz. [TUS Kartları paketi](17-tus-card-pack.md)). **Yedekler** ekranındaki
-yedekler bu ekrandan değil, kendi ekranlarından geri yüklenmektedir.
+yedekler bu ekrandan değil, kendi ekranlarından geri yüklenir.
 
 ## İlgili konular
 

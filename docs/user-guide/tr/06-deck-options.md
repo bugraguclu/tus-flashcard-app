@@ -139,9 +139,9 @@ doğrudan açılırsa 80 tekrar gelebilmekte, anahtar açıkken en fazla 50 tekr
 <!-- Uygulamada: Deste seçenekleri › Yeni kartlar kartının ? düğmesi (app/deck-options.tsx:1168) "Daha fazla bilgi" → bu bölüm -->
 
 - **Öğrenme adımları** (varsayılan `1m 10m`): Yeni kartın mezun olmadan önce gösterileceği
-  aralıklardır. Adımlar boşlukla ayrılarak yazılmaktadır. Birimler `s` (saniye), `m` (dakika),
-  `h` (saat) ve `d` (gün) olup birimsiz sayı dakika sayılmaktadır: `1m 10m`, `10m 1h`, `30s 5m 1d`.
-  Alan boş bırakılırsa öğrenme adımı uygulanmamaktadır.
+  aralıklardır. Adımlar boşlukla ayrılarak yazılır; birimler `s` (saniye), `m` (dakika), `h` (saat)
+  ve `d` (gün) olup birimsiz sayı dakika sayılır: `1m 10m`, `10m 1h`, `30s 5m 1d`. Alan boş
+  bırakılırsa öğrenme adımı olmaz.
 - Çalışma sırasında **Tekrar** düğmesi kartı ilk adıma döndürmekte, **İyi** bir sonraki adıma
   geçirmektedir. Son adımda **İyi** kartı mezun etmekte, **Kolay** ise kalan adımları atlamaktadır.
 - **Mezuniyet aralığı (gün)** (varsayılan 1): Son adımda **İyi**'ye basıldığında kartın aldığı ilk
@@ -175,7 +175,7 @@ Daha önce öğrenilmiş bir kartta **Tekrar** düğmesine basılması **unutma*
   Kart** olarak işaretlenmekte ve notuna `leech` etiketi eklenmektedir. İşaret daha sonra eşiğin
   yarısı kadar unutmada bir yinelenmektedir (8 için 12., 16. …).
 - **Eşiğe ulaşıldığında:** **Yalnızca etiketle** (varsayılan) veya **Etiketle ve askıya al**.
-  Askıya alınan kart geri açılana kadar çalışmada gösterilmemektedir.
+  Askıya alınan kart geri açılana kadar çalışmada gelmez.
 
 Bu kartlar **Kartlarım**'da `tag:leech` aramasıyla bulunabilmektedir. Kartın **Kart bilgisi**
 ekranı bu durumda soruyu ve cevabı kısaltmayı, kartı tek bir bilgiye bölmeyi veya konuyu yeniden
@@ -262,12 +262,12 @@ okunmaktadır.
 <!-- Uygulamada: Deste seçenekleri › Zamanlayıcılar kartının ? düğmesi (app/deck-options.tsx:1459) "Daha fazla bilgi" → bu bölüm -->
 
 - **En fazla cevap süresi** (varsayılan 60 sn): Bir cevap için istatistiklere en fazla bu kadar süre
-  yazılmakta ve ekran zamanlayıcısı da bu sürede durmaktadır. On dakikanın üzerindeki değerlerde ara
-  verilen süre de çalışma süresi sayılabilmektedir.
+  yazılır ve ekran zamanlayıcısı da bu sürede durur. On dakikanın üzerindeki değerlerde ara verilen
+  süre de çalışma süresi sayılabilir.
 - **Ekran zamanlayıcısını göster** (varsayılan kapalı): Çalışma sırasında kartta geçen süreyi
-  göstermektedir.
+  gösterir.
 - **Cevap gösterilince ekran zamanlayıcısını durdur** (varsayılan kapalı): Yalnızca görünen sayacı
-  dondurmaktadır; istatistiğe yazılan süre cevap düğmesine basılana kadar sayılmaya devam etmektedir.
+  dondurur; istatistiğe yazılan süre cevap düğmesine basılana kadar sayılmaya devam eder.
 
 <a id="auto-advance"></a>
 ## Otomatik ilerleme
@@ -279,7 +279,7 @@ ilerleme** açıkken çalışmakta, süreleri ise bu karttan almaktadır. İki s
 yapılmamaktadır.
 
 - **Soruyu gösterme süresi** ve **Cevabı gösterme süresi** (saniye, varsayılan 0): `0` o aşamayı
-  kapatmaktadır; `2,5` gibi ondalık değerler de yazılabilmektedir.
+  kapatır; `2,5` gibi ondalık değerler de yazılabilir.
 - **Soru süresi dolunca:** **Cevabı göster** (varsayılan) veya **Yalnızca süre uyarısı göster**.
 - **Cevap süresi dolunca:** **Kartı göm** (varsayılan), **Tekrar olarak yanıtla**, **Zor olarak
   yanıtla**, **İyi olarak yanıtla** veya **Yalnızca süre uyarısı göster**.
@@ -310,15 +310,15 @@ zamanlayıcıda hem FSRS'te çalışmaktadır.
 - Bütün günlerin aynı seviyeye indirilmesi toplam yükü azaltmamakta, yalnızca dağılımı
   değiştirmektedir.
 
-**Örnek:** Cumartesi günleri deneme sınavına giriliyorsa **Cmt** **Azaltılmış** yapılabilmektedir; o güne
+**Örnek:** Cumartesi günleri deneme sınavına giriliyorsa **Cmt** **Azaltılmış** yapılabilir; o güne
 düşecek tekrarların bir bölümü komşu günlere kaymaktadır.
 
 <a id="advanced"></a>
 ## Gelişmiş
 <!-- Uygulamada: Deste seçenekleri › Gelişmiş kartının ? düğmesi (app/deck-options.tsx:1549) "Daha fazla bilgi" → bu bölüm -->
 
-- **En fazla aralık (gün)** (varsayılan 36500): Hiçbir tekrar aralığı bu değerden uzun
-  olmamaktadır. 180 günün altındaki değerler iyi bilinen kartları da sık getirmektedir.
+- **En fazla aralık (gün)** (varsayılan 36500): Hiçbir tekrar aralığı bu değerden uzun olmaz. 180
+  günün altındaki değerler iyi bilinen kartları da sık getirir.
 
 Aşağıdaki ayarlar yalnızca FSRS kapalıyken görünmekte, FSRS açıkken yerlerinde kısa bir açıklama
 durmaktadır:
@@ -350,7 +350,7 @@ değiştirilebilmektedir.
   yanındadır ve **•••** menüsünün ilk satırı da aynı işi yapmaktadır. Kaydedilecek bir değişiklik
   yoksa düğmede **Kaydedildi** yazmaktadır.
 - **Ayar grubu** satırının altındaki durum satırı **Kaydedilmemiş değişiklikler var.**, **N alanı
-  düzeltmen gerekiyor.** veya kaydın sonucunu göstermektedir.
+  düzeltmeniz gerekiyor.** veya kaydın sonucunu göstermektedir.
 - Geçersiz bir değer (örneğin izin verilen aralığın dışında) alanın altında kırmızıyla yazılmakta ve
   düzeltilene kadar kaydedilmemektedir. Uyarı kutuları ise kaydetmeyi engellememektedir (bkz.
   [Uyarı kutuları](#warnings)).
