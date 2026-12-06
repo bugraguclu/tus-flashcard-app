@@ -120,7 +120,8 @@ import GearGlyph from '../../components/GearGlyph';
 import FlameGlyph from '../../components/FlameGlyph';
 import FlagGlyph from '../../components/FlagGlyph';
 import StarGlyph from '../../components/StarGlyph';
-import { CheckGlyph, DeckGlyph, HourglassGlyph } from '../../components/UiGlyphs';
+import { DeckGlyph, HourglassGlyph } from '../../components/UiGlyphs';
+import Mascot from '../../components/Mascot';
 import {
     answerStudyCard,
     getDeckTotalCardCount,
@@ -3464,9 +3465,7 @@ export default function StudyScreen() {
                         />
                     ) : (
                         <View style={styles.emptyState}>
-                            <View style={styles.emptyIcon}>
-                                <CheckGlyph color={colors.accent} size={30} strokeWidth={2.4} />
-                            </View>
+                            <Mascot pose="approve" style={styles.emptyMascot} />
                             <Text style={styles.emptyTitle}>{l('Bugünlük bitti', 'All Done for Today')}</Text>
                             {countdown && upcomingCardsCount > 0 ? (
                                 <Text style={styles.countdownText}>{countdown}</Text>
@@ -3943,6 +3942,8 @@ function createStyles(colors: ColorScheme, isCompact: boolean) {
     emptyState: { alignItems: 'center', paddingHorizontal: Spacing.xl, paddingVertical: 40 },
     // The empty state's glyph stands alone over its title, with no tinted disc.
     emptyIcon: { alignItems: 'center', justifyContent: 'center', marginBottom: Spacing.md },
+    // "Bugünlük bitti" shows the lab-coat bear over its title (components/Mascot).
+    emptyMascot: { marginBottom: Spacing.sm },
     countdownText: {
         fontSize: 44,
         fontWeight: '600',
