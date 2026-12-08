@@ -37,6 +37,11 @@
     },
     {
       "cat": "genel",
+      "q": "TusAnkim’de 5 şıklı soru çözülebilir mi?",
+      "a": "Evet. Not ekle ekranının en üstündeki anahtardan **Çoktan seçmeli** seçildiğinde soru kökü, A–E şıkları, doğru şık ve isteğe bağlı açıklama yazılmaktadır; **Temel** seçildiğinde ise klasik kart yazılmaktadır. Soru tipi tek dokunuşla değişmekte ve iki tipteki kartlar aynı destede birlikte çalışılabilmektedir. Çalışma sırasında şıkka dokunulduğunda doğru şık yeşil, yanlış seçilen şık kırmızı işaretlenmektedir. Hazır TUS kartları klasik kart biçimindedir; 5 şıklı sorular kullanıcının kendi yazdığı notlardır. Ayrıntılar [Kart ekleme rehberinde](/yardim/kart-ekleme/#multiple-choice) yer almaktadır."
+    },
+    {
+      "cat": "genel",
       "q": "Kartların kalitesi satın almadan nasıl görülebilir?",
       "a": "[Ana sayfadaki demoda](/#demo-bolumu) gerçek kartlar açılıp cevapları incelenebilmektedir. Demodaki 11 kart, 2026/2 TUS’tan önceki sürümden alınmıştır. Kartların hangi branşta kaç soruya karşılık geldiği, kartın altındaki bağlantıdan açılan [Çıkmış soru analizinde](/tus-cikmis-sorular-ve-analiz/) gösterilmektedir."
     },

@@ -47,9 +47,12 @@ varsa **Değişiklikler atılsın mı?** sorusu gelmektedir; boş bir yeni notta
 
 Ekranın en üstünde iki satır bulunmaktadır:
 
-- **Tür:** Notun türü (örneğin **Temel** veya **Boşluklu**); dokunularak değiştirilir. Listenin
-  altındaki **Not türlerini yönet…** [Not türleri](09-note-types.md#note-types-list) ekranını açar.
-  Uygulama her deste için en son kullanılan türü hatırlar.
+- **Tür:** Yeni notta bu satır iki parçalı bir anahtardır: **Çoktan seçmeli** 5 şıklı soru,
+  ikinci parça ise kullanılan diğer tür (ilk açılışta **Temel**) içindir; soru tipi tek dokunuşla
+  değişir. İkinci parçadaki ok, **Boşluklu** gibi diğer türlerin listesini anahtarın altında açar.
+  Listenin altındaki **Not türlerini yönet…** [Not türleri](09-note-types.md#note-types-list)
+  ekranını açar. Tür değiştirildiğinde önceki türde yazılanlar silinmez; türe geri dönüldüğünde
+  alanlarda durur. Uygulama her deste için en son kullanılan türü hatırlar.
 - **Deste:** Kartların gideceği deste. Dokunulduğunda deste ağacı açılır; ağaçta arama yapılabilir
   veya **＋** ile yeni bir deste oluşturulup hemen seçilebilir. Filtrelenmiş desteler ve TUS
   Kartları desteleri listede yer almaz.
@@ -137,6 +140,32 @@ kısmın yerinde `[antikolinerjik]` ipucu görünmektedir. **Arka Ek** alanı ce
 ek bilgi içindir. **[…]** düğmesi yalnızca boşluk doldurma türlerinde ve araç çubuğu açıkken
 görünmektedir. Hiç boşluk eklenmeden kaydedildiğinde **Boşluk bulunamadı** uyarısı gelmekte, onay
 verilirse not tek kartla kaydedilmektedir.
+
+<a id="multiple-choice"></a>
+## 5 şıklı soru (çoktan seçmeli)
+
+Çoktan seçmeli not, TUS'taki gibi bir soru kökü ve A–E şıklarından oluşan tek bir kart
+üretmektedir.
+
+1. **Tür** anahtarında **Çoktan seçmeli** seçilir.
+2. **Soru** alanına soru kökü, **A**–**E** alanlarına şıklar yazılır. En az iki şıkkın dolu olması
+   gerekmektedir; boş bırakılan şıklar kartta gösterilmemektedir.
+3. **Doğru şık** satırında doğru cevabın harfi seçilir.
+4. İsteğe bağlı **Açıklama** alanı cevap yüzünde doğru şıkkın altında gösterilmektedir.
+
+En az iki şık yazılmadan, doğru şık seçilmeden veya boş bir şık doğru olarak işaretlenerek
+kaydedilmek istendiğinde uygulama bir uyarı göstermekte ve notu kaydetmemektedir.
+
+Çalışma sırasında bir şıkka dokunulduğunda doğru şık yeşil, yanlış seçilen şık kırmızı
+işaretlenmektedir. **Cevabı göster**'den sonra doğru şık ve açıklama görünmekte, kart diğer kartlar
+gibi cevap düğmeleriyle değerlendirilmektedir. **Ayarlar › Yeni çalışma ekranı › Çoktan seçmeli
+kartları otomatik değerlendir** açıkken dört düğmenin yerine tek bir **Devam** düğmesi gelmekte;
+ilk seçilen şık doğruysa kart **İyi**, yanlışsa ya da hiç şık seçilmediyse **Tekrar** sayılmaktadır
+(bkz. [Ayarlar](16-settings.md#new-study-screen)).
+
+Çoktan seçmeli kartlar ve klasik kartlar aynı destede birlikte çalışılabilmektedir. Not türü
+yalnızca Anki şablon söz dizimi, HTML ve CSS ile yazıldığı için dışa aktarılan desteler Anki'de de
+aynı biçimde açılmaktadır.
 
 <a id="images"></a>
 ## Resim, video ve dosya ekleme

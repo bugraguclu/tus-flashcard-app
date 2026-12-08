@@ -55,10 +55,11 @@ TUS Kartları paketinin türleri silinememektedir.
 | **Temel (seçimli ters kart)** | Ön, Arka, Tersini Ekle | Ön → arka; **Tersini Ekle** doluysa ters kart da |
 | **Temel (yanıtı yazarak)** | Ön, Arka | 1 kart; çalışma sırasında **Arka** yazılarak cevaplanır |
 | **Boşluklu** | Metin, Arka Ek | Her boşluk numarası (`c1`, `c2`…) için 1 kart |
+| **Çoktan Seçmeli** | Soru, A, B, C, D, E, Doğru şık, Açıklama | 1 kart: soru ve şıklar → doğru şık ve açıklama (bkz. [5 şıklı soru](08-adding-and-editing.md#multiple-choice)) |
 
 Türkçe arayüzde alan adları çevrilmiş olarak görünmektedir (**Ön**, **Arka**, **Metin**).
 Şablonlarda ise alanların gerçek adları kullanılmaktadır: `Front`, `Back`, `Text`, `Back Extra`,
-`Add Reverse`. Not türü düzenleyicisi bu gerçek adları göstermektedir.
+`Add Reverse`; çoktan seçmeli türde `Question`, `A`–`E`, `Answer` ve `Explanation`. Not türü düzenleyicisi bu gerçek adları göstermektedir.
 
 <a id="fields"></a>
 ## Alanlar

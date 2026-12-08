@@ -5,6 +5,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 const pw = await import(process.env.PLAYWRIGHT_MODULE_PATH ? pathToFileURL(process.env.PLAYWRIGHT_MODULE_PATH).href : 'playwright');
 const origin = process.env.HERO_PREVIEW_URL ?? 'http://127.0.0.1:4345';
+const SLIDES = 7;
 const out = path.resolve(process.argv[2] ?? '../output/doping-hafiza-2026-11-30');
 await fs.mkdir(out, { recursive: true });
 const results = [];
@@ -66,8 +67,8 @@ for (const engine of ['chromium', 'webkit']) {
       })));
       assert.equal(copies.length, 2);
       assert(copies.every(c => c.hidden === 'true' && c.inert && !c.original && c.ids === 0), 'edge copies enter accessible content or duplicate IDs');
-      assert.equal(await root.locator('[data-slide]').count(), 6);
-      for(let i=0;i<6;i++) {
+      assert.equal(await root.locator('[data-slide]').count(), SLIDES);
+      for(let i=0;i<SLIDES;i++) {
         await select(page, i);
         assert.equal(await active(page),i);
         assert.equal(await root.locator('[data-slide]:not([inert])').count(),1);
@@ -80,7 +81,7 @@ for (const engine of ['chromium', 'webkit']) {
       }
       // Both arrows and direct native scrolling cross each boundary, then settle on the real slide.
       await root.locator('[data-next]').dispatchEvent('click'); await atSlide(page, 0);
-      await root.locator('[data-prev]').dispatchEvent('click'); await atSlide(page, 5);
+      await root.locator('[data-prev]').dispatchEvent('click'); await atSlide(page, SLIDES - 1);
       await page.evaluate(() => {
         const track = document.querySelector('[data-track]');
         const copies = track.querySelectorAll('[data-hero-clone]');
@@ -88,10 +89,10 @@ for (const engine of ['chromium', 'webkit']) {
       });
       await atSlide(page, 0);
       await page.evaluate(() => document.querySelector('[data-track]').scrollTo({left: 0, behavior: 'instant'}));
-      await atSlide(page, 5);
-      await dots.nth(5).press('Home'); await atSlide(page, 0);
-      await dots.nth(0).press('ArrowLeft'); await atSlide(page, 5);
-      await dots.nth(5).press('ArrowRight'); await atSlide(page, 0);
+      await atSlide(page, SLIDES - 1);
+      await dots.nth(SLIDES - 1).press('Home'); await atSlide(page, 0);
+      await dots.nth(0).press('ArrowLeft'); await atSlide(page, SLIDES - 1);
+      await dots.nth(SLIDES - 1).press('ArrowRight'); await atSlide(page, 0);
       await page.setViewportSize({width:width+37,height:1000});
       await select(page, 3);
       await page.setViewportSize({width,height:1000});
@@ -108,7 +109,7 @@ for (const engine of ['chromium', 'webkit']) {
       }
       await page.goto(origin);
       await page.addStyleTag({content: 'html { font-size: 200% !important; }'});
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < SLIDES; i++) {
         await select(page, i);
         const layout = await page.evaluate(i => {
           const slide = document.querySelectorAll('[data-slide]')[i];
@@ -129,7 +130,7 @@ for (const engine of ['chromium', 'webkit']) {
         await page.locator('#mobile-nav-close').click();
       }
       assert.deepEqual(errors,[]);
-      results.push({engine,width,slides:6,keyboard:true,resize:true,infiniteArrows:true,nativeBoundaryScroll:true,accessibleCopies:true,visibleArrows:true,noOverflow:true,reduceMotion:true,text200:true,errors});
+      results.push({engine,width,slides:SLIDES,keyboard:true,resize:true,infiniteArrows:true,nativeBoundaryScroll:true,accessibleCopies:true,visibleArrows:true,noOverflow:true,reduceMotion:true,text200:true,errors});
       await page.close();
     }
     // With motion allowed, wrapping must travel to the adjacent edge copy before normalizing.
@@ -137,7 +138,7 @@ for (const engine of ['chromium', 'webkit']) {
     const motion = await browser.newPage({viewport:{width:390,height:1000}});
     await motion.goto(origin);
     await motion.mouse.move(0,0);
-    for (const [from, to, selector, direction] of [[5,0,'[data-next]',1],[0,5,'[data-prev]',-1]]) {
+    for (const [from, to, selector, direction] of [[SLIDES - 1,0,'[data-next]',1],[0,SLIDES - 1,'[data-prev]',-1]]) {
       await select(motion, from);
       const start = await motion.evaluate(() => {
         const track = document.querySelector('[data-track]');
@@ -157,7 +158,7 @@ for (const engine of ['chromium', 'webkit']) {
       assert(offsets.some(x => (x - start.start) * direction > start.width * 0.8), `${engine}: boundary wrap never reached its adjacent edge copy`);
     }
     // Rapid actions retain their requested destination even while the first smooth move runs.
-    await select(motion, 5);
+    await select(motion, SLIDES - 1);
     await motion.evaluate(() => {
       for (let i = 0; i < 3; i++) document.querySelector('[data-next]').click();
     });
@@ -165,7 +166,7 @@ for (const engine of ['chromium', 'webkit']) {
     await motion.evaluate(() => {
       for (let i = 0; i < 3; i++) document.querySelector('[data-prev]').click();
     });
-    await atSlide(motion, 5);
+    await atSlide(motion, SLIDES - 1);
     await motion.locator('[data-next]').dispatchEvent('click');
     await motion.setViewportSize({width:427,height:1000});
     await atSlide(motion, 0);

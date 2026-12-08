@@ -19,6 +19,10 @@ export const heroDevicesImage = {
 const quickScreenshot = (file: string, alt: string) => ({
   src: `/images/uygulama/${file}.webp`, width: 402, height: 786, alt,
 });
+// Multiple-choice captures: live web app (62139d9d), 2026-12-06, 402 × 820 CSS px, orange accent.
+const tallScreenshot = (file: string, alt: string) => ({
+  src: `/images/uygulama/${file}.webp`, width: 804, height: 1640, alt,
+});
 export const appScreens = {
   quickCatalog: quickScreenshot('hizli-paket', 'TusAnkim hazır TUS kart paketi ekranı: 9.575 kart ve 12 ders.'),
   quickQuestion: quickScreenshot('hizli-soru', 'TusAnkim Farmakoloji destesindeki gerçek soru kartı ve Cevabı göster düğmesi.'),
@@ -29,5 +33,7 @@ export const appScreens = {
   stopwatch: screenshot('kronometre', 'Kronometre ekranı. Günün çalışma süresi ve kronometreyi başlatma düğmesi.'),
   calendar: screenshot('takvim', 'Çalışma Takvimi ekranı. Aylık görünümde çalışma günleri ve seçili günün oturumları.'),
   fsrs: screenshot('fsrs', 'Deste seçeneklerinde FSRS zamanlayıcısı ve hedef hatırlama ayarı.'),
+  choiceEditor: tallScreenshot('coktan-secmeli-ekle', 'Not ekle ekranı. Üstteki anahtarda Çoktan seçmeli seçili; soru ve A–E şık alanları doldurulmuş.'),
+  choiceQuestion: tallScreenshot('coktan-secmeli-soru', 'Çalışma ekranında 5 şıklı soru. Seçilen C şıkkı doğru olduğu için yeşil işaretlenmiş.'),
   import: screenshot('ice-aktar', 'İçe aktar ekranı. Örnek Anki paketindeki desteler ve içe aktarma günlüğü.'),
 } as const;

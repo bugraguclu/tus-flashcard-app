@@ -1,5 +1,5 @@
 ---
-// The home page opens on a photo slider: six full-width slides, each with one message and one
+// The home page opens on a photo slider: seven full-width slides, each with one message and one
 // button. The first slide carries the page's h1. Real app screenshots sit on the photos' screens
 // (website/design-sources/). Slides advance on their own every 7 s unless Reduce Motion is on;
 // hover, keyboard focus and a hidden page stop them.
@@ -28,6 +28,13 @@ const slides: Slide[] = [
     alt: 'Bilgisayarda TusAnkim Desteler, yanındaki telefonda Deneme ve Soru kartı.',
     title: '', text: '',
     href: '', cta: '',
+  },
+  {
+    ...img('slayt-soru'), tone: '#2b667a', focus: 80, ratio: '1', copy: '36vw', align: 'start',
+    alt: 'Petrol mavisi zeminde iki iPhone: solda cevabı açılmış klasik kart, sağda doğru şıkkı yeşil işaretlenmiş 5 şıklı soru.',
+    title: 'İster klasik kart, ister 5 şıklı soru',
+    text: 'Kart eklenirken soru tipi tek dokunuşla değişir. 5 şıklı soruda şıkka dokunulduğunda doğru cevap yeşil, yanlış cevap kırmızı işaretlenir.',
+    href: '/ozellikler/#coktan-secmeli', cta: '5 şıklı sorular',
   },
   {
     ...img('slayt-2'), tone: '#8a3409', focus: 92, focusY: 40, ratio: '1', copy: '31vw', align: 'start',

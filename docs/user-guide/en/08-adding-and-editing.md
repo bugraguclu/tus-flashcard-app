@@ -46,9 +46,13 @@ changes, you are asked **Discard Changes?**. An empty new note never asks.
 
 Two rows sit at the top of the screen:
 
-- **Type:** The note's type (for example **Basic** or **Cloze**). Tap to change it. **Manage note
-  types…** at the bottom of the list takes you to the [Note Types](09-note-types.md#note-types-list)
-  screen. The app remembers the type you last used for each deck.
+- **Type:** On a new note this row is a two-part switch: **Multiple choice** for a five-option
+  question, and the other type in use (**Basic** at first); one tap changes the question type. The
+  chevron in the second part opens the other types, such as **Cloze**, under the switch.
+  **Manage note types…** at the bottom of the list takes you to the
+  [Note Types](09-note-types.md#note-types-list) screen. What you wrote under one type stays in its
+  fields when you look at another and come back. The app remembers the type you last used for each
+  deck.
 - **Deck:** The deck the cards go to. Tapping it opens the deck tree; you can search, or tap **＋**
   to create a deck and select it at once. Filtered decks and TUS card pack decks are not listed.
 
@@ -123,6 +127,30 @@ the hint `[anticholinergic]` in place of the hidden part. The **Back Extra** fie
 information shown on the answer side. **[…]** appears only on cloze note types and only while the
 toolbar is shown. If you save without any deletion, you are asked **No Cloze Deletion**; if you
 confirm, the note is saved with one card.
+
+<a id="multiple-choice"></a>
+## Five-option questions (multiple choice)
+
+A multiple-choice note makes one card with a question stem and options A–E, the way TUS asks.
+
+1. Choose **Multiple choice** in the **Type** switch.
+2. Write the stem in **Question** and the options in **A**–**E**. At least two options are needed;
+   empty options are left off the card.
+3. Pick the correct letter in the **Correct option** row.
+4. The optional **Explanation** appears under the correct option on the answer side.
+
+If fewer than two options are written, no correct letter is chosen, or the letter chosen points to
+an empty option, the app shows a warning and does not save the note.
+
+While studying, tapping an option marks the correct one green and a wrong pick red. After **Show
+Answer** the correct option and the explanation appear, and the card is graded with the answer
+buttons like any other. With **Settings › New study screen › Grade multiple-choice cards
+automatically** on, one **Continue** button replaces the four: the card counts as **Good** when the
+first option picked is correct, and as **Again** when it is wrong or none was picked (see
+[Settings](16-settings.md#new-study-screen)).
+
+Multiple-choice and classic cards can be studied together in the same deck. The note type uses only
+Anki template syntax, HTML and CSS, so exported decks show the same card in Anki.
 
 <a id="images"></a>
 ## Images, video and files

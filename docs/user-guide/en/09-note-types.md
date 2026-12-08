@@ -51,9 +51,10 @@ types cannot be deleted.
 | **Basic (optional reversed card)** | Front, Back, Add Reverse | Front → back; the reverse card too when **Add Reverse** is filled in |
 | **Basic (type in the answer)** | Front, Back | 1 card; while studying you answer by typing **Back** |
 | **Cloze** | Text, Back Extra | 1 card per cloze number (`c1`, `c2`…) |
+| **Multiple Choice** | Question, A, B, C, D, E, Answer, Explanation | 1 card: question and options → correct option and explanation (see [Five-option questions](08-adding-and-editing.md#multiple-choice)) |
 
 In the Turkish interface field names appear translated. Templates always use the real field names:
-`Front`, `Back`, `Text`, `Back Extra`, `Add Reverse`. The note type editor shows these real names.
+`Front`, `Back`, `Text`, `Back Extra`, `Add Reverse`; in multiple choice `Question`, `A`–`E`, `Answer` and `Explanation`. The note type editor shows these real names.
 
 <a id="fields"></a>
 ## Fields

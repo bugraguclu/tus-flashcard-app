@@ -16,6 +16,12 @@ const reasons = [
     link: 'Demo kartlar',
   },
   {
+    title: 'İster kart, ister 5 şıklı soru',
+    html: 'Kart eklenirken soru tipi tek dokunuşla değişir: ön ve arka yüzlü klasik kart ya da TUS’taki gibi 5 şıklı soru. İki tip aynı destede birlikte çalışılabilmektedir.',
+    href: '/ozellikler/#coktan-secmeli',
+    link: '5 şıklı sorular',
+  },
+  {
     title: 'FSRS ile aralıklı tekrar',
     html: 'FSRS-6, eski SM-2 algoritmasına kıyasla aynı sürede daha fazla bilginin hatırlanmasına yardım eder.',
     href: '/ozellikler/#fsrs',
@@ -37,7 +43,7 @@ const reasons = [
       </div>
       <a href="/ozellikler/" class="shrink-0 inline-flex items-center min-h-[2.75rem] text-sm font-semibold text-teal underline underline-offset-4 hover:text-tealDark">Tüm özellikler →</a>
     </div>
-    <ul role="list" class="mt-8 grid md:grid-cols-3 gap-x-10 gap-y-8">
+    <ul role="list" class="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
       {reasons.map((reason) => (
         <li class="why-card">
           <h3 class="display text-lg text-ink">{reason.title}</h3>

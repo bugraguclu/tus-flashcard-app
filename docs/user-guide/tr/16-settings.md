@@ -160,6 +160,7 @@ konumu** dışında, klasik ekranda da geçerlidir.
 | **Yanıt düğmelerini göster** | Açık | Kapalıyken kartlar dokunma bölgeleri veya kaydırma ile cevaplanır. Kapatmadan önce **Kontroller** bölümünde bunlardan birinin açık olması gerekir. |
 | **Sonraki inceleme süresini göster** | Açık | Her düğmenin üstünde kartın ne zaman yeniden geleceğini yazar. |
 | **Zor ve Kolay düğmelerini gizle** | Kapalı | Yalnızca **Tekrar** ve **İyi** düğmelerini gösterir. |
+| **Çoktan seçmeli kartları otomatik değerlendir** | Kapalı | [5 şıklı sorularda](08-adding-and-editing.md#multiple-choice) dört düğmenin yerine tek bir **Devam** düğmesi gösterir; ilk seçilen şık doğruysa kart **İyi**, yanlışsa ya da şık seçilmediyse **Tekrar** sayılır. |
 | **Otomatik ilerleme** | Kapalı | Aşağıdaki bölümde açıklanmıştır. |
 
 <a id="auto-advance"></a>

@@ -18,6 +18,7 @@ const pageSchema = {
 };
 const jumps = [
   { href: '#kartlar', label: 'Hazır kartlar' },
+  { href: '#coktan-secmeli', label: '5 şıklı sorular' },
   { href: '#fsrs', label: 'Tekrar takvimi' },
   { href: '#kronometre', label: 'Kronometre' },
   { href: '#anki', label: 'Anki desteleri' },
@@ -26,14 +27,14 @@ const jumps = [
 ];
 ---
 <Layout
-  title="Özellikler: hazır kartlar, FSRS-6, Kronometre | TusAnkim"
-  description={`TusAnkim’de ${num(catalog.totals.cards)} hazır TUS kartı, FSRS-6 tekrar planı, Kronometre ve Anki destesi aktarımı bulunmaktadır. Tarayıcıda açılmakta olup hesap gerektirmemektedir.`}
+  title="Özellikler: TUS kartları, 5 şıklı soru, FSRS-6 | TusAnkim"
+  description={`TusAnkim’de ${num(catalog.totals.cards)} hazır TUS kartı, 5 şıklı soru yazma, FSRS-6 tekrar planı, Kronometre ve Anki destesi aktarımı bulunmaktadır.`}
   schema={[crumbs, pageSchema]}
 >
   <PageIntro
     crumb="Özellikler"
     title="TusAnkim’de neler bulunmaktadır?"
-    lead="TusAnkim; TUS için hazırlanmış kartları, her kartın tekrar gününü hesaplayan FSRS-6’yı, çalışma süresini kaydeden Kronometre’yi ve kişisel Anki destelerinin aktarımını içermektedir. Uygulama tarayıcıda açılmakta olup hesap açılması gerekmemektedir."
+    lead="TusAnkim; TUS için hazırlanmış kartları, tek dokunuşla klasik kart ya da 5 şıklı soru olarak yazılabilen kişisel kartları, her kartın tekrar gününü hesaplayan FSRS-6’yı, çalışma süresini kaydeden Kronometre’yi ve kişisel Anki destelerinin aktarımını içermektedir. Uygulama tarayıcıda açılmakta olup hesap açılması gerekmemektedir."
   >
     <div class="mt-6 flex flex-wrap gap-3">
       <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="button-primary">Ücretsiz başla<span class="sr-only"> (yeni sekmede açılır)</span></a>

@@ -150,6 +150,7 @@ Every other option on the page, except **Toolbar position**, also applies to the
 | **Show answer buttons** | On | When off, you answer with tap zones or swipes. One of them must be on in **Controls** before you can turn this off. |
 | **Show next review time above answer buttons** | On | Each button shows when the card would come back. |
 | **Hide Hard and Easy buttons** | Off | Only **Again** and **Good** are shown. |
+| **Grade multiple-choice cards automatically** | Off | On [five-option questions](08-adding-and-editing.md#multiple-choice) one **Continue** button replaces the four; the card counts as **Good** when the first option picked is correct and as **Again** when it is wrong or none was picked. |
 | **Auto advance** | Off | See below. |
 
 <a id="auto-advance"></a>
