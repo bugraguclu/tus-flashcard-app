@@ -52,9 +52,8 @@ and [Turkish](docs/user-guide/tr/01-welcome.md).
 
 ## Live preview
 
-The [TusAnkim website][website] opens at the Vercel domain. [Ücretsiz dene][preview] opens the
-browser app. The repository’s Vercel build configuration assembles both into one deployment;
-automatic publication depends on the hosting project’s Git integration. The iPhone app is the release target, and the browser version is a preview of the same code.
+The [TusAnkim website][website] opens at the Vercel domain. [Try it free][preview] opens the
+browser app. The repository’s Vercel build configuration assembles both into one deployment. The iPhone app is the release target, and the browser version is a preview of the same code.
 It opens with an empty collection: install the free TUS card pack from the deck list, or drop your
 own deck onto the window.
 
