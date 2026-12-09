@@ -210,5 +210,9 @@ Run at least:
 npm run quality
 ```
 
+A change to a screen in the eight daily flows (first run, study, undo, add, search, deck
+options, import, export) also runs the screen tests: `npm run build:web && npm run test:e2e`
+(`e2e/`, `docs/E2E_TESTS.md`). CI runs them on every push.
+
 For release-impacting UI, package import, notifications, purchases, or native configuration,
 also follow the targeted iPhone smoke tests in `docs/IOS_RELEASE_CHECKLIST.md`.

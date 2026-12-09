@@ -56,3 +56,11 @@ jobs:
 
       - name: Build web production bundle
         run: npm run build:web
+
+      # The eight flows a learner cannot lose, driven in a browser on the bundle built above
+      # (docs/E2E_TESTS.md).
+      - name: Install browser for screen tests
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Run screen tests
+        run: npm run test:e2e
