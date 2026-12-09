@@ -24,12 +24,10 @@ describe('the study pet’s accessories', () => {
             for (const { id } of PET_ACCESSORIES) {
                 const cells = accessoryArt(id, face);
                 expect(cells.length, `${id} on ${name}`).toBeGreaterThan(20);
-                for (const [x, y] of cells) {
-                    expect(x, `${id} on ${name}`).toBeGreaterThanOrEqual(0);
-                    expect(x, `${id} on ${name}`).toBeLessThanOrEqual(ART_CANVAS);
-                    expect(y, `${id} on ${name}`).toBeGreaterThanOrEqual(0);
-                    expect(y, `${id} on ${name}`).toBeLessThanOrEqual(ART_CANVAS);
-                }
+                // One assertion per drawing, not four per cell: thousands of expect calls took
+                // this test past the 5 s limit on CI.
+                const outside = cells.filter(([x, y]) => x < 0 || x > ART_CANVAS || y < 0 || y > ART_CANVAS);
+                expect(outside, `${id} on ${name}`).toEqual([]);
             }
         }
     });
