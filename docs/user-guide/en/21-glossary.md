@@ -112,6 +112,7 @@ you are looking for in Anki resources.
 | Basic (optional reversed card) | Temel (seçimli ters kart) | The reverse card is produced only if the **Add Reverse** field is filled in. |
 | Basic (type in the answer) | Temel (yanıtı yazarak) | A card where you type the answer on the keyboard. |
 | Cloze | Boşluklu, boşluk doldurma | A note type that produces cards from blanks in the text. |
+| Multiple choice, five-option question | Çoktan seçmeli, 5 şıklı soru | A note type that produces one card from a question stem, options A–E and the correct option. See [Five-option questions](08-adding-and-editing.md#multiple-choice). |
 | Pin (sticky field) | Sabitle | Keeps a field's content when you add a new note. |
 | Card Browser | Kartlarım | The screen where you search and edit all your cards. See [Card Browser and search](10-browser-and-search.md). |
 | Change deck | Desteyi değiştir | Moves the selected cards to another deck. |

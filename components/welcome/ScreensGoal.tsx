@@ -62,7 +62,7 @@ export function WelcomeIntroScreen({ next, onSkip, onSignIn }: ScreenProps & { o
                 <Balloon
                     tail="down"
                     title={l('TUS yolunda sana eşlik edeceğim.', 'I’ll keep you company on the way to TUS.')}
-                    note={l('Önce hedefini belirleyelim, sonra iki gerçek kart çözelim.', 'First we set your target, then we try two real cards.')}
+                    note={l('Önce hedefini belirleyelim, sonra bir kart ve bir 5 şıklı soru çözelim.', 'First we set your target, then we try a card and a five-option question.')}
                 />
                 <Bear pose="wave" size={bear} />
             </View>
@@ -405,7 +405,7 @@ export function DistanceScreen({ answers, next, back, progress }: ScreenProps) {
 
     const gapWidth = distance.gapWidth * width;
     return (
-        <ScreenFrame onBack={back} progress={progress} footer={<PrimaryButton label={l('İki kart çözelim', 'Let’s try two cards')} onPress={next} />}>
+        <ScreenFrame onBack={back} progress={progress} footer={<PrimaryButton label={l('Kart ve soru çözelim', 'Let’s try a card and a question')} onPress={next} />}>
             <Head
                 pose="think"
                 label={label}

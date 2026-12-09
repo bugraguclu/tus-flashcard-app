@@ -91,6 +91,15 @@ See [Settings](16-settings.md#notifications).
 <a id="cards"></a>
 ## Cards and appearance
 
+<a id="five-option-questions"></a>
+### Can I write five-option questions?
+
+Yes. Choose **Multiple choice** in the **Type** switch at the top of the Add screen to write a
+question stem, options A–E, the correct option and an optional explanation; **Basic** writes a
+classic card. Both kinds can be studied together in one deck. The ready-made TUS cards are
+classic cards; five-option questions are notes you write yourself. See
+[Five-option questions](08-adding-and-editing.md#multiple-choice).
+
 <a id="images-missing"></a>
 ### Images or sounds do not show in a deck I imported
 

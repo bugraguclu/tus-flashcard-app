@@ -91,6 +91,15 @@ swipe gestures or the **floating Tools button**. Both are off by default; turn t
 
 > **In the web version:** The view does not scroll to the answer by itself.
 
+<a id="multiple-choice"></a>
+### Five-option questions
+
+On a multiple-choice card you answer by tapping an option instead of recalling the answer. The
+correct option turns green and a wrong pick red. After **Show Answer** the correct option and the
+explanation appear, and you grade the card with the answer buttons. With **Grade multiple-choice
+cards automatically** on, a single **Continue** button appears instead. See
+[Five-option questions](08-adding-and-editing.md#multiple-choice).
+
 <a id="answer-buttons"></a>
 ## Answer buttons
 

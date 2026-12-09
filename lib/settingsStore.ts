@@ -88,6 +88,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     showRemainingCount: true,
     showNextReviewTimes: true,
     newCardDeckMode: 'current',
+    newCardQuestionType: 'classic',
     editorFontSize: 16,
     editorCapitalizeSentences: true,
     editorToolbarVisible: true,
@@ -487,6 +488,7 @@ function loadAppSettingsMeta(): Partial<AppSettings> {
             showRemainingCount: parsed.showRemainingCount !== false,
             showNextReviewTimes: parsed.showNextReviewTimes !== false,
             newCardDeckMode: parsed.newCardDeckMode === 'default' ? 'default' : 'current',
+            newCardQuestionType: parsed.newCardQuestionType === 'multipleChoice' ? 'multipleChoice' : 'classic',
             editorFontSize: Math.max(12, Math.min(32, Number(parsed.editorFontSize ?? 16) || 16)),
             editorCapitalizeSentences: parsed.editorCapitalizeSentences !== false,
             editorToolbarVisible: parsed.editorToolbarVisible !== false,
@@ -587,6 +589,7 @@ function persistAppSettingsMeta(settings: AppSettings): void {
         showRemainingCount: settings.showRemainingCount,
         showNextReviewTimes: settings.showNextReviewTimes,
         newCardDeckMode: settings.newCardDeckMode,
+        newCardQuestionType: settings.newCardQuestionType,
         editorFontSize: settings.editorFontSize,
         editorCapitalizeSentences: settings.editorCapitalizeSentences,
         editorToolbarVisible: settings.editorToolbarVisible,
@@ -838,6 +841,7 @@ export function validateSettings(settings: Record<string, unknown>): AppSettings
     validated.keyBindings = normalizeKeyBindings(validated.keyBindings);
     validated.autoAdvance = Boolean(validated.autoAdvance);
     validated.newCardDeckMode = validated.newCardDeckMode === 'default' ? 'default' : 'current';
+    validated.newCardQuestionType = validated.newCardQuestionType === 'multipleChoice' ? 'multipleChoice' : 'classic';
     validated.editorFontSize = Math.max(12, Math.min(32, Number(validated.editorFontSize ?? 16) || 16));
     validated.editorCapitalizeSentences = validated.editorCapitalizeSentences !== false;
     validated.editorToolbarVisible = validated.editorToolbarVisible !== false;

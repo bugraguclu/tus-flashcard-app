@@ -26,7 +26,9 @@ paketi ücretsiz kurulabilmektedir.
   düğmelerinden biriyle bildirilir. Uygulama kartın yeniden geleceği zamanı bu değerlendirmeye göre
   hesaplamaktadır. Bkz. [Çalışma ekranı](05-studying.md).
 - **Kart yazmak:** Biçimlendirme, resim, ses kaydı, fotoğraf üzerine çizim ve boşluk doldurma
-  (cloze) kartları desteklenmektedir. Bkz. [Kart ekleme ve düzenleme](08-adding-and-editing.md).
+  (cloze) kartları desteklenmektedir. Klasik kartın yanında TUS'taki gibi 5 şıklı soru da
+  yazılabilmektedir. Bkz. [Kart ekleme ve düzenleme](08-adding-and-editing.md) ve
+  [5 şıklı soru](08-adding-and-editing.md#multiple-choice).
 - **Desteleri düzenlemek:** Kartlar ders ve konu destelerine, alt destelere ayrılabilmekte ve her
   deste için ayrı çalışma ayarı kullanılabilmektedir. Bkz. [Desteler](04-decks.md) ve
   [Deste seçenekleri](06-deck-options.md).

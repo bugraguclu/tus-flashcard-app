@@ -52,7 +52,10 @@ Ekranın en üstünde iki satır bulunmaktadır:
   değişir. İkinci parçadaki ok, **Boşluklu** gibi diğer türlerin listesini anahtarın altında açar.
   Listenin altındaki **Not türlerini yönet…** [Not türleri](09-note-types.md#note-types-list)
   ekranını açar. Tür değiştirildiğinde önceki türde yazılanlar silinmez; türe geri dönüldüğünde
-  alanlarda durur. Uygulama her deste için en son kullanılan türü hatırlar.
+  alanlarda durur. Yeni not, **Ayarlar › Genel › Düzenleme › Yeni kartların soru tipi** ayarında
+  seçilen tarafla (**Klasik kart** veya **5 şıklı soru**) açılır; bu ayar ilk açılışta da
+  sorulmaktadır. Klasik tarafta uygulama her deste için en son kullanılan türü (**Temel**,
+  **Boşluklu** gibi) hatırlar.
 - **Deste:** Kartların gideceği deste. Dokunulduğunda deste ağacı açılır; ağaçta arama yapılabilir
   veya **＋** ile yeni bir deste oluşturulup hemen seçilebilir. Filtrelenmiş desteler ve TUS
   Kartları desteleri listede yer almaz.

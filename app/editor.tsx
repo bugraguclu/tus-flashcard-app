@@ -289,7 +289,16 @@ function EditorScreen() {
         };
     });
     const [formatState, setFormatState] = useState<EditorFormatState>(EMPTY_EDITOR_FORMAT_STATE);
-    const [cardTypeId, setCardTypeId] = useState(() => routeNoteTypeId ?? getEditorNoteType(targetDeckId, getAllNoteTypes().filter(nt => !isLegacyTusNoteType(nt)).map(nt => nt.id)));
+    const [cardTypeId, setCardTypeId] = useState(() => {
+        if (routeNoteTypeId != null) return routeNoteTypeId;
+        const available = getAllNoteTypes().filter(nt => !isLegacyTusNoteType(nt));
+        return getEditorNoteType(
+            targetDeckId,
+            available.map(nt => nt.id),
+            loadSettings().newCardQuestionType ?? 'classic',
+            available.filter(nt => isMultipleChoiceNoteType(nt)).map(nt => nt.id),
+        );
+    });
 
     const selectedNoteType = useMemo(
         () => getNoteType(cardTypeId) ?? BUILTIN_NOTE_TYPES.find((entry) => entry.id === cardTypeId) ?? null,

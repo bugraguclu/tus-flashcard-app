@@ -42,6 +42,9 @@ time; studying daily is a routine suggestion, not a proven best schedule for eve
   - A "reversed" note produces two cards (front → back and back → front).
   - A cloze note produces one card per distinct valid cloze number; reusing a number does not
     create a separate card.
+  - A multiple-choice (five-option) note produces one card: the question and options A–E → the
+    correct option and the explanation. See
+    [Five-option questions](08-adding-and-editing.md#multiple-choice).
 - Cards made from the same note are called **siblings**. When you edit a note, all of its siblings
   are updated together.
 

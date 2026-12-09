@@ -933,6 +933,17 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                     onChange={(value) => updateSetting('newCardDeckMode', value)}
                     styles={styles}
                 />
+                <ChoiceRow
+                    label={l('Yeni kartların soru tipi', 'Question type for new cards')}
+                    summary={l('Kart ekleme ekranı bu tiple açılır; ekrandaki anahtarla tek dokunuşla değiştirebilirsin. Klasik kartta destede en son kullandığın tür (Temel, Boşluklu…) hatırlanır.', 'The add-card screen opens with this type; switch it with one tap on that screen. For classic cards the type you last used in the deck (Basic, Cloze…) is remembered.')}
+                    value={settings.newCardQuestionType ?? 'classic'}
+                    options={[
+                        { value: 'classic', label: l('Klasik kart', 'Classic card') },
+                        { value: 'multipleChoice', label: l('5 şıklı soru', 'Five-option') },
+                    ]}
+                    onChange={(value) => updateSetting('newCardQuestionType', value)}
+                    styles={styles}
+                />
                 <SwitchRow
                     title={l('Pano görsellerini PNG olarak yapıştır', 'Paste clipboard images as PNG')}
                     summary={l('Yapıştırılan görseller her zaman koleksiyon medyasına kaydedilir: açıkken PNG, kapalıyken JPEG olarak.', 'Pasted images are always saved as collection media: as PNG when on, as JPEG when off.')}

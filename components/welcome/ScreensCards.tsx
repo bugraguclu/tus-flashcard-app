@@ -6,11 +6,13 @@ import { ONBOARDING_GRADE_COLORS, OnboardingLayout, OnboardingMotion, onboarding
 import { useAppSettings } from '../../contexts/AppContext';
 import { useI18n } from '../../hooks/useI18n';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
-import { GRADE_TIMELINE, timelineGrade, type OnboardingGrade } from '../../lib/onboarding';
+import { GRADE_TIMELINE, timelineGrade, type OnboardingGrade, type OnboardingQuestionType } from '../../lib/onboarding';
 import FlameGlyph from '../FlameGlyph';
 import HandTapGlyph from '../HandTapGlyph';
+import DemoChoiceCard, { CHOICE_LETTERS, type DemoChoiceQuestion } from './DemoChoiceCard';
+import QuestionTypeExample from './QuestionTypeExample';
 import Sink from './Sink';
-import { DataCard, PrimaryButton, ScreenFrame, Spacer, Stage, obText, type BearPose } from './parts';
+import { DataCard, OptionRow, PrimaryButton, ScreenFrame, Spacer, Stage, obText, type BearPose } from './parts';
 import type { ScreenProps } from './screenProps';
 
 const GRADES: readonly OnboardingGrade[] = ['again', 'hard', 'good', 'easy'];
@@ -46,8 +48,27 @@ const DEMO_CARDS = {
 } as const;
 
 /**
- * 7–8 · A real card to try: think of the answer, tap, grade it. Nothing is recorded; the grade
- * only draws the next screen's timeline. After a grade the bear answers, then the flow moves on.
+ * The second demo card is a five-option question, the app's other question type: the same
+ * course, question and answer as `DEMO_CARDS[2]`, with four wrong options around it.
+ */
+const DEMO_QUESTION: DemoChoiceQuestion = {
+    course: DEMO_CARDS[2].course,
+    question: DEMO_CARDS[2].question,
+    options: [
+        ['N. ulnaris', 'Ulnar nerve'],
+        ['N. medianus', 'Median nerve'],
+        ['N. radialis', 'Radial nerve'],
+        ['N. musculocutaneus', 'Musculocutaneous nerve'],
+        ['N. axillaris', 'Axillary nerve'],
+    ],
+    answer: 1,
+};
+
+/**
+ * 7–8 · A real card to try: think of the answer, tap, grade it. The first is a classic card, the
+ * second a five-option question whose options open the answer when tapped. Nothing is recorded;
+ * the grade only draws the next screen's timeline. After a grade the bear answers, then the flow
+ * moves on.
  */
 export function DemoCardScreen({ card, answers, set, next, back, progress }: ScreenProps & { card: 1 | 2 }) {
     const palette = useOnboardingPalette();
@@ -56,6 +77,8 @@ export function DemoCardScreen({ card, answers, set, next, back, progress }: Scr
     const demo = DEMO_CARDS[card];
     const [open, setOpen] = useState(false);
     const [given, setGiven] = useState<OnboardingGrade | null>(null);
+    const [picked, setPicked] = useState<number | null>(null);
+    const choice = card === 2;
     const [answerHeight, setAnswerHeight] = useState(0);
     const reveal = useRef(new Animated.Value(0)).current;
     const grades = useRef(new Animated.Value(0)).current;
@@ -75,16 +98,23 @@ export function DemoCardScreen({ card, answers, set, next, back, progress }: Scr
             useNativeDriver: NATIVE_DRIVER,
         }).start();
     };
-    const grade = (picked: OnboardingGrade) => {
+    const pick = (index: number) => {
+        if (open) return;
+        setPicked(index);
+        show();
+    };
+    const grade = (chosen: OnboardingGrade) => {
         if (given) return;
-        setGiven(picked);
-        set(card === 1 ? { grade1: picked } : { grade2: picked });
+        setGiven(chosen);
+        set(card === 1 ? { grade1: chosen } : { grade2: chosen });
         leave.current = setTimeout(next, OnboardingMotion.gradePause);
     };
 
     let pose: BearPose = 'card';
     let title = card === 1 ? l('Önce bir kart deneyelim.', 'Let’s try a card first.') : l('Bir tane daha.', 'One more.');
-    let note = card === 1 ? l('Kayıt yok, puan yok.', 'No record, no score.') : l('Bu kez anatomiden.', 'From anatomy this time.');
+    let note = card === 1
+        ? l('Kayıt yok, puan yok.', 'No record, no score.')
+        : l('Bu kez TUS’taki gibi 5 şıklı. Bir şıkka dokun.', 'This time with five options, as in the TUS. Tap one.');
     if (given) {
         [title, note] = gradeReaction(given, l);
         pose = given === 'again' ? 'think' : 'approve';
@@ -92,13 +122,18 @@ export function DemoCardScreen({ card, answers, set, next, back, progress }: Scr
         pose = 'think';
         title = l('Ne kadar kolay geldi?', 'How easy was it?');
         note = l('Dürüst ol; sıra buna göre kurulur.', 'Be honest; the order is built on it.');
+        if (choice && picked !== null) {
+            note = picked === DEMO_QUESTION.answer
+                ? l('Doğru şık. Yine de ne kadar zorlandığını söyle.', 'The right option. Still, say how hard it was.')
+                : l(`Doğrusu ${CHOICE_LETTERS[DEMO_QUESTION.answer]}. Değerlendirirken bunu da düşün.`, `It was ${CHOICE_LETTERS[DEMO_QUESTION.answer]}. Keep that in mind as you grade.`);
+        }
     }
 
     return (
         <ScreenFrame
             onBack={back}
             progress={progress}
-            fixedBody
+            fixedBody={!choice}
             footer={(
                 <View style={styles.bottom}>
                     {open ? (
@@ -130,36 +165,43 @@ export function DemoCardScreen({ card, answers, set, next, back, progress }: Scr
             )}
         >
             <Stage small pose={pose} title={title} note={note} />
-            <View style={styles.cardWrap}>
-                {/* The sheet under the card: a deck, not a single card. */}
-                <View style={[styles.cardUnder, { backgroundColor: palette.pageDeep, borderColor: palette.ink }]} />
-                <Sink
-                    onPress={show}
-                    faceColor={palette.surface}
-                    edgeColor={palette.ink}
-                    radius={18}
-                    style={styles.card}
-                    faceStyle={styles.cardFace}
-                    accessibilityLabel={open
-                        ? `${l(demo.question[0], demo.question[1])} ${l(demo.answer[0], demo.answer[1])}`
-                        : `${l(demo.question[0], demo.question[1])} ${l('Cevabı görmek için dokun', 'Tap to see the answer')}`}
-                >
-                    <Text style={[styles.course, { color: palette.green }]}>{l(demo.course[0], demo.course[1])}</Text>
-                    <Text style={[styles.question, { color: palette.ink }]}>{l(demo.question[0], demo.question[1])}</Text>
-                    <Animated.View style={[styles.answerClip, { height: reveal.interpolate({ inputRange: [0, 1], outputRange: [0, answerHeight] }) }]}>
-                        <View style={styles.answer} onLayout={(event) => setAnswerHeight(event.nativeEvent.layout.height)}>
-                            <View style={[styles.answerRule, { backgroundColor: palette.divider }]} />
-                            <Text style={[styles.answerText, { color: palette.green }]}>{l(demo.answer[0], demo.answer[1])}</Text>
-                        </View>
-                    </Animated.View>
-                    {open ? null : (
-                        <View style={styles.hint}>
-                            <HandTapGlyph color={palette.green} size={16} />
-                            <Text style={[styles.hintText, { color: palette.secondary }]}>{l('Cevabı aklından geçir, sonra dokun', 'Think of the answer, then tap')}</Text>
-                        </View>
-                    )}
-                </Sink>
-            </View>
+            {choice ? (
+                <View style={styles.choiceWrap}>
+                    <View style={[styles.cardUnder, { backgroundColor: palette.pageDeep, borderColor: palette.ink }]} />
+                    <DemoChoiceCard demo={DEMO_QUESTION} open={open} picked={picked} onPick={pick} />
+                </View>
+            ) : (
+                <View style={styles.cardWrap}>
+                    {/* The sheet under the card: a deck, not a single card. */}
+                    <View style={[styles.cardUnder, { backgroundColor: palette.pageDeep, borderColor: palette.ink }]} />
+                    <Sink
+                        onPress={show}
+                        faceColor={palette.surface}
+                        edgeColor={palette.ink}
+                        radius={18}
+                        style={styles.card}
+                        faceStyle={styles.cardFace}
+                        accessibilityLabel={open
+                            ? `${l(demo.question[0], demo.question[1])} ${l(demo.answer[0], demo.answer[1])}`
+                            : `${l(demo.question[0], demo.question[1])} ${l('Cevabı görmek için dokun', 'Tap to see the answer')}`}
+                    >
+                        <Text style={[styles.course, { color: palette.green }]}>{l(demo.course[0], demo.course[1])}</Text>
+                        <Text style={[styles.question, { color: palette.ink }]}>{l(demo.question[0], demo.question[1])}</Text>
+                        <Animated.View style={[styles.answerClip, { height: reveal.interpolate({ inputRange: [0, 1], outputRange: [0, answerHeight] }) }]}>
+                            <View style={styles.answer} onLayout={(event) => setAnswerHeight(event.nativeEvent.layout.height)}>
+                                <View style={[styles.answerRule, { backgroundColor: palette.divider }]} />
+                                <Text style={[styles.answerText, { color: palette.green }]}>{l(demo.answer[0], demo.answer[1])}</Text>
+                            </View>
+                        </Animated.View>
+                        {open ? null : (
+                            <View style={styles.hint}>
+                                <HandTapGlyph color={palette.green} size={16} />
+                                <Text style={[styles.hintText, { color: palette.secondary }]}>{l('Cevabı aklından geçir, sonra dokun', 'Think of the answer, then tap')}</Text>
+                            </View>
+                        )}
+                    </Sink>
+                </View>
+            )}
         </ScreenFrame>
     );
 }
@@ -271,7 +313,69 @@ export function TimelineScreen({ answers, next, back, progress }: ScreenProps) {
     );
 }
 
+/**
+ * 10 · Which of the two types just tried the learner wants to write. It becomes Settings ›
+ * Editing › Question type for new cards, so the Add screen opens on it; the switch there still
+ * changes it with one tap. Ready-made cards are classic whatever is picked.
+ */
+export function QuestionTypeScreen({ answers, set, next, back, progress }: ScreenProps) {
+    const { l } = useI18n();
+    const palette = useOnboardingPalette();
+    const options: { value: OnboardingQuestionType; title: string; note: string }[] = [
+        { value: 'classic', title: l('Klasik kart', 'Classic card'), note: l('Önde soru, arkada cevap', 'Question on the front, answer on the back') },
+        { value: 'multipleChoice', title: l('5 şıklı soru', 'Five-option question'), note: l('TUS’taki gibi A–E şıkları', 'Options A–E, as in the TUS') },
+    ];
+    let pose: BearPose = 'think';
+    let title = l('Hangi soru tipiyle çalışmak istersin?', 'Which question type do you want to study with?');
+    let note = l('İkisini de denedin. Kendi yazdığın kartlar bununla başlar.', 'You tried both. The cards you write start with this one.');
+    if (answers.questionType === 'classic') {
+        pose = 'approve';
+        title = l('Klasik kart.', 'Classic cards.');
+        note = l('Cevabı kendin hatırlarsın; kart ekleme ekranı bununla açılır.', 'You recall the answer yourself; the Add screen opens with this.');
+    } else if (answers.questionType === 'multipleChoice') {
+        pose = 'approve';
+        title = l('5 şıklı soru.', 'Five-option questions.');
+        note = l('Sınavdaki gibi şık seçersin; kart ekleme ekranı bununla açılır.', 'You pick an option, as in the exam; the Add screen opens with this.');
+    }
+    const buttonLabel = answers.questionType === 'classic'
+        ? l('Klasik kartla çalışacağım', 'I’ll study with classic cards')
+        : answers.questionType === 'multipleChoice'
+            ? l('5 şıklı soruyla çalışacağım', 'I’ll study with five-option questions')
+            : l('Bir soru tipi seç', 'Pick a question type');
+    return (
+        <ScreenFrame
+            onBack={back}
+            progress={progress}
+            footer={(
+                <>
+                    <PrimaryButton label={buttonLabel} onPress={next} disabled={answers.questionType === null} />
+                    <Text style={[obText.footnote, styles.typeFootnote, { color: palette.secondary }]}>
+                        {l('İstediğin zaman Ayarlar’dan değiştirebilirsin.', 'You can change it in Settings at any time.')}
+                    </Text>
+                </>
+            )}
+        >
+            <Stage pose={pose} title={title} note={note} />
+            <View style={styles.typeOptions} accessibilityRole="radiogroup">
+                {options.map((option) => (
+                    <OptionRow
+                        key={option.value}
+                        title={option.title}
+                        note={option.note}
+                        selected={answers.questionType === option.value}
+                        onPress={() => set({ questionType: option.value })}
+                    />
+                ))}
+            </View>
+            <QuestionTypeExample demo={DEMO_QUESTION} type={answers.questionType} />
+            <Spacer />
+        </ScreenFrame>
+    );
+}
+
 const styles = StyleSheet.create({
+    typeOptions: { gap: 10, marginTop: 18 },
+    typeFootnote: { marginTop: 4 },
     bottom: { minHeight: 56, justifyContent: 'center' },
     grades: { flexDirection: 'row', gap: 8 },
     grade: { flex: 1 },
@@ -281,6 +385,7 @@ const styles = StyleSheet.create({
     gradeName: { fontSize: 15.5, lineHeight: 18, fontWeight: '700' },
 
     cardWrap: { flex: 1, minHeight: 200, marginTop: 12, marginBottom: 14 },
+    choiceWrap: { marginTop: 12, marginBottom: 18 },
     cardUnder: { position: 'absolute', left: 3, right: 3, top: 10, bottom: -6, borderRadius: 18, borderWidth: OnboardingLayout.border },
     card: { flex: 1 },
     cardFace: { alignItems: 'center', justifyContent: 'center', paddingVertical: 48, paddingHorizontal: 24 },

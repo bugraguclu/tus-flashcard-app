@@ -31,6 +31,7 @@ TusAnkim, TUS hazırlığını Anki benzeri aralıklı tekrar sistemiyle iPhone�
 
 Uygulamanın tamamı ücretsiz:
 • Kendi kartlarını ve destelerini oluştur
+• Klasik kart ya da TUS’taki gibi 5 şıklı soru yaz; soru tipi tek dokunuşla değişir
 • Anki paketlerini içe ve dışa aktar
 • Aralıklı tekrar ile çalış, kartları filtrele ve etiketle
 • Çalışma geçmişini, istatistiklerini ve serini takip et

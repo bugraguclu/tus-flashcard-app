@@ -26,3 +26,25 @@ it('restores both remembered values when a new-note durable save is rolled back'
  expect(getEditorNoteType(10, [1,3,7])).toBe(1);
  expect(getEditorNoteType(12, [1,3,7])).toBe(3);
 });
+
+describe('question type for new cards', () => {
+ const ids = [1, 3, 7, 10];
+ it('opens on the multiple-choice type when the learner picked five-option questions', () => {
+  rememberEditorNoteType(10, 3);
+  expect(getEditorNoteType(10, ids, 'multipleChoice', [10])).toBe(10);
+  expect(getEditorNoteType(null, ids, 'multipleChoice', [10])).toBe(10);
+ });
+ it('falls back to the classic side when the multiple-choice type is not available', () => {
+  rememberEditorNoteType(10, 3);
+  expect(getEditorNoteType(10, [1, 3, 7], 'multipleChoice', [10])).toBe(3);
+ });
+ it('keeps the remembered classic type, skipping a remembered multiple-choice type', () => {
+  rememberEditorNoteType(11, 7);
+  rememberEditorNoteType(10, 10);
+  expect(getEditorNoteType(10, ids, 'classic', [10])).toBe(1);
+  rememberEditorNoteType(12, 3);
+  rememberEditorNoteType(10, 10);
+  expect(getEditorNoteType(10, ids, 'classic', [10])).toBe(1);
+  expect(getEditorNoteType(11, ids, 'classic', [10])).toBe(7);
+ });
+});

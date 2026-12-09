@@ -51,8 +51,10 @@ Two rows sit at the top of the screen:
   chevron in the second part opens the other types, such as **Cloze**, under the switch.
   **Manage note types…** at the bottom of the list takes you to the
   [Note Types](09-note-types.md#note-types-list) screen. What you wrote under one type stays in its
-  fields when you look at another and come back. The app remembers the type you last used for each
-  deck.
+  fields when you look at another and come back. A new note opens on the side chosen in
+  **Settings › General › Editing › Question type for new cards** (**Classic card** or
+  **Five-option**), which the first-run flow also asks about. On the classic side the app
+  remembers the type you last used for each deck (such as **Basic** or **Cloze**).
 - **Deck:** The deck the cards go to. Tapping it opens the deck tree; you can search, or tap **＋**
   to create a deck and select it at once. Filtered decks and TUS card pack decks are not listed.
 

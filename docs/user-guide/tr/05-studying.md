@@ -105,6 +105,15 @@ açılmaktadır. Bkz. [Ayarlar](16-settings.md).
 
 > **Web sürümünde:** Cevap açıldığında ekran cevaba kendiliğinden kaymamaktadır.
 
+<a id="multiple-choice"></a>
+### 5 şıklı sorular
+
+Çoktan seçmeli kartta cevap akılda hatırlanmak yerine bir şıkka dokunularak verilmektedir. Doğru
+şık yeşil, yanlış seçilen şık kırmızı işaretlenmektedir. **Cevabı göster**'den sonra doğru şık ve
+açıklama görünmekte, kart cevap düğmeleriyle değerlendirilmektedir. **Çoktan seçmeli kartları
+otomatik değerlendir** ayarı açıkken tek bir **Devam** düğmesi gelmektedir. Bkz.
+[5 şıklı soru](08-adding-and-editing.md#multiple-choice).
+
 <a id="answer-buttons"></a>
 ## Cevap düğmeleri
 

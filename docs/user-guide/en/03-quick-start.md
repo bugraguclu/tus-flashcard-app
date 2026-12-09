@@ -67,7 +67,10 @@ download it. See [TUS card pack](17-tus-card-pack.md).
    name as `Pharmacology::Antibiotics`.
 2. Open the editor with **＋ › Add note**. Choose the note type (for example **Basic**) in the
    **Type:** row at the top and the deck in the **Deck:** row.
-3. Type the question in the **Front** field and the answer in the **Back** field.
+3. Type the question in the **Front** field and the answer in the **Back** field. For a
+   five-option question, choose **Multiple choice** in the **Type** switch and type the stem,
+   options A–E and the correct option. See
+   [Five-option questions](08-adding-and-editing.md#multiple-choice).
 4. Use the save button at the top right. With **Basic**, this example shows **Note added · 1 card**;
    unpinned fields clear. Card count depends on the note type and fields. Leave with the back
    button; after adding at least one note, saving the empty form also finishes adding.

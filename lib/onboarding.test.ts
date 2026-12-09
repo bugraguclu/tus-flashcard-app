@@ -29,12 +29,14 @@ import { ONBOARDING_ALL_BRANCHES, ONBOARDING_BRANCHES } from './onboardingBranch
 const fresh = () => initialOnboardingAnswers('light', null);
 
 describe('the screens', () => {
-    it('are seventeen, and only the branch and the exam date hold the learner until answered', () => {
-        expect(ONBOARDING_SCREENS).toHaveLength(17);
-        expect(ONBOARDING_SCREENS.slice(10, 13)).toEqual(['look', 'accent', 'cardText']);
+    it('are eighteen, and only the branch, the exam date and the question type hold the learner until answered', () => {
+        expect(ONBOARDING_SCREENS).toHaveLength(18);
+        expect(ONBOARDING_SCREENS.slice(8, 11)).toEqual(['timeline', 'questionType', 'daily']);
+        expect(ONBOARDING_SCREENS.slice(11, 14)).toEqual(['look', 'accent', 'cardText']);
         const answers = fresh();
         const held = ONBOARDING_SCREENS.filter((screen) => !canContinue(screen, answers));
-        expect(held).toEqual(['branch', 'exam']);
+        expect(held).toEqual(['branch', 'exam', 'questionType']);
+        expect(canContinue('questionType', { ...answers, questionType: 'multipleChoice' })).toBe(true);
         expect(canContinue('branch', { ...answers, branchId: UNDECIDED_BRANCH })).toBe(true);
         expect(canContinue('exam', { ...answers, examYmd: '2027-03-27' })).toBe(true);
     });
@@ -135,6 +137,8 @@ describe('what the answers become', () => {
 
     it('writes the card text size only when the slider was moved, on a step Settings accepts', () => {
         expect(onboardingSettingsPatch({ ...fresh(), cardZoom: 130 })).toEqual({ cardZoomPercent: 130 });
+        expect(onboardingSettingsPatch({ ...fresh(), questionType: 'multipleChoice' })).toEqual({ newCardQuestionType: 'multipleChoice' });
+        expect(onboardingSettingsPatch({ ...fresh(), questionType: 'classic', reminder: 'on' })).toMatchObject({ newCardQuestionType: 'classic', studyNotificationsEnabled: true });
         expect(onboardingSettingsPatch({ ...fresh(), cardZoom: 120, reminder: 'on' })).toMatchObject({ cardZoomPercent: 120, studyNotificationsEnabled: true });
         expect([undefined, 100, 175, 50, 114].map(onboardingCardZoom)).toEqual([100, 100, 150, 80, 110]);
     });

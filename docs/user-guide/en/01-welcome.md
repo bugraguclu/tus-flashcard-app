@@ -26,7 +26,9 @@ free.
   remembered with a grading button. The app uses your answer to work out when the card comes
   back. See [Studying](05-studying.md).
 - **Write cards:** Formatting, images, audio recordings, drawing on photos and fill-in-the-blank
-  (cloze) cards are supported. See [Adding and editing cards](08-adding-and-editing.md).
+  (cloze) cards are supported. Besides classic cards you can write five-option questions, as in
+  the TUS. See [Adding and editing cards](08-adding-and-editing.md) and
+  [Five-option questions](08-adding-and-editing.md#multiple-choice).
 - **Organize decks:** You can sort cards into subject and topic decks and subdecks, and give each
   deck its own study settings. See [Decks](04-decks.md) and [Deck options](06-deck-options.md).
 - **Search and act on many cards at once:** In the **Card Browser** you can search all your

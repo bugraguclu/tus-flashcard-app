@@ -39,6 +39,7 @@ export function settingsCategories(
                 l('Çalışma arkadaşı', 'Study buddy'),
                 l('Aksesuarlar', 'Accessories'),
                 l('Yeni kartların destesi', 'Deck for new cards'),
+                l('Yeni kartların soru tipi', 'Question type for new cards'),
                 l('Pano görsellerini PNG olarak yapıştır', 'Paste clipboard images as PNG'),
                 l('Yazarak cevap alanlarını devre dışı bırak', 'Never type answers'),
                 l('Cevabı kartın içine yaz', 'Type answer into the card'),

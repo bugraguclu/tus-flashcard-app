@@ -14,7 +14,7 @@ import {
 import { saveOnboardingLook } from '../../lib/onboardingApply';
 import type { StudyPet } from '../../lib/pets';
 import { loadSettings } from '../../lib/settingsStore';
-import { DemoCardScreen, TimelineScreen } from './ScreensCards';
+import { DemoCardScreen, QuestionTypeScreen, TimelineScreen } from './ScreensCards';
 import { BranchFactsScreen, BranchScreen, DistanceScreen, ExamScreen, ScoreScreen, WelcomeIntroScreen } from './ScreensGoal';
 import { GoalCardScreen, PlansScreen, PreparingScreen } from './ScreensPlan';
 import { AccentScreen, CardTextScreen } from './ScreensLook';
@@ -71,7 +71,7 @@ function Transition({ leaving, direction, animateIn, onGone, children }: {
 }
 
 /**
- * The first-run flow: seventeen screens with the bear, from the target branch to the plans. It keeps
+ * The first-run flow: eighteen screens with the bear, from the target branch to the plans. It keeps
  * its answers in memory until the "Planın kuruluyor" screen writes them, so leaving halfway changes
  * nothing but the appearance, and the next launch starts it over.
  */
@@ -132,6 +132,7 @@ export default function OnboardingFlow({ initialPet, offerSignIn, onExit }: {
             case 'card1': return <DemoCardScreen {...props} card={1} />;
             case 'card2': return <DemoCardScreen {...props} card={2} />;
             case 'timeline': return <TimelineScreen {...props} />;
+            case 'questionType': return <QuestionTypeScreen {...props} />;
             case 'daily': return <DailyScreen {...props} />;
             case 'look': return <LookScreen {...props} onTheme={onTheme} />;
             case 'accent': return <AccentScreen {...props} onAccent={onAccent} onAccentPreview={onAccentPreview} />;

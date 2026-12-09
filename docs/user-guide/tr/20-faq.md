@@ -92,6 +92,15 @@ Bkz. [Ayarlar](16-settings.md#notifications).
 <a id="cards"></a>
 ## Kartlar ve görünüm
 
+<a id="five-option-questions"></a>
+### 5 şıklı soru yazılabilir mi?
+
+Evet. Not ekle ekranının en üstündeki **Tür** anahtarından **Çoktan seçmeli** seçildiğinde soru
+kökü, A–E şıkları, doğru şık ve isteğe bağlı açıklama yazılmaktadır; **Temel** seçildiğinde ise
+klasik kart yazılmaktadır. İki tipteki kartlar aynı destede birlikte çalışılabilmektedir. Hazır
+TUS kartları klasik kart biçimindedir; 5 şıklı sorular kullanıcının kendi yazdığı notlardır. Bkz.
+[5 şıklı soru](08-adding-and-editing.md#multiple-choice).
+
 <a id="images-missing"></a>
 ### İçe aktarılan destede resim veya seslerin görünmemesi
 

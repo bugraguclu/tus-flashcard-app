@@ -17,7 +17,7 @@ import BellGlyph from '../BellGlyph';
 import CardsGlyph from '../CardsGlyph';
 import { PawGlyph, PulseGlyph, TargetGlyph } from '../icons/OnboardingGlyphs';
 import PetSprite from '../pet/PetSprite';
-import { CheckGlyph, ClockGlyph } from '../UiGlyphs';
+import { CheckGlyph, ClockGlyph, QuestionGlyph } from '../UiGlyphs';
 import Sink from './Sink';
 import { DataCard, Head, PlainButton, PrimaryButton, ScreenFrame, Spacer, obText } from './parts';
 import type { ScreenProps } from './screenProps';
@@ -86,6 +86,7 @@ export function PreparingScreen({ answers, next, progress, back }: ScreenProps) 
     }
     steps.push(
         [l('Günlük hedef not edildi', 'Daily goal noted'), l(`Günde ${answers.dailyNew} yeni kart`, `${answers.dailyNew} new cards a day`)],
+        [l('Soru tipi seçildi', 'Question type set'), questionTypeName(answers, l)],
         [l('Zamanlama hazır', 'Scheduling ready'), schedulerLine(settings.fsrsEnabled === true, settings.desiredRetention, l)],
         answers.reminder === 'on'
             ? [l('Hatırlatma kuruldu', 'Reminder set'), l(`Her gün ${answers.reminderTime}`, `Every day at ${answers.reminderTime}`)]
@@ -212,6 +213,9 @@ export function GoalCardScreen({ answers, next, back, progress }: ScreenProps) {
                     <GoalRow icon={<CardsGlyph color={palette.green} size={19} />} label={l('Günlük hedef', 'Daily goal')}>
                         {l(`${answers.dailyNew} yeni kart`, `${answers.dailyNew} new cards`)}
                     </GoalRow>
+                    <GoalRow icon={<QuestionGlyph color={palette.green} size={19} />} label={l('Soru tipi', 'Question type')}>
+                        {questionTypeName(answers, l)}
+                    </GoalRow>
                     <GoalRow
                         icon={<TargetGlyph color={palette.green} size={19} />}
                         label={facts.general ? l(`${period} en düşük taban`, `${period} lowest floor`) : l(`${period} en küçük puan`, `${period} lowest score`)}
@@ -238,6 +242,10 @@ export function GoalCardScreen({ answers, next, back, progress }: ScreenProps) {
             <Spacer />
         </ScreenFrame>
     );
+}
+
+function questionTypeName(answers: OnboardingAnswers, l: (turkish: string, english: string) => string): string {
+    return answers.questionType === 'multipleChoice' ? l('5 şıklı soru', 'Five-option question') : l('Klasik kart', 'Classic card');
 }
 
 function Bullet({ children, tick = false, strong = false }: { children: string; tick?: boolean; strong?: boolean }) {
@@ -332,6 +340,7 @@ export function PlansScreen({ back, progress, onFinish }: ScreenProps & { onFini
                     </Text>
                     <View style={styles.planList}>
                         <Bullet>{l('Günde 100 kart reklamsız', '100 cards a day without ads')}</Bullet>
+                        <Bullet>{l('Kart ve 5 şıklı soru yazma', 'Cards and five-option questions')}</Bullet>
                         <Bullet>{l('FSRS-6 zamanlama', 'FSRS-6 scheduling')}</Bullet>
                         <Bullet>{l('Anki içe/dışa aktarma', 'Anki import and export')}</Bullet>
                     </View>

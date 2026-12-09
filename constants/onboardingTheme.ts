@@ -128,6 +128,16 @@ export const ONBOARDING_GRADE_COLORS = {
     easy: { face: '#2b6eab', edge: '#1b4c79' },
 } as const;
 
+/**
+ * The five-option demo question's marks, the colours the Multiple Choice note type's card draws
+ * (lib/multipleChoiceNoteType.ts): the correct option green, a wrong pick red, each as an outline,
+ * a light tint and a filled letter.
+ */
+export const ONBOARDING_OPTION_COLORS = {
+    right: { line: '#1e8e3e', tint: 'rgba(30, 142, 62, 0.12)' },
+    wrong: { line: '#d93025', tint: 'rgba(217, 48, 37, 0.10)' },
+} as const;
+
 const WHITE = '#ffffff';
 /** White text keeps at least the contrast it has on the app's own accent (lib/accentTheme.ts). */
 const MIN_ON_BUTTON_CONTRAST = 3.4;

@@ -48,6 +48,8 @@ için en iyi program olduğu kanıtlanmamıştır.
   - "Ters kartlı" bir not iki kart üretmektedir (ön → arka ve arka → ön).
   - Boşluk doldurma (cloze) notu her farklı ve geçerli boşluk numarası için bir kart
     üretmektedir; aynı numaranın tekrarlanması ayrı kart oluşturmamaktadır.
+  - Çoktan seçmeli (5 şıklı) not tek kart üretmektedir: soru ve A–E şıkları → doğru şık ve
+    açıklama. Bkz. [5 şıklı soru](08-adding-and-editing.md#multiple-choice).
 - Aynı nottan üretilen kartlara **kardeş kart** denmektedir. Bir not düzenlendiğinde bütün kardeş
   kartlar birlikte güncellenmektedir; böylece bir bilgi bir kez yazılıp farklı kartlarla
   sorgulanabilmektedir.

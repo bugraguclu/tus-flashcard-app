@@ -247,6 +247,8 @@ export interface AppSettings {
     showNextReviewTimes: boolean;
     /** AnkiDroid General: add new notes to the current deck or always to Default. */
     newCardDeckMode?: 'current' | 'default';
+    /** Which side of the Add screen's type switch a new note opens on (lib/editorNoteTypeMemory.ts). */
+    newCardQuestionType?: 'classic' | 'multipleChoice';
     /** AnkiDroid note-editor display/input preferences. */
     editorFontSize?: number;
     editorCapitalizeSentences?: boolean;

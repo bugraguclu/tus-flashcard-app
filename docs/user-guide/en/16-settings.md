@@ -120,6 +120,7 @@ Your iPhone's own text size (Settings › Display & Brightness › Text Size) ad
 | Setting | Default | What it does |
 | --- | --- | --- |
 | **Deck for new cards** | **Current deck** | When the add-card screen is not opened from a deck (for example from the **+** button on Decks), this picks its starting deck. **Current deck** is the deck you studied last; **Default** is the deck named "Varsayılan". |
+| **Question type for new cards** | **Classic card** | Picks the question type the add-card screen opens with: **Classic card** or [**Five-option**](08-adding-and-editing.md#multiple-choice). One tap on the switch there changes it. For classic cards the type you last used in the deck is remembered. The question type picked in the first-run flow is saved here. |
 | **Paste clipboard images as PNG** | Off | Images you paste into the editor are always added to the card; stored as PNG when on, as JPEG when off. |
 | **Never type answers** | Off | Cards that ask you to type the answer are shown as normal cards; no keyboard opens. |
 | **Type answer into the card** | Off | Puts the typing box where the card's template places it, so the card's own styling applies. Shown only while the setting above is off. |

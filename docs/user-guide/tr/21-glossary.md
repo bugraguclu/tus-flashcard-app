@@ -112,6 +112,7 @@ de kullanılabilmektedir.
 | Temel (seçimli ters kart) | Basic (optional reversed card) | Ters kart yalnızca **Tersini Ekle** alanı doluysa üretilir. |
 | Temel (yanıtı yazarak) | Basic (type in the answer) | Cevabın klavyeyle yazıldığı kart. |
 | Boşluklu, boşluk doldurma | Cloze | Metindeki boşluklardan kart üreten not türü. |
+| Çoktan seçmeli, 5 şıklı soru | Multiple choice | Soru kökü, A–E şıkları ve doğru şıktan tek kart üreten not türü. Bkz. [5 şıklı soru](08-adding-and-editing.md#multiple-choice). |
 | Sabitle | Pin (sticky field) | Yeni not eklerken alanın içeriğini korur. |
 | Kartlarım | Card Browser | Bütün kartların arandığı ve düzenlendiği ekran. Bkz. [Kartlarım ve arama](10-browser-and-search.md). |
 | Desteyi değiştir | Change deck | Seçili kartları başka desteye taşır. |

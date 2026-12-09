@@ -13,12 +13,14 @@ import { DEFAULT_STUDY_PET, type StudyPet } from './pets';
 
 export const ONBOARDING_SCREENS = [
     'welcome', 'branch', 'branchFacts', 'exam', 'score', 'distance', 'card1', 'card2',
-    'timeline', 'daily', 'look', 'accent', 'cardText', 'reminder', 'preparing', 'goalCard', 'plans',
+    'timeline', 'questionType', 'daily', 'look', 'accent', 'cardText', 'reminder', 'preparing', 'goalCard', 'plans',
 ] as const;
 export type OnboardingScreen = typeof ONBOARDING_SCREENS[number];
 
 export type OnboardingGrade = 'again' | 'hard' | 'good' | 'easy';
 export type OnboardingThemeMode = 'light' | 'dark' | 'system';
+/** The question type new cards open with: Settings › Editing › Question type for new cards. */
+export type OnboardingQuestionType = 'classic' | 'multipleChoice';
 
 /** "Henüz karar vermedim": the learner goes on with the whole placement table. */
 export const UNDECIDED_BRANCH = 'none';
@@ -60,6 +62,8 @@ export interface OnboardingAnswers {
     noScore: boolean;
     grade1: OnboardingGrade | null;
     grade2: OnboardingGrade | null;
+    /** The question type the learner wants to write; null until picked. */
+    questionType: OnboardingQuestionType | null;
     dailyNew: DailyNewChoice;
     /** Whether the learner touched the daily choice; the bear only reacts to a choice made. */
     dailyTouched: boolean;
@@ -86,6 +90,7 @@ export function initialOnboardingAnswers(
         noScore: false,
         grade1: null,
         grade2: null,
+        questionType: null,
         dailyNew: 20,
         dailyTouched: false,
         themeMode,
@@ -101,6 +106,7 @@ export function initialOnboardingAnswers(
 export function canContinue(screen: OnboardingScreen, answers: OnboardingAnswers): boolean {
     if (screen === 'branch') return answers.branchId !== null;
     if (screen === 'exam') return answers.examYmd !== null;
+    if (screen === 'questionType') return answers.questionType !== null;
     return true;
 }
 
@@ -319,8 +325,12 @@ export function onboardingSettingsPatch(answers: OnboardingAnswers): {
     studyNotificationsEnabled?: true;
     studyNotificationHour?: number;
     studyNotificationMinute?: number;
+    newCardQuestionType?: OnboardingQuestionType;
 } {
-    const zoom = answers.cardZoom === null ? {} : { cardZoomPercent: onboardingCardZoom(answers.cardZoom) };
+    const zoom = {
+        ...(answers.cardZoom === null ? {} : { cardZoomPercent: onboardingCardZoom(answers.cardZoom) }),
+        ...(answers.questionType === null ? {} : { newCardQuestionType: answers.questionType }),
+    };
     if (answers.reminder !== 'on') return zoom;
     const { hour, minute } = reminderClock(answers.reminderTime);
     return {

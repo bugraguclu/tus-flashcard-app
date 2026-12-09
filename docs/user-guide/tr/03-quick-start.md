@@ -68,7 +68,9 @@ indirilmesi internet gerektirebilmektedir. Bkz. [TUS Kartları paketi](17-tus-ca
    `Farmakoloji::Antibiyotikler` biçiminde yazılır.
 2. **＋ › Kart ekle** ile düzenleyici açılır. Üstteki **Tür** satırından not türü (örneğin
    **Temel**), **Deste** satırından deste seçilir.
-3. **Ön** alanına soru, **Arka** alanına cevap yazılır.
+3. **Ön** alanına soru, **Arka** alanına cevap yazılır. 5 şıklı soru için **Tür** anahtarında
+   **Çoktan seçmeli** seçilir; soru kökü, A–E şıkları ve doğru şık yazılır. Bkz.
+   [5 şıklı soru](08-adding-and-editing.md#multiple-choice).
 4. Sağ üstteki kaydet düğmesiyle not kaydedilir. Bu örnekte **Temel** türüyle **Not eklendi · 1
    kart** bildirimi çıkmakta ve sabitlenmemiş alanlar boşalmaktadır; kart sayısı not türüne ve
    alanlara bağlıdır. Düzenleyiciden geri düğmesiyle çıkılabilmektedir; en az bir not eklendikten

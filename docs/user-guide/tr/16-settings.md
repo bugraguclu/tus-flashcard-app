@@ -129,6 +129,7 @@ Kartların içeriği bu ayardan etkilenmemektedir. Kartlar için **Erişilebilir
 | Ayar | Varsayılan | Ne yapar? |
 | --- | --- | --- |
 | **Yeni kartların destesi** | **Geçerli deste** | Kart ekleme ekranı bir desteden açılmadığında (ör. Desteler'deki **+** düğmesinden) hangi desteyle başlayacağını belirler. **Geçerli deste** en son çalışılan destedir; **Varsayılan**, "Varsayılan" adlı destedir. |
+| **Yeni kartların soru tipi** | **Klasik kart** | Kart ekleme ekranının hangi soru tipiyle açılacağını belirler: **Klasik kart** veya [**5 şıklı soru**](08-adding-and-editing.md#multiple-choice). Ekrandaki anahtarla tek dokunuşla değiştirilebilir. Klasik kartta destede en son kullanılan tür hatırlanır. İlk açılışta sorulan soru tipi bu ayara yazılır. |
 | **Pano görsellerini PNG olarak yapıştır** | Kapalı | Düzenleyiciye yapıştırılan görseller her zaman karta eklenir; açıkken PNG, kapalıyken JPEG olarak kaydedilir. |
 | **Yazarak cevap alanlarını devre dışı bırak** | Kapalı | Cevabın yazılmasını isteyen kartları normal kart gibi gösterir; klavye açılmaz. |
 | **Cevabı kartın içine yaz** | Kapalı | Yazma kutusunu kartın şablonundaki yere koyar ve kartın kendi stili uygulanır. Yalnızca bir üstteki ayar kapalıyken görünür. |
