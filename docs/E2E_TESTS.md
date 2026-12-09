@@ -26,7 +26,8 @@ browser install about 30 s. Failure screenshots and traces land in `outputs/e2e-
    welcome back.
 2. Study: a graded card leaves the queue and is still answered after a reload.
 3. Undo: the last answer comes back as a new card.
-4. Add a card: the saved note appears in its deck and in a Kartlarım search.
+4. Add a card: text typed key by key stays in order, and the saved note appears in its deck
+   and in a Kartlarım search.
 5. Search: Kartlarım narrows to the matching card; clearing brings every card back.
 6. Deck options: a saved daily limit survives a reload.
 7. Import: an Anki package (`test/fixtures/anki-26.09-roundtrip-legacy.apkg`) brings 11 notes,
@@ -45,11 +46,13 @@ Every test also fails on any uncaught error in the page (`e2e/helpers.ts`).
 - The web collection reaches IndexedDB 250 ms after a write. Call `settle(page)` before a reload.
 - The editor's fields are same-origin iframes (`iframe[title="Ön yaz…"]`, `#editor`).
 
-## Known app issue found by these tests
+## App bug found by these tests
 
-Typing into an editor field key by key at machine speed (Playwright `keyboard.type`, about 1 in 2
-runs under load; 1 in 16 even at 30 ms a key) sometimes moves the caret to the start of the field
-mid-word, so the saved front reads `reKalsitonini salgılayan hüc`. Flow 4 fills each field in one
-input event so it checks saving, not this. The cause is not yet found: `__tusEditorSetHtml`
-(`lib/richTextEditorScript.ts`), called from `components/RichTextEditor.tsx` when the host's value
-and the field disagree, rewrites the field's HTML and drops the caret, and is the first suspect.
+Typing into an editor field key by key at machine speed (about 1 in 2 runs under load, 1 in 16
+even at 30 ms a key) moved the caret to the start of the field mid-word, so the saved front read
+`reKalsitonini salgılayan hüc`. Each keystroke reaches the screen as an edit; a render could still
+carry an earlier one, and `components/RichTextEditor.tsx` took it for a value set from outside and
+wrote it over the field with `__tusEditorSetHtml`, which resets the caret. The field now keeps
+the edits the screen has not confirmed and ignores one of them coming back late
+(`lib/richTextEditorTypingEcho.test.ts`). Flow 4 types key by key and checks each field's text
+to keep it fixed.

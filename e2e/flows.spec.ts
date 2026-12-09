@@ -59,11 +59,16 @@ test('4. add a card: the saved note shows up in its deck', async ({ page }) => {
     await startFresh(page);
     await visible(page.getByLabel('Ekle', { exact: true })).click();
     await visible(page.getByText('Kart ekle', { exact: true })).click();
-    // Each field is filled in one input event. Typed key by key at machine speed, the caret
-    // can jump to the start of the field mid-word (docs/E2E_TESTS.md); that is the editor's
-    // own bug, not what this flow checks.
-    await page.frameLocator('iframe[title="Ön yaz…"]').locator('#editor').fill('Kalsitonini salgılayan hücre');
-    await page.frameLocator('iframe[title="Arka yaz…"]').locator('#editor').fill('Tiroidin parafoliküler C hücresi');
+    // Typed key by key at machine speed: an older keystroke echoed back by the screen once
+    // moved the caret to the start of the field mid-word (docs/E2E_TESTS.md).
+    const front = page.frameLocator('iframe[title="Ön yaz…"]').locator('#editor');
+    await front.click();
+    await page.keyboard.type('Kalsitonini salgılayan hücre');
+    await expect(front).toHaveText('Kalsitonini salgılayan hücre');
+    const back = page.frameLocator('iframe[title="Arka yaz…"]').locator('#editor');
+    await back.click();
+    await page.keyboard.type('Tiroidin parafoliküler C hücresi');
+    await expect(back).toHaveText('Tiroidin parafoliküler C hücresi');
     await visible(page.getByLabel('Notu kaydet')).click();
     await expect(visible(page.getByText('Not eklendi · 1 kart'))).toBeVisible();
     await visible(page.getByLabel('Geri dön')).click();

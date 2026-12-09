@@ -244,6 +244,12 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
     const mediaObserverRef = useRef<MutationObserver | null>(null);
     const fallbackInputRef = useRef<TextInput>(null);
     const lastEditorValueRef = useRef(value);
+    /**
+     * Edits the field has sent that the screen has not caught up with yet, oldest first. While
+     * typing, a render can still carry an earlier one of them; written back, it would replace the
+     * newer text and drop the caret at the start of the field.
+     */
+    const unconfirmedEditsRef = useRef<string[]>([]);
     /** The newest edit number taken from the current document, by message or by direct read. */
     const lastChangeSeqRef = useRef(0);
     const latestValueRef = useRef(value);
@@ -449,11 +455,25 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
         }
         const safeHtml = stripPendingStyleMarkers(html);
         lastEditorValueRef.current = safeHtml;
+        unconfirmedEditsRef.current.push(safeHtml);
+        // Bounded: a screen that reshapes every edit never confirms any of them.
+        if (unconfirmedEditsRef.current.length > 50) unconfirmedEditsRef.current.shift();
         onChange(safeHtml);
     };
 
     useEffect(() => {
-        if (value === lastEditorValueRef.current) return;
+        const unconfirmed = unconfirmedEditsRef.current;
+        if (value === lastEditorValueRef.current) {
+            unconfirmed.length = 0;
+            return;
+        }
+        // An older edit of the field's own coming back late: the field already holds a newer one.
+        const echoAt = unconfirmed.lastIndexOf(value);
+        if (echoAt !== -1) {
+            unconfirmed.splice(0, echoAt + 1);
+            return;
+        }
+        unconfirmed.length = 0;
         lastEditorValueRef.current = value;
         if (!editorReadyRef.current) return;
         callEditor({ fn: '__tusEditorSetHtml', args: [prepareEditorContent(value)] });
@@ -478,6 +498,7 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
                 editorReadyRef.current = true;
                 // A rebuilt document (theme, font size) numbers its edits from the start again.
                 lastChangeSeqRef.current = 0;
+                unconfirmedEditsRef.current = [];
                 const latestValue = latestValueRef.current;
                 lastEditorValueRef.current = latestValue;
                 callEditor({ fn: '__tusEditorSetHtml', args: [prepareEditorContent(latestValue)] });
