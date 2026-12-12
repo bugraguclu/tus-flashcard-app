@@ -77,13 +77,13 @@
     "sql.js": "^1.14.2"
   },
   "devDependencies": {
-    "@playwright/test": "1.64.1",
+    "@playwright/test": "1.65.2",
     "@types/react": "~19.2.4",
     "@types/react-test-renderer": "^19.1.0",
     "qrcode": "^1.5.4",
     "react-test-renderer": "^19.1.0",
     "typescript": "~6.0.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "vite": "8.1.6",
