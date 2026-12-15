@@ -20,9 +20,10 @@ import {
     replaceStudySessions,
     saveRunningStopwatch,
     saveStopwatchPrefs,
+    saveStoredStopwatchAs,
     updateStudySession,
 } from './stopwatchStore';
-import { DEFAULT_STOPWATCH_PREFS, startStopwatch, type StudySessionDraft } from './stopwatch';
+import { DEFAULT_STOPWATCH_PREFS, finishForgottenStopwatch, pauseStopwatch, startStopwatch, type StudySessionDraft } from './stopwatch';
 
 const MINUTE = 60_000;
 const T0 = new Date('2026-10-03T09:00:00').getTime();
@@ -194,6 +195,32 @@ describe('stopwatch transitions are atomic and retryable', () => {
         expect(() => startStoredStopwatch('Anatomi', 2, 'video', T0)).toThrow('disk full');
         expect(loadRunningStopwatch()).toBeNull();
         expect(loadStopwatchPrefs()).toEqual(DEFAULT_STOPWATCH_PREFS);
+    });
+
+    it('keeps a forgotten stopwatch with under five minutes of study until its corrected session is saved', () => {
+        // Studied two minutes, went on a break and never came back: "Evet, unuttum".
+        const state = pauseStopwatch(startStopwatch('Patoloji', 1, T0), T0 + 2 * MINUTE);
+        saveRunningStopwatch(state);
+        const forgotten = finishForgottenStopwatch(state);
+        expect(forgotten.studyMs).toBe(2 * MINUTE);
+        // The editor moves the end to when the study really ended: 40 minutes in.
+        const corrected: StudySessionDraft = { ...forgotten, endMs: T0 + 40 * MINUTE, studyMs: 40 * MINUTE, breakSpans: undefined };
+        const saved = saveStoredStopwatchAs(corrected, T0 + 6 * 60 * MINUTE);
+        expect(saved).toMatchObject({ subject: 'Patoloji', source: 'timer', studyMs: 40 * MINUTE });
+        expect(loadRunningStopwatch()).toBeNull();
+        expect(readStudySessionsForBackup()).toEqual([saved]);
+        // A second save (a double tap) has no stopwatch left to replace.
+        expect(() => saveStoredStopwatchAs(corrected)).toThrow('No running stopwatch');
+        expect(readStudySessionsForBackup()).toHaveLength(1);
+    });
+
+    it('leaves the stopwatch running when its corrected session cannot be saved', () => {
+        const state = startStopwatch('Patoloji', 1, T0);
+        saveRunningStopwatch(state);
+        db.execSync("CREATE TRIGGER reject_session BEFORE INSERT ON study_sessions BEGIN SELECT RAISE(ABORT, 'disk full'); END;");
+        const draft: StudySessionDraft = { subject: 'Patoloji', kind: 'pass', pass: 1, startMs: T0, endMs: T0 + 30 * MINUTE, studyMs: 30 * MINUTE, breakMs: 0, breakCount: 0, note: '' };
+        expect(() => saveStoredStopwatchAs(draft)).toThrow('disk full');
+        expect(loadRunningStopwatch()).toEqual(state);
     });
 
     it('saves a finished session only once even when Finish is invoked twice', () => {

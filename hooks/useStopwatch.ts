@@ -13,11 +13,13 @@ import {
     type RunningStopwatch,
     type StopwatchPrefs,
     type StudyKind,
+    type StudySessionDraft,
     type StudySessionRecord,
 } from '../lib/stopwatch';
 import {
     deleteStudySession,
     finishStoredStopwatch,
+    saveStoredStopwatchAs,
     startStoredStopwatch,
     loadRunningStopwatch,
     loadStopwatchPrefs,
@@ -165,6 +167,11 @@ export function useStopwatch(buildAlertCopy: (state: RunningStopwatch, prefs: St
 
     const discard = useCallback(() => perform(() => saveRunningStopwatch(null)), [perform]);
 
+    /** Save the stopwatch as the corrected `draft` and clear it (a forgotten, too-short stopwatch). */
+    const saveAs = useCallback((draft: StudySessionDraft) => perform(() => saveStoredStopwatchAs(draft), (record) => {
+        deleteStudySession(record.id);
+    }), [perform]);
+
     return {
         prefs,
         running,
@@ -179,6 +186,7 @@ export function useStopwatch(buildAlertCopy: (state: RunningStopwatch, prefs: St
         finish,
         keepRunning,
         discard,
+        saveAs,
         /** Read the preferences and the running stopwatch from storage again (pull-to-refresh). */
         reload,
     };

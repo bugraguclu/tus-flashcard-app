@@ -212,7 +212,8 @@ export function ValueRow({ label, value, summary, children, wrapControl = false,
             {value !== undefined ? (
                 <Text style={[Type.bodyStrong, styles.tabular, { color: colors.textSecondary }]}>{value}</Text>
             ) : null}
-            {children}
+            {/* Wrapped under its label, the control still ends the row, as it does beside a shorter label. */}
+            {wrapControl && children ? <View style={styles.wrapControl}>{children}</View> : children}
         </View>
     );
 }
@@ -273,6 +274,7 @@ const styles = StyleSheet.create({
     // The copy keeps its own width and the control wraps to the next line when both do not fit.
     wrapRow: { flexWrap: 'wrap', rowGap: Spacing.sm },
     wrapCopy: { flexGrow: 1, flexShrink: 0, flexBasis: 'auto', gap: Spacing.xxs },
+    wrapControl: { marginLeft: 'auto' },
     value: { maxWidth: '45%', fontSize: FontSize.md, textAlign: 'right' },
     tabular: { fontVariant: ['tabular-nums'], textAlign: 'right' },
     selectValue: { maxWidth: '55%', fontSize: FontSize.md, fontWeight: '500', textAlign: 'right' },

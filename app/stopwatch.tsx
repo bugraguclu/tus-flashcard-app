@@ -249,16 +249,32 @@ export default function StopwatchScreen() {
         ).then(async (choice) => {
             if (choice === 0) {
                 try {
+                    // Under five minutes of study (a stopwatch left on a break soon after it
+                    // started): it is not dropped. The editor opens on it so its end can be moved
+                    // to when the study really ended; saving there replaces the stopwatch.
+                    const current = loadRunningStopwatch();
+                    const forgotten = current ? finishForgottenStopwatch(current) : null;
+                    if (forgotten && forgotten.studyMs < MIN_SESSION_MS) {
+                        openEditor({
+                            recordId: null,
+                            fromStopwatch: true,
+                            subject: forgotten.subject,
+                            kind: forgotten.kind,
+                            pass: forgotten.pass,
+                            startMs: forgotten.startMs,
+                            endMs: forgotten.endMs,
+                            studyMs: forgotten.studyMs,
+                            breakMs: forgotten.breakMs,
+                            breakCount: forgotten.breakCount,
+                            note: forgotten.note,
+                        });
+                        return;
+                    }
                     const record = await stopwatch.finish(true);
                     invalidateCollection();
                     if (record) {
                         const { id, source: _source, ...session } = record;
                         openEditor({ recordId: id, ...session });
-                    } else {
-                        alert(
-                            l('Kısa çalışma', 'Short session'),
-                            l('Beş dakikadan kısa çalışmalar kaydedilmez; bu çalışma silindi.', 'Sessions shorter than five minutes are not saved; this one was deleted.'),
-                        );
                     }
                 } catch (error) {
                     reportFailure(error);
@@ -280,32 +296,42 @@ export default function StopwatchScreen() {
     const handleFinish = () => {
         if (!running) return;
         const draft = finishStopwatch(running, Date.now());
-        if (draft.studyMs < MIN_SESSION_MS) {
-            confirm(
-                l('Kısa çalışma', 'Short session'),
-                l(
-                    'Kronometreyle tutulan beş dakikadan kısa çalışmalar kaydedilmez. Çalışmayı silmek istiyor musun?',
-                    'Stopwatch sessions shorter than five minutes are not saved. Delete this session?',
-                ),
-                () => { attempt(stopwatch.discard); },
-                { destructive: true, confirmLabel: l('Sil', 'Delete') },
-            );
-            return;
-        }
+        // A stopwatch left on for hours is asked about first, even with little study measured:
+        // "Evet, unuttum" lets the learner correct it instead of only deleting it.
         if (looksForgotten(running, Date.now())) {
             askForgotten(running, true);
+            return;
+        }
+        if (draft.studyMs < MIN_SESSION_MS) {
+            confirmShortDiscard();
             return;
         }
         confirmFinish();
     };
 
     // TUSBuddy's warning, then what will be saved.
+    const confirmShortDiscard = () => {
+        confirm(
+            l('Kısa çalışma', 'Short session'),
+            l(
+                'Kronometreyle tutulan beş dakikadan kısa çalışmalar kaydedilmez. Çalışmayı silmek istiyor musun?',
+                'Stopwatch sessions shorter than five minutes are not saved. Delete this session?',
+            ),
+            () => { attempt(stopwatch.discard); },
+            { destructive: true, confirmLabel: l('Sil', 'Delete') },
+        );
+    };
+
     const confirmFinish = () => {
         // Read again: after "Hayır, çalışıyorum" the state on screen is one write behind.
         const current = loadRunningStopwatch();
         if (!current) return;
         const tappedAtMs = Date.now();
         const draft = finishStopwatch(current, tappedAtMs);
+        if (draft.studyMs < MIN_SESSION_MS) {
+            confirmShortDiscard();
+            return;
+        }
         confirm(
             l('Çalışmayı sonlandır', 'Finish the session'),
             l(
@@ -358,7 +384,8 @@ export default function StopwatchScreen() {
 
     const handleSaveSession = async (draft: StudySessionDraft, recordId: number | null) => {
         try {
-            await saveStudySessionDurably(draft, recordId);
+            if (editor?.initial?.fromStopwatch) await stopwatch.saveAs(draft);
+            else await saveStudySessionDurably(draft, recordId);
             setEditor(null);
             invalidateCollection();
         } catch (error) {

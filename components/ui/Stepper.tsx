@@ -91,5 +91,7 @@ const styles = StyleSheet.create({
     },
     button: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
     disabled: { opacity: DISABLED_OPACITY },
-    value: { minWidth: 58, textAlign: 'center', fontSize: FontSize.lg, fontWeight: '600', fontVariant: ['tabular-nums'] },
+    // Grows into a track its row or column stretches, so − and + always sit at its two ends
+    // instead of leaving an empty tail after +.
+    value: { flexGrow: 1, minWidth: 58, textAlign: 'center', fontSize: FontSize.lg, fontWeight: '600', fontVariant: ['tabular-nums'] },
 });

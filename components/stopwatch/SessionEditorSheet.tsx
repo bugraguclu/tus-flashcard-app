@@ -40,7 +40,13 @@ const DAY_MS = 24 * HOUR_MS;
 const MAX_BREAK_MINUTES = 24 * 60;
 
 export interface SessionEditorInitial {
-    recordId: number;
+    /** The stored session being corrected, or null for a new session filled in from `fromStopwatch`. */
+    recordId: number | null;
+    /**
+     * The running stopwatch, left forgotten with under five minutes of study, being corrected into
+     * a session: saving replaces the stopwatch, so it is not taken for an overlapping session.
+     */
+    fromStopwatch?: boolean;
     subject: string;
     kind: StudyKind;
     pass: number;
@@ -53,7 +59,7 @@ export interface SessionEditorInitial {
 }
 
 /** A Kronometre session as the editor opens it, or null for a card session, which is not edited. */
-export function editorInitialFor(session: StudySession): SessionEditorInitial | null {
+export function editorInitialFor(session: StudySession): (SessionEditorInitial & { recordId: number }) | null {
     if (session.source === 'cards' || session.recordId === null) return null;
     return {
         recordId: session.recordId,
@@ -171,8 +177,8 @@ export default function SessionEditorSheet({
     // A session saved before breaks were counted may hold break time with no count; correcting
     // only its note or its subject must not be refused for that.
     const breaksUntouched = original !== null && breakMs === original.breakMs && breakCount === original.breakCount;
-    const measuredTimesUnchanged = original !== null
-        && startMs === original.startMs && endMs === original.endMs && breakMs === original.breakMs;
+    const measuredTimesUnchanged = recordId !== null
+        && original !== null && startMs === original.startMs && endMs === original.endMs && breakMs === original.breakMs;
     // The 24-hour limit is for adding a session; a stored one, however old, can be corrected.
     const validationProblem = manualSessionProblem({ startMs, endMs, breakMs, breakCount: breaksUntouched ? undefined : breakCount }, Date.now(), original !== null);
     // A note-only edit preserves older measured recordings even when the clock or entry limits changed.
@@ -187,7 +193,9 @@ export default function SessionEditorSheet({
             case 'tooLong': return l('Bir çalışma 24 saatten uzun olamaz.', 'A session cannot be longer than 24 hours.');
             case 'break': return l('Mola süresi, başlangıç ile bitiş arasındaki süreyi aşamaz.', 'The breaks cannot be longer than the session.');
             case 'breakCount': return l('Mola süresi girildiği için mola sayısı sıfırdan büyük olmalıdır.', 'A break time is entered, so the number of breaks must be above zero.');
-            default: return l('Molalar düşüldükten sonra en az 5 dakika çalışma kalmalı.', 'At least five minutes of study must be left after the breaks.');
+            default: return original?.fromStopwatch
+                ? l('Kronometre beş dakikadan kısa çalışma ölçtü. Bitişi çalışmayı bıraktığın saate getir.', 'The stopwatch measured under five minutes of study. Move the end to when you stopped studying.')
+                : l('Molalar düşüldükten sonra en az 5 dakika çalışma kalmalı.', 'At least five minutes of study must be left after the breaks.');
         }
     };
     const error = !subject ? l('Bir ders seç.', 'Choose a subject.') : problem ? problemText(problem) : null;
@@ -216,7 +224,7 @@ export default function SessionEditorSheet({
     const findOverlap = (): (SessionSpan & { subject: string; running: boolean }) | null => {
         const spans: (SessionSpan & { subject: string; running: boolean })[] = fetchStudySessionsBetween(startMs, endMs)
             .map((session) => ({ id: session.id, startMs: session.startMs, endMs: session.endMs, subject: session.subject, running: false }));
-        const running = loadRunningStopwatch();
+        const running = original?.fromStopwatch ? null : loadRunningStopwatch();
         if (running) spans.push({ id: null, startMs: running.startedAtMs, endMs: Date.now(), subject: running.subject, running: true });
         return overlappingSession({ startMs, endMs }, spans, recordId);
     };
@@ -227,7 +235,7 @@ export default function SessionEditorSheet({
         const draft = draftFromManualEntry({ subject, kind, pass, startMs, endMs, breakMs, breakCount, note });
         // Untouched times keep the study time as stored, which an older session may hold as less
         // than its span less its breaks; it is never reinterpreted by an edit of its note alone.
-        const timesUnchanged = original !== null
+        const timesUnchanged = recordId !== null && original !== null
             && startMs === original.startMs && endMs === original.endMs && breakMs === original.breakMs;
         const spanUnchanged = original !== null && startMs === original.startMs && endMs === original.endMs;
         let clash: ReturnType<typeof findOverlap>;
@@ -261,6 +269,9 @@ export default function SessionEditorSheet({
     };
 
     const breakMinutes = Math.floor(breakMs / MINUTE_MS);
+    const saveLabel = original?.fromStopwatch
+        ? l('Kaydet ve kronometreyi kapat', 'Save and stop the stopwatch')
+        : recordId !== null ? l('Değişiklikleri kaydet', 'Save changes') : l('Çalışma ekle', 'Add session');
     const typeLabel = studyTypeLabel(l, kind, pass);
     const overlay = picker === 'subject' ? (
         <SubjectGridPicker
@@ -324,7 +335,7 @@ export default function SessionEditorSheet({
                 setOpenField(null);
             }}
             overlayPlacement={openField ? 'bottom' : 'center'}
-            title={recordId !== null ? l('Çalışmanı düzenle', 'Edit your session') : l('Geçmiş çalışmanı ekle', 'Add a past session')}
+            title={recordId !== null || original?.fromStopwatch ? l('Çalışmanı düzenle', 'Edit your session') : l('Geçmiş çalışmanı ekle', 'Add a past session')}
         >
             <SheetScrollView
                 style={styles.form}
@@ -355,7 +366,15 @@ export default function SessionEditorSheet({
                     {timeRow('end', l('Çalışma bitişi', 'End'), endMs)}
                 </Card>
                 <Notice tone="info">
-                    {recordId === null ? (
+                    {original?.fromStopwatch ? (
+                        <Text style={[Type.caption, { color: colors.textPrimary }]}>
+                            {l(
+                                'Kronometre molada açık kaldığı için beş dakikadan kısa çalışma ölçtü. Çalışma bitişini, çalışmayı bıraktığın saate getir; kaydedince kronometre kapanır.',
+                                'The stopwatch was left on a break, so it measured under five minutes of study. Move the end to when you stopped studying; saving stops the stopwatch.',
+                            )}
+                        </Text>
+                    ) : null}
+                    {recordId === null && !original?.fromStopwatch ? (
                         <Text style={[Type.caption, { color: colors.textSecondary }]}>
                             {l(
                                 'Yalnızca son 24 saat içinde başladığın bir çalışmayı ekleyebilirsin.',
@@ -421,10 +440,10 @@ export default function SessionEditorSheet({
                 </View>
 
                 <Button
-                    label={recordId !== null ? l('Değişiklikleri kaydet', 'Save changes') : l('Çalışma ekle', 'Add session')}
+                    label={saveLabel}
                     onPress={save}
                     disabled={Boolean(error) || saving}
-                    accessibilityLabel={recordId !== null ? l('Değişiklikleri kaydet', 'Save changes') : l('Çalışma ekle', 'Add session')}
+                    accessibilityLabel={saveLabel}
                 />
                 {error ? <Text style={[Type.bodyStrong, styles.error, { color: colors.danger }]} accessibilityLiveRegion="polite">{error}</Text> : null}
             </SheetScrollView>

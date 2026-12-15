@@ -135,6 +135,20 @@ export function finishStoredStopwatch(nowMs = Date.now(), forgotten = false): St
     });
 }
 
+/**
+ * Save a stopwatch as the session the learner corrected and clear it, as one SQLite operation. Used
+ * when a forgotten stopwatch measured less than five minutes of study: rather than dropping it,
+ * the learner moves its end in the editor and the corrected session replaces the stopwatch.
+ */
+export function saveStoredStopwatchAs(draft: StudySessionDraft, nowMs = Date.now()): StudySessionRecord {
+    return transition(() => {
+        if (!loadRunningStopwatch()) throw new Error('No running stopwatch');
+        const record = insertStudySession(draft, 'timer', nowMs);
+        saveRunningStopwatch(null);
+        return record;
+    });
+}
+
 function readRecords(sql: string, ...params: unknown[]): StudySessionRecord[] {
     return getDB()
         .getAllSync<StudySessionRow>(sql, ...params)
