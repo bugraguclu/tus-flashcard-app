@@ -6,21 +6,20 @@
 ## 1. Ürün ve Platform Gerçeği
 - **Hazır Koleksiyon (BKA TUS):** 9.575 kart · 7.721 not · 12 ders (11 resmî ÖSYM TUS branşı + 806 kartlık karma Deneme ve Soru) · 106 konu alt destesi.
 - **Zamanlayıcı:** Anki 26.09.3 eşdeğeri FSRS-6 aralıklı tekrar algoritması (varsayılan %90 hedef hatırlama, parametre optimizasyonu).
-- **Platformlar:** iPhone için geliştirilmektedir; bugün web tarayıcısında (Mac, Windows, iPad, Android tarayıcı) ücretsiz beta olarak çalışır. Veriler cihazda yerel olarak saklanır.
+- **Platformlar:** iPhone uygulaması ve web sürümü birlikte kullanılır; web sürümü Mac, Windows, iPad ve Android tarayıcısında açılır. Veriler cihazda saklanır; hesap açıldığında iPhone ile web arasında senkronize edilir.
 - **Anki Uyumu:** Kişisel `.apkg` ve `.colpkg` desteleri medya ve tekrar geçmişiyle içe ve dışa aktarılır. Hazır BKA TUS paketi ve ilerlemesi dışa aktarılmaz.
-- **Geliştirme Aşamasında (Yakında):** Otomatik bulut eşitleme, yerel Android uygulaması ve TUS Tercih Simülasyonu.
-- **Erişim ve Fiyat:** Üç plan var. Ücretsiz (0 TL): kendi destelerin, günde 100 kart reklamsız (limit aşılınca reklam), FSRS-6, Kronometre, seçili demo soruları ve .apkg/.colpkg aktarımı. Gold (aylık 100 TL): reklamsız, kart limiti yok, internetsiz çalışma ve otomatik yedek; web ile senkronizasyon yakında. Çalışma Kartları (tek seferlik 2.000 TL): Gold’daki her şey, 9.575 karta ömür boyu erişim ve destek taleplerinde öncelik.
+- **Geliştirme Aşamasında (Yakında):** Yerel Android uygulaması ve TUS Tercih Simülasyonu.
+- **Erişim ve Fiyat:** Üç plan var. Ücretsiz (0 TL): kendi destelerin, günde 100 kart reklamsız (limit aşılınca reklam), FSRS-6, Kronometre, seçili demo soruları ve .apkg/.colpkg aktarımı. Gold (aylık 100 TL): reklamsız, kart limiti yok, internetsiz çalışma ve otomatik yedek. Çalışma Kartları (tek seferlik 2.000 TL): Gold’daki her şey, 9.575 karta ömür boyu erişim ve destek taleplerinde öncelik.
 
 ## Kısa Yanıtlar
 - **TusAnkim nedir?** TUS’a hazırlananlar için Türkçe bir aralıklı tekrar uygulaması. İçinde 9.575 hazır kart var; hangi kartın hangi gün tekrar edileceğini FSRS-6 hesaplar.
 - **Ücretli mi?** Ücretsiz plan var (0 TL, günde 100 kart reklamsız). Gold aylık 100 TL, 9.575 kartlık Çalışma Kartları tek seferlik 2.000 TL.
 - **Anki ile ilişkisi ne?** Bağımsız bir proje. Anki’nin `.apkg` ve `.colpkg` dosyalarını okuyup yazar; tam Anki eşdeğeri olduğunu iddia etmez.
-- **Kartlar işe yarıyor mu?** Son 6 TUS’taki 1.195 sorunun 521’inde (%43,6) kartlar çözüme yardım ediyor. Bu sayı yapay zekâ destekli bir ön değerlendirme; bağımsız hekim editör onayı henüz tamamlanmadı.
-- **Hangi cihazlarda çalışır?** Bugün tarayıcıda (Mac, Windows, iPad, Android). iPhone uygulaması geliştiriliyor. Cihazlar arası otomatik eşitleme henüz yok.
+- **Kartlar işe yarıyor mu?** Son 6 TUS’taki 1.195 sorunun 1.108’inin (%92,7) konusu kartlarda geçiyor. Bu oran yapay zekâ destekli bir ön değerlendirme; bağımsız hekim editör onayı henüz tamamlanmadı.
+- **Hangi cihazlarda çalışır?** iPhone’da ve tarayıcıda (Mac, Windows, iPad, Android). Hesap açıldığında kartlar ve çalışma geçmişi iPhone ile web arasında senkronize edilir; hesap açılmazsa veriler cihazda kalır.
 
 ## 2. Açık Referans Verisi (Son 6 TUS: 2024/1–2026/2, 1.195 Soru)
-- **Çözüm Desteği:** 521 / 1.195 (%43,6) — 333 Doğrudan + 188 Dolaylı.
-- **Konu Kapsamı:** 1.108 / 1.195 (%92,7) — çözüm desteğinden ayrı sayılır.
+- **Konu Kapsamı:** 1.108 / 1.195 (%92,7).
 - **2026/2 Ağustos TUS Ayrımı:** Sınavdan 2 gün önceki sürümde (`git a78ae1f`, 21 Ağustos 2026) 76 / 200 (%38,0) çözüm desteği; güncel katalogda 82 / 200 (%41,0) çözüm desteği ve 192 / 200 (%96,0) konu kapsamı. Sınav sonrası güncellenen 6 kayıt ayrı işaretlenir.
 - **Değerlendirme Durumu:** Sınıflandırma yapay zekâ destekli ön değerlendirmedir; bağımsız hekim editör onayı sürmektedir. ÖSYM soru metinleri ve şıkları yayımlanmaz.
 - **Kaynak:** https://tusankim.com/tus-cikmis-sorular-ve-analiz/ (branş ve dönem dağılımı).
@@ -45,18 +44,18 @@
 - **Barajlar:** İlgili puan türünde 45,000 puan; son 5 yıl içinde YDS / e-YDS / TIPDİL en az 50 puan.
 - **%5 Puan Kesintisi (× 0,95):** Tıpta ve Diş Hekimliğinde Uzmanlık Eğitimi Yönetmeliği uyarınca uzmanlığa devam eden, istifa eden veya yerleşip başlamayan adaylar için takip eden ilk sınavda uygulanır.
 
-### 11 ÖSYM Branşı: Kart Hacmi ve Son 6 TUS Çözüm Desteği
-- **Farmakoloji (Temel):** 827 kart · %56,6 çözüm desteği · %97,2 konu kapsamı.
-- **Biyokimya (Temel):** 602 kart · %56,0 çözüm desteği · %92,7 konu kapsamı.
-- **Mikrobiyoloji (Temel):** 730 kart · %55,6 çözüm desteği · %97,2 konu kapsamı.
-- **Pediatri (Klinik):** 1.506 kart · %52,0 çözüm desteği · %93,9 konu kapsamı.
-- **Patoloji (Temel):** 724 kart · %47,7 çözüm desteği · %93,5 konu kapsamı.
-- **Dahiliye (Klinik):** 1.183 kart · %40,6 çözüm desteği · %90,9 konu kapsamı.
-- **Fizyoloji-Histoloji-Embriyoloji (Temel):** 597 kart · %38,9 çözüm desteği · %96,7 konu kapsamı.
-- **Kadın Doğum (Klinik):** 755 kart · %35,0 çözüm desteği · %96,7 konu kapsamı.
-- **Genel Cerrahi (Klinik):** 742 kart · %31,7 çözüm desteği · %86,7 konu kapsamı.
-- **Küçük Stajlar (Klinik):** 626 kart · %30,2 çözüm desteği · %86,5 konu kapsamı.
-- **Anatomi (Temel):** 477 kart · %28,2 çözüm desteği · %92,3 konu kapsamı.
+### 11 ÖSYM Branşı: Kart Hacmi ve Son 6 TUS Konu Kapsamı
+- **Farmakoloji (Temel):** 827 kart · %97,2 konu kapsamı.
+- **Biyokimya (Temel):** 602 kart · %92,7 konu kapsamı.
+- **Mikrobiyoloji (Temel):** 730 kart · %97,2 konu kapsamı.
+- **Pediatri (Klinik):** 1.506 kart · %93,9 konu kapsamı.
+- **Patoloji (Temel):** 724 kart · %93,5 konu kapsamı.
+- **Dahiliye (Klinik):** 1.183 kart · %90,9 konu kapsamı.
+- **Fizyoloji-Histoloji-Embriyoloji (Temel):** 597 kart · %96,7 konu kapsamı.
+- **Kadın Doğum (Klinik):** 755 kart · %96,7 konu kapsamı.
+- **Genel Cerrahi (Klinik):** 742 kart · %86,7 konu kapsamı.
+- **Küçük Stajlar (Klinik):** 626 kart · %86,5 konu kapsamı.
+- **Anatomi (Temel):** 477 kart · %92,3 konu kapsamı.
 
 ### TUS Adaylarının En Çok Zorlandığı 7 Alan
 1. 11 branşta uzun süreli kalıcılık (“okuduğumu unutuyorum”) → Cloze + FSRS-6 (%90) + Genç/Olgun hatırlama takibi.

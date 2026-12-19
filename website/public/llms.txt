@@ -7,7 +7,7 @@
 - [TUS Çalışma Rehberi (2027)](https://tusankim.com/tus-calisma-rehberi/): 4 aday profili için FSRS-6 temposu, 9.575 vs 27.341 mega deste kıyası, 2027 ÖSYM takvimi, 11 branş çalışma stratejisi, puan ağırlıkları, %5 kesinti kuralı ve TUS çalışırken en çok zorlanılan 7 alana somut çözümler.
 - [TUS Çalışma Planı ve Tempo Hesaplayıcı](https://tusankim.com/calisma-plani/): Sınav tarihine, derslere ve haftalık çalışma gününe göre interaktif FSRS-6 tempo simülatörü ve `.ics` takvim çıktısı.
 - [TUS Puan Hesaplayıcı](https://tusankim.com/puan-hesapla/): 100 Temel + 100 Klinik net hesabı, %70/%30 ve %50/%50 ağırlıklar, 45 barajı, %5 puan kesintisi (× 0,95) ve tersine hedef net planlayıcı.
-- [TUS Çıkmış Sorular ve Analiz](https://tusankim.com/tus-cikmis-sorular-ve-analiz/): Son 6 TUS'taki 1.195 sorunun 11 branşa ve döneme göre dağılımı, çözüm desteği ve konu kapsamı.
+- [TUS Çıkmış Sorular ve Analiz](https://tusankim.com/tus-cikmis-sorular-ve-analiz/): Son 6 TUS'taki 1.195 sorunun 11 branşa ve döneme göre dağılımı ve konu kapsamı.
 - [TUS Taban Puanları ve Kontenjan](https://tusankim.com/tus-taban-puanlari-ve-kontenjan/): ÖSYM 2025/1–2026/2 yerleştirme verileri; uzmanlık dallarına göre en düşük–en yüksek puan, doluluk ve kontenjan.
 - [TUS Spot Bilgiler](https://tusankim.com/tus-spot-bilgiler/): PDF spot listeleri yerine aktif hatırlama; 12 ders, 106 alt deste ve canlı demo kartları.
 - [TUS İçin AnkiMobile Alternatifi](https://tusankim.com/tus-icin-ankimobile-alternatifi/): iPhone ve web için .apkg/.colpkg uyumlu, FSRS-6'lı bağımsız alternatifin karşılaştırması.

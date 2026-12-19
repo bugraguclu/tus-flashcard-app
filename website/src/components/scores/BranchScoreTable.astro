@@ -228,6 +228,9 @@ const CHECK_SVG =
 
 <style>
   .st-scroll {
+    /* The containing block of the table's visually hidden labels: without it they sit outside
+       this scroller's clip and widen the whole page on a phone. */
+    position: relative;
     overflow: auto;
     max-height: min(42rem, 78vh);
     overscroll-behavior-x: contain;

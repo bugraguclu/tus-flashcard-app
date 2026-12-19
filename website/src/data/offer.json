@@ -31,7 +31,7 @@
       "highlight": false,
       "summary": "Reklamsız ve kart limitsiz çalışma.",
       "features": [
-        "Web ile senkronizasyon (yakında)",
+        "Reklam ve kart limiti yok",
         "FSRS-6, Kronometre ve demo sorular sınırsız",
         "İnternetsiz çalışma ve cihazda otomatik yedek"
       ],
@@ -70,7 +70,7 @@
     },
     {
       "q": "Web ile telefon arasında senkronizasyon var mıdır?",
-      "a": "Senkronizasyon Gold planına eklenecektir ve şu anda açık değildir. Bu süre içinde desteler .apkg ya da .colpkg dosyasıyla taşınabilmektedir."
+      "a": "Evet. Hesap açıldığında kartlar ve çalışma geçmişi bütün planlarda iPhone ile web arasında senkronize edilmektedir. Hesap açılmadığında veriler yalnızca cihazda saklanmakta, desteler .apkg ya da .colpkg dosyasıyla taşınabilmektedir."
     }
   ],
   "clubProgram": {
