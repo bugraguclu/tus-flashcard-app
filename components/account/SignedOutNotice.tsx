@@ -5,8 +5,12 @@ import { exitDuration, MotionDuration, MotionEasing, NATIVE_DRIVER } from '../..
 import { Spacing, useThemeColors } from '../../constants/theme';
 import { useAccount } from '../../contexts/AccountContext';
 import { useI18n } from '../../hooks/useI18n';
+import { usePathname } from 'expo-router';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
-import { signedOutNoticeText, SIGNED_OUT_NOTICE_DELAY_MS, SIGNED_OUT_NOTICE_VISIBLE_MS } from '../../lib/signedOutNotice';
+import {
+    isAccountScreenPath, rememberSignedOutNotice, signedOutNoticeSeenThisSession, signedOutNoticeText,
+    SIGNED_OUT_NOTICE_DELAY_MS, SIGNED_OUT_NOTICE_VISIBLE_MS,
+} from '../../lib/signedOutNotice';
 import { Radius, Shadow, Type } from '../ui/tokens';
 
 /** Once per app launch; a module flag so a remounted navigator does not show it again. */
@@ -16,8 +20,9 @@ const TRAVEL = 12;
 
 /**
  * Tells a learner who uses the app without an account what that means for their progress. It
- * rises into the middle of the screen once per launch, where it covers no header or dock, and leaves
- * on its own; touches pass through it.
+ * rises into the middle of the screen once per launch (in a browser: once per tab session, not on
+ * every reload), where it covers no header or dock, and leaves on its own; touches pass through
+ * it. It waits while the sign-in or account screen is open, where it would cover the form.
  * A build without accounts (status 'disabled') never shows it, and it never blocks study.
  */
 export default function SignedOutNotice() {
@@ -27,12 +32,18 @@ export default function SignedOutNotice() {
     const reduceMotion = useReduceMotion();
     const [mounted, setMounted] = useState(false);
     const progress = useRef(new Animated.Value(0)).current;
+    const onAccountScreen = isAccountScreenPath(usePathname());
 
     useEffect(() => {
-        if (status !== 'signedOut' || shownThisLaunch) return;
+        if (status !== 'signedOut' || shownThisLaunch || onAccountScreen) return;
+        if (Platform.OS === 'web' && signedOutNoticeSeenThisSession()) {
+            shownThisLaunch = true;
+            return;
+        }
         let leave: ReturnType<typeof setTimeout> | undefined;
         const enter = setTimeout(() => {
             shownThisLaunch = true;
+            if (Platform.OS === 'web') rememberSignedOutNotice();
             setMounted(true);
             Animated.timing(progress, {
                 toValue: 1, duration: MotionDuration.fade, easing: MotionEasing.out, useNativeDriver: NATIVE_DRIVER,
@@ -47,10 +58,10 @@ export default function SignedOutNotice() {
             clearTimeout(enter);
             if (leave) clearTimeout(leave);
         };
-    }, [status, progress]);
+    }, [status, progress, onAccountScreen]);
 
     // Signing in while it is up takes it away at once.
-    if (!mounted || status !== 'signedOut') return null;
+    if (!mounted || status !== 'signedOut' || onAccountScreen) return null;
 
     const message = signedOutNoticeText(Platform.OS, l);
     return (

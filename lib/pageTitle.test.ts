@@ -7,6 +7,8 @@ describe('pageTitle', () => {
         expect(pageTitle('/stats', 'tr')).toBe('İstatistikler · TusAnkim');
         expect(pageTitle('/stats', 'en')).toBe('Statistics · TusAnkim');
         expect(pageTitle('/decks/', 'tr')).toBe('Desteler · TusAnkim');
+        expect(pageTitle('/sign-in', 'tr')).toBe('Giriş yap · TusAnkim');
+        expect(pageTitle('/account', 'en')).toBe('Account · TusAnkim');
     });
 
     it('keeps the bare app name on the front page and on an unknown address', () => {

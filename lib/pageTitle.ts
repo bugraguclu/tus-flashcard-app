@@ -7,6 +7,10 @@ type Locale = 'tr' | 'en';
 /** The name of the screen at each web address, as its header shows it: [Türkçe, English]. */
 const SCREEN_TITLES: Record<string, readonly [string, string]> = {
     '/decks': ['Desteler', 'Decks'],
+    '/account': ['Hesap', 'Account'],
+    '/sign-in': ['Giriş yap', 'Sign In'],
+    '/invite': ['Arkadaşlarını davet et', 'Invite your friends'],
+    '/card-plan': ['Kart Planı', 'Card Plan'],
     '/editor': ['Not ekle', 'Add note'],
     '/browser': ['Kartlarım', 'Card Browser'],
     '/card-info': ['Kart bilgisi', 'Card Info'],
