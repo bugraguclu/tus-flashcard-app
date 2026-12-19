@@ -16,11 +16,11 @@ npm run test:e2e
 
 `e2e/server.mjs` serves `dist/` (or `E2E_DIST`) on port 4391 (`E2E_PORT`) the way the hosting
 does. The first run on a machine needs the browser once: `npx playwright install --only-shell chromium`.
-CI runs them after the web build (`.github/workflows/ci.yml`); the eight take about 6 s, the
+CI runs them after the web build (`.github/workflows/ci.yml`); the nine take about 8 s, the
 browser install about 30 s. Failure screenshots and traces land in `outputs/e2e-results/`
 (gitignored): `npx playwright show-trace <trace.zip>`.
 
-## The eight flows (`e2e/flows.spec.ts`)
+## The nine flows (`e2e/flows.spec.ts`)
 
 1. First run: Skip opens the deck list with the sample decks, and a reload does not bring the
    welcome back.
@@ -34,6 +34,8 @@ browser install about 30 s. Failure screenshots and traces land in `outputs/e2e-
    17 cards and 9 review-log entries.
 8. Export: a deck leaves as a `.apkg` with a collection and media map, and a second installation
    imports it.
+9. Finished deck: after the last card of a deck, "Bugünlük bitti" offers the next deck that still
+   has cards, and one tap studies it in place.
 
 Every test also fails on any uncaught error in the page (`e2e/helpers.ts`).
 

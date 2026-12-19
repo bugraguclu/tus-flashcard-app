@@ -414,6 +414,9 @@ no limit on new cards, it appears once the deck's new cards are done as well.
 - **Today's review limit was reached** means review cards are still waiting;
   **Increase Review Limit** opens that field in the deck options
   ([Deck options](06-deck-options.md#daily-limits)).
+- **Next: …** opens the next deck that still has cards today, on the same screen. The next deck
+  on the same level is offered first, then the first deck anywhere with cards; when no deck has
+  cards left, the button is not shown.
 - **🎯 Custom Study** sets up an extra session and starts it on the same screen
   ([Custom Study](11-filtered-decks.md#custom-study)).
 - **💤 Unbury … now** brings back the cards buried today straight away.

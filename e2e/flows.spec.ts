@@ -145,3 +145,19 @@ test('8. export: a deck leaves as an Anki package another installation can open'
     await expect(visible(second.getByText('Dosyada 4 not bulundu.'))).toBeVisible();
     await other.close();
 });
+
+test('9. finished deck: the next deck with cards is one tap away', async ({ page }) => {
+    await startFresh(page);
+    await visible(page.getByLabel('Anatomi destesini çalış')).click();
+    for (let left = 4; left > 0; left -= 1) {
+        await expect(studyCounts(page, left)).toBeVisible();
+        await revealAndGrade(page, 'Kolay');
+    }
+    await expect(visible(page.getByText('Bugünlük bitti'))).toBeVisible();
+    // The sample collection's next subject after Anatomi still holds its four new cards.
+    await visible(page.getByLabel('Sıradaki desteyi çalış: FHE, 4 kart')).click();
+    await expect(studyCounts(page, 4)).toBeVisible();
+    await expect(visible(page.getByLabel('Deste seç. Geçerli kapsam: FHE', { exact: false }))).toBeVisible();
+    await expect(visible(page.getByRole('button', { name: 'Cevabı göster' }))).toBeVisible();
+});
+

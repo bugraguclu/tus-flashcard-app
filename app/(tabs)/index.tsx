@@ -179,6 +179,7 @@ import {
     shouldRunAutoAdvance,
 } from '../../lib/reviewerTimers';
 import { useRouteDeckScope } from '../../hooks/useRouteDeckScope';
+import { useNextDeckToStudy } from '../../hooks/useNextDeckToStudy';
 import {
     type CardContextCrumb as ContextCrumb,
     deckContextCrumbs,
@@ -440,6 +441,8 @@ export default function StudyScreen() {
             return null;
         }
     }, [selectedDeckName, collectionVersion]);
+    // The finished screen ends on a next step: the next deck that still has cards today.
+    const nextDeck = useNextDeckToStudy(selectedDeckName, !loading && !currentCard, `${collectionVersion}:${sessionStats.reviewed}`, settings);
     const buriedInDeck = useMemo(() => {
         if (!emptyStateDeck) return 0;
         try {
@@ -2834,6 +2837,18 @@ export default function StudyScreen() {
     // to come, so the waiting state shows them as well as the finished one. A filtered deck gathers its cards by search and
     // usually holds none itself, so the empty-deck state (Add Card) skips it and a filtered deck
     // that runs dry ends on the finished state with Rebuild.
+    // It changes the reviewer's scope in place, as the header's deck selector does.
+    const nextDeckAction = nextDeck ? (
+        <Button
+            style={styles.primaryActionBtn}
+            label={l(`Sıradaki: ${getDeckDisplayName(nextDeck.name)}`, `Next: ${getDeckDisplayName(nextDeck.name)}`)}
+            onPress={() => handlePickDeck(nextDeck.name)}
+            accessibilityLabel={l(
+                `Sıradaki desteyi çalış: ${getDeckDisplayName(nextDeck.name)}, ${nextDeck.waiting} kart`,
+                `Study the next deck: ${getDeckDisplayName(nextDeck.name)}, ${nextDeck.waiting} ${nextDeck.waiting === 1 ? 'card' : 'cards'}`,
+            )}
+        />
+    ) : null;
     const finishedDeckActions = emptyStateDeck ? (
         <>
             {emptyStateDeck.isFiltered ? (
@@ -3503,6 +3518,7 @@ export default function StudyScreen() {
                                     )}
                                 </Text>
                             ) : null}
+                            {nextDeckAction}
                             {heldBackReviewCount > 0 && (
                                 <Button
                                     variant="secondary"

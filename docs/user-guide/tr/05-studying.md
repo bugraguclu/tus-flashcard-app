@@ -453,6 +453,9 @@ bulunmadığı için bu ekran, destedeki yeni kartlar da bittiğinde gelmektedir
 - **Günlük tekrar limiti doldu** yazıyorsa bekleyen tekrar kartları vardır; **Tekrar limitini
   artır** deste ayarlarında ilgili alanı açmaktadır
   ([Deste seçenekleri](06-deck-options.md#daily-limits)).
+- **Sıradaki: …** bugün kartı kalan bir sonraki desteyi aynı ekranda açmaktadır. Önce aynı
+  düzeydeki sıradaki deste, orada kart kalmadıysa kartı olan ilk deste önerilmektedir; hiçbir destede
+  kart kalmadığında düğme görünmemektedir.
 - **🎯 Özel çalışma** ek bir çalışma oturumu kurmakta ve aynı ekranda başlatmaktadır
   ([Özel çalışma](11-filtered-decks.md#custom-study)).
 - **… gömülü kartı şimdi aç** bugün gömülen kartları hemen geri getirmektedir.

@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // Screen tests (`npm run test:e2e`) drive the finished web export in a real browser. They
-// cover the eight flows a learner cannot lose: first run, studying, undo, adding a card,
+// cover the flows a learner cannot lose: first run, studying, undo, adding a card,
 // searching, deck options, import and export. Build first with `npm run build:web`, or point
 // E2E_DIST at another export folder.
 const PORT = Number(process.env.E2E_PORT || 4391);
