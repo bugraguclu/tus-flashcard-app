@@ -579,8 +579,12 @@ function AppStack() {
                 <Stack.Screen
                     name="catalog"
                     options={{
-                        presentation: 'fullScreenModal',
+                        // A screen to browse, opened from Decks: pushed like Statistics or the
+                        // browser, so the back swipe works from anywhere on it. As a full-screen
+                        // modal it had no gesture at all, only its close button.
+                        presentation: 'card',
                         gestureEnabled: true,
+                        gestureDirection: 'horizontal',
                         headerShown: false,
                     }}
                 />

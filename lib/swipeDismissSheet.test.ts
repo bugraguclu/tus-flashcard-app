@@ -17,10 +17,22 @@ vi.mock('react-native', () => {
     class Value {
         setValue = (value: number) => { sheet.position.push(value); };
         stopAnimation = () => {};
+        interpolate = () => ({ node: 'interpolated' });
     }
     const animation = { start: (done?: () => void) => done?.() };
+    // Animated.event hands the scroll to its listener, as the JS driver does.
+    const event = (_mapping: unknown, config?: { listener?: (e: unknown) => void }) => (e: unknown) => config?.listener?.(e);
     return {
-        Animated: { Value, View: 'Animated.View', timing: () => animation, spring: () => animation },
+        Animated: {
+            Value,
+            View: 'Animated.View',
+            ScrollView: 'Animated.ScrollView',
+            timing: () => animation,
+            spring: () => animation,
+            add: (a: unknown, b: unknown) => ({ add: [a, b] }),
+            multiply: (a: unknown, b: unknown) => ({ multiply: [a, b] }),
+            event,
+        },
         Keyboard: { dismiss: () => {} },
         PanResponder: { create: (config: unknown) => { sheet.responders.push(config); return { panHandlers: { onResponderMove: 'pan' } }; } },
         Platform: { OS: 'ios' },
@@ -44,7 +56,7 @@ vi.mock('../constants/theme', () => ({
 vi.mock('../constants/motion', () => ({ MotionEasing: { out: (t: number) => t }, MotionSpring: { snap: {} } }));
 vi.mock('../components/ui/Button', () => ({ CloseButton: 'CloseButton' }));
 
-import SwipeDismissSheet from '../components/SwipeDismissSheet';
+import SwipeDismissSheet, { listPullDismissesSheet, SheetScrollView } from '../components/SwipeDismissSheet';
 
 let renderer: TestRenderer.ReactTestRenderer | undefined;
 type SheetProps = {
@@ -151,5 +163,68 @@ describe('SwipeDismissSheet as a dialog (a wide window)', () => {
         expect(grabber()).toHaveLength(1);
         expect(renderer!.root.findAll((node) => (node.type as string) === 'CloseButton')).toHaveLength(0);
         expect(surface().props.onResponderMove).toBe('pan');
+    });
+});
+
+describe('SwipeDismissSheet pulled down from a list at its top', () => {
+    type ScrollHandlers = {
+        onLayout: (e: unknown) => void;
+        onContentSizeChange: (w: number, h: number) => void;
+        onScroll: (e: unknown) => void;
+        onScrollBeginDrag: (e: unknown) => void;
+        onScrollEndDrag: (e: unknown) => void;
+    };
+    const list = () => renderer!.root.findByType('Animated.ScrollView' as any).props as ScrollHandlers;
+    const scrollEvent = (y: number, vy = 0) => ({ nativeEvent: { contentOffset: { x: 0, y }, velocity: { x: 0, y: vy } } });
+    // A list taller than the sheet, so it scrolls.
+    const renderWithList = (props: SheetProps) => {
+        render({ ...props, children: React.createElement(SheetScrollView, null) });
+        act(() => {
+            list().onLayout({ nativeEvent: { layout: { height: 300 } } });
+            list().onContentSizeChange(390, 1200);
+        });
+    };
+
+    it('closes when pulled far or fast enough, as a system sheet does', () => {
+        expect(listPullDismissesSheet(44, 0)).toBe(true);
+        expect(listPullDismissesSheet(30, 0)).toBe(false);
+        expect(listPullDismissesSheet(20, -1.2)).toBe(true);
+        expect(listPullDismissesSheet(8, -2)).toBe(false);
+        expect(listPullDismissesSheet(20, 1.2)).toBe(false);
+    });
+
+    it('closes the sheet from a list pulled down at its top', () => {
+        const onDismiss = vi.fn();
+        renderWithList({ onDismiss });
+        act(() => list().onScrollBeginDrag(scrollEvent(0)));
+        act(() => list().onScrollEndDrag(scrollEvent(-60)));
+        expect(onDismiss).toHaveBeenCalledTimes(1);
+    });
+
+    it('moves the sheet with the pull and leaves it open after a short one', () => {
+        const onDismiss = vi.fn();
+        renderWithList({ onDismiss });
+        act(() => list().onScrollBeginDrag(scrollEvent(0)));
+        const transform = renderer!.root.findByType('Animated.View' as any).props.style[1].transform[0].translateY;
+        expect(transform).toHaveProperty('add');
+        act(() => list().onScrollEndDrag(scrollEvent(-20)));
+        expect(onDismiss).not.toHaveBeenCalled();
+    });
+
+    it('only scrolls a list that was not at its top when the drag began', () => {
+        const onDismiss = vi.fn();
+        renderWithList({ onDismiss });
+        act(() => list().onScroll(scrollEvent(200)));
+        act(() => list().onScrollBeginDrag(scrollEvent(200)));
+        act(() => list().onScrollEndDrag(scrollEvent(-60)));
+        expect(onDismiss).not.toHaveBeenCalled();
+    });
+
+    it('stays open while it has to', () => {
+        const onDismiss = vi.fn();
+        renderWithList({ onDismiss, enabled: false });
+        act(() => list().onScrollBeginDrag(scrollEvent(0)));
+        act(() => list().onScrollEndDrag(scrollEvent(-80)));
+        expect(onDismiss).not.toHaveBeenCalled();
     });
 });

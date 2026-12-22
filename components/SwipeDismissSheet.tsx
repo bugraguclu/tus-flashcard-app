@@ -4,6 +4,8 @@ import {
     Animated,
     Keyboard,
     type LayoutChangeEvent,
+    type NativeScrollEvent,
+    type NativeSyntheticEvent,
     PanResponder,
     Platform,
     ScrollView,
@@ -72,9 +74,29 @@ const DISMISS_VELOCITY = 0.8;
 // The browser has no native animation driver; asking for it only logs a fallback warning.
 const NATIVE_DRIVER = Platform.OS !== 'web';
 
+// A list already at its top that is pulled down this far past it (the stretch iOS lets it go,
+// about half the finger's travel) closes the sheet, as a system sheet does.
+const LIST_DISMISS_PULL = 44;
+
+/**
+ * Whether a list pulled down past its top closes the sheet when the finger lifts: `pull` is how
+ * far past the top it was stretched, `velocityY` the scroll view's end-of-drag velocity (points
+ * per millisecond, negative while the finger moves down).
+ */
+export function listPullDismissesSheet(pull: number, velocityY: number): boolean {
+    if (pull >= LIST_DISMISS_PULL) return true;
+    return pull > 12 && -velocityY >= DISMISS_VELOCITY;
+}
+
 /** Lets a part of the sheet that moves under the finger by itself keep the touch from the sheet. */
 interface SheetDragGate {
     exclude: () => void;
+    /** Whether the sheet can be pulled down now (a phone sheet that is not locked). */
+    pullsDown: () => boolean;
+    /** A list at its top started a pull: the sheet follows how far it stretches past the top. */
+    followListPull: (overscroll: Animated.AnimatedNode) => void;
+    /** The finger lifted off that list; true when the sheet closes. */
+    releaseListPull: (pull: number, velocityY: number) => boolean;
 }
 
 const SheetDragContext = createContext<SheetDragGate | null>(null);
@@ -135,13 +157,28 @@ export default function SwipeDismissSheet({
         }).start(() => onDismiss());
     }, [height, onDismiss, translateY]);
 
-    const gate = useMemo<SheetDragGate>(() => ({ exclude: () => { excludedTouch.current = true; } }), []);
-
     // The responder is built once and reads what changes between renders from here. A responder
     // built anew starts a new gesture, so an owner that re-rendered mid-drag (a running
     // stopwatch, the keyboard closing) dropped the sheet back to the top under the finger.
-    const live = useRef({ dismiss, enabled });
-    live.current = { dismiss, enabled };
+    const live = useRef({ dismiss, enabled, presentation });
+    live.current = { dismiss, enabled, presentation };
+
+    // The list being pulled down from its top: the sheet moves with its stretch past the top.
+    const [listPull, setListPull] = useState<Animated.AnimatedNode | null>(null);
+    const gate = useMemo<SheetDragGate>(() => ({
+        exclude: () => { excludedTouch.current = true; },
+        pullsDown: () => live.current.enabled && live.current.presentation !== 'dialog',
+        followListPull: (overscroll) => setListPull((current) => (current === overscroll ? current : overscroll)),
+        releaseListPull: (pull, velocityY) => {
+            if (!live.current.enabled || !listPullDismissesSheet(pull, velocityY)) return false;
+            live.current.dismiss();
+            return true;
+        },
+    }), []);
+    const sheetOffset = useMemo(
+        () => (listPull ? Animated.add(translateY, listPull as Animated.Value) : translateY),
+        [listPull, translateY],
+    );
 
     const panResponder = useMemo(() => {
         const settle = () => {
@@ -257,7 +294,7 @@ export default function SwipeDismissSheet({
     return (
         <SheetDragContext.Provider value={gate}>
             <Animated.View
-                style={[style, { transform: [{ translateY }] }]}
+                style={[style, { transform: [{ translateY: sheetOffset }] }]}
                 accessibilityViewIsModal={accessibilityViewIsModal}
                 onAccessibilityEscape={enabled ? dismiss : undefined}
                 onLayout={onLayout}
@@ -301,8 +338,10 @@ export default function SwipeDismissSheet({
 
 /**
  * The scrolling part of a sheet. While its content is taller than it, a drag inside scrolls the
- * content and leaves the sheet where it is; while the content fits, it does not scroll and the
- * sheet is pulled down from it like from anywhere else. A hairline appears under the title only
+ * content and leaves the sheet where it is, except a drag that starts with the content at its top
+ * and pulls down: that one moves the sheet, and closes it when pulled far or fast enough, as an
+ * iPhone sheet does. While the content fits, it does not scroll and the sheet is pulled down from
+ * it like from anywhere else. A hairline appears under the title only
  * while content is scrolled beneath it. Outside a sheet it is a plain ScrollView.
  */
 export const SheetScrollView = forwardRef<ScrollView, ScrollViewProps>(function SheetScrollView(props, ref) {
@@ -332,6 +371,41 @@ const SheetScrollArea = forwardRef<ScrollView, ScrollViewProps & { gate: SheetDr
     // scrolling is switched off; a scroll view left at an offset then would stay there with a
     // gap above its content and no way to drag it back, so it returns to the top.
     const offsetRef = useRef(0);
+
+    // A pull past the top: the scroll view's own stretch (its offset below zero), counted only
+    // during a pull that started at the top. The sheet moves down by it, and the scroll view is
+    // moved up by as much, so the content travels with the sheet once instead of twice.
+    const offset = useRef(new Animated.Value(0)).current;
+    const pulling = useRef(new Animated.Value(0)).current;
+    const pullingRef = useRef(false);
+    const fingerDown = useRef(false);
+    const overscroll = useMemo(() => Animated.multiply(
+        offset.interpolate({ inputRange: [-10000, 0], outputRange: [10000, 0], extrapolate: 'clamp' }),
+        pulling,
+    ), [offset, pulling]);
+    const counterShift = useMemo(() => Animated.multiply(overscroll, -1), [overscroll]);
+    const endPull = () => {
+        if (!pullingRef.current) return;
+        pullingRef.current = false;
+        pulling.setValue(0);
+    };
+    const handleScroll = useMemo(() => Animated.event(
+        [{ nativeEvent: { contentOffset: { y: offset } } }],
+        {
+            useNativeDriver: NATIVE_DRIVER,
+            listener: (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+                const y = event.nativeEvent.contentOffset.y;
+                offsetRef.current = y;
+                // Back at the top after the finger lifted: nothing is stretched, so the pull
+                // ends without a jump.
+                if (!fingerDown.current && y >= 0) endPull();
+                const under = y > 0.5;
+                setScrolledUnder((current) => (current === under ? current : under));
+                onScroll?.(event);
+            },
+        },
+    ), [offset, onScroll]);
+
     useEffect(() => {
         if (scrolls || viewportHeight === 0 || Math.abs(offsetRef.current) < 0.5) return;
         offsetRef.current = 0;
@@ -346,11 +420,30 @@ const SheetScrollArea = forwardRef<ScrollView, ScrollViewProps & { gate: SheetDr
                 return false;
             }}
         >
-            <ScrollView
-                ref={setRefs}
+            <Animated.ScrollView
+                ref={setRefs as any}
                 {...props}
+                style={[props.style, { transform: [{ translateY: counterShift }] }]}
                 scrollEnabled={scrolls}
                 scrollEventThrottle={scrollEventThrottle}
+                onScrollBeginDrag={(event) => {
+                    fingerDown.current = true;
+                    if (offsetRef.current <= 0.5 && gate.pullsDown()) {
+                        pullingRef.current = true;
+                        pulling.setValue(1);
+                        gate.followListPull(overscroll);
+                    }
+                    props.onScrollBeginDrag?.(event);
+                }}
+                onScrollEndDrag={(event) => {
+                    fingerDown.current = false;
+                    const { contentOffset, velocity } = event.nativeEvent;
+                    if (pullingRef.current) {
+                        gate.releaseListPull(Math.max(0, -contentOffset.y), velocity?.y ?? 0);
+                        if (contentOffset.y >= 0) endPull();
+                    }
+                    props.onScrollEndDrag?.(event);
+                }}
                 onLayout={(event) => {
                     setViewportHeight(event.nativeEvent.layout.height);
                     onLayout?.(event);
@@ -359,12 +452,7 @@ const SheetScrollArea = forwardRef<ScrollView, ScrollViewProps & { gate: SheetDr
                     setContentHeight(height);
                     onContentSizeChange?.(width, height);
                 }}
-                onScroll={(event) => {
-                    offsetRef.current = event.nativeEvent.contentOffset.y;
-                    const under = event.nativeEvent.contentOffset.y > 0.5;
-                    setScrolledUnder((current) => (current === under ? current : under));
-                    onScroll?.(event);
-                }}
+                onScroll={handleScroll}
             />
             {scrolls && scrolledUnder ? (
                 <View style={[styles.scrollEdge, { backgroundColor: colors.border }]} />

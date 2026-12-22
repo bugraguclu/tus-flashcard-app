@@ -203,9 +203,8 @@ export default function CatalogScreen() {
         <View style={styles.screen}>
             <View style={[styles.headerWrap, { paddingTop: insets.top }]}>
                 <ScreenHeader
-                    leading="close"
                     title={BKA_CATALOG_DEFAULT_ROOT_DECK}
-                    backAccessibilityLabel={l('Kapat', 'Close')}
+                    backAccessibilityLabel={l('Geri dön', 'Go back')}
                     onBack={() => goBackOr(router)}
                     actions={(
                         <View style={styles.statusBadge}>
