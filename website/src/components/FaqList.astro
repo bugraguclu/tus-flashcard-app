@@ -11,7 +11,7 @@ const entries: WebsiteSearchEntry[] = faqs.items.map((item) => ({
   url: `#${websiteFaqAnchor(item.q)}`, terms: `${item.q} ${item.a}`,
 }));
 ---
-{searchable && <HelpSearch entries={entries} id="faq" label="Sorularda ara" />}
+{searchable && <HelpSearch entries={entries} id="faq" label="Sorularda ara" placeholder="Sorularda ara" />}
 <div id="faq-root" class:list={{ 'mt-10': searchable }}>
   {faqs.tabs.map((category) => (
     <section data-faq-group class="faq-group" aria-labelledby={`faq-${category.key}`}>

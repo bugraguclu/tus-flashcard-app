@@ -4,6 +4,21 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **İçerik & kanıt sözleşmesi:** `docs/WEBSITE_CONTENT_RULES.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 22 Aralık 2026 — Puan araçları, takvim dosyası ve sadeleşen sayfalar
+
+- `/puan-hesapla/` yeniden kuruldu: `components/scores/` (form, branş merdiveni, deneme kaydı) ve
+  `scripts/scoreCalculator.ts`, `branchLadder.ts`, `scoreLogView.ts`; hesaplar `lib/tusScore.ts`,
+  kayıt `lib/scoreLog.ts`. Girişler ve denemeler yalnızca `localStorage`'dadır
+  (`tusankim:puan-girisi`, `tusankim:deneme-kaydi`); gizlilik sayfası bunu söyler. Hangi branşın T, hangisinin
+  K puanıyla aldığı doğrulanamadığı için sayfa bunu iddia etmez, seçimi okuyucuya bırakır.
+- `/tus-takvimi.ics`: başvuru, sınav ve sonuç tarihleri (`lib/examCalendarIcs.ts`); planlayıcıyla ortak
+  biçimlendirme `lib/ics.ts`.
+- `/tus-cikmis-sorular-ve-analiz/`: iki tablo yerine tek ders × sınav tablosu. `brans-<slug>` satır kimlikleri
+  arama dizininden ve yazılardan bağlantı aldığı için korunur.
+- `/rehber/` kutusuz liste oldu; rehberdeki ders tablosu telefonda kısaldı (`guide-table-courses`);
+  yardım kategorilerinin adından "&" kalktı (çapa kimlikleri de değişti); cümle içindeki `.text-link` artık satır
+  aralığını bozmaz.
+
 ## 2 Aralık 2026 — Görsel cilası ve yumuşak geçişler
 
 - 1. slayt: dizüstündeki Desteler ekranı neredeyse boştu. Turuncu vurgulu canlı uygulamadan

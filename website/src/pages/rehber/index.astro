@@ -3,7 +3,6 @@ import Layout from '../../layouts/Layout.astro';
 import {
   GUIDE_CATEGORIES,
   REHBER_ARTICLES,
-  estimateReadingMinutes,
 } from '../../data/rehber/index';
 import { breadcrumbList, collectionPage } from '../../lib/schema';
 import { effectiveDate, pageSources } from '../../lib/lastmod';
@@ -25,6 +24,10 @@ const groups = GUIDE_CATEGORIES.map((cat) => ({
   id: CATEGORY_IDS[cat],
   articles: REHBER_ARTICLES.filter((a) => a.category === cat),
 })).filter((g) => g.articles.length > 0);
+
+/** The article's answer cut after its first sentence ("2. dönem" and "1. Dönem" do not end one). */
+const firstSentence = (text: string) =>
+  text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').split(/(?<=[^\d\s][.?!;])\s+(?=[A-ZÇĞİÖŞÜ0-9%])/)[0];
 
 const crumbs = breadcrumbList(origin, [
   { name: 'Ana Sayfa', path: '/' },
@@ -82,28 +85,27 @@ const colSchema = collectionPage(origin, {
     </div>
   </section>
 
-  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12 space-y-14">
+  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12 space-y-12">
     {groups.map((g) => (
-      <section id={g.id} aria-labelledby={`${g.id}-heading`} class="scroll-mt-24">
+      <section id={g.id} aria-labelledby={`${g.id}-heading`} class="scroll-mt-24 border-t border-line pt-6 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-x-10 gap-y-4">
         <h2 id={`${g.id}-heading`} class="display text-xl text-ink tracking-tight">{g.cat}</h2>
-        <div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
+        <ul role="list" class="divide-y divide-lineLight">
           {g.articles.map((art) => (
-            <a
-              href={`/rehber/${art.slug}/`}
-              class="border-t border-line pt-5 hover:border-tealGraphic transition flex flex-col justify-between"
-            >
-              <div>
-                <h3 class="display text-base text-ink leading-snug">{art.questionH1}</h3>
-                <p class="text-xs sm:text-sm text-inkMuted mt-2.5 leading-relaxed">{art.directAnswer.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')}</p>
-              </div>
-              <span class="mt-5 inline-flex items-center gap-3 text-xs font-semibold text-teal">
-                Yazıyı oku →
-                <span class="font-normal text-inkMuted">{estimateReadingMinutes(art)} dk</span>
-              </span>
-            </a>
+            <li>
+              <a href={`/rehber/${art.slug}/`} class="article-row">
+                <h3 class="display text-lg text-ink leading-snug">{art.questionH1}</h3>
+                <p class="mt-1 text-sm text-inkMuted leading-relaxed">{firstSentence(art.directAnswer)}</p>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     ))}
   </div>
 </Layout>
+
+<style>
+  .article-row { display: block; padding-block: 1.125rem; }
+  li:first-child > .article-row { padding-block-start: 0; }
+  @media (hover: hover) and (pointer: fine) { .article-row:hover h3 { color: #0e7469; } }
+</style>

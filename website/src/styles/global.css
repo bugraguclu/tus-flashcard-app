@@ -58,6 +58,8 @@ table { overflow-wrap: normal; }
 :where(main p, main li, main dd, figcaption) { text-wrap: pretty; }
 .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; font-weight: 500; color: #0e7469; text-decoration: underline; text-underline-offset: 4px; }
 .text-link:hover { color: #0b5e55; }
+/* Inside a sentence a link follows the line: a 44px box there would push the lines apart. */
+p .text-link { display: inline; min-height: 0; font-size: inherit; font-weight: inherit; }
 select {
   appearance: none;
   -webkit-appearance: none;

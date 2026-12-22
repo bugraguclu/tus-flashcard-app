@@ -1,0 +1,84 @@
+---
+// The two input modes of /puan-hesapla/ and the 5% switch. The numbers in the boxes are an example;
+// scripts/scoreCalculator.ts replaces them with what this browser entered last.
+import { TEMEL_COURSES, KLINIK_COURSES } from '../../data/scoreCourses';
+
+const tests = [
+  { key: 'tt', group: 'temel', title: 'Temel Bilimler', d: 65, y: 20, net: '60,00', bos: 15, courses: TEMEL_COURSES },
+  { key: 'kt', group: 'klinik', title: 'Klinik Bilimler', d: 68, y: 18, net: '63,50', bos: 14, courses: KLINIK_COURSES },
+];
+const net = (d: number, y: number) => (d - y / 4).toFixed(2).replace('.', ',');
+---
+<div class="score-seg" role="group" aria-label="Giriş şekli">
+  <button type="button" data-calc-mode="genel" aria-pressed="true">Toplam gir</button>
+  <button type="button" data-calc-mode="ders" aria-pressed="false">Ders ders gir</button>
+</div>
+
+<div data-panel-genel class="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-6">
+  {tests.map((t) => (
+    <fieldset>
+      <legend class="text-sm font-semibold text-ink">{t.title} <span class="font-normal text-inkMuted">· 100 soru</span></legend>
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        {([['dogru', 'Doğru', t.d], ['yanlis', 'Yanlış', t.y]] as const).map(([kind, label, value]) => (
+          <div class="score-field">
+            <label for={`${t.key}-${kind}`} class="block text-xs font-semibold text-inkMuted mb-1">{label}</label>
+            <input id={`${t.key}-${kind}`} data-score-field={`${t.title.split(' ')[0]} · ${label}`} type="number" min="0" max="100" value={value} inputmode="numeric" class="score-input" />
+          </div>
+        ))}
+      </div>
+      <p class="mt-2 flex justify-between text-sm text-inkMuted tabular-nums">
+        <span>Boş <span data-test-bos={t.group}>{t.bos}</span></span>
+        <span>Net <strong class="text-ink" data-test-net={t.group}>{t.net}</strong></span>
+      </p>
+    </fieldset>
+  ))}
+</div>
+
+<div data-panel-ders hidden class="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-8">
+  {tests.map((t) => (
+    <fieldset>
+      <legend class="text-sm font-semibold text-ink">{t.title} <span class="font-normal text-inkMuted">· net <span class="tabular-nums" data-test-net={t.group}>{t.net}</span></span></legend>
+      <div class="score-course score-course-head" aria-hidden="true"><span>Ders</span><span>Doğru</span><span>Yanlış</span></div>
+      {t.courses.map((c) => (
+        <div class="score-course score-field">
+          <span class="min-w-0">
+            <span class="block text-sm text-ink leading-snug">{c.name}</span>
+            <span class="block text-xs text-inkMuted tabular-nums">{c.max} soru · net <span data-subj-net={c.id}>{net(c.d, c.y)}</span></span>
+          </span>
+          {([['d', 'Doğru', c.d], ['y', 'Yanlış', c.y]] as const).map(([kind, label, value]) => (
+            <input id={`subj-${c.id}-${kind}`} aria-label={`${c.name}, ${label.toLocaleLowerCase('tr-TR')} sayısı`} type="number" min="0" max={c.max} value={value} inputmode="numeric"
+              data-subj-group={t.group} data-subj-kind={kind} data-score-field={`${c.name} · ${label}`} data-subj-id={c.id} data-subj-name={c.name} data-subj-max={c.max} class="score-input" />
+          ))}
+        </div>
+      ))}
+    </fieldset>
+  ))}
+  <p class="sm:col-span-2 text-xs text-inkMuted leading-relaxed">
+    Soru sayıları 2026/2 sınavına göredir. Klinik derslerde sayı sınavdan sınava 1 soru değişebilir (Dahiliye 23–25, Pediatri 24–25, Genel Cerrahi 19–21, Küçük Stajlar 20–22).
+  </p>
+</div>
+
+<div class="mt-6 border-t border-line pt-3 flex items-start gap-3">
+  <input id="puan-kesinti" type="checkbox" class="mt-3 w-5 h-5 shrink-0 accent-[#0e7469] cursor-pointer" />
+  <label for="puan-kesinti" class="block min-h-[2.75rem] py-2.5 text-sm font-semibold text-ink cursor-pointer">
+    %5 puan kesintisini uygula
+    <span class="block font-normal text-inkMuted mt-0.5">Uzmanlık eğitimine devam edenler, eğitimden istifa edenler ya da yerleşip eğitime başlamayanlar için</span>
+  </label>
+</div>
+
+<p data-score-example class="mt-3 text-xs text-inkMuted">Kutulardaki sayılar örnektir.</p>
+
+<style>
+  .score-seg { display: inline-flex; border: 1px solid #c5cbcf; border-radius: var(--action-radius); padding: 2px; }
+  .score-seg button { min-height: 2.75rem; padding-inline: 1rem; border-radius: .375rem; font-size: .875rem; font-weight: 600; color: #596166; cursor: pointer; }
+  .score-seg button[aria-pressed="true"] { background: #0e7469; color: #fff; }
+  @media (hover: hover) and (pointer: fine) { .score-seg button[aria-pressed="false"]:hover { color: #24292c; } }
+  .score-input {
+    width: 100%; min-height: 2.75rem; padding-inline: .75rem; border: 1px solid #c5cbcf; border-radius: var(--action-radius);
+    background: #fff; font-size: 1rem; font-weight: 600; color: #24292c; font-variant-numeric: tabular-nums;
+  }
+  .score-input:focus { outline: 2px solid #0e7469; outline-offset: 1px; }
+  .score-course { display: grid; grid-template-columns: minmax(0, 1fr) 4.25rem 4.25rem; gap: .5rem; align-items: center; padding-block: .5rem; border-bottom: 1px solid #e9ecee; }
+  .score-course .score-input { padding-inline: .625rem; }
+  .score-course-head { padding-block: .75rem .25rem; font-size: .75rem; color: #596166; }
+</style>

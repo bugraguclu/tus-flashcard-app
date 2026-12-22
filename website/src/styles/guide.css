@@ -247,6 +247,46 @@ html:has(.guide-toc-bar) {
   }
 }
 
+/* The course table keeps its three numbers side by side on a phone, so a course takes a few lines
+ * instead of a card of its own. */
+@container (width < 560px) {
+  .guide-table.guide-table-courses:not(.guide-table-compact) {
+    background: none;
+    padding: 0;
+  }
+
+  .guide-table.guide-table-courses:not(.guide-table-compact) tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0.75rem;
+    margin: 0;
+    padding: 0.875rem;
+  }
+
+  .guide-table.guide-table-courses:not(.guide-table-compact) tbody :is(th[scope="row"], td) {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
+  .guide-table.guide-table-courses:not(.guide-table-compact) tbody th[scope="row"],
+  .guide-table.guide-table-courses:not(.guide-table-compact) tbody .guide-col-focus {
+    grid-column: 1 / -1;
+  }
+
+  .guide-table.guide-table-courses:not(.guide-table-compact) tbody td {
+    margin-block-start: 0.5rem;
+  }
+
+  .guide-table.guide-table-courses:not(.guide-table-compact) tbody td[data-col]::before {
+    font-weight: 500;
+  }
+
+  .guide-table-courses .guide-col-extra {
+    display: none;
+  }
+}
+
 /* Compact 3-column tables remain tabular in desktop sidebars (~385px) and stack on narrow mobile (<340px) */
 @container (width < 340px) {
   .guide-table-compact {

@@ -1,0 +1,82 @@
+---
+// Every 2026/2 branch in order of its lowest score, with the visitor's own score marked in between.
+// All rows are in the page; scripts/branchLadder.ts moves the mark and folds the far ones away.
+import { OSYM_BRANCH_PLACEMENTS } from '../../data/osymPlacement';
+import { formatNumber, formatSigned } from '../../lib/branchTable';
+
+interface Props { score: number }
+const { score } = Astro.props;
+const rows = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2').sort((a, b) => b.minScore - a.minScore);
+const reached = rows.filter((b) => b.minScore <= score).length;
+const at = rows.length - reached;
+---
+<section class="mt-14 pt-10 border-t border-line" aria-labelledby="ladder-heading" data-ladder>
+  <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+    <div class="max-w-2xl">
+      <h2 id="ladder-heading" class="display text-section tracking-tightest text-ink">Bu puan 2026/2’de hangi dallara yetiyordu?</h2>
+      <p class="mt-2 text-inkMuted leading-relaxed" aria-live="polite" data-ladder-summary>
+        <strong class="text-ink">{formatNumber(score, 1)} puan</strong>, 2026/2’deki {rows.length} dalın {reached} tanesinde en küçük yerleştirme puanının üstündedir.
+      </p>
+    </div>
+    <div class="ladder-seg" role="group" aria-label="Karşılaştırılacak puan">
+      <button type="button" data-ladder-type="k" aria-pressed="true">Klinik puanı</button>
+      <button type="button" data-ladder-type="t" aria-pressed="false">Temel puanı</button>
+    </div>
+  </div>
+
+  <table class="ladder mt-6">
+    <caption class="sr-only">2026-TUS 2. Dönem Genel Kontenjan: dalların en küçük ve en büyük puanı, boş kalan kontenjanı ve tahmini puanla farkı</caption>
+    <thead>
+      <tr><th scope="col">Uzmanlık dalı</th><th scope="col">En küçük puan</th><th scope="col" class="ladder-wide">En büyük puan</th><th scope="col" class="ladder-wide">Kontenjan</th><th scope="col" class="ladder-wide">Boş kalan</th><th scope="col">Fark</th></tr>
+    </thead>
+    <tbody data-ladder-body>
+      {rows.map((b, i) => (
+        <Fragment>
+          {i === at && (
+            <tr class="ladder-me" data-ladder-me><th scope="row" colspan="6"><span data-ladder-me-label>Tahmini Klinik puanı</span> <strong data-ladder-me-score>{formatNumber(score, 1)}</strong></th></tr>
+          )}
+          <tr data-ladder-row data-min={b.minScore}>
+            <th scope="row">{b.branch}</th>
+            <td>{formatNumber(b.minScore, 2)}</td>
+            <td class="ladder-wide">{formatNumber(b.maxScore, 2)}</td>
+            <td class="ladder-wide">{b.quota}</td>
+            <td class="ladder-wide">{b.empty || '–'}</td>
+            <td data-ladder-gap data-reach={b.minScore <= score}>{formatSigned(score - b.minScore, 1)}</td>
+          </tr>
+        </Fragment>
+      ))}
+      {at === rows.length && <tr class="ladder-me" data-ladder-me><th scope="row" colspan="6"><span data-ladder-me-label>Tahmini Klinik puanı</span> <strong data-ladder-me-score>{formatNumber(score, 1)}</strong></th></tr>}
+    </tbody>
+  </table>
+
+  <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1">
+    <button type="button" class="text-link" data-ladder-more aria-expanded="false" hidden>{rows.length} dalın tamamını göster</button>
+    <a class="text-link" data-ladder-link href={`/tus-taban-puanlari-ve-kontenjan/?puanim=${formatNumber(score, 1)}`}>Bu puanı son 3 dönemle karşılaştır</a>
+  </div>
+  <p class="mt-4 text-sm text-inkMuted max-w-3xl leading-relaxed">
+    En küçük puan, o dala Genel Kontenjandan en düşük puanla yerleşen adayın puanıdır; belirli bir şehir ya da kurum daha yüksek puan isteyebilmektedir.
+    Taban puanlar dönemden döneme değişmektedir ve buradaki puan yaklaşık ±1,5 puan sapabilen bir tahmindir.
+    Programların hangi puan türüyle (Klinik ya da Temel) yerleştirme yaptığı, ilgili dönemin tercih kılavuzundan kontrol edilmelidir.
+  </p>
+</section>
+
+<style>
+  .ladder-seg { display: inline-flex; flex: none; border: 1px solid #c5cbcf; border-radius: var(--action-radius); padding: 2px; }
+  .ladder-seg button { min-height: 2.75rem; padding-inline: 1rem; border-radius: .375rem; font-size: .875rem; font-weight: 600; color: #596166; cursor: pointer; }
+  .ladder-seg button[aria-pressed="true"] { background: #0e7469; color: #fff; }
+  .ladder { width: 100%; border-collapse: collapse; border-block: 1px solid #dde1e4; font-size: .875rem; font-variant-numeric: tabular-nums; }
+  .ladder th, .ladder td { padding: .625rem .75rem; text-align: right; border-bottom: 1px solid #e9ecee; }
+  .ladder th:first-child { text-align: left; padding-inline-start: 0; }
+  .ladder :is(th, td):last-child { padding-inline-end: 0; }
+  .ladder thead th { font-size: .75rem; font-weight: 600; color: #596166; vertical-align: bottom; }
+  .ladder tbody th { font-weight: 500; color: #24292c; }
+  .ladder tbody td { color: #596166; white-space: nowrap; }
+  .ladder [data-ladder-gap] { font-weight: 600; }
+  .ladder [data-ladder-gap][data-reach="true"] { color: #0e7469; }
+  .ladder .ladder-me th { padding: .625rem 0; border-block: 2px solid #0e7469; color: #0e7469; font-weight: 600; }
+  .ladder .ladder-me strong { float: right; font-weight: 700; }
+  @media (max-width: 720px) {
+    .ladder .ladder-wide { display: none; }
+    .ladder th, .ladder td { padding-inline: .5rem; }
+  }
+</style>

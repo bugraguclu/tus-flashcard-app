@@ -58,11 +58,11 @@ export function helpCategoryId(category: string): string {
 
 function categoryForOrder(order: number): string {
   if (order <= 3) return 'Başlangıç';
-  if (order <= 7) return 'Çalışma & FSRS-6';
-  if (order <= 11) return 'Kartlar & Arama';
-  if (order <= 13) return 'İstatistik & Kronometre';
-  if (order <= 16) return 'Veri, Yedek & Ayarlar';
-  return 'TUS Paketi, Anki & Referans';
+  if (order <= 7) return 'Çalışma ve FSRS-6';
+  if (order <= 11) return 'Kartlar ve arama';
+  if (order <= 13) return 'İstatistikler ve Kronometre';
+  if (order <= 16) return 'Veri, yedek ve ayarlar';
+  return 'TUS paketi, Anki ve sözlük';
 }
 
 function parseFrontmatter(raw: string): { meta: Record<string, string>; body: string } {

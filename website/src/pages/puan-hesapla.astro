@@ -4,6 +4,12 @@ import exams from '../data/exams.json';
 import { breadcrumbList } from '../lib/schema';
 import { effectiveDate, pageSources, publicationDates } from '../lib/lastmod';
 import { daysUntil, examYearsLabel } from '../lib/examCountdown';
+import { OSYM_BRANCH_PLACEMENTS } from '../data/osymPlacement';
+import { formatNumber } from '../lib/branchTable';
+import { rankBand, totalNetForTarget } from '../lib/tusScore';
+import ScoreForm from '../components/scores/ScoreForm.astro';
+import BranchLadder from '../components/scores/BranchLadder.astro';
+import ScoreLog from '../components/scores/ScoreLog.astro';
 
 const origin = new URL(Astro.site!).origin;
 // The calendar lists the exams still ahead when the site is built (all of them if none is), and
@@ -40,73 +46,22 @@ const pageSchema = {
     'Klinik (%40/%60) ve Temel (%60/%40) ağırlıklı tahmini TUS puan hesabı',
     '11 TUS dersi için ders ders (100 Temel + 100 Klinik) net girişi',
     'Güncel %5 puan kesintisi, 45 barajı ve tahmini sıralama bandı öngörüsü',
-    'Hedef TUS puanı için gereken net hesabı ve 45/60/65/70 puan referans tablosu',
+    'Hedef TUS puanı ya da hedef uzmanlık dalı için gereken net hesabı',
+    'Tahmini puanın 2026/2 uzmanlık dalı taban puanlarıyla karşılaştırılması',
+    'Denemelerin yalnızca tarayıcıda tutulan kaydı ve ders ders net değişimi',
   ],
 };
 
-const TEMEL_BRANCH_INPUTS = [
-  { id: 'anatomi', name: 'Anatomi', max: 13, defD: 8, defY: 3 },
-  { id: 'fhe', name: 'FHE (Fizyoloji-Histoloji-Embriyoloji)', max: 15, defD: 10, defY: 3 },
-  { id: 'biyokimya', name: 'Biyokimya', max: 18, defD: 12, defY: 3 },
-  { id: 'mikrobiyoloji', name: 'Mikrobiyoloji', max: 18, defD: 12, defY: 4 },
-  { id: 'patoloji', name: 'Patoloji', max: 18, defD: 11, defY: 4 },
-  { id: 'farmakoloji', name: 'Farmakoloji', max: 18, defD: 12, defY: 3 },
-] as const;
+const scoreRows = [45, 50, 55, 60, 65, 70, 75].map((score) => ({
+  score,
+  net: totalNetForTarget(score, false),
+  netWithPenalty: totalNetForTarget(score, true),
+  rank: rankBand(score).band,
+}));
 
-const KLINIK_BRANCH_INPUTS = [
-  { id: 'dahiliye', name: 'Dahiliye', max: 24, defD: 16, defY: 4 },
-  { id: 'pediatri', name: 'Pediatri', max: 25, defD: 17, defY: 5 },
-  { id: 'genel-cerrahi', name: 'Genel Cerrahi', max: 20, defD: 14, defY: 4 },
-  { id: 'kadin-dogum', name: 'Kadın Doğum', max: 10, defD: 7, defY: 2 },
-  { id: 'kucuk-stajlar', name: 'Küçük Stajlar', max: 21, defD: 14, defY: 3 },
-] as const;
-
-const SCORE_REFERENCE_ROWS = [
-  {
-    band: '45,0 (baraj)',
-    totalNet: '~59 net (~29,5 / oturum)',
-    kesintiTarget: '~47,4 ham puan (~68 net)',
-    rankBand: 'Tercih alt sınırı (~26.000+)',
-    sampleBranches: 'Genel Kontenjan baraj eşiği (İç Hast., Pediatri, Acil Tıp taban sınırları 45,02–45,12)',
-  },
-  {
-    band: '60,0',
-    totalNet: '~113 net (~56,5 / oturum)',
-    kesintiTarget: '~63,2 ham puan (~124 net)',
-    rankBand: '~3.200 – 7.500 bandı',
-    sampleBranches: 'Radyoloji (59,72 min) · KBB (56,91 min) · Göz (55,27 min) · Dermatoloji (54,74 min)',
-  },
-  {
-    band: '65,0',
-    totalNet: '~130 net (~65,0 / oturum)',
-    kesintiTarget: '~68,4 ham puan (~143 net)',
-    rankBand: '~1.100 – 3.200 bandı',
-    sampleBranches: 'Plastik, Rekonstrüktif ve Estetik Cerrahi (64,82 min) · Üst dilim klinik programlar',
-  },
-  {
-    band: '70,0',
-    totalNet: '~148 net (~74,0 / oturum)',
-    kesintiTarget: '~73,7 ham puan (~161 net)',
-    rankBand: '~300 – 1.100 bandı',
-    sampleBranches: 'Radyasyon Onkolojisi (66,19–73,96) · Tıbbi Biyokimya (66,05–73,94) üst sıraları',
-  },
-] as const;
-
-const OSYM_2026_2_BRANCH_ROWS = [
-  { branch: 'Radyasyon Onkolojisi', quota: '70 / 70', occupancy: '%100,0', min: '66,19', max: '73,96' },
-  { branch: 'Tıbbi Biyokimya', quota: '56 / 56', occupancy: '%100,0', min: '66,05', max: '73,94' },
-  { branch: 'Plastik, Rekonstrüktif ve Estetik Cerrahi', quota: '98 / 98', occupancy: '%100,0', min: '64,82', max: '85,00' },
-  { branch: 'Radyoloji', quota: '326 / 324', occupancy: '%99,4', min: '59,72', max: '79,65' },
-  { branch: 'Kulak Burun Boğaz Hastalıkları', quota: '225 / 225', occupancy: '%100,0', min: '56,91', max: '80,25' },
-  { branch: 'Göz Hastalıkları', quota: '267 / 267', occupancy: '%100,0', min: '55,27', max: '84,53' },
-  { branch: 'Deri ve Zührevi Hastalıkları', quota: '212 / 212', occupancy: '%100,0', min: '54,74', max: '84,44' },
-  { branch: 'İç Hastalıkları', quota: '620 / 557', occupancy: '%89,8', min: '45,04', max: '82,37' },
-  { branch: 'Kadın Hastalıkları ve Doğum', quota: '468 / 381', occupancy: '%81,4', min: '45,19', max: '74,34' },
-  { branch: 'Genel Cerrahi', quota: '413 / 323', occupancy: '%78,2', min: '45,12', max: '77,44' },
-  { branch: 'Çocuk Sağlığı ve Hastalıkları', quota: '827 / 602', occupancy: '%72,8', min: '45,02', max: '79,55' },
-  { branch: 'Aile Hekimliği', quota: '864 / 837', occupancy: '%96,9', min: '45,10', max: '73,85' },
-  { branch: 'Acil Tıp', quota: '533 / 433', occupancy: '%81,2', min: '45,12', max: '65,12' },
-] as const;
+// The branches a target can be picked from, with the lowest score each closed with in 2026/2.
+const targetBranches = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2')
+  .sort((x, y) => x.branch.localeCompare(y.branch, 'tr-TR'));
 ---
 <Layout
   title="TUS puan hesaplama: ders neti ve sıralama | TusAnkim"
@@ -139,339 +94,82 @@ const OSYM_2026_2_BRANCH_ROWS = [
   <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12" aria-labelledby="calc-heading">
     <h2 id="calc-heading" class="sr-only">TUS puan hesaplama aracı</h2>
 
-    <div class="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-8 items-start" data-tus-score-calc>
-      <!-- Left: Forward Calculator -->
-      <div class="lg:col-span-7 border-t border-line pt-5">
-        <h3 class="display text-subsection text-ink">Doğru ve yanlış sayıları</h3>
-        <p class="text-xs text-inkMuted mt-1">
-          4 yanlış 1 doğruyu götürür. Her oturum 100 sorudan, sınav toplam 200 sorudan oluşur.
-        </p>
-
-        <div class="mt-4 inline-flex flex-wrap gap-2 border-t border-line pt-4" role="group" aria-label="Giriş şekli">
-          <button
-            type="button"
-            data-calc-mode="genel"
-            aria-pressed="true"
-            class="min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold transition bg-teal text-white cursor-pointer"
-          >
-            Toplam gir (Temel / Klinik)
-          </button>
-          <button
-            type="button"
-            data-calc-mode="ders"
-            aria-pressed="false"
-            class="min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold transition text-ink hover:bg-white cursor-pointer"
-          >
-            Ders ders gir (11 branş)
-          </button>
-        </div>
-
-        <div data-panel-genel class="mt-6 grid sm:grid-cols-2 gap-6">
-          <!-- Temel Bilimler -->
-          <fieldset class="border-t border-line pt-5 space-y-3">
-            <legend class="pr-2 text-sm font-semibold text-teal">Temel Bilimler (100 soru)</legend>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="tt-dogru" class="block text-xs font-semibold text-ink mb-1">Doğru</label>
-                <input
-                  id="tt-dogru"
-                  data-score-field="Temel · Doğru"
-                  type="number"
-                  min="0"
-                  max="100"
-                  value="65"
-                  inputmode="numeric"
-                  class="w-full min-h-[2.75rem] rounded-xl border border-line bg-white px-3 text-base font-bold text-ink tabular-nums"
-                />
-              </div>
-              <div>
-                <label for="tt-yanlis" class="block text-xs font-semibold text-ink mb-1">Yanlış</label>
-                <input
-                  id="tt-yanlis"
-                  data-score-field="Temel · Yanlış"
-                  type="number"
-                  min="0"
-                  max="100"
-                  value="20"
-                  inputmode="numeric"
-                  class="w-full min-h-[2.75rem] rounded-xl border border-line bg-white px-3 text-base font-bold text-ink tabular-nums"
-                />
-              </div>
-            </div>
-            <div class="flex items-center justify-between text-xs pt-2 border-t border-lineLight">
-              <span class="text-inkMuted">Boş: <strong data-tt-bos class="text-ink tabular-nums">15</strong></span>
-              <span class="text-teal font-bold">Temel net: <span data-tt-net class="tabular-nums">60,00</span></span>
-            </div>
-          </fieldset>
-
-          <!-- Klinik Bilimler -->
-          <fieldset class="border-t border-line pt-5 space-y-3">
-            <legend class="pr-2 text-sm font-semibold text-teal">Klinik Bilimler (100 soru)</legend>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="kt-dogru" class="block text-xs font-semibold text-ink mb-1">Doğru</label>
-                <input
-                  id="kt-dogru"
-                  data-score-field="Klinik · Doğru"
-                  type="number"
-                  min="0"
-                  max="100"
-                  value="68"
-                  inputmode="numeric"
-                  class="w-full min-h-[2.75rem] rounded-xl border border-line bg-white px-3 text-base font-bold text-ink tabular-nums"
-                />
-              </div>
-              <div>
-                <label for="kt-yanlis" class="block text-xs font-semibold text-ink mb-1">Yanlış</label>
-                <input
-                  id="kt-yanlis"
-                  data-score-field="Klinik · Yanlış"
-                  type="number"
-                  min="0"
-                  max="100"
-                  value="18"
-                  inputmode="numeric"
-                  class="w-full min-h-[2.75rem] rounded-xl border border-line bg-white px-3 text-base font-bold text-ink tabular-nums"
-                />
-              </div>
-            </div>
-            <div class="flex items-center justify-between text-xs pt-2 border-t border-lineLight">
-              <span class="text-inkMuted">Boş: <strong data-kt-bos class="text-ink tabular-nums">14</strong></span>
-              <span class="text-teal font-bold">Klinik net: <span data-kt-net class="tabular-nums">63,50</span></span>
-            </div>
-          </fieldset>
-        </div>
-
-        <div data-panel-ders hidden class="mt-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-lineLight pt-2.5 text-xs">
-            <span class="text-inkMuted">
-              Temel net: <strong data-ders-tt-net class="text-teal tabular-nums">60,00</strong> · Klinik net:{' '}
-              <strong data-ders-kt-net class="text-teal tabular-nums">63,50</strong>
-            </span>
-            <span class="text-inkMuted">Toplam girişe kendiliğinden aktarılır</span>
-          </div>
-
-          <fieldset class="border-t border-line pt-5 space-y-3">
-            <legend class="pr-2 text-sm font-semibold text-teal">Temel Bilimler · 6 ders (100 soru)</legend>
-            <div class="space-y-2.5">
-              {TEMEL_BRANCH_INPUTS.map((b) => (
-                <div class="grid grid-cols-12 gap-2 items-center rounded-xl border border-lineLight bg-white px-3 py-2">
-                  <div class="col-span-12 sm:col-span-6">
-                    <span class="block text-xs font-semibold text-ink">{b.name}</span>
-                    <span class="block text-xs text-inkMuted tabular-nums">{b.max} soru · Net: <strong data-subj-net={b.id} class="text-teal">{(b.defD - b.defY / 4).toFixed(2).replace('.', ',')}</strong></span>
-                  </div>
-                  <div class="col-span-6 sm:col-span-3">
-                    <label for={`subj-${b.id}-d`} class="block text-xs text-inkMuted mb-0.5">Doğru</label>
-                    <input
-                      id={`subj-${b.id}-d`}
-                      type="number"
-                      min="0"
-                      max={b.max}
-                      value={b.defD}
-                      inputmode="numeric"
-                      data-subj-group="temel"
-                      data-subj-kind="d"
-                      data-score-field={`${b.name} · Doğru`}
-                      data-subj-id={b.id}
-                      data-subj-name={b.name}
-                      data-subj-max={b.max}
-                      class="w-full min-h-[2.75rem] rounded-lg border border-line bg-surfaceSoft px-2.5 text-sm font-bold text-ink tabular-nums"
-                    />
-                  </div>
-                  <div class="col-span-6 sm:col-span-3">
-                    <label for={`subj-${b.id}-y`} class="block text-xs text-inkMuted mb-0.5">Yanlış</label>
-                    <input
-                      id={`subj-${b.id}-y`}
-                      type="number"
-                      min="0"
-                      max={b.max}
-                      value={b.defY}
-                      inputmode="numeric"
-                      data-subj-group="temel"
-                      data-subj-kind="y"
-                      data-score-field={`${b.name} · Yanlış`}
-                      data-subj-id={b.id}
-                      data-subj-name={b.name}
-                      data-subj-max={b.max}
-                      class="w-full min-h-[2.75rem] rounded-lg border border-line bg-surfaceSoft px-2.5 text-sm font-bold text-ink tabular-nums"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset class="border-t border-line pt-5 space-y-3">
-            <legend class="pr-2 text-sm font-semibold text-teal">Klinik Bilimler · 5 ders (100 soru)</legend>
-            <p class="text-xs text-inkMuted leading-relaxed">
-              Soru sayıları 2026/2 sınavına göredir. Klinik derslerde sayı sınavdan sınava 1 soru değişebilir (Dahiliye 23–25, Pediatri 24–25, Genel Cerrahi 19–21, Küçük Stajlar 20–22).
-            </p>
-            <div class="space-y-2.5">
-              {KLINIK_BRANCH_INPUTS.map((b) => (
-                <div class="grid grid-cols-12 gap-2 items-center rounded-xl border border-lineLight bg-white px-3 py-2">
-                  <div class="col-span-12 sm:col-span-6">
-                    <span class="block text-xs font-semibold text-ink">{b.name}</span>
-                    <span class="block text-xs text-inkMuted tabular-nums">{b.max} soru · Net: <strong data-subj-net={b.id} class="text-teal">{(b.defD - b.defY / 4).toFixed(2).replace('.', ',')}</strong></span>
-                  </div>
-                  <div class="col-span-6 sm:col-span-3">
-                    <label for={`subj-${b.id}-d`} class="block text-xs text-inkMuted mb-0.5">Doğru</label>
-                    <input
-                      id={`subj-${b.id}-d`}
-                      type="number"
-                      min="0"
-                      max={b.max}
-                      value={b.defD}
-                      inputmode="numeric"
-                      data-subj-group="klinik"
-                      data-subj-kind="d"
-                      data-score-field={`${b.name} · Doğru`}
-                      data-subj-id={b.id}
-                      data-subj-name={b.name}
-                      data-subj-max={b.max}
-                      class="w-full min-h-[2.75rem] rounded-lg border border-line bg-surfaceSoft px-2.5 text-sm font-bold text-ink tabular-nums"
-                    />
-                  </div>
-                  <div class="col-span-6 sm:col-span-3">
-                    <label for={`subj-${b.id}-y`} class="block text-xs text-inkMuted mb-0.5">Yanlış</label>
-                    <input
-                      id={`subj-${b.id}-y`}
-                      type="number"
-                      min="0"
-                      max={b.max}
-                      value={b.defY}
-                      inputmode="numeric"
-                      data-subj-group="klinik"
-                      data-subj-kind="y"
-                      data-score-field={`${b.name} · Yanlış`}
-                      data-subj-id={b.id}
-                      data-subj-name={b.name}
-                      data-subj-max={b.max}
-                      class="w-full min-h-[2.75rem] rounded-lg border border-line bg-surfaceSoft px-2.5 text-sm font-bold text-ink tabular-nums"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </fieldset>
-        </div>
-
-        <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-y border-line py-1.5">
-          <div class="flex items-center gap-3">
-            <input
-              id="puan-kesinti"
-              type="checkbox"
-              aria-describedby="puan-kesinti-status"
-              class="w-5 h-5 shrink-0 accent-[#0e7469] rounded cursor-pointer"
-            />
-            <label for="puan-kesinti" class="inline-flex flex-wrap items-center min-h-[2.75rem] py-1.5 text-xs sm:text-sm font-semibold text-ink cursor-pointer select-none">
-              %5 puan kesintisini uygula&nbsp;<span class="font-normal text-inkMuted">(uzmanlık eğitimine devam edenler, eğitimden istifa edenler ya da yerleşip eğitime başlamayanlar)</span>
-            </label>
-          </div>
-          <span id="puan-kesinti-status" data-kesinti-status class="text-xs text-inkMuted shrink-0">
-            Kesinti uygulanmıyor
-          </span>
-        </div>
-
-        <button type="button" data-score-results-button hidden class="score-results-button mt-4 min-h-[2.75rem] rounded-lg border border-line px-4 text-sm font-bold text-teal">
-          Sonucu gör
-        </button>
-
-        <p data-score-warn role="alert" tabindex="-1" hidden class="score-warn mt-4 text-sm font-semibold text-gradeAgain"></p>
-
-        <!-- Result cards -->
-        <h4 id="score-results-heading" tabindex="-1" class="score-results-heading display text-lg text-ink mt-6">Puan sonucu</h4>
-        <div class="mt-3 space-y-3.5" aria-live="polite">
-          <div class="grid sm:grid-cols-3 gap-x-6 gap-y-5">
-            <div class="border-t-2 border-ink pt-4">
-              <div class="text-xs font-semibold text-teal">Tahmini Klinik (K) puanı</div>
-              <div class="display text-3xl text-ink mt-1 tabular-nums" data-out-k>63,3</div>
-              <div class="text-xs text-inkMuted mt-0.5" data-out-k-range>Aralık: 61,8 – 64,8</div>
-            </div>
-            <div class="border-t border-line pt-4">
-              <div class="text-xs font-semibold text-inkMuted">Tahmini Temel (T) puanı</div>
-              <div class="display text-3xl text-ink mt-1 tabular-nums" data-out-t>62,9</div>
-              <div class="text-xs text-inkMuted mt-0.5" data-out-t-range>Aralık: 61,4 – 64,4</div>
-            </div>
-            <div class="border-t border-line pt-4">
-              <div class="text-xs font-semibold text-inkMuted">Toplam net</div>
-              <div class="display text-3xl text-teal mt-1 tabular-nums" data-out-totnet>123,50</div>
-              <div class="text-xs text-inkMuted mt-0.5" data-out-baraj>K ve T 45 barajının üstünde</div>
-            </div>
-          </div>
-
-          <div class="border-t border-line pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <div class="text-xs font-semibold text-inkMuted">Tahmini sıralama bandı (Klinik puana göre)</div>
-              <div class="display text-xl text-ink mt-0.5 tabular-nums" data-out-rank>~3.200 – 7.500 bandı</div>
-            </div>
-            <div class="text-xs text-inkMuted sm:text-right" data-out-rank-note>
-              Orta-üst dilim · 2026/2 ilk yerleşen: 7.625 / 8.637 kontenjan
-            </div>
-          </div>
-        </div>
-
-        <div class="score-keyboard" data-score-keyboard hidden>
-          <span class="text-sm font-semibold text-inkMuted" data-score-current-field></span>
-          <button type="button" data-score-next-field class="button-primary shrink-0">Sonraki alan</button>
-        </div>
-
-        <div class="mt-5 space-y-2 text-xs text-inkMuted leading-relaxed border-t border-lineLight pt-4">
-          <p>
-            2026-TUS 2. dönem başvuru kılavuzuna göre her testin ham puanı, o sınavda ortalaması 50 ve standart sapması 10 olan standart puana dönüştürülmektedir.
-            Bu araç, son sınavların puan dağılımını ve kılavuzdaki ağırlıkları (Klinik puanı: %40 Temel + %60 Klinik; Temel puanı: %60 Temel + %40 Klinik) kullanmaktadır.
-            Sonuç <em>yaklaşık ±1,5 puan</em> sapabilen bir tahmindir ve resmî sonuç belgesinin yerini tutmamaktadır.
-          </p>
-          <p>
-            <strong class="text-ink">Sıralama bandı da tahmindir.</strong> Sınava giren toplam aday sayısı resmî yerleştirme PDF’lerinde yer almamaktadır. Bantlar 2026/2’deki 37.109 KTBT başvurusundan, 8.637 kontenjan ve 7.625 ilk yerleşenden ve ikincil bir kaynak olan AİS sonuç belgesindeki yaklaşık 34.129 geçerli adaydan türetilmiştir.
-          </p>
-        </div>
-      </div>
-
-      <!-- Right: Reverse Target Net Planner -->
-      <div class="lg:col-span-5 border-t border-line pt-5 space-y-5">
-        <h3 class="display text-subsection text-ink">Hedef puan için kaç net gerekir?</h3>
-
+    <div data-tus-score-calc>
+      <div class="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-x-14 gap-y-10 items-start">
         <div>
-          <div class="flex items-baseline justify-between">
-            <label for="target-score" class="text-sm font-semibold text-ink">Hedef Klinik puanı</label>
-            <span class="display text-2xl text-teal tabular-nums" data-target-val>65,0</span>
-          </div>
-          <input
-            id="target-score"
-            type="range"
-            min="45"
-            max="80"
-            step="0.5"
-            value="65"
-            class="mt-1 w-full min-h-[2.75rem] py-3 accent-[#0e7469] rounded-lg cursor-pointer"
-          />
-          <div class="flex justify-between text-xs text-inkMuted tabular-nums">
-            <span>45 (baraj)</span>
-            <span>60</span>
-            <span>70</span>
-            <span>80</span>
-          </div>
+          <h3 class="display text-subsection text-ink">Doğru ve yanlış sayıları</h3>
+          <p class="text-sm text-inkMuted mt-1 mb-5">4 yanlış 1 doğruyu götürmektedir.</p>
+          <ScoreForm />
+          <button type="button" data-score-results-button hidden class="score-results-button button-secondary mt-4">Sonucu gör</button>
+          <p data-score-warn role="alert" tabindex="-1" hidden class="score-warn mt-4 text-sm font-semibold text-gradeAgain"></p>
         </div>
 
-        <div class="border-t border-line pt-5 space-y-3" aria-live="polite">
-          <div class="flex items-center justify-between text-sm">
-            <span class="text-inkMuted">Gereken yaklaşık toplam net</span>
-            <strong class="display text-lg text-teal tabular-nums" data-req-total>~130 net</strong>
+        <div class="score-result">
+          <h3 id="score-results-heading" tabindex="-1" class="score-results-heading display text-subsection text-ink">Tahmini sonuç</h3>
+          <div class="mt-4" aria-live="polite">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+              <span class="text-sm text-inkMuted">Klinik puanı (K)</span>
+              <span class="text-xs text-inkMuted tabular-nums" data-out-k-range>61,8 – 64,8 arası</span>
+            </div>
+            <div class="display text-5xl text-teal tabular-nums leading-tight" data-out-k>63,3</div>
+            <p class="text-sm text-inkMuted" data-out-penalty></p>
+            <dl class="score-facts mt-4">
+              <div><dt>Temel puanı (T)<span data-out-t-range>61,4 – 64,4 arası</span></dt><dd data-out-t>62,9</dd></div>
+              <div><dt>Toplam net<span data-out-baraj>İki puan da 45 barajının üstünde</span></dt><dd data-out-totnet>123,50</dd></div>
+              <div><dt>Tahmini sıralama<span data-out-rank-note>Orta-üst dilim</span></dt><dd data-out-rank>~3.200 – 7.500</dd></div>
+            </dl>
           </div>
-          <div class="flex items-center justify-between text-sm">
-            <span class="text-inkMuted">Oturum başına ortalama (Temel / Klinik)</span>
-            <strong class="font-bold text-ink tabular-nums" data-req-each>~65 / 100</strong>
-          </div>
-          <div class="pt-3 border-t border-lineLight text-xs text-inkMuted leading-relaxed" data-req-tip>FSRS-6 simülasyonuna göre günde 60 yeni kartla 9.575 kartın ilk turu 160 günde bitmekte, kalan süre deneme eksiklerine ayrılabilmektedir.</div>
+          <details class="score-method mt-4">
+            <summary>Puan ve sıralama nasıl tahmin edilmektedir?</summary>
+            <div class="mt-2 space-y-2 text-sm text-inkMuted leading-relaxed">
+              <p>
+                2026-TUS 2. dönem başvuru kılavuzuna göre her testin ham puanı, o sınavda ortalaması 50 ve standart sapması 10 olan standart puana dönüştürülmektedir.
+                Bu araç, son sınavların puan dağılımını ve kılavuzdaki ağırlıkları (Klinik puanı: %40 Temel + %60 Klinik; Temel puanı: %60 Temel + %40 Klinik) kullanmaktadır.
+                Sonuç <em>yaklaşık ±1,5 puan</em> sapabilmektedir ve resmî sonuç belgesinin yerini tutmamaktadır.
+              </p>
+              <p>
+                Sınava giren toplam aday sayısı resmî yerleştirme PDF’lerinde yer almamaktadır. Sıralama bantları 2026/2’deki 37.109 KTBT başvurusundan, 8.637 kontenjan ve 7.625 ilk yerleşenden ve ikincil bir kaynak olan AİS sonuç belgesindeki yaklaşık 34.129 geçerli adaydan türetilmiştir.
+              </p>
+            </div>
+          </details>
         </div>
-
-        <a
-          href="/yardim/fsrs/"
-          class="button-primary w-full"
-        >
-          FSRS-6 ile tekrar planı rehberi →
-        </a>
       </div>
+
+      <div class="score-keyboard" data-score-keyboard hidden>
+        <span class="text-sm font-semibold text-inkMuted" data-score-current-field></span>
+        <button type="button" data-score-next-field class="button-primary shrink-0">Sonraki alan</button>
+      </div>
+
+      <BranchLadder score={63.3} />
+
+      <section class="mt-14 pt-10 border-t border-line" aria-labelledby="target-heading">
+        <h2 id="target-heading" class="display text-section tracking-tightest text-ink">Hedef için kaç net gerekir?</h2>
+        <div class="mt-6 grid lg:grid-cols-2 gap-x-14 gap-y-8 items-start">
+          <div>
+            <label for="target-branch" class="block text-sm font-semibold text-ink mb-1.5">Hedef dal (2026/2 en küçük puanı)</label>
+            <select id="target-branch" class="w-full min-h-[3rem] rounded-lg border border-[#c5cbcf] bg-white px-3 text-base text-ink">
+              <option value="">Dal seçilmedi</option>
+              {targetBranches.map((b) => <option value={b.minScore}>{b.branch} · {formatNumber(b.minScore, 2)}</option>)}
+            </select>
+            <div class="mt-6 flex items-baseline justify-between">
+              <label for="target-score" class="text-sm font-semibold text-ink">Hedef Klinik puanı</label>
+              <span class="display text-2xl text-teal tabular-nums" data-target-val>65,0</span>
+            </div>
+            <input id="target-score" type="range" min="45" max="80" step="0.5" value="65" class="w-full min-h-[2.75rem] accent-[#0e7469] cursor-pointer" />
+            <div class="flex justify-between text-xs text-inkMuted tabular-nums" aria-hidden="true"><span>45 (baraj)</span><span>80</span></div>
+          </div>
+          <div aria-live="polite">
+            <dl class="score-facts">
+              <div><dt>Gereken yaklaşık toplam net</dt><dd class="text-teal" data-req-total>~130 net</dd></div>
+              <div><dt>Eşit dağılırsa Temel + Klinik</dt><dd data-req-each>~65 + ~65</dd></div>
+            </dl>
+            <p class="mt-4 text-sm text-ink leading-relaxed" data-req-gap>Girilen netlerle 1,7 puan eksik kalmaktadır. Fark, yalnız Klinikte yaklaşık 6 net ya da yalnız Temelde yaklaşık 8 net artışla kapanmaktadır.</p>
+            <a href="/calisma-plani/" class="text-link mt-2">Sınav tarihine göre çalışma planı kur</a>
+          </div>
+        </div>
+      </section>
+
+      <ScoreLog />
     </div>
 
     <!-- Static HTML Score Bands & 2026/2 Branch Thresholds (Crawler & LLM Reference) -->
@@ -481,40 +179,34 @@ const OSYM_2026_2_BRANCH_ROWS = [
           Hangi puan için kaç net gerekir?
         </h2>
         <p class="text-sm text-inkMuted mt-2 max-w-3xl leading-relaxed">
-          İlk tablo, 45 barajı ile 60, 65 ve 70 Klinik puanı için gereken yaklaşık toplam neti göstermektedir.
-          İkinci tablo, 2026-TUS 2. Dönem (16 Ekim 2026) Genel Kontenjan yerleştirmesinde bazı dalların en küçük ve en büyük puanlarını içermektedir.
+          Tablo, iki testte eşit net yapıldığı varsayımıyla her Klinik puanı için gereken yaklaşık toplam neti göstermektedir.
         </p>
       </div>
 
       <div class="space-y-3">
-        <h3 class="display text-lg text-ink">45, 60, 65 ve 70 puan için gereken net</h3>
         <div
           class="overflow-x-auto border-y border-line"
           tabindex="0"
           role="region"
           aria-labelledby="score-band-caption"
         >
-          <table class="w-full text-left border-collapse text-sm">
-            <caption id="score-band-caption" class="sr-only">
-              45, 60, 65 ve 70 Klinik puanı için yaklaşık net ve sıralama bandı tablosu
-            </caption>
+          <table class="w-full text-left border-collapse text-sm tabular-nums">
+            <caption id="score-band-caption" class="sr-only">Klinik puanına göre gereken yaklaşık toplam net ve tahmini sıralama</caption>
             <thead>
-              <tr class="border-b border-line text-xs font-semibold text-inkMuted">
-                <th scope="col" class="py-3.5 px-4 sm:px-5">Klinik puan</th>
-                <th scope="col" class="py-3.5 px-4 sm:px-5 min-w-[8.5rem]">Yaklaşık toplam net</th>
-                <th scope="col" class="py-3.5 px-4 sm:px-5 min-w-[9.5rem]">%5 kesinti varsa gereken ham puan</th>
-                <th scope="col" class="py-3.5 px-4 sm:px-5 min-w-[9.5rem]">Tahmini sıralama bandı</th>
-                <th scope="col" class="py-3.5 px-4 sm:px-5 min-w-[18rem]">2026/2’den örnekler</th>
+              <tr class="border-b border-line text-xs font-semibold text-inkMuted align-bottom">
+                <th scope="col" class="py-3 pr-3">Klinik puanı</th>
+                <th scope="col" class="py-3 px-3">Toplam net</th>
+                <th scope="col" class="py-3 px-3">%5 kesintiyle net</th>
+                <th scope="col" class="py-3 pl-3">Tahmini sıralama</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-lineLight tabular-nums">
-              {SCORE_REFERENCE_ROWS.map((row) => (
+            <tbody class="divide-y divide-lineLight">
+              {scoreRows.map((row) => (
                 <tr>
-                  <th scope="row" class="py-3 px-4 sm:px-5 font-semibold text-ink whitespace-nowrap">{row.band}</th>
-                  <td class="py-3 px-4 sm:px-5 text-teal font-semibold">{row.totalNet}</td>
-                  <td class="py-3 px-4 sm:px-5 text-ink">{row.kesintiTarget}</td>
-                  <td class="py-3 px-4 sm:px-5 text-ink font-semibold">{row.rankBand}</td>
-                  <td class="py-3 px-4 sm:px-5 text-inkMuted">{row.sampleBranches}</td>
+                  <th scope="row" class="py-3 pr-3 font-semibold text-ink whitespace-nowrap">{row.score}{row.score === 45 && ' (baraj)'}</th>
+                  <td class="py-3 px-3 text-teal font-semibold">~{row.net}</td>
+                  <td class="py-3 px-3 text-ink">~{row.netWithPenalty}</td>
+                  <td class="py-3 pl-3 text-ink">{row.rank}</td>
                 </tr>
               ))}
             </tbody>
@@ -522,44 +214,6 @@ const OSYM_2026_2_BRANCH_ROWS = [
         </div>
       </div>
 
-      <div class="space-y-3">
-        <h3 class="display text-lg text-ink">2026-TUS 2. Dönem’de bazı dalların en küçük ve en büyük puanları</h3>
-        <div
-          class="overflow-x-auto border-y border-line"
-          tabindex="0"
-          role="region"
-          aria-labelledby="branch-threshold-caption"
-        >
-          <table class="w-full text-left border-collapse text-sm">
-            <caption id="branch-threshold-caption" class="sr-only">
-              2026-TUS 2. Dönem Genel Kontenjan: bazı dalların kontenjanı, yerleşen sayısı, doluluğu, en küçük ve en büyük puanı
-            </caption>
-            <thead>
-              <tr class="border-b border-line text-xs font-semibold text-inkMuted">
-                <th scope="col" class="py-3.5 px-4 sm:px-5">Uzmanlık dalı (Genel Kontenjan)</th>
-                <th scope="col" class="py-3.5 px-4 sm:px-5 tabular-nums">Kontenjan / Yerleşen</th>
-                <th scope="col" class="py-3.5 px-4 sm:px-5 tabular-nums">Doluluk</th>
-                <th scope="col" class="py-3.5 px-4 sm:px-5 tabular-nums">En küçük puan</th>
-                <th scope="col" class="py-3.5 px-4 sm:px-5 tabular-nums">En büyük puan</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-lineLight tabular-nums">
-              {OSYM_2026_2_BRANCH_ROWS.map((row) => (
-                <tr>
-                  <th scope="row" class="py-3 px-4 sm:px-5 font-semibold text-ink">{row.branch}</th>
-                  <td class="py-3 px-4 sm:px-5 text-inkMuted">{row.quota}</td>
-                  <td class="py-3 px-4 sm:px-5 text-ink font-semibold">{row.occupancy}</td>
-                  <td class="py-3 px-4 sm:px-5 text-teal font-semibold">{row.min}</td>
-                  <td class="py-3 px-4 sm:px-5 text-ink">{row.max}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p class="text-xs text-inkMuted">
-          Kaynak: ÖSYM 2026-TUS 2. Dönem Yerleştirme Verisi (16 Ekim 2026; toplam 8.637 kontenjan / 7.625 yerleşen, %88,3 doluluk).
-        </p>
-      </div>
     </div>
 
     <!-- Preference Process Guide -->
@@ -568,25 +222,25 @@ const OSYM_2026_2_BRANCH_ROWS = [
       <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
         <div class="border-t border-line pt-5">
           <h3 class="display text-base text-ink">YDS veya TIPDİL puanı</h3>
-          <p class="text-xs text-inkMuted mt-2 leading-relaxed">
+          <p class="text-sm text-inkMuted mt-2 leading-relaxed">
             Yerleştirme için YDS’den ya da Sağlık Bakanlığı veya YÖK’ün yaptığı ya da yaptırdığı dil sınavından (TIPDİL) en az 50 puan alınmış olması gerekmektedir; sonuç 5 yıl geçerlidir ve tercih aşamasında kontrol edilmektedir.
           </p>
         </div>
         <div class="border-t border-line pt-5">
           <h3 class="display text-base text-ink">Dönemler arası taban puan farkı</h3>
-          <p class="text-xs text-inkMuted mt-2 leading-relaxed">
+          <p class="text-sm text-inkMuted mt-2 leading-relaxed">
             Aynı dalın taban puanı dönemden döneme değişebilmektedir; bu nedenle önceki dönemlerin taban puanları sıralama ve o dönemin kontenjanıyla birlikte değerlendirilmelidir.
           </p>
         </div>
         <div class="border-t border-line pt-5">
           <h3 class="display text-base text-ink">Hedef, gerçekçi ve güvenli tercihler</h3>
-          <p class="text-xs text-inkMuted mt-2 leading-relaxed">
+          <p class="text-sm text-inkMuted mt-2 leading-relaxed">
             En fazla 30 tercihten oluşan listenin başına en çok istenen programlar, ortasına sıralamaya uyan programlar, sonuna da yerleşilmesi hâlinde kabul edilecek güvenli seçenekler yazılmalıdır.
           </p>
         </div>
         <div class="border-t border-line pt-5">
           <h3 class="display text-base text-ink">%5 Puan Kesintisi Kuralı</h3>
-          <p class="text-xs text-inkMuted mt-2 leading-relaxed">
+          <p class="text-sm text-inkMuted mt-2 leading-relaxed">
             Uzmanlık eğitimine devam ederken sınava girenlerin yerleştirmeye esas puanından %5 düşülmektedir. Eğitimdeyken istifa edenlerde ve yerleştiği hâlde eğitime başlamayanlarda kesinti, takip eden ilk sınavda uygulanmaktadır. Kuralın dayanağı uzmanlık eğitimi yönetmeliğidir.
           </p>
         </div>
@@ -617,7 +271,8 @@ const OSYM_2026_2_BRANCH_ROWS = [
           </div>
         ))}
       </div>
-      <p class="mt-3 text-xs text-inkMuted">{exams.sourceNote}</p>
+      <a href="/tus-takvimi.ics" class="text-link mt-3">Bu tarihleri telefonun takvimine ekle</a>
+      <p class="text-xs text-inkMuted">{exams.sourceNote}</p>
     </div>
 
     <!-- Verified Official Authority Sources -->
@@ -658,10 +313,15 @@ const OSYM_2026_2_BRANCH_ROWS = [
 </Layout>
 
 <style>
-  [data-tus-score-calc] input[type="number"]:focus {
-    outline: 2px solid #0e7469;
-    outline-offset: 2px;
+  @media (min-width: 1024px) {
+    .score-results-button { display: none; }
+    .score-result { position: sticky; top: calc(var(--site-header-height) + 1.5rem); padding-inline-start: 3.5rem; border-inline-start: 1px solid #dde1e4; }
   }
+  .score-facts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: .75rem; border-top: 1px solid #e9ecee; }
+  .score-facts dt { font-size: .875rem; color: #24292c; }
+  .score-facts dt span { display: block; font-size: .8125rem; color: #596166; }
+  .score-facts dd { flex: none; font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .score-method summary { min-height: 2.75rem; padding-block: .625rem; font-size: .875rem; color: #0e7469; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
   .score-results-heading {
     width: fit-content;
@@ -673,14 +333,6 @@ const OSYM_2026_2_BRANCH_ROWS = [
     outline: 2px solid #0e7469;
     outline-offset: 4px;
   }
-
-  .score-results-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: .5rem;
-  }
-
 
   .score-keyboard {
     position: fixed;
@@ -703,299 +355,7 @@ const OSYM_2026_2_BRANCH_ROWS = [
 </style>
 
 <script>
-  import { enhanceScoreKeyboard } from '../lib/scoreKeyboard';
-  import { sessionNet, scoreAfterPenalty, rawScoreForTarget } from '../lib/tusScore';
+  import { initScoreCalculator } from '../scripts/scoreCalculator';
 
-  document.querySelectorAll<HTMLElement>('[data-tus-score-calc]').forEach((root) => {
-    const ttD = root.querySelector<HTMLInputElement>('#tt-dogru');
-    const ttY = root.querySelector<HTMLInputElement>('#tt-yanlis');
-    const ktD = root.querySelector<HTMLInputElement>('#kt-dogru');
-    const ktY = root.querySelector<HTMLInputElement>('#kt-yanlis');
-    const kesintiEl = root.querySelector<HTMLInputElement>('#puan-kesinti');
-    const kesintiStatusEl = root.querySelector<HTMLElement>('[data-kesinti-status]');
-    const targetRange = root.querySelector<HTMLInputElement>('#target-score');
-
-    const ttBosEl = root.querySelector<HTMLElement>('[data-tt-bos]');
-    const ttNetEl = root.querySelector<HTMLElement>('[data-tt-net]');
-    const ktBosEl = root.querySelector<HTMLElement>('[data-kt-bos]');
-    const ktNetEl = root.querySelector<HTMLElement>('[data-kt-net]');
-    const warnEl = root.querySelector<HTMLElement>('[data-score-warn]');
-
-    const outK = root.querySelector<HTMLElement>('[data-out-k]');
-    const outKRange = root.querySelector<HTMLElement>('[data-out-k-range]');
-    const outT = root.querySelector<HTMLElement>('[data-out-t]');
-    const outTRange = root.querySelector<HTMLElement>('[data-out-t-range]');
-    const outTot = root.querySelector<HTMLElement>('[data-out-totnet]');
-    const outBaraj = root.querySelector<HTMLElement>('[data-out-baraj]');
-    const outRank = root.querySelector<HTMLElement>('[data-out-rank]');
-    const outRankNote = root.querySelector<HTMLElement>('[data-out-rank-note]');
-
-    const modeButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-calc-mode]')];
-    const panelGenel = root.querySelector<HTMLElement>('[data-panel-genel]');
-    const panelDers = root.querySelector<HTMLElement>('[data-panel-ders]');
-    const subjInputs = [...root.querySelectorAll<HTMLInputElement>('[data-subj-id]')];
-    const dersTtNetEl = root.querySelector<HTMLElement>('[data-ders-tt-net]');
-    const dersKtNetEl = root.querySelector<HTMLElement>('[data-ders-kt-net]');
-
-    const targetValEl = root.querySelector<HTMLElement>('[data-target-val]');
-    const reqTotalEl = root.querySelector<HTMLElement>('[data-req-total]');
-    const reqEachEl = root.querySelector<HTMLElement>('[data-req-each]');
-    const reqTipEl = root.querySelector<HTMLElement>('[data-req-tip]');
-
-    const fmt = (n: number, d = 1) => n.toFixed(d).replace('.', ',');
-    const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Number.isFinite(n) ? n : 0));
-
-    function estimateScores(tNet: number, kNet: number) {
-      // ÖSYM kılavuzu (4.2): K = 0,4 Temel + 0,6 Klinik; T = 0,6 Temel + 0,4 Klinik.
-      // 0.56 puan/net eğimi tahmindir; iki testin dağılımını eşit sayar.
-      const kScore = clamp(28.5 + 0.56 * (0.4 * tNet + 0.6 * kNet), 15, 85);
-      const tScore = clamp(28.5 + 0.56 * (0.6 * tNet + 0.4 * kNet), 15, 85);
-      return { kScore, tScore };
-    }
-
-    function estimateRankBand(kScore: number): { band: string; note: string } {
-      if (kScore < 45) {
-        return {
-          band: '45 barajı altı (yerleştirme dışı)',
-          note: '45,000 puan altında tercih hakkı oluşmaz · ~26.000+ sıra ölçeği',
-        };
-      }
-      if (kScore < 55) {
-        return {
-          band: '~16.000 – 26.000+ bandı',
-          note: 'Baraj üstü başlangıç dilimi · 2026/2 ilk yerleşen: 7.625 / 8.637 kontenjan',
-        };
-      }
-      if (kScore < 60) {
-        return {
-          band: '~7.500 – 16.000 bandı',
-          note: 'Orta dilim · 2026/2 ilk yerleşen: 7.625 / 8.637 kontenjan',
-        };
-      }
-      if (kScore < 65) {
-        return {
-          band: '~3.200 – 7.500 bandı',
-          note: 'Orta-üst dilim · 2026/2 ilk yerleşen: 7.625 / 8.637 kontenjan',
-        };
-      }
-      if (kScore < 70) {
-        return {
-          band: '~1.100 – 3.200 bandı',
-          note: 'Üst dilim · 2026/2 ilk yerleşen: 7.625 / 8.637 kontenjan',
-        };
-      }
-      if (kScore < 75) {
-        return {
-          band: '~300 – 1.100 bandı',
-          note: 'Yüksek rekabet dilimi · 2026/2 ilk yerleşen: 7.625 / 8.637 kontenjan',
-        };
-      }
-      return {
-        band: 'İlk ~300 bandı',
-        note: 'En üst yüzde dilimi · 2026/2 ilk yerleşen: 7.625 / 8.637 kontenjan',
-      };
-    }
-
-    let subjectOverflowWarn = '';
-
-    function syncFromSubjects() {
-      const byId = new Map<string, { group: string; name: string; max: number; d: number; y: number }>();
-      for (const inp of subjInputs) {
-        const id = inp.dataset.subjId || '';
-        const group = inp.dataset.subjGroup || '';
-        const kind = inp.dataset.subjKind || '';
-        const name = inp.dataset.subjName || id;
-        const maxQ = Number(inp.dataset.subjMax || 25);
-        const cur = byId.get(id) ?? { group, name, max: maxQ, d: 0, y: 0 };
-        const val = clamp(Number(inp.value), 0, maxQ);
-        if (kind === 'd') cur.d = val;
-        else cur.y = val;
-        byId.set(id, cur);
-      }
-
-      let tdSum = 0;
-      let tySum = 0;
-      let kdSum = 0;
-      let kySum = 0;
-      const badNames: string[] = [];
-
-      for (const [id, entry] of byId.entries()) {
-        if (entry.d + entry.y > entry.max) {
-          badNames.push(`${entry.name} (${entry.max} soru)`);
-        }
-        const safeY = Math.min(entry.y, entry.max - entry.d);
-        const sNet = Math.max(0, entry.d - safeY / 4);
-        const netEl = root.querySelector<HTMLElement>(`[data-subj-net="${id}"]`);
-        if (netEl) netEl.textContent = fmt(sNet, 2);
-
-        if (entry.group === 'temel') {
-          tdSum += entry.d;
-          tySum += safeY;
-        } else {
-          kdSum += entry.d;
-          kySum += safeY;
-        }
-      }
-
-      subjectOverflowWarn = badNames.length
-        ? `${badNames[0]} için doğru ve yanlış toplamı soru sayısını geçemez. Değerler düzeltilmelidir.`
-        : '';
-
-      if (ttD) ttD.value = String(tdSum);
-      if (ttY) ttY.value = String(tySum);
-      if (ktD) ktD.value = String(kdSum);
-      if (ktY) ktY.value = String(kySum);
-      if (dersTtNetEl) dersTtNetEl.textContent = fmt(Math.max(0, tdSum - tySum / 4), 2);
-      if (dersKtNetEl) dersKtNetEl.textContent = fmt(Math.max(0, kdSum - kySum / 4), 2);
-      updateForward();
-    }
-
-    function setMode(mode: 'genel' | 'ders') {
-      const isDers = mode === 'ders';
-      if (panelGenel) panelGenel.hidden = isDers;
-      if (panelDers) panelDers.hidden = !isDers;
-      for (const btn of modeButtons) {
-        const active = btn.dataset.calcMode === mode;
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        btn.className = active
-          ? 'min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold transition bg-teal text-white cursor-pointer'
-          : 'min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold transition text-ink hover:bg-white cursor-pointer';
-      }
-      if (isDers) {
-        syncFromSubjects();
-      } else {
-        subjectOverflowWarn = '';
-        updateForward();
-      }
-    }
-
-    function updateForward() {
-      const td = clamp(Number(ttD?.value), 0, 100);
-      const ty = clamp(Number(ttY?.value), 0, 100);
-      const kd = clamp(Number(ktD?.value), 0, 100);
-      const ky = clamp(Number(ktY?.value), 0, 100);
-
-      const badT = td + ty > 100;
-      const badK = kd + ky > 100;
-      if (warnEl) {
-        if (subjectOverflowWarn) {
-          warnEl.textContent = subjectOverflowWarn;
-          warnEl.hidden = false;
-        } else if (badT || badK) {
-          warnEl.textContent = 'Doğru ve yanlış toplamı bir oturumda 100 soruyu geçemez. Değerler düzeltilmelidir.';
-          warnEl.hidden = false;
-        } else {
-          warnEl.hidden = true;
-        }
-      }
-
-      const safeTy = Math.min(ty, 100 - td);
-      const safeKy = Math.min(ky, 100 - kd);
-      const tBos = 100 - td - safeTy;
-      const kBos = 100 - kd - safeKy;
-      const tNet = Math.max(0, td - safeTy / 4);
-      const kNet = Math.max(0, kd - safeKy / 4);
-      const totNet = tNet + kNet;
-      const raw = estimateScores(tNet, kNet);
-      const hasKesinti = Boolean(kesintiEl?.checked);
-      const mult = hasKesinti ? 0.95 : 1;
-      const kScore = raw.kScore * mult;
-      const tScore = raw.tScore * mult;
-      const rankInfo = estimateRankBand(kScore);
-
-      if (kesintiStatusEl) {
-        if (hasKesinti) {
-          kesintiStatusEl.textContent = `%5 kesinti uygulanıyor (×0,95 · kesinti öncesi K: ${fmt(raw.kScore, 1)})`;
-          kesintiStatusEl.className = 'text-xs font-semibold text-warm shrink-0';
-        } else {
-          kesintiStatusEl.textContent = 'Kesinti uygulanmıyor';
-          kesintiStatusEl.className = 'text-xs text-inkMuted shrink-0';
-        }
-      }
-
-      const setIfChanged = (el: HTMLElement | null, val: string) => {
-        if (el && el.textContent !== val) el.textContent = val;
-      };
-
-      setIfChanged(ttBosEl, String(tBos));
-      setIfChanged(ttNetEl, fmt(tNet, 2));
-      setIfChanged(ktBosEl, String(kBos));
-      setIfChanged(ktNetEl, fmt(kNet, 2));
-      setIfChanged(outK, fmt(kScore, 1));
-      setIfChanged(outKRange, `Aralık: ${fmt(Math.max(0, kScore - 1.5), 1)} – ${fmt(Math.min(100, kScore + 1.5), 1)}`);
-      setIfChanged(outT, fmt(tScore, 1));
-      setIfChanged(outTRange, `Aralık: ${fmt(Math.max(0, tScore - 1.5), 1)} – ${fmt(Math.min(100, tScore + 1.5), 1)}`);
-      setIfChanged(outTot, fmt(totNet, 2));
-      setIfChanged(outRank, rankInfo.band);
-      setIfChanged(outRankNote, rankInfo.note);
-      const barajText =
-        kScore >= 45 && tScore >= 45
-          ? 'K ve T 45 barajının üstünde'
-          : kScore >= 45
-            ? 'K 45 barajının üstünde · T altında'
-            : tScore >= 45
-              ? 'T 45 barajının üstünde · K altında'
-              : 'K ve T 45 barajının altında';
-      setIfChanged(outBaraj, barajText);
-    }
-
-    function updateReverse() {
-      const target = clamp(Number(targetRange?.value), 45, 80);
-      const hasKesinti = Boolean(kesintiEl?.checked);
-      const reqTotal = Math.min(192, Math.max(55, Math.round((target - 28.5) / 0.28)));
-      const reqEach = Math.round(reqTotal / 2);
-
-      const setIfChanged = (el: HTMLElement | null, val: string) => {
-        if (el && el.textContent !== val) el.textContent = val;
-      };
-
-      setIfChanged(targetValEl, fmt(target, 1));
-      setIfChanged(reqTotalEl, `~${reqTotal} net`);
-      setIfChanged(reqEachEl, `~${reqEach} / 100`);
-      if (reqTipEl) {
-        let baseTip = '';
-        if (target >= 70) {
-          baseTip =
-            '70 ve üzeri Klinik puanı, tahmini sıralama bantlarında ilk ~1.100 adaya karşılık gelmektedir.';
-        } else if (target >= 60) {
-          baseTip =
-            'FSRS-6 simülasyonuna göre günde 60 yeni kartla 9.575 kartın ilk turu 160 günde bitmekte, kalan süre deneme eksiklerine ayrılabilmektedir.';
-        } else {
-          baseTip =
-            '45–60 puan aralığında ilk turda, son 6 TUS’ta konu kapsamı yüksek olan derslere öncelik verilebilir.';
-        }
-        if (hasKesinti) {
-          const rawNeeded = target / 0.95;
-          const reqKesintiTotal = Math.min(200, Math.max(55, Math.round((rawNeeded - 28.5) / 0.28)));
-          const kesintiNote =
-            rawNeeded > 86
-              ? ` %5 kesintiyle ${fmt(target, 1)} puan için kesinti öncesi ${fmt(rawNeeded, 1)} puan gerekmektedir; bu değer sınavın en üst puanlarına karşılık gelmektedir.`
-              : ` %5 kesintiyle bu hedef için kesinti öncesi puanın ~${fmt(rawNeeded, 1)} olması gerekmektedir (yaklaşık ${reqKesintiTotal} toplam net).`;
-          setIfChanged(reqTipEl, baseTip + kesintiNote);
-        } else {
-          setIfChanged(reqTipEl, baseTip);
-        }
-      }
-    }
-
-    [ttD, ttY, ktD, ktY].forEach((el) => el?.addEventListener('input', () => {
-      subjectOverflowWarn = '';
-      updateForward();
-    }));
-    subjInputs.forEach((el) => el.addEventListener('input', syncFromSubjects));
-    modeButtons.forEach((btn) =>
-      btn.addEventListener('click', () => {
-        setMode(btn.dataset.calcMode === 'ders' ? 'ders' : 'genel');
-      }),
-    );
-    kesintiEl?.addEventListener('change', () => {
-      updateForward();
-      updateReverse();
-    });
-    targetRange?.addEventListener('input', updateReverse);
-
-    updateForward();
-    updateReverse();
-    enhanceScoreKeyboard(root);
-  });
+  document.querySelectorAll<HTMLElement>('[data-tus-score-calc]').forEach(initScoreCalculator);
 </script>

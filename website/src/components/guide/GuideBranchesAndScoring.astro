@@ -52,7 +52,7 @@ const scoreBenchmarks = [
     </div>
 
     <div class="guide-table-wrap" tabindex="0" role="region" aria-labelledby="branches-heading">
-      <table class="guide-table">
+      <table class="guide-table guide-table-courses">
         <caption class="sr-only">11 TUS dersinde oturum başına soru sayısı, BKA kart sayısı, son 6 TUS konu kapsamı ve çalışma odağı</caption>
         <thead>
           <tr>
@@ -71,11 +71,11 @@ const scoreBenchmarks = [
                 <span class="block text-xs font-normal text-inkMuted mt-0.5">{b.group} · {b.priorityTag}</span>
               </th>
               <td data-col="Soru / sınav" class="tabular-nums whitespace-nowrap">~{b.perExam}</td>
-              <td data-col="BKA kart / alt deste" class="tabular-nums whitespace-nowrap">
-                {num(b.cards)} kart · {b.subdecks} alt deste
+              <td data-col="Hazır kart" class="tabular-nums">
+                {num(b.cards)} kart<span class="guide-col-extra"> · {b.subdecks} alt deste</span>
               </td>
-              <td data-col="Konu kapsamı (son 6 TUS)" class="tabular-nums whitespace-nowrap"><strong class="text-ink">{pct(b.konuKapsamiOran)}</strong></td>
-              <td data-col="Çalışma odağı" class="guide-col-focus text-inkMuted leading-relaxed">{b.focus}</td>
+              <td data-col="Konu kapsamı" class="tabular-nums whitespace-nowrap"><strong class="text-ink">{pct(b.konuKapsamiOran)}</strong></td>
+              <td class="guide-col-focus text-inkMuted leading-relaxed">{b.focus}</td>
             </tr>
           ))}
         </tbody>
