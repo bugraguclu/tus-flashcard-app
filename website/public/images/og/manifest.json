@@ -1,238 +1,238 @@
 {
   "/images/og/home.png": {
     "title": "9.575 TUS kartı. Unutmadan önce tekrar",
-    "sha256": "963036cbd5d0dfae06fef8cd223761bed4cea3447f4109f576c2c14a0d9ef059"
+    "sha256": "b214dd9d8b516b3656bea574d3d49a75cde46af8d6b38dd367ae76d7c9b83c60"
   },
   "/images/og/puan-hesapla.png": {
     "title": "TUS puan ve hedef net hesaplayıcı",
-    "sha256": "0ca7116578ebecf548c1b699711d10215fc7dbc65e08cefc3657279decbf2685"
+    "sha256": "103ecb5dcc0b7cfd9598ee55482a944d829fdeb6598f76fa450057a7d7ac6280"
   },
   "/images/og/tus-calisma-rehberi.png": {
     "title": "TUS’a nasıl çalışılır? 2027 çalışma rehberi",
-    "sha256": "cc0ef54228e290f19debdd4ac3209df54124328c3ac23fda77ebe5bfc4ce4050"
+    "sha256": "1d4695ef2108213d4ef8c71da004922278406531152efb76842ded2651ce755d"
   },
   "/images/og/calisma-plani.png": {
     "title": "TUS çalışma planı ve tempo hesaplayıcı",
-    "sha256": "79549cc6c89c3b0d9c5167c0ceb1ae77bdf960e64d43a76fa3ff704d451b6a3f"
+    "sha256": "0406715a9cf91a7e09c84d5f6aa4b64965e151741a797bab35a462366787a90e"
   },
   "/images/og/yardim.png": {
     "title": "Yardım Merkezi",
-    "sha256": "f5f8d5444c311e3e386bc5e4aecc9e4ee146c1280e6b82b65f2be57a866de9fe"
+    "sha256": "fc88b0996fac51c63251aa3ca741fa2581f0a55fa21e31f4666d16f88f2d50d5"
   },
   "/images/og/sss.png": {
     "title": "Sıkça sorulan sorular",
-    "sha256": "c6708ca3114934237f5efd85293cebc85b9f0dfe90759c6268f1c61db117e203"
+    "sha256": "068060812e23a41fcf367b9a07f01f6256f63f902374c3c0eb574b6090944084"
   },
   "/images/og/ozellikler.png": {
     "title": "TusAnkim’de neler var?",
-    "sha256": "b292c86298bfa6891d93c69ecbd50970b8f959988438eb08a2828cf8f52dde3b"
+    "sha256": "5ca621f082e30ba359888714ceb65cbb299eb5fa1214923a2b05cf81d987b420"
   },
   "/images/og/hizli-baslangic.png": {
     "title": "Anki’den aktarma: Destelerin 7 adımda aktarımı",
-    "sha256": "4c37df5d2c782a68ddf6cef2d954db6ad36927c062443bce4dc3df26aab6292b"
+    "sha256": "41d6940a1a3897501c9f114c6d9afe4f482cd47db22459b0e4840e8cabf81614"
   },
   "/images/og/fiyatlar.png": {
     "title": "Fiyatlar: Ücretsiz, Gold ve Çalışma Kartları",
-    "sha256": "fe1902c8bf50d6794e8610f26f2ece66f49c60b138450e794405a5d5117c10c7"
+    "sha256": "9ba733902217574b737dc35996fb9a2554086e770e9ce6891e4c4db15f9da7a8"
   },
   "/images/og/hakkimizda.png": {
     "title": "Neden TusAnkim’i kurduk?",
-    "sha256": "c39f304e570a75fc07a4457f58c79c7d157c4959aa1df55c6bd6efd1f69af90c"
+    "sha256": "95d7d05fd16d24df6b3a980bc7ec980db48b0cba61715daf3135102c583e4293"
   },
   "/images/og/destek.png": {
     "title": "Nasıl yardımcı olabiliriz?",
-    "sha256": "685e96c45a9745e8c9df78027ecc24dc99452e6bffab916eca382704fa23ff4f"
+    "sha256": "756aa9cbaf10d3b885b124692d65506c2175ed88892be446c6303bfefa3711c7"
   },
   "/images/og/gizlilik.png": {
     "title": "Gizlilik politikası ve KVKK",
-    "sha256": "ac196aa8371f0ab70886e2c2cd8019d60b8857d58a5dc4a82da2d0dc609033f6"
+    "sha256": "f5eb19f3077bd69d17bb4b8ec71be87af98f8051dca16e575d41726ffc4a23a9"
   },
   "/images/og/kullanim-kosullari.png": {
     "title": "Kullanım koşulları",
-    "sha256": "617ca5995bfd50b59549c3bee76dd23f0841ac906b82b94a274c81180606ac98"
+    "sha256": "64618a7583e60ec026ac004c2f7d0545dda97b365cf2d2eff25e5d06d4d39ebf"
   },
   "/images/og/rehber.png": {
     "title": "TUS yazıları",
-    "sha256": "89bb9786560b24e5d69a1129267f33ff98b08046607610f8ca02c5a21b409a02"
+    "sha256": "6e5aaedf37facc6fe8840b0412bb2eb04a282291f378c4176b7a790b4ecc49e0"
   },
   "/images/og/tus-cikmis-sorular-ve-analiz.png": {
     "title": "TUS çıkmış sorular: hangi branştan kaç soru çıktı?",
-    "sha256": "ef0167cac0fb95de1fe96127095d4fdd69941a546673e82117d11f57978bbbea"
+    "sha256": "8d6017493b247ee905777e973c1ee86861898276dc634addfa29b5683c3f885a"
   },
   "/images/og/tus-taban-puanlari-ve-kontenjan.png": {
     "title": "2025–2026 TUS taban puanları ve kontenjanlar",
-    "sha256": "08abe6556a5d16c1274f66aaf7a30b8dbe93d6511b967ceae800e9f08079c29d"
+    "sha256": "a6083bc1bc3c7935ed881d36d823033f4084bb4bce7d87b484ea18957f98d7c2"
   },
   "/images/og/tus-spot-bilgiler.png": {
     "title": "TUS spot bilgiler nasıl kalıcı çalışılır?",
-    "sha256": "2561d2fb121b51c64cdae9ed3da29ec5f595a8c9d5bcd02db6012b00bc2fa3e5"
+    "sha256": "8635198a43a09bc5af828dbc646691aac44c92dc381f7bb87d7490736d3a36e1"
   },
   "/images/og/tus-icin-ankimobile-alternatifi.png": {
     "title": "TUS için iPhone’da AnkiMobile alternatifi var mı?",
-    "sha256": "244954b8934923113b254111f8f990631e14f15a71417f4de754616cc0712358"
+    "sha256": "76e305111f23715246867c1ba04406e329e723824f02cac502d63d447dffa5a3"
   },
   "/images/og/yardim/tusankim-nedir.png": {
     "title": "TusAnkim nedir?",
-    "sha256": "2fd6ea1e96fdc48e4342fa5edcad07808a486e510c20a71bf18d6312263102c5"
+    "sha256": "4ccf2e84abff89c17b77d1e1372da04554a91f3c9099a574ab08724b4214441e"
   },
   "/images/og/yardim/temel-kavramlar.png": {
     "title": "Temel kavramlar",
-    "sha256": "354410c80c60031a6bd3bfee8ea6a281d207a0d0a0f628977a83fe70c832b94b"
+    "sha256": "8ef17edff5c58f2b0424fc111581bcfda21b62428db0d07bc1088b55b95c6156"
   },
   "/images/og/yardim/hizli-baslangic.png": {
     "title": "Hızlı başlangıç",
-    "sha256": "ebb2912d67d08d5fe410a225f4f6d9e70934a5ec6bde42323e7b1f259a639c1e"
+    "sha256": "0fb0251ca9a97531dfdebfb3f6280cabdc88be1941e5744cc0a02871ec9904ce"
   },
   "/images/og/yardim/desteler.png": {
     "title": "Desteler",
-    "sha256": "6d2fae5aa03925dcc132e46f9134fb1ce84f596923ac0b19cc9b539111c48ef9"
+    "sha256": "27e2aede7c04fab34dff72a220c096f93c3998cff1869a191542a1484e779c50"
   },
   "/images/og/yardim/calisma-ekrani.png": {
     "title": "Çalışma ekranı",
-    "sha256": "0de51b80ceab2585adb232c69770dc23abeb123f89ee92ff742c684d36bea6f1"
+    "sha256": "8ed6d49cedcde5d5a0436e562145f3fab07f8776211b27029b9e8bb464527273"
   },
   "/images/og/yardim/deste-secenekleri.png": {
     "title": "Deste seçenekleri",
-    "sha256": "d03726a7fff6e5cef612c9fe40646121644fdc4e3f9e6f3b02d7e6745e9f1a5c"
+    "sha256": "d8fe457f8c975cb4290b421c7a9f573cfeeca9ad198c2804d3689fc4c6037865"
   },
   "/images/og/yardim/fsrs.png": {
     "title": "FSRS",
-    "sha256": "e6251c293b53a4cd0d9f80f50a9d56a7d0740678a58ef51711912ecbb44ad3e2"
+    "sha256": "f1169eec03f681636e445b003c9a7579d1697903ff38ef9fd233ce1c2d617b1d"
   },
   "/images/og/yardim/kart-ekleme.png": {
     "title": "Kart ekleme ve düzenleme",
-    "sha256": "9aa4c97068edc42374eb8f92b849d0625c826f54b4aa543c9c0acd9f6af7e5e4"
+    "sha256": "c6b99b97e108125193b8838e433d0e1cec8188782e1f6c9f53492dd1eb06734f"
   },
   "/images/og/yardim/not-turleri.png": {
     "title": "Not türleri ve kart şablonları",
-    "sha256": "35791805ec50148865fcc5baa43564bb0607a00528f332bca59a273a0adf03a2"
+    "sha256": "8b58e4ec220e21e85be6f8b3b48631df5e1f34ad66808970f03ac3210f2a8207"
   },
   "/images/og/yardim/kartlarim-ve-arama.png": {
     "title": "Kartlarım ve arama",
-    "sha256": "77689f62b3d4ec8fd2bb8fe9382a62950ed693a17f5c30d9505635feacc1bc11"
+    "sha256": "23302ee79694211ac2f246905772260030b1387cc4ce187e00cf4149a8d6071e"
   },
   "/images/og/yardim/filtrelenmis-deste.png": {
     "title": "Filtrelenmiş deste ve özel çalışma",
-    "sha256": "436e1ca1460f3a81a0d9a8bf2a564eb1f683e4c201043d77e0aa13ac54c33218"
+    "sha256": "45aae7f75b3a3df083ab3f5bfb3c42c395eed40b17a8b1b3ed136863d30906a9"
   },
   "/images/og/yardim/istatistikler.png": {
     "title": "İstatistikler",
-    "sha256": "3e6cb6278046f8f5105f9ebc922266b50081f297171c3c4ef0406517d67c0e43"
+    "sha256": "378649769d3afb85b66346aed2bfa29411995733175e25feb99a93bfddf06d69"
   },
   "/images/og/yardim/kronometre.png": {
     "title": "Kronometre ve çalışma takvimi",
-    "sha256": "c7cb5c80968683a76c9c469e8cedcb0ee33f23e0ff79b215e98b874839048384"
+    "sha256": "9a949d2c47127f159ad452c09ef9d08d64e962b241215532101c605b47df7362"
   },
   "/images/og/yardim/ice-disa-aktarma.png": {
     "title": "İçe ve dışa aktarma",
-    "sha256": "cb776564879ea9c91fcfa90483618f4fe31c0864ef6ad95d42454b109f07d12c"
+    "sha256": "1bf7aa56152ec35d3cb489ddd6ddbb79c03eb2b4a12df4debdde0d0ce3fe4125"
   },
   "/images/og/yardim/yedekler.png": {
     "title": "Yedekler ve bakım",
-    "sha256": "46ea6cc666ebe373f466a5458be37bfa798749f92e389b6ca6a2422fccea6270"
+    "sha256": "b2b87b5953c5e0c8c5dfb77b13ca25d28154cb74a6e5c27eb8905b2d3ec65efc"
   },
   "/images/og/yardim/ayarlar.png": {
     "title": "Ayarlar",
-    "sha256": "29bfb75171f3c71fccc59c11a40839563e27e3b8c3b33bf61443dec0ab5436d2"
+    "sha256": "831ab9a6d5a2632f21b833877507b3e6de9a22aaa0792392039dde1688be1f41"
   },
   "/images/og/yardim/tus-kartlari.png": {
     "title": "TUS Kartları paketi",
-    "sha256": "631f937634a21185c77d4fcd056bbca34373dc829ee85fd54978966a9e5ad27f"
+    "sha256": "d9277bdfb2d16334311ec791d7f6afb39b6df7bb1c2af0294e701b9bcfc9e8eb"
   },
   "/images/og/yardim/kisayollar.png": {
     "title": "Kısayollar ve otomasyon",
-    "sha256": "ff9fe9da80d788a9f585b29dcd4a2c75f885225591be2f8a197468fd07f74d4f"
+    "sha256": "4c5c1c360fceabac2940071f513c9a4c67aa8fda5b63fdcdf1c1558bdfca3336"
   },
   "/images/og/yardim/anki-ile-kullanma.png": {
     "title": "Anki ile birlikte kullanma",
-    "sha256": "f494a8c4167c63981097a691d54815bff8584e4b8482c2881c6817374183504a"
+    "sha256": "c3c1e9babcaf643a27b6f0ebc2d72346adc9de5c682b28e7fdcafc5ea5ff94d8"
   },
   "/images/og/yardim/sss.png": {
     "title": "Sorun giderme",
-    "sha256": "3df995e32b31872069baf10696f31118247ac9bd8dc9ba34de12239065061590"
+    "sha256": "74e0cb1bfb39385a2c23460197ad69f8210a556dfc24d68fa11ab8ea15884bd3"
   },
   "/images/og/yardim/sozluk.png": {
     "title": "Sözlük",
-    "sha256": "ce2e73bc484d6a83c779698d6fcfc893ee0e47d1ea4b11fa4a0b0b28330ed9da"
+    "sha256": "b6e15590e815433db6af7953023722449c327ecf4c99ed6ae89375ba48628bc3"
   },
   "/images/og/rehber/tusta-kac-kart-calisilmali.png": {
     "title": "TUS’ta kaç kart çalışılmalı? Mega deste kıyası",
-    "sha256": "7d2247b3bc0812d079599e17d07741eae607f9efd2c3879a20c362ae45c60e95"
+    "sha256": "81a17d5dddd658843907e85d506a7a670673168007a3eba713a0ff188d561dd7"
   },
   "/images/og/rehber/tus-icin-fsrs-6-nedir.png": {
     "title": "TUS için FSRS-6 nedir? SM-2’den farkı",
-    "sha256": "4d01304795a29008ec2ceeafe843497b58c0e93e57ad63c77968e3078d5a9fb8"
+    "sha256": "050177d11f3b016620c693dbb5c7979294d1483ed8c8d6662dd11f06d438007d"
   },
   "/images/og/rehber/tus-icin-anki-uyumlu-sistem.png": {
     "title": "TUS için Anki uyumlu sistem nasıl kullanılır?",
-    "sha256": "1606013eab3f95f5dd6870407851243ceb6d876b3cda660b96283533f8089ebb"
+    "sha256": "b46ce9a6c2b365ab4e962167277f644223b03c4a613a138287d8c74db339ada0"
   },
   "/images/og/rehber/tus-puani-nasil-hesaplanir.png": {
-    "title": "TUS puanı nasıl hesaplanır? %5 kesinti kuralı",
-    "sha256": "8d6e4735f156c2e297c792df920cae6f355f24f83dded2ff50eefd75606bd610"
+    "title": "TUS puan kuralları: %5 kesinti ve 45 barajı",
+    "sha256": "d458f381d2bf5ebd11e7312421024e7af5f9e32c9d4c3e0bdacbe86b6ea15170"
   },
   "/images/og/rehber/2027-tus-tarihleri-ve-calisma-plani.png": {
-    "title": "2027 TUS tarihleri ve kalan güne göre plan",
-    "sha256": "bd4d5eb61215ca2f5285317abf694c01242ba1e9f77bd8bc8496900436894039"
+    "title": "2027 TUS takvimi ve döneme göre tempo",
+    "sha256": "00b74cac2a32714b5262b79bffd99e60424324b9d678c14b6c6381fdd1081d7f"
   },
   "/images/og/rehber/tus-calisirken-dogru-bilinen-7-yanlis.png": {
     "title": "TUS çalışırken doğru bilinen 7 yanlış",
-    "sha256": "8f2eedd26d49f10151f632d5b99a93faca717ce4540be6b67d3a8481c51659cf"
+    "sha256": "cfc194413c5d07067255d16d472d8e30e00a5a3a57f64fd9d939a4bb832aa584"
   },
   "/images/og/rehber/tusankim-ucretsiz-mi-nasil-kullanilir.png": {
     "title": "TusAnkim ücretsiz mi? Fiyatlar ve kullanım",
-    "sha256": "7185b95d635ef2d3d104c86ee8f896d72c2cf74b169eb2208f8df0156168999c"
+    "sha256": "e5c999aa7f6e395428bbaa33638e7febb3efa3ca02f0a5127db2169f25190ade"
   },
   "/images/og/rehber/5-sinif-intorn-son-1-ay-tus-programi.png": {
     "title": "5. sınıf, intörn ve son 1 ay TUS programı",
-    "sha256": "c6047be818dbf8026a2437b7496a3bcba5fb5e3b3f754a2d94b971fda328c030"
+    "sha256": "396cf2ecc0440c540cdb76d234913bde84df51250038ea94d36ba80455a657a0"
   },
   "/images/og/rehber/tus-tercihi-nasil-yapilir.png": {
     "title": "TUS tercihi nasıl yapılır? 30 tercih kuralı",
-    "sha256": "230bad9e1b496ba8faca6c96cdec8cd4cd9a3639e96501446c570eabfecb1b87"
+    "sha256": "64dcb2b407ebf4521a3a27e1e2d06d00442fd4eec77f4d45161f94c9197622a1"
   },
   "/images/og/rehber/tus-yabanci-dil-sarti.png": {
     "title": "TUS yabancı dil şartı: 50 puan ve 5 yıl kuralı",
-    "sha256": "d8a0dd1bc38ffcf4065472a7ac52dbca5e3d52815412af0ebca719e5d435f841"
+    "sha256": "b9fe6c58400aba365cb134cc1174aafff1af76cedb87ec0283e53512093d85ab"
   },
   "/images/og/rehber/tusa-2-ay-kala-ne-yapmali.png": {
     "title": "TUS’a 2 ay kala ne yapmalı? 8 haftalık plan",
-    "sha256": "1fa7b5cb6bf6e429ce7b8f10df28d68d84952d0249ee41fbea4aec31c68986ff"
+    "sha256": "a865514e6db69a6b0421e5f7b7dd5ed09cba1b7b977256f113a3de949785bf57"
   },
   "/images/og/rehber/tus-sinav-gunu-ne-goturulur.png": {
     "title": "TUS sınav günü ne götürülür? Kimlik ve yasaklar",
-    "sha256": "fe06deecaf6508558ca7115c1d23693120e9a70e6f219c70f24d989207ee6e0f"
+    "sha256": "40c7501d584ae3ec19f2fe7661ddb42933b07ea4d62815081a31492662999786"
   },
   "/images/og/rehber/tus-hangi-dersten-kac-soru-cikar.png": {
     "title": "TUS’ta hangi dersten kaç soru çıkar? 200 soru",
-    "sha256": "512a9d80d51726659b6b3a3863d0da1211e03a4b0b04fb87ef278f5520d52487"
+    "sha256": "ee93f9999af2400521cb2d9da09626cab338a813073cc0209d956844ec477997"
   },
   "/images/og/rehber/tus-ders-ders-kart-destegi.png": {
     "title": "TUS’ta ders ders kart desteği: 11 ders",
-    "sha256": "fe6d6ca988672df587dd720eeca3bdd9b38a21e2ec93f0cf51fc61468e6f0f60"
+    "sha256": "a34b5061fe4680005ca8981b4a13d262a31bfd3c79ca3ac05ca210518f4298d1"
   },
   "/images/og/rehber/tus-ek-yerlestirme-nedir.png": {
     "title": "TUS ek yerleştirme nedir? Başvuru şartları",
-    "sha256": "2e2bb83fc1d4b60c5f56ff49af9baf06e208b74067c27f0a340a771ad5c21209"
+    "sha256": "9973da2a9f4b2cdb05a0330d2b21b7736a2a15343bb9b35a176c9b897abb0836"
   },
   "/images/og/rehber/tus-yuzde-5-puan-kesintisi.png": {
     "title": "TUS’ta %5 puan kesintisi kimlere uygulanır?",
-    "sha256": "8336a0adeb57d67de48e7a108b879367a57789383f4744ec0e25dc848baa5149"
+    "sha256": "94db4c881c34df0b3955a58bbd147ed38a7b62fdf31f2b63ac7c474c43652c9a"
   },
   "/images/og/rehber/tus-sinavinda-sure-yonetimi.png": {
     "title": "TUS’ta 135 dakika nasıl yönetilir? Tur planı",
-    "sha256": "1d74f0d8c25b66e3dce114140f968dc2766ec468b4607d82b0aa68d9c4296b09"
+    "sha256": "2c5823779695e7f76c7a496775ed887f418ab6c41475ab0a122671f0113b9f29"
   },
   "/images/og/rehber/tus-son-hafta-ve-son-3-gun.png": {
     "title": "TUS’tan önce son hafta ve son 3 gün planı",
-    "sha256": "acb53ce883c71deebb53e387634d021612ab3bd8d5e7d58d62016c77a8e28bfa"
+    "sha256": "3da49ed308936bc35bcb825b173836226e47784a7db6abb3d721151f5d428d25"
   },
   "/images/og/rehber/tus-basvurusu-nasil-yapilir.png": {
     "title": "TUS başvurusu nasıl yapılır? AİS ve tarihler",
-    "sha256": "38574e740b08cbfbd8fc3c12894808dd582d715e49ebf56750fb9f2ffc02c6dc"
+    "sha256": "b967808d3c72d2a163b64f3fe1965c7efceac545606928c50513db17b7f545f8"
   },
   "/images/og/rehber/tus-deneme-analizi-ve-hata-defteri.png": {
     "title": "TUS deneme analizi: yanlışları karta çevirme",
-    "sha256": "138fd75a9c9b513955c8eff436ccfbe0ec10e8bd593b8b40a3188166cd08dd37"
+    "sha256": "b1a6267183b6c7e7a6093e72d64c768ad6b4223166298b5dc7e780a781cf6bed"
   }
 }
