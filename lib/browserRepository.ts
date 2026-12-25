@@ -317,47 +317,26 @@ export function getBrowserRowIdsMatchingText(query: BrowserCardQuery, searchQuer
     const db = getDB();
     // The typed search and the marked/state/tag filters share one pass over the collection.
     const matchingIds = new Set(matchingCollectionCardIdsForAll([rawQuery, ...browserFilterSearches(query)]));
+    if (matchingIds.size === 0) return [];
     const where = buildBrowserWhere(query, { includeSearchFilters: false });
     const sortSql = BROWSER_SORT_SQL[query.sortKey ?? 'sortField'];
     const direction = query.descending ? 'DESC' : 'ASC';
-    const rows = db.getAllSync<{
-        cardId: number;
-        noteId: number;
-        noteTypeId: number;
-        deckName: string;
-        ord: number;
-        type: number;
-        queue: number;
-        due: number;
-        ivl: number;
-        factor: number;
-        reps: number;
-        lapses: number;
-        flags: number;
-        createdAt: number;
-        noteEditedAt: number;
-        ankiData: string | null;
-        lastReview: number | null;
-        odue: number | null;
-    }>(
-        `SELECT
-            c.id AS cardId,
-            c.noteId AS noteId,
-            n.noteTypeId AS noteTypeId,
-            d.name AS deckName,
-            c.ord AS ord, c.type AS type, c.queue AS queue, c.due AS due,
-            c.ivl AS ivl, c.factor AS factor, c.reps AS reps, c.lapses AS lapses,
-            c.flags AS flags, c.created_at AS createdAt,
-            n.updated_at AS noteEditedAt,
-            ${cardJsonSql('$.ankiData')} AS ankiData,
-            ${cardJsonSql('$.lastReview')} AS lastReview,
-            ${cardJsonSql('$.odue')} AS odue
+    const byRetrievability = query.sortKey === 'retrievability' && query.tableMode !== 'notes';
+    // A search usually finds few cards, and then only those are put in order; otherwise every card
+    // in scope is, and the ones found are picked out below. Only what the list needs is read: the
+    // ids, and the figures retrievability is worked out from when it orders the list.
+    const foundIds = matchingIds.size <= 400 ? [...matchingIds] : [];
+    const foundSql = foundIds.length ? `${where.sql.trim() ? 'AND' : 'WHERE'} c.id IN (${foundIds.map(() => '?').join(', ')})` : '';
+    const rows = db.getAllSync<RetrievabilityInputs & { noteId: number }>(
+        `SELECT c.id AS cardId, c.noteId AS noteId${byRetrievability ? `,
+            c.due AS due, c.ivl AS ivl, ${cardJsonSql('$.odue')} AS odue, ${cardJsonSql('$.ankiData')} AS ankiData` : ''}
          ${BROWSER_FROM}
-         ${where.sql}
+         ${where.sql} ${foundSql}
          ORDER BY ${sortSql} ${direction}, c.id ${direction}`,
         ...where.params,
+        ...foundIds,
     );
-    if (query.sortKey === 'retrievability' && query.tableMode !== 'notes') {
+    if (byRetrievability) {
         const retrievability = retrievabilityByCard(rows);
         rows.splice(0, rows.length, ...sortByRetrievability(
             rows.map((row) => ({ ...row, id: row.cardId })),
