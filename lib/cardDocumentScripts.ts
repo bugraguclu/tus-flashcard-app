@@ -59,7 +59,10 @@ export const HEIGHT_REPORTER = `(function(){
         var height = body.scrollHeight;
         if (card) {
             var rect = card.getBoundingClientRect();
-            height = rect.height;
+            // Down to the card's bottom edge from the top of the page, not the card's own height:
+            // a top margin on its first line collapses through the card and pushes the whole box
+            // down, so a frame of rect.height would cut that much off the last line.
+            height = Math.max(rect.height, rect.bottom + (window.pageYOffset || 0));
             var end = sentinel();
             if (end) {
                 var trailing = rect.bottom - end.getBoundingClientRect().top;

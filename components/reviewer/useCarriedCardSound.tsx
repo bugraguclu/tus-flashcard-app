@@ -13,7 +13,8 @@ interface CardView {
 interface Options {
     /** The card and side on screen, e.g. `42:answer`; null when no card is shown. */
     sideId: string | null;
-    cardId: number | null;
+    /** Names the web view that shows the side; sides with the same name are shown by one view. */
+    viewId: string;
     interruptAudioOnAnswer: boolean;
     /** Props of the card view on screen this render; null when no card document is shown. */
     liveProps: CardViewProps | null;
@@ -32,12 +33,12 @@ interface Options {
  * Render `carriedView` and the live view (keyed `liveKey`) as siblings in one parent, so the
  * view moves between the two places without being remounted.
  */
-export function useCarriedCardSound({ sideId, cardId, interruptAudioOnAnswer, liveProps, liveSoundPlayingRef, gate }: Options) {
+export function useCarriedCardSound({ sideId, viewId, interruptAudioOnAnswer, liveProps, liveSoundPlayingRef, gate }: Options) {
     const [renderedSideId, setRenderedSideId] = useState(sideId);
     const [generation, setGeneration] = useState(0);
     const [carried, setCarried] = useState<CardView | null>(null);
     const committedRef = useRef<CardView | null>(null);
-    const liveKey = `card-webview-${cardId ?? 'none'}-${generation}`;
+    const liveKey = `card-webview-${viewId}-${generation}`;
 
     // Decided while rendering the new side, before React commits it: by the time an effect runs
     // the old view would already be unmounted, and its sound with it.

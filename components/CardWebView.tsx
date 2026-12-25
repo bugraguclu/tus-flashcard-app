@@ -11,6 +11,7 @@ import { useIsDarkTheme, useThemeColors } from '../constants/theme';
 import { CARD_CONTENT_CSP_META, CARD_WEBVIEW_ORIGIN_WHITELIST, safeExternalCardUrl } from '../lib/cardContentSecurity';
 import { isLocalMediaDocumentUrl, localMediaFileFromUrl } from '../lib/localMediaDocument';
 import { useLocalMediaWebViewSource } from '../hooks/useLocalMediaWebViewSource';
+import { useWebContentRecovery } from '../hooks/useWebContentRecovery';
 import { localMediaFilename } from '../lib/mediaAttachment';
 import { confirm } from '../lib/confirm';
 import { useI18n } from '../hooks/useI18n';
@@ -353,8 +354,12 @@ export default function CardWebView({
     }, [l]);
     const { open: openAttachment, viewer: attachmentViewer } = useAttachmentViewer();
 
-    // A new card starts unmeasured so the previous card's height is never reused.
-    useLayoutEffect(() => { setContentHeight(null); }, [card.id, card.ord]);
+    const { attempt: webContentAttempt, recover: recoverWebContent } = useWebContentRecovery();
+
+    // In a browser a new card starts unmeasured. On iPhone one WebView shows card after card and
+    // every document it loads reports its own height, so the frame waits for that report: two cards
+    // with the same text are one document, which is not loaded, or measured, a second time.
+    useLayoutEffect(() => { if (Platform.OS === 'web') setContentHeight(null); }, [card.id, card.ord]);
 
     // Web media lives in IndexedDB, so bare filename refs must be swapped for object
     // URLs asynchronously; until that resolves the raw html renders (text is intact,
@@ -666,7 +671,16 @@ export default function CardWebView({
     return (
         <>
             <WebView
+                // Text interaction is fixed when a WebView is created, so a protected card and an
+                // open one never share a view.
+                key={`${copyProtected ? 'protected' : 'open'}-${webContentAttempt}`}
                 ref={webViewRef}
+                onContentProcessDidTerminate={() => {
+                    // Whatever was playing ended with the process.
+                    audioActiveRef.current?.(false);
+                    mediaPlayingRef.current?.(false);
+                    recoverWebContent();
+                }}
                 originWhitelist={CARD_WEBVIEW_ORIGIN_WHITELIST}
                 source={nativeSource}
                 dataDetectorTypes="none"

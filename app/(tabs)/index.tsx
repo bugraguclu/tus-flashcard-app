@@ -85,6 +85,7 @@ import { canReplayCardAudio, reviewerPlaybackScope, type ReviewerPlaybackScope }
 import { AvSequencer, avPlaybackOrder } from '../../lib/reviewerAvSequence';
 import { useReviewerAutoplay } from '../../lib/reviewerAutoplay';
 import { CarriedSoundGate } from '../../lib/reviewerCarriedSound';
+import { reviewerCardViewId } from '../../lib/reviewerCardView';
 import { useCarriedCardSound } from '../../components/reviewer/useCarriedCardSound';
 import ReviewerLeechNotice, { type ReviewerLeechNoticeState } from '../../components/reviewer/ReviewerLeechNotice';
 import { CardOptionsMenu } from '../../components/CardOptionsMenu';
@@ -2724,7 +2725,7 @@ export default function StudyScreen() {
     } : null;
     const { liveKey: liveCardViewKey, carriedView: carriedCardView } = useCarriedCardSound({
         sideId: currentCard ? `${currentCard.cardId}:${showingAnswer ? 'answer' : 'question'}` : null,
-        cardId: currentCard?.cardId ?? null,
+        viewId: reviewerCardViewId(currentCard?.cardId ?? null, Platform.OS, typeAnswerInCard),
         interruptAudioOnAnswer: settings.interruptAudioOnAnswer,
         liveProps: liveCardViewProps,
         liveSoundPlayingRef,
