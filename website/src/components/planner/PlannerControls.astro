@@ -27,40 +27,11 @@ const defaultBudgetStyle = `--attr-min:${PLANNER_LIMITS.minBudgetMin};--attr-max
   data-planner-form
   novalidate
 >
-  <!-- 1. Planning Mode -->
-  <fieldset class="space-y-2">
-    <legend class="text-sm font-semibold text-ink">1. Planlama yöntemi</legend>
-    <div class="grid grid-cols-2 gap-2 items-stretch">
-      <div>
-        <input
-          type="radio"
-          id="mode-exam"
-          name="plan-mode"
-          value="exam"
-          class="visually-hidden"
-          checked={initial.input.mode === 'exam'}
-        />
-        <label for="mode-exam" class="seg-radio-label w-full h-full">Sınava göre hesapla</label>
-      </div>
-      <div>
-        <input
-          type="radio"
-          id="mode-time"
-          name="plan-mode"
-          value="time"
-          class="visually-hidden"
-          checked={initial.input.mode === 'time'}
-        />
-        <label for="mode-time" class="seg-radio-label w-full h-full">Günlük süreye göre</label>
-      </div>
-    </div>
-  </fieldset>
-
-  <!-- 2. Target Exam / Horizon -->
-  <div class="space-y-2.5 pt-4 border-t border-lineLight">
+  <!-- Exam date / horizon -->
+  <div class="space-y-2.5">
     <div class="flex items-baseline justify-between gap-2">
       <label for="plan-days" class="text-sm font-semibold text-ink">
-        2. Sınava kalan süre
+        Sınava kalan süre
       </label>
       <span class="display text-lg text-teal tabular-nums" data-days-val>{initial.input.days} gün</span>
     </div>
@@ -138,9 +109,10 @@ const defaultBudgetStyle = `--attr-min:${PLANNER_LIMITS.minBudgetMin};--attr-max
     </p>
   </div>
 
-  <!-- 3. Study Scope & Course Picker -->
-  <fieldset class="space-y-2.5 pt-4 border-t border-lineLight">
-    <legend class="text-sm font-semibold text-ink">3. Çalışma kapsamı</legend>
+  <!-- Study scope & course picker. The rule sits on the wrapper: on a fieldset it runs through the legend. -->
+  <div class="pt-5 border-t border-lineLight">
+  <fieldset class="space-y-2.5">
+    <legend class="text-sm font-semibold text-ink">Çalışılacak kartlar</legend>
     <div class="grid grid-cols-2 gap-2 items-stretch">
       <div>
         <input type="radio" id="scope-all" name="plan-scope" value="all" class="visually-hidden" checked />
@@ -208,12 +180,42 @@ const defaultBudgetStyle = `--attr-min:${PLANNER_LIMITS.minBudgetMin};--attr-max
       </div>
     </div>
   </fieldset>
+  </div>
 
-  <!-- 4a. Daily New Cards Pace (Exam mode) -->
-  <div class="space-y-2 pt-4 border-t border-lineLight" data-pace-block>
+  <!-- Daily amount: a number of new cards, or a time budget -->
+  <div class="space-y-4 pt-5 border-t border-lineLight">
+  <fieldset class="space-y-2">
+    <legend class="text-sm font-semibold text-ink">Günlük çalışma</legend>
+    <div class="grid grid-cols-2 gap-2 items-stretch">
+      <div>
+        <input
+          type="radio"
+          id="mode-exam"
+          name="plan-mode"
+          value="exam"
+          class="visually-hidden"
+          checked={initial.input.mode === 'exam'}
+        />
+        <label for="mode-exam" class="seg-radio-label w-full h-full">Kart sayısına göre</label>
+      </div>
+      <div>
+        <input
+          type="radio"
+          id="mode-time"
+          name="plan-mode"
+          value="time"
+          class="visually-hidden"
+          checked={initial.input.mode === 'time'}
+        />
+        <label for="mode-time" class="seg-radio-label w-full h-full">Süreye göre</label>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="space-y-2" data-pace-block>
     <div class="flex flex-wrap items-center justify-between gap-2">
       <label for="plan-pace" class="text-sm font-semibold text-ink">
-        4. Günlük yeni kart sayısı
+        Günlük yeni kart
       </label>
       <span class="display text-lg text-teal tabular-nums" data-pace-val>
         {initial.input.newPerDay} yeni / gün
@@ -250,11 +252,10 @@ const defaultBudgetStyle = `--attr-min:${PLANNER_LIMITS.minBudgetMin};--attr-max
     </div>
   </div>
 
-  <!-- 4b. Daily Time Budget (Time-Budget mode) -->
-  <div class="space-y-2 pt-4 border-t border-lineLight" data-budget-block hidden>
+  <div class="space-y-2" data-budget-block hidden>
     <div class="flex flex-wrap items-center justify-between gap-2">
       <label for="plan-budget" class="text-sm font-semibold text-ink">
-        4. Kartlara günde ayrılacak süre
+        Kartlara günde ayrılacak süre
       </label>
       <span class="display text-lg text-teal tabular-nums" data-budget-val>
         {formatDurationTr(initial.input.maxMinutes)} / gün
@@ -283,11 +284,25 @@ const defaultBudgetStyle = `--attr-min:${PLANNER_LIMITS.minBudgetMin};--attr-max
     </p>
   </div>
 
-  <!-- 5–7. Weekly Cadence, Buffer Days & Target Retention -->
-  <div class="space-y-4 pt-4 border-t border-lineLight">
+  </div>
+
+  <!-- Fine settings: good defaults, so they stay folded; the summary always shows the current values -->
+  <details class="planner-details border-t border-lineLight">
+    <summary class="cursor-pointer list-none flex items-center justify-between gap-3 min-h-[2.75rem] py-3 select-none">
+      <span>
+        <span class="block text-sm font-semibold text-ink">Diğer ayarlar</span>
+        <span class="block mt-0.5 text-sm text-inkMuted tabular-nums" data-fine-summary>
+          Haftada {initial.input.studyDaysPerWeek} gün · son {initial.input.bufferDays} gün yalnız tekrar · hedef hatırlama %{initial.input.retention}
+        </span>
+      </span>
+      <svg class="details-chevron shrink-0 text-inkMuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </summary>
+  <div class="space-y-6 pt-2 pb-1">
     <fieldset class="space-y-2">
       <legend class="text-sm font-semibold text-ink">
-        5. Haftalık yeni kart günü
+        Yeni kart açılan gün sayısı
       </legend>
       <div class="planner-options gap-2 items-stretch">
         {[
@@ -318,7 +333,7 @@ const defaultBudgetStyle = `--attr-min:${PLANNER_LIMITS.minBudgetMin};--attr-max
 
     <fieldset class="space-y-2">
       <legend class="text-sm font-semibold text-ink">
-        6. Sınav öncesi tampon (yalnız tekrar)
+        Sınavdan önce yalnız tekrar yapılacak süre
       </legend>
       <div class="planner-options planner-options-compact gap-2 items-stretch">
         {[
@@ -346,7 +361,7 @@ const defaultBudgetStyle = `--attr-min:${PLANNER_LIMITS.minBudgetMin};--attr-max
 
     <fieldset class="space-y-2">
       <legend class="text-sm font-semibold text-ink">
-        7. <span lang="en">FSRS-6</span> hedef hatırlama oranı
+        Hedef hatırlama oranı
       </legend>
       <div class="planner-options gap-2 items-stretch">
         {[
@@ -371,17 +386,7 @@ const defaultBudgetStyle = `--attr-min:${PLANNER_LIMITS.minBudgetMin};--attr-max
         ))}
       </div>
     </fieldset>
-  </div>
-
-  <!-- Optional Advanced: Already completed cards -->
-  <details class="planner-details pt-3 border-t border-lineLight">
-    <summary class="cursor-pointer list-none flex items-center justify-between gap-2 min-h-[2.75rem] text-xs font-bold text-teal hover:text-tealDark select-none">
-      <span>İleri ayar: şimdiye kadar bitirilen kartlar</span>
-      <svg class="details-chevron shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="m6 9 6 6 6-6" />
-      </svg>
-    </summary>
-    <div class="pt-2 pb-1 space-y-2">
+    <div class="space-y-2">
       <label for="plan-completed" class="block text-sm font-semibold text-ink">
         Daha önce görülen kart sayısı
       </label>
@@ -401,5 +406,14 @@ const defaultBudgetStyle = `--attr-min:${PLANNER_LIMITS.minBudgetMin};--attr-max
         Kalan: {formatTrInt(initial.target.remainingCards)} / {formatTrInt(initial.target.totalCards)} kart
       </p>
     </div>
+  </div>
   </details>
+
+  <!-- Phones: the plan sits below the settings, so its three numbers follow the finger -->
+  <a href="#plan-sonuc" class="plan-peek" data-plan-peek>
+    <span class="tabular-nums" data-peek-text>
+      Günde {initial.activePace} yeni kart, ortalama ~{formatDurationTr(initial.target.avgMinutes)}
+    </span>
+    <span class="plan-peek-go">Planı gör</span>
+  </a>
 </form>

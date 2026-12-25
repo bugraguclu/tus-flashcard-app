@@ -88,7 +88,7 @@ export const DEFAULT_PLANNER_INPUT: PlannerInput = {
   bufferDays: 14,
   studyDaysPerWeek: 7,
   retention: 90,
-  showMega: true,
+  showMega: false,
   chartUnit: 'cards',
   courseOrder: 'temel-first',
 };
@@ -204,7 +204,7 @@ export function clampPlannerInput(raw: Partial<PlannerInput>): PlannerInput {
   const studyDaysPerWeek: StudyDaysPerWeek =
     raw.studyDaysPerWeek === 5 || raw.studyDaysPerWeek === 6 ? raw.studyDaysPerWeek : 7;
   const retention: PlannerRetention = raw.retention === 85 || raw.retention === 93 ? raw.retention : 90;
-  const showMega = typeof raw.showMega === 'boolean' ? raw.showMega : true;
+  const showMega = typeof raw.showMega === 'boolean' ? raw.showMega : false;
   const chartUnit = raw.chartUnit === 'minutes' ? 'minutes' : 'cards';
   const courseOrder: CourseOrder =
     raw.courseOrder === 'klinik-first' || raw.courseOrder === 'high-yield' ? raw.courseOrder : 'temel-first';
@@ -592,7 +592,7 @@ function classifyVerdict(
 
     return {
       tone: 'danger',
-      badge: 'İlk tur sınava yetişmiyor',
+      badge: 'İlk tur sınava yetişmemektedir',
       title: `Bu tempoyla sınava kadar ${formatTrInt(target.introduced)} / ${formatTrInt(target.remainingCards)} kart (%${seenPct}) açılmaktadır.`,
       detail: canFixPace
         ? `Tüm kartların ${finishDeadlinePhrase} bitirilmesi için ${cadenceText} en az ${recommendedPace} yeni kart gerekmektedir.`
@@ -604,7 +604,7 @@ function classifyVerdict(
   if (input.mode === 'time' && !timeBudgetFits) {
     return {
       tone: 'warn',
-      badge: 'Ayrılan süre yetmiyor',
+      badge: 'Ayrılan süre yetmemektedir',
       title: `En düşük ${activePace} yeni kart/gün hızında bile günde ortalama ${formatDurationTr(target.avgMinutes)} gerekmektedir.`,
       detail: 'Hedef hatırlama %85’e indirildiğinde ya da daha az ders seçildiğinde günlük süre kısalmaktadır.',
       fixAction:
@@ -628,7 +628,7 @@ function classifyVerdict(
 
   return {
     tone: 'good',
-    badge: 'Plan sınava yetişiyor',
+    badge: 'Plan sınava yetişmektedir',
     title:
       target.reviewOnlyTailDays > 0
         ? `İlk tur ${target.finishDay}. günde tamamlanır; son ${target.reviewOnlyTailDays} gün yalnızca tekrar ve denemeye ayrılmaktadır.`

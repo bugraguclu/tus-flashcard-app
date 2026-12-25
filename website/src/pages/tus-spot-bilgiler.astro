@@ -56,10 +56,8 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
         TUS spot bilgiler nasıl kalıcı çalışılır?
       </h1>
       <p class="text-inkMuted mt-3 max-w-3xl leading-relaxed">
-        Spot bilgi kartla çalışıldığında cevap gizli olduğu için bilginin önce akıldan getirilmesi gerekmektedir. Aşağıdaki 11 örnek spot kartı sayfada denenebilmektedir.
-        Kartlar <strong>{fmtInt(catalog.totals.cards)} kart</strong>, <strong>{fmtInt(catalog.totals.notes)} not</strong>,
-        <strong>{catalog.totals.courses} ders</strong> ve <strong>{catalog.totals.topicSubdecks} konu alt destesi</strong> içeren arşivin
-        2026/2 sınavı öncesindeki sürümünden seçilmiştir.
+        Her kartta bir bilgi gizlidir: cevap önce akıldan verilmekte, sonra açılıp kontrol edilmektedir. Aşağıdaki {demoCards.length} kart
+        üyelik gerekmeden denenebilmektedir.
       </p>
     </div>
   </section>
@@ -216,7 +214,6 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
           Katalogda <strong>12 ders</strong> bulunmaktadır: <strong>{fmtInt(catalog.totals.temelCards)} Temel</strong>, <strong>{fmtInt(catalog.totals.klinikCards)} Klinik</strong> ve
           <strong>{fmtInt(catalog.totals.karmaCards)} Karma</strong> (<em>Deneme ve Soru</em>) kart.
           Çıkmış soru referans analizi <strong>11 TUS dersi</strong> üzerinden yapılmıştır ve karma <em>Deneme ve Soru</em> destesini içermemektedir.
-          Katalogdaki FHE kısaltması Fizyoloji, Histoloji ve Embriyoloji derslerini ifade etmektedir.
         </p>
       </div>
 
@@ -232,27 +229,26 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
           </caption>
           <thead>
             <tr class="border-b border-line text-xs font-semibold text-inkMuted">
-              <th scope="col" class="py-3.5 px-4">Ders</th>
-              <th scope="col" class="py-3.5 px-4">Grup</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Kart</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Not</th>
-              <th scope="col" class="py-3.5 px-4 tabular-nums">Alt deste</th>
-              <th scope="col" class="py-3.5 px-4 min-w-[18rem]">En çok kartı olan alt konular</th>
+              <th scope="col" class="py-3.5 pr-4">Ders ve en çok kartı olan konular</th>
+              <th scope="col" class="hidden sm:table-cell py-3.5 px-4">Grup</th>
+              <th scope="col" class="py-3.5 pl-4 sm:px-4 text-right">Kart</th>
+              <th scope="col" class="hidden sm:table-cell py-3.5 px-4 text-right">Not</th>
+              <th scope="col" class="hidden sm:table-cell py-3.5 pl-4 text-right whitespace-nowrap">Alt deste</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-lineLight tabular-nums">
             {catalog.courses.map((course) => (
-              <tr>
-                <th scope="row" class="py-3 px-4 font-semibold text-ink whitespace-nowrap">
-                  {course.name === 'FHE' ? 'FHE (Fizyoloji-Histoloji-Embriyoloji)' : course.name}
+              <tr class="align-top">
+                <th scope="row" class="py-3 pr-4 font-semibold text-ink">
+                  {course.name === 'FHE' ? 'Fizyoloji, Histoloji ve Embriyoloji' : course.name}
+                  <span class="block mt-0.5 text-sm font-normal text-inkMuted leading-relaxed">
+                    {course.topTopics.slice(0, 3).map((t) => `${t.name} (${t.cards})`).join(', ')}
+                  </span>
                 </th>
-                <td class="py-3 px-4 text-xs text-inkMuted">{groupLabel(course.group)}</td>
-                <td class="py-3 px-4 font-semibold text-teal">{fmtInt(course.cards)}</td>
-                <td class="py-3 px-4 text-ink">{fmtInt(course.notes)}</td>
-                <td class="py-3 px-4 text-inkMuted">{course.topicSubdecks}</td>
-                <td class="py-3 px-4 text-xs text-inkMuted">
-                  {course.topTopics.slice(0, 3).map((t) => `${t.name} (${t.cards})`).join(' · ')}
-                </td>
+                <td class="hidden sm:table-cell py-3 px-4 text-inkMuted">{groupLabel(course.group)}</td>
+                <td class="py-3 pl-4 sm:px-4 text-right font-semibold text-ink">{fmtInt(course.cards)}</td>
+                <td class="hidden sm:table-cell py-3 px-4 text-right text-inkMuted">{fmtInt(course.notes)}</td>
+                <td class="hidden sm:table-cell py-3 pl-4 text-right text-inkMuted">{course.topicSubdecks}</td>
               </tr>
             ))}
           </tbody>

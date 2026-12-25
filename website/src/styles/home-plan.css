@@ -16,8 +16,8 @@
 .pa .rakam { font-variant-numeric: tabular-nums; }
 .pa .ikon { width: 1.15em; height: 1.15em; flex: none; display: inline-block; }
 .pa .vt { display: block; font: 600 12.5px/1.2 var(--yazi); color: var(--ikincil); letter-spacing: .1px; }
-.pa .pa-bas h2 { font-size: clamp(1.875rem, 4vw, 2.625rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 700; }
-.pa .pa-lead { display: block; margin-bottom: .5rem; font: 700 12.5px/1.2 var(--yazi); color: var(--yesil); }
+.pa .pa-bas h2 { font-size: clamp(1.875rem, 4vw, 2.625rem); line-height: 1.08; letter-spacing: -.03em; word-spacing: .04em; font-weight: 700; }
+.pa .pa-lead { display: block; margin-bottom: .5rem; font: 700 12.5px/1.2 var(--yazi); color: var(--yesil); letter-spacing: 0; word-spacing: 0; }
 .pa .pa-alt { margin-top: 10px; max-width: 560px; font: 500 16.5px/1.45 var(--yazi); color: var(--ikincil); }
 .pa .aktar-not { margin-top: 12px; padding-top: 12px; border-top: var(--c) solid var(--ayrac); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; font: 500 13px/1.38 var(--yazi); color: var(--ikincil); }
 .pa .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 22px; border-radius: var(--r); background: var(--yesil); color: #fff; border: var(--c) solid var(--yesil-k); box-shadow: 0 2px 0 var(--yesil-k); font: 700 16.5px/1 var(--yazi); letter-spacing: -.1px; white-space: nowrap; transition: transform .08s, box-shadow .08s, background .2s, color .2s; }

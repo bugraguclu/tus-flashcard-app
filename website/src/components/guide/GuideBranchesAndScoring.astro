@@ -98,13 +98,13 @@ const scoreBenchmarks = [
       </div>
       <div class="lg:col-span-5 text-xs text-inkMuted leading-relaxed space-y-2 lg:border-l lg:border-lineLight lg:pl-6">
         <p>
-          <strong class="text-ink">Şeffaflık notu:</strong> Katalogda 12 ders bulunmaktadır (11 TUS dersi + {karmaCourse ? `${num(karmaCourse.cards)} kartlık karma Deneme ve Soru` : 'karma Deneme ve Soru'}).
-          Referans oranları 11 TUS dersi üzerinden, <code>{refSummary.katalogCommit}</code> sürümünde hesaplanmıştır.
+          <strong class="text-ink">Oranların hesabı.</strong> Katalogda 12 ders bulunmaktadır (11 TUS dersi + {karmaCourse ? `${num(karmaCourse.cards)} kartlık karma Deneme ve Soru` : 'karma Deneme ve Soru'}).
+          Referans oranları 11 TUS dersi üzerinden hesaplanmıştır.
           Bu hesap yapay zekâ destekli bir ön değerlendirmedir ve bağımsız hekim editör onayı tamamlanmamıştır.
           {catalog.catalogShaShort !== refSummary.katalogShaShort && ' Dağıtılan paketin içerik özeti bu analizden farklıdır.'}
         </p>
         <p>
-          <strong>2026/2 TUS ayrımı:</strong> Sınavdan 2 gün önceki sürümde (<code>{refSummary.preExam2026_2.commit}</code>)
+          <strong class="text-ink">2026/2 TUS.</strong> Sınavdan 2 gün önceki {refSummary.preExam2026_2.date} sürümünde (sürüm kodu {refSummary.preExam2026_2.commit})
           <strong>{refSummary.preExam2026_2.preExamEvet}/200</strong> soruda çözüm desteği bulunmaktaydı. Güncel katalogda <strong>{refSummary.preExam2026_2.supportedCurrent}/200</strong> çözüm desteği ve
           <strong>{refSummary.preExam2026_2.topicCoverage}/200</strong> konu kapsamı bulunmaktadır.
         </p>

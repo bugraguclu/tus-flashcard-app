@@ -4,6 +4,21 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **İçerik & kanıt sözleşmesi:** `docs/WEBSITE_CONTENT_RULES.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 26 Aralık 2026 — Uygulamaya bağlanan plan ve dal karşılaştırma
+
+- `/calisma-plani/`: görünen ayarlar üçe indi (süre, kartlar, günlük çalışma); kalanlar "Diğer ayarlar" altında,
+  özeti kapalıyken de görünür. "Planı uygulamada aç" planı uygulamanın `/card-plan` ekranına taşır; bağlantıyı
+  ana sayfa asistanıyla ortak `lib/plannerLinks.ts` kurar. Son plan `localStorage`'da kalır (`tusankim:calisma-plani`,
+  sınav tarih olarak saklanır; adresteki plan her zaman öndedir). Ders takvimi tarih aralığı gösterir. 27.341 kartlık
+  desteyle kıyas kapalı başlar. Telefonda sonuç, `.plan-peek` satırıyla ayarların altında görünür.
+- `/tus-taban-puanlari-ve-kontenjan/#dal-karsilastirma`: en çok dört dal, üç dönem, tek ölçek (45–85). Satırlar tablonun
+  `data-*` değerlerinden okunur, ikinci kez gönderilmez; puan alanı tablonunkiyle ortaktır (`puanim`), seçim `dallar`
+  parametresindedir (`lib/branchCompare.ts`, `scripts/branchCompare.ts`).
+- `/tus-spot-bilgiler/`: giriş kısaldı, ders tablosu telefonda yana kaymaz. Kartların başa alınması ve
+  "Bildim / Bilemedim" sınaması denendi, ürün sahibi istemedi (26 Aralık 2026).
+- Numaralı adım rozeti ve büyük harfli bölüm başlığı kullanılmaz.
+- Testler: `website/scripts/planAndCompare.test.ts`.
+
 ## 22 Aralık 2026 — Puan araçları, takvim dosyası ve sadeleşen sayfalar
 
 - `/puan-hesapla/` yeniden kuruldu: `components/scores/` (form, branş merdiveni, deneme kaydı) ve

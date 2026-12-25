@@ -220,6 +220,15 @@ export function formatTrCalendarDate(baseUtcMs: number, offsetDays: number): str
   return `${d.getUTCDate()} ${TR_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
+/** Plan days as dates, "26 Aralık – 14 Şubat": day 1 is today. The year is written only when it is not this one. */
+export function formatTrDayRange(baseUtcMs: number, startDay: number, endDay: number): string {
+  const at = (day: number) => new Date(baseUtcMs + (day - 1) * DAY_MS);
+  const [from, to] = [at(startDay), at(endDay)];
+  const label = (d: Date) => `${d.getUTCDate()} ${TR_MONTHS[d.getUTCMonth()]}`;
+  const text = from.getTime() === to.getTime() ? label(from) : `${label(from)} – ${label(to)}`;
+  return to.getUTCFullYear() === new Date(baseUtcMs).getUTCFullYear() ? text : `${text} ${to.getUTCFullYear()}`;
+}
+
 export function formatTrCalendarDateWithWeekday(baseUtcMs: number, offsetDays: number): string {
   const d = new Date(baseUtcMs + offsetDays * DAY_MS);
   return `${d.getUTCDate()} ${TR_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()} (${TR_WEEKDAYS[d.getUTCDay()]})`;

@@ -18,6 +18,7 @@ import {
   runPlanner,
   todayUtcMs,
 } from '../lib/studyPlanner';
+import { cardPlanLink } from '../lib/plannerLinks';
 import type { PlannerInput, PlannerResult, PlannerRetention, PlannerScope, StudyDaysPerWeek } from '../lib/studyPlanner';
 
 type Step = 1 | 2 | 3 | 'plan';
@@ -336,11 +337,7 @@ export function initHomePlanAssistant(): void {
   };
 
   /** The link that opens this plan in the web app's card-plan route (it confirms before applying). */
-  const appLink = (r: PlannerResult): string => {
-    const params = new URLSearchParams({ gun: String(D.gun), hiz: String(r.activePace), hafta: String(D.hafta), hedef: String(D.hedef), kapsam: D.kapsam });
-    if (D.kapsam === 'custom') params.set('dersler', D.dersler.map((id) => id.replace(/^bka-/, '')).join(','));
-    return `${appUrl}card-plan?${params.toString()}`;
-  };
+  const appLink = (r: PlannerResult): string => cardPlanLink(appUrl, r);
 
   const drawPlan = (): void => {
     const r = plan();

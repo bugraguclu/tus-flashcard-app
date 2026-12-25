@@ -3,6 +3,7 @@ import {
   buildSvgChartGeometry,
   formatDurationTr,
   formatTrCalendarDate,
+  formatTrDayRange,
   formatTrInt,
   formatTrPct,
   scopeDisplayLabel,
@@ -216,10 +217,10 @@ export function renderDayInspectorDom(
           : `${pt.newCards} yeni + ${formatTrInt(pt.reviews)} tekrar`;
 
     const megaPart = res.input.showMega
-      ? ` · Mega deste: ${formatTrInt(pt.megaTotalCards)} kart (~${formatDurationTr(pt.megaMinutes)})`
+      ? ` · Büyük deste: ${formatTrInt(pt.megaTotalCards)} kart (~${formatDurationTr(pt.megaMinutes)})`
       : '';
 
-    refs.dayReadout.textContent = `${clamped}. gün (${dateStr}) · TusAnkim: ${formatTrInt(pt.totalCards)} kart (${phaseNote}, ~${formatDurationTr(pt.minutes)})${megaPart}`;
+    refs.dayReadout.textContent = `${clamped}. gün (${dateStr}) · ${formatTrInt(pt.totalCards)} kart (${phaseNote}, ~${formatDurationTr(pt.minutes)})${megaPart}`;
   }
 
   return clamped;
@@ -229,6 +230,7 @@ export function renderRoadmapTableDom(
   roadmapBody: HTMLElement | null,
   roadmapCount: HTMLElement | null,
   res: PlannerResult,
+  baseUtc: number,
 ): void {
   if (roadmapCount) {
     roadmapCount.textContent = `${res.roadmap.length} ders · ${formatTrInt(res.target.remainingCards)} kart`;
@@ -236,44 +238,28 @@ export function renderRoadmapTableDom(
   if (!roadmapBody) return;
   roadmapBody.replaceChildren();
 
+  const cell = (tag: 'th' | 'td', text: string, className = ''): HTMLTableCellElement => {
+    const el = document.createElement(tag);
+    if (tag === 'th') el.scope = 'row';
+    el.className = className;
+    el.textContent = text;
+    return el;
+  };
+
   for (const item of res.roadmap) {
+    const dates = cell('td', formatTrDayRange(baseUtc, item.startDay, item.endDay));
+    const note = document.createElement('span');
+    note.className = `plan-calendar-note${item.finishesBeforeExam ? '' : ' text-gradeAgain'}`;
+    note.textContent = item.finishesBeforeExam ? `${item.activeDays} çalışma günü` : 'Sınava yetişmez';
+    dates.append(note);
+
     const tr = document.createElement('tr');
-    tr.className = 'border-t border-lineLight';
-
-    const tdCourse = document.createElement('th');
-    tdCourse.scope = 'row';
-    tdCourse.className = 'py-2.5 px-3 font-semibold text-ink text-left';
-    tdCourse.textContent = item.course.name;
-
-    const tdCards = document.createElement('td');
-    tdCards.className = 'py-2.5 px-3 tabular-nums text-inkMuted';
-    tdCards.textContent = formatTrInt(item.remainingCards);
-
-    const tdDays = document.createElement('td');
-    tdDays.className = 'py-2.5 px-3 tabular-nums text-ink whitespace-nowrap';
-    tdDays.textContent = `${item.startDay}–${item.endDay}. gün`;
-
-    const tdSupport = document.createElement('td');
-    tdSupport.className = 'py-2.5 px-3 tabular-nums text-right';
-    if (item.course.kapsamOran !== null) {
-      tdSupport.className += ' font-semibold text-teal';
-      tdSupport.textContent = formatTrPct(item.course.kapsamOran);
-    } else {
-      tdSupport.className += ' text-inkMuted text-xs';
-      tdSupport.textContent = 'Karma';
-    }
-
-    const tdStatus = document.createElement('td');
-    tdStatus.className = 'py-2.5 px-3 text-right text-xs font-semibold whitespace-nowrap';
-    if (item.finishesBeforeExam) {
-      tdStatus.className += ' text-gradeGood';
-      tdStatus.textContent = `${item.activeDays} aktif gün`;
-    } else {
-      tdStatus.className += ' text-gradeAgain';
-      tdStatus.textContent = 'Sınava yetişmez';
-    }
-
-    tr.append(tdCourse, tdCards, tdDays, tdSupport, tdStatus);
+    tr.append(
+      cell('th', item.course.name),
+      dates,
+      cell('td', formatTrInt(item.remainingCards), 'num'),
+      cell('td', item.course.kapsamOran !== null ? formatTrPct(item.course.kapsamOran) : '–', 'num'),
+    );
     roadmapBody.appendChild(tr);
   }
 }

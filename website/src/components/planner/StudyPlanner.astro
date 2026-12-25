@@ -7,7 +7,6 @@ import {
   buildSvgChartGeometry,
   encodePlannerQuery,
   formatDurationTr,
-  formatTrInt,
   runPlanner,
 } from '../../lib/studyPlanner';
 import PlannerControls from './PlannerControls.astro';
@@ -26,7 +25,7 @@ const presetCards = PLANNER_PRESETS.map((preset) => {
 ---
 <section
   id="calisma-plani"
-  class="scroll-mt-24 py-14 sm:py-20 bg-white border-b border-line"
+  class="scroll-mt-24 py-10 sm:py-14 bg-white border-b border-line"
   aria-labelledby="plan-heading"
   data-study-planner
 >
@@ -34,12 +33,10 @@ const presetCards = PLANNER_PRESETS.map((preset) => {
     <!-- Section header -->
     <div class="max-w-3xl reveal">
       <h2 id="plan-heading" class="display text-section tracking-tightest text-ink">
-        Sınava kalan güne göre çalışma temposu
+        Hazır profiller
       </h2>
       <p class="text-inkMuted mt-3 leading-relaxed">
-        Aşağıdaki sayılar elle yazılmamış, {formatTrInt(catalog.totals.cards)} kartın tamamı TusAnkim’in{' '}
-        <span lang="en">FSRS-6</span> simülatöründen geçirilerek hesaplanmıştır. Hazır profillerden biri seçilebilir ya da aşağıdaki planlayıcıda
-        sınav tarihi, dersler, nöbet ve mola günleri ile hedef hatırlama seçilerek kişisel tempo hesaplanabilir.
+        Kalan süreye en yakın profil seçildiğinde aşağıdaki ayarlar o profile göre dolmaktadır. Profil seçmeden doğrudan ayarlardan da başlanabilir.
       </p>
     </div>
 
@@ -49,9 +46,9 @@ const presetCards = PLANNER_PRESETS.map((preset) => {
         const isDefault = preset.id === 'mezun';
         return (
           <li
-            class="preset-card rounded-lg border border-line bg-white p-5 flex flex-col"
+            class="preset-card rounded-lg border border-line bg-white p-4 sm:p-5 flex flex-col"
           >
-            <div class="flex items-center justify-between gap-2 min-h-[1.5rem]">
+            <div class="preset-head flex items-center justify-between gap-x-2 min-h-[1.5rem]">
               <p class="text-sm font-semibold text-inkMuted">{preset.title}</p>
               {preset.examId && (
                 <span
@@ -68,25 +65,19 @@ const presetCards = PLANNER_PRESETS.map((preset) => {
               <span class="text-sm text-inkMuted">yeni kart / gün</span>
             </p>
             <ul role="list" class="mt-3 space-y-1 text-sm text-ink tabular-nums">
-              <li>
-                İlk tur <strong>{sim.target.finishDay ?? sim.input.days}. günde</strong> biter
-              </li>
-              <li>
-                Ortalama <strong>{formatTrInt(sim.target.avgCards)}</strong> kart/gün (<strong>~{formatDurationTr(sim.target.avgMinutes)}</strong>)
-              </li>
-              <li>
-                Haftada <strong>{sim.input.studyDaysPerWeek} gün</strong> · son <strong>{sim.target.reviewOnlyTailDays} gün</strong> tekrar
-              </li>
+              <li>İlk tur <strong>{sim.target.finishDay ?? sim.input.days}. günde</strong> biter</li>
+              <li>Günde ortalama <strong>~{formatDurationTr(sim.target.avgMinutes)}</strong></li>
+              <li class="preset-more">Haftada <strong>{sim.input.studyDaysPerWeek} gün</strong>, son <strong>{sim.target.reviewOnlyTailDays} gün</strong> yalnız tekrar</li>
             </ul>
-            <p class="mt-3 text-xs text-inkMuted leading-relaxed flex-1">{preset.tip}</p>
-            <div class="mt-4">
+            <p class="preset-more mt-3 text-sm text-inkMuted leading-relaxed">{preset.tip}</p>
+            <div class="mt-auto pt-4">
               <button
                 type="button"
                 data-preset-btn={preset.id}
                 aria-pressed={isDefault ? 'true' : 'false'}
                 class="preset-apply-btn button-secondary w-full"
               >
-                {isDefault ? 'Planlayıcıda seçili' : 'Bu profili uygula'}
+                {isDefault ? 'Seçili' : 'Profili uygula'}
               </button>
             </div>
           </li>
@@ -96,16 +87,12 @@ const presetCards = PLANNER_PRESETS.map((preset) => {
 
     <!-- Layer 2: Interactive FSRS-6 Study Pace & Plan Builder Studio -->
     <div class="planner-studio mt-10 border-t border-line pt-8">
-      <div class="flex flex-wrap items-end justify-between gap-3 pb-6 border-b border-line">
-        <div>
-          <h3 id="planner-studio-heading" class="display text-subsection tracking-tightest text-ink">
-            Kişisel <span lang="en">FSRS-6</span> tempo ve plan
-          </h3>
-        </div>
-        <p class="text-xs text-inkMuted max-w-md">
-          Bir değer değiştirildiğinde günlük kart eğrisi, en yoğun günün süresi ve ders takvimi hemen yeniden hesaplanmaktadır.
-        </p>
-      </div>
+      <h2 id="planner-studio-heading" class="display text-section tracking-tightest text-ink">Kişisel plan</h2>
+      <p class="mt-2 text-inkMuted leading-relaxed">Bir ayar değiştirildiğinde plan hemen yeniden hesaplanmaktadır.</p>
+      <p class="plan-restored mt-3 text-sm text-ink" data-plan-restored hidden>
+        Bu tarayıcıda en son kurulan plan açılmıştır.
+        <button type="button" class="plan-reset" data-plan-reset>Baştan başla</button>
+      </p>
 
       <div class="mt-6 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 lg:gap-8 items-start">
         <PlannerControls

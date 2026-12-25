@@ -81,6 +81,9 @@
 .planner-results { overflow-wrap: anywhere; }
 .planner-results table { overflow-wrap: normal; }
 
+/* A legend only when there are two series to tell apart. */
+.legend:has([data-legend-mega][hidden]) { display: none; }
+
 /* Stage preset cards */
 .preset-card {
   position: relative;
@@ -344,6 +347,51 @@ input[type="radio"]:focus-visible + .seg-radio-label {
 }
 .chart-buffer-zone {
   fill: rgba(20, 153, 138, 0.08);
+}
+
+/* Course calendar */
+.plan-calendar th, .plan-calendar td { padding: 0.625rem 0.75rem 0.625rem 0; vertical-align: top; }
+.plan-calendar tbody tr { border-block-start: 1px solid #e9ecee; }
+.plan-calendar tbody th { font-weight: 600; color: #24292c; }
+.plan-calendar td { color: #24292c; font-variant-numeric: tabular-nums; }
+.plan-calendar .num { text-align: end; }
+.plan-calendar tr > :last-child { padding-inline-end: 0; }
+.plan-calendar-note { display: block; font-size: 0.8125rem; color: #596166; }
+.plan-calendar-note.text-gradeAgain { color: #b02c25; font-weight: 600; }
+
+/* Plan actions: the app first, then the ways to take the plan along */
+.plan-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.plan-restored:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.25rem; }
+.plan-reset { min-block-size: 2.75rem; padding-inline: 0.25rem; font-weight: 600; color: #0e7469; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* Phones: the running result under the settings */
+.plan-peek { display: none; }
+@media (max-width: 1023px) {
+  .plan-peek {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-block-size: 3.25rem;
+    margin-inline: -1.25rem;
+    padding: 0.5rem 1.25rem calc(0.5rem + env(safe-area-inset-bottom));
+    border-block-start: 1px solid #dde1e4;
+    background: #ffffff;
+    color: #24292c;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .plan-peek-go { flex: none; font-weight: 600; color: #0e7469; text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (max-width: 639px) {
+  .planner-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .preset-more { display: none; }
+  .preset-head { flex-direction: column; align-items: flex-start; min-height: 2.75rem; }
+  .plan-actions > * { flex: 1 1 100%; }
+  .plan-actions .copy-btn { inline-size: 100%; }
 }
 
 /* Two-phase timeline bar */

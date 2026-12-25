@@ -30,6 +30,7 @@ import {
   type PlannerScope,
   type StudyDaysPerWeek,
 } from './studyPlanner';
+import { cardPlanLink, restorePlan, SAVED_PLAN_KEY, serializePlan } from './plannerLinks';
 import {
   bindActionFeedback,
   queryChartRefs,
@@ -46,6 +47,23 @@ export function initStudyPlanner(): void {
     root.dataset.plannerReady = '1';
     mountPlanner(root);
   });
+}
+
+// Private windows and blocked storage only cost the memory, never the planner.
+function readSaved(): string | null {
+  try {
+    return window.localStorage.getItem(SAVED_PLAN_KEY);
+  } catch {
+    return null;
+  }
+}
+function writeSaved(value: string | null): void {
+  try {
+    if (value === null) window.localStorage.removeItem(SAVED_PLAN_KEY);
+    else window.localStorage.setItem(SAVED_PLAN_KEY, value);
+  } catch {
+    // Nothing to do: the plan still works for this visit.
+  }
 }
 
 function mountPlanner(root: HTMLElement): void {
@@ -121,11 +139,12 @@ function mountPlanner(root: HTMLElement): void {
   const roadmapBody = root.querySelector<HTMLElement>('[data-roadmap-body]');
   const roadmapCount = root.querySelector<HTMLElement>('[data-roadmap-count]');
 
-  // Settings & copy sources
-  const setNew = root.querySelector<HTMLElement>('[data-set-new]');
-  const setRet = root.querySelector<HTMLElement>('[data-set-ret]');
-  const setCadence = root.querySelector<HTMLElement>('[data-set-cadence]');
-  const setBuffer = root.querySelector<HTMLElement>('[data-set-buffer]');
+  // Plan actions, the folded settings' summary and the phone's running result
+  const appLink = root.querySelector<HTMLAnchorElement>('[data-plan-app-link]');
+  const fineSummary = root.querySelector<HTMLElement>('[data-fine-summary]');
+  const peekText = root.querySelector<HTMLElement>('[data-peek-text]');
+  const restoredNote = root.querySelector<HTMLElement>('[data-plan-restored]');
+  const resetBtn = root.querySelector<HTMLButtonElement>('[data-plan-reset]');
   const copyTextSource = root.querySelector<HTMLElement>('#plan-copy-source');
   const copyLinkSource = root.querySelector<HTMLElement>('#plan-link-source');
   const liveAnnounce = root.querySelector<HTMLElement>('[data-plan-announce]');
@@ -148,9 +167,11 @@ function mountPlanner(root: HTMLElement): void {
     examDateInput.max = formatIsoDateUtc(baseUtc + PLANNER_LIMITS.maxDays * 86_400_000);
   }
 
-  // Restore state from URL query if present; otherwise start from SSR default.
+  // A plan in the address wins; then the last plan of this browser; then the default of the page.
   const urlPatch = decodePlannerQuery(window.location.search);
-  let state: PlannerInput = clampPlannerInput(urlPatch ? { ...DEFAULT_PLANNER_INPUT, ...urlPatch } : DEFAULT_PLANNER_INPUT);
+  const saved = urlPatch ? null : restorePlan(readSaved(), baseUtc, DEFAULT_PLANNER_INPUT);
+  let state: PlannerInput = saved ?? clampPlannerInput({ ...DEFAULT_PLANNER_INPUT, ...urlPatch });
+  if (restoredNote) restoredNote.hidden = saved === null;
   let currentResult: PlannerResult = runPlanner(state);
   const chartWidth = () => chartViewWidth(chartRefs.chartSvg?.clientWidth ?? 0);
   let currentGeom = buildSvgChartGeometry(currentResult, chartWidth());
@@ -243,7 +264,7 @@ function mountPlanner(root: HTMLElement): void {
     presetBtns.forEach((btn) => {
       const isSelected = btn.dataset.presetBtn === activePreset;
       btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-      btn.textContent = isSelected ? 'Planlayıcıda seçili' : 'Bu profili uygula';
+      btn.textContent = isSelected ? 'Seçili' : 'Profili uygula';
     });
 
     examQuickBtns.forEach((btn) => {
@@ -294,18 +315,18 @@ function mountPlanner(root: HTMLElement): void {
     if (kpiFinish) {
       kpiFinish.textContent =
         res.target.finishDay !== null
-          ? `İlk tur ${res.target.finishDay}. gün (${formatTrCalendarDate(baseUtc, res.target.finishDay)})`
-          : `Sınava ${formatTrInt(res.target.introduced)} / ${formatTrInt(res.target.remainingCards)} kart açılır`;
+          ? `İlk tur ${formatTrCalendarDate(baseUtc, res.target.finishDay)} günü biter`
+          : `Sınava kadar ${formatTrInt(res.target.introduced)} / ${formatTrInt(res.target.remainingCards)} kart açılır`;
     }
     if (kpiAvg) kpiAvg.textContent = formatTrInt(res.target.avgCards);
-    if (kpiAvgMin) kpiAvgMin.textContent = `~${formatDurationTr(res.target.avgMinutes)} / gün (yeni + tekrar)`;
+    if (kpiAvgMin) kpiAvgMin.textContent = `~${formatDurationTr(res.target.avgMinutes)} / gün`;
     if (kpiPeak) kpiPeak.textContent = formatTrInt(res.target.peakCards);
     if (kpiPeakSub) {
       kpiPeakSub.textContent = `~${formatDurationTr(res.target.peakMinutes)} · ${res.target.peakDay}. gün`;
     }
     if (kpiPct) kpiPct.textContent = formatTrPct(res.target.memorizedPct);
     if (kpiMem) {
-      kpiMem.textContent = `${formatTrInt(res.target.memorized)} / ${formatTrInt(res.target.remainingCards)} kart (%${res.input.retention} FSRS-6)`;
+      kpiMem.textContent = `${formatTrInt(res.target.memorized)} / ${formatTrInt(res.target.remainingCards)} kart`;
     }
 
     // Chart + inspector
@@ -352,24 +373,28 @@ function mountPlanner(root: HTMLElement): void {
     if (phaseIntroLabel) {
       phaseIntroLabel.textContent =
         res.target.finishDay !== null
-          ? `1. faz (yeni + tekrar): 1–${introSpan}. gün (${formatTrCalendarDate(baseUtc, introSpan)})`
-          : `1. faz (yeni + tekrar): 1–${introSpan}. gün (ilk tur %${seenPct} açılır)`;
+          ? `Yeni kart ve tekrar: ${formatTrCalendarDate(baseUtc, introSpan)} gününe kadar`
+          : `Yeni kart ve tekrar: ${introSpan} gün (kartların %${seenPct} kadarı açılır)`;
     }
     if (phaseTailLabel) {
       phaseTailLabel.textContent =
         tailSpan > 0
-          ? `2. faz (yalnız tekrar + deneme): ${introSpan + 1}–${res.input.days}. gün (${tailSpan} gün)`
-          : '2. faz (yalnız tekrar): 0 gün';
+          ? `Yalnız tekrar ve deneme: son ${tailSpan} gün`
+          : 'Yalnız tekrara ayrılan gün kalmamaktadır';
     }
 
     // Course roadmap
-    renderRoadmapTableDom(roadmapBody, roadmapCount, res);
+    renderRoadmapTableDom(roadmapBody, roadmapCount, res, baseUtc);
 
-    // Settings strip & copy sources
-    if (setNew) setNew.textContent = `${res.settings.newPerDay} kart/gün`;
-    if (setRet) setRet.textContent = `%${res.settings.retentionPct}`;
-    if (setCadence) setCadence.textContent = `${res.input.studyDaysPerWeek} gün/hafta`;
-    if (setBuffer) setBuffer.textContent = res.effectiveBufferDays > 0 ? `Son ${res.effectiveBufferDays} gün` : 'Yok';
+    if (appLink) appLink.href = cardPlanLink(appLink.dataset.planAppLink!, res);
+    if (fineSummary) {
+      const tail = res.effectiveBufferDays > 0 ? `son ${res.effectiveBufferDays} gün yalnız tekrar` : 'sona ayrılan tekrar yok';
+      fineSummary.textContent = `Haftada ${res.input.studyDaysPerWeek} gün · ${tail} · hedef hatırlama %${res.input.retention}`;
+    }
+    if (peekText) {
+      const pace = `Günde ${res.activePace} yeni kart, ortalama ~${formatDurationTr(res.target.avgMinutes)}`;
+      peekText.textContent = res.target.finishDay === null ? `${pace}; ilk tur sınava yetişmemektedir` : pace;
+    }
 
     if (copyTextSource) copyTextSource.textContent = buildShareSummaryText(res, baseUtc);
     if (copyLinkSource) {
@@ -389,6 +414,7 @@ function mountPlanner(root: HTMLElement): void {
       inspectDay = nextPreview.target.finishDay ?? Math.round(state.days * 0.6);
     }
     renderAll(announce);
+    writeSaved(serializePlan(state, baseUtc));
   }
 
   // Prevent form submission (respects CSP form-action 'none')
@@ -399,7 +425,19 @@ function mountPlanner(root: HTMLElement): void {
       const preset = PLANNER_PRESETS.find((p) => p.id === btn.dataset.presetBtn);
       if (!preset) return;
       applyPatch({ ...preset.patch, selectedCourseIds: [...ALL_COURSE_IDS] });
+      // One column: the plan is several screens below the profiles, so the press would seem to do nothing.
+      if (window.matchMedia('(max-width: 1023px)').matches) {
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        root.querySelector('#plan-sonuc')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      }
     });
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    applyPatch(DEFAULT_PLANNER_INPUT);
+    writeSaved(null);
+    if (restoredNote) restoredNote.hidden = true;
+    daysSlider?.focus();
   });
 
   examQuickBtns.forEach((btn) => {
