@@ -28,7 +28,7 @@ import { cardFlagName, localizeNoteTypeName } from '../lib/i18n';
 import { ankiCardToCardState, dayNumberToYmd, localDayNumber } from '../lib/ankiState';
 import { useAppSettings } from '../contexts/AppContext';
 import LeechExplainer from '../components/LeechExplainer';
-import { answeredEntries, lastAnsweredAt, revlogFactorText, revlogKind, scheduleShownFor } from '../lib/cardInfo';
+import { answeredEntries, cardCreatedAt, lastAnsweredAt, revlogFactorText, revlogKind, scheduleShownFor } from '../lib/cardInfo';
 
 /** On iPhone this screen is a sheet pulled down to close, so it needs no back control there. */
 const SHEET_PULLS_DOWN = Platform.OS === 'ios';
@@ -59,8 +59,7 @@ export default function CardInfoScreen() {
         const homeDeck = card.odid > 0 ? getDeck(card.odid) : null;
         const reviews = getReviewsForCard(card.id);
 
-        // A card's id is the time it was added, which a note's later cards do not share.
-        const createdAt = card.id ? new Date(card.id) : null;
+        const createdAt = cardCreatedAt(card.id);
         const modifiedAt = card.mod ? new Date(card.mod * 1000) : null;
 
         return {

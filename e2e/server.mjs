@@ -2,7 +2,7 @@
 // does: /editor answers with editor.html, unknown paths with the not-found page. No build step
 // runs here, so the screen tests drive exactly the bundle that ships.
 import { createReadStream, existsSync, statSync } from 'node:fs';
-import { createServer } from 'node:http';
+import { createServer, request as forward } from 'node:http';
 import path from 'node:path';
 
 const root = path.resolve(process.env.E2E_DIST || 'dist');
@@ -30,7 +30,27 @@ function resolveFile(urlPath) {
     return existsSync(notFound) ? notFound : path.join(root, 'index.html');
 }
 
+// The published page may only call its own origin or an HTTPS account server, so the account tests
+// reach the local one through this server: `/v1/…` is passed on to E2E_API_PORT.
+const apiPort = Number(process.env.E2E_API_PORT || 0);
+function passOn(request, response) {
+    const upstream = forward(
+        { host: '127.0.0.1', port: apiPort, path: request.url, method: request.method, headers: request.headers },
+        (answer) => {
+            response.writeHead(answer.statusCode ?? 502, answer.headers);
+            answer.pipe(response);
+        },
+    );
+    upstream.on('error', () => { response.destroy(); });
+    response.on('close', () => { upstream.destroy(); });
+    request.pipe(upstream);
+}
+
 createServer((request, response) => {
+    if (apiPort && request.url?.startsWith('/v1/')) {
+        passOn(request, response);
+        return;
+    }
     const file = resolveFile(new URL(request.url ?? '/', 'http://localhost').pathname);
     response.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
     createReadStream(file).pipe(response);

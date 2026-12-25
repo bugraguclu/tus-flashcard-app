@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('./db', () => ({ getDB: vi.fn() }));
 
 import type { AnkiCard } from './models';
-import { answeredEntries, lastAnsweredAt, revlogFactorText, revlogKind, scheduleShownFor } from './cardInfo';
+import { answeredEntries, lastAnsweredAt, revlogFactorText, revlogKind, scheduleShownFor, cardCreatedAt } from './cardInfo';
 
 describe('revlogFactorText', () => {
     it('shows FSRS difficulty with D: and leaves rows without a factor blank, as Anki does', () => {
@@ -61,5 +61,19 @@ describe('scheduleShownFor', () => {
     it('leaves a card in its home deck as it is', () => {
         const plain = card({ odid: 0, odue: 0, due: 20_600, deckId: 7 });
         expect(scheduleShownFor(plain)).toBe(plain);
+    });
+});
+
+describe('cardCreatedAt', () => {
+    const now = Date.UTC(2026, 11, 26);
+
+    it('reads the time a card was added from its id', () => {
+        expect(cardCreatedAt(1_766_700_000_000, now)?.getTime()).toBe(1_766_700_000_000);
+    });
+
+    it('gives no date to the fixed ids of sample cards, or to an id that is no time', () => {
+        expect(cardCreatedAt(900_001_001, now)).toBeNull();
+        expect(cardCreatedAt(0, now)).toBeNull();
+        expect(cardCreatedAt(9_007_199_254_740_991, now)).toBeNull();
     });
 });

@@ -57,7 +57,11 @@ jobs:
       - name: Build web production bundle
         run: npm run build:web
 
-      # The eight flows a learner cannot lose, driven in a browser on the bundle built above
+      # The same app wired to the account server the screen tests start, for sign-in and sync.
+      - name: Build web bundle for the account tests
+        run: npm run build:e2e-account
+
+      # The flows a learner cannot lose, driven in a browser on the bundles built above
       # (docs/E2E_TESTS.md).
       - name: Install browser for screen tests
         run: npx playwright install --with-deps --only-shell chromium

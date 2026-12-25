@@ -29,6 +29,44 @@ export async function openDeckMenuItem(page: Page, deck: string, item: string): 
     await visible(page.getByText(item, { exact: true })).click();
 }
 
+/** Opens a deck in the reviewer from the deck list and waits for its counts. */
+export async function openDeck(page: Page, deck: string, newCards: number): Promise<void> {
+    await visible(page.getByLabel(`${deck} destesini çalış`)).click();
+    await expect(studyCounts(page, newCards)).toBeVisible();
+}
+
+export async function revealAndGrade(page: Page, grade: 'Tekrar' | 'Zor' | 'İyi' | 'Kolay'): Promise<void> {
+    await visible(page.getByRole('button', { name: 'Cevabı göster' })).click();
+    // A grade tapped right after the reveal counts as a double tap and is ignored on purpose.
+    await page.waitForTimeout(1_200);
+    await visible(page.getByRole('button', { name: new RegExp(`^${grade},`) })).click();
+}
+
+/** Picks an entry of the reviewer's ••• menu. */
+export async function cardMenu(page: Page, item: string): Promise<void> {
+    await visible(page.getByLabel('Kart ve not seçenekleri')).click();
+    await visible(page.getByRole('menuitem', { name: item, exact: true })).click();
+}
+
+/** The app's own confirmation or notice on web (components/DialogHost.tsx). */
+export function appDialog(page: Page, title: string): Locator {
+    return visible(page.getByRole('alert').filter({ hasText: title }));
+}
+
+/** Kartlarım, opened from the deck list and narrowed by a search; resolves once the count shows. */
+export async function searchCards(page: Page, query: string, count: number): Promise<void> {
+    await visible(page.getByPlaceholder('Kartlarda ara')).fill(query);
+    await expect(visible(page.getByText(`${count} kart`, { exact: true }))).toBeVisible();
+}
+
+/** Deletes a deck from its menu: the confirmation, then Bitti on the notice that offers an undo. */
+export async function deleteDeck(page: Page, deck: string): Promise<void> {
+    await openDeckMenuItem(page, deck, 'Desteyi sil');
+    await appDialog(page, 'Desteyi sil').getByRole('button').last().click();
+    await appDialog(page, 'Deste silindi').getByRole('button', { name: 'Bitti' }).click();
+    await expect(page.getByLabel(`${deck} destesini çalış`).locator('visible=true')).toHaveCount(0);
+}
+
 /** The reviewer's count strip, read the way VoiceOver reads it. */
 export function studyCounts(page: Page, newCards: number, learning = 0, review = 0): Locator {
     return visible(page.getByLabel(`${newCards} yeni, ${learning} öğrenme, ${review} tekrar kartı`));

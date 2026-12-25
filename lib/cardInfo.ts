@@ -52,3 +52,15 @@ export function lastAnsweredAt(log: readonly LogEntry[], card: Pick<AnkiCard, 'l
 export function scheduleShownFor(card: AnkiCard): AnkiCard {
     return card.odid > 0 ? filteredCardAtHome(card) : card;
 }
+
+/** 9 September 2001: no app of this kind made a card before it, so a smaller id is not a time. */
+const EARLIEST_ID_TIME_MS = 1_000_000_000_000;
+
+/**
+ * When a card was added. Its id is that moment, which a note's later cards do not share; the sample
+ * cards carry fixed ids instead, which would read as January 1970, so they have none.
+ */
+export function cardCreatedAt(cardId: number, nowMs: number = Date.now()): Date | null {
+    // A day of slack: ids made on a device whose clock runs ahead are still dates.
+    return cardId >= EARLIEST_ID_TIME_MS && cardId <= nowMs + 86_400_000 ? new Date(cardId) : null;
+}

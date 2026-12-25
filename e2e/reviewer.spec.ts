@@ -1,0 +1,71 @@
+import { cardMenu, expect, openDeck, revealAndGrade, searchCards, settle, startFresh, studyCounts, test, visible } from './helpers';
+
+test('suspend: a suspended card leaves the queue, and Kartlarım finds it', async ({ page }) => {
+    await startFresh(page);
+    await openDeck(page, 'Anatomi', 4);
+    await cardMenu(page, 'Kartı askıya al');
+    await expect(studyCounts(page, 3)).toBeVisible();
+    await settle(page);
+    await page.goto('/browser');
+    await searchCards(page, 'is:suspended', 1);
+});
+
+test('bury: a buried card waits for tomorrow, and undo brings it back', async ({ page }) => {
+    await startFresh(page);
+    await openDeck(page, 'Anatomi', 4);
+    await cardMenu(page, 'Kartı göm');
+    await expect(studyCounts(page, 3)).toBeVisible();
+    await visible(page.getByLabel(/^Geri al: /)).click();
+    await expect(studyCounts(page, 4)).toBeVisible();
+});
+
+test('flag and mark: both survive a reload and can be searched', async ({ page }) => {
+    await startFresh(page);
+    await openDeck(page, 'Anatomi', 4);
+    await visible(page.getByLabel('Bayrakla işaretle')).click();
+    await visible(page.getByRole('radio', { name: 'Kırmızı bayrak' })).click();
+    await cardMenu(page, 'Notu işaretle');
+    await settle(page);
+    await page.goto('/browser');
+    await searchCards(page, 'flag:1', 1);
+    await searchCards(page, 'tag:marked', 1);
+});
+
+test('delete: removing the note from the reviewer takes its card out of the collection', async ({ page }) => {
+    await startFresh(page);
+    await openDeck(page, 'Anatomi', 4);
+    await cardMenu(page, 'Notu sil');
+    const dialog = visible(page.getByRole('alert'));
+    if (await dialog.isVisible().catch(() => false)) await dialog.getByRole('button').last().click();
+    await expect(studyCounts(page, 3)).toBeVisible();
+    await settle(page);
+    await page.goto('/browser');
+    await expect(visible(page.getByText('43 kart', { exact: true }))).toBeVisible();
+});
+
+test('learning: Tekrar keeps the card in the session as a learning card', async ({ page }) => {
+    await startFresh(page);
+    await openDeck(page, 'Anatomi', 4);
+    await revealAndGrade(page, 'Tekrar');
+    await expect(studyCounts(page, 3, 1)).toBeVisible();
+    await settle(page);
+    await page.reload();
+    await expect(studyCounts(page, 3, 1)).toBeVisible();
+});
+
+test('card info: an answered card lists the answer in its history', async ({ page }) => {
+    await startFresh(page);
+    await openDeck(page, 'Anatomi', 4);
+    await cardMenu(page, 'Kart bilgisi');
+    await expect(visible(page.getByRole('heading', { name: 'Çalışma geçmişi (0)' }))).toBeVisible();
+    // A sample card has a fixed id, which must not read as a date in 1970.
+    await expect(page.getByText(/1970/)).toHaveCount(0);
+    const address = page.url();
+    await visible(page.getByRole('button', { name: 'Kapat' })).click();
+    await revealAndGrade(page, 'Kolay');
+    await expect(studyCounts(page, 3)).toBeVisible();
+    await settle(page);
+    await page.goto(address);
+    await expect(visible(page.getByRole('heading', { name: 'Çalışma geçmişi (1)' }))).toBeVisible();
+    await expect(visible(page.getByText('Kolay').first())).toBeVisible();
+});

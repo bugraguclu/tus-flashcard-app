@@ -23,6 +23,7 @@
     "account-server": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON server/account/main.ts",
     "account-server:dev": "ACCOUNT_DEV=1 node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON server/account/main.ts",
     "build:web": "expo export --platform web",
+    "build:e2e-account": "node scripts/build-e2e-account.mjs",
     "build:catalog-manifest": "sucrase-node scripts/build-catalog-manifest.ts",
     "pack:catalog": "node scripts/pack-catalog-asset.ts",
     "audit:catalog": "sucrase-node scripts/audit-catalog.ts",

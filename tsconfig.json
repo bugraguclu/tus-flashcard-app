@@ -6,5 +6,5 @@
     // specifiers and therefore needs the extension. The project never emits, so this is safe.
     "allowImportingTsExtensions": true
   },
-  "exclude": ["website"]
+  "exclude": ["website", "dist", "outputs"]
 }

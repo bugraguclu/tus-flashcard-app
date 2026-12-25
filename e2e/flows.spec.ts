@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import JSZip from 'jszip';
 import type { Page } from '@playwright/test';
-import { expect, openDeckMenuItem, settle, startFresh, studyCounts, test, visible } from './helpers';
+import { expect, openDeckMenuItem, revealAndGrade, settle, startFresh, studyCounts, test, visible } from './helpers';
 
 // The sample collection a fresh installation starts with holds four new cards in Anatomi.
 const ANKI_PACKAGE = 'test/fixtures/anki-26.09-roundtrip-legacy.apkg';
@@ -15,13 +15,6 @@ async function importPackage(page: Page, file: string): Promise<void> {
     await chooser.setFiles(file);
     await visible(page.getByRole('button', { name: 'İçe aktar', exact: true })).click();
     await expect(visible(page.getByText('İçe aktarma günlüğü'))).toBeVisible({ timeout: 30_000 });
-}
-
-async function revealAndGrade(page: Page, grade: 'Tekrar' | 'Zor' | 'İyi' | 'Kolay'): Promise<void> {
-    await visible(page.getByRole('button', { name: 'Cevabı göster' })).click();
-    // A grade tapped right after the reveal counts as a double tap and is ignored on purpose.
-    await page.waitForTimeout(1_200);
-    await visible(page.getByRole('button', { name: new RegExp(`^${grade},`) })).click();
 }
 
 test('1. first run: skipping the welcome opens the deck list and stays skipped', async ({ page }) => {

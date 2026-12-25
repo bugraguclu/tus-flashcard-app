@@ -1,0 +1,71 @@
+import { appDialog, deleteDeck, expect, openDeck, revealAndGrade, searchCards, settle, startFresh, studyCounts, test, visible } from './helpers';
+
+test('backup: restoring one brings the deleted deck back, and keeps a copy of the state before', async ({ page }) => {
+    await startFresh(page);
+    await settle(page);
+    await page.goto('/backups');
+    await visible(page.getByLabel('Yedek adı', { exact: true })).fill('once');
+    await visible(page.getByRole('button', { name: 'Şimdi yedekle' })).click();
+    await appDialog(page, 'Güncel veriler yerel bir yedek olarak kaydedildi.').getByRole('button').click();
+
+    await page.goto('/decks');
+    await deleteDeck(page, 'Anatomi');
+    await settle(page);
+
+    await page.goto('/backups');
+    await visible(page.getByLabel(/^Geri yükle: “once/)).click();
+    await appDialog(page, 'Yedeği geri yükle').getByRole('button').last().click();
+    await appDialog(page, 'Yedek geri yüklendi.').getByRole('button').click();
+    await expect(visible(page.getByText('Geri yükleme öncesi kopya'))).toBeVisible();
+    await settle(page);
+    await page.goto('/decks');
+    await openDeck(page, 'Anatomi', 4);
+});
+
+test('database check: a healthy collection passes', async ({ page }) => {
+    await startFresh(page);
+    await settle(page);
+    await page.goto('/settings/data');
+    await visible(page.getByRole('button', { name: /^Veritabanını kontrol et/ })).click();
+    await expect(appDialog(page, 'Veritabanını kontrol et').getByText('Bütünlük: tamam')).toBeVisible();
+});
+
+test('text import: a semicolon CSV becomes notes in the chosen deck', async ({ page }) => {
+    await startFresh(page);
+    await settle(page);
+    await page.goto('/import');
+    const [chooser] = await Promise.all([
+        page.waitForEvent('filechooser'),
+        visible(page.getByRole('button', { name: 'Dosya seç' })).click(),
+    ]);
+    await chooser.setFiles({
+        name: 'notlar.csv', mimeType: 'text/csv',
+        buffer: Buffer.from('Aldosteron nereden salgılanır?;Zona glomerulosa\nKortizol nereden salgılanır?;Zona fasciculata\n', 'utf8'),
+    });
+    await visible(page.getByRole('button', { name: 'İçe aktar', exact: true })).click();
+    await expect(visible(page.getByText('2 yeni not içe aktarıldı.'))).toBeVisible({ timeout: 30_000 });
+    await settle(page);
+    await page.goto('/browser');
+    await searchCards(page, 'glomerulosa', 1);
+});
+
+test('statistics: an answer shows up in Bugün and in the week strip', async ({ page }) => {
+    await startFresh(page);
+    await openDeck(page, 'Anatomi', 4);
+    await revealAndGrade(page, 'İyi');
+    await expect(studyCounts(page, 3, 1)).toBeVisible();
+    await settle(page);
+    await page.goto('/stats');
+    await expect(visible(page.getByLabel('Cevap: 1', { exact: true }))).toBeVisible();
+    await expect(visible(page.getByLabel('Yeni kart: 1', { exact: true }))).toBeVisible();
+    await expect(visible(page.getByLabel('Çalışma serisi: 1 gün'))).toBeVisible();
+});
+
+test('statistics: a deck row opens its own statistics, and Back returns to all decks', async ({ page }) => {
+    await startFresh(page);
+    await visible(page.getByLabel('İstatistikleri aç')).click();
+    await visible(page.getByLabel(/^Temel Bilimler: 24 kart/)).click();
+    await expect(visible(page.getByLabel('İstatistik destesi: Temel Bilimler'))).toBeVisible();
+    await page.goBack();
+    await expect(visible(page.getByLabel('İstatistik destesi: Tüm koleksiyon'))).toBeVisible();
+});
