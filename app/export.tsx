@@ -63,6 +63,11 @@ export default function ExportScreen() {
             .filter((deck) => !deck.isFiltered && !isCatalogDeck(deck)),
         [backupExport, backupSource],
     );
+    // The pack's decks are never exported: said before the file is made, so it is not kept as a full backup.
+    const holdsCatalog = useMemo(
+        () => (backupExport ? backupSource?.decks ?? [] : getAllDecks()).some(isCatalogDeck),
+        [backupExport, backupSource],
+    );
     const initialDeckScopeIds = useMemo(() => new Set(
         exportableDecks
             .filter((deck) => !deckName || deck.name === deckName || deck.name.startsWith(`${deckName}::`))
@@ -255,7 +260,10 @@ export default function ExportScreen() {
                     label={l('Dışa aktarma biçimi', 'Export format')}
                     footnote={selectionExport && !choosesDecks
                         ? l(`${selectedCardIds?.length ?? 0} seçili kart dışa aktarılacak.`, `${selectedCardIds?.length ?? 0} selected cards will be exported.`)
-                        : undefined}
+                        : holdsCatalog ? l(
+                            'TUS Kartları paketindeki kartlar ve bunlardaki ilerlemen dosyaya girmez. Onları Ayarlar > Veri yönetimi’ndeki yedekler saklar.',
+                            'Cards in the TUS Kartları pack, and your progress on them, are left out of the file. The backups under Settings > Data management keep them.',
+                        ) : undefined}
                 >
                     {availableFormats.map((item) => (
                         <ListRow

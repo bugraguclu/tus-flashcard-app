@@ -265,7 +265,7 @@ export default function StudyPlansScreen() {
                             key: 'cards',
                             icon: <DeckGlyph color={colors.accent} size={22} />,
                             title: l('Kart Planı', 'Card Plan'),
-                            summary: l('Sınava göre günlük yeni kart sayını bul ve kart ayarlarına uygula.', 'Find your daily new cards for the exam and apply them to the card settings.'),
+                            summary: l('Sınava göre günlük yeni kart hedefini bul ve kart ayarlarını buna göre düzenle.', 'Find your daily new-card goal for the exam and set the card settings to match.'),
                             onPress: () => router.push('/card-plan' as any),
                         },
                     ].map((action) => (

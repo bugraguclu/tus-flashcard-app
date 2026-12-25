@@ -19,7 +19,7 @@ const FREE_DAILY_CARDS = 100;
 
 /**
  * The plan's last page: four numbers, then the card settings the plan changes, each with the
- * value it has now and the value it would get. After "Planı uygula" the same table shows what
+ * value it has now and the value it would get; the daily new cards lead the list as a goal. After "Planı uygula" the same table shows what
  * changed and a notice offers "Geri al".
  */
 export default function CardPlanSummary() {
@@ -32,15 +32,14 @@ export default function CardPlanSummary() {
     const duration = (minutes: number) => cardPlanDuration(minutes, l);
     // After applying, "Önce" is what the plan replaced, not what the settings read now.
     const before = justApplied && applied ? applied.before : target.before;
+    // The study queue never caps new cards (product policy), so the pace is a goal, not a setting.
+    const goal = {
+        name: l('Günlük yeni kart hedefi', 'Daily new-card goal'),
+        why: `${input.mode === 'time'
+            ? l(`Günde ${duration(input.minutes)} ortalamaya sığan en yüksek hız.`, `The highest pace that fits ${duration(input.minutes)} a day.`)
+            : result.finishDay !== null ? l(`İlk tur ${result.finishDay}. günde biter.`, `The first pass ends on day ${result.finishDay}.`) : l('Seçtiğin tempo.', 'The pace you chose.')} ${l('Uygulama yeni kartı sınırlamaz; bugün açtığın yeni kart sayısı İstatistikler’de yazar.', 'The app does not cap new cards; Statistics shows how many you opened today.')}`,
+    };
     const rows = [
-        {
-            name: l('Günlük yeni kart', 'New cards/day'),
-            before: String(before.newPerDay),
-            after: String(result.pace),
-            why: input.mode === 'time'
-                ? l(`Günde ${duration(input.minutes)} ortalamaya sığan en yüksek hız.`, `The highest pace that fits ${duration(input.minutes)} a day.`)
-                : result.finishDay !== null ? l(`İlk tur ${result.finishDay}. günde biter.`, `The first pass ends on day ${result.finishDay}.`) : l('Seçtiğin tempo.', 'The pace you chose.'),
-        },
         {
             name: l('Günlük en fazla tekrar', 'Maximum reviews/day'),
             before: int(before.reviewsPerDay),
@@ -97,10 +96,10 @@ export default function CardPlanSummary() {
             {justApplied ? (
                 <Notice
                     tone="success"
-                    title={l(`Uygulandı: ${changed} ayar değişti`, `Applied: ${changed} settings changed`)}
+                    title={changed > 0 ? l(`Uygulandı: ${changed} ayar değişti`, `Applied: ${changed} ${changed === 1 ? 'setting' : 'settings'} changed`) : l('Uygulandı: ayarların zaten bu plana uygundu', 'Applied: your settings already matched this plan')}
                     action={<Button size="compact" variant="secondary" label={l('Geri al', 'Undo')} onPress={undo} disabled={busy} />}
                 >
-                    {l('Mevcut kartların tarihleri değişmedi; yeni sınırlar bugünden geçerli.', 'Existing cards kept their dates; the new limits apply from today.')}
+                    {l(`Mevcut kartların tarihleri değişmedi. Günde ${result.pace} yeni kart senin hedefin.`, `Existing cards kept their dates. ${result.pace} new cards a day is your goal.`)}
                 </Notice>
             ) : applied ? (
                 <Notice
@@ -136,6 +135,13 @@ export default function CardPlanSummary() {
                     ? l('Uygulanacak deste yok. Önce bir deste ekle.', 'There is no deck to apply it to. Add a deck first.')
                     : l(`Uygulanacağı yer: ${targetName}. Mevcut kartların tarihleri değişmez.`, `Applies to ${targetName}. Existing cards keep their dates.`)}
             >
+                <View style={styles.row} accessible accessibilityLabel={`${goal.name}: ${result.pace}. ${goal.why}`}>
+                    <View style={styles.rowCopy}>
+                        <Text style={[Type.rowTitle, { color: colors.textPrimary }]}>{goal.name}</Text>
+                        <Text style={[Type.caption, { color: colors.textMuted }]}>{goal.why}</Text>
+                    </View>
+                    <Text style={styles.after}>{result.pace}</Text>
+                </View>
                 {rows.map((row) => {
                     const same = row.before === row.after;
                     return (

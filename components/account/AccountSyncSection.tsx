@@ -134,12 +134,12 @@ export default function AccountSyncSection() {
                 label={l('iPhone ve web eşitleme', 'iPhone and web sync')}
                 footnote={sync.status.enabled
                     ? l(
-                        'Kartların, çalışma geçmişin, destelerin, öğrenme ayarların ve Kronometre’n hesabında saklanır ve cihazların arasında kendiliğinden eşitlenir. Görünüm, hareket ve bildirim ayarları her cihazda ayrı kalır. Katalog içeriği hesaba gönderilmez; yalnızca ilerlemen eşitlenir.',
-                        'Your cards, study history, decks, learning settings and Kronometre are kept in your account and sync between your devices on their own. Display, gesture and notification settings stay separate on each device. Catalog content is never sent; only your progress syncs.',
+                        'Kartların, çalışma geçmişin, destelerin, öğrenme ayarların ve Kronometre’n hesabında saklanır ve cihazların arasında kendiliğinden eşitlenir. Görünüm, hareket ve bildirim ayarları her cihazda ayrı kalır. Katalog içeriği hesaba gönderilmez; yalnızca ilerlemen eşitlenir. Eklediğin fotoğraf ve ses dosyaları eşitlenmez; eklendikleri cihazda kalır.',
+                        'Your cards, study history, decks, learning settings and Kronometre are kept in your account and sync between your devices on their own. Display, gesture and notification settings stay separate on each device. Catalog content is never sent; only your progress syncs. Photos and audio you add do not sync; they stay on the device you added them on.',
                     )
                     : l(
-                        'Açarsan aynı hesapla giriş yaptığın iPhone ve tarayıcı aynı kartları, ilerlemeyi ve Kronometre’yi gösterir. Kapalıyken kartların yalnızca bu cihazda kalır.',
-                        'Turned on, the iPhone and browsers signed in to this account show the same cards, progress and Kronometre. Turned off, your cards stay only on this device.',
+                        'Açarsan aynı hesapla giriş yaptığın iPhone ve tarayıcı aynı kartları, ilerlemeyi ve Kronometre’yi gösterir. Kapalıyken kartların yalnızca bu cihazda kalır. Eklediğin fotoğraf ve ses dosyaları eşitlenmez; eklendikleri cihazda kalır.',
+                        'Turned on, the iPhone and browsers signed in to this account show the same cards, progress and Kronometre. Turned off, your cards stay only on this device. Photos and audio you add do not sync; they stay on the device you added them on.',
                     )}
             >
                 {sync.status.enabled ? (

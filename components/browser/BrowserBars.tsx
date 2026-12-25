@@ -185,7 +185,7 @@ export function SelectionBar({
                     <CloseIcon color={colors.textSecondary} />
                 </View>
                 <Text style={styles.selectionBarCountText} numberOfLines={1}>
-                    {selectedCardIds.size} {tableMode === 'notes' ? l('not seçili', 'notes selected') : l('kart seçili', 'cards selected')}
+                    {selectedCardIds.size} {tableMode === 'notes' ? l('not', 'notes') : l('kart', 'cards')}
                 </Text>
             </TouchableOpacity>
             <BottomBarItem
