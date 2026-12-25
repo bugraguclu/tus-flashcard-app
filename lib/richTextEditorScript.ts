@@ -196,6 +196,59 @@ ${PASTED_HTML_FILTER_SCRIPT}
     });
   }
 
+  // Where the caret's line is in this frame, so the screen around it can keep that line above the
+  // keyboard. An empty line has no text to measure: the node the caret stands at answers for it.
+  function caretBox() {
+    const selection = window.getSelection();
+    if (!selection || !selection.rangeCount || !editor.contains(selection.focusNode)) return null;
+    const range = document.createRange();
+    range.setStart(selection.focusNode, selection.focusOffset);
+    range.collapse(true);
+    const rects = range.getClientRects();
+    if (rects.length) return rects[rects.length - 1];
+    const node = selection.focusNode;
+    const at = node.nodeType === 1 ? (node.childNodes[selection.focusOffset] || node) : node.parentElement;
+    if (!at || !at.getBoundingClientRect) return null;
+    const box = at.getBoundingClientRect();
+    // The empty field itself: its first line, not the whole box.
+    return at === editor ? { top: box.top, bottom: Math.min(box.bottom, box.top + 40) } : box;
+  }
+
+  // The host turns this on once the field is as tall as it gets and scrolls inside itself. While
+  // that scrolling was off, iOS dropped the scroll that would have followed the caret.
+  let followCaret = false;
+  window.__tusEditorFollowCaret = function (on) {
+    followCaret = on === true;
+    if (followCaret) reportCaret(true);
+  };
+
+  let caretQueued = false;
+  let lastCaret = '';
+  function reportCaret(force) {
+    if (force) lastCaret = '';
+    if (caretQueued || !window.ReactNativeWebView) return;
+    caretQueued = true;
+    requestAnimationFrame(function () {
+      caretQueued = false;
+      if (document.activeElement !== editor) return;
+      let box = caretBox();
+      if (!box) return;
+      if (followCaret && window.innerHeight) {
+        const hidden = box.bottom + 8 > window.innerHeight ? box.bottom + 8 - window.innerHeight : Math.min(0, box.top - 8);
+        if (hidden) {
+          window.scrollBy(0, hidden);
+          box = caretBox() || box;
+        }
+      }
+      const limit = window.innerHeight || box.bottom;
+      const top = Math.round(Math.min(Math.max(0, box.top), limit));
+      const bottom = Math.round(Math.min(Math.max(0, box.bottom), limit));
+      if (lastCaret === top + ':' + bottom) return;
+      lastCaret = top + ':' + bottom;
+      post({ type: 'caret', top: top, bottom: bottom });
+    });
+  }
+
   function emitChange() {
     saveSelection();
     changeSeq += 1;
@@ -504,7 +557,7 @@ ${PASTED_HTML_FILTER_SCRIPT}
   });
   // The focused field owns the toolbar, so its state is always resent: the previous field's
   // reading is still what the toolbar shows, and a deduplicated report would leave it there.
-  editor.addEventListener('focus', function () { post({ type: 'focus' }); reportState(true); });
+  editor.addEventListener('focus', function () { post({ type: 'focus' }); reportState(true); reportCaret(true); });
   editor.addEventListener('blur', saveSelection);
   window.addEventListener('pagehide', saveSelection);
   editor.addEventListener('keyup', function () { saveSelection(); reportState(false); });
@@ -515,8 +568,11 @@ ${PASTED_HTML_FILTER_SCRIPT}
     if (selection && selection.rangeCount && editor.contains(selection.anchorNode)) {
       saveSelection();
       reportState(false);
+      reportCaret(false);
     }
   });
+  // A line added at the end shows only once the host has made the frame taller.
+  window.addEventListener('resize', function () { reportCaret(false); });
   if (window.ResizeObserver) new ResizeObserver(reportHeight).observe(editor);
   reportHeight();
   post({ type: 'ready' });

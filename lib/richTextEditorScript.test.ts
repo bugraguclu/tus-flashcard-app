@@ -57,6 +57,9 @@ function runEditorScript(config: RichTextEditorDocumentConfig, host: 'native' | 
     focused?: boolean;
     /** Records what happens to the field element itself. */
     trace?: string[];
+    /** The caret's line in the frame, for a caret standing in the field; `scrollBy` moves it. */
+    caret?: { top: number; bottom: number };
+    frameHeight?: number;
 } = {}) {
     const posted: { message: unknown; targetOrigin?: string }[] = [];
     const listeners = new Map<string, Listener[]>();
@@ -71,7 +74,7 @@ function runEditorScript(config: RichTextEditorDocumentConfig, host: 'native' | 
         dataset: {},
         addEventListener: on,
         querySelectorAll: () => [],
-        contains: () => false,
+        contains: () => Boolean(extras.caret),
         focus: () => { extras.trace?.push('focus'); },
         blur: () => { extras.trace?.push('blur'); },
         setAttribute: (name: string, value: string) => { extras.trace?.push(`set ${name}=${value}`); },
@@ -96,7 +99,7 @@ function runEditorScript(config: RichTextEditorDocumentConfig, host: 'native' | 
         ),
         getSelection: () => extras.selection ?? null,
         execCommand: extras.execCommand,
-        createRange: () => ({ selectNodeContents: () => undefined, collapse: () => undefined, cloneRange() { return this; } }),
+        createRange: () => ({ setStart: () => undefined, getClientRects: () => (extras.caret ? [extras.caret] : []), selectNodeContents: () => undefined, collapse: () => undefined, cloneRange() { return this; } }),
         hasFocus: () => false,
         addEventListener: on,
         createElement: () => {
@@ -112,7 +115,14 @@ function runEditorScript(config: RichTextEditorDocumentConfig, host: 'native' | 
             }),
         },
     };
-    const window: Record<string, unknown> = { addEventListener: () => undefined, getSelection: () => extras.selection ?? null };
+    const window: Record<string, unknown> = {
+        addEventListener: () => undefined,
+        getSelection: () => extras.selection ?? null,
+        innerHeight: extras.frameHeight,
+        scrollBy: (_x: number, y: number) => {
+            if (extras.caret) extras.caret = { top: extras.caret.top - y, bottom: extras.caret.bottom - y };
+        },
+    };
     if (host === 'native') {
         window.ReactNativeWebView = { postMessage: (message: string) => posted.push({ message: JSON.parse(message) }) };
     } else {
@@ -142,6 +152,10 @@ function runEditorScript(config: RichTextEditorDocumentConfig, host: 'native' | 
         readHtml: () => (window.__tusEditorReadHtml as () => unknown)(),
         flush: (token: unknown) => (window.__tusEditorFlush as (t: unknown) => void)(token),
         insertHtml: (html: unknown, options?: unknown) => (window.__tusEditorInsertHtml as (h: unknown, o?: unknown) => void)(html, options),
+        followCaret: (on: boolean) => {
+            (window.__tusEditorFollowCaret as (o: boolean) => void)(on);
+            frames.splice(0).forEach((frame) => frame());
+        },
         setHtml: (html: unknown) => (window.__tusEditorSetHtml as (h: unknown) => void)(html),
         command: (payload: { command: string; value?: string }) => (window.__tusEditorCommand as (p: unknown) => void)(payload),
     };
@@ -482,5 +496,41 @@ describe('attachments from the paper-clip', () => {
         });
         expect(() => run.insertHtml('<img src="a.png">', { focus: false })).toThrow('no selection');
         expect(trace.slice(-2)).toEqual(['blur', 'remove inputmode']);
+    });
+});
+
+describe('the caret the form scrolls to', () => {
+    const selection = { rangeCount: 1, focusNode: {}, focusOffset: 0, anchorNode: {}, getRangeAt: () => ({ cloneRange: () => ({}) }) };
+    const carets = (field: ReturnType<typeof runEditorScript>) => field.posted
+        .map((entry) => entry.message as { type: string; top?: number; bottom?: number })
+        .filter((message) => message.type === 'caret')
+        .map(({ top, bottom }) => [top, bottom]);
+
+    it('is reported once per line while the field is being typed in', () => {
+        const extras = { selection, focused: true, caret: { top: 8, bottom: 31 }, frameHeight: 200 };
+        const field = runEditorScript(baseConfig, 'native', extras);
+        field.dispatch('focus');
+        field.dispatch('selectionchange');
+        extras.caret = { top: 31, bottom: 54 };
+        field.dispatch('selectionchange');
+        expect(carets(field)).toEqual([[8, 31], [31, 54]]);
+    });
+
+    it('is not reported from a field left alone, or to a browser, which follows it by itself', () => {
+        const caret = { top: 8, bottom: 31 };
+        const idle = runEditorScript(baseConfig, 'native', { selection, caret, frameHeight: 200 });
+        idle.dispatch('selectionchange');
+        const web = runEditorScript(baseConfig, 'web', { selection, focused: true, caret, frameHeight: 200 });
+        web.dispatch('focus');
+        expect([...carets(idle), ...carets(web)]).toEqual([]);
+    });
+
+    it('is brought back into a field that has reached its limit', () => {
+        const field = runEditorScript(baseConfig, 'native', { selection, focused: true, caret: { top: 340, bottom: 363 }, frameHeight: 320 });
+        field.dispatch('focus');
+        // The field is still growing: only the edge it went past is known.
+        expect(carets(field)).toEqual([[320, 320]]);
+        field.followCaret(true);
+        expect(carets(field).at(-1)).toEqual([289, 312]);
     });
 });

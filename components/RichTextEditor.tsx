@@ -10,6 +10,7 @@ import { mediaReferenceSnippet } from '../lib/mediaAttachment';
 import { editorContentSecurityPolicy } from '../lib/cardContentSecurity';
 import { isLocalMediaDocumentUrl } from '../lib/localMediaDocument';
 import { useLocalMediaWebViewSource } from '../hooks/useLocalMediaWebViewSource';
+import { useWebContentRecovery } from '../hooks/useWebContentRecovery';
 import { sanitizeToolbarSnippet } from '../lib/customToolbar';
 import { stripPendingStyleMarkers } from '../lib/richTextCommands';
 import {
@@ -70,6 +71,8 @@ export interface RichTextEditorHandle {
     replaceSelectionText: (text: string) => void;
     /** Ask the document to resend its caret state, e.g. after the toolbar changes fields. */
     requestFormatState: () => void;
+    /** iPhone: the caret's line in window coordinates. Not called while no caret has been reported. */
+    measureCaret: (callback: (top: number, bottom: number) => void) => void;
     /**
      * Hand any edit the host has not heard about yet to `onChange`. Web reads the same-origin
      * field document directly, since the browser can deliver the message for the last keystroke
@@ -91,6 +94,8 @@ interface RichTextEditorProps {
     colors: ColorScheme;
     minHeight?: number;
     fontSize?: number;
+    /** iPhone: the caret moved to another line; `measureCaret` says where it is now. */
+    onCaretMove?: () => void;
     /** The note type's own font for this field; the system face is used when it is unset. */
     fontFamily?: string;
     /** The note type's right-to-left flag for this field (Anki's per-field `rtl`). */
@@ -112,6 +117,9 @@ interface RichTextEditorProps {
 function safeJsValue(value: string): string {
     return JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
 }
+
+/** A bounded field scrolls inside itself from two lines before its limit, so no line is typed out of sight. */
+const FIELD_SCROLL_LEAD = 48;
 
 const MAX_EDITOR_MESSAGE_CHARS = 36 * 1024 * 1024;
 
@@ -200,7 +208,8 @@ type EditorFunction =
     | '__tusEditorReplaceSelectionText'
     | '__tusEditorRequestState'
     | '__tusEditorSetHtml'
-    | '__tusEditorFlush';
+    | '__tusEditorFlush'
+    | '__tusEditorFollowCaret';
 
 interface EditorCall {
     fn: EditorFunction;
@@ -224,6 +233,7 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
     onFocus,
     onFormatStateChange,
     onShortcut,
+    onCaretMove,
     placeholder,
     colors,
     minHeight = 58,
@@ -239,6 +249,9 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
     autoFocus = false,
 }, ref) {
     const webViewRef = useRef<WebView>(null);
+    const frameRef = useRef<View>(null);
+    /** The caret's line inside the field, as the field last reported it. */
+    const caretRef = useRef<{ top: number; bottom: number } | null>(null);
     // Web renders the same field document in a same-origin iframe instead of a WebView.
     const iframeRef = useRef<HTMLIFrameElement | null>(null);
     const mediaObserverRef = useRef<MutationObserver | null>(null);
@@ -271,6 +284,10 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
         containedHeight: scrollMode === 'contained' ? contentHeight : containedLimit,
     });
     const { frameHeight, scrollEnabled: scrollsInside } = layout;
+    // While the frame still grows with the text there is nothing to scroll in it. iOS scrolled it all
+    // the same once the keyboard covered a part of the frame, and the first lines went out of sight.
+    const webViewScrolls = scrollsInside && (scrollMode !== 'contained' || contentHeight >= containedLimit - FIELD_SCROLL_LEAD);
+    const webViewScrollsRef = useRef(webViewScrolls);
     const updateContentHeight = (reportedHeight: number) => {
         const boundedHeight = scrollMode === 'contained'
             ? Math.min(containedLimit, reportedHeight)
@@ -332,6 +349,7 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
     );
     const { source, documentUri } = useLocalMediaWebViewSource(documentHtml, mediaBaseUrl);
     const [webFallbackDue, setWebFallbackDue] = useState(false);
+    const { attempt: webContentAttempt, recover: recoverWebContent } = useWebContentRecovery();
 
     // On web WebHtmlFrame writes the new document during this commit's layout phase, and its
     // script queues `ready` while it is written. Passive effects are only sure to run before that
@@ -370,6 +388,12 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
         }
         callEditor(call);
     };
+    useEffect(() => {
+        webViewScrollsRef.current = webViewScrolls;
+        if (Platform.OS !== 'web' && editorReadyRef.current) callEditor({ fn: '__tusEditorFollowCaret', args: [webViewScrolls] });
+    // `callEditor` only reads refs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [webViewScrolls]);
     const watchWebFieldMedia = () => {
         mediaObserverRef.current?.disconnect();
         const doc = iframeRef.current?.contentDocument;
@@ -423,6 +447,11 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
         replaceSelectionText: (text) => {
             if (!editable) return;
             runWhenReady({ fn: '__tusEditorReplaceSelectionText', args: [text] });
+        },
+        measureCaret: (callback) => {
+            const caret = caretRef.current;
+            if (!caret) return;
+            frameRef.current?.measureInWindow((_x, y) => callback(y + caret.top, y + caret.bottom));
         },
         requestFormatState: () => runWhenReady({ fn: '__tusEditorRequestState', args: [] }),
         flushChange: () => {
@@ -491,6 +520,8 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
                 shortcut?: string;
                 seq?: unknown;
                 token?: unknown;
+                top?: unknown;
+                bottom?: unknown;
             };
             if (message.type === 'change' && typeof message.html === 'string') {
                 acceptDocumentChange(message.html, message.seq);
@@ -502,6 +533,7 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
                 const latestValue = latestValueRef.current;
                 lastEditorValueRef.current = latestValue;
                 callEditor({ fn: '__tusEditorSetHtml', args: [prepareEditorContent(latestValue)] });
+                if (webViewScrollsRef.current) callEditor({ fn: '__tusEditorFollowCaret', args: [true] });
                 const pending = pendingCallsRef.current;
                 pendingCallsRef.current = [];
                 pending.forEach(callEditor);
@@ -520,6 +552,9 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
                 flushBarrier.settle(message.token);
             } else if (message.type === 'focus') {
                 onFocus?.();
+            } else if (message.type === 'caret' && typeof message.top === 'number' && typeof message.bottom === 'number') {
+                caretRef.current = { top: message.top, bottom: message.bottom };
+                onCaretMove?.();
             } else if (message.type === 'height' && typeof message.height === 'number') {
                 updateContentHeight(message.height);
             } else if (message.type === 'shortcut' && editable && typeof message.shortcut === 'string') {
@@ -562,7 +597,7 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
 
     return (
         // In a browser the focused field's ring goes round this frame, not the clipped iframe in it.
-        <View style={[styles.frame, { minHeight, height: frameHeight, borderColor: colors.border, backgroundColor: colors.bgCard }]} {...fieldRowProps}>
+        <View ref={frameRef} style={[styles.frame, { minHeight, height: frameHeight, borderColor: colors.border, backgroundColor: colors.bgCard }]} {...fieldRowProps}>
             {Platform.OS === 'web' ? (
                 <WebHtmlFrame
                     frameRef={iframeRef}
@@ -575,14 +610,22 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
                 />
             ) : webViewMounted && (
                 <WebView
+                    key={`field-${webContentAttempt}`}
                     ref={webViewRef}
+                    onContentProcessDidTerminate={() => {
+                        // Every edit the field sent is in `value`; `ready` writes it into the new
+                        // document. A save waiting on this one would otherwise wait for its timeout.
+                        editorReadyRef.current = false;
+                        flushBarrier.settleAll();
+                        recoverWebContent();
+                    }}
                     source={source}
                     originWhitelist={['about:blank', 'file://*']}
                     onMessage={(event) => { void handleMessage(event.nativeEvent.data); }}
                     onShouldStartLoadWithRequest={(request) => isLocalMediaDocumentUrl(request.url, mediaBaseUrl, documentUri)}
                     style={{ backgroundColor: colors.bgCard }}
                     containerStyle={{ backgroundColor: colors.bgCard }}
-                    scrollEnabled={scrollsInside}
+                    scrollEnabled={webViewScrolls}
                     nestedScrollEnabled={scrollsInside}
                     automaticallyAdjustContentInsets={false}
                     contentInsetAdjustmentBehavior="never"

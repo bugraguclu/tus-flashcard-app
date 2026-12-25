@@ -107,6 +107,7 @@ import { CheckIcon, MoreIcon } from '../components/ui/icons';
 import { buildEditorTools } from '../components/editor/editorTools';
 import { EditorFormattingToolbar } from '../components/editor/EditorFormattingToolbar';
 import { EditorSummaryRows, EditorTargetRows } from '../components/editor/EditorRows';
+import { useCaretReveal } from '../components/editor/useCaretReveal';
 import { StandaloneKeyboardDoneBar } from '../components/editor/KeyboardDoneButton';
 import { EditorOverflowMenu } from '../components/editor/EditorOverflowMenu';
 import { EditorPreviewModal } from '../components/editor/EditorPreviewModal';
@@ -387,6 +388,7 @@ function EditorScreen() {
     const [activeFieldIndex, setActiveFieldIndex] = useState<number>(0);
     const fieldEditorRefs = useRef<(RichTextEditorHandle | null)[]>([]);
     const toolbarScrollRef = useRef<ScrollView>(null);
+    const { scrollProps: caretScrollProps, handleCaretMove } = useCaretReveal();
 
     useEffect(() => {
         toolbarScrollRef.current?.scrollTo({ x: 0, animated: false });
@@ -1334,6 +1336,7 @@ function EditorScreen() {
                 keyboardVerticalOffset={0}
             >
             <ScrollView
+                {...caretScrollProps}
                 style={styles.editorScroll}
                 contentContainerStyle={styles.content}
                 keyboardShouldPersistTaps="handled"
@@ -1493,6 +1496,7 @@ function EditorScreen() {
                                     if (state.selectionText !== caseTextRef.current) caseModeRef.current = null;
                                     setFormatState(state);
                                 }}
+                                onCaretMove={() => handleCaretMove(fieldEditorRefs.current[index])}
                                 onShortcut={(shortcut) => {
                                     if (activeFieldIndex !== index) return;
                                     if (shortcut === 'growFont') stepEditorFontSize(1);
