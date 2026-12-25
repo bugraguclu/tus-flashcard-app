@@ -1,4 +1,4 @@
-import { cardMenu, expect, openDeck, revealAndGrade, searchCards, settle, startFresh, studyCounts, test, visible } from './helpers';
+import { appDialog, cardMenu, expect, openDeck, revealAndGrade, searchCards, settle, startFresh, studyCounts, test, visible } from './helpers';
 
 test('suspend: a suspended card leaves the queue, and Kartlarım finds it', async ({ page }) => {
     await startFresh(page);
@@ -35,8 +35,8 @@ test('delete: removing the note from the reviewer takes its card out of the coll
     await startFresh(page);
     await openDeck(page, 'Anatomi', 4);
     await cardMenu(page, 'Notu sil');
-    const dialog = visible(page.getByRole('alert'));
-    if (await dialog.isVisible().catch(() => false)) await dialog.getByRole('button').last().click();
+    await appDialog(page, 'Notu sil').getByRole('button', { name: 'Tamam' }).click();
+    await visible(page.getByRole('button', { name: 'Bitti', exact: true })).click();
     await expect(studyCounts(page, 3)).toBeVisible();
     await settle(page);
     await page.goto('/browser');
