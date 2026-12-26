@@ -48,6 +48,7 @@ import {
     photoEditCanvas,
     photoEditExportSurface,
     resetPhotoEditGeometry,
+    restagePhotoEdit,
     turnPhotoEdit,
     type PhotoEdit,
 } from '../../lib/photoEdit';
@@ -417,11 +418,15 @@ export default function PhotoEditorModal({ visible, photo, onClose, onSaved }: P
     const onStageLayout = (event: LayoutChangeEvent) => {
         const { width, height } = event.nativeEvent.layout;
         if (width <= 0 || height <= 0) return;
-        setStage((previous) => (
-            previous && Math.abs(previous.width - width) < 1 && Math.abs(previous.height - height) < 1
-                ? previous
-                : { width, height }
-        ));
+        const previous = stageRef.current;
+        const next = { width, height };
+        if (previous && Math.abs(previous.width - width) < 1 && Math.abs(previous.height - height) < 1) return;
+        if (previous) {
+            history.restage((state) => restagePhotoEdit(state, photoSizeRef.current, previous, next));
+            annotationsRef.current = editRef.current.annotations;
+        }
+        stageRef.current = next;
+        setStage(next);
     };
 
     // The crop screen shows the whole photo, so the markup is drawn on it where it sits on the photo.

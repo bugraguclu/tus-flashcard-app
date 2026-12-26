@@ -9,6 +9,7 @@ import {
     photoEditCanvas,
     photoEditExportSurface,
     resetPhotoEditGeometry,
+    restagePhotoEdit,
     turnPhotoEdit,
     type PhotoEdit,
 } from './photoEdit';
@@ -44,6 +45,19 @@ function onPhoto(edit: PhotoEdit) {
 }
 
 describe('photo edits carry the markup along', () => {
+    it('keeps marks the same size on the photo when an iPad turns', () => {
+        const turned = { width: 900, height: 420 };
+        const cropped = cropPhotoEdit(drawn, { x: 0.1, y: 0.1, width: 0.5, height: 0.8 }, photo, stage);
+        const restaged = restagePhotoEdit(cropped, photo, stage, turned);
+        const factor = photoEditCanvas(photo, cropped.geometry, turned).width / photoEditCanvas(photo, cropped.geometry, stage).width;
+        expect(factor).not.toBe(1);
+        expect((restaged.annotations[0] as PhotoStroke).points).toEqual((cropped.annotations[0] as PhotoStroke).points);
+        expect(restaged.annotations[0].width).toBeCloseTo((cropped.annotations[0].width ?? 0) * factor, 6);
+        expect((restaged.annotations[1] as PhotoText).fontSize).toBeCloseTo((cropped.annotations[1] as PhotoText).fontSize * factor, 6);
+        const back = restagePhotoEdit(restaged, photo, turned, stage);
+        expect(back.annotations[0].width).toBeCloseTo(cropped.annotations[0].width ?? 0, 6);
+    });
+
     it('keeps a mark on the same photo pixel, at the same thickness on the photo, through every edit', () => {
         const start = onPhoto(drawn);
         let edit = turnPhotoEdit(drawn, 'cw', photo, stage);

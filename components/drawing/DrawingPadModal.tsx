@@ -31,6 +31,7 @@ import {
     fitDrawingPage,
     keepDrawingObjectOnPage,
     refitDrawingAnnotations,
+    rescaleDrawingAnnotations,
     type DrawingShapeTool,
     type DrawingSize,
     type DrawingTool,
@@ -134,6 +135,8 @@ export default function DrawingPadModal({ visible, onClose, onSaved }: DrawingPa
     // What the gesture handlers and the history read, kept current on every render.
     const annotationsRef = useRef(annotations);
     annotationsRef.current = annotations;
+    const stageRef = useRef(stage);
+    stageRef.current = stage;
     const setupRef = useRef(setup);
     setupRef.current = setup;
     const canvasSizeRef = useRef(canvasSize);
@@ -471,11 +474,24 @@ export default function DrawingPadModal({ visible, onClose, onSaved }: DrawingPa
     const onStageLayout = (event: LayoutChangeEvent) => {
         const { width, height } = event.nativeEvent.layout;
         if (width <= 0 || height <= 0) return;
-        setStage((previous) => (
-            previous && Math.abs(previous.width - width) < 1 && Math.abs(previous.height - height) < 1
-                ? previous
-                : { width, height }
-        ));
+        const previous = stageRef.current;
+        const next = { width, height };
+        if (previous && Math.abs(previous.width - width) < 1 && Math.abs(previous.height - height) < 1) return;
+        if (previous) {
+            // The page is drawn at a new size, so what is on it, and what undo goes back to, follows.
+            const redraw = (snapshot: PadSnapshot): PadSnapshot => {
+                const page = pageSizeFor(snapshot.setup);
+                const factor = fitDrawingPage(next, page).width / fitDrawingPage(previous, page).width;
+                return { ...snapshot, annotations: rescaleDrawingAnnotations(snapshot.annotations, factor) };
+            };
+            undoStackRef.current = undoStackRef.current.map(redraw);
+            redoStackRef.current = redoStackRef.current.map(redraw);
+            setUndoStack(undoStackRef.current);
+            setRedoStack(redoStackRef.current);
+            applyAnnotations(redraw({ annotations: annotationsRef.current, setup: setupRef.current }).annotations);
+        }
+        stageRef.current = next;
+        setStage(next);
     };
 
     const inks = drawingInks(tool, setup.background);
