@@ -171,6 +171,16 @@ describe('Sign in with Google', () => {
         await expect(service.login({ email: 'ayse@example.com', password: PASSWORD }, context)).resolves.toBeTruthy();
     });
 
+    it('does not open an account linked to another Google account that once had the address', async () => {
+        const { service, store, context } = createHarness({ googleClientIds: [CLIENT_ID] }, { googleKeys: keys });
+        const first = await service.googleSignIn({ idToken: googleToken(), consent: true }, context);
+        // The school gave ayse@example.com to somebody new: same address, another Google account.
+        const error = await accountFailure(() => service.googleSignIn({ idToken: googleToken({ sub: 'google-999' }), consent: true }, context));
+        expect([error.code, error.status]).toEqual(['google_failed', 400]);
+        expect(store.findUserById(first.user.id)?.googleSub).toBe('google-123');
+        await expect(service.googleSignIn({ idToken: googleToken() }, context)).resolves.toMatchObject({ created: false });
+    });
+
     it('refuses addresses Google has not verified and tokens it did not sign', async () => {
         const { service, context } = harness();
         expect((await accountFailure(() => service.googleSignIn({ idToken: googleToken({ email_verified: false }), consent: true }, context))).code)

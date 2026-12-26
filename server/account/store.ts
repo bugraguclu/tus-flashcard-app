@@ -207,6 +207,9 @@ export interface GoldGrantRow {
     cardsStartedAt: number | null;
 }
 
+/** Synced devices one account may have; past it the one unheard from the longest is forgotten and registers anew. */
+const MAX_DEVICES_PER_USER = 100;
+
 const GRANT_COLUMNS = `id, user_id AS userId, source, created_at AS createdAt, started_at AS startedAt,
     ends_at AS endsAt, cards_started_at AS cardsStartedAt`;
 
@@ -507,6 +510,15 @@ export class AccountStore {
                 );
                 return { ...existing, name, lastSeenAt: now };
             }
+            // One account's devices are a handful; a script asking with new ids must not fill the table.
+            this.run(
+                `UPDATE sync_devices SET device_id = 'removed:' || dev, name = '' WHERE user_id = ? AND dev IN (
+                    SELECT dev FROM sync_devices WHERE user_id = ? AND device_id NOT LIKE 'removed:%'
+                    ORDER BY last_seen_at DESC, dev DESC LIMIT -1 OFFSET ?
+                 )`,
+                userId, userId, MAX_DEVICES_PER_USER - 1,
+            );
+            this.dropSpareDeviceNumbers(userId);
             const next = Number(this.one<{ n: number }>('SELECT COALESCE(MAX(dev), 0) + 1 AS n FROM sync_devices WHERE user_id = ?', userId)?.n ?? 1);
             this.run(
                 'INSERT INTO sync_devices (user_id, device_id, dev, name, created_at, last_seen_at) VALUES (?, ?, ?, ?, ?, ?)',
@@ -514,6 +526,15 @@ export class AccountStore {
             );
             return { deviceId, dev: next, name, createdAt: now, lastSeenAt: now };
         });
+    }
+
+    /** Only the highest number has to stay taken for the next one to be new. */
+    private dropSpareDeviceNumbers(userId: string): void {
+        this.run(
+            `DELETE FROM sync_devices WHERE user_id = ? AND device_id LIKE 'removed:%'
+             AND dev < (SELECT MAX(dev) FROM sync_devices WHERE user_id = ?)`,
+            userId, userId,
+        );
     }
 
     touchSyncDevices(seen: ReadonlyArray<{ userId: string; deviceId: string; at: number }>): void {

@@ -93,8 +93,8 @@ export function accountErrorMessage(code: AccountErrorCode, l: Localize, retryAf
             );
         case 'storage_full':
             return l(
-                'Sunucuda dosyalar için geçici olarak yer yok. Fotoğraf ve seslerin bu cihazda duruyor; daha sonra kendiliğinden gönderilecek.',
-                'The server has no room for files right now. Your photos and audio stay on this device and will be sent later on their own.',
+                'Sunucuda geçici olarak yer yok. Çalışman, fotoğrafların ve seslerin bu cihazda duruyor; daha sonra kendiliğinden gönderilecek.',
+                'The server has no room right now. Your study, photos and audio stay on this device and will be sent later on their own.',
             );
         case 'media_corrupt':
             return l(

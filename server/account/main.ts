@@ -71,7 +71,7 @@ function main(): void {
     const mailer = createMailer(config, log);
     const collections = config.syncEnabled ? new SyncCollections(config.syncDirectory) : null;
     const sync = collections
-        ? new SyncService({ accounts: store, collections, log, quotaBytes: config.syncQuotaBytes })
+        ? new SyncService({ accounts: store, collections, log, quotaBytes: config.syncQuotaBytes, minFreeBytes: config.syncMinFreeBytes })
         : null;
     const folders = sync && config.syncMedia ? new MediaFolders(config.mediaDirectory) : null;
     const media = folders

@@ -18,7 +18,7 @@ const SILENT: Logger = { info: () => undefined, warn: () => undefined, error: ()
 const PHONE = 'phone-device-0001';
 const WEB = 'web-device-00002';
 
-async function setup(options: { dir?: string; quotaBytes?: number } = {}) {
+async function setup(options: { dir?: string; quotaBytes?: number; freeBytes?: () => number } = {}) {
     const harness = createHarness({ syncEnabled: true } as never);
     const collections = new SyncCollections(options.dir ?? ':memory:');
     const sync = new SyncService({
@@ -27,6 +27,7 @@ async function setup(options: { dir?: string; quotaBytes?: number } = {}) {
         now: harness.clock.now,
         log: SILENT,
         quotaBytes: options.quotaBytes,
+        freeBytes: options.freeBytes,
     });
     const grant = await harness.service.register(registration(), harness.context) as { token: string; user: { id: string } };
     const userId = grant.user.id;
@@ -60,6 +61,33 @@ describe('devices', () => {
         sync.removeDevice(userId, 1);
         expect(() => sync.pull(userId, PHONE, null, null)).toThrow(expect.objectContaining({ code: 'device_unknown' }));
         expect(sync.state(userId, PHONE, 'iPhone', SYNC_FORMAT).dev).toBe(3);
+    });
+});
+
+describe('what a hostile account may take', () => {
+    it('keeps a hundred devices, however many ids a script makes up', async () => {
+        const { sync, store, userId, clock } = await setup();
+        for (let index = 0; index < 250; index += 1) {
+            clock.advance(1000);
+            sync.state(userId, `made-up-device-${index}`, 'script', SYNC_FORMAT);
+        }
+        expect(store.listSyncDevices(userId)).toHaveLength(100);
+        // Numbers still only grow, and the forgotten phone comes back as a new device.
+        expect(sync.state(userId, PHONE, 'iPhone', SYNC_FORMAT).dev).toBe(253);
+        expect(() => sync.state(userId, PHONE, null, Number.NaN)).toThrow(expect.objectContaining({ code: 'format_too_old' }));
+    });
+
+    it('refuses pushes, staged parts included, before the disk is full, and takes them again after', async () => {
+        let free = 100 * 1024 * 1024;
+        const { push, sync, userId, stamp } = await setup({ freeBytes: () => free });
+        const full = expect.objectContaining({ code: 'storage_full', status: 507 });
+        const objs = [card('5', { flag: [1, stamp(0)] })];
+        expect(() => push(PHONE, objs)).toThrow(full);
+        expect(() => push(PHONE, objs, { batch: { id: 'batch-0001', part: 0, final: false } })).toThrow(full);
+        expect(sync.pull(userId, WEB, '0', null).objs).toEqual([]);
+        free = 10 * 1024 * 1024 * 1024;
+        push(PHONE, objs);
+        expect(sync.pull(userId, WEB, '0', null).objs).toHaveLength(1);
     });
 });
 

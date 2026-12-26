@@ -196,17 +196,37 @@ describe('sign-in and sessions', () => {
         expect(error.details.fields).toEqual({ email: 'email_invalid', password: 'required' });
     });
 
-    it('limits guesses against one address', async () => {
+    it('limits guesses against one address from one network', async () => {
         const { service, context } = await signedUp();
         for (let index = 0; index < 10; index += 1) {
-            const ip = `198.51.100.${index}`;
-            await failure(() => service.login({ email: 'ayse@example.com', password: 'yanlis-sifre-99' }, { ...context, ip }));
+            await failure(() => service.login({ email: 'ayse@example.com', password: 'yanlis-sifre-99' }, context));
         }
-        const error = await failure(() => service.login({ email: 'ayse@example.com', password: PASSWORD }, { ...context, ip: '198.51.100.99' }));
+        const error = await failure(() => service.login({ email: 'ayse@example.com', password: PASSWORD }, context));
         expect(error.code).toBe('rate_limited');
         expect(error.status).toBe(429);
         expect(error.details.retryAfter).toBeGreaterThan(0);
         expect(error.details.retryAfter).toBeLessThanOrEqual(15 * 60);
+    });
+
+    it('lets the owner in while a stranger elsewhere guesses the password', async () => {
+        const { service, context } = createHarness();
+        await service.register(registration(), context);
+        const stranger = { ...context, ip: '198.51.100.9' };
+        const guess = (from: typeof context) => failure(() => service.login({ email: 'ayse@example.com', password: 'yanlis-sifre-1' }, from));
+        for (let index = 0; index < 10; index += 1) expect((await guess(stranger)).code).toBe('invalid_credentials');
+        expect((await guess(stranger)).code).toBe('rate_limited');
+        await expect(service.login({ email: 'ayse@example.com', password: PASSWORD }, context)).resolves.toHaveProperty('token');
+    });
+
+    it('still bounds guesses spread over many networks', async () => {
+        const { service, context } = createHarness();
+        await service.register(registration(), context);
+        const answers = [];
+        for (let index = 0; index < 101; index += 1) {
+            answers.push((await failure(() => service.login({ email: 'ayse@example.com', password: 'yanlis-sifre-1' }, { ...context, ip: `198.51.100.${index}` }))).code);
+        }
+        expect(answers.slice(0, 100).every((code) => code === 'invalid_credentials')).toBe(true);
+        expect(answers[100]).toBe('rate_limited');
     });
 
     it('limits sign-in attempts from one address', async () => {
@@ -377,6 +397,15 @@ describe('e-mail verification', () => {
         }
         expect((await failure(() => service.confirmVerification({ code: wrongCode(code) }, grant.token, context))).code).toBe('code_expired');
         expect((await failure(() => service.confirmVerification({ code }, grant.token, context))).code).toBe('code_expired');
+    });
+
+    it('ends older sessions when the owner of the address proves it signed out', async () => {
+        const { service, mailer, context } = createHarness();
+        const stranger = await service.register(registration(), context) as { token: string };
+        const code = mailer.lastCode('verify');
+        const owner = await service.confirmVerification({ email: 'ayse@example.com', code }, null, context) as { token: string };
+        expect((await failure(() => service.sessionInfo(stranger.token))).code).toBe('unauthorized');
+        expect(service.sessionInfo(owner.token).user!.emailVerified).toBe(true);
     });
 
     it('lets a code expire after fifteen minutes', async () => {

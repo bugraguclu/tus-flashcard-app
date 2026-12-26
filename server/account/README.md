@@ -167,6 +167,7 @@ testleri de çalıştırır.
 | `ACCOUNT_SYNC` | `1` | `0` eşitleme uçlarını kapatır; uygulama eşitleme bölümünü göstermez |
 | `ACCOUNT_SYNC_DIR` | veritabanının yanında `collections/` | Hesap başına koleksiyon dosyalarının klasörü |
 | `ACCOUNT_SYNC_QUOTA_MB` | `512` | Bir hesabın eşitlenen koleksiyonu için üst sınır (`quota_exceeded`) |
+| `ACCOUNT_SYNC_MIN_FREE_MB` | `512` | Diskte bundan az yer kalınca yeni eşitleme verisi alınmaz (`storage_full`); giriş ve hesap işlemleri sürer |
 | `ACCOUNT_MEDIA` | `1` | `0` fotoğraf ve ses eşitlemesini kapatır; notlar eşitlenmeye devam eder |
 | `ACCOUNT_MEDIA_DIR` | veritabanının yanında `media/` | Dosyaların klasörü |
 | `ACCOUNT_MEDIA_QUOTA_MB` | `250` | Bir hesabın fotoğraf ve sesleri için üst sınır |

@@ -59,6 +59,8 @@ export interface ServerConfig {
     syncDirectory: string;
     /** ACCOUNT_SYNC_QUOTA_MB: the largest synced collection one account may keep. */
     syncQuotaBytes: number;
+    /** ACCOUNT_SYNC_MIN_FREE_MB: pushes stop while the disk has less than this free. */
+    syncMinFreeBytes: number;
     /** ACCOUNT_MEDIA (default on, with sync): keep the notes' pictures and sounds too. */
     syncMedia: boolean;
     /** Where the files live, one folder per account. */
@@ -255,6 +257,7 @@ export function loadConfig(env: Environment = process.env): ServerConfig {
             ? resolve(text(env, 'ACCOUNT_SYNC_DIR'))
             : databasePath === ':memory:' ? ':memory:' : resolve(dirname(databasePath), 'collections'),
         syncQuotaBytes: integer(env, 'ACCOUNT_SYNC_QUOTA_MB', 512, 16, 64 * 1024) * 1024 * 1024,
+        syncMinFreeBytes: integer(env, 'ACCOUNT_SYNC_MIN_FREE_MB', 512, 0, 1024 * 1024) * 1024 * 1024,
         // With an in-memory database (tests) there is nowhere to keep files.
         syncMedia: flag(env, 'ACCOUNT_MEDIA', true) && flag(env, 'ACCOUNT_SYNC', true)
             && (databasePath !== ':memory:' || Boolean(text(env, 'ACCOUNT_MEDIA_DIR'))),

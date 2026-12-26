@@ -106,6 +106,14 @@ const SESSION_TOUCH_INTERVAL = HOUR;
 const REGISTER_PER_IP_HOUR = 120;
 const FAILED_SIGN_IN_PER_IP = 30;
 const FAILED_CODE_PER_IP = 30;
+/*
+ * Wrong passwords for one account in 15 minutes, from one network and from everywhere. The first
+ * stops one guesser without shutting out the owner, who is somewhere else; with a single count for
+ * everybody, ten bad tries by a stranger who knew the address kept the owner out. The second bounds
+ * a guess spread over many networks.
+ */
+const FAILED_SIGN_IN_PER_ADDRESS_AND_IP = 10;
+const FAILED_SIGN_IN_PER_ADDRESS = 100;
 const CODE_REQUEST_PER_IP_HOUR = 60;
 /** Google or Apple sign-ins of one account in 15 minutes (each opens a session). */
 const PROVIDER_SIGN_IN_PER_USER = 20;
@@ -311,14 +319,16 @@ export class AccountService {
         if (hasIssues(issues)) throw invalidInput(issues);
 
         const email = normalizeEmail(input.email);
-        this.limit(`login-address:${email}`, 10, 15 * MINUTE);
+        const attempts = [`login-address:${email}:${context.ip}`, `login-address:${email}`];
+        this.limit(attempts[0], FAILED_SIGN_IN_PER_ADDRESS_AND_IP, 15 * MINUTE);
+        this.limit(attempts[1], FAILED_SIGN_IN_PER_ADDRESS, 15 * MINUTE);
         const user = this.store.findUserByEmail(email);
         // An account made with Google has no password: it fails like an unknown address, in the same time.
         const valid = user && user.passwordHash
             ? await this.hasher.verify(input.password, user.passwordHash)
             : await this.hasher.verifyAgainstNothing(input.password);
         if (!user || !valid) throw new AccountError('invalid_credentials', 401);
-        this.refund([`login:${context.ip}`]);
+        this.refund([`login:${context.ip}`, ...attempts]);
 
         const upgraded = this.hasher.needsRehash(user.passwordHash) ? await this.hasher.hash(input.password) : null;
         // Hashing lets other requests run: a password reset or a deletion meanwhile wins over this one.
@@ -395,7 +405,13 @@ export class AccountService {
         if (known) {
             this.limit(`provider:${known.id}`, PROVIDER_SIGN_IN_PER_USER, 15 * MINUTE);
             this.refund([`${provider}:${context.ip}`]);
-            const linked = (provider === 'google' ? known.googleSub : known.appleSub) !== null;
+            const subject = provider === 'google' ? known.googleSub : known.appleSub;
+            // The address belongs to another Google or Apple account than the one linked here: a
+            // company or school gave it to somebody new. Only a reset code from its inbox opens this.
+            if (subject !== null && subject !== identity.subject) {
+                throw new AccountError(provider === 'google' ? 'google_failed' : 'apple_failed', 400);
+            }
+            const linked = subject !== null;
             if (!linked || known.emailVerifiedAt === null) {
                 this.store.transaction(() => {
                     if (!linked) {
@@ -518,6 +534,9 @@ export class AccountService {
 
         const now = this.now();
         this.store.transaction(() => {
+            // Whoever signed up with an address that is not theirs keeps no way in once its owner,
+            // signed out, proves it. The owner's own devices sign in again.
+            if (!signedIn && user.emailVerifiedAt === null) this.store.deleteUserSessions(user.id);
             this.store.markVerified(user.id, now);
             this.store.insertEvent(user.id, 'email_verified', 'code', now);
         });

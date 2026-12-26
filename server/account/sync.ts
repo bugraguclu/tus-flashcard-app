@@ -22,6 +22,7 @@ import type {
     WireGroup,
     WireObject,
 } from '../../lib/syncContract.ts';
+import { statfsSync } from 'node:fs';
 import { setImmediate } from 'node:timers';
 import { AccountError } from './errors.ts';
 import type { Logger } from './mailer.ts';
@@ -38,6 +39,8 @@ import type { CollectionDb, SyncCollections } from './syncStore.ts';
 const STAGED_TTL_MS = 60 * 60 * 1000;
 /** A collection larger than this refuses further pushes (§12: per-account quota). */
 export const DEFAULT_COLLECTION_QUOTA_BYTES = 512 * 1024 * 1024;
+/** Pushes stop while the disk has less than this free: a full disk stops every account, not one. */
+export const DEFAULT_SYNC_MIN_FREE_BYTES = 512 * 1024 * 1024;
 /** Most objects one request may carry; the client sends far fewer per part. */
 const MAX_OBJECTS_PER_PART = 50_000;
 const MAX_PARTS = 2_000;
@@ -61,6 +64,10 @@ export interface SyncServiceDeps {
     now?: () => number;
     log: Logger;
     quotaBytes?: number;
+    /** Pushes are refused while the disk has less than this free. */
+    minFreeBytes?: number;
+    /** Bytes free on the collections' disk (replaced in tests). */
+    freeBytes?: () => number;
 }
 
 interface Waiter {
@@ -137,6 +144,8 @@ export class SyncService {
     private readonly now: () => number;
     private readonly log: Logger;
     private readonly quotaBytes: number;
+    private readonly minFreeBytes: number;
+    private readonly freeBytes: () => number;
     private readonly waiters = new Map<string, Set<Waiter>>();
     /** Devices heard from since the last `flushSeen`, with when. */
     private readonly seen = new Map<string, { userId: string; deviceId: string; at: number }>();
@@ -149,11 +158,17 @@ export class SyncService {
         this.now = deps.now ?? Date.now;
         this.log = deps.log;
         this.quotaBytes = deps.quotaBytes ?? DEFAULT_COLLECTION_QUOTA_BYTES;
+        this.minFreeBytes = deps.minFreeBytes ?? DEFAULT_SYNC_MIN_FREE_BYTES;
+        this.freeBytes = deps.freeBytes ?? (() => {
+            if (deps.collections.dir === ':memory:') return Number.POSITIVE_INFINITY;
+            const disk = statfsSync(deps.collections.dir);
+            return disk.bavail * disk.bsize;
+        });
     }
 
     /** The device's number; registers it (with the client label as its name) on first sight. */
     state(userId: string, deviceIdHeader: string | null, clientLabel: string | null, format: number): SyncStateReply {
-        if (format < SYNC_FORMAT) throw new AccountError('format_too_old', 426);
+        if (!(format >= SYNC_FORMAT)) throw new AccountError('format_too_old', 426);
         const deviceId = cleanDeviceId(deviceIdHeader);
         const name = (clientLabel ?? '').slice(0, DEVICE_NAME_LIMIT) || 'Cihaz';
         const device = this.accounts.registerSyncDevice(userId, deviceId, name, this.now());
@@ -303,6 +318,7 @@ export class SyncService {
     }
 
     private assertQuota(userId: string): void {
+        if (this.freeBytes() < this.minFreeBytes) throw new AccountError('storage_full', 507);
         if (this.collections.bytes(userId) > this.quotaBytes) throw new AccountError('quota_exceeded', 507);
     }
 
