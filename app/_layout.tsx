@@ -23,6 +23,7 @@ import WelcomeGate from '../components/welcome/WelcomeGate';
 import { useI18n } from '../hooks/useI18n';
 import { onStudyReminderOpened } from '../lib/studyNotifications';
 import { onStopwatchAlertOpened } from '../lib/stopwatchNotifications';
+import { useStopwatchActivitySync } from '../hooks/useStopwatchActivitySync';
 import { useStopwatchReminderSync } from '../hooks/useStopwatchReminderSync';
 import { useStudyWidget } from '../hooks/useStudyWidget';
 import { externalActionRoute } from '../lib/externalActionRoute';
@@ -135,6 +136,7 @@ function AppStack() {
     }, [router]);
 
     useStopwatchReminderSync(startupSucceeded, locale);
+    useStopwatchActivitySync(startupSucceeded, locale);
     useStudyWidget(startupSucceeded, locale);
 
     // A Kronometre block reminder brings the stopwatch to the front, unless it already is.

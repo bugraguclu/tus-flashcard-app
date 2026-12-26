@@ -113,7 +113,7 @@ export default function StopwatchScreen() {
     // The reminders' words follow TUSBuddy's: the title says what is due, the body adds the subject.
     const buildAlertCopy = useCallback((state: RunningStopwatch) => stopwatchAlertCopy(locale, state), [locale]);
 
-    const stopwatch = useStopwatch(buildAlertCopy);
+    const stopwatch = useStopwatch(buildAlertCopy, locale);
     const { prefs, running, nowMs, elapsed } = stopwatch;
     const { signal, dismissSignal, permission } = useStopwatchInAppSignal(running, prefs, nowMs, buildAlertCopy);
     // "Açık" only when a reminder can actually appear: allowed by the system, or shown in the app.

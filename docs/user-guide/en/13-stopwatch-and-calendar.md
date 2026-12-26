@@ -249,7 +249,8 @@ The stopwatch keeps running if you leave the screen, lock the phone or close the
 worked out from when it started, so nothing is lost. If you are on a break, break time keeps
 counting too.
 
-- Nothing outside the Stopwatch screen shows that it is running, and it never stops by itself. If
+- On iPhone a running stopwatch also shows on the Lock Screen and, on models that have it, in the
+  Dynamic Island (see [The stopwatch on the Lock Screen](#lock-screen)). It never stops by itself. If
   you forgot to finish, it asks after four untouched hours (see [Finishing](#finish)); for a shorter
   slip, finish the session and correct its time with **•••** › **Edit**.
 - A session belongs to the study day it started on. A stopwatch started before the day turned and
@@ -257,6 +258,20 @@ counting too.
   not added to **Today**'s total, so finishing it never takes time off today.
 - Saved sessions and your stopwatch settings are included in TusAnkim backups; a stopwatch that is
   still running is not. See [Backups and maintenance](15-backups-and-maintenance.md).
+
+<a id="lock-screen"></a>
+### The stopwatch on the Lock Screen
+
+While the stopwatch runs, the Lock Screen shows the subject, the running time and the time the block
+ends. On a break it counts the break and keeps your study time so far beside it. When the block or the
+break is over, **Study time is up** or **Your break is over** takes the place of the end time. Tap it
+to open the Stopwatch; it goes away when you **Finish** the session.
+
+- If you swipe it away, the stopwatch keeps running, and it comes back with your next break or study
+  block.
+- iPhone removes it by itself after eight hours at the latest. The stopwatch is not affected.
+- To turn it off, use the **Live Activities** switch for TusAnkim in the iPhone's **Settings** app.
+  Only the subject and the times appear on the Lock Screen, never your study note.
 
 <a id="study-calendar"></a>
 ## Study Calendar

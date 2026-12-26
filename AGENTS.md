@@ -30,6 +30,8 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
   card): `lib/stopwatch.ts` (pure state machine, preferences, display), `lib/stopwatchStore.ts`
   (the `study_sessions` table, its preferences and the running stopwatch),
   `lib/stopwatchNotifications*.ts` (block reminders);
+  its Live Activity (lock screen, Dynamic Island): `lib/stopwatchActivity.ts` (what it says, when one
+  starts or ends), `lib/stopwatchActivitySync.ts`, `hooks/useStopwatchActivitySync.ts`;
   `lib/studyCalendar.ts` merges its sessions with card sessions for the timeline and the calendar.
   Its study tools (the orange button on the Kronometre and the calendar): `lib/studyPlans.ts` and
   `lib/studyPlanStore.ts` (Çalışma Planlama, routes `study-plans`, `study-plan-wizard`),
