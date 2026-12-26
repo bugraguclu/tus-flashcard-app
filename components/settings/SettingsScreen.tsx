@@ -6,6 +6,7 @@ import {
     ScrollView,
     TouchableWithoutFeedback,
     useWindowDimensions,
+    View,
 } from 'react-native';
 import { useLayoutTextScale } from '../AppText';
 import { type TapSide, type GesturePickerTarget } from './settingsRows';
@@ -13,7 +14,7 @@ import { createSettingsStyles as createStyles } from './settingsStyles';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation, useRouter } from 'expo-router';
 import { useThemeColors } from '../../constants/theme';
-import { searchSettingsCategories } from '../../lib/settingsSearch';
+import { searchSettingsCategories, settingToOpen } from '../../lib/settingsSearch';
 import { settingsCategories, type SettingsSectionId } from './settingsCategories';
 import { useSettingsDraft } from './SettingsDraft';
 import { useAppSettingsActions, useCatalogStatus, useCollectionInvalidation } from '../../contexts/AppContext';
@@ -49,6 +50,8 @@ import { useStudySettings } from './useStudySettings';
 import { useControlsSettings } from './useControlsSettings';
 import { useDataSettings } from './useDataSettings';
 import { SettingsDialogs } from './SettingsDialogs';
+import { SettingFocusProvider } from './SettingAnchor';
+import { StudyScreenPreview } from './StudyScreenPreview';
 
 type SectionId = SettingsSectionId;
 
@@ -102,15 +105,13 @@ const DataManagementSettingsSection = React.memo(function DataManagementSettings
 export default function SettingsScreen({ section: activeSection, focusSetting: setting }: { section: SectionId | null; focusSetting?: string }) {
     const router = useRouter();
     const scrollRef = useRef<ScrollView>(null);
-    const focusedSettingRef = useRef<string | undefined>(undefined);
-    useEffect(() => { focusedSettingRef.current = undefined; }, [setting]);
     const { refreshSettings: refreshData } = useAppSettingsActions();
     const { invalidateCollection, markSchedulingStale } = useCollectionInvalidation();
     const { refreshCatalogAccess } = useCatalogStatus();
     const { t, l } = useI18n();
     const colors = useThemeColors();
     const textScale = useLayoutTextScale();
-    const { width } = useWindowDimensions();
+    const { width, height } = useWindowDimensions();
     const styles = useMemo(() => createStyles(colors, textScale, width), [colors, textScale, width]);
     const {
         settings,
@@ -143,9 +144,10 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
     }, [updateSetting]);
 
     // A category is a page of its own, so the back swipe returns to this list where it was.
-    const openSection = useCallback((section: SectionId) => {
+    // A result of the search opens the page on the setting it found.
+    const openSection = useCallback((section: SectionId, focus?: string) => {
         Keyboard.dismiss();
-        router.push(`/settings/${section}` as any);
+        router.push(`/settings/${section}${focus ? `?setting=${encodeURIComponent(focus)}` : ''}` as any);
     }, [router]);
 
     // iOS 26 makes a rightward drag anywhere on a screen a back swipe, and decides so as the
@@ -182,7 +184,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
     });
 
     const generalSettings = useGeneralSettings({
-        maintenance, setting, focusedSettingRef, scrollRef, l, settings, updateSetting, styles, colors,
+        maintenance, l, settings, updateSetting, styles, colors,
     });
     const { renderGeneral } = generalSettings;
 
@@ -217,6 +219,14 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
         }
     };
 
+    // The two pages that change how a card is shown carry a small study screen. It stays in place
+    // above the settings, so each change is seen as it is made; on a short window or at a large
+    // text size it scrolls with them instead of taking half the page.
+    const preview = activeSection === 'newStudy' || activeSection === 'accessibility'
+        ? <StudyScreenPreview settings={settings} showImage={activeSection === 'accessibility'} />
+        : null;
+    const previewPinned = height >= 700 && textScale <= 1.3;
+
     if (loading) {
         return <SafeAreaView style={styles.container}><LoadingState style={styles.loading} /></SafeAreaView>;
     }
@@ -248,6 +258,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                     </Animated.View>
                 ) : undefined}
             />
+            {preview && previewPinned ? <View style={styles.pinnedPreview}>{preview}</View> : null}
             <ScrollView
                 ref={scrollRef}
                 showsVerticalScrollIndicator={false}
@@ -259,7 +270,10 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                 keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
             >
                 {activeSection && activeCategory ? (
-                    renderActiveSection()
+                    <SettingFocusProvider target={setting} scrollRef={scrollRef} style={styles.sections}>
+                        {preview && !previewPinned ? preview : null}
+                        {renderActiveSection()}
+                    </SettingFocusProvider>
                 ) : (
                     <>
                         <AccountSettingsRow />
@@ -274,7 +288,8 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                         />
                         {searchResults.length > 0 ? (
                             <Card divided>
-                                {searchResults.map(({ category, matchedSettings }) => {
+                                {searchResults.map((result) => {
+                                    const { category, matchedSettings } = result;
                                     // A match on a single setting names it, so the row says where the setting is.
                                     const detail = matchedSettings.length > 0 ? matchedSettings.join(' • ') : category.summary;
                                     return (
@@ -285,7 +300,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                                             // At a large text size the contents wrap; a no-break space keeps each
                                             // separator with the heading after it, so no line ends on a bullet.
                                             summary={detail.replaceAll(' • ', ' •\u00A0')}
-                                            onPress={() => openSection(category.id)}
+                                            onPress={() => openSection(category.id, settingToOpen(result, search))}
                                             accessibilityLabel={category.title}
                                             accessibilityHint={detail}
                                         />

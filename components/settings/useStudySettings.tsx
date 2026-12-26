@@ -7,8 +7,8 @@ import { studyNotificationsSupported } from '../../lib/studyNotifications';
 import type { AppSettings } from '../../lib/types';
 import { Text } from '../AppText';
 import BoundedIntegerInput from '../BoundedIntegerInput';
-import { Card } from '../ui/Card';
-import { SelectRow, SwitchRow, ValueRow } from '../ui/Rows';
+import { SelectRow, ValueRow } from '../ui/Rows';
+import { SettingAnchor, SettingsCard, SettingSwitchRow } from './SettingAnchor';
 import { ChoiceRow, StepperRow } from './settingsRows';
 import type { SettingsStyles } from './settingsStyles';
 import type { SettingsLabels } from './useSettingsLabels';
@@ -35,8 +35,8 @@ export function useStudySettings({
 
     const renderNewStudy = () => (
         <>
-            <Card divided title={l('Yeni çalışma ekranı', 'New study screen')}>
-                <SwitchRow
+            <SettingsCard divided title={l('Yeni çalışma ekranı', 'New study screen')}>
+                <SettingSwitchRow
                     title={l('Yeni çalışma ekranını kullan', 'Use new study screen')}
                     summary={settings.showStudyTopBar === false
                         ? l(
@@ -50,8 +50,8 @@ export function useStudySettings({
                     value={Boolean(settings.newStudyScreenEnabled)}
                     onValueChange={(value) => updateSetting('newStudyScreenEnabled', value)}
                 />
-            </Card>
-            <Card divided title={l('Ekran', 'Screen')}>
+            </SettingsCard>
+            <SettingsCard divided title={l('Ekran', 'Screen')}>
                 <ChoiceRow
                     label={l('Çerçeve stili', 'Frame style')}
                     value={settings.studyFrameStyle ?? 'card'}
@@ -59,15 +59,15 @@ export function useStudySettings({
                     onChange={(value) => updateSetting('studyFrameStyle', value)}
                     styles={styles}
                 />
-                <SwitchRow title={l('Kalan kart sayısını göster', 'Show remaining card count')} value={settings.showRemainingCount} onValueChange={(value) => updateSetting('showRemainingCount', value)} />
-                <SwitchRow title={l('Sesli kartlarda oynatma düğmelerini göster', 'Show play buttons on cards with audio')} value={settings.showAudioPlayButtons !== false} onValueChange={(value) => updateSetting('showAudioPlayButtons', value)} />
-                <SwitchRow title={l('Yanıt geri bildirimini göster', 'Show answer feedback')} summary={l('Tekrar yanıtında kırmızı çarpı, tüm yanıt düğmelerinde dokunsal geri bildirim gösterir.', 'Shows a red cross for Again and haptic feedback for all answer buttons.')} value={settings.showAnswerFeedback !== false} onValueChange={(value) => updateSetting('showAnswerFeedback', value)} />
-                <SwitchRow title={l('Ortaya hizala', 'Center align')} summary={l('Kart içeriğini dikey olarak ortalar.', 'Centers card content vertically.')} value={Boolean(settings.centerCardContent)} onValueChange={(value) => updateSetting('centerCardContent', value)} />
-                <SwitchRow title={l('Deste başlığını göster', 'Show deck title')} value={settings.showDeckTitle !== false} onValueChange={(value) => updateSetting('showDeckTitle', value)} />
-                <SwitchRow title={l('Kalan süreyi göster', 'Show remaining time')} summary={l('Mevcut hızla tahmini bitiş süresini gösterir.', 'Shows an estimated time remaining at the current pace.')} value={Boolean(settings.showRemainingTime)} onValueChange={(value) => updateSetting('showRemainingTime', value)} />
-            </Card>
-            <Card divided title={l('Araç çubuğu', 'Toolbar')}>
-                <SwitchRow title={l('Araç çubuğunu göster', 'Show toolbar')} summary={l('Geri, deste kapsamı, sayaçlar ve kart işlemlerini gösterir. Kapalıyken menüleri kaydırma hareketleriyle veya Yüzen Araçlar düğmesiyle açarsın; ikisini de Kontroller’de açabilirsin.', 'Shows back, deck scope, counts and card actions. When off, open the menus with swipe gestures or the floating Tools button; turn either on in Controls.')} value={settings.showStudyTopBar !== false} onValueChange={(value) => updateSetting('showStudyTopBar', value)} />
+                <SettingSwitchRow title={l('Kalan kart sayısını göster', 'Show remaining card count')} value={settings.showRemainingCount} onValueChange={(value) => updateSetting('showRemainingCount', value)} />
+                <SettingSwitchRow title={l('Sesli kartlarda oynatma düğmelerini göster', 'Show play buttons on cards with audio')} value={settings.showAudioPlayButtons !== false} onValueChange={(value) => updateSetting('showAudioPlayButtons', value)} />
+                <SettingSwitchRow title={l('Yanıt geri bildirimini göster', 'Show answer feedback')} summary={l('Tekrar yanıtında kırmızı çarpı, tüm yanıt düğmelerinde dokunsal geri bildirim gösterir.', 'Shows a red cross for Again and haptic feedback for all answer buttons.')} value={settings.showAnswerFeedback !== false} onValueChange={(value) => updateSetting('showAnswerFeedback', value)} />
+                <SettingSwitchRow title={l('Ortaya hizala', 'Center align')} summary={l('Kart içeriğini dikey olarak ortalar.', 'Centers card content vertically.')} value={Boolean(settings.centerCardContent)} onValueChange={(value) => updateSetting('centerCardContent', value)} />
+                <SettingSwitchRow title={l('Deste başlığını göster', 'Show deck title')} value={settings.showDeckTitle !== false} onValueChange={(value) => updateSetting('showDeckTitle', value)} />
+                <SettingSwitchRow title={l('Kalan süreyi göster', 'Show remaining time')} summary={l('Mevcut hızla tahmini bitiş süresini gösterir.', 'Shows an estimated time remaining at the current pace.')} value={Boolean(settings.showRemainingTime)} onValueChange={(value) => updateSetting('showRemainingTime', value)} />
+            </SettingsCard>
+            <SettingsCard divided title={l('Araç çubuğu', 'Toolbar')}>
+                <SettingSwitchRow title={l('Araç çubuğunu göster', 'Show toolbar')} also={[l('Araç çubuğu konumu', 'Toolbar position')]} summary={l('Geri, deste kapsamı, sayaçlar ve kart işlemlerini gösterir. Kapalıyken menüleri kaydırma hareketleriyle veya Yüzen Araçlar düğmesiyle açarsın; ikisini de Kontroller’de açabilirsin.', 'Shows back, deck scope, counts and card actions. When off, open the menus with swipe gestures or the floating Tools button; turn either on in Controls.')} value={settings.showStudyTopBar !== false} onValueChange={(value) => updateSetting('showStudyTopBar', value)} />
                 {settings.showStudyTopBar !== false && Boolean(settings.newStudyScreenEnabled) ? (
                     <ChoiceRow
                         label={l('Araç çubuğu konumu', 'Toolbar position')}
@@ -80,9 +80,9 @@ export function useStudySettings({
                         styles={styles}
                     />
                 ) : null}
-            </Card>
-            <Card divided title={l('Yanıt düğmeleri', 'Answer buttons')}>
-                <SwitchRow
+            </SettingsCard>
+            <SettingsCard divided title={l('Yanıt düğmeleri', 'Answer buttons')}>
+                <SettingSwitchRow
                     title={l('Yanıt düğmelerini göster', 'Show answer buttons')}
                     summary={l('Kapalıyken kartlar dokunma bölgeleri veya kaydırma hareketleriyle yanıtlanır.', 'When hidden, cards are answered with tap zones or swipe gestures.')}
                     value={settings.showAnswerButtons !== false}
@@ -100,9 +100,9 @@ export function useStudySettings({
                         updateSetting('showAnswerButtons', value);
                     }}
                 />
-                <SwitchRow title={l('Sonraki inceleme süresini göster', 'Show next review time above answer buttons')} value={settings.showNextReviewTimes} onValueChange={(value) => updateSetting('showNextReviewTimes', value)} />
-                <SwitchRow title={l('Zor ve Kolay düğmelerini gizle', 'Hide Hard and Easy buttons')} summary={l('Yalnızca Tekrar ve İyi gösterilir.', 'Only Again and Good are shown.')} value={Boolean(settings.hideHardAndEasy)} onValueChange={(value) => updateSetting('hideHardAndEasy', value)} />
-                <SwitchRow
+                <SettingSwitchRow title={l('Sonraki inceleme süresini göster', 'Show next review time above answer buttons')} value={settings.showNextReviewTimes} onValueChange={(value) => updateSetting('showNextReviewTimes', value)} />
+                <SettingSwitchRow title={l('Zor ve Kolay düğmelerini gizle', 'Hide Hard and Easy buttons')} summary={l('Yalnızca Tekrar ve İyi gösterilir.', 'Only Again and Good are shown.')} value={Boolean(settings.hideHardAndEasy)} onValueChange={(value) => updateSetting('hideHardAndEasy', value)} />
+                <SettingSwitchRow
                     title={l('Çoktan seçmeli kartları otomatik değerlendir', 'Grade multiple-choice cards automatically')}
                     summary={l(
                         'Dört düğme yerine tek bir Devam düğmesi çıkar. İlk seçtiğin şık doğruysa kart İyi, yanlışsa ya da şık seçmediysen Tekrar sayılır.',
@@ -111,21 +111,21 @@ export function useStudySettings({
                     value={Boolean(settings.multipleChoiceAutoGrade)}
                     onValueChange={(value) => updateSetting('multipleChoiceAutoGrade', value)}
                 />
-                <SwitchRow title={l('Otomatik ilerleme', 'Auto advance')} summary={l('Deste seçeneklerindeki Otomatik ilerleme sürelerini çalıştırır. Süreleri her deste için Deste seçenekleri › Otomatik ilerleme bölümünde ver; 0 saniye kapalı demektir.', 'Runs the Auto Advance times set in deck options. Set them per deck in Deck Options › Auto Advance; 0 seconds means off.')} value={settings.autoAdvance} onValueChange={(value) => updateSetting('autoAdvance', value)} />
-            </Card>
+                <SettingSwitchRow title={l('Otomatik ilerleme', 'Auto advance')} summary={l('Deste seçeneklerindeki Otomatik ilerleme sürelerini çalıştırır. Süreleri her deste için Deste seçenekleri › Otomatik ilerleme bölümünde ver; 0 saniye kapalı demektir.', 'Runs the Auto Advance times set in deck options. Set them per deck in Deck Options › Auto Advance; 0 seconds means off.')} value={settings.autoAdvance} onValueChange={(value) => updateSetting('autoAdvance', value)} />
+            </SettingsCard>
         </>
     );
 
     const renderReviewing = useCallback(() => (
         <>
-            <Card divided title={l('Zamanlama', 'Scheduling')}>
+            <SettingsCard divided title={l('Zamanlama', 'Scheduling')}>
                 <StepperRow label={l('Sonraki günün başlangıcı', 'Start of next day')} summary={l('Günlük istatistikler ve limitler bu saatte yenilenir.', 'Daily statistics and limits reset at this hour.')} value={settings.dayRolloverHour} suffix=":00" minimumDigits={2} step={1} min={0} max={23} wrap onChange={(value) => updateSetting('dayRolloverHour', value)} styles={styles} />
                 <StepperRow label={l('Önceden öğrenme sınırı', 'Learn ahead limit')} summary={l('Sırada başka kart kalmadığında öğrenme kartlarını erken gösterir.', 'Shows learning cards early when nothing else is queued.')} value={settings.learnAheadMinutes} suffix={l('dk.', 'mins')} step={5} min={0} max={120} onChange={(value) => updateSetting('learnAheadMinutes', value)} styles={styles} />
                 <StepperRow label={l('Zaman kutusu sınırı', 'Timebox time limit')} summary={l('Her zaman kutusu sona erdiğinde çalıştığın kart sayısını gösterir; 0 özelliği kapatır.', 'Shows how many cards you studied when each timebox ends; 0 disables it.')} value={settings.timeboxMinutes ?? 0} suffix={l('dk.', 'mins')} step={1} min={0} max={9999} onChange={(value) => updateSetting('timeboxMinutes', value)} styles={styles} />
-            </Card>
-            <Card divided title={l('Gelişmiş', 'Advanced')}>
-                <SwitchRow title={l('Ekranı açık tut', 'Keep screen on')} summary={l('Çalışma sırasında ekran zaman aşımını devre dışı bırakır.', 'Disables screen timeout while reviewing.')} value={Boolean(settings.keepScreenOn)} onValueChange={(value) => updateSetting('keepScreenOn', value)} />
-                <SwitchRow title={l('Sesi otomatik oynat', 'Automatically play audio')} value={settings.autoPlayAudio} onValueChange={(value) => updateSetting('autoPlayAudio', value)} />
+            </SettingsCard>
+            <SettingsCard divided title={l('Gelişmiş', 'Advanced')}>
+                <SettingSwitchRow title={l('Ekranı açık tut', 'Keep screen on')} summary={l('Çalışma sırasında ekran zaman aşımını devre dışı bırakır.', 'Disables screen timeout while reviewing.')} value={Boolean(settings.keepScreenOn)} onValueChange={(value) => updateSetting('keepScreenOn', value)} />
+                <SettingSwitchRow title={l('Sesi otomatik oynat', 'Automatically play audio')} value={settings.autoPlayAudio} onValueChange={(value) => updateSetting('autoPlayAudio', value)} />
                 <ChoiceRow
                     label={l('Ses oynatma hızı', 'Audio playback speed')}
                     summary={l('Varsayılan ayar grubunu ve kendi hızı olmayan desteleri etkiler. Bir ayar grubuna özel hız Deste seçenekleri › Ses bölümünden verilir.', 'Affects the Default preset and decks without a speed of their own. A preset’s own speed is set in Deck Options › Audio.')}
@@ -140,23 +140,25 @@ export function useStudySettings({
                     onChange={(value) => updateSetting('audioPlaybackRate', parseFloat(value))}
                     styles={styles}
                 />
-                <SwitchRow title={l('Yanıtlarken sesi kes', 'Interrupt audio when answering')} summary={l('Cevap açılınca ya da sonraki karta geçilince çalan ses dosyasını ve metin okumayı keser. Kapalıyken ses dosyası sonuna kadar çalar, yeni yüzün sesleri onu bekler.', 'Stops the sound file or text-to-speech still playing when the answer is shown or the next card appears. When off, the sound file plays to its end and the new side’s audio follows it.')} value={settings.interruptAudioOnAnswer} onValueChange={(value) => updateSetting('interruptAudioOnAnswer', value)} />
-            </Card>
+                <SettingSwitchRow title={l('Yanıtlarken sesi kes', 'Interrupt audio when answering')} summary={l('Cevap açılınca ya da sonraki karta geçilince çalan ses dosyasını ve metin okumayı keser. Kapalıyken ses dosyası sonuna kadar çalar, yeni yüzün sesleri onu bekler.', 'Stops the sound file or text-to-speech still playing when the answer is shown or the next card appears. When off, the sound file plays to its end and the new side’s audio follows it.')} value={settings.interruptAudioOnAnswer} onValueChange={(value) => updateSetting('interruptAudioOnAnswer', value)} />
+            </SettingsCard>
         </>
     ), [l, settings, styles, updateSetting]);
 
     const renderNotifications = () => (
-        <Card divided title={l('Bildirimler', 'Notifications')}>
-            <SwitchRow
+        <SettingsCard divided title={l('Bildirimler', 'Notifications')}>
+            <SettingSwitchRow
                 title={l('Bildirimler', 'Notifications')}
                 value={Boolean(settings.studyNotificationsEnabled)}
                 onValueChange={(value) => { void handleStudyNotificationsToggle(value); }}
             />
-            <SelectRow
-                label={l('Şu durumda bildir', 'Notify when')}
-                value={notificationThresholdLabel(settings.studyNotificationsEnabled, settings.studyNotificationThreshold)}
-                onPress={() => setNotificationThresholdPickerVisible(true)}
-            />
+            <SettingAnchor names={[l('Şu durumda bildir', 'Notify when'), l('Hatırlatma saati', 'Reminder time')]}>
+                <SelectRow
+                    label={l('Şu durumda bildir', 'Notify when')}
+                    value={notificationThresholdLabel(settings.studyNotificationsEnabled, settings.studyNotificationThreshold)}
+                    onPress={() => setNotificationThresholdPickerVisible(true)}
+                />
+            </SettingAnchor>
             {settings.studyNotificationsEnabled && studyNotificationsSupported() ? (
                 <ValueRow
                     label={l('Hatırlatma saati', 'Reminder time')}
@@ -187,7 +189,7 @@ export function useStudySettings({
                     </View>
                 </ValueRow>
             ) : null}
-        </Card>
+        </SettingsCard>
     );
 
     return {

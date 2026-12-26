@@ -31,7 +31,7 @@ export function settingsCategories(
 ): SettingsSearchCategory<SettingsSectionId>[] {
     return [
         {
-            id: 'general', title: l('Genel', 'General'), summary: l('Desteler • Dil • Tema • Vurgu rengi • Yazı boyutu • Çalışma arkadaşı • Düzenleme', 'Decks • Language • Theme • Accent colour • Text size • Study buddy • Editing'),
+            id: 'general', title: l('Genel', 'General'), summary: l('Desteler • Dil • Tema • Vurgu rengi • Yazı boyutu • Çalışma arkadaşı • Düzenleme • Kart tarayıcısı', 'Decks • Language • Theme • Accent colour • Text size • Study buddy • Editing • Card browser'),
             settings: [
                 l('Destelerini taşımaya izin ver', 'Allow moving decks'),
                 l('Uygulama metinleri', 'App text'),

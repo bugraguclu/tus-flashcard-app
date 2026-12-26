@@ -28,7 +28,8 @@ export function AppSwitch({ value, onValueChange, disabled, accessibilityLabel, 
     }, [passive]);
     return (
         <Switch
-            {...(Platform.OS === 'web' ? { dataSet: { switch: 'true' } } : {})}
+            // The browser's switch has a colour of its own for the knob while it is on.
+            {...(Platform.OS === 'web' ? { dataSet: { switch: 'true' }, activeThumbColor: colors.white } : {})}
             ref={control as React.Ref<Switch>}
             value={value}
             onValueChange={onValueChange}
@@ -37,6 +38,8 @@ export function AppSwitch({ value, onValueChange, disabled, accessibilityLabel, 
             ios_backgroundColor={colors.border}
             thumbColor={colors.white}
             accessibilityLabel={accessibilityLabel}
+            // On its own the iPhone's switch sits at the top of a row instead of its middle.
+            style={styles.switch}
         />
     );
 }
@@ -262,6 +265,7 @@ export function SelectRow({ label, value, onPress, summary, disabled = false, ac
 }
 
 const styles = StyleSheet.create({
+    switch: { alignSelf: 'center' },
     row: {
         minHeight: 48,
         flexDirection: 'row',

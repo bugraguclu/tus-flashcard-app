@@ -4,12 +4,12 @@ import { Text, TextInput } from '../AppText';
 import { Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import { Button } from '../ui/Button';
-import { Card } from '../ui/Card';
 import { Badge } from '../ui/Choice';
 import { Notice } from '../ui/Feedback';
 import { ValueRow } from '../ui/Rows';
 import { Type } from '../ui/tokens';
 import { keyBindingRecordingResult } from '../../lib/hardwareKeyboard';
+import { SettingsCard } from './SettingAnchor';
 import { DEFAULT_KEY_BINDINGS } from '../../lib/storage';
 import type { KeyBindings } from '../../lib/types';
 
@@ -25,8 +25,8 @@ export const KEY_ROWS: Array<{ field: keyof KeyBindings; tr: string; en: string 
     { field: 'markNote', tr: 'Notu işaretle', en: 'Mark note' },
 ];
 
-export function formatKeyLabel(key: string): string {
-    if (key === ' ') return 'Space';
+export function formatKeyLabel(key: string, l: (turkish: string, english: string) => string): string {
+    if (key === ' ') return l('Boşluk', 'Space');
     return key.length === 1 ? key.toUpperCase() : key;
 }
 
@@ -38,7 +38,7 @@ export default function KeyboardSettingsSection({ bindings, onChange }: Props) {
     const styles = useMemo(() => createStyles(colors), [colors]);
     const [recordingField, setRecordingField] = useState<keyof KeyBindings | null>(null);
     // A key another action already uses is refused here: saving two actions on one key would be ambiguous.
-    const [conflict, setConflict] = useState<{ key: string; row: (typeof KEY_ROWS)[number] } | null>(null);
+    const [conflict, setConflict] = useState<{ field: keyof KeyBindings; key: string; row: (typeof KEY_ROWS)[number] } | null>(null);
     const recordingRef = useRef<keyof KeyBindings | null>(null);
     const buttonPressRef = useRef<{ field: keyof KeyBindings; cancelling: boolean } | null>(null);
 
@@ -61,7 +61,7 @@ export default function KeyboardSettingsSection({ bindings, onChange }: Props) {
         const taken = KEY_ROWS.find((row) => row.field !== field
             && bindings[row.field].toLowerCase() === result.key.toLowerCase());
         if (taken) {
-            setConflict({ key: result.key, row: taken });
+            setConflict({ field, key: result.key, row: taken });
             return true;
         }
         setConflict(null);
@@ -102,23 +102,24 @@ export default function KeyboardSettingsSection({ bindings, onChange }: Props) {
     };
 
     return (
-        <Card
+        <SettingsCard
             divided
             title={l('Klavye', 'Keyboard')}
+            also={[l('Klavye kısayolları', 'Keyboard shortcuts')]}
             description={l(
                 'Bir satırda Değiştir’e dokun, ardından bağlı fiziksel klavyede bir tuşa bas. Her tuşu yalnızca bir işleme ata. Esc çalışmadan çıkar, Z veya U son işlemi geri alır. Değişiklikleri Kaydet ile sakla.',
                 'Choose Change on a row, then press a key on a connected physical keyboard. Give each key to only one action. Esc leaves study, and Z or U undoes the last action. Use Save to keep your changes.',
             )}
         >
-            {KEY_ROWS.map((row) => {
+            {KEY_ROWS.flatMap((row) => {
                 const recording = recordingField === row.field;
                 const label = l(row.tr, row.en);
-                return (
+                return [
                     <ValueRow key={row.field} label={label}>
                         <View style={styles.keySlot} accessibilityLiveRegion="polite">
                             <Badge
                                 keycap
-                                label={recording ? l('Bir tuşa bas', 'Press a key') : formatKeyLabel(bindings[row.field])}
+                                label={recording ? l('Bir tuşa bas', 'Press a key') : formatKeyLabel(bindings[row.field], l)}
                             />
                             {recording && Platform.OS !== 'web' ? (
                                 <TextInput
@@ -155,21 +156,22 @@ export default function KeyboardSettingsSection({ bindings, onChange }: Props) {
                             accessibilityHint={l('Bağlı fiziksel klavyede bir tuşa bas', 'Press a key on a connected physical keyboard')}
                             label={recording ? l('İptal', 'Cancel') : l('Değiştir', 'Change')}
                         />
-                    </ValueRow>
-                );
+                    </ValueRow>,
+                    // Under the row being changed, where the learner is looking.
+                    conflict?.field === row.field ? (
+                        <View key={`${row.field}-conflict`} style={styles.block}>
+                            <Notice tone="danger">
+                                <Text style={styles.conflict} accessibilityRole="alert" accessibilityLiveRegion="assertive">
+                                    {l(
+                                        `${formatKeyLabel(conflict.key, l)} zaten “${conflict.row.tr}” için kullanılıyor. Başka bir tuş seç.`,
+                                        `${formatKeyLabel(conflict.key, l)} is already used for “${conflict.row.en}”. Choose another key.`,
+                                    )}
+                                </Text>
+                            </Notice>
+                        </View>
+                    ) : null,
+                ];
             })}
-            {conflict ? (
-                <View style={styles.block}>
-                    <Notice tone="danger">
-                        <Text style={styles.conflict} accessibilityRole="alert" accessibilityLiveRegion="assertive">
-                            {l(
-                                `${formatKeyLabel(conflict.key)} zaten “${conflict.row.tr}” için kullanılıyor. Başka bir tuş seç.`,
-                                `${formatKeyLabel(conflict.key)} is already used for “${conflict.row.en}”. Choose another key.`,
-                            )}
-                        </Text>
-                    </Notice>
-                </View>
-            ) : null}
             {JSON.stringify(bindings) !== JSON.stringify(DEFAULT_KEY_BINDINGS) ? (
                 <View style={styles.block}>
                     <Button
@@ -179,7 +181,7 @@ export default function KeyboardSettingsSection({ bindings, onChange }: Props) {
                     />
                 </View>
             ) : null}
-        </Card>
+        </SettingsCard>
     );
 }
 

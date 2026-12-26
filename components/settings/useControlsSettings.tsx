@@ -15,11 +15,11 @@ import type { AppSettings, ReviewGestureAction, ReviewTapZone } from '../../lib/
 import { Text } from '../AppText';
 import GearGlyph from '../GearGlyph';
 import { Button, HelpButton } from '../ui/Button';
-import { Card } from '../ui/Card';
 import { SegmentedControl } from '../ui/Choice';
 import { Notice } from '../ui/Feedback';
-import { ListRow, SwitchRow } from '../ui/Rows';
+import { ListRow } from '../ui/Rows';
 import KeyboardSettingsSection from './KeyboardSettingsSection';
+import { SettingAnchor, SettingsCard, SettingSwitchRow } from './SettingAnchor';
 import type { TapSide } from './settingsRows';
 import type { GesturePickerTarget } from './settingsRows';
 import {
@@ -57,6 +57,10 @@ export function useControlsSettings({
     const { gestureActionLabel } = labels;
 
     const activeSwipePreset = matchingSwipePreset(settings);
+    const tapZonesChanged = REVIEW_TAP_ZONES.some((zone) => (
+        (settings.questionTapActions ?? DEFAULT_QUESTION_TAP_ACTIONS)[zone] !== DEFAULT_QUESTION_TAP_ACTIONS[zone]
+        || (settings.answerTapActions ?? DEFAULT_ANSWER_TAP_ACTIONS)[zone] !== DEFAULT_ANSWER_TAP_ACTIONS[zone]
+    ));
     const gradingIsStranded = !canGradeRevealedCard(settings);
     // Turning a control off must never leave a revealed card with nothing that can grade it.
     const updateSettingsKeepingGrading = useCallback((patch: Partial<AppSettings>) => {
@@ -65,7 +69,7 @@ export function useControlsSettings({
 
     const renderControls = useCallback(() => (
         <>
-            <Card
+            <SettingsCard
                 divided
                 title={l('Dokunma ve kaydırma', 'Taps and swipes')}
                 description={l(
@@ -79,7 +83,7 @@ export function useControlsSettings({
                     />
                 )}
             >
-                <SwitchRow
+                <SettingSwitchRow
                     title={l('9 noktalı dokunma', '9-point touch')}
                     summary={l('Kart yüzeyini 3×3 bölgeye ayırır; soru ve yanıt tarafları ayrı ayrı ayarlanır.', 'Divides the card surface into a 3×3 grid; question and answer sides are configured separately.')}
                     value={settings.ninePointTouchEnabled !== false}
@@ -123,42 +127,56 @@ export function useControlsSettings({
                                         accessibilityLabel={`${labels[zone]}: ${gestureActionLabel(actions[zone])}`}
                                     >
                                         <Text style={styles.tapGridZone}>{labels[zone]}</Text>
-                                        <Text style={styles.tapGridAction} numberOfLines={2}>{gestureActionLabel(actions[zone])}</Text>
+                                        <Text style={[styles.tapGridAction, actions[zone] === 'off' && styles.actionOff]} numberOfLines={2}>{gestureActionLabel(actions[zone])}</Text>
                                     </TouchableOpacity>
                                 );
                             })}
                         </View>
+                        {tapZonesChanged ? (
+                            <Button
+                                variant="secondary"
+                                label={l('Bölgeleri sıfırla', 'Reset zones')}
+                                accessibilityHint={l('Soru ve yanıt taraflarını varsayılan eylemlere döndürür', 'Returns the question and answer sides to their default actions')}
+                                onPress={() => updateSettingsKeepingGrading({
+                                    questionTapActions: { ...DEFAULT_QUESTION_TAP_ACTIONS },
+                                    answerTapActions: { ...DEFAULT_ANSWER_TAP_ACTIONS },
+                                })}
+                            />
+                        ) : null}
                     </View>
                 ) : null}
-                <SwitchRow
+                <SettingSwitchRow
                     title={l('Kaydırma hareketlerini etkinleştir', 'Enable swipe gestures')}
+                    also={settings.gesturesEnabled ? [] : [l('Hazır düzenler', 'Presets'), l('Kaydırma hassasiyeti', 'Swipe sensitivity')]}
                     summary={l('Kapalıyken çalışma ekranı tüm kaydırmaları normal kart gezinmesine bırakır.', 'When off, the reviewer leaves every swipe to normal card navigation.')}
                     value={Boolean(settings.gesturesEnabled)}
                     onValueChange={(value) => updateSettingsKeepingGrading({ gesturesEnabled: value })}
                 />
                 {/* An array, not a fragment, so the card draws a hairline between its rows. */}
                 {settings.gesturesEnabled ? [
-                    <View key="presets" style={styles.block}>
-                        <View style={styles.blockCopy}>
-                            <Text style={styles.label}>{l('Hazır düzenler', 'Presets')}</Text>
-                            <Text style={styles.summary}>{l('Bir düzen seç, ardından yönleri tek tek değiştirebilirsin.', 'Choose a preset, then fine-tune each direction.')}</Text>
+                    <SettingAnchor key="presets" names={[l('Hazır düzenler', 'Presets')]}>
+                        <View style={styles.block}>
+                            <View style={styles.blockCopy}>
+                                <Text style={styles.label}>{l('Hazır düzenler', 'Presets')}</Text>
+                                <Text style={styles.summary}>{l('Bir düzen seç, ardından yönleri tek tek değiştirebilirsin.', 'Choose a preset, then fine-tune each direction.')}</Text>
+                            </View>
+                            <SegmentedControl<SwipePresetId | typeof CUSTOM_SWIPE_LAYOUT>
+                                fill
+                                accessibilityLabel={l('Hazır düzenler', 'Presets')}
+                                value={activeSwipePreset ?? CUSTOM_SWIPE_LAYOUT}
+                                options={[
+                                    { value: 'balanced', label: l('iPhone için dengeli', 'Balanced for iPhone') },
+                                    { value: 'fastAnswers', label: l('Hızlı yanıt', 'Fast answers') },
+                                ]}
+                                onChange={(preset) => {
+                                    if (preset !== CUSTOM_SWIPE_LAYOUT) updateSettingsKeepingGrading(SWIPE_PRESETS[preset]);
+                                }}
+                            />
+                            {activeSwipePreset === null ? (
+                                <Text style={styles.summary}>{l('Özel düzen kullanılıyor.', 'Using a custom layout.')}</Text>
+                            ) : null}
                         </View>
-                        <SegmentedControl<SwipePresetId | typeof CUSTOM_SWIPE_LAYOUT>
-                            fill
-                            accessibilityLabel={l('Hazır düzenler', 'Presets')}
-                            value={activeSwipePreset ?? CUSTOM_SWIPE_LAYOUT}
-                            options={[
-                                { value: 'balanced', label: l('iPhone için dengeli', 'Balanced for iPhone') },
-                                { value: 'fastAnswers', label: l('Hızlı yanıt', 'Fast answers') },
-                            ]}
-                            onChange={(preset) => {
-                                if (preset !== CUSTOM_SWIPE_LAYOUT) updateSettingsKeepingGrading(SWIPE_PRESETS[preset]);
-                            }}
-                        />
-                        {activeSwipePreset === null ? (
-                            <Text style={styles.summary}>{l('Özel düzen kullanılıyor.', 'Using a custom layout.')}</Text>
-                        ) : null}
-                    </View>,
+                    </SettingAnchor>,
                     ...([
                         ['swipeLeftAction', 'left', l('Sola kaydırma', 'Swipe left'), settings.swipeLeftAction ?? 'tools'],
                         ['swipeRightAction', 'right', l('Sağa kaydırma', 'Swipe right'), settings.swipeRightAction ?? 'decks'],
@@ -169,7 +187,7 @@ export function useControlsSettings({
                             key={field}
                             icon={<SwipeDirectionIcon direction={direction} color={colors.accent} />}
                             title={label}
-                            summary={<Text style={styles.actionValue}>{gestureActionLabel(action)}</Text>}
+                            summary={<Text style={[styles.actionValue, action === 'off' && styles.actionOff]}>{gestureActionLabel(action)}</Text>}
                             onPress={() => setGesturePickerTarget({ kind: 'swipe', field })}
                             accessibilityLabel={`${label}: ${gestureActionLabel(action)}`}
                         />
@@ -203,79 +221,82 @@ export function useControlsSettings({
                         </Notice>
                     </View>
                 ) : null}
-            </Card>
-            <Card divided title={l('Ekran kontrolü', 'On-screen control')}>
-                <SwitchRow
+            </SettingsCard>
+            <SettingsCard divided title={l('Ekran kontrolü', 'On-screen control')}>
+                <SettingSwitchRow
                     title={l('Yüzen Araçlar düğmesini göster', 'Show the floating Tools button')}
+                    also={settings.showToolsOverlayButton ? [] : [l('Düğme konumu', 'Button position')]}
                     summary={l('Araç menüsüne tek elle erişmek için çalışma ekranında sabit bir düğme gösterir.', 'Shows a fixed reviewer button for one-handed access to the Tools menu.')}
                     value={Boolean(settings.showToolsOverlayButton)}
                     onValueChange={(value) => updateSetting('showToolsOverlayButton', value)}
                 />
                 {settings.showToolsOverlayButton ? (
-                    <View style={styles.block}>
-                        <View style={styles.blockCopy}>
-                            <Text style={styles.label}>{l('Düğme konumu', 'Button position')}</Text>
-                            <Text style={styles.summary}>
-                                {l('Tek elle çalışma sırasında başparmağınla en rahat ulaşabileceğin tarafı belirle.', 'Select the side easiest to reach with your thumb during one-handed review.')}
-                            </Text>
-                        </View>
+                    <SettingAnchor names={[l('Düğme konumu', 'Button position')]} highlight={false}>
+                        <View style={styles.block}>
+                            <View style={styles.blockCopy}>
+                                <Text style={styles.label}>{l('Düğme konumu', 'Button position')}</Text>
+                                <Text style={styles.summary}>
+                                    {l('Tek elle çalışma sırasında başparmağınla en rahat ulaşabileceğin tarafı belirle.', 'Select the side easiest to reach with your thumb during one-handed review.')}
+                                </Text>
+                            </View>
 
-                        <SegmentedControl
-                            fill
-                            accessibilityLabel={l('Düğme konumu', 'Button position')}
-                            value={settings.toolsOverlayPosition ?? 'right'}
-                            onChange={(position) => updateSetting('toolsOverlayPosition', position)}
-                            options={[
-                                { value: 'left', label: l('Sol taraf', 'Left side') },
-                                { value: 'right', label: l('Sağ taraf', 'Right side') },
-                            ]}
-                        />
+                            <SegmentedControl
+                                fill
+                                accessibilityLabel={l('Düğme konumu', 'Button position')}
+                                value={settings.toolsOverlayPosition ?? 'right'}
+                                onChange={(position) => updateSetting('toolsOverlayPosition', position)}
+                                options={[
+                                    { value: 'left', label: l('Sol taraf', 'Left side') },
+                                    { value: 'right', label: l('Sağ taraf', 'Right side') },
+                                ]}
+                            />
 
-                        <View style={styles.overlayPreviewWrap}>
-                            <Pressable
-                                style={styles.overlayPreviewMock}
-                                onPress={() => updateSetting('toolsOverlayPosition', settings.toolsOverlayPosition === 'left' ? 'right' : 'left')}
-                                accessibilityRole="button"
-                                accessibilityLabel={l('Düğme konumunu değiştir', 'Toggle button position')}
-                            >
-                                <View style={styles.overlayPreviewTopBar}>
-                                    <View style={styles.overlayPreviewDot} />
-                                    <View style={styles.overlayPreviewHeaderLine} />
-                                    <View style={styles.overlayPreviewDot} />
-                                </View>
-                                <View style={styles.overlayPreviewCard}>
-                                    <View style={[styles.overlayPreviewTextLine, { width: '70%' }]} />
-                                    <View style={[styles.overlayPreviewTextLine, { width: '85%' }]} />
-                                    <View style={[styles.overlayPreviewTextLine, { width: '50%' }]} />
-                                </View>
-                                <View style={styles.overlayPreviewBottomBar}>
-                                    <View style={styles.overlayPreviewMiniBtn} />
-                                    <View style={styles.overlayPreviewMiniBtn} />
-                                    <View style={styles.overlayPreviewMiniBtn} />
-                                </View>
-                                <View
-                                    style={[
-                                        styles.overlayPreviewFloatingBtn,
-                                        settings.toolsOverlayPosition === 'left'
-                                            ? styles.overlayPreviewFloatingBtnLeft
-                                            : styles.overlayPreviewFloatingBtnRight,
-                                    ]}
+                            <View style={styles.overlayPreviewWrap}>
+                                <Pressable
+                                    style={styles.overlayPreviewMock}
+                                    onPress={() => updateSetting('toolsOverlayPosition', settings.toolsOverlayPosition === 'left' ? 'right' : 'left')}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={l('Düğme konumunu değiştir', 'Toggle button position')}
                                 >
-                                    <GearGlyph color={colors.onAccent} size={16} />
-                                </View>
-                            </Pressable>
-                            <Text style={styles.overlayPreviewCaption}>
-                                {settings.toolsOverlayPosition === 'left'
-                                    ? l('Düğme ekranın sol alt tarafında görünecektir.', 'Button will appear on the bottom-left of the screen.')
-                                    : l('Düğme ekranın sağ alt tarafında görünecektir.', 'Button will appear on the bottom-right of the screen.')}
-                            </Text>
+                                    <View style={styles.overlayPreviewTopBar}>
+                                        <View style={styles.overlayPreviewDot} />
+                                        <View style={styles.overlayPreviewHeaderLine} />
+                                        <View style={styles.overlayPreviewDot} />
+                                    </View>
+                                    <View style={styles.overlayPreviewCard}>
+                                        <View style={[styles.overlayPreviewTextLine, { width: '70%' }]} />
+                                        <View style={[styles.overlayPreviewTextLine, { width: '85%' }]} />
+                                        <View style={[styles.overlayPreviewTextLine, { width: '50%' }]} />
+                                    </View>
+                                    <View style={styles.overlayPreviewBottomBar}>
+                                        <View style={styles.overlayPreviewMiniBtn} />
+                                        <View style={styles.overlayPreviewMiniBtn} />
+                                        <View style={styles.overlayPreviewMiniBtn} />
+                                    </View>
+                                    <View
+                                        style={[
+                                            styles.overlayPreviewFloatingBtn,
+                                            settings.toolsOverlayPosition === 'left'
+                                                ? styles.overlayPreviewFloatingBtnLeft
+                                                : styles.overlayPreviewFloatingBtnRight,
+                                        ]}
+                                    >
+                                        <GearGlyph color={colors.onAccent} size={16} />
+                                    </View>
+                                </Pressable>
+                                <Text style={styles.overlayPreviewCaption}>
+                                    {settings.toolsOverlayPosition === 'left'
+                                        ? l('Düğme ekranın sol alt tarafında görünecektir.', 'Button will appear on the bottom-left of the screen.')
+                                        : l('Düğme ekranın sağ alt tarafında görünecektir.', 'Button will appear on the bottom-right of the screen.')}
+                                </Text>
+                            </View>
                         </View>
-                    </View>
+                    </SettingAnchor>
                 ) : null}
-            </Card>
+            </SettingsCard>
             <KeyboardSettingsSection bindings={settings.keyBindings} onChange={handleKeyBindingsChange} />
         </>
-    ), [activeSwipePreset, colors, gestureActionLabel, gradingIsStranded, handleKeyBindingsChange, l, settings, styles, tapSide, updateSetting, updateSettings, updateSettingsKeepingGrading]);
+    ), [activeSwipePreset, colors, gestureActionLabel, gradingIsStranded, handleKeyBindingsChange, l, settings, setControlsHelpVisible, setGesturePickerTarget, setTapSide, styles, tapSide, tapZonesChanged, updateSetting, updateSettingsKeepingGrading]);
 
     return {
         renderControls,

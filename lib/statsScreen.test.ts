@@ -10,6 +10,7 @@ const h = vi.hoisted(() => ({
     pushed: [] as unknown[],
     previousRoute: undefined as string | undefined,
     loadedDecks: [] as Array<string | null>,
+    layoutDirty: false,
 }));
 
 vi.mock('react-native', () => {
@@ -103,9 +104,10 @@ vi.mock('../components/ui/Rows', () => ({
 vi.mock('../components/ui/Choice', () => ({
     SegmentedControl: ({ value }: { value: string }) => React.createElement('Segmented', { value }),
 }));
+vi.mock('../hooks/useUnsavedChangesGuard', () => ({ useUnsavedChangesGuard: (dirty: boolean) => { h.layoutDirty = dirty; } }));
 vi.mock('../hooks/useLiveTodayPlan', () => ({ useLiveTodayPlan: () => null }));
 vi.mock('../components/stats/ComparisonSection', () => ({ default: () => null }));
-vi.mock('../components/stats/StatsLayoutEditor', () => ({ StatsEditableCard: ({ children }: any) => children, StatsLayoutToolbar: () => null }));
+vi.mock('../components/stats/StatsLayoutEditor', () => ({ StatsLayoutEditor: (props: Record<string, unknown>) => React.createElement('StatsLayoutEditor', props) }));
 vi.mock('../components/ReadErrorBanner', () => ({ ReadErrorBanner: 'ReadErrorBanner', SectionReadErrorCard: 'SectionReadErrorCard' }));
 vi.mock('../components/stats/LazyStatsSection', () => ({ default: ({ children }: any) => children(), StatsSectionPriorityProvider: ({ children }: any) => children, useStatsSectionPriority: () => ({ contextValue: { registerSectionY: () => {} }, onScroll: () => {}, onBodyLayout: () => {}, onScrollViewLayout: () => {} }) }));
 vi.mock('../components/stats/StatsHelpSheet', () => ({ default: () => null }));
@@ -140,6 +142,7 @@ beforeEach(() => {
     h.pushed = [];
     h.previousRoute = undefined;
     h.loadedDecks = [];
+    h.layoutDirty = false;
 });
 afterEach(() => {
     if (renderer) act(() => renderer?.unmount());
@@ -204,5 +207,42 @@ describe('Statistics deck selector', () => {
         expect(h.pushed).toEqual([]);
         expect(deckSelector().props.accessibilityLabel).toBe('İstatistik destesi: Fizyoloji');
         expect(h.loadedDecks).toContain('Fizyoloji');
+    });
+});
+
+describe('Statistics section layout', () => {
+    const editor = () => renderer!.root.findAll((node) => isHost(node, 'StatsLayoutEditor'))[0];
+    // The mocked header is handed its buttons as elements, so they are read there, not on the page.
+    const headerButton = (label: string) => {
+        const { actions } = renderer!.root.find((node) => isHost(node, 'ScreenHeader')).props;
+        const buttons = React.Children.toArray(actions.props.children) as Array<React.ReactElement<Record<string, any>>>;
+        return buttons.find((button) => (button.props.accessibilityLabel ?? button.props.label) === label)!;
+    };
+
+    it('shows the sections as a list in place of the charts, and has nothing to save yet', () => {
+        mount();
+        act(() => headerButton('Bölüm düzenini özelleştir').props.onPress());
+
+        expect(editor()).toBeDefined();
+        expect(renderer!.root.findAll((node) => isHost(node, 'DeckRow'))).toEqual([]);
+        expect(headerButton('Bölüm düzenini kaydet').props.disabled).toBe(true);
+        expect(h.layoutDirty).toBe(false);
+    });
+
+    it('guards a rearranged page until it is cancelled, and cancelling puts the order back', () => {
+        mount();
+        act(() => headerButton('Bölüm düzenini özelleştir').props.onPress());
+        const order = [...editor().props.layout.order];
+        act(() => editor().props.onMove(order[1], -1));
+
+        expect(editor().props.layout.order.slice(0, 2)).toEqual([order[1], order[0]]);
+        expect(h.layoutDirty).toBe(true);
+        expect(headerButton('Bölüm düzenini kaydet').props.disabled).toBe(false);
+
+        act(() => headerButton('common.cancel').props.onPress());
+        expect(editor()).toBeUndefined();
+        expect(h.layoutDirty).toBe(false);
+        act(() => headerButton('Bölüm düzenini özelleştir').props.onPress());
+        expect(editor().props.layout.order).toEqual(order);
     });
 });

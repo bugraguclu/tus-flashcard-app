@@ -24,6 +24,75 @@ test('settings: search finds a setting and opens its page', async ({ page }) => 
     await expect(visible(page.getByText('Sonraki günün başlangıcı'))).toBeVisible();
 });
 
+test('settings: a setting far down its page opens in view from the search', async ({ page }) => {
+    await startFresh(page);
+    await visible(page.getByLabel('Ayarları aç')).click();
+    await visible(page.getByLabel('Ayarlarda ara')).fill('dosya adlarını');
+    await visible(page.getByRole('button', { name: 'Genel', exact: true })).click();
+    await expect(visible(page.getByRole('switch', { name: /^Dosya adlarını göster/ }))).toBeInViewport();
+    await expect(page.getByRole('switch', { name: /^Destelerini taşımaya izin ver/ })).not.toBeInViewport();
+});
+
+test('settings: the study screen preview follows the switches before they are saved', async ({ page }) => {
+    await startFresh(page);
+    await settle(page);
+    await page.goto('/settings/newStudy');
+    const preview = visible(page.getByTestId('study-screen-preview'));
+    await expect(preview.getByText('Zor', { exact: true })).toBeVisible();
+    await visible(page.getByRole('switch', { name: /^Zor ve Kolay düğmelerini gizle/ })).click();
+    await expect(preview.getByText('Zor', { exact: true })).toHaveCount(0);
+    await expect(preview.getByText('İyi', { exact: true })).toBeVisible();
+});
+
+test('settings: a changed tap zone can be put back, and the space key is named in Turkish', async ({ page }) => {
+    await startFresh(page);
+    await settle(page);
+    await page.goto('/settings/controls');
+    const reset = page.getByRole('button', { name: 'Bölgeleri sıfırla' }).locator('visible=true');
+    await expect(visible(page.getByRole('button', { name: 'Sol üst: Cevabı göster' }))).toBeVisible();
+    await expect(reset).toHaveCount(0);
+    await visible(page.getByRole('button', { name: 'Sol üst: Cevabı göster' })).click();
+    await visible(page.getByRole('radio', { name: 'Eylem yok' })).click();
+    await expect(visible(page.getByRole('button', { name: 'Sol üst: Eylem yok' }))).toBeVisible();
+    await reset.click();
+    await expect(visible(page.getByRole('button', { name: 'Sol üst: Cevabı göster' }))).toBeVisible();
+    await expect(reset).toHaveCount(0);
+    await expect(visible(page.getByText('Boşluk', { exact: true }))).toBeVisible();
+});
+
+test('settings: a key already in use is refused under the row being changed', async ({ page }) => {
+    await startFresh(page);
+    await settle(page);
+    await page.goto('/settings/controls');
+    await visible(page.getByRole('button', { name: 'Tekrar kısayolunu değiştir' })).click();
+    await page.keyboard.press('3');
+    const notice = visible(page.getByText(/^3 zaten “İyi” için kullanılıyor/));
+    await expect(notice).toBeVisible();
+    const noticeTop = (await notice.boundingBox())!.y;
+    const hardTop = (await visible(page.getByRole('button', { name: 'Zor kısayolunu değiştir' })).boundingBox())!.y;
+    expect(noticeTop).toBeLessThan(hardTop);
+});
+
+test('statistics: a rearranged page is kept after a reload, and leaving it unsaved asks first', async ({ page }) => {
+    await startFresh(page);
+    await settle(page);
+    await page.goto('/stats');
+    const edit = () => visible(page.getByRole('button', { name: 'Bölüm düzenini özelleştir' })).click();
+    await edit();
+    const moveUp = page.getByRole('button', { name: /bölümünü yukarı taşı$/ }).locator('visible=true');
+    const second = (await moveUp.nth(1).getAttribute('aria-label'))!;
+    await moveUp.nth(1).click();
+    await expect(moveUp.first()).toHaveAttribute('aria-label', second);
+    await visible(page.getByLabel('Destelere dön')).click();
+    await appDialog(page, 'Kaydedilmemiş değişiklikler').getByRole('button', { name: 'İptal' }).click();
+    await visible(page.getByRole('button', { name: 'Bölüm düzenini kaydet' })).click();
+    await expect(moveUp).toHaveCount(0);
+    await settle(page);
+    await page.reload();
+    await edit();
+    await expect(moveUp.first()).toHaveAttribute('aria-label', second);
+});
+
 test('settings: hiding the remaining counts reaches the reviewer', async ({ page }) => {
     await startFresh(page);
     await settle(page);

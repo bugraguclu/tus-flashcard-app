@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { searchSettingsCategories, type SettingsSearchCategory } from './settingsSearch';
+import { searchSettingsCategories, settingToOpen, type SettingsSearchCategory } from './settingsSearch';
 
 const categories: SettingsSearchCategory<string>[] = [
     { id: 'general', title: 'Genel', summary: 'Dil • Tema • Düzenleme', settings: ['Yeni kartların destesi', 'Dosya adlarını göster'] },
@@ -8,6 +8,7 @@ const categories: SettingsSearchCategory<string>[] = [
     { id: 'data', title: 'Veri yönetimi', summary: 'Yedekleme • İçe ve dışa aktar • Bakım', settings: ['Otomatik yedekleme'] },
 ];
 
+const opened = (query: string) => searchSettingsCategories(categories, query).map((result) => settingToOpen(result, query));
 const ids = (query: string) => searchSettingsCategories(categories, query).map((result) => result.category.id);
 
 describe('searching Settings', () => {
@@ -39,5 +40,16 @@ describe('searching Settings', () => {
         expect(searchSettingsCategories(categories, 'tema')).toEqual([
             { category: categories[0], matchedSettings: [] },
         ]);
+    });
+
+    it('opens a result on the setting or the heading that matched', () => {
+        expect(opened('zaman kutusu')).toEqual(['Zaman kutusu sınırı']);
+        expect(opened('ses')).toEqual(['Ses oynatma hızı', 'Sesli kartlarda oynatma düğmelerini göster']);
+        expect(opened('disa aktar')).toEqual(['İçe ve dışa aktar']);
+    });
+
+    it('opens a category at its top when its own name was typed, or nothing was', () => {
+        expect(opened('inceleme')).toEqual([undefined]);
+        expect(opened('')).toEqual(categories.map(() => undefined));
     });
 });

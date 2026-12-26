@@ -47,7 +47,8 @@ you to the category list.
 The **Search…** box above the category list searches category names, the headings listed under
 them and the names of the settings on each page. Typing "theme" or "keyboard" finds the right
 category. Type the name of a setting (for example "timebox" or "playback speed") and its category
-is listed with the matching setting named under it. Case and accents do not matter, and each word
+is listed with the matching setting named under it. Tap the result and the page opens at that
+setting, highlighted for a moment. Case and accents do not matter, and each word
 you type has to match the start of a word: "card" finds "Card zoom", "ard" finds nothing.
 
 <a id="saving"></a>
@@ -125,7 +126,7 @@ Your iPhone's own text size (Settings › Display & Brightness › Text Size) ad
 | **Never type answers** | Off | Cards that ask you to type the answer are shown as normal cards; no keyboard opens. |
 | **Type answer into the card** | Off | Puts the typing box where the card's template places it, so the card's own styling applies. Shown only while the setting above is off. |
 | **Focus type-in-answer** | On | Selects the box and opens the keyboard when a type-in card appears. |
-| **Show filenames** | Off | Shows audio file names in the question and answer text of the **Card Browser** list. This row sits in an untitled card at the bottom of the General page. |
+| **Show filenames** | Off | Shows audio file names in the question and answer text of the **Card Browser** list. It is in the **Card browser** card at the bottom of the General page. |
 
 For typing answers, see [Studying](05-studying.md).
 
@@ -136,6 +137,9 @@ This page sets how the study screen looks. The **Use new study screen** switch a
 default) turns on the redesigned screen: a new toolbar with remaining counts, a timer and an
 estimated finish, and answer feedback that moves left (**Again**) or right (the other buttons).
 Every other option on the page, except **Toolbar position**, also applies to the classic screen.
+
+The **Preview** at the top is a small study screen. It shows each change as you make it, before you
+tap **Save**. On a small screen or at a large text size it scrolls with the settings.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -258,6 +262,8 @@ set the **Question** and **Answer** sides separately; tap a zone and pick an act
 - While the question is showing, an answer action first reveals the answer; a rating is only given
   once the answer is visible. That way you never rate an answer you have not seen.
 - Links, typing boxes and audio buttons inside the card still receive their own taps.
+- Once you change a zone, **Reset zones** appears under the grid. It returns both sides to their
+  default actions.
 
 <a id="swipes"></a>
 ### Swipe gestures
@@ -315,6 +321,9 @@ to another action), and while Space is the show-answer key, Enter does the same.
 
 <a id="accessibility"></a>
 ## Accessibility
+
+The **Preview** at the top shows the card zoom, the image zoom and the size of the answer buttons as
+you change them.
 
 | Setting | Default | What it does |
 | --- | --- | --- |

@@ -47,7 +47,8 @@ geri oku kategori listesine döndürür.
 Kategori listesinin üstündeki **Ara…** kutusu kategori adlarında, kategorilerin altındaki
 başlıklarda ve sayfalardaki ayarların adlarında arama yapmaktadır. Bir ayarın adı yazıldığında (ör.
 "zaman kutusu" veya "ses hızı") ayarın bulunduğu kategori listelenir ve altında eşleşen ayarın adı
-yazar. Büyük/küçük harf ve Türkçe harfler fark etmez: "ice aktar" **İçe ve dışa aktar**'ı bulur.
+yazar. Sonuca dokunulduğunda sayfa doğrudan o ayarda açılmakta ve satır kısa bir süre
+vurgulanmaktadır. Büyük/küçük harf ve Türkçe harfler fark etmez: "ice aktar" **İçe ve dışa aktar**'ı bulur.
 Yazılan her kelimenin bir kelimenin başıyla eşleşmesi gerekmektedir; bu nedenle "art" yazmak
 "kart"ı bulmaz.
 
@@ -134,7 +135,7 @@ Kartların içeriği bu ayardan etkilenmemektedir. Kartlar için **Erişilebilir
 | **Yazarak cevap alanlarını devre dışı bırak** | Kapalı | Cevabın yazılmasını isteyen kartları normal kart gibi gösterir; klavye açılmaz. |
 | **Cevabı kartın içine yaz** | Kapalı | Yazma kutusunu kartın şablonundaki yere koyar ve kartın kendi stili uygulanır. Yalnızca bir üstteki ayar kapalıyken görünür. |
 | **Yazarak cevap alanına odaklan** | Açık | Yazarak cevap kartı açılınca kutuyu seçer ve klavyeyi açar. |
-| **Dosya adlarını göster** | Kapalı | **Kartlarım** listesinde soru ve cevap metninde ses dosyalarının adlarını gösterir. Bu satır Genel sayfasının altında, başlıksız bir kartta durur. |
+| **Dosya adlarını göster** | Kapalı | **Kartlarım** listesinde soru ve cevap metninde ses dosyalarının adlarını gösterir. Genel sayfasının altındaki **Kart tarayıcısı** kartındadır. |
 
 Yazarak cevaplama [Çalışma ekranı](05-studying.md) makalesinde anlatılmıştır.
 
@@ -146,6 +147,10 @@ anahtarı (varsayılan kapalı) yenilenmiş ekranı açmaktadır. Yeni ekranda k
 tahmini bitişi gösteren bir araç çubuğu bulunmaktadır. Cevaptan sonra beliren geri bildirim,
 **Tekrar**'da sola, diğer düğmelerde sağa kaymaktadır. Sayfadaki diğer seçenekler, **Araç çubuğu
 konumu** dışında, klasik ekranda da geçerlidir.
+
+Sayfanın üstündeki **Önizleme** çalışma ekranının küçük bir örneğidir. Ayarlar değiştirildikçe,
+**Kaydet**'e dokunulmadan önce yeni görünümü göstermektedir. Küçük ekranlarda ve büyük yazı
+boyutlarında önizleme ayarlarla birlikte kaymaktadır.
 
 | Ayar | Varsayılan | Ne yapar? |
 | --- | --- | --- |
@@ -277,6 +282,8 @@ bir işlem seçilir.
   verildiğinden görülmemiş bir cevap yanlışlıkla puanlanmamaktadır.
 - Kartın içindeki bağlantılar, yazma kutuları ve ses düğmeleri kendi dokunuşlarını almaya devam
   etmektedir.
+- Bölgelerden biri değiştirildiğinde ızgaranın altında **Bölgeleri sıfırla** düğmesi çıkmaktadır.
+  Bu düğme her iki tarafı da varsayılan işlemlere döndürür.
 
 <a id="swipes"></a>
 ### Kaydırma hareketleri
@@ -341,6 +348,9 @@ almaktadır.
 
 <a id="accessibility"></a>
 ## Erişilebilirlik
+
+Sayfanın üstündeki **Önizleme**, kart ve görsel yakınlaştırmanın ve cevap düğmelerinin yeni boyutunu
+ayar değiştirilirken göstermektedir.
 
 | Ayar | Varsayılan | Ne yapar? |
 | --- | --- | --- |

@@ -291,8 +291,10 @@ remaining time and completed blocks. Time on another course cannot complete a pl
 course. Studied time includes that course's card study, as **Left** on the Kronometre does;
 cards answered while the stopwatch runs are not counted twice. Days without a plan show no plan box; progress refreshes while the screen is focused.
 
-Edit moves sections up/down or hides them. Save keeps the layout on this device; Cancel keeps
-the previous layout. At least one section remains visible. A wide window (an iPad on its
+**Edit** replaces the charts with a short list of the sections. The arrows move a section up or
+down and the switch hides or shows it. **Save**, at the top, keeps the layout on this device; **Cancel**
+keeps the previous layout. Leaving with an unsaved layout asks first. **Reset defaults** brings back
+the first order. At least one section remains visible. A wide window (an iPad on its
 side, the web) can use two columns; iPhone uses one column.
 
 Comparison shows the last 7/30/90 study days against the previous equal period, or two decks

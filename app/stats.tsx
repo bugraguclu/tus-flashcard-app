@@ -35,17 +35,21 @@ import { localDayNumber } from '../lib/ankiState';
 import { commonDeckAncestor } from '../lib/deckNavigation';
 import { addedSearchForDays } from '../lib/statsSeries';
 import { useRouteDeckScope } from '../hooks/useRouteDeckScope';
+import { useUnsavedChangesGuard } from '../hooks/useUnsavedChangesGuard';
 import { useDeferredScreenSnapshot } from '../hooks/useDeferredScreenSnapshot';
 import { getStatsScreenSnapshot } from '../lib/screenSnapshots';
 
 import { ReadErrorBanner, SectionReadErrorCard } from '../components/ReadErrorBanner';
 import { useLiveTodayPlan } from '../hooks/useLiveTodayPlan';
 import { describeMissingStatsSections, statsUiGroupFailed, type StatsUiSectionGroup } from '../lib/readErrorState';
-import { defaultStatsLayout, getVisibleStatsSections, isStatsLayoutDefault, loadStatsLayout, moveStatsSection, saveStatsLayoutDurably, setStatsLayoutColumns, toggleStatsSectionVisibility } from '../lib/statsLayout';
-import { DEFAULT_STATS_SECTION_ORDER } from '../lib/statsLayout';
+import {
+    DEFAULT_STATS_SECTION_ORDER, defaultStatsLayout, getVisibleStatsSections, isStatsLayoutDefault, isStatsLayoutEqual,
+    loadStatsLayout, moveStatsSection, saveStatsLayoutDurably, setStatsLayoutColumns, toggleStatsSectionVisibility,
+    type StatsLayoutConfig,
+} from '../lib/statsLayout';
 import { EAGER_STATS_SECTIONS, STATS_SECTION_ESTIMATED_HEIGHTS, type StatsSectionId } from '../lib/statsSectionPriority';
 import LazyStatsSection, { StatsSectionPriorityProvider, useStatsSectionPriority } from '../components/stats/LazyStatsSection';
-import { StatsEditableCard, StatsLayoutToolbar } from '../components/stats/StatsLayoutEditor';
+import { StatsLayoutEditor } from '../components/stats/StatsLayoutEditor';
 import ComparisonSection from '../components/stats/ComparisonSection';
 
 type RangeKey = Exclude<StatsRangeKey, 'custom'>;
@@ -83,7 +87,7 @@ export default function StatsScreen() {
     const [pickerSlot, setPickerSlot] = useState<'scope' | 'primary' | 'baseline'>('scope');
     const layout = editingLayout ? draftLayout : savedLayout;
     const visibleSections = useMemo(() => getVisibleStatsSections(layout), [layout]);
-    const eagerSections = useMemo(() => new Set<StatsSectionId>(editingLayout ? DEFAULT_STATS_SECTION_ORDER : [...visibleSections.slice(0, 3), ...EAGER_STATS_SECTIONS]), [editingLayout, visibleSections]);
+    const eagerSections = useMemo(() => new Set<StatsSectionId>([...visibleSections.slice(0, 3), ...EAGER_STATS_SECTIONS]), [visibleSections]);
     const priority = useStatsSectionPriority(DEFAULT_STATS_SECTION_ORDER, eagerSections);
     // A computer or an iPad on its side; an iPhone never gets this wide.
     const wideEnoughForColumns = width >= 960;
@@ -96,6 +100,19 @@ export default function StatsScreen() {
             if (!await saveStatsLayoutDurably(draftLayout)) { setLayoutAnnouncement(l('Düzen kaydedilemedi. Tekrar dene.', 'Layout could not be saved. Try again.')); return; }
             setSavedLayout(draftLayout); setEditingLayout(false); setLayoutAnnouncement('');
         } finally { layoutSaveRef.current = false; setLayoutSaving(false); }
+    };
+    const layoutDirty = editingLayout && !isStatsLayoutEqual(draftLayout, savedLayout);
+    // Leaving Statistics with a rearranged page asks first, as every other editor does.
+    useUnsavedChangesGuard(layoutDirty, {
+        title: l('Kaydedilmemiş değişiklikler', 'Unsaved changes'),
+        message: l('Bölüm düzeni kaydedilmedi. Çıkarsan değişiklikler kaybolacak.', 'The section layout has not been saved. Your changes will be lost if you leave.'),
+    });
+    const editDraft = (change: (current: StatsLayoutConfig) => StatsLayoutConfig) => {
+        if (!layoutSaveRef.current) setDraftLayout(change);
+    };
+    const startEditingLayout = () => {
+        setDraftLayout(savedLayout); setLayoutAnnouncement(''); setEditingLayout(true);
+        scrollRef.current?.scrollTo({ y: 0, animated: false });
     };
     // Anki's statistics open on a year of history; a deck opened from the Decks list below keeps
     // the period the learner was looking at.
@@ -172,7 +189,7 @@ export default function StatsScreen() {
     const pull = usePullToRefresh({
         scrollRef,
         busy: loading,
-        enabled: !scrollLocked,
+        enabled: !scrollLocked && !editingLayout,
         onScroll: priority.onScroll,
         labels: {
             refreshing: l('İstatistiklerin yenileniyor…', 'Refreshing your statistics…'),
@@ -279,19 +296,24 @@ export default function StatsScreen() {
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
             <ScreenHeader
-                title={t('common.statistics')}
+                title={editingLayout ? l('Bölümler', 'Sections') : t('common.statistics')}
                 backAccessibilityLabel={backToStats
                     ? l('İstatistiklere dön', 'Back to statistics')
                     : deckScope ? l('Deste genel bakışına dön', 'Back to deck overview') : l('Destelere dön', 'Back to decks')}
                 onBack={handleBack}
-                actions={(
+                actions={editingLayout ? (
                     <>
-                    <Button variant="plain" size="compact" label={l('Düzenle', 'Edit')} onPress={() => { if (layoutSaveRef.current) return; setDraftLayout(savedLayout); setEditingLayout((v) => !v); }} />
-                    <HelpButton
-                        accessibilityLabel={l('İstatistikler hakkında', 'About statistics')}
-                        onPress={() => setHelpVisible(true)}
-                        expanded={helpVisible}
-                    />
+                        <Button variant="plain" size="compact" tone="muted" label={t('common.cancel')} onPress={() => { if (!layoutSaveRef.current) setEditingLayout(false); }} disabled={layoutSaving} />
+                        <Button variant="plain" size="compact" label={l('Kaydet', 'Save')} onPress={saveLayout} disabled={!layoutDirty} busy={layoutSaving} accessibilityLabel={l('Bölüm düzenini kaydet', 'Save section layout')} />
+                    </>
+                ) : (
+                    <>
+                        <Button variant="plain" size="compact" label={l('Düzenle', 'Edit')} onPress={startEditingLayout} accessibilityLabel={l('Bölüm düzenini özelleştir', 'Customize sections')} />
+                        <HelpButton
+                            accessibilityLabel={l('İstatistikler hakkında', 'About statistics')}
+                            onPress={() => setHelpVisible(true)}
+                            expanded={helpVisible}
+                        />
                     </>
                 )}
             />
@@ -308,6 +330,20 @@ export default function StatsScreen() {
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={[styles.scrollContent, useTwoColumns && { maxWidth: 1200 }, { paddingBottom: insets.bottom + Spacing.xxxl }]}
             >
+                {editingLayout ? (
+                    <StatsLayoutEditor
+                        layout={draftLayout}
+                        titleOf={sectionTitle}
+                        canChooseColumns={wideEnoughForColumns}
+                        onChangeColumns={(columns) => editDraft((current) => setStatsLayoutColumns(current, columns))}
+                        onMove={(id, delta) => editDraft((current) => moveStatsSection(current, id, delta))}
+                        onToggle={(id) => editDraft((current) => toggleStatsSectionVisibility(current, id))}
+                        canReset={!isStatsLayoutDefault(draftLayout)}
+                        onReset={() => editDraft(defaultStatsLayout)}
+                        error={layoutAnnouncement}
+                        disabled={layoutSaving}
+                    />
+                ) : <>
                 <View style={styles.filters}>
                     <Card>
                         <SelectRow
@@ -330,13 +366,12 @@ export default function StatsScreen() {
                 {error ? <ReadErrorBanner title={l('İstatistikler okunamadı.', 'Statistics could not be read.')} detail={snapshot ? l(`Son geçerli veriler: ${displayedScopeLabel}`, `Last valid data: ${displayedScopeLabel}`) : undefined} retryLabel={l('Tekrar dene', 'Try again')} onRetry={retry} /> : null}
                 {isStaleScope ? <ReadErrorBanner tone="info" title={l(`Gösterilen: ${displayedScopeLabel}`, `Showing: ${displayedScopeLabel}`)} /> : null}
                 {failedSections.length ? <ReadErrorBanner title={l('Bazı bölümler okunamadı.', 'Some sections could not be read.')} detail={describeMissingStatsSections(failedSections, locale).join(', ')} retryLabel={l('Tekrar dene', 'Try again')} onRetry={retry} /> : null}
-                {editingLayout ? <StatsLayoutToolbar canChooseColumns={wideEnoughForColumns} columns={draftLayout.columns} onChangeColumns={(columns) => { if (!layoutSaveRef.current) setDraftLayout((v) => setStatsLayoutColumns(v, columns)); }} canReset={!isStatsLayoutDefault(draftLayout)} onReset={() => { if (!layoutSaveRef.current) setDraftLayout(defaultStatsLayout()); }} onCancel={() => { if (!layoutSaveRef.current) setEditingLayout(false); }} onSave={saveLayout} announcement={layoutAnnouncement} saving={layoutSaving} /> : null}
                 {!snapshot ? (!error ? <LoadingState delayed style={styles.loadState} label={t('common.loading')} /> : null) : <Animated.View onLayout={priority.onBodyLayout} style={[styles.body, { opacity }, useTwoColumns && { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' }]} accessibilityState={{ busy: loading }}>
-                    {(editingLayout ? layout.order : visibleSections).map((id, index) => <View key={id} style={useTwoColumns ? { width: '48.8%' } : undefined} onLayout={(event) => priority.contextValue.registerSectionY(id, event.nativeEvent.layout.y)}>
-                        {editingLayout ? <StatsEditableCard title={sectionTitle(id)} index={index} total={layout.order.length} hidden={layout.hidden.includes(id)} canHide={visibleSections.length > 1} onMoveUp={() => { if (!layoutSaveRef.current) setDraftLayout((v) => moveStatsSection(v, id, -1)); }} onMoveDown={() => { if (!layoutSaveRef.current) setDraftLayout((v) => moveStatsSection(v, id, 1)); }} onToggleVisible={() => { if (!layoutSaveRef.current) setDraftLayout((v) => toggleStatsSectionVisibility(v, id)); }}>{renderSection(id)}</StatsEditableCard> : renderSection(id)}
+                    {visibleSections.map((id) => <View key={id} style={useTwoColumns ? { width: '48.8%' } : undefined} onLayout={(event) => priority.contextValue.registerSectionY(id, event.nativeEvent.layout.y)}>
+                        {renderSection(id)}
                     </View>)}
                 </Animated.View>}
-
+                </>}
             </Animated.ScrollView>
             <PullToRefreshIndicator binding={pull} />
             </View>

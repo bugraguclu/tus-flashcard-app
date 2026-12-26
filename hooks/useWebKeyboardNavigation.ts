@@ -266,6 +266,9 @@ const FOCUS_RING_CSS = `
 [data-switch] input[role="switch"] { border-radius: 9999px; }
 /* Its thumb has an independent focus halo; the shared keyboard ring is the sole indicator. */
 [data-switch] > div { box-shadow: none !important; }
+/* The knob (the second part, over the track) keeps a soft shadow: white on a white card, it is what
+   shows where an off switch stands. */
+[data-switch] > div:nth-of-type(2) { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35) !important; }
 html:not([data-focus-ring]) :focus { outline: none !important; }
 html[data-focus-ring] :focus {
     outline: 2px solid var(--tus-focus-ring) !important;

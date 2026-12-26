@@ -18,6 +18,9 @@ export function createSettingsStyles(colors: ColorScheme, textScale = 1, width =
         // stops growing with the text size before it would squeeze the title.
         headerSaveButton: { width: 104 * Math.min(textScale, 1.6), flexShrink: 0, paddingHorizontal: Spacing.sm },
         scrollContent: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: Spacing.lg, paddingBottom: 100, gap: Spacing.md },
+        sections: { gap: Spacing.md },
+        // Sits between the header and the scrolling settings, as wide as they are.
+        pinnedPreview: { width: '100%', maxWidth: 760, alignSelf: 'center', paddingHorizontal: Spacing.lg, paddingTop: Spacing.sm, paddingBottom: Spacing.s6 },
 
         // A card's content that is not a row of its own, padded like the kit's rows.
         block: { paddingHorizontal: Spacing.lg, paddingVertical: Spacing.md, gap: Spacing.sm },
@@ -26,6 +29,8 @@ export function createSettingsStyles(colors: ColorScheme, textScale = 1, width =
         summary: { ...Type.caption, color: colors.textMuted },
         // A gesture's action, under its direction.
         actionValue: { color: colors.accent, fontWeight: '600' },
+        // "Eylem yok": nothing happens there, so it does not look like an action.
+        actionOff: { color: colors.textMuted, fontWeight: '400' },
 
         inlineStepperLayout: {
             flexDirection: stackControls ? 'column' : 'row',

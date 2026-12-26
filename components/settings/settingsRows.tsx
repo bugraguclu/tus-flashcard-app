@@ -4,6 +4,7 @@ import {
     useWindowDimensions,
 } from 'react-native';
 import { Text } from '../AppText';
+import { SettingAnchor } from './SettingAnchor';
 import type { SettingsStyles } from './settingsStyles';
 import { useI18n } from '../../hooks/useI18n';
 import type {
@@ -37,13 +38,15 @@ export function ChoiceRow<T extends string>({ label, summary, value, options, on
     styles: SettingsStyles;
 }) {
     return (
-        <View style={styles.block}>
-            <View style={styles.blockCopy}>
-                <Text style={styles.label}>{label}</Text>
-                {summary ? <Text style={styles.summary}>{summary}</Text> : null}
+        <SettingAnchor names={[label]}>
+            <View style={styles.block}>
+                <View style={styles.blockCopy}>
+                    <Text style={styles.label}>{label}</Text>
+                    {summary ? <Text style={styles.summary}>{summary}</Text> : null}
+                </View>
+                <SegmentedControl fill options={options} value={value} onChange={onChange} accessibilityLabel={label} />
             </View>
-            <SegmentedControl fill options={options} value={value} onChange={onChange} accessibilityLabel={label} />
-        </View>
+        </SettingAnchor>
     );
 }
 
@@ -67,6 +70,7 @@ export function StepperRow({ label, summary, value, suffix, minimumDigits, step,
     const inputRef = useRef<BoundedIntegerInputHandle>(null);
 
     return (
+        <SettingAnchor names={[label]}>
         <View style={styles.block}>
             <View style={inline ? styles.inlineStepperLayout : styles.stackedStepperLayout}>
                 <View style={inline ? styles.inlineStepperCopy : styles.blockCopy}>
@@ -96,6 +100,7 @@ export function StepperRow({ label, summary, value, suffix, minimumDigits, step,
             </View>
             {summary && summaryBelow ? <Text style={styles.summary}>{summary}</Text> : null}
         </View>
+        </SettingAnchor>
     );
 }
 
@@ -121,6 +126,7 @@ export function SwipeSensitivitySlider({ value, onChange, label, summary, styles
     summary: string;
     styles: SettingsStyles;
 }) {
+    const { l } = useI18n();
     const normalized = normalizeSwipeSensitivity(value);
     const [draft, setDraft] = useState(normalized);
     const [trackWidth, setTrackWidth] = useState(1);
@@ -135,13 +141,15 @@ export function SwipeSensitivitySlider({ value, onChange, label, summary, styles
         onChange(next);
     };
     const ratio = (draft - 1) / 199;
+    const percent = l(`%${draft}`, `${draft}%`);
 
     return (
+        <SettingAnchor names={[label]}>
         <View style={styles.block}>
             <View style={styles.blockCopy}>
                 <View style={styles.swipeSensitivityHeader}>
                     <Text style={styles.label}>{label}</Text>
-                    <Text style={styles.swipeSensitivityValue}>{draft}%</Text>
+                    <Text style={styles.swipeSensitivityValue}>{percent}</Text>
                 </View>
                 <Text style={styles.summary}>{summary}</Text>
             </View>
@@ -156,7 +164,7 @@ export function SwipeSensitivitySlider({ value, onChange, label, summary, styles
                 accessible
                 accessibilityRole="adjustable"
                 accessibilityLabel={label}
-                accessibilityValue={{ min: 1, max: 200, now: draft, text: `${draft}%` }}
+                accessibilityValue={{ min: 1, max: 200, now: draft, text: percent }}
                 accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
                 onAccessibilityAction={(event) => {
                     if (event.nativeEvent.actionName === 'increment') commit(normalizeSwipeSensitivity(draft + 10));
@@ -172,5 +180,6 @@ export function SwipeSensitivitySlider({ value, onChange, label, summary, styles
                 </View>
             </View>
         </View>
+        </SettingAnchor>
     );
 }

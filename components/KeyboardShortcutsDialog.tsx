@@ -48,7 +48,7 @@ export default function KeyboardShortcutsDialog({ visible, onClose }: { visible:
         {
             label: l('Çalışma ekranı', 'Study screen'),
             rows: [
-                ...KEY_ROWS.map((row) => ({ keys: formatKeyLabel(settings.keyBindings[row.field]), label: l(row.tr, row.en) })),
+                ...KEY_ROWS.map((row) => ({ keys: formatKeyLabel(settings.keyBindings[row.field], l), label: l(row.tr, row.en) })),
                 { keys: `${command} + Z`, label: l('Geri al', 'Undo') },
                 { keys: `${command} + 1…7`, label: l('Bayrak', 'Flag') },
                 { keys: 'Esc', label: l('Destelere dön', 'Back to decks') },
