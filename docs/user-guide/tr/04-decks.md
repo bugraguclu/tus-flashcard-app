@@ -353,13 +353,13 @@ işleme göre değişmektedir:
 - **Not türleri** kart ekleme ekranındaki not türü seçicisinden, **Not türlerini yönet…** ile
   açılmaktadır. Bkz. [Not türleri ve kart şablonları](09-note-types.md).
 
-> **Web sürümünde:** En az 768 CSS px genişlikte çalışma ekranının solunda kalıcı kenar çubuğu
+> **iPad'de ve web sürümünde:** En az 768 punto genişlikte çalışma ekranının solunda kalıcı kenar çubuğu
 > bulunmaktadır. Üstteki **TusAnkim** Desteler'e dönmektedir. Ortada aktif deste ağacı (rozetler
 > toplam kart sayısını gösterir) veya deste seçili değilken **Tüm dersler** ve dersler
 > görünmektedir. Alt bölümde **Kartlarım**, **İstatistik**, **Kronometre**, **Çalışma Takvimi**,
 > **Desteler** ve **Ayarlar** bağlantıları ile **Yardım Merkezi** düğmesi yer almaktadır. Dar ekranda kalıcı çubuk bulunmamakta,
-> ayara ve ekrana göre açılır bir gezinme çekmecesi bulunabilmektedir. iPhone portre yayın düzeni
-> kalıcı geniş çubuğu kullanmamaktadır.
+> ayara ve ekrana göre açılır bir gezinme çekmecesi bulunabilmektedir. iPhone'da
+> kalıcı çubuk bulunmamaktadır.
 
 ## İlgili konular
 

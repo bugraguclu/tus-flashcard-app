@@ -166,7 +166,7 @@ files are accepted; any other file shows **Unknown file format**. See
 ### Panels in a wide window
 
 The panels that rise from the bottom on iPhone and close when pulled down open as a window in the
-middle of the screen when the browser window is wide (on a computer or a tablet). Close one with
+middle of the screen when the window is wide (on iPad, and in a computer's browser). Close one with
 **×** at its top right, with Esc, or by clicking outside it. When a list or a time picker is open
 inside a panel, Esc closes that first and the panel stays. In a narrow window, such as a phone's
 browser, they rise from the bottom as on iPhone.

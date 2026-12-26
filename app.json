@@ -16,7 +16,7 @@
         "dark": "./assets/icon-dark.png",
         "tinted": "./assets/icon-tinted.png"
       },
-      "supportsTablet": false,
+      "supportsTablet": true,
       "buildNumber": "2",
       "bundleIdentifier": "com.tusankim.app",
       "entitlements": {

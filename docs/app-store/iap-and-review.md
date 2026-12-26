@@ -55,6 +55,7 @@ Privacy cevapları aynı sürümde yeniden eklenmelidir.
 - [ ] Dormant non-consumable ürün bu sürümün inceleme gönderimine eklenmedi.
 - [ ] Paket ağ, Apple hesabı veya RevenueCat olmadan kurulabiliyor.
 - [ ] 6,9 inç iPhone ekran görüntüleri alfa kanalsız yüklendi.
+- [ ] 13 inç iPad ekran görüntüleri alfa kanalsız yüklendi.
 - [ ] Gizlilik, destek ve koşullar URL’leri herkese açık ve HTTPS üzerinden erişilebilir.
 - [ ] Güncel yaş derecelendirme soruları yanıtlandı.
 - [ ] İçerik hakları beyanı yalnızca gerekli dağıtım lisansı doğrulandıktan sonra onaylandı.

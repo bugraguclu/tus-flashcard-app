@@ -114,8 +114,13 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
 ## Product direction
 
 - TusAnkim is an independent, local-first alternative to Anki, not an Anki-branded product.
-- iPhone is the sole release target. Preserve iOS safe areas, native back gestures, file
-  hand-off, keyboard behaviour, accessibility labels, and recoverable data flows.
+- iPhone and iPad are the release targets, as one app. Preserve iOS safe areas, native back
+  gestures, file hand-off, keyboard behaviour, accessibility labels, and recoverable data flows.
+- iPhone comes first: it stays portrait, and work for iPad must not change how it looks. An iPad
+  turns to all four orientations and its window can have any size (Split View, Stage Manager), so
+  read the size from `useWindowDimensions` or `onLayout` on every render and decide the layout by
+  width, never by the device. A wide window uses the web's wide layout (`docs/DESIGN_SYSTEM.md`);
+  there is no separate iPad layout.
 - Keep web working as the local/CI regression target. `vercel.json` also publishes it as the
   public browser preview linked from the README; that preview is not a release target. Android is
   not a shipped target; retained Android code must not dictate the iOS interaction model.
@@ -219,4 +224,4 @@ options, import, export) also runs the screen tests: `npm run build:web && npm r
 (`e2e/`, `docs/E2E_TESTS.md`). CI runs them on every push.
 
 For release-impacting UI, package import, notifications, purchases, or native configuration,
-also follow the targeted iPhone smoke tests in `docs/IOS_RELEASE_CHECKLIST.md`.
+also follow the targeted iPhone and iPad smoke tests in `docs/IOS_RELEASE_CHECKLIST.md`.

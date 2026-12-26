@@ -324,13 +324,13 @@ use the shared deck picker. Available decks and the effect of selection depend o
 - **Note types** open from the note type picker on the add-card screen, with
   **Manage note types…**. See [Note types and card templates](09-note-types.md).
 
-> **In the web version:** At least 768 CSS px of width shows a permanent sidebar beside study.
+> **On iPad and in the web version:** A window at least 768 points wide shows a permanent sidebar beside study.
 > **TusAnkim** at the top returns to Decks. The middle shows the active deck tree (badges are total
 > cards), or **All Subjects** and subjects with no deck selected. The lower section links to
 > **Card Browser**, **Stats**, **Stopwatch**, **Study Calendar**, **Decks** and **Settings**, with a
 > **Help Center** button.
 > Narrow screens have no permanent bar; a navigation drawer can be available depending on
-> settings and screen. The portrait iPhone release layout does not use the permanent wide bar.
+> settings and screen. iPhone does not use the permanent bar.
 
 ## Related topics
 

@@ -3,8 +3,7 @@
 Kapsam: `app/stats.tsx`, `components/stats/*`, `components/WeekStreakStrip.tsx`, `app/stopwatch.tsx`,
 `components/stopwatch/*`, `app/study-calendar.tsx`. Hepsi iPhone'da ve web sürümünde aynıdır; farklar
 satırlarda belirtilmiştir. Kenar çubuğu girişleri (`components/Sidebar.tsx:296-317`) yalnızca ≥768 px
-genişlikte (geniş web penceresi) vardır; `supportsTablet: false` olduğundan iPad'de de iPhone
-düzeni açılır.
+genişlikte (geniş web penceresi, iPad) vardır.
 
 Bilgi sayfaları README'deki genel `HelpSheet` kalıbını kullanır (`SwipeDismissSheet`, görünür ve
 çalışan tutamaç, alt satırda **Daha fazla bilgi** → `/help?article=…&section=…`).

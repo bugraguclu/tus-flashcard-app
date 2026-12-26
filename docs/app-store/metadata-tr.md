@@ -10,7 +10,7 @@
 - Ana kategori: `Education`
 - İkincil kategori: boş bırakılması önerilir
 - Uygulama fiyatı: `Ücretsiz`
-- Hedef cihaz: `Yalnızca iPhone`
+- Hedef cihaz: `iPhone ve iPad`
 - Gizlilik: `https://tusankim.vercel.app/gizlilik/`
 - Destek: `https://tusankim.vercel.app/destek/`
 - Koşullar: `https://tusankim.vercel.app/kullanim-kosullari/`
@@ -67,6 +67,9 @@ Yayıncı adı, gerçek destek e-postası/telefonu ve yasal adres App Store Conn
 3. `Anki benzeri aralıklı tekrar`
 4. `İstersen hazır BKA TUS paketi`
 5. `9.575 hazır kart · Ücretsiz erişim`
+
+13 inç iPad için 2064 × 2752 (veya 2048 × 2732) portre ya da aynı boyutların yatayı, PNG/JPG, alfa
+kanalsız; en az 1, en fazla 10. Uygulama iPad'de çalıştığı için zorunludur; henüz çekilmedi.
 
 Hazır native QA dosyaları (`docs/app-store/screenshots/`):
 
