@@ -173,7 +173,7 @@ de kullanılabilmektedir.
 | `yıl` | yıl |
 
 Cevap düğmelerinin üstündeki aralıklar, sığan en büyük birimle ve tek ondalıkla yazılmaktadır: 90
-dakika `1.5sa`, 45 gün `1.5 ay` olarak görünür. Önünde `<` bulunan bir süre, öğrenme adımının
+dakika `1,5 sa`, 45 gün `1,5 ay` olarak görünür. Önünde `<` bulunan bir süre, öğrenme adımının
 önceden öğrenme sınırı içinde kaldığını göstermektedir.
 
 ## İlgili konular

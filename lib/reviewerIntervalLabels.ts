@@ -3,7 +3,7 @@
  *
  * The schedulers produce their spans in one fixed form (`formatDays`/`formatMinutes`); this is
  * the reviewer's last step before drawing them, so an English interface reads "10m · 1d · 1.5mo"
- * instead of the Turkish units.
+ * and a Turkish one "10 dk · 1 gün · 1,5 ay".
  */
 import type { IntervalPreview } from './types';
 import { formatMinutes, localizeIntervalLabel } from './schedulingIntervals';

@@ -116,7 +116,7 @@ ve tekrar kartlarını göstermektedir.
 
 Varsayılan görünümde dört değerlendirme düğmesi bulunmaktadır; **Zor ve Kolay düğmelerini gizle**
 ayarı açıldığında yalnızca Tekrar ve İyi gösterilmektedir. Sonraki tekrar zamanını gösterme ayarı
-açıksa düğmelerin üstünde planlanan süre görünmektedir (örneğin 10dk, 3 gün, 1.5 ay).
+açıksa düğmelerin üstünde planlanan süre görünmektedir (örneğin 10 dk, 3 gün, 1,5 ay).
 
 | Düğme | Ne zaman basılır? |
 | --- | --- |

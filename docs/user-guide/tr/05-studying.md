@@ -121,8 +121,8 @@ Cevap açıldığında **Tekrar**, **Zor**, **İyi** ve **Kolay** düğmeleri g�
 ne zaman basılacağı [Temel kavramlar](02-key-concepts.md#answer-buttons) bölümünde
 açıklanmaktadır.
 
-- Her düğmenin üstünde kartın o seçimle ne zaman geleceği yazmaktadır: `1dk`, `10dk`, `1 gün`,
-  `1.5 ay`. Önünde `<` bulunan süre (`<10dk`), kartın o süre dolmadan da gelebileceğini
+- Her düğmenin üstünde kartın o seçimle ne zaman geleceği yazmaktadır: `1 dk`, `10 dk`, `1 gün`,
+  `1,5 ay`. Önünde `<` bulunan süre (`<10 dk`), kartın o süre dolmadan da gelebileceğini
   göstermektedir (bkz. [Öğrenme kartlarını beklerken](#learn-ahead)).
 - **Sonraki inceleme süresini göster** kapalıysa süreler gizlenmektedir. **Zor ve Kolay
   düğmelerini gizle** yalnızca **Tekrar** ve **İyi**'yi bırakmakta, zamanlamayı ise

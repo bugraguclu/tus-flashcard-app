@@ -84,13 +84,14 @@ export function formatLearningDelay(minutes: number, nowMs: number, rolloverHour
 const ENGLISH_SPAN_UNITS: Record<string, string> = { dk: 'm', sa: 'h', 'gün': 'd', ay: 'mo', 'yıl': 'y', sn: 's' };
 
 /**
- * The same span in the interface language. Every label above has the shape "<amount><unit>" or
- * "<amount> <unit>" (or "< 1dk"), so only the unit changes: "10dk" → "10m", "1.5 ay" → "1.5mo".
+ * The same span as the interface shows it. Every label above has the shape "<amount><unit>" or
+ * "<amount> <unit>" (or "< 1dk"). English changes the unit: "10dk" → "10m", "1.5 ay" → "1.5mo".
+ * Turkish is written as everywhere else in the app: "10dk" → "10 dk", "1.5 ay" → "1,5 ay".
  */
 export function localizeIntervalLabel(label: string, locale: string): string {
-    if (locale === 'tr') return label;
     const match = label.match(/^(<\s?)?(\d+(?:\.\d+)?)\s?(dk|sa|gün|ay|yıl|sn)$/);
     if (!match) return label;
+    if (locale === 'tr') return `${match[1] ? '<' : ''}${match[2].replace('.', ',')} ${match[3]}`;
     return `${match[1] ? '<' : ''}${match[2]}${ENGLISH_SPAN_UNITS[match[3]]}`;
 }
 

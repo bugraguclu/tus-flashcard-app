@@ -104,7 +104,11 @@ describe('answer-button labels', () => {
         expect(localizeIntervalLabel('30 gün', 'en')).toBe('30d');
         expect(localizeIntervalLabel('2.1 yıl', 'en')).toBe('2.1y');
         expect(localizeIntervalLabel('< 1dk', 'en')).toBe('<1m');
-        expect(localizeIntervalLabel('10dk', 'tr')).toBe('10dk');
+        expect(localizeIntervalLabel('10dk', 'tr')).toBe('10 dk');
+        expect(localizeIntervalLabel('<10dk', 'tr')).toBe('<10 dk');
+        expect(localizeIntervalLabel('< 1dk', 'tr')).toBe('<1 dk');
+        expect(localizeIntervalLabel('2.3 ay', 'tr')).toBe('2,3 ay');
+        expect(localizeIntervalLabel('30 gün', 'tr')).toBe('30 gün');
         expect(localizeButtonTimes({ again: '10dk', hard: '1 gün', good: '3 gün', easy: '1.5 ay' }, 'en'))
             .toEqual({ again: '10m', hard: '1d', good: '3d', easy: '1.5mo' });
     });
@@ -125,7 +129,7 @@ describe('answer-button labels', () => {
         expect(formatPreviewDelay(0, 'en')).toBe('(end)');
         expect(formatPreviewDelay(0, 'tr')).toBe('(bitiş)');
         expect(formatPreviewDelay(30, 'en')).toBe('30s');
-        expect(formatPreviewDelay(600, 'tr')).toBe('10dk');
+        expect(formatPreviewDelay(600, 'tr')).toBe('10 dk');
         expect(formatPreviewDelay(5400, 'en')).toBe('1.5h');
     });
 });
