@@ -245,9 +245,8 @@ support message. You can also share the same details later from **Settings › D
 Maintenance › Error log** ([Error log](15-backups-and-maintenance.md#error-log)). Your data is not
 affected by this screen.
 
-If this title appears while the app is opening and shows only **Try Again** and **Copy Error Info**,
-the app could not start; your data is not deleted. **Try Again** runs startup again, and **Copy Error
-Info** copies the text to add to a support message. If opening says **Startup is
+If this title appears while the app is opening and shows only **Try Again**, the app could not
+start; your data is not deleted. **Try Again** runs startup again. If opening says **Startup is
 taking longer than usual**, a large collection is being prepared: keep the app open, and it opens
 by itself when ready. **Keep waiting** only waits longer; it never starts a second startup.
 

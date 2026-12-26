@@ -246,9 +246,8 @@ bilgi daha sonra **Ayarlar › Veri yönetimi › Bakım › Hata kayıtları** 
 paylaşılabilmektedir ([Hata kayıtları](15-backups-and-maintenance.md#error-log)). Bu ekran verileri
 etkilemez.
 
-Uygulama açılırken bu başlıkla yalnızca **Tekrar dene** ve **Hata Bilgisini Kopyala** düğmeleri
-görünüyorsa uygulama başlatılamamıştır ve veriler silinmez; **Tekrar dene** başlatmayı yeniden
-çalıştırır, **Hata Bilgisini Kopyala** ise destek mesajına eklenecek metni panoya alır. Açılışta
+Uygulama açılırken bu başlıkla yalnızca **Tekrar dene** düğmesi görünüyorsa uygulama
+başlatılamamıştır ve veriler silinmez; **Tekrar dene** başlatmayı yeniden çalıştırır. Açılışta
 **Başlatma uzun sürüyor** yazıyorsa büyük bir koleksiyon hazırlanmaktadır; uygulama kapatılmamalıdır
 ve hazır olduğunda kendiliğinden açılır. **Beklemeye devam et** yalnızca beklemeyi uzatır, ikinci
 bir başlatma çalıştırmaz.

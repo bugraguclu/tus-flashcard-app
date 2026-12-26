@@ -1,5 +1,5 @@
 import { Platform } from 'react-native';
-import { createErrorLog, type ErrorEnvironment, formatErrorReport } from './errorLog';
+import { createErrorLog, type ErrorEnvironment } from './errorLog';
 import { errorLogStorage } from './errorLogStorage';
 
 /** This device's error log, and the handlers that feed it (`installErrorHandlers`). */
@@ -47,11 +47,6 @@ function environment(): ErrorEnvironment {
 }
 
 export const errorLog = createErrorLog(errorLogStorage, environment);
-
-/** The newest startup failure as text, for the screens shown when the app cannot open. */
-export function startupErrorReport(): string {
-    return formatErrorReport(errorLog.entries().filter((entry) => entry.kind === 'startup').slice(0, 1));
-}
 
 interface NativeErrorUtils {
     getGlobalHandler(): ((error: unknown, isFatal?: boolean) => void) | undefined;

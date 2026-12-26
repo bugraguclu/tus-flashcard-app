@@ -1,3 +1,4 @@
+import * as Clipboard from 'expo-clipboard';
 import { router as globalRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import React, { useMemo, useState } from 'react';
@@ -10,9 +11,9 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '../../components/AppText';
-import { ShieldAlertGlyph } from '../../components/UiGlyphs';
+import { CopyGlyph, ShieldAlertGlyph } from '../../components/UiGlyphs';
 import { Button } from '../../components/ui/Button';
-import { ChevronDownIcon, ChevronUpIcon } from '../../components/ui/icons';
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '../../components/ui/icons';
 import { Radius, Type } from '../../components/ui/tokens';
 import {
     type ColorScheme,
@@ -28,7 +29,6 @@ import { useSystemI18n } from '../../hooks/useI18n';
 import { formatErrorReport } from '../../lib/errorLog';
 import { errorLog } from '../../lib/errorReporter';
 import { userFacingErrorMessage } from '../../lib/userFacingError';
-import CopyErrorReportButton from './CopyErrorReportButton';
 import { hideSplash } from './splashHandoff';
 
 export class AppErrorBoundary extends React.Component<
@@ -81,6 +81,7 @@ function LocalizedErrorFallback({
     const insets = useSafeAreaInsets();
     const { colors, styles: errorStyles } = useFallbackErrorStyles();
     const [showDetails, setShowDetails] = useState(false);
+    const [copied, setCopied] = useState(false);
     const safeMessage = userFacingErrorMessage(message, t('root.errorDescription'));
 
     const handleReturnHome = () => {
@@ -110,6 +111,16 @@ function LocalizedErrorFallback({
             // The navigator never mounted; clearing the boundary is all that is left.
         }
         onRetry();
+    };
+
+    const handleCopyDetails = async () => {
+        try {
+            await Clipboard.setStringAsync(report);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2500);
+        } catch {
+            // Ignore clipboard errors
+        }
     };
 
     return (
@@ -149,7 +160,17 @@ function LocalizedErrorFallback({
                             </Text>
                         </ScrollView>
                         <View style={errorStyles.copyRow}>
-                            <CopyErrorReportButton report={() => report} />
+                            <Button
+                                label={copied ? t('root.errorCopied') : t('root.copyError')}
+                                icon={copied
+                                    ? <CheckIcon color={colors.accent} size={16} />
+                                    : <CopyGlyph color={colors.textSecondary} size={16} />}
+                                variant="plain"
+                                tone={copied ? 'accent' : 'muted'}
+                                size="compact"
+                                onPress={handleCopyDetails}
+                                accessibilityLabel={t('root.copyError')}
+                            />
                         </View>
                     </View>
                 )}

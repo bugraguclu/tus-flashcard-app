@@ -28,7 +28,6 @@ vi.mock('../hooks/useI18n', async () => {
     const { translate } = await import('./i18n');
     return { useI18n: () => ({ t: (key: Parameters<typeof translate>[1]) => translate('tr', key) }) };
 });
-vi.mock('../components/startup/CopyErrorReportButton', () => ({ default: 'CopyErrorReportButton' }));
 // The kit's real button draws the action; only what it never shows here is left out.
 vi.mock('../components/PressableScale', () => ({ default: 'PressableScale' }));
 vi.mock('../components/ui/icons', () => ({ CloseIcon: 'CloseIcon' }));
@@ -54,7 +53,6 @@ const texts = () => renderer!.root.findAll((node) => (node.type as string) === '
 const buttons = () => renderer!.root.findAll((node) => (
     (node.type as string) === 'TouchableOpacity' && node.props.accessibilityRole === 'button'
 ));
-const copyButtons = () => renderer!.root.findAll((node) => (node.type as string) === 'CopyErrorReportButton');
 const press = (button: ReactTestInstance) => act(() => { button.props.onPress(); });
 
 describe('startup screen', () => {
@@ -64,7 +62,6 @@ describe('startup screen', () => {
         expect(texts().join(' ')).toContain('Hazır olunca kendiliğinden açılır.');
         expect(texts()).not.toContain('Beklenmeyen Bir Hata Oluştu');
         expect(buttons().map((button) => button.props.accessibilityLabel)).toEqual(['Beklemeye devam et']);
-        expect(copyButtons()).toHaveLength(0);
 
         press(buttons()[0]);
         expect(actions.continueStartupWait).toHaveBeenCalledOnce();
@@ -76,7 +73,6 @@ describe('startup screen', () => {
         expect(texts()).toContain('Beklenmeyen Bir Hata Oluştu');
         expect(texts().join(' ')).toContain('Verilerin silinmedi.');
         expect(buttons().map((button) => button.props.accessibilityLabel)).toEqual(['Tekrar dene']);
-        expect(copyButtons()).toHaveLength(1);
 
         press(buttons()[0]);
         expect(actions.retryStartup).toHaveBeenCalledOnce();

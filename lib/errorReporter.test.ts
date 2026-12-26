@@ -43,15 +43,6 @@ describe('installErrorHandlers', () => {
         expect(stored()[0]).toMatchObject({ kind: 'uncaught', fatal: true, count: 1, os: 'iOS 26.1', route: 'davet/[code]' });
     });
 
-    it('hands a startup screen only the newest startup failure', async () => {
-        const { errorLog, startupErrorReport } = await import('./errorReporter');
-        errorLog.record(new Error('timeout'), { kind: 'startup', fatal: true });
-        errorLog.record(new Error('no such table: cards'), { kind: 'startup', fatal: true });
-        errorLog.record(new Error('offline'), { kind: 'uncaught' });
-        expect(startupErrorReport()).toContain('Error: no such table: cards');
-        expect(startupErrorReport()).not.toMatch(/timeout|offline/);
-    });
-
     it('listens to promises in a released app and leaves the development handler in place', async () => {
         const { tracker } = nativeGlobals();
         const { installErrorHandlers } = await import('./errorReporter');
