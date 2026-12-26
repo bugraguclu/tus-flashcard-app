@@ -36,6 +36,8 @@ export const MotionDuration = {
     fade: 220,
     /** The deck list's dock sliding back over the bottom of the screen; it leaves in 80% of this. */
     dock: 280,
+    /** One bar of a statistics chart growing to its value; see `CHART_STAGGER_MAX_MS`. */
+    chartBar: 320,
 } as const;
 
 /** An exit takes this share of its entrance. */
@@ -50,6 +52,10 @@ export const BADGE_START_SCALE = 0.85;
 export const STAGGER_STEP_MS = 30;
 /** Rows past this many enter together with it, so a long list still lands quickly. */
 export const STAGGER_MAX_STEPS = 6;
+/** Time between a chart's neighbouring bars starting to grow, while there are only a few of them. */
+export const CHART_STAGGER_STEP_MS = 20;
+/** The last bar starts this long after the first however many there are, so a chart is done in 440 ms. */
+export const CHART_STAGGER_MAX_MS = 120;
 /** How much a knob widens along its track while it travels. */
 export const KNOB_STRETCH = 0.12;
 /** How far a confirmation grows at the peak of its single pulse. */

@@ -11,7 +11,9 @@ import {
     roundedTopBarPath,
 } from '../../lib/chartAxis';
 import type { ComparisonChartMetric, PairedComparisonBucket } from '../../lib/statsComparison';
+import { useChartEntrance } from '../../hooks/useChartEntrance';
 import SideDragArea from '../SideDragArea';
+import { ChartBars } from './ChartEntrance';
 import { CHART_AXIS_WIDTH, CHART_RIGHT_GUTTER } from './StatsBarChart';
 import { useChartScrub } from './useChartScrub';
 import { useStatsFormat } from './useStatsFormat';
@@ -126,6 +128,7 @@ export default function ComparisonBarChart({
         ? `${primaryLabel} (${activeBucket.detailPrimary}): ${formatBucketSide(activeBucket.primaryAnswers, activeBucket.primaryPassed, activeBucket.primaryStudyTimeMs)}; ${baselineLabel} (${activeBucket.detailBaseline}): ${formatBucketSide(activeBucket.baselineAnswers, activeBucket.baselinePassed, activeBucket.baselineStudyTimeMs)}`
         : l('Ayrıntı için bir aralık seç', 'Select a bucket for details');
 
+    const entrance = useChartEntrance(width > 0 && hasData);
     const onLayout = (event: LayoutChangeEvent) => {
         const nextWidth = Math.round(event.nativeEvent.layout.width);
         if (nextWidth > 0 && nextWidth !== width) setWidth(nextWidth);
@@ -180,93 +183,100 @@ export default function ComparisonBarChart({
                 {...scrubHandlers}
             >
                 {width > 0 ? (
-                    <Svg width={width} height={svgHeight}>
-                        {axis.ticks.map((tick) => {
-                            const y = plotBottom - (axis.top > 0 ? (tick / axis.top) * plotHeight : 0);
-                            return (
-                                <G key={tick}>
-                                    <Line
-                                        x1={plotLeft}
-                                        y1={y}
-                                        x2={plotRight}
-                                        y2={y}
-                                        stroke={tick === 0 ? colors.border : colors.borderLight}
-                                        strokeWidth={1}
-                                    />
+                    <View ref={entrance.targetRef} style={{ pointerEvents: 'none' }}>
+                        <Svg width={width} height={svgHeight}>
+                            {axis.ticks.map((tick) => {
+                                const y = plotBottom - (axis.top > 0 ? (tick / axis.top) * plotHeight : 0);
+                                return (
+                                    <G key={tick}>
+                                        <Line
+                                            x1={plotLeft}
+                                            y1={y}
+                                            x2={plotRight}
+                                            y2={y}
+                                            stroke={tick === 0 ? colors.border : colors.borderLight}
+                                            strokeWidth={1}
+                                        />
+                                        <SvgText
+                                            x={plotLeft - 6}
+                                            y={y + 3}
+                                            fill={colors.textSecondary}
+                                            fontSize={10}
+                                            textAnchor="end"
+                                        >
+                                            {formatAxisTick(tick)}
+                                        </SvgText>
+                                    </G>
+                                );
+                            })}
+
+                            {selected !== null ? (
+                                <Rect
+                                    x={plotLeft + selected * step}
+                                    y={PLOT_TOP}
+                                    width={step}
+                                    height={plotHeight}
+                                    fill={colors.bgInput}
+                                    opacity={0.75}
+                                    rx={4}
+                                />
+                            ) : null}
+
+                            {ticks.map((index) => {
+                                const bucket = buckets[index];
+                                if (!bucket) return null;
+                                const center = plotLeft + index * step + step / 2;
+                                const half = (bucket.label.length * LABEL_CHAR_WIDTH) / 2;
+                                const x = Math.max(plotLeft + half, Math.min(plotRight - half, center));
+                                return (
                                     <SvgText
-                                        x={plotLeft - 6}
-                                        y={y + 3}
-                                        fill={colors.textSecondary}
+                                        key={index}
+                                        x={x}
+                                        y={plotBottom + 14}
+                                        fill={selected === index ? colors.textPrimary : colors.textSecondary}
                                         fontSize={10}
-                                        textAnchor="end"
+                                        fontWeight={selected === index ? '600' : '400'}
+                                        textAnchor="middle"
                                     >
-                                        {formatAxisTick(tick)}
+                                        {bucket.label}
                                     </SvgText>
-                                </G>
-                            );
-                        })}
-
-                        {selected !== null ? (
-                            <Rect
-                                x={plotLeft + selected * step}
-                                y={PLOT_TOP}
-                                width={step}
-                                height={plotHeight}
-                                fill={colors.bgInput}
-                                opacity={0.75}
-                                rx={4}
-                            />
-                        ) : null}
-
-                        {buckets.map((bucket, index) => {
-                            const center = plotLeft + index * step + step / 2;
-                            const pairWidth = singleBarWidth * 2 + innerGap;
-                            const leftX = center - pairWidth / 2;
-                            const rightX = leftX + singleBarWidth + innerGap;
-                            const hPrimary = barRectHeight(bucket.primaryValue);
-                            const hBaseline = barRectHeight(bucket.baselineValue);
-                            const dimmed = selected !== null && selected !== index;
-                            const opacity = dimmed ? 0.35 : 1;
-
-                            return (
-                                <G key={index} opacity={opacity}>
-                                    {hPrimary > 0 ? (
-                                        <Path
-                                            d={roundedTopBarPath(leftX, plotBottom - hPrimary, singleBarWidth, hPrimary, 3)}
-                                            fill={primaryColor}
-                                        />
-                                    ) : null}
-                                    {hBaseline > 0 ? (
-                                        <Path
-                                            d={roundedTopBarPath(rightX, plotBottom - hBaseline, singleBarWidth, hBaseline, 3)}
-                                            fill={baselineColor}
-                                        />
-                                    ) : null}
-                                </G>
-                            );
-                        })}
-
-                        {ticks.map((index) => {
-                            const bucket = buckets[index];
-                            if (!bucket) return null;
-                            const center = plotLeft + index * step + step / 2;
-                            const half = (bucket.label.length * LABEL_CHAR_WIDTH) / 2;
-                            const x = Math.max(plotLeft + half, Math.min(plotRight - half, center));
-                            return (
-                                <SvgText
-                                    key={index}
-                                    x={x}
-                                    y={plotBottom + 14}
-                                    fill={selected === index ? colors.textPrimary : colors.textSecondary}
-                                    fontSize={10}
-                                    fontWeight={selected === index ? '600' : '400'}
-                                    textAnchor="middle"
-                                >
-                                    {bucket.label}
-                                </SvgText>
-                            );
-                        })}
-                    </Svg>
+                                );
+                            })}
+                        </Svg>
+                        <ChartBars
+                            entrance={entrance}
+                            count={buckets.length}
+                            plotLeft={plotLeft}
+                            step={step}
+                            baseline={plotBottom}
+                            renderBar={(index) => {
+                                const bucket = buckets[index];
+                                const center = plotLeft + index * step + step / 2;
+                                const pairWidth = singleBarWidth * 2 + innerGap;
+                                const leftX = center - pairWidth / 2;
+                                const rightX = leftX + singleBarWidth + innerGap;
+                                const hPrimary = barRectHeight(bucket.primaryValue);
+                                const hBaseline = barRectHeight(bucket.baselineValue);
+                                const dimmed = selected !== null && selected !== index;
+                                return (
+                                    <G key={index} opacity={dimmed ? 0.35 : 1}>
+                                        {hPrimary > 0 ? (
+                                            <Path
+                                                d={roundedTopBarPath(leftX, plotBottom - hPrimary, singleBarWidth, hPrimary, 3)}
+                                                fill={primaryColor}
+                                            />
+                                        ) : null}
+                                        {hBaseline > 0 ? (
+                                            <Path
+                                                d={roundedTopBarPath(rightX, plotBottom - hBaseline, singleBarWidth, hBaseline, 3)}
+                                                fill={baselineColor}
+                                            />
+                                        ) : null}
+                                    </G>
+                                );
+                            }}
+                        />
+                    </View>
                 ) : (
                     <View style={{ height: svgHeight }} />
                 )}

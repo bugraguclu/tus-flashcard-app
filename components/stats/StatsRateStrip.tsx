@@ -5,7 +5,9 @@ import Svg, { Circle, G, Line, Path, Text as SvgText } from 'react-native-svg';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
 import { barGeometry, indexAtPosition } from '../../lib/chartAxis';
 import { CHART_AXIS_WIDTH, CHART_RIGHT_GUTTER } from './StatsBarChart';
+import { useChartEntrance } from '../../hooks/useChartEntrance';
 import SideDragArea from '../SideDragArea';
+import { WipeIn } from './ChartEntrance';
 import { useChartScrub } from './useChartScrub';
 
 interface StatsRateStripProps {
@@ -26,6 +28,7 @@ const BOTTOM = HEIGHT - 8;
  * A rate drawn under a bar chart on the same buckets — the small multiple that replaces a second
  * value axis. Its scale starts just below the lowest rate, which a line can do honestly and a bar
  * cannot, so the difference between 86% and 93% is visible rather than flattened against 100%.
+ * The line is uncovered from left to right while the bars above it grow.
  */
 export default function StatsRateStrip({
     rates,
@@ -63,6 +66,7 @@ export default function StatsRateStrip({
         onSelect: onSelectedIndexChange,
     });
 
+    const entrance = useChartEntrance(width > 0 && present.length > 0);
     if (present.length === 0) return null;
 
     return (
@@ -75,7 +79,7 @@ export default function StatsRateStrip({
                 aria-hidden
             >
                 {width > 0 && (
-                    <View style={{ pointerEvents: 'none' }}>
+                    <View ref={entrance.targetRef} style={{ pointerEvents: 'none' }}>
                         <Svg width={width} height={HEIGHT}>
                             {[floor, 100].map((tick) => (
                                 <G key={tick}>
@@ -103,23 +107,27 @@ export default function StatsRateStrip({
                                     opacity={0.5}
                                 />
                             )}
-                            <Path d={path} stroke={color} strokeWidth={2} fill="none" strokeLinejoin="round" strokeLinecap="round" />
-                            {rates.map((rate, index) => {
-                                if (rate === null) return null;
-                                const active = index === selectedIndex;
-                                return (
-                                    <Circle
-                                        key={index}
-                                        cx={geometry.centreForIndex(index)}
-                                        cy={yFor(rate)}
-                                        r={active ? 5.5 : 4}
-                                        fill={color}
-                                        stroke={colors.bgCard}
-                                        strokeWidth={2}
-                                    />
-                                );
-                            })}
                         </Svg>
+                        <WipeIn entrance={entrance} width={width}>
+                            <Svg width={width} height={HEIGHT}>
+                                <Path d={path} stroke={color} strokeWidth={2} fill="none" strokeLinejoin="round" strokeLinecap="round" />
+                                {rates.map((rate, index) => {
+                                    if (rate === null) return null;
+                                    const active = index === selectedIndex;
+                                    return (
+                                        <Circle
+                                            key={index}
+                                            cx={geometry.centreForIndex(index)}
+                                            cy={yFor(rate)}
+                                            r={active ? 5.5 : 4}
+                                            fill={color}
+                                            stroke={colors.bgCard}
+                                            strokeWidth={2}
+                                        />
+                                    );
+                                })}
+                            </Svg>
+                        </WipeIn>
                     </View>
                 )}
             </SideDragArea>

@@ -74,8 +74,10 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
   Copy: `lib/i18n.ts` keys and inline `l('Türkçe', 'English')`. Web-only code is in `*.web.ts`.
 - Motion: the rules and numbers in `lib/motion.ts`, as easings and springs in
   `constants/motion.ts`; `hooks/useReduceMotion.ts`, `hooks/usePresence.ts` (keep a surface
-  mounted while it leaves), `components/Popover.tsx` (menus that grow from their button) and
-  `components/PressableScale.tsx` (buttons that sink under the finger).
+  mounted while it leaves), `components/Popover.tsx` (menus that grow from their button),
+  `components/PressableScale.tsx` (buttons that sink under the finger) and
+  `hooks/useChartEntrance.ts` with `components/stats/ChartEntrance.tsx` (a statistics chart growing
+  the first time it is in view; timing in `lib/chartEntrance.ts`).
 - App Store rating: `lib/ratingPrompt.ts` (when Apple's prompt may be asked for),
   `lib/ratingPromptStore.ts` (its memory and the request), `components/reviewer/useRatingPrompt.ts`
   (after a finished study only) and `lib/interruptions.ts` (dialogs, sheets and notices call

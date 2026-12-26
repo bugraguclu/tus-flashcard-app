@@ -2,8 +2,10 @@ import React, { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { useChartEntrance } from '../../hooks/useChartEntrance';
 import type { AnswerButtonPoint } from '../../lib/ankiStats';
 import { Card } from '../ui/Card';
+import { GrowIn } from './ChartEntrance';
 import StatsTiles from './StatsTiles';
 import { useStatsFormat } from './useStatsFormat';
 import { Radius } from '../ui/tokens';
@@ -32,6 +34,7 @@ export default function AnswerButtonsSection({ buttons }: { buttons: readonly An
         }));
     }, [buttons, colors, l]);
     const total = rows.reduce((sum, row) => sum + row.count, 0);
+    const entrance = useChartEntrance(total > 0);
     const largest = Math.max(1, ...rows.map((row) => row.count));
 
     const correct = (key: 'learning' | 'young' | 'mature') => {
@@ -45,8 +48,8 @@ export default function AnswerButtonsSection({ buttons }: { buttons: readonly An
             {total === 0 ? (
                 <Text style={styles.empty}>{l('Bu dönemde cevap yok.', 'No answers in this period.')}</Text>
             ) : (
-                <View style={styles.rows}>
-                    {rows.map((row) => (
+                <View ref={entrance.targetRef} style={styles.rows}>
+                    {rows.map((row, index) => (
                         <View
                             key={row.ease}
                             style={styles.row}
@@ -55,7 +58,13 @@ export default function AnswerButtonsSection({ buttons }: { buttons: readonly An
                         >
                             <Text style={styles.label} numberOfLines={1}>{row.label}</Text>
                             <View style={styles.track}>
-                                <View style={[styles.fill, { width: `${(row.count / largest) * 100}%`, backgroundColor: row.color }]} />
+                                <GrowIn
+                                    entrance={entrance}
+                                    index={index}
+                                    count={rows.length}
+                                    direction="right"
+                                    style={[styles.fill, { width: `${(row.count / largest) * 100}%`, backgroundColor: row.color }]}
+                                />
                             </View>
                             <Text style={styles.count} numberOfLines={1}>{f.count(row.count)}</Text>
                             <Text style={styles.share} numberOfLines={1}>{f.share(row.count, total)}</Text>
