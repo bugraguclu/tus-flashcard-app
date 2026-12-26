@@ -59,8 +59,9 @@ test('unknown address: the page says so and leads back to the decks', async ({ p
     await expect(visible(page.getByLabel('Anatomi destesini çalış'))).toBeVisible();
 });
 
-test('error log: an error is listed without the card text it quoted, shared as a file and cleared', async ({ page }) => {
+test('error log: an error is listed without the card text it quoted, shared as a file and cleared', async ({ page, pageErrors }) => {
     await startFresh(page);
+    await settle(page);
     await page.goto('/settings/data');
     await expect(visible(page.getByRole('button', { name: 'Hata kayıtları, Kayıt yok' }))).toBeVisible();
 
@@ -70,6 +71,8 @@ test('error log: an error is listed without the card text it quoted, shared as a
         void Promise.reject(new Error('near "Miyokard": syntax error'));
     });
     await page.waitForTimeout(1_500);
+    // These two are raised on purpose; every other page error still fails the test.
+    expect(pageErrors.splice(0)).toHaveLength(2);
     // The log survives a reload.
     await page.goto('/settings/data');
     await visible(page.getByRole('button', { name: 'Hata kayıtları, 2 kayıt' })).click();

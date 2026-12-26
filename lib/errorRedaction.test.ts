@@ -5,6 +5,7 @@ describe('redactErrorText', () => {
     it('keeps what the engine says about the code', () => {
         expect(redactErrorText('undefined is not a function')).toBe('undefined is not a function');
         expect(redactErrorText("Cannot read property 'length' of undefined")).toBe("Cannot read property 'length' of undefined");
+        expect(redactErrorText("Cannot read properties of undefined (reading 'length')")).toBe("Cannot read properties of undefined (reading 'length')");
         expect(redactErrorText('Maximum call stack size exceeded')).toBe('Maximum call stack size exceeded');
         expect(redactErrorText('no such table: cards_fts')).toBe('no such table: cards_fts');
         expect(redactErrorText('UNIQUE constraint failed: notes.guid')).toBe('UNIQUE constraint failed: notes.guid');
