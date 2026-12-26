@@ -31,11 +31,20 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
   card): `lib/stopwatch.ts` (pure state machine, preferences, display), `lib/stopwatchStore.ts`
   (the `study_sessions` table, its preferences and the running stopwatch),
   `lib/stopwatchNotifications*.ts` (block reminders);
+  its Live Activity (lock screen, Dynamic Island): `lib/stopwatchActivity.ts` (what it says, when one
+  starts or ends), `lib/stopwatchActivitySync.ts`, `hooks/useStopwatchActivitySync.ts`;
   `lib/studyCalendar.ts` merges its sessions with card sessions for the timeline and the calendar.
   Its study tools (the orange button on the Kronometre and the calendar): `lib/studyPlans.ts` and
   `lib/studyPlanStore.ts` (Çalışma Planlama, routes `study-plans`, `study-plan-wizard`),
   `lib/studyAnalysis.ts` (Çalışma Analizin, `study-analysis`) and `clearStudySessions` in
   `lib/stopwatchStore.ts` (Çalışmaları Temizle, `study-clear`).
+- iPhone widget (today's cards and the streak): `lib/studyWidgetSnapshot.ts` (pure: everything the
+  widget says, the next day turns included), `lib/studyWidget.ts` (reads the collection),
+  `lib/studyWidgetSchedule.ts` and `hooks/useStudyWidget.ts` (when it is written: on leaving the app,
+  never while cards are answered), `lib/widgetLink.ts` (what a tap opens). The native half, shared
+  with the Live Activity, is `modules/study-widget`: `ios/` is the Expo module, `widget/` the SwiftUI
+  extension, `plugin/` the config plugin that adds the extension target at prebuild. Its one shared
+  file holds counts and words only; never put card content there.
 - Kart Planı (the third row of Çalışma Planlama, and where the website's "Web uygulamasında aç"
   link lands): `lib/cardPlan.ts` (pure planner on the website's FSRS-6 kernels, `lib/cardPlanData.ts`),
   `lib/cardPlanStore.ts` (apply to the decks' own limits and retention, undo), the five-page stack

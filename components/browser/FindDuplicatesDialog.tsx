@@ -252,6 +252,7 @@ export function FindDuplicatesDialog({
                                 title={shown}
                                 titleStyle={toolStyles.groupValue}
                                 value={noteCount(group.noteIds.length, l)}
+                                valueStyle={toolStyles.groupCount}
                                 onPress={() => showGroup(group)}
                                 accessibilityLabel={`${noteCount(group.noteIds.length, l)}: ${shown}`}
                                 accessibilityHint={l('Bu notları listede gösterir', 'Shows these notes in the list')}

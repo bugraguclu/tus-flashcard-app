@@ -215,7 +215,14 @@
       "@react-native-community/datetimepicker",
       "expo-asset",
       "expo-sharing",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "./modules/study-widget/app.plugin.js",
+        {
+          "bundleIdentifier": "com.tusankim.app.widget",
+          "appGroup": "group.com.tusankim.app"
+        }
+      ]
     ],
     "locales": {
       "tr": "./locales/tr.json",

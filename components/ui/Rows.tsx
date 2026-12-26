@@ -71,6 +71,8 @@ interface ListRowProps {
     icon?: React.ReactNode;
     /** The current value, shown before the chevron. */
     value?: string;
+    /** Overrides for the value, e.g. a small count beside a long title. */
+    valueStyle?: StyleProp<TextStyle>;
     onPress?: () => void;
     /** The trailing ›; on by default for a row that opens something. */
     chevron?: boolean;
@@ -100,6 +102,7 @@ export function ListRow({
     summary,
     icon,
     value,
+    valueStyle,
     onPress,
     chevron,
     accessory,
@@ -121,7 +124,7 @@ export function ListRow({
         <>
             {icon ? <View style={styles.icon}>{icon}</View> : null}
             <RowText title={title} summary={summary} destructive={destructive} titleStyle={titleStyle} />
-            {value ? <Text style={[styles.value, { color: colors.textMuted }]} numberOfLines={1}>{value}</Text> : null}
+            {value ? <Text style={[styles.value, { color: colors.textMuted }, valueStyle]} numberOfLines={1}>{value}</Text> : null}
             {accessory}
             {choice ? <SelectedMark visible={selected} /> : null}
             {disclosure

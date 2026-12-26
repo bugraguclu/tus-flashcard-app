@@ -6,6 +6,7 @@ order: 18
 web_path: /en/help/shortcuts
 app_help: help?article=automation
 app_screens:
+  - "Home Screen widget — modules/study-widget/widget/, lib/studyWidgetSnapshot.ts"
   - "Decks › deck menu › Create shortcut — app/(tabs)/decks.tsx"
   - "tusankim:// links — app/_layout.tsx, lib/externalLinking.ts, lib/externalActionRoute.ts"
   - "Web automation address — app/x-callback-url.tsx"
@@ -15,7 +16,8 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 
 # Shortcuts and automation
 
-Ways to open TusAnkim faster and use it from other apps: shortcuts that open a deck in one tap,
+Ways to open TusAnkim faster and use it from other apps: shortcuts that open a deck in one tap, the
+Home Screen widget,
 `tusankim://` links that add a note or run a search, the web version that runs in a browser, and
 keyboard shortcuts.
 
@@ -33,6 +35,26 @@ Details: [Decks](04-decks.md#deck-shortcut).
 
 > **In the web version:** **Create shortcut** copies a link that opens the deck directly. You can
 > save it as a browser bookmark.
+
+<a id="home-screen-widget"></a>
+## Home Screen widget
+
+The TusAnkim widget on your iPhone's Home Screen or Lock Screen shows the cards left today (**New**,
+**Learning**, **Review**) and your study streak. The numbers cover all your decks and match the
+**Decks** screen.
+
+1. Touch and hold an empty spot on the Home Screen, then choose **Edit › Add Widget**.
+2. Find **TusAnkim**, pick the small or medium size and tap **Add Widget**.
+3. For the Lock Screen, touch and hold it, choose **Customize** and add TusAnkim around the clock.
+
+Tap the widget to study today's cards from all your decks.
+
+- The numbers are refreshed every time you leave the app.
+- When a new study day starts, the widget says **Open for today's cards** until you open the app; it
+  never shows yesterday's numbers. The streak appears only while it is still alive.
+- The widget never shows card content or deck names.
+
+> **In the web version:** There is no widget.
 
 <a id="url-automation"></a>
 ## tusankim:// links

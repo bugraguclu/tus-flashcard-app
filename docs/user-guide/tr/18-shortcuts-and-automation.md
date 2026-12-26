@@ -6,6 +6,7 @@ order: 18
 web_path: /yardim/kisayollar
 app_help: help?article=automation
 app_screens:
+  - "Ana ekran araç takımı — modules/study-widget/widget/, lib/studyWidgetSnapshot.ts"
   - "Desteler › deste menüsü › Kısayol oluştur — app/(tabs)/decks.tsx"
   - "tusankim:// bağlantıları — app/_layout.tsx, lib/externalLinking.ts, lib/externalActionRoute.ts"
   - "Web otomasyon adresi — app/x-callback-url.tsx"
@@ -16,8 +17,8 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 # Kısayollar ve otomasyon
 
 Kısayollar ve otomasyon, TusAnkim'i daha hızlı açmanın ve başka uygulamalardan kullanmanın
-yollarıdır. Bu makalede dört yol anlatılmaktadır: bir desteyi tek dokunuşla açan kısayollar, not
-ekleyen veya arama yapan `tusankim://` bağlantıları, tarayıcıda çalışan web sürümü ve klavye
+yollarıdır. Bu makalede beş yol anlatılmaktadır: bir desteyi tek dokunuşla açan kısayollar, ana
+ekrandaki araç takımı, not ekleyen veya arama yapan `tusankim://` bağlantıları, tarayıcıda çalışan web sürümü ve klavye
 kısayolları.
 
 <a id="deck-shortcuts"></a>
@@ -34,6 +35,28 @@ Ayrıntılar: [Desteler](04-decks.md#deck-shortcut).
 
 > **Web sürümünde:** **Kısayol oluştur**, desteyi doğrudan açan bağlantıyı panoya kopyalamaktadır;
 > bu bağlantı tarayıcının yer imlerine eklenebilmektedir.
+
+<a id="home-screen-widget"></a>
+## Ana ekran araç takımı
+
+iPhone'un ana ekranına veya kilit ekranına eklenen TusAnkim araç takımı, bugün kalan kartları
+(**Yeni**, **Öğrenme**, **Tekrar**) ve çalışma serisini göstermektedir. Sayılar bütün destelerin
+toplamıdır ve **Desteler** ekranındaki sayılarla aynıdır.
+
+1. Ana ekranda boş bir yere basılı tutulur ve **Düzenle › Araç Takımı Ekle** seçilir.
+2. **TusAnkim** bulunur; küçük veya orta boy seçilip **Araç Takımı Ekle**'ye dokunulur.
+3. Kilit ekranı için kilit ekranına basılı tutulur, **Özelleştir** seçilir ve saatin çevresindeki
+   alana TusAnkim eklenir.
+
+Araç takımına dokunulduğunda bütün destelerin bugünkü kartları çalışma ekranında açılmaktadır.
+
+- Sayılar uygulamadan her çıkışta yenilenmektedir.
+- Yeni bir çalışma günü başladığında uygulama açılana kadar sayı yerine **Bugünün kartları için
+  aç** yazmaktadır; önceki günün sayıları gösterilmez. Çalışma serisi yalnızca hâlâ sürüyorsa
+  görünmektedir.
+- Araç takımı kart içeriği ve deste adı göstermemektedir.
+
+> **Web sürümünde:** Araç takımı bulunmamaktadır.
 
 <a id="url-automation"></a>
 ## tusankim:// bağlantıları

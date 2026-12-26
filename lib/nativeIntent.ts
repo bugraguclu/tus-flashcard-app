@@ -1,4 +1,5 @@
 import { inferImportFileType } from './importFile';
+import { widgetLinkTarget } from './widgetLink';
 
 /** A document Files hands over ("Open in TusAnkim"). It names a file, never a screen. */
 const FILE_URL = /^file:/i;
@@ -11,12 +12,16 @@ const FILE_URL = /^file:/i;
 const EXTERNAL_ACTION_URL = /^tusankim:\/\/x-callback-url\/+[^/?#]/i;
 
 /**
- * True for a URL `app/_layout.tsx` opens itself: an importable file, which goes to `/import`, or an
- * x-callback action, which goes to the browser or the editor. An x-callback action that is
+ * True for a URL `app/_layout.tsx` opens itself: an importable file, which goes to `/import`, a tap
+ * on the iPhone widget or the Kronometre's Live Activity (`widgetLink.ts`), or an x-callback
+ * action, which goes to the browser or the editor. An x-callback action that is
  * incomplete or names a missing deck is ignored there, so it is claimed here as well.
  */
 export function isOpenedByAppLayout(url: string): boolean {
-    return FILE_URL.test(url) || EXTERNAL_ACTION_URL.test(url) || inferImportFileType(url) !== undefined;
+    return FILE_URL.test(url)
+        || EXTERNAL_ACTION_URL.test(url)
+        || widgetLinkTarget(url) !== null
+        || inferImportFileType(url) !== undefined;
 }
 
 /**
@@ -31,5 +36,8 @@ export function isOpenedByAppLayout(url: string): boolean {
  */
 export function redirectSystemPath({ path, initial }: { path: string; initial: boolean }): string | null {
     if (!isOpenedByAppLayout(path)) return path;
+    // The root sends a launch on to the deck list, and that redirect could undo the study the
+    // widget opens meanwhile; start on the deck list itself.
+    if (initial && widgetLinkTarget(path)) return '/decks';
     return initial ? '/' : null;
 }
