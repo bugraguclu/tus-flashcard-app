@@ -89,8 +89,11 @@ interface ToolButtonProps {
     expanded?: boolean;
     /** The toolbar's own primary action (Done): an accent fill, its icon in `colors.onAccent`. */
     filled?: boolean;
-    /** `tab` for the tools of a tablist, of which one is in hand; `button` otherwise. */
-    accessibilityRole?: 'button' | 'tab';
+    /**
+     * `tab` for the tools of a tablist, of which one is in hand; `switch` for a mode that is on or
+     * off beside them; `button` otherwise.
+     */
+    accessibilityRole?: 'button' | 'tab' | 'switch';
     disabled?: boolean;
     onLongPress?: () => void;
     delayLongPress?: number;
@@ -109,6 +112,7 @@ export function ToolButton({
     accessibilityHint, accessibilityActions, onAccessibilityAction, hitSlop, style,
 }: ToolButtonProps) {
     const colors = useThemeColors();
+    const toggles = accessibilityRole === 'switch';
     return (
         <TouchableOpacity
             style={[
@@ -131,11 +135,12 @@ export function ToolButton({
             onAccessibilityAction={onAccessibilityAction}
             accessibilityState={{
                 disabled,
-                ...(selected === undefined ? {} : { selected }),
+                ...(selected === undefined ? {} : toggles ? { checked: selected } : { selected }),
                 ...(expanded === undefined ? {} : { expanded }),
             }}
             aria-disabled={disabled}
-            aria-selected={selected}
+            aria-selected={toggles ? undefined : selected}
+            aria-checked={toggles ? selected : undefined}
             aria-expanded={expanded}
         >
             {children}

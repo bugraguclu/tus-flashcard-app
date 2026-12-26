@@ -82,7 +82,7 @@
     "touch": 1
   },
   "components/image-occlusion/ImageOcclusionEditorModal.tsx": {
-    "touch": 4
+    "touch": 2
   },
   "components/image-occlusion/ImageOcclusionFieldPanel.tsx": {
     "touch": 1
