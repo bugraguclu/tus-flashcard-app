@@ -37,7 +37,7 @@ import {
     type FilteredDeckFormValues,
 } from '../lib/filteredDeckForm';
 import { filteredOrderLabel } from '../lib/i18n';
-import { getDeckDisplayName, type Deck } from '../lib/models';
+import { getDeckDisplayName, getParentDeckName, type Deck } from '../lib/models';
 import { getFilteredDeckExcludedCount, getFilteredDeckMatchCount } from '../lib/studyRepository';
 import { findInvalidFilteredSearch } from '../lib/searchValidation';
 import type { AppSettings } from '../lib/types';
@@ -181,7 +181,9 @@ export default function FilteredDeckOptionsModal({
 
     const saveAndBuild = () => {
         const nextName = form.name.trim();
-        if (nextName.includes('::')) {
+        // An imported filtered deck may already be a subdeck; it stays where it is.
+        const parentName = getParentDeckName(nextName);
+        if (parentName && parentName !== (deck && getParentDeckName(deck.name))) {
             alert(t('common.error'), l('Filtrelenmiş deste başka bir destenin alt destesi olamaz.', 'A filtered deck cannot be a subdeck.'));
             return;
         }

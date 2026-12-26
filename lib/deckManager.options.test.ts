@@ -137,6 +137,19 @@ describe('moveDeckUnder', () => {
         expect(getDeckByName('A::Filtered')).toBeNull();
     });
 
+    it('lets an imported filtered deck under a parent be renamed and rebuilt where it is', () => {
+        createDeck('A');
+        createDeck('B');
+        const filtered = createFilteredDeck('Filtered', 'is:due');
+        saveDeck({ ...getDeckByName('Filtered')!, name: 'A::Filtered' });
+
+        renameDeck(filtered.id, 'A::Exam week');
+        updateFilteredDeck(filtered.id, { searchQuery: 'is:new', searchLimit: 5, searchOrder: 1, reschedule: true });
+
+        expect(getDeckByName('A::Exam week')).toMatchObject({ id: filtered.id, searchQuery: 'is:new', searchLimit: 5 });
+        expect(() => renameDeck(filtered.id, 'B::Exam week')).toThrow(/Filtrelenmiş/);
+    });
+
     it('creates missing parents when a full :: path is entered while renaming', () => {
         const deck = createDeck('Old');
 
