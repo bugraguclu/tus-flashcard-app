@@ -12,6 +12,7 @@ import {
     type ImportLog,
     type ImportNoteStatus,
 } from '../lib/importLog';
+import { counterFor } from '../lib/i18n';
 
 export interface ImportLogExtraLine {
     /** Already-localized sentence, e.g. "12 medya dosyası içe aktarıldı." */
@@ -86,6 +87,7 @@ function statusTone(status: ImportNoteStatus): 'good' | 'neutral' | 'bad' {
  * inside a group are a bounded sample (`MAX_LOGGED_ROWS_PER_STATUS`).
  */
 export default function ImportLogView({ log, colors, l, extraLines = [] }: ImportLogViewProps) {
+    const n = counterFor(l);
     const styles = useMemo(() => createStyles(colors), [colors]);
     const [expanded, setExpanded] = useState<Set<ImportNoteStatus>>(() => new Set());
     const { counts } = log;
@@ -93,29 +95,29 @@ export default function ImportLogView({ log, colors, l, extraLines = [] }: Impor
 
     const summary: string[] = [];
     if (log.found === 0) summary.push(l('Dosyada not bulunamadı.', 'No notes found in file.'));
-    if (counts.added) summary.push(l(`${counts.added} yeni not içe aktarıldı.`, `${counts.added} new notes imported.`));
+    if (counts.added) summary.push(l(`${n(counts.added)} yeni not içe aktarıldı.`, `${n(counts.added)} new notes imported.`));
     if (counts.firstFieldMatch) {
         summary.push(l(
-            `${counts.firstFieldMatch} notun ilk alanı mevcut bir notla eşleşti.`,
-            `${counts.firstFieldMatch} notes had a first field matching an existing note.`,
+            `${n(counts.firstFieldMatch)} notun ilk alanı mevcut bir notla eşleşti.`,
+            `${n(counts.firstFieldMatch)} notes had a first field matching an existing note.`,
         ));
     }
     if (counts.updated) {
         summary.push(l(
-            `${counts.updated} not mevcut notları güncellemek için kullanıldı.`,
-            `${counts.updated} notes used to update existing ones.`,
+            `${n(counts.updated)} not mevcut notları güncellemek için kullanıldı.`,
+            `${n(counts.updated)} notes used to update existing ones.`,
         ));
     }
     if (counts.duplicate) {
         summary.push(l(
-            `${counts.duplicate} not zaten koleksiyonda mevcut.`,
-            `${counts.duplicate} notes already present in collection.`,
+            `${n(counts.duplicate)} not zaten koleksiyonda mevcut.`,
+            `${n(counts.duplicate)} notes already present in collection.`,
         ));
     }
     if (counts.conflicting) {
         summary.push(l(
-            `${counts.conflicting} not içe aktarılmadı; not türü değişmiş.`,
-            `${counts.conflicting} notes not imported, note type has changed.`,
+            `${n(counts.conflicting)} not içe aktarılmadı; not türü değişmiş.`,
+            `${n(counts.conflicting)} notes not imported, note type has changed.`,
         ));
     }
     if (failed) summary.push(l(`${failed} not içe aktarılamadı.`, `${failed} notes could not be imported.`));
@@ -193,8 +195,8 @@ export default function ImportLogView({ log, colors, l, extraLines = [] }: Impor
                                 ) : counts[status] > rows.length ? (
                                     <Text style={styles.entryMore}>
                                         {l(
-                                            `… ve ${counts[status] - rows.length} not daha (ilk ${MAX_LOGGED_ROWS_PER_STATUS} tanesi listelendi).`,
-                                            `… and ${counts[status] - rows.length} more (the first ${MAX_LOGGED_ROWS_PER_STATUS} are listed).`,
+                                            `… ve ${n(counts[status] - rows.length)} not daha (ilk ${MAX_LOGGED_ROWS_PER_STATUS} tanesi listelendi).`,
+                                            `… and ${n(counts[status] - rows.length)} more (the first ${MAX_LOGGED_ROWS_PER_STATUS} are listed).`,
                                         )}
                                     </Text>
                                 ) : null}

@@ -399,7 +399,7 @@ export default function DrawingPadModal({ visible, onClose, onSaved }: DrawingPa
             l('Çizimi bırak?', 'Discard drawing?'),
             l('Bu sayfadaki çizim karta eklenmeden silinecek.', 'This drawing will be lost without being added to the card.'),
             onClose,
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Bırak', 'Discard') },
         );
     };
 

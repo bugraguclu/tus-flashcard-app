@@ -10,7 +10,8 @@ import type { BrowserTableMode } from '../../lib/studyRepository';
 import { humanizeCardText } from '../../lib/displayText';
 import { extractBrowserThumbnailFilename } from '../../lib/browserThumbnail';
 import { BrowserThumbnail } from './BrowserThumbnail';
-import { cardFlagName, localizeNoteTypeName, localizeTopicName, type SupportedLocale } from '../../lib/i18n';
+import { cardFlagName, counterFor, localizeNoteTypeName, localizeTopicName, type SupportedLocale } from '../../lib/i18n';
+import { formatDecimal } from '../../lib/statsPresentation';
 import { expandSelectedCardsToNotes, toggleSelectedSuspend } from '../../lib/browserSelection';
 import { longPressHaptic } from '../../lib/haptics';
 import type { BrowserI18n } from './types';
@@ -85,6 +86,8 @@ export function BrowserCardRow({
     toggleCardSelection,
     toggleSuspend,
 }: BrowserCardRowProps) {
+    const n = counterFor(l);
+    const decimal = (value: number, digits: number) => formatDecimal(value, locale, digits, true);
     const isExpanded = expandedCard === item.cardId;
     const isSelected = selectedCardIds.has(item.cardId);
     const sub = subject(item.subject);
@@ -111,11 +114,11 @@ export function BrowserCardRow({
         : '';
     const noteScheduleText = isNotesMode
         ? [
-            l(`${noteSummary.cardCount} kart`, `${noteSummary.cardCount} cards`),
+            l(`${n(noteSummary.cardCount)} kart`, `${n(noteSummary.cardCount)} cards`),
             noteSummary.averageIntervalDays == null
                 ? null
-                : l(`Ort. aralık ${noteSummary.averageIntervalDays.toFixed(1)} gün`, `Avg. interval ${noteSummary.averageIntervalDays.toFixed(1)} days`),
-            l(`${noteSummary.totalReviews} tekrar`, `${noteSummary.totalReviews} reviews`),
+                : l(`Ort. aralık ${decimal(noteSummary.averageIntervalDays, 1)} gün`, `Avg. interval ${decimal(noteSummary.averageIntervalDays, 1)} days`),
+            l(`${n(noteSummary.totalReviews)} tekrar`, `${n(noteSummary.totalReviews)} reviews`),
         ].filter(Boolean).join(' · ')
         : '';
 
@@ -297,15 +300,15 @@ export function BrowserCardRow({
                                 </View>
                                 <View style={styles.detailRow}>
                                     <Text style={styles.detailLabel}>{l('Ortalama aralık', 'Average interval')}</Text>
-                                    <Text style={styles.detailValue}>{noteSummary.averageIntervalDays == null ? '—' : `${noteSummary.averageIntervalDays.toFixed(1)} ${l('gün', 'days')}`}</Text>
+                                    <Text style={styles.detailValue}>{noteSummary.averageIntervalDays == null ? '—' : `${decimal(noteSummary.averageIntervalDays, 1)} ${l('gün', 'days')}`}</Text>
                                 </View>
                                 <View style={styles.detailRow}>
                                     <Text style={styles.detailLabel}>{l('Ortalama kolaylık', 'Average ease')}</Text>
-                                    <Text style={styles.detailValue}>{noteSummary.averageEaseFactor == null ? l('Yeni', 'New') : noteSummary.averageEaseFactor.toFixed(2)}</Text>
+                                    <Text style={styles.detailValue}>{noteSummary.averageEaseFactor == null ? l('Yeni', 'New') : decimal(noteSummary.averageEaseFactor, 2)}</Text>
                                 </View>
                                 <View style={styles.detailRow}>
                                     <Text style={styles.detailLabel}>{l('Toplam tekrar / unutma', 'Total reviews / lapses')}</Text>
-                                    <Text style={styles.detailValue}>{noteSummary.totalReviews} / {noteSummary.totalLapses}</Text>
+                                    <Text style={styles.detailValue}>{n(noteSummary.totalReviews)} / {n(noteSummary.totalLapses)}</Text>
                                 </View>
                             </>
                         ) : (
@@ -314,11 +317,11 @@ export function BrowserCardRow({
                                     position, not a date: Anki shows "(new)" and "New #12". */}
                                 <View style={styles.detailRow}>
                                     <Text style={styles.detailLabel}>{l('Aralık', 'Interval')}</Text>
-                                    <Text style={styles.detailValue}>{isNewCard ? l('(yeni)', '(new)') : `${item.state.interval} ${l('gün', 'days')}`}</Text>
+                                    <Text style={styles.detailValue}>{isNewCard ? l('(yeni)', '(new)') : `${n(item.state.interval)} ${l('gün', 'days')}`}</Text>
                                 </View>
                                 <View style={styles.detailRow}>
                                     <Text style={styles.detailLabel}>{l('Kolaylık', 'Ease')}</Text>
-                                    <Text style={styles.detailValue}>{isNewCard ? l('(yeni)', '(new)') : item.state.easeFactor.toFixed(2)}</Text>
+                                    <Text style={styles.detailValue}>{isNewCard ? l('(yeni)', '(new)') : decimal(item.state.easeFactor, 2)}</Text>
                                 </View>
                                 <View style={styles.detailRow}>
                                     <Text style={styles.detailLabel}>{l('Sonraki gösterim', 'Due')}</Text>

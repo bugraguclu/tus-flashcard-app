@@ -6,7 +6,7 @@ import { useThemeColors, type ColorScheme } from '../../constants/theme';
 import type { StudyCard, AppSettings } from '../../lib/types';
 import type { Note, AnkiCard, Deck, NoteType } from '../../lib/models';
 import type { BrowserTableMode, ResetCardOptions } from '../../lib/studyRepository';
-import { localizeNoteTypeName, type SupportedLocale } from '../../lib/i18n';
+import { counterFor, localizeNoteTypeName, type SupportedLocale } from '../../lib/i18n';
 import { changeNoteTypeWithConfirmation, noteTypeChangeRemovalPrompt } from '../../lib/noteTypeChangeFlow';
 import CardWebView from '../../components/CardWebView';
 import { alert, choose, confirm } from '../../lib/confirm';
@@ -53,6 +53,7 @@ export function ChangeNoteTypeModal({
     styles,
     t,
 }: ChangeNoteTypeModalProps) {
+    const n = counterFor(l);
     const close = () => setShowNoteTypePicker(false);
     return (
         <AppDialog
@@ -75,12 +76,12 @@ export function ChangeNoteTypeModal({
                                     run: runSelectionAction,
                                     confirmCardRemoval: (cardCount, onConfirm) => {
                                         const prompt = noteTypeChangeRemovalPrompt(cardCount, l, locale);
-                                        confirm(prompt.title, prompt.message, onConfirm, { destructive: true });
+                                        confirm(prompt.title, prompt.message, onConfirm, { destructive: true, confirmLabel: l('Değiştir', 'Change') });
                                     },
                                     offerUndo: (result) => {
                                         void choose(
                                             l('Not türü değiştirildi', 'Note Type Changed'),
-                                            l(`${result.changed} not dönüştürüldü.`, result.changed === 1 ? '1 note converted.' : `${result.changed} notes converted.`),
+                                            l(`${n(result.changed)} not dönüştürüldü.`, result.changed === 1 ? '1 note converted.' : `${n(result.changed)} notes converted.`),
                                             l('Geri al', 'Undo'),
                                             l('Bitti', 'Done'),
                                         ).then((undo) => {
@@ -122,6 +123,7 @@ export function ResetCardsModal({
     styles,
     t,
 }: ResetCardsModalProps) {
+    const n = counterFor(l);
     const close = () => setOptions(null);
     const toggle = (key: keyof ResetCardOptions) => setOptions((current) => (current ? { ...current, [key]: !current[key] } : current));
     const rows: Array<{ key: keyof ResetCardOptions; label: string }> = [
@@ -133,8 +135,8 @@ export function ResetCardsModal({
             visible={options !== null}
             onClose={close}
             title={l('Kartları sıfırla', 'Reset Cards')}
-            message={l(`${selectedActionCardIds.length} kart Yeni durumuna döner. Tekrar geçmişi korunur.`,
-                `${selectedActionCardIds.length} cards go back to New. Their review history is kept.`)}
+            message={l(`${n(selectedActionCardIds.length)} kart Yeni durumuna döner. Tekrar geçmişi korunur.`,
+                `${n(selectedActionCardIds.length)} cards go back to New. Their review history is kept.`)}
             actions={(
                 <>
                     <Button variant="plain" label={t('common.cancel')} onPress={close} />

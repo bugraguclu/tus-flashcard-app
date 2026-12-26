@@ -70,7 +70,7 @@ export function usePresetActions({
             l('Yeni ayar grubu ekle', 'Add a new preset'),
             l('Bu ayar grubundaki kaydedilmemiş değişiklikler bırakılacak.', 'Unsaved changes to this preset will be discarded.'),
             ask,
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Değişiklikleri bırak', 'Discard changes') },
         );
     };
 
@@ -128,7 +128,7 @@ export function usePresetActions({
                 presetStaging.stageRemove(configId);
                 applyPresetSelection(DEFAULT_DECK_CONFIG.id);
             },
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Kaldır', 'Remove') },
         );
     };
 

@@ -11,6 +11,7 @@ import { alert, confirm } from '../../lib/confirm';
 import { createBackupNow } from '../../lib/backup';
 import { canTrashMedia, checkMedia, moveUnusedMediaToTrash, restoreMediaTrash, type MediaCheckResult } from '../../lib/mediaCheck';
 import { useI18n } from '../../hooks/useI18n';
+import { counterFor } from '../../lib/i18n';
 
 const LISTED_NAMES = 20;
 
@@ -20,6 +21,7 @@ const LISTED_NAMES = 20;
  */
 export default function MediaCheckSection({ disabled }: { disabled: boolean }) {
     const { t, l } = useI18n();
+    const n = counterFor(l);
     const colors = useThemeColors();
     const styles = useMemo(() => createStyles(colors), [colors]);
     const [result, setResult] = useState<MediaCheckResult | null>(null);
@@ -57,8 +59,8 @@ export default function MediaCheckSection({ disabled }: { disabled: boolean }) {
         confirm(
             l('Kullanılmayan medya', 'Unused Media'),
             l(
-                `${names.length} dosya medya çöp kutusuna taşınacak. Önce koleksiyonun bir yedeği alınır; dosyalar "Çöptekileri geri getir" ile geri konabilir.`,
-                `${names.length} files will move to the media trash. A collection backup is taken first; "Restore trash" puts the files back.`,
+                `${n(names.length)} dosya medya çöp kutusuna taşınacak. Önce koleksiyonun bir yedeği alınır; dosyalar "Çöptekileri geri getir" ile geri konabilir.`,
+                `${n(names.length)} files will move to the media trash. A collection backup is taken first; "Restore trash" puts the files back.`,
             ),
             () => void run(async () => {
                 try {
@@ -77,7 +79,7 @@ export default function MediaCheckSection({ disabled }: { disabled: boolean }) {
                     await recheck();
                 }
             }),
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Taşı', 'Move') },
         );
     };
 
@@ -116,8 +118,8 @@ export default function MediaCheckSection({ disabled }: { disabled: boolean }) {
                 <View style={styles.result}>
                     <Text style={styles.summary}>
                         {l(
-                            `${result.storedCount} dosya kayıtlı · ${result.unused.length} kullanılmıyor · ${result.missing.length} eksik`,
-                            `${result.storedCount} files stored · ${result.unused.length} unused · ${result.missing.length} missing`,
+                            `${n(result.storedCount)} dosya kayıtlı · ${n(result.unused.length)} kullanılmıyor · ${n(result.missing.length)} eksik`,
+                            `${n(result.storedCount)} files stored · ${n(result.unused.length)} unused · ${n(result.missing.length)} missing`,
                         )}
                     </Text>
                     {result.unused.length > 0 && (
@@ -134,7 +136,7 @@ export default function MediaCheckSection({ disabled }: { disabled: boolean }) {
                     )}
                     {result.unused.length > 0 && canTrashMedia() && (
                         <Button
-                            label={l(`Kullanılmayanları çöpe taşı (${result.unused.length})`, `Move Unused to Trash (${result.unused.length})`)}
+                            label={l(`Kullanılmayanları çöpe taşı (${n(result.unused.length)})`, `Move Unused to Trash (${n(result.unused.length)})`)}
                             variant="destructive"
                             onPress={handleTrash}
                             disabled={locked}

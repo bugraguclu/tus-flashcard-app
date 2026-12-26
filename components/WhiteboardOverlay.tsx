@@ -307,7 +307,7 @@ export const WhiteboardProvider = forwardRef<WhiteboardHandle, WhiteboardProvide
                 l('Yazı tahtası temizlensin mi?', 'Clear the whiteboard?'),
                 l('Çizim kaldırılacak. İstersen işlemi geri alabilirsin.', 'The drawing will be removed. You can still undo it.'),
                 () => dispatch({ type: 'commit', strokes: [] }),
-                { destructive: true },
+                { destructive: true, confirmLabel: l('Temizle', 'Clear') },
             );
         }, [l]);
 

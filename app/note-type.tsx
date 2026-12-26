@@ -213,7 +213,7 @@ export default function NoteTypeScreen() {
                     )
                     : ''),
             () => applyStructural((base) => removeField(base, ord)),
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Sil', 'Delete') },
         );
     };
 

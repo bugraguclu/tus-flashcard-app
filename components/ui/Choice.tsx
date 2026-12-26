@@ -12,10 +12,11 @@ import {
     View,
     type ViewStyle,
 } from 'react-native';
-import { Text } from '../AppText';
+import { Text, useLayoutTextScale } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { MotionDuration, MotionEasing, NATIVE_DRIVER } from '../../constants/motion';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
+import { fitCaptionFontSize } from '../../lib/captionFit';
 import { focusFaceProps } from './focusFace';
 import { CheckIcon, CloseIcon, MinusIcon } from './icons';
 import { DISABLED_OPACITY, HIT_TARGET, Radius, Shadow, Type } from './tokens';
@@ -45,12 +46,14 @@ interface ChipProps {
      * one that is switched off. The accent by default.
      */
     tone?: 'accent' | 'warning' | 'danger';
+    /** Centres the label with no side padding of its own, for a row of equal chips (`style` gives the width). */
+    even?: boolean;
     accessibilityLabel?: string;
     style?: StyleProp<ViewStyle>;
 }
 
 /** A capsule that filters a list or picks one of a few short options. */
-export function Chip({ label, selected = false, onPress, onRemove, removeLabel, icon, disabled = false, role = 'button', tone = 'accent', accessibilityLabel, style }: ChipProps) {
+export function Chip({ label, selected = false, onPress, onRemove, removeLabel, icon, disabled = false, role = 'button', tone = 'accent', even = false, accessibilityLabel, style }: ChipProps) {
     const colors = useThemeColors();
     const [ink, fill] = tone === 'warning' ? [colors.warning, colors.warningBg]
         : tone === 'danger' ? [colors.danger, colors.dangerBg]
@@ -66,7 +69,7 @@ export function Chip({ label, selected = false, onPress, onRemove, removeLabel, 
             ]}
         >
             <TouchableOpacity
-                style={[styles.chipBody, onRemove ? styles.chipBodySplit : styles.chipBodyWhole]}
+                style={[styles.chipBody, onRemove ? styles.chipBodySplit : styles.chipBodyWhole, even && styles.chipBodyEven]}
                 onPress={onPress}
                 disabled={disabled || !onPress}
                 hitSlop={{ top: 6, bottom: 6 }}
@@ -214,6 +217,15 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
     const placedFor = useRef<T | null>(null);
     const sliding = useRef(false);
     const chosen = layouts[value];
+    // Segments of equal width cannot give a long label more room, and with large text it was cut
+    // ("Seçtikler…"). The labels of such a row shrink together to what the longest one needs, and
+    // never below the size they have with text at its normal size.
+    const textScale = Math.min(useLayoutTextScale(), SEGMENT_MAX_TEXT_SCALE);
+    const labelSize = fill && textScale > 1
+        ? Math.max(FontSize.sm / textScale, Math.min(...options.map((option) => (option.trailing ? FontSize.sm : fitCaptionFontSize(
+            option.label, (layouts[option.value]?.width ?? 0) - 2 * SEGMENT_FILL_PADDING, FontSize.sm, textScale,
+        )))))
+        : FontSize.sm;
     const hasChoice = options.some((option) => option.value === value);
 
     useEffect(() => {
@@ -290,9 +302,9 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
                         aria-expanded={option.expanded}
                     >
                         <Text
-                            style={[styles.segmentText, { color: selected ? colors.textPrimary : colors.textSecondary }, selected && styles.segmentTextSelected]}
+                            style={[styles.segmentText, { fontSize: labelSize, color: selected ? colors.textPrimary : colors.textSecondary }, selected && styles.segmentTextSelected]}
                             numberOfLines={1}
-                            maxFontSizeMultiplier={1.3}
+                            maxFontSizeMultiplier={SEGMENT_MAX_TEXT_SCALE}
                         >
                             {option.label}
                         </Text>
@@ -400,6 +412,10 @@ export function SelectedMark({ visible = true }: { visible?: boolean }) {
     return <View style={styles.mark}>{visible ? <CheckIcon color={colors.accent} size={20} /> : null}</View>;
 }
 
+/** How far a segment's label follows the text size, and the side padding it has in equal segments. */
+const SEGMENT_MAX_TEXT_SCALE = 1.3;
+const SEGMENT_FILL_PADDING = 4;
+
 const styles = StyleSheet.create({
     disabled: { opacity: DISABLED_OPACITY },
     chip: {
@@ -410,6 +426,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
     },
     chipBody: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, paddingHorizontal: Spacing.md, minHeight: 32, flexShrink: 1 },
+    chipBodyEven: { flex: 1, paddingHorizontal: 0, justifyContent: 'center' },
     chipBodyWhole: { borderRadius: Radius.pill },
     chipBodySplit: { borderTopLeftRadius: Radius.pill, borderBottomLeftRadius: Radius.pill },
     tile: {
@@ -435,7 +452,7 @@ const styles = StyleSheet.create({
     track: { flexDirection: 'row', alignSelf: 'flex-start', padding: Spacing.xxs, borderRadius: Radius.inset },
     trackFill: { alignSelf: 'stretch' },
     segment: { minHeight: 30, paddingHorizontal: 10, flexDirection: 'row', gap: 4, alignItems: 'center', justifyContent: 'center', borderRadius: Radius.inset - 2 },
-    segmentFill: { flex: 1, paddingHorizontal: 4 },
+    segmentFill: { flex: 1, paddingHorizontal: SEGMENT_FILL_PADDING },
     segmentSelected: Shadow.card,
     // Drawn under the labels once the segments are measured.
     segmentPillSlot: { position: 'absolute', left: 0, top: 2, bottom: 2 },

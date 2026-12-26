@@ -7,6 +7,7 @@ import type { useI18n } from '../../hooks/useI18n';
 import { isCatalogDeck } from '../../lib/catalogProtection';
 import { alert, choose, confirm } from '../../lib/confirm';
 import {
+    countCardsInDeckDeletion,
     createDeck,
     deleteDeck,
     emptyFilteredDeck,
@@ -24,7 +25,7 @@ import {
 import { normalizeDeckName } from '../../lib/deckNames';
 import { normalizeDeckLeafInput } from '../../lib/deckNavigation';
 import { type DeckRowMenuAction, deckRowMenuActions } from '../../lib/deckRowMenu';
-import { formatCount, type SupportedLocale } from '../../lib/i18n';
+import { counterFor, formatCount, type SupportedLocale } from '../../lib/i18n';
 import { type Deck, getDeckDisplayName, getParentDeckName } from '../../lib/models';
 import type { AppSettings } from '../../lib/types';
 import { chooseUnburyKind } from '../../lib/unburyChoice';
@@ -51,6 +52,7 @@ interface DeckMenuActionsInput {
  * What a deck's ••• menu does: rename, subdeck, description, shortcut, rebuild, unbury, delete.
  */
 export function useDeckMenuActions({ list, screenActions, drag, l, t, refresh, locale, settings }: DeckMenuActionsInput) {
+    const n = counterFor(l);
     const {
         setDeckMenu, setModal, setRenameText, setNewSubdeckName, modal, newSubdeckName,
         updateExpandedDecks, setDescriptionText, setDescriptionMarkdown, setDescriptionDeck,
@@ -283,11 +285,15 @@ export function useDeckMenuActions({ list, screenActions, drag, l, t, refresh, l
 
 
     const handleDelete = (deck: Deck) => {
+        const cardCount = deck.isFiltered ? 0 : countCardsInDeckDeletion(deck.id);
         confirm(
             l('Desteyi sil', 'Delete Deck'),
             deck.isFiltered
                 ? l(`"${getDeckDisplayName(deck.name)}" silinecek; kartlar ait oldukları destelere dönecek.`, `"${getDeckDisplayName(deck.name)}" will be deleted; its cards will return to their original decks.`)
-                : l(`“${getDeckDisplayName(deck.name)}”, tüm alt desteleri ve içindeki kartlarla birlikte silinecek. Başka destelerde kartı olan notlar ve tekrar geçmişin korunur. Hemen sonra çıkan pencerede Geri al ile geri getirebilirsin.`, `“${getDeckDisplayName(deck.name)}” and all of its subdecks and cards will be deleted. Notes with cards in other decks and your review history are kept. You can bring it back with Undo in the window that follows.`),
+                : l(
+                    `“${getDeckDisplayName(deck.name)}”, tüm alt desteleri${cardCount > 0 ? ` ve içindeki ${n(cardCount)} kartla` : 'yle'} birlikte silinecek. Başka destelerde kartı olan notlar ve tekrar geçmişin korunur. Hemen sonra çıkan pencerede Geri al ile geri getirebilirsin.`,
+                    `“${getDeckDisplayName(deck.name)}” and all of its subdecks${cardCount > 0 ? `, with ${n(cardCount)} ${cardCount === 1 ? 'card' : 'cards'},` : ''} will be deleted. Notes with cards in other decks and your review history are kept. You can bring it back with Undo in the window that follows.`,
+                ),
             () => {
                 try {
                     const deletion = deleteDeck(deck.id);
@@ -295,7 +301,7 @@ export function useDeckMenuActions({ list, screenActions, drag, l, t, refresh, l
                     refresh();
                     if (deletion) void choose(l('Deste silindi', 'Deck deleted'), deck.isFiltered
                         ? l('Kartlar kendi destelerine döndü.', 'Its cards are back in their own decks.')
-                        : l(`${deletion.cardCount} kart etkilendi.`, `${deletion.cardCount} cards affected.`), l('Geri al', 'Undo'), l('Bitti', 'Done')).then((undo) => {
+                        : l(`${n(deletion.cardCount)} kart etkilendi.`, `${n(deletion.cardCount)} cards affected.`), l('Geri al', 'Undo'), l('Bitti', 'Done')).then((undo) => {
                         if (!undo) return;
                         try { deletion.undo(); refresh(); }
                         catch (error) { alert(t('common.error'), userFacingErrorMessage(error, l('Silme geri alınamadı.', 'Could not undo deletion.'))); }
@@ -305,7 +311,7 @@ export function useDeckMenuActions({ list, screenActions, drag, l, t, refresh, l
                     alert(t('common.error'), l('Deste silinemedi.', 'Could not delete the deck.'));
                 }
             },
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Sil', 'Delete') },
         );
     };
 
@@ -338,7 +344,7 @@ export function useDeckMenuActions({ list, screenActions, drag, l, t, refresh, l
                     refresh();
                     alert(
                         l('Gömülü kartlar açıldı', 'Cards Unburied'),
-                        l(`${count} kart yeniden çalışılabilir.`, `${count} ${count === 1 ? 'card is' : 'cards are'} available to study again.`),
+                        l(`${n(count)} kart yeniden çalışılabilir.`, `${n(count)} ${count === 1 ? 'card is' : 'cards are'} available to study again.`),
                     );
                 } catch (e) {
                     console.warn('[Decks] unbury failed:', e);

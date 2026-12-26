@@ -35,7 +35,7 @@ import {
     newFilteredDeckName,
     type FilteredDeckFormValues,
 } from '../lib/filteredDeckForm';
-import { filteredOrderLabel } from '../lib/i18n';
+import { counterFor, filteredOrderLabel } from '../lib/i18n';
 import { getDeckDisplayName, getParentDeckName, type Deck } from '../lib/models';
 import { getFilteredDeckExcludedCount, getFilteredDeckMatchCount } from '../lib/studyRepository';
 import { findInvalidFilteredSearch } from '../lib/searchValidation';
@@ -88,6 +88,7 @@ export default function FilteredDeckOptionsModal({
     onCreated,
 }: FilteredDeckOptionsModalProps) {
     const { t, l, locale } = useI18n();
+    const n = counterFor(l);
     const { collectionVersion, invalidateCollection } = useCollectionInvalidation();
     const { activeDeckName } = useStudyScope();
     const colors = useThemeColors();
@@ -268,8 +269,8 @@ export default function FilteredDeckOptionsModal({
         const count = getFilteredDeckExcludedCount(searches);
         alert(
             l(
-                count > 0 ? `${count} kart dahil edilemiyor` : 'Dahil edilmeyen kart yok',
-                count > 0 ? `${count} cards are excluded` : 'No excluded cards',
+                count > 0 ? `${n(count)} kart dahil edilemiyor` : 'Dahil edilmeyen kart yok',
+                count > 0 ? `${n(count)} cards are excluded` : 'No excluded cards',
             ),
             l(
                 count > 0

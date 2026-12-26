@@ -331,7 +331,7 @@ export default function PhotoEditorModal({ visible, photo, onClose, onSaved }: P
             l('Düzenlemeyi bırak?', 'Discard edits?'),
             l('Bu fotoğrafta yaptığın değişiklikler karta eklenmeden silinecek.', 'Your changes to this photo will be lost without being added to the card.'),
             onClose,
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Bırak', 'Discard') },
         );
     };
 

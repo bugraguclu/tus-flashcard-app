@@ -2,6 +2,7 @@ import { BackupNotRestorableError } from '../../lib/backup';
 import { BulkNoteEditError } from '../../lib/browserBulkEdit';
 import { userFacingErrorMessage } from '../../lib/userFacingError';
 import type { BrowserI18n } from './types';
+import { counterFor } from '../../lib/i18n';
 
 /**
  * What a failed backup-first edit (Find and Replace, Rename Tag) tells the learner: whether
@@ -34,5 +35,6 @@ export function bulkEditFailure(error: unknown, { l, t }: BrowserI18n): { title:
 
 /** "12 notes", in both languages, for counts inside a sentence. */
 export function noteCount(count: number, l: BrowserI18n['l']): string {
-    return l(`${count} not`, count === 1 ? '1 note' : `${count} notes`);
+    const n = counterFor(l);
+    return l(`${n(count)} not`, count === 1 ? '1 note' : `${n(count)} notes`);
 }

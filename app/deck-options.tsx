@@ -268,7 +268,7 @@ export default function DeckOptionsScreen() {
                 'Switching decks will discard the unsaved changes in this form.',
             ),
             () => applyDeckSelection(nextDeckId),
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Değişiklikleri bırak', 'Discard changes') },
         );
     };
 
@@ -288,7 +288,7 @@ export default function DeckOptionsScreen() {
                 'Switching presets will discard the unsaved changes in this form.',
             ),
             () => applyPresetSelection(nextId),
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Değişiklikleri bırak', 'Discard changes') },
         );
     };
 

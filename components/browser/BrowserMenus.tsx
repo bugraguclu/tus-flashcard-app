@@ -8,7 +8,7 @@ import { getSetDueDateDefault } from '../../lib/setDueDateDefaults';
 import { countMatchingSelectedFlags, type BrowserFlagFacetCounts } from '../../lib/browserFilterCounts';
 import { FLAG_COLORS, type CardFlag } from '../../lib/models';
 import type { BrowserCardSortKey, BrowserTableMode } from '../../lib/studyRepository';
-import { cardFlagName, type SupportedLocale } from '../../lib/i18n';
+import { cardFlagName, counterFor, type SupportedLocale } from '../../lib/i18n';
 import { deleteNotes, type CardDeckMoveSnapshot } from '../../lib/noteManager';
 import { setDbSetting } from '../../lib/storage';
 import GearGlyph from '../../components/GearGlyph';
@@ -122,6 +122,7 @@ export function SelectionMenuModal({
     t,
     tableMode,
 }: SelectionMenuModalProps) {
+    const n = counterFor(l);
     const colors = useThemeColors();
     const iconColor = colors.textMuted;
     const close = () => setShowSelectionMenu(false);
@@ -162,7 +163,7 @@ export function SelectionMenuModal({
         close();
         confirm(
             l('Notları sil', 'Delete Notes'),
-            l(`${selectedNoteIds.length} not ve bu notlara bağlı tüm kartlar silinecek. Silme sonrasında geri alabilirsin.`, `${selectedNoteIds.length} notes and all cards belonging to them will be deleted. You can undo after deletion.`),
+            l(`${n(selectedNoteIds.length)} not ve bu notlara bağlı tüm kartlar silinecek. Silme sonrasında geri alabilirsin.`, `${n(selectedNoteIds.length)} notes and all cards belonging to them will be deleted. You can undo after deletion.`),
             () => {
                 try {
                     const deletion = deleteNotes(selectedNoteIds);
@@ -170,7 +171,7 @@ export function SelectionMenuModal({
                     refreshSelection();
                     void choose(
                         l('Silindi', 'Deleted'),
-                        l(`${deletion.cardCount} kart silindi.`, `${deletion.cardCount} cards deleted.`),
+                        l(`${n(deletion.cardCount)} kart silindi.`, `${n(deletion.cardCount)} cards deleted.`),
                         l('Geri al', 'Undo'),
                         l('Bitti', 'Done'),
                     ).then((undo) => {
@@ -183,7 +184,7 @@ export function SelectionMenuModal({
                     alert(t('common.error'), l('Notlar silinemedi.', 'The notes could not be deleted.'));
                 }
             },
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Sil', 'Delete') },
         );
     };
     return (
@@ -373,13 +374,14 @@ export function OverflowMenuModal({
     toggleFlagFilter,
     undoDeckMove,
 }: OverflowMenuModalProps) {
+    const n = counterFor(l);
     const iconColor = colors.textMuted;
     const close = () => setShowOverflowMenu(false);
     // Items that open a dialog, sheet or form hand the screen to it, so it opens in the same tap
     // instead of after the menu has shrunk away (useModalHandoff).
     const menu = useModalHandoff(showOverflowMenu);
     const closeInto = (next: () => void) => menu.handOff(() => { close(); next(); });
-    const resultLabel = (count: number) => tableMode === 'notes' ? l(`${count} not göster`, `Show ${count} notes`) : l(`${count} kart göster`, `Show ${count} cards`);
+    const resultLabel = (count: number) => tableMode === 'notes' ? l(`${n(count)} not göster`, `Show ${n(count)} notes`) : l(`${n(count)} kart göster`, `Show ${n(count)} cards`);
     const allFlags = flagFilters.length === ALL_CARD_FLAGS.length;
     const someFlags = flagFilters.length > 0;
     const allFlagsState = allFlags ? true : someFlags ? 'mixed' as const : false;

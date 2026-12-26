@@ -13,6 +13,7 @@ import { Notice } from '../ui/Feedback';
 import { ListRow } from '../ui/Rows';
 import { HeldObjectsSection, MediaSyncNotices, MediaSyncRow } from './SyncDetails';
 import { syncStatusLine, syncedAgo } from './syncText';
+import { counterFor } from '../../lib/i18n';
 
 /**
  * The account page's sync section: turning sync on (the first link, which says what it will
@@ -21,6 +22,7 @@ import { syncStatusLine, syncedAgo } from './syncText';
 export default function AccountSyncSection() {
     const sync = useSync();
     const { l } = useI18n();
+    const n = counterFor(l);
     const colors = useThemeColors();
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -51,8 +53,8 @@ export default function AccountSyncSection() {
     const turnOn = () => {
         const preview = sync.preview();
         const body = l(
-            `Bu cihazdaki ${preview.studiedCards} kart ilerlemesi, ${preview.reviews} cevap ve ${preview.notes} not hesabınla birleştirilecek. Diğer cihazlarındaki değişiklikler de buraya gelecek. Hiçbir şey silinmez; çevrimdışıyken çalışmaya devam edebilirsin.`,
-            `This device’s progress on ${preview.studiedCards} cards, ${preview.reviews} reviews and ${preview.notes} notes will be merged with your account. Changes from your other devices will arrive here too. Nothing is deleted; you can keep studying offline.`,
+            `Bu cihazdaki ${n(preview.studiedCards)} kart ilerlemesi, ${n(preview.reviews)} cevap ve ${n(preview.notes)} not hesabınla birleştirilecek. Diğer cihazlarındaki değişiklikler de buraya gelecek. Hiçbir şey silinmez; çevrimdışıyken çalışmaya devam edebilirsin.`,
+            `This device’s progress on ${n(preview.studiedCards)} cards, ${n(preview.reviews)} reviews and ${n(preview.notes)} notes will be merged with your account. Changes from your other devices will arrive here too. Nothing is deleted; you can keep studying offline.`,
         );
         confirm(l('iPhone ve web eşitlensin mi?', 'Sync iPhone and web?'), body, () => {
             setBusy(true);

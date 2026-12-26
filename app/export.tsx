@@ -24,6 +24,7 @@ import ScreenHeader from '../components/ScreenHeader';
 import { userFacingErrorMessage } from '../lib/userFacingError';
 import { displayBackupName, readBackup } from '../lib/backup';
 import { parseBackupExportSource } from '../lib/backupExport';
+import { counterFor } from '../lib/i18n';
 
 /** Anki's export formats, in the order of its dialog. */
 const FORMATS: { id: AnkiExportFormat; tr: string; en: string }[] = [
@@ -35,6 +36,7 @@ const FORMATS: { id: AnkiExportFormat; tr: string; en: string }[] = [
 
 export default function ExportScreen() {
     const { t, l } = useI18n();
+    const n = counterFor(l);
     const router = useRouter();
     const params = useLocalSearchParams();
     const colors = useThemeColors();
@@ -196,13 +198,13 @@ export default function ExportScreen() {
             }, backupSource);
             const lines: string[] = [];
             if (artifact.noteCount !== undefined) {
-                lines.push(l(`${artifact.noteCount} not dışa aktarıldı.`, `${artifact.noteCount} notes exported.`));
+                lines.push(l(`${n(artifact.noteCount)} not dışa aktarıldı.`, `${n(artifact.noteCount)} notes exported.`));
             }
             if (artifact.cardCount !== undefined) {
-                lines.push(l(`${artifact.cardCount} kart dışa aktarıldı.`, `${artifact.cardCount} cards exported.`));
+                lines.push(l(`${n(artifact.cardCount)} kart dışa aktarıldı.`, `${n(artifact.cardCount)} cards exported.`));
             }
             if (artifact.mediaCount) {
-                lines.push(l(`${artifact.mediaCount} medya dosyası dışa aktarıldı.`, `Exported ${artifact.mediaCount} media files.`));
+                lines.push(l(`${n(artifact.mediaCount)} medya dosyası dışa aktarıldı.`, `Exported ${n(artifact.mediaCount)} media files.`));
             }
             setSummary(lines.length ? lines : null);
             if (Platform.OS === 'web') {

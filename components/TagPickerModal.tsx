@@ -16,6 +16,7 @@ import { EmptyState, LoadingState } from './ui/Feedback';
 import { SearchField, TextField } from './ui/Fields';
 import { PlusIcon } from './ui/icons';
 import { Type } from './ui/tokens';
+import { counterFor } from '../lib/i18n';
 
 interface TagPickerModalProps {
     visible: boolean;
@@ -75,6 +76,7 @@ export default function TagPickerModal({
     onRenameTag,
 }: TagPickerModalProps) {
     const { t, l } = useI18n();
+    const n = counterFor(l);
     const colors = useThemeColors();
     const styles = useMemo(() => createStyles(colors), [colors]);
     const [tagFacetCounts, setTagFacetCounts] = useState<BrowserTagFacetCounts | null>(null);
@@ -122,14 +124,22 @@ export default function TagPickerModal({
 
     const previewCount = tagFacetCounts ? countMatchingSelectedTags(tagFacetCounts, draftTags) : null;
     const confirmLabel = previewCount === null ? l('Onayla', 'Confirm') : resultUnit === 'notes'
-        ? l(`${previewCount} not göster`, `Show ${previewCount} notes`)
-        : l(`${previewCount} kart göster`, `Show ${previewCount} cards`);
+        ? l(`${n(previewCount)} not göster`, `Show ${n(previewCount)} notes`)
+        : l(`${n(previewCount)} kart göster`, `Show ${n(previewCount)} cards`);
     const selectedKeys = useMemo(() => new Set(draftTags.map(tagKey)), [draftTags]);
     const trimmedQuery = searchText.trim();
     const filteredTags = useMemo(
         () => filterTagsForSearch(knownTags, trimmedQuery),
         [knownTags, trimmedQuery],
     );
+
+    // A tag steps in only under parents the list shows: "hoca::kamp" with no "hoca" tag of its own
+    // (or with it filtered out) starts at the edge, as nothing above it explains the step.
+    const shownKeys = useMemo(() => new Set(filteredTags.map(tagKey)), [filteredTags]);
+    const shownDepth = (tag: string) => {
+        const parts = tag.split('::');
+        return parts.slice(1).filter((_part, index) => shownKeys.has(tagKey(parts.slice(0, index + 1).join('::')))).length;
+    };
 
     const hasExactMatch = useMemo(
         () => searchNamesKnownTag(knownTags, trimmedQuery),
@@ -231,9 +241,8 @@ export default function TagPickerModal({
             actions={(
                 <>
                     <View style={styles.selectionInfo}>
-                        <Badge label={String(draftTags.length)} tone={draftTags.length > 0 ? 'accent' : 'neutral'} />
-                        <Text style={[Type.bodyStrong, { color: colors.textPrimary }]}>
-                            {l('seçili', 'selected')}
+                        <Text style={[Type.bodyStrong, { color: draftTags.length > 0 ? colors.accent : colors.textMuted }]}>
+                            {l(`${n(draftTags.length)} seçili`, `${n(draftTags.length)} selected`)}
                         </Text>
                     </View>
                     <Button label={t('common.cancel')} variant="plain" onPress={onCancel} />
@@ -317,13 +326,13 @@ export default function TagPickerModal({
                         />
                     )}
                     renderItem={({ item: tag }) => {
-                        const depth = Math.max(0, tag.split('::').length - 1);
+                        const depth = shownDepth(tag);
                         const path = tag.replaceAll('::', ' › ');
                         return (
                             <CheckRow
                                 key={tagKey(tag)}
                                 label={path}
-                                accessory={tagFacetCounts ? <Badge label={String(countForTag(tagFacetCounts, tag))} /> : undefined}
+                                accessory={tagFacetCounts ? <Badge label={n(countForTag(tagFacetCounts, tag))} /> : undefined}
                                 accessibilityLabel={tagFacetCounts ? `${path}, ${countForTag(tagFacetCounts, tag)} ${resultUnit === 'notes' ? l('not', 'notes') : l('kart', 'cards')}` : path}
                                 checked={selectedKeys.has(tagKey(tag))}
                                 onChange={() => toggleTag(tag)}

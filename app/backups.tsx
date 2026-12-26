@@ -200,7 +200,7 @@ export default function BackupsScreen() {
                         alert(t('common.error'), e instanceof Error && e.message.includes('recovery-only') ? recoveryCopyMessage() : l('Yedek geri yüklenemedi.', 'Could not restore the backup.'));
                     }
                 }),
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Geri yükle', 'Restore') },
         );
     };
 
@@ -223,7 +223,7 @@ export default function BackupsScreen() {
                     alert(t('common.error'), l('Yedek silinemedi.', 'Could not delete the backup.'));
                 }
             }),
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Sil', 'Delete') },
         );
     };
 

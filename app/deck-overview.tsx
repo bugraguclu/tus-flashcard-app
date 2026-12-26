@@ -33,7 +33,7 @@ import { alert, confirm } from '../lib/confirm';
 import { chooseUnburyKind, type UnburyKind } from '../lib/unburyChoice';
 import { goBackOr } from '../lib/backNavigation';
 import { useI18n } from '../hooks/useI18n';
-import { filteredOrderLabel, formatCount } from '../lib/i18n';
+import { counterFor, filteredOrderLabel, formatCount } from '../lib/i18n';
 import CustomStudyModal from '../components/CustomStudyModal';
 import FilteredDeckOptionsModal from '../components/FilteredDeckOptionsModal';
 import DeckOverflowGlyph from '../components/DeckOverflowGlyph';
@@ -51,6 +51,7 @@ import { getDeckOverviewSnapshot } from '../lib/screenSnapshots';
 
 export default function DeckOverviewScreen() {
     const { t, l, locale } = useI18n();
+    const n = counterFor(l);
     const colors = useThemeColors();
     const styles = useMemo(() => createStyles(colors), [colors]);
     const router = useRouter();
@@ -142,7 +143,7 @@ export default function DeckOverviewScreen() {
         const count = unburyDeck(deck.id, settings.dayRolloverHour, kind);
         bumpDataVersion();
         setRefreshToken((value) => value + 1);
-        alert(l('Gömülü kartlar açıldı', 'Cards Unburied'), l(`${count} kart yeniden çalışılabilir.`, `${count} ${count === 1 ? 'card is' : 'cards are'} available to study again.`));
+        alert(l('Gömülü kartlar açıldı', 'Cards Unburied'), l(`${n(count)} kart yeniden çalışılabilir.`, `${n(count)} ${count === 1 ? 'card is' : 'cards are'} available to study again.`));
     };
 
     const handleUnbury = async () => {
@@ -312,7 +313,7 @@ export default function DeckOverviewScreen() {
                     label={studyDisabled
                         ? l('Deste boş — yeniden oluştur', 'Deck is empty — rebuild it')
                         : totalReady > 0
-                            ? l(`Şimdi çalış · ${studyNowCount} kart`, `Study Now · ${studyNowCount} ${studyNowCount === 1 ? 'card' : 'cards'}`)
+                            ? l(`Şimdi çalış · ${n(studyNowCount)} kart`, `Study Now · ${n(studyNowCount)} ${studyNowCount === 1 ? 'card' : 'cards'}`)
                             : l('Çalışma ekranını aç', 'Open Study Screen')}
                     // With nothing due the study screen is still one tap away, but no longer the call to action.
                     variant={totalReady > 0 ? 'primary' : 'secondary'}

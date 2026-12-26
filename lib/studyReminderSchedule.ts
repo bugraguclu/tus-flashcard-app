@@ -2,7 +2,7 @@ import { getLocales } from 'expo-localization';
 import type { AppSettings } from './types';
 import { localDayNumber } from './ankiState';
 import { getDB } from './db';
-import { resolveAppLocale } from './i18n';
+import { formatCount, resolveAppLocale } from './i18n';
 
 /**
  * What a daily study reminder says and when it is due, shared by the iOS scheduler
@@ -62,11 +62,11 @@ export function studyReminderCopy(
     if (locale === 'tr') {
         return {
             title: 'Çalışma zamanı',
-            body: count === 1 ? '1 tekrar kartı seni bekliyor.' : `${count} tekrar kartı seni bekliyor.`,
+            body: count === 1 ? '1 tekrar kartı seni bekliyor.' : `${formatCount(count, locale)} tekrar kartı seni bekliyor.`,
         };
     }
     return {
         title: 'Time to study',
-        body: count === 1 ? '1 review is waiting.' : `${count} reviews are waiting.`,
+        body: count === 1 ? '1 review is waiting.' : `${formatCount(count, locale)} reviews are waiting.`,
     };
 }

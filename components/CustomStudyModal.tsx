@@ -616,6 +616,8 @@ function createStyles(colors: ColorScheme) {
         spinnerRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md },
         spinnerInput: {
             minWidth: 58,
+            // A web input is about 200 points wide by itself, which pushed the + and the unit off the card.
+            maxWidth: 110,
             paddingVertical: 0,
             paddingHorizontal: Spacing.xs,
             textAlign: 'center',

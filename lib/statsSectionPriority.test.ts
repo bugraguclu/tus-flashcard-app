@@ -75,7 +75,7 @@ vi.mock('expo-router', () => ({
     useRouter: () => ({ back: vi.fn(), push: vi.fn(), replace: vi.fn(), canGoBack: () => true }),
     useNavigation: () => ({ getState: () => ({ routes: [] }) }),
 }));
-vi.mock('../components/AppText', () => ({ Text: 'Text' }));
+vi.mock('../components/AppText', () => ({ Text: 'Text', useLayoutTextScale: () => 1 }));
 vi.mock('../components/SideDragArea', () => ({
     default: ({ children, ...props }: any) => React.createElement('SideDragArea', props, children),
 }));

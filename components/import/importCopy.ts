@@ -1,6 +1,7 @@
 import type { DuplicateResolution, MatchScope } from '../../lib/importNotes';
 import { separatorChoiceForDelimiter } from '../../lib/importDelimited';
 import type { ImportLogExtraLine } from '../ImportLogView';
+import { counterFor } from '../../lib/i18n';
 
 export type UpdateChoice = 'ifNewer' | 'always' | 'never';
 
@@ -17,6 +18,7 @@ export type PackageSummary = {
 
 /** The import screen's labels for its choices, and the lines a package import adds to the Import Log. */
 export function importCopy(l: (tr: string, en: string) => string) {
+    const n = counterFor(l);
     const existingNotesLabel = (value: DuplicateResolution) => ({
         update: l('Güncelle', 'Update'),
         preserve: l('Koru', 'Preserve'),
@@ -50,7 +52,7 @@ export function importCopy(l: (tr: string, en: string) => string) {
     const packageExtraLines = (summary: PackageSummary): ImportLogExtraLine[] => {
         const lines: ImportLogExtraLine[] = [];
         if (summary.cardsImported) {
-            lines.push({ text: l(`${summary.cardsImported} kart eklendi.`, `${summary.cardsImported} cards added.`) });
+            lines.push({ text: l(`${n(summary.cardsImported)} kart eklendi.`, `${n(summary.cardsImported)} cards added.`) });
         }
         if (summary.progressCards) {
             lines.push({ text: l(

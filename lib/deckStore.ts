@@ -215,6 +215,25 @@ export function initializeDeckDisclosureDefaults(): void {
  * note left with no cards). Everything runs in one transaction and writes sync tombstones
  * (grave types: 0=card, 1=note, 2=deck).
  */
+/** The decks a deletion of `deck` takes, and the SQL that finds the cards in them. */
+function deckDeletionScope(deck: Deck): { deckIds: number[]; cardsSql: string; params: number[] } {
+    const deckIds = getAllDecks().filter(d => d.id === deck.id || (!deck.isFiltered && d.name.startsWith(`${deck.name}::`))).map(d => d.id);
+    const marks = sqlPlaceholders(deckIds.length);
+    // Cards an imported filtered deck holds for these decks belong to them too (`odid`); Anki
+    // deletes a deck's cards wherever they currently sit, so none is stranded without a home.
+    return deck.isFiltered
+        ? { deckIds, cardsSql: `deckId IN (${marks})`, params: deckIds }
+        : { deckIds, cardsSql: `deckId IN (${marks}) OR COALESCE(json_extract(data, '$.odid'), 0) IN (${marks})`, params: [...deckIds, ...deckIds] };
+}
+
+/** How many cards deleting this deck would take, its subdecks' included. */
+export function countCardsInDeckDeletion(id: number): number {
+    const deck = getDeck(id);
+    if (!deck) return 0;
+    const { cardsSql, params } = deckDeletionScope(deck);
+    return getDB().getFirstSync<{ cnt: number }>(`SELECT COUNT(*) AS cnt FROM anki_cards WHERE ${cardsSql}`, ...params)?.cnt ?? 0;
+}
+
 export function deleteDeck(id: number): DeletionUndo | undefined {
     assertCatalogDeckNotDeletable(id);
     const db = getDB();
@@ -222,13 +241,7 @@ export function deleteDeck(id: number): DeletionUndo | undefined {
     if (!deck) return;
     assertCatalogDeckMutable(deck);
 
-    const affectedDecks = getAllDecks().filter(d => d.id === id || (!deck.isFiltered && d.name.startsWith(`${deck.name}::`))).map(d => d.id);
-    // Cards an imported filtered deck holds for these decks belong to them too (`odid`); Anki
-    // deletes a deck's cards wherever they currently sit, so none is stranded without a home.
-    const cardsOfDecksSql = deck.isFiltered
-        ? `deckId IN (${sqlPlaceholders(affectedDecks.length)})`
-        : `deckId IN (${sqlPlaceholders(affectedDecks.length)}) OR COALESCE(json_extract(data, '$.odid'), 0) IN (${sqlPlaceholders(affectedDecks.length)})`;
-    const cardsOfDecksParams = deck.isFiltered ? affectedDecks : [...affectedDecks, ...affectedDecks];
+    const { deckIds: affectedDecks, cardsSql: cardsOfDecksSql, params: cardsOfDecksParams } = deckDeletionScope(deck);
     const affectedCards = db.getAllSync<{ id: number; noteId: number }>(`SELECT id, noteId FROM anki_cards WHERE ${cardsOfDecksSql}`, ...cardsOfDecksParams);
     // A filtered deck only sends its cards home; a regular one deletes them, so it must hold no
     // catalog deck or card, whatever its own marker says.

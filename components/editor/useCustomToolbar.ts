@@ -98,7 +98,7 @@ export function useCustomToolbar({ view, l, t }: EditorI18n & { view: EditorView
                 });
                 setShowCustomToolbarEditor(false);
             },
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Sil', 'Delete') },
         );
     };
 

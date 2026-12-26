@@ -10,6 +10,7 @@ export {
     getAvailableDeckSubtreeName,
     saveDeck,
     initializeDeckDisclosureDefaults,
+    countCardsInDeckDeletion,
     deleteDeck,
     renameDeck,
     createDeck,

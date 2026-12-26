@@ -228,7 +228,7 @@ export function LineSpacingPickerModal({ visible, currentSpacing, onChoose, onCl
                 {EDITOR_LINE_SPACINGS.map((spacing) => (
                     <PickerOption
                         key={spacing}
-                        label={spacing.toFixed(2).replace(/0+$/, '').replace(/\.$/, '')}
+                        label={spacing.toLocaleString(l('tr-TR', 'en-US'), { maximumFractionDigits: 2 })}
                         selected={currentSpacing === spacing}
                         onPress={() => onChoose(spacing)}
                     />

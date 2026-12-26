@@ -400,7 +400,7 @@ export function useSettingsMaintenance({
                     setMaintenanceAction(null);
                 }
             })();
-        }, { destructive: true });
+        }, { destructive: true, confirmLabel: l('Sıfırla', 'Reset') });
     }, [invalidateCollection, l, maintenanceAction, markSaved, refreshCatalogAccess, refreshData, t]);
 
     return {

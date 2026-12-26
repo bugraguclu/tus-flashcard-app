@@ -68,7 +68,7 @@ export function useDeleteNote({ route, note, draft, view, bumpDataVersion, route
                     alert(t('common.error'), l('Not silinemedi.', 'Could not delete the note.'));
                 }
             },
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Sil', 'Delete') },
         );
     };
 

@@ -1,6 +1,7 @@
 import { accountErrorMessage } from '../../lib/accountMessages';
 import type { AccountErrorCode } from '../../lib/accountContract';
 import { formatFileSize } from '../../lib/fileSize';
+import { counterFor } from '../../lib/i18n';
 import type { MediaSyncStatus } from '../../lib/sync/mediaEngine';
 import type { SyncStatus } from '../../lib/sync/syncEngine';
 
@@ -29,12 +30,12 @@ export function syncStatusLine(status: SyncStatus, now: number, l: Localize): st
             : l('Çevrimdışı · bağlantı gelince eşitlenecek', 'Offline · will sync when connected');
     }
     if (status.phase === 'error') return l('Eşitlenemedi · yeniden denenecek', 'Couldn’t sync · will try again');
-    if (status.pending > 0) return l(`${status.pending} değişiklik bekliyor`, `${status.pending} changes waiting`);
+    if (status.pending > 0) return l(`${counterFor(l)(status.pending)} değişiklik bekliyor`, `${counterFor(l)(status.pending)} changes waiting`);
     if (status.lastSyncedAt) return l(`Eşitlendi · ${syncedAgo(status.lastSyncedAt, now, l)}`, `Synced · ${syncedAgo(status.lastSyncedAt, now, l)}`);
     return l('Henüz eşitlenmedi', 'Not synced yet');
 }
 
-const files = (count: number, l: Localize) => l(`${count} dosya`, count === 1 ? '1 file' : `${count} files`);
+const files = (count: number, l: Localize) => l(`${counterFor(l)(count)} dosya`, count === 1 ? '1 file' : `${counterFor(l)(count)} files`);
 
 /** The files' line: "3 dosya gönderiliyor", "2 dosya bekliyor" or "Eşitlendi". */
 export function mediaStatusLine(media: MediaSyncStatus, l: Localize): string {

@@ -17,6 +17,7 @@ import { Card } from '../components/ui/Card';
 import { EmptyState, LoadingState } from '../components/ui/Feedback';
 import { ListRow, SwitchRow } from '../components/ui/Rows';
 import { CloseIcon, TrashIcon } from '../components/ui/icons';
+import { counterFor } from '../lib/i18n';
 
 const NO_CARDS: ReadonlySet<number> = new Set();
 
@@ -28,6 +29,7 @@ function emptyCardReason(reason: EmptyCardEntry['reason'], l: (tr: string, en: s
 
 export default function EmptyCardsScreen() {
     const { t, l } = useI18n();
+    const n = counterFor(l);
     const router = useRouter();
     const { collectionVersion: dataVersion, invalidateCollection: bumpDataVersion } = useCollectionInvalidation();
     const colors = useThemeColors();
@@ -79,12 +81,12 @@ export default function EmptyCardsScreen() {
 
     const describeOutcome = ({ backupFileName, deleted, kept: stayed, deletedNotes }: EmptyCardsDeletionOutcome) => [
         deleted.length > 0
-            ? l(`${deleted.length} boş kart silindi.`, `Deleted ${deleted.length} empty cards.`)
+            ? l(`${n(deleted.length)} boş kart silindi.`, `Deleted ${n(deleted.length)} empty cards.`)
             : l('Hiçbir kart silinmedi.', 'No card was deleted.'),
         deletedNotes.length > 0
-            ? l(`Kartı kalmayan ${deletedNotes.length} not da silindi.`, `${deletedNotes.length} ${deletedNotes.length === 1 ? 'note' : 'notes'} left without cards ${deletedNotes.length === 1 ? 'was' : 'were'} deleted too.`)
+            ? l(`Kartı kalmayan ${n(deletedNotes.length)} not da silindi.`, `${n(deletedNotes.length)} ${deletedNotes.length === 1 ? 'note' : 'notes'} left without cards ${deletedNotes.length === 1 ? 'was' : 'were'} deleted too.`)
             : '',
-        stayed.length > 0 ? l(`${stayed.length} kart, notu kartsız kalmasın diye bırakıldı.`, `${stayed.length} were kept so their notes keep a card.`) : '',
+        stayed.length > 0 ? l(`${n(stayed.length)} kart, notu kartsız kalmasın diye bırakıldı.`, `${n(stayed.length)} were kept so their notes keep a card.`) : '',
         backupFileName
             ? l(`Geri almak için Yedekler’den ${displayBackupName(backupFileName)} yedeğini geri yükle.`, `To undo, restore ${displayBackupName(backupFileName)} from Backups.`)
             : '',
@@ -138,7 +140,7 @@ export default function EmptyCardsScreen() {
                     'The empty card is deleted; its note, other cards and review history are kept. A restorable backup is taken before deleting.',
                 ),
             () => { void runDeletion([entry.cardId]); },
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Sil', 'Delete') },
         );
     };
 
@@ -149,15 +151,15 @@ export default function EmptyCardsScreen() {
         confirm(
             l('Boş kartları sil', 'Delete Empty Cards'),
             [
-                l(`${deletable.length} boş kart silinecek.`, `${deletable.length} empty cards will be deleted.`),
+                l(`${n(deletable.length)} boş kart silinecek.`, `${n(deletable.length)} empty cards will be deleted.`),
                 notesDeletedWithAll > 0
-                    ? l(`Başka kartı kalmayan ${notesDeletedWithAll} not da silinecek.`, `${notesDeletedWithAll} ${notesDeletedWithAll === 1 ? 'note' : 'notes'} with no other card will be deleted too.`)
+                    ? l(`Başka kartı kalmayan ${n(notesDeletedWithAll)} not da silinecek.`, `${n(notesDeletedWithAll)} ${notesDeletedWithAll === 1 ? 'note' : 'notes'} with no other card will be deleted too.`)
                     : '',
-                keptCount > 0 ? l(`${keptCount} kart, notu kartsız kalmasın diye kalacak.`, `${keptCount} stay so their notes keep a card.`) : '',
+                keptCount > 0 ? l(`${n(keptCount)} kart, notu kartsız kalmasın diye kalacak.`, `${n(keptCount)} stay so their notes keep a card.`) : '',
                 l('Tekrar geçmişi korunur. Silmeden önce geri yüklenebilir bir yedek alınır.', 'Review history is kept. A restorable backup is taken before deleting.'),
             ].filter(Boolean).join(' '),
             () => { void runDeletion(cardIds); },
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Sil', 'Delete') },
         );
     };
 
@@ -205,11 +207,11 @@ export default function EmptyCardsScreen() {
                         <Button
                             variant="destructive"
                             icon={<TrashIcon color={colors.onAccent} size={20} />}
-                            label={`${l('Tümünü sil', 'Delete All')} (${deletable.length})`}
+                            label={`${l('Tümünü sil', 'Delete All')} (${n(deletable.length)})`}
                             onPress={deleteAll}
                             busy={busy}
                             disabled={deletable.length === 0}
-                            accessibilityLabel={l(`Tümünü sil: ${deletable.length} boş kart`, `Delete all: ${deletable.length} empty cards`)}
+                            accessibilityLabel={l(`Tümünü sil: ${n(deletable.length)} boş kart`, `Delete all: ${n(deletable.length)} empty cards`)}
                         />
                         {busy && <Text style={styles.help}>{l('Yedek alınıyor, ardından silinecek…', 'Backing up, then deleting…')}</Text>}
 

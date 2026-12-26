@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { useOpeningAccessibilityFocus } from '../hooks/useOpeningAccessibilityFocus';
 import { Platform, StyleSheet, View } from 'react-native';
-import { Text } from './AppText';
+import { Text, useLayoutTextScale } from './AppText';
 import { FontSize, Spacing, useThemeColors } from '../constants/theme';
 import { IconButton } from './ui/Button';
 import { BackIcon, CloseIcon } from './ui/icons';
@@ -40,6 +40,8 @@ export default function ScreenHeader({
     const colors = useThemeColors();
     const headingRef = useRef<any>(null);
     useOpeningAccessibilityFocus(headingRef);
+    // Large text gives a long title a second line instead of cutting it.
+    const titleLines = useLayoutTextScale() >= 1.15 ? 2 : 1;
     const foreground = tint?.foreground ?? colors.textPrimary;
 
     return (
@@ -62,7 +64,7 @@ export default function ScreenHeader({
                 </View>
             )}
             <View style={[styles.titleBlock, leading === 'none' && styles.titleBlockCentred]}>
-                <Text ref={headingRef} style={[Type.title, { color: foreground }]} numberOfLines={1} accessibilityRole="header">
+                <Text ref={headingRef} style={[Type.title, { color: foreground }]} numberOfLines={titleLines} accessibilityRole="header">
                     {title}
                 </Text>
                 {subtitle ? (

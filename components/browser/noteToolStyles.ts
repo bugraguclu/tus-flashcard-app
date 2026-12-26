@@ -9,6 +9,9 @@ import { Radius } from '../ui/tokens';
 export function createNoteToolStyles(colors: ColorScheme) {
     return StyleSheet.create({
         body: { flexGrow: 0, flexShrink: 1 },
+        // A field's label keeps clear of the field above it.
+        nextLabel: { marginTop: Spacing.md },
+        label: { marginBottom: Spacing.xs },
         // The select row sits in the dialog's own padding, not a card's inset.
         selectRow: { paddingHorizontal: 0 },
         selectList: {

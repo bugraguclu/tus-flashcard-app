@@ -8,7 +8,7 @@ const holder = vi.hoisted(() => ({ db: null as any }));
 vi.mock('./db', () => ({ getDB: () => holder.db, dbIndexAllCards() {}, dbUpsertFtsCard() {} }));
 import { seedBase, settings, makeCard } from '../test/studyQueueFixtures';
 import { getAnkiCard, saveAnkiCard } from './noteManager';
-import { deleteDeck, emptyFilteredDeck, getDeck, saveDeck } from './deckManager';
+import { countCardsInDeckDeletion, deleteDeck, emptyFilteredDeck, getDeck, saveDeck } from './deckManager';
 import { localDayNumber } from './ankiState';
 import { filteredDeckMemberIds } from './filteredDeckMembership';
 import { pruneQueueBookkeeping } from './queueBookkeeping';
@@ -66,6 +66,16 @@ describe('bug 5: deleting a physical filtered deck', () => {
 });
 
 describe('DST-5: deleting a home deck while a filtered deck holds its cards', () => {
+    it('counts beforehand exactly the cards the deletion takes', () => {
+        saveDeck({ ...getDeck(7)!, id: 71, name: `${getDeck(7)!.name}::Alt deste` });
+        saveAnkiCard(makeCard(1030, 101, 71, { type: 0, queue: 0, due: 1 }));
+        holdInFilteredDeck();
+        const announced = countCardsInDeckDeletion(7);
+        expect(announced).toBeGreaterThanOrEqual(3);
+        expect(deleteDeck(7)?.cardCount).toBe(announced);
+        expect(countCardsInDeckDeletion(7)).toBe(0);
+    });
+
     it('deletes those cards too instead of stranding them', () => {
         holdInFilteredDeck();
         deleteDeck(7);

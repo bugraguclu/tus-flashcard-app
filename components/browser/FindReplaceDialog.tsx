@@ -7,7 +7,7 @@ import { TextField } from '../ui/Fields';
 import type { ColorScheme } from '../../constants/theme';
 import type { NoteType } from '../../lib/models';
 import type { CollectionChange } from '../../lib/deferredInvalidation';
-import { localizeFieldName, type SupportedLocale } from '../../lib/i18n';
+import { counterFor, localizeFieldName, type SupportedLocale } from '../../lib/i18n';
 import { alert, confirm } from '../../lib/confirm';
 import { setDbSetting } from '../../lib/storage';
 import { fieldNamesOfNoteTypes } from '../../lib/browserFieldNames';
@@ -65,6 +65,7 @@ export function FindReplaceDialog({
     toolStyles,
     visible,
 }: FindReplaceDialogProps) {
+    const n = counterFor(l);
     // Find and Replace With stay filled in for the next use while the browser is open.
     const [find, setFind] = useState('');
     const [replacement, setReplacement] = useState('');
@@ -234,7 +235,7 @@ export function FindReplaceDialog({
             )}
         >
             <ScrollView style={toolStyles.body} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-                <Text style={styles.fieldLabel}>{l('Bul', 'Find')}</Text>
+                <Text style={[styles.fieldLabel, toolStyles.label]}>{l('Bul', 'Find')}</Text>
                 <TextField
                     value={find}
                     onChangeText={(value) => { setFind(value); setNotice(null); }}
@@ -244,7 +245,7 @@ export function FindReplaceDialog({
                     autoCorrect={false}
                     accessibilityLabel={l('Bulunacak metin', 'Text to find')}
                 />
-                <Text style={styles.fieldLabel}>{l('Şununla değiştir', 'Replace With')}</Text>
+                <Text style={[styles.fieldLabel, toolStyles.label, toolStyles.nextLabel]}>{l('Şununla değiştir', 'Replace With')}</Text>
                 <TextField
                     value={replacement}
                     onChangeText={(value) => { setReplacement(value); setNotice(null); }}
@@ -267,7 +268,7 @@ export function FindReplaceDialog({
                     checked={inSelection}
                     disabled={!hasSelection || !editable}
                     label={hasSelection
-                        ? l(`Yalnızca seçili notlar (${selectedNoteIds.length})`, `Selected notes only (${selectedNoteIds.length})`)
+                        ? l(`Yalnızca seçili notlar (${n(selectedNoteIds.length)})`, `Selected notes only (${n(selectedNoteIds.length)})`)
                         : l('Yalnızca seçili notlar', 'Selected notes only')}
                     onPress={() => { setSelectedOnly((value) => !value); setNotice(null); }}
                 />

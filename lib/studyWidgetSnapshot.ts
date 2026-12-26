@@ -11,7 +11,7 @@
  */
 
 import { nextRolloverMs } from './ankiState';
-import type { SupportedLocale } from './i18n';
+import { formatCount, type SupportedLocale } from './i18n';
 
 export const STUDY_WIDGET_SNAPSHOT_VERSION = 1;
 
@@ -69,6 +69,7 @@ function studyDayStartMs(nowMs: number, rolloverHour: number): number {
 export function buildStudyWidgetSnapshot(input: StudyWidgetInput): StudyWidgetSnapshot {
     const { nowMs, rolloverHour, locale } = input;
     const l = (turkish: string, english: string) => (locale === 'tr' ? turkish : english);
+    const n = (value: number) => formatCount(value, locale);
     const counts = {
         new: wholeCount(input.counts.new),
         learning: wholeCount(input.counts.learning),
@@ -83,7 +84,7 @@ export function buildStudyWidgetSnapshot(input: StudyWidgetInput): StudyWidgetSn
 
     const today = (): StudyWidgetEntry => {
         const streak = streakText(true);
-        const cards = l(`${total} kart`, total === 1 ? '1 card' : `${total} cards`);
+        const cards = l(`${n(total)} kart`, total === 1 ? '1 card' : `${n(total)} cards`);
         const none = l('Şimdilik kart kalmadı', 'No cards left for now');
         return {
             // The start of the study day, not the moment of writing: an unchanged day then gives an
@@ -95,8 +96,8 @@ export function buildStudyWidgetSnapshot(input: StudyWidgetInput): StudyWidgetSn
             inline: total > 0 ? l(`Bugün ${cards}`, `${cards} today`) : none,
             spoken: withStreak(total > 0
                 ? l(
-                    `Bugün ${cards} kaldı: ${counts.new} yeni, ${counts.learning} öğrenme, ${counts.review} tekrar`,
-                    `${cards} left today: ${counts.new} new, ${counts.learning} learning, ${counts.review} review`,
+                    `Bugün ${cards} kaldı: ${n(counts.new)} yeni, ${n(counts.learning)} öğrenme, ${n(counts.review)} tekrar`,
+                    `${cards} left today: ${n(counts.new)} new, ${n(counts.learning)} learning, ${n(counts.review)} review`,
                 )
                 : none, streak),
         };

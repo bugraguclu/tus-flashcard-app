@@ -171,7 +171,7 @@ export function useEditorFields({ note, view, routeCardId, l }: EditorFieldsInpu
                 leftTypeFieldsRef.current.clear();
                 fieldEditorRefs.current[0]?.focus();
             },
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Temizle', 'Clear') },
         );
     };
 

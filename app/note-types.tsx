@@ -15,12 +15,13 @@ import { isLegacyTusNoteType, type NoteType } from '../lib/models';
 import { noteCountsByType } from '../lib/noteTypeManage';
 import { useI18n } from '../hooks/useI18n';
 import { useSystemSheetHasGrabber } from '../hooks/useSheetPresentation';
-import { localizeNoteTypeName } from '../lib/i18n';
+import { counterFor, localizeNoteTypeName } from '../lib/i18n';
 import { goBackOr } from '../lib/backNavigation';
 import AddNoteTypeSheet from '../components/note-types/AddNoteTypeSheet';
 
 export default function NoteTypesScreen() {
     const { l, t, locale } = useI18n();
+    const n = counterFor(l);
     const router = useRouter();
     const { collectionVersion: dataVersion, invalidateCollection: bumpDataVersion } = useCollectionInvalidation();
     const colors = useThemeColors();
@@ -57,7 +58,7 @@ export default function NoteTypesScreen() {
                         const notes = noteCounts.get(nt.id) ?? 0;
                         // A plain string, so the row speaks it after the name.
                         const summary = [
-                            l(`${notes} not`, `${notes} ${notes === 1 ? 'note' : 'notes'}`),
+                            l(`${n(notes)} not`, `${n(notes)} ${notes === 1 ? 'note' : 'notes'}`),
                             l(`${nt.fields.length} alan`, `${nt.fields.length} fields`),
                             l(`${nt.templates.length} şablon`, `${nt.templates.length} templates`),
                             nt.kind === 'cloze' ? l('boşluk doldurma', 'cloze') : l('standart', 'standard'),

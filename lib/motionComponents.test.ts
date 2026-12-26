@@ -93,7 +93,8 @@ vi.mock('react-native', () => {
     };
 });
 
-vi.mock('../components/AppText', () => ({ Text: 'Text' }));
+const textScale = vi.hoisted(() => ({ value: 1 }));
+vi.mock('../components/AppText', () => ({ Text: 'Text', useLayoutTextScale: () => textScale.value }));
 vi.mock('../constants/theme', () => ({
     BorderRadius: { md: 10 },
     FontSize: new Proxy({}, { get: () => 12 }),
@@ -386,6 +387,30 @@ describe('SegmentedControl', () => {
         act(() => renderer!.update(control('month')));
         expect(motion.timings).toHaveLength(0);
         expect(pillX()).toBe(62);
+    });
+
+    it('fits the labels of equal segments when large text would cut them, all to one size', () => {
+        const row = (labels: string[], fill: boolean) => React.createElement(SegmentedControl<string>, {
+            options: labels.map((label) => ({ value: label, label })), value: labels[0], onChange: () => {}, accessibilityLabel: 'Kartlar', fill,
+        });
+        const sizes = () => find('Pressable').flatMap((segment) => segment.findAll((node) => (node.type as string) === 'Text')).map((node) => flat(node).fontSize);
+        const sizesAt = (scale: number, labels: string[], fill = true) => {
+            textScale.value = scale;
+            act(() => { renderer?.unmount(); renderer = TestRenderer.create(row(labels, fill)); });
+            measure();
+            return sizes();
+        };
+        const long = ['Seçtiklerim', 'Tümü', 'Boş'];
+        const designed = sizesAt(1, long)[0];
+        expect(sizesAt(1, long)).toEqual([designed, designed, designed]);
+        const fitted = sizesAt(1.3, long);
+        expect(new Set(fitted).size).toBe(1);
+        expect(fitted[0]).toBeLessThan(designed);
+        // Drawn, it is never smaller than with text at its normal size.
+        expect(fitted[0] * 1.3).toBeGreaterThanOrEqual(designed - 0.01);
+        expect(sizesAt(1.3, ['Ay', 'Yıl'])).toEqual([designed, designed]);
+        expect(sizesAt(1.3, long, false)).toEqual([designed, designed, designed]);
+        textScale.value = 1;
     });
 });
 
