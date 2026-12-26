@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Text } from './AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../constants/theme';
 import { useStartupStatus } from '../contexts/AppContext';
 import { useI18n } from '../hooks/useI18n';
 import { startupIssueView } from '../lib/startupIssue';
+import { Button } from './ui/Button';
 import { HourglassGlyph, WarningGlyph } from './UiGlyphs';
 
 /**
@@ -33,16 +34,7 @@ export default function StartupIssueScreen() {
             </View>
             <Text style={styles.title} accessibilityRole="header">{view.title}</Text>
             <Text style={styles.message}>{view.message}</Text>
-            <TouchableOpacity
-                style={[styles.button, startupActionPending && styles.buttonBusy]}
-                onPress={runAction}
-                disabled={startupActionPending}
-                accessibilityRole="button"
-                accessibilityLabel={view.actionLabel}
-                accessibilityState={{ disabled: startupActionPending, busy: startupActionPending }}
-            >
-                <Text style={styles.buttonText}>{view.actionLabel}</Text>
-            </TouchableOpacity>
+            <Button label={view.actionLabel} onPress={runAction} busy={startupActionPending} style={styles.button} />
         </View>
     );
 }
@@ -75,19 +67,7 @@ function createStyles(colors: ColorScheme) {
             textAlign: 'center',
             maxWidth: 420,
         },
-        button: {
-            marginTop: Spacing.lg,
-            paddingHorizontal: Spacing.xl,
-            paddingVertical: Spacing.md,
-            borderRadius: 12,
-            backgroundColor: colors.accent,
-        },
-        buttonBusy: { opacity: 0.6 },
-        buttonText: {
-            fontSize: FontSize.md,
-            fontWeight: '600',
-            color: colors.white,
-            textAlign: 'center',
-        },
+        // Wide enough that the spinner does not shrink it while the attempt runs.
+        button: { marginTop: Spacing.lg, minWidth: 160 },
     });
 }

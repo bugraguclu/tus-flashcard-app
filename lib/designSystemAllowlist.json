@@ -49,10 +49,6 @@
   "components/Sidebar.tsx": {
     "touch": 6
   },
-  "components/StartupIssueScreen.tsx": {
-    "touch": 1,
-    "smallTouch": 1
-  },
   "components/WeekStreakStrip.tsx": {
     "touch": 1
   },
