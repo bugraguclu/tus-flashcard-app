@@ -12,6 +12,7 @@ import {
     type ViewStyle,
 } from 'react-native';
 import { useI18n } from '../hooks/useI18n';
+import { useLeavingModalTouches } from '../hooks/useLeavingModalTouches';
 import { useReduceMotion } from '../hooks/useReduceMotion';
 import { MotionDuration, MotionEasing, POPOVER_START_SCALE, exitDuration } from '../constants/motion';
 import { Spacing, useThemeColors } from '../constants/theme';
@@ -124,6 +125,7 @@ export default function BottomSheetModal({
     const dialog = presentation === 'dialog';
     const latest = useRef({ mounted, travel, windowHeight, reduceMotion, closeAtOnce, dialog });
     latest.current = { mounted, travel, windowHeight, reduceMotion, closeAtOnce, dialog };
+    const contentRef = useLeavingModalTouches(visible);
     const generation = useRef(0);
     // Set when a pull-down has already carried the sheet off screen.
     const pulledAway = useRef(false);
@@ -220,6 +222,7 @@ export default function BottomSheetModal({
                 enabled={avoidKeyboard}
             >
                 <Animated.View
+                    ref={contentRef}
                     style={[StyleSheet.absoluteFill, { backgroundColor: colors.scrim, opacity: backdropOpacity, pointerEvents: 'none' }]}
                 />
                 <DismissLayer onPress={onClose} accessibilityLabel={closeLabel} hidden={backdropHidden} />

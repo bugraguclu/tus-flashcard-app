@@ -72,7 +72,8 @@ with `E2E_ACCOUNT_PORT=4592` (the account server takes the port below it) and `E
 
 ## Writing a question (`e2e/editor.spec.ts`)
 
-Fourteen tests for what only a real browser does: a picture pasted right before saving, Word's text with a
+Fifteen tests for what only a real browser does: a picture pasted right before saving, several
+photos picked at once, Word's text with a
 picture of itself, pictures written into pasted HTML, a dropped file, resizing and removing a tapped
 picture with undo, a callout, a table and a link around selected text, the Insert tab's
 attachment button, a whole question spread over its fields, the caret after a refused save, a note

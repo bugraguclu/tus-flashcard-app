@@ -18,6 +18,7 @@ import {
     STAGGER_STEP_MS,
     type PopoverOrigin,
 } from '../constants/motion';
+import { useLeavingModalTouches } from '../hooks/useLeavingModalTouches';
 import { usePresence, type Presence } from '../hooks/usePresence';
 import { useReduceMotion } from '../hooks/useReduceMotion';
 
@@ -88,6 +89,7 @@ interface PopoverModalProps extends PresenceProps {
  */
 export function PopoverModal({ visible, children, onRequestClose, onDismiss, closeAtOnce = false, ...options }: PopoverModalProps) {
     const { motion, shown } = usePopoverMotion(visible, options);
+    const contentRef = useLeavingModalTouches(visible);
     // A hand-off takes the Modal down now; the content's exit then plays out unseen.
     const leavingAtOnce = closeAtOnce && !visible;
     return (
@@ -104,7 +106,7 @@ export function PopoverModal({ visible, children, onRequestClose, onDismiss, clo
             <PopoverContext.Provider value={motion}>
                 {/* A menu on its way out no longer takes touches. The prop, not the style:
                     react-native-web drops a 'box-none' style and the layer would swallow taps. */}
-                <View style={styles.layer} pointerEvents={visible ? 'box-none' : 'none'}>
+                <View ref={contentRef} style={styles.layer} pointerEvents={visible ? 'box-none' : 'none'}>
                     {children}
                 </View>
             </PopoverContext.Provider>

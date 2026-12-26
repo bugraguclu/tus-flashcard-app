@@ -158,6 +158,9 @@ Mechanism of action of atropine?	Muscarinic receptor antagonist	pharmacology
 - **Fields separated by:** the app guesses the separator and shows **(guessed)** in the row. If
   the preview splits the columns wrongly, pick the right one here: **Comma**, **Semicolon**,
   **Tab** and so on. If your text contains colons (`:`) or semicolons, the guess can be wrong.
+- **A quote that is never closed:** when a field starts with `"` and the quote is never closed, every
+  line after it ends up inside that field. The app names the line of the quote; close or remove it in
+  the file, then choose the file again.
 - **Allow HTML in fields:** when off, text appears exactly as written and line breaks are kept.
   When on, tags such as `<b>` are read as formatting. It turns on by itself when the file contains
   HTML.

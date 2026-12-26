@@ -92,7 +92,9 @@ export default function DeckOptionsScreen() {
     const [activeDeckId, setActiveDeckId] = useState(routeDeckId);
     const [deckRevision, setDeckRevision] = useState(0);
     const deck = useMemo(
-        () => (Number.isFinite(activeDeckId) ? getDeck(activeDeckId) : null) ?? getAllDecks().find((d) => !d.isFiltered) ?? null,
+        // A named deck that is gone (deleted meanwhile, or on another device) is not replaced by
+        // another one, whose options would then be changed by mistake.
+        () => (Number.isFinite(activeDeckId) ? getDeck(activeDeckId) : getAllDecks().find((d) => !d.isFiltered)) ?? null,
         [activeDeckId, deckRevision],
     );
     const todayLimits = useMemo(
@@ -332,6 +334,11 @@ export default function DeckOptionsScreen() {
     if (!deck) {
         return (
             <SafeAreaView style={[styles.container, { backgroundColor: colors.bgPrimary }]}>
+                <ScreenHeader
+                    title={l('Deste seçenekleri', 'Deck Options')}
+                    backAccessibilityLabel={l('Geri dön', 'Go back')}
+                    onBack={() => goBackOr(router)}
+                />
                 <Text style={[Type.body, styles.missing, { color: colors.textMuted }]}>{l('Deste bulunamadı.', 'Deck not found.')}</Text>
             </SafeAreaView>
         );

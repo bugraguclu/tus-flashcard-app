@@ -69,3 +69,22 @@ test('statistics: a deck row opens its own statistics, and Back returns to all d
     await page.goBack();
     await expect(visible(page.getByLabel('İstatistik destesi: Tüm koleksiyon'))).toBeVisible();
 });
+
+test('text import: a quote that is never closed is named, and an empty file cannot be imported', async ({ page }) => {
+    await startFresh(page);
+    await settle(page);
+    await page.goto('/import');
+    const pick = async (button: string, name: string, text: string) => {
+        const [chooser] = await Promise.all([
+            page.waitForEvent('filechooser'),
+            visible(page.getByRole('button', { name: button })).click(),
+        ]);
+        await chooser.setFiles({ name, mimeType: 'text/csv', buffer: Buffer.from(text, 'utf8') });
+    };
+    await pick('Dosya seç', 'notlar.csv', 'a;b\n"açık tırnak;c\nd;e\nf;g\n');
+    await expect(visible(page.getByText('2. satırdaki tırnak kapanmıyor'))).toBeVisible();
+    await pick('Dosyayı değiştir', 'bos.csv', '');
+    await expect(visible(page.getByText('Dosyada okunabilir satır bulunamadı.'))).toBeVisible();
+    await expect(page.getByText(/tırnak kapanmıyor/)).toHaveCount(0);
+    await expect(visible(page.getByRole('button', { name: 'İçe aktar', exact: true }))).toBeDisabled();
+});

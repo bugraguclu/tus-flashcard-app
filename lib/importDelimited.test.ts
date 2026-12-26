@@ -155,3 +155,18 @@ describe('separator choices shown on the import screen', () => {
         expect(parseDelimited(text, { delimiter: '|' }).rows).toEqual([['a;b', 'c']]);
     });
 });
+
+describe('a quote that is never closed', () => {
+    it('is named with its line when it took the following lines into one field', () => {
+        const parsed = parseDelimited('#separator:semicolon\na;b\n"açık tırnak;c\nd;e\nf;g\n');
+        expect(parsed.rows).toHaveLength(2);
+        expect(parsed.unclosedQuoteLine).toBe(3);
+        expect(parseDelimited('a;b\r\n"açık;c\r\nd;e\r\n').unclosedQuoteLine).toBe(2);
+    });
+
+    it('says nothing when no line was lost', () => {
+        expect(parseDelimited('a;b\n"son satır;c\n').unclosedQuoteLine).toBeUndefined();
+        expect(parseDelimited('"çok\nsatırlı";b\nc;d').unclosedQuoteLine).toBeUndefined();
+        expect(parseDelimited('5" boru;b\nc;d').unclosedQuoteLine).toBeUndefined();
+    });
+});

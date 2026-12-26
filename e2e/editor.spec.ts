@@ -280,3 +280,26 @@ test('letters typed while no field has the caret do not leave the note', async (
     expect(new URL(page.url()).pathname).toBe('/editor');
     await expect(front).toHaveText('yazı');
 });
+
+test('several photos picked at once are all added, in order', async ({ page }) => {
+    const { front } = await openAdd(page);
+    const [first, second] = await page.evaluate(() => [[30, 20], [50, 40]].map(([width, height]) => {
+        const canvas = Object.assign(document.createElement('canvas'), { width, height });
+        canvas.getContext('2d')!.fillRect(0, 0, width, height);
+        return canvas.toDataURL('image/png').split(',')[1];
+    }));
+    await visible(page.getByLabel('Ek ekle')).click();
+    const [chooser] = await Promise.all([
+        page.waitForEvent('filechooser'),
+        visible(page.getByText('Galeriden fotoğraf seç', { exact: true })).click(),
+    ]);
+    expect(chooser.isMultiple()).toBe(true);
+    await chooser.setFiles([
+        { name: 'lam.png', mimeType: 'image/png', buffer: Buffer.from(first, 'base64') },
+        { name: 'yakin.png', mimeType: 'image/png', buffer: Buffer.from(second, 'base64') },
+    ]);
+    await expect(visible(page.getByText('2 fotoğrafı nasıl ekleyelim?'))).toBeVisible();
+    await visible(page.getByLabel('Fotoğrafları olduğu gibi ekle')).click();
+    await expect(pictures(front)).toHaveCount(2);
+    await expect.poll(() => pictures(front).evaluateAll((all) => all.map((img) => (img as HTMLImageElement).naturalWidth))).toEqual([30, 50]);
+});
