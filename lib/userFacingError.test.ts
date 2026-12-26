@@ -57,4 +57,31 @@ http://192.168.1.103:8081/node_modules/jszip/dist/jszip.min.bundle?platform=ios
         expect(userFacingErrorMessage('<html>404</html>', 'Dışa aktarma tamamlanamadı.'))
             .toBe('Dışa aktarma tamamlanamadı.');
     });
+
+    it('hides the archive reader’s and SQLite’s own English', () => {
+        const fallback = 'İçe aktarma tamamlanamadı.';
+        for (const raw of [
+            "Corrupted zip: can't find end of central directory",
+            'End of data reached (data length = 0, asked index = 4). Corrupted zip ?',
+            'file is not a database',
+            'database disk image is malformed',
+            'SQL getAllSync failed: file is not a database\nSQL: SELECT value FROM settings WHERE key = ?',
+            'no such table: col',
+            'disk I/O error',
+        ]) expect(userFacingErrorMessage(new Error(raw), fallback), raw).toBe(fallback);
+        // The app's own sentences about the same subjects stay.
+        for (const own of ['Dosyada geçerli bir Anki koleksiyonu bulunamadı.', 'The file is not a valid Anki package.']) {
+            expect(userFacingErrorMessage(new Error(own), fallback)).toBe(own);
+        }
+    });
+
+    it('says when the device is out of space, whatever the caller’s fallback is', () => {
+        const full = 'Cihazda boş yer kalmadığı için kaydedilemedi. Yer açıp tekrar dene.';
+        expect(userFacingErrorMessage(new Error('database or disk is full'), 'Kaydedilemedi.')).toBe(full);
+        expect(userFacingErrorMessage(new DOMException('The quota has been exceeded.', 'QuotaExceededError'))).toBe(full);
+        expect(userFacingErrorMessage(new DOMException('x', 'QuotaExceededError'))).toBe(full);
+        expect(userFacingErrorMessage(new Error('ENOSPC: no space left on device, write'))).toBe(full);
+        // A deck that is full of cards is not a full disk.
+        expect(userFacingErrorMessage(new Error('Deste dolu.'))).toBe('Deste dolu.');
+    });
 });

@@ -148,7 +148,7 @@ export function ReviewerRestState({
         </>
     ) : null;
 
-    const restKind = reviewerRestKind({ nextLearningDue, deck: emptyStateDeck, totalDeckCards });
+    const restKind = reviewerRestKind({ nextLearningDue, deck: emptyStateDeck, totalDeckCards, deckName: selectedDeckName });
 
     return (
         restKind === 'waiting' ? (
@@ -205,6 +205,25 @@ export function ReviewerRestState({
                     />
                     <Button
                         variant="secondary"
+                        style={styles.emptyActionWidth}
+                        label={l('Destelere dön', 'Back to Decks')}
+                        onPress={handleReturnToDecks}
+                        accessibilityLabel={l('Destelere dön', 'Back to decks')}
+                    />
+                </View>
+            )}
+        />
+                    ) : restKind === 'missingDeck' ? (
+        // A shortcut or a link outlives the deck it names.
+        <EmptyState
+            title={l('Deste bulunamadı', 'Deck not found')}
+            body={l(
+                `“${reviewerDeckTitle}” silinmiş ya da adı değiştirilmiş olabilir.`,
+                `“${reviewerDeckTitle}” may have been deleted or renamed.`,
+            )}
+            action={(
+                <View style={styles.emptyActions}>
+                    <Button
                         style={styles.emptyActionWidth}
                         label={l('Destelere dön', 'Back to Decks')}
                         onPress={handleReturnToDecks}

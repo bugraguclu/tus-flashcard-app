@@ -23,7 +23,7 @@ const studying = {
 const done = { currentCard: null, undoStack: [{ kind: 'answer' }] };
 
 function Harness({ session }: { session: Record<string, unknown> }) {
-    useRatingPrompt(session as unknown as ReviewerSession, 4);
+    useRatingPrompt(session as unknown as ReviewerSession, null, 4);
     return null;
 }
 let renderer: TestRenderer.ReactTestRenderer | undefined;

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -9,11 +9,13 @@ import { useI18n } from '../hooks/useI18n';
 import { goBackOr } from '../lib/backNavigation';
 import { isCatalogCard, isCatalogCopyRestricted } from '../lib/catalogProtection';
 import { localizeCardTemplateName } from '../lib/i18n';
+import { getAnkiCard } from '../lib/noteManager';
 import GoldEditorBlocked from '../components/gold/GoldEditorBlocked';
 import ScreenHeader from '../components/ScreenHeader';
 import TransientNotice from '../components/TransientNotice';
 import { IconButton } from '../components/ui/Button';
 import { CheckIcon, MoreIcon } from '../components/ui/icons';
+import EditorCardMissing from '../components/editor/EditorCardMissing';
 import { EditorDialogLayer } from '../components/editor/EditorDialogLayer';
 import { EditorFieldList } from '../components/editor/EditorFieldList';
 import { EditorFormattingToolbar } from '../components/editor/EditorFormattingToolbar';
@@ -41,6 +43,9 @@ import { useEditorView } from '../components/editor/useEditorView';
 export default function EditorRoute() {
     const params = useLocalSearchParams();
     const cardId = parseCardId(params.cardId) ?? parseCardId(params.id);
+    // Asked once, on opening: deleting the card from the editor itself leaves on its own.
+    const [missing] = useState(() => cardId !== null && !getAnkiCard(cardId));
+    if (missing) return <EditorCardMissing />;
     if (cardId !== null && isCatalogCopyRestricted() && isCatalogCard(cardId)) return <GoldEditorBlocked />;
     return <EditorScreen />;
 }

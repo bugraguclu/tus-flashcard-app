@@ -231,7 +231,7 @@ export default function StudyScreen() {
 
     useSideSounds({ cardAudio, session, timing, speech, settings });
 
-    useRatingPrompt(session, settings.dayRolloverHour);
+    useRatingPrompt(session, selectedDeckName, settings.dayRolloverHour);
 
     // Deck description (Anki shows it on the deck's study screen).
     const deckDescription = useMemo(() => {

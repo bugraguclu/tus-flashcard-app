@@ -12,7 +12,7 @@ import type { ReviewerSession } from './useReviewerSession';
  * error anywhere in the visit, another deck still on offer, or leaving the screen or the app means
  * no request this time. The rules on how often are in `lib/ratingPrompt.ts`.
  */
-export function useRatingPrompt(session: ReviewerSession, rolloverHour: number): void {
+export function useRatingPrompt(session: ReviewerSession, selectedDeckName: string | null, rolloverHour: number): void {
     const {
         loading, reviewerFocused, appForegrounded, currentCard, nextLearningDue, emptyStateDeck,
         totalDeckCards, nextDeck, undoStack, leechNotice, toolsMenuVisible, flagMenuVisible,
@@ -24,7 +24,7 @@ export function useRatingPrompt(session: ReviewerSession, rolloverHour: number):
         || customStudyOpen || filteredOptionsDeck !== null;
     const finished = enabled && inFront && !loading && !currentCard && !nextDeck && !surfaceOpen
         && undoStack.some((entry) => entry.kind === 'answer')
-        && reviewerRestKind({ nextLearningDue, deck: emptyStateDeck, totalDeckCards }) === 'finished';
+        && reviewerRestKind({ nextLearningDue, deck: emptyStateDeck, totalDeckCards, deckName: selectedDeckName }) === 'finished';
     /** The interruptions counted when a card first came to the front; null outside a visit. */
     const visitRef = useRef<number | null>(null);
 

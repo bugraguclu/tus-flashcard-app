@@ -69,6 +69,8 @@ describe('the rules', () => {
         expect(reviewerRestKind({ nextLearningDue: null, deck: null, totalDeckCards: 5 })).toBe('finished');
         expect(reviewerRestKind({ nextLearningDue: START, deck: null, totalDeckCards: 5 })).toBe('waiting');
         expect(reviewerRestKind({ nextLearningDue: null, deck: {}, totalDeckCards: 0 })).toBe('emptyDeck');
+        expect(reviewerRestKind({ nextLearningDue: null, deck: null, totalDeckCards: 0, deckName: 'Silinen' })).toBe('missingDeck');
+        expect(reviewerRestKind({ nextLearningDue: null, deck: null, totalDeckCards: 0, deckName: null })).toBe('emptyDeck');
         expect(reviewerRestKind({ nextLearningDue: null, deck: { isFiltered: true }, totalDeckCards: 0 })).toBe('finished');
         expect(reviewerRestKind({ nextLearningDue: null, deck: { isFiltered: true, filteredDeckEmpty: true }, totalDeckCards: 0 })).toBe('filteredEmpty');
     });

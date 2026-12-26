@@ -23,7 +23,19 @@ const TECHNICAL_ERROR_PATTERNS = [
     /\b(?:expected a string \(for built-in components\)|for composite components)\b/i,
     /\b(?:undefined is not an object|null is not an object|is not a function|cannot read propert(?:y|ies))\b/i,
     /\b(?:React\.createElement|createNavigatorFactory|ExpoRouter)\b/i,
+    // SQLite's and the archive reader's own words, which carry no product name to match on.
+    /\bSQL (?:get|run|exec|prepare)\w*(?:Sync|Async)? failed\b|(?:^|\n)\s*SQL:\s/i,
+    /\b(?:file is not a database|database disk image is malformed|disk I\/O error|database (?:table )?is locked|attempt to write a readonly database|no such (?:table|column)|constraint failed)\b/i,
+    /\bcorrupted zip\b|\bend of (?:data reached|central directory)\b|\binvalid (?:zip|zstd) data\b/i,
 ];
+
+/** SQLite's SQLITE_FULL, a browser's storage quota, and the file system's own "no space". */
+const STORAGE_FULL = /\bdatabase or disk is full\b|\bSQLITE_FULL\b|\bQuotaExceeded(?:Error)?\b|\bquota (?:has been |was )?exceeded\b|\bexceeded the (?:storage )?quota\b|\bENOSPC\b|\bno space left on device\b/i;
+
+function isStorageFull(value: unknown, message: string): boolean {
+    const name = value && typeof value === 'object' && 'name' in value ? String(value.name) : '';
+    return STORAGE_FULL.test(name) || STORAGE_FULL.test(message);
+}
 
 function looksLikeDiagnostics(message: string): boolean {
     return TECHNICAL_ERROR_PATTERNS.some((pattern) => pattern.test(message));
@@ -63,5 +75,7 @@ export function userFacingErrorMessage(
                 ? String(value.message)
                 : '';
     const message = raw.trim();
+    // The one failure the learner can fix, so it is said even where the caller has a fallback.
+    if (isStorageFull(value, message)) return translateActive('common.storageFull');
     return isTechnicalErrorMessage(message) ? fallback : message;
 }
