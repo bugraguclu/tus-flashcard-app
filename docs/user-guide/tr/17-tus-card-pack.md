@@ -212,9 +212,8 @@ Yeni cihazda şu adımlar izlenir:
 <a id="remove-the-pack"></a>
 ## Paketi kaldırma
 
-Paketi tek başına kaldırmanın bir yolu yoktur; desteleri ve kartları silinemez. Çalışılmak
-istenmeyen bölümler kapalı tutulabilir veya askıya alınabilir
-(bkz. [Paketi çalışma](#studying-the-pack)).
+Paketi tek başına kaldırmanın bir yolu yoktur; desteleri ve kartları silinemez. İstenmeyen
+bölümlerin kapatılması için bkz. [Paketi çalışma](#studying-the-pack).
 
 Paket yalnızca **Ayarlar › Veri yönetimi › Koleksiyonu sıfırla** ile kaldırılmaktadır. Bu komut
 paketle birlikte **koleksiyonun tamamını**, yani bütün desteleri, kartları ve tekrar geçmişini

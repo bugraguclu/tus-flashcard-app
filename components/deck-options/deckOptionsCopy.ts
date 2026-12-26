@@ -225,8 +225,8 @@ export function buildOptionHelp(l: Localize) {
                 l('Yeni aralık yüzdesi, Tekrar yanıtından sonra eski aralığın ne kadarının korunacağını belirlemektedir; 0 değeri kartı en az aralığa döndürmektedir.', 'New interval percentage controls how much of the old interval remains after Again. 0 resets the card to the minimum interval.'),
             ],
             note: l(
-                'Kolaylık çarpanları yalnızca FSRS kapalıyken gösterilmektedir; FSRS açıkken aralıkları kartın hafıza durumu belirlemekte ve bu çarpanlar kullanılmamaktadır. Zamanlamaya etkisi bilinmeyen değerlerde varsayılanların korunması önerilmektedir.',
-                'The ease multipliers are shown only while FSRS is off: with FSRS on, intervals come from each card’s memory state and the multipliers are unused. Keep the defaults unless you understand the scheduling impact.',
+                'Zamanlamaya etkisi bilinmeyen değerlerde varsayılanların korunması önerilmektedir.',
+                'Keep the defaults unless you understand the scheduling impact.',
             ),
             ...helpChrome,
         },

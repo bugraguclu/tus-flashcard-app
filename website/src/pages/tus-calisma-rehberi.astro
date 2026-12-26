@@ -65,7 +65,7 @@ const howToSchema = {
     '@type': 'HowToStep',
     position: index + 1,
     name: s.name,
-    text: `${s.summary} ${s.detail}`,
+    text: s.detail,
     url: origin + s.href,
   })),
 };

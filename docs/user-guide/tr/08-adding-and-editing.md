@@ -291,8 +291,8 @@ araç kendi renk ve boyunu hatırlamaktadır. Sayfanın üstündeki ↶ ve ↷ g
 🗑 ise onay istedikten sonra sayfayı temizlemektedir (bu işlem de geri alınabilir).
 
 **Metin** seçiliyken sayfaya dokunulur, metin yazılır ve **Ekle** düğmesine dokunulur. Metin
-sürüklenerek taşınmakta, dokunularak değiştirilmekte; seçili metnin rengi ve boyu alttan
-değiştirilmekte ve köşesindeki 🗑 ile silinmektedir. **Diğer**'de **Ok**, **Dikdörtgen**, **Elips**,
+dokunularak düzenlenmekte, sürüklenerek taşınmakta ve köşesindeki 🗑 ile silinmektedir; seçili
+metnin rengi ve boyu alttan ayarlanmaktadır. **Diğer**'de **Ok**, **Dikdörtgen**, **Elips**,
 bir yeri dolu kutuyla kapatan **Ört** ve galeriden **Görsel ekle** bulunmaktadır. Şekiller sayfada
 sürüklenerek çizilmektedir. Eklenen görsel sürüklenerek taşınmakta, alttaki üç boyla büyütülüp
 küçültülmekte ve köşesindeki 🗑 ile silinmektedir; silgi görselleri etkilememektedir.

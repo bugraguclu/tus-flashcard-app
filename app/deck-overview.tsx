@@ -197,8 +197,8 @@ export default function DeckOverviewScreen() {
     // Anki shows the description as HTML (`Overview._desc`), a filtered deck its fixed
     // explanation; formatting and http(s) links are kept as native text.
     const descriptionRuns = deckDescriptionRuns(deckDescriptionHtml(deck, l(
-        'Bu, normal programın dışında çalışmak için özel bir destedir. Kartlar tekrar edildikten sonra kendiliğinden asıl destelerine döner. Bu desteyi deste listesinden silmek kalan tüm kartları asıl destelerine döndürür.',
-        'This is a special deck for studying outside of the normal schedule. Cards will be automatically returned to their original decks after you review them. Deleting this deck from the deck list will return all remaining cards to their original deck.',
+        'Normal programın dışında çalışmak için özel bir deste. Kartlar tekrar edilince asıl destelerine döner; desteyi silersen kalanlar da döner.',
+        'A special deck for studying outside the normal schedule. Cards return to their original decks once reviewed; if you delete the deck, the rest return too.',
     )));
     const studyDisabled = Boolean(deck.isFiltered && deck.filteredDeckEmpty);
 

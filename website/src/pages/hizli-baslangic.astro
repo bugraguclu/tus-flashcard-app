@@ -7,7 +7,7 @@ import { dateModified, pageSources } from '../lib/lastmod';
 
 const origin = new URL(Astro.site!).origin;
 const title = 'Anki’den aktarma';
-const lead = 'Anki’deki desteler; kartlar, çalışma geçmişi ve görsellerle birlikte 7 adımda TusAnkim’e aktarılır. Her ekran görüntüsünde dokunulacak yer kırmızıyla işaretlenmiştir. TusAnkim’e ilk kez başlanıyorsa Yardım’daki hızlı başlangıç rehberi okunur.';
+const lead = 'Anki’deki desteler; kartlar, çalışma geçmişi ve görsellerle birlikte 7 adımda TusAnkim’e aktarılır. Her ekran görüntüsünde dokunulacak yer kırmızıyla işaretlenmiştir.';
 const steps = ['Dışa aktarmanın açılması', 'Ayarların kontrolü ve kayıt', 'Dosyanın iPhone’a gönderilmesi', 'İçe aktarmanın açılması', 'Dosyanın seçilmesi', 'İçe aktarma', 'Tamamlanma'];
 const crumbs = breadcrumbList(origin, [{ name: 'Ana Sayfa', path: '/' }, { name: 'Anki’den Aktarma', path: '/hizli-baslangic' }]);
 const howTo = {

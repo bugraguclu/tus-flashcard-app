@@ -185,8 +185,8 @@ export function useFinishFlow({ stopwatch, openEditor, attempt, onSaved }: Finis
         confirm(
             l('Çalışmayı sonlandır', 'Finish the session'),
             l(
-                `'${current.subject}' çalışman sonlandırılacak. Çalışmayı sonlandırdıktan sonra aynı çalışmayı devam ettiremezsin.\n\n${study} çalışma${rest ? ` ve ${rest} mola` : ''} kaydedilecek.`,
-                `Your '${current.subject}' session will be finished. Once it is finished, it cannot be continued.\n\n${study} of study${rest ? ` and ${rest} of break` : ''} will be saved.`,
+                `'${current.subject}' çalışman sonlandırılacak ve sonradan devam ettirilemeyecek.\n\n${study} çalışma${rest ? ` ve ${rest} mola` : ''} kaydedilecek.`,
+                `Your '${current.subject}' session will be finished and cannot be continued.\n\n${study} of study${rest ? ` and ${rest} of break` : ''} will be saved.`,
             ),
             async () => {
                 if (await saveFinished(tappedAtMs)) lightHaptic();
@@ -219,8 +219,8 @@ export function useFinishFlow({ stopwatch, openEditor, attempt, onSaved }: Finis
                 l('Derse geç', 'Switch subject'),
                 short
                     ? l(
-                        `${current.subject} çalışması beş dakikadan kısa olduğu için kaydedilmeyecek ve silinecek. ${subject} başlatılsın mı?`,
-                        `The ${current.subject} session is shorter than five minutes, so it will be deleted, not saved. Start ${subject}?`,
+                        `${current.subject} çalışması beş dakikadan kısa olduğu için kaydedilmeyecek. ${subject} başlatılsın mı?`,
+                        `The ${current.subject} session is shorter than five minutes, so it will not be saved. Start ${subject}?`,
                     )
                     : l(
                         `${current.subject} çalışması kaydedilip ${subject} başlatılsın mı?`,

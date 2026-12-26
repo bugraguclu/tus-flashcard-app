@@ -1,7 +1,7 @@
 {
   "badge": "Fiyatlar ve erişim",
   "headline": "Fiyatlar ve erişim",
-  "subheadline": "TusAnkim’de üç plan bulunmaktadır: Ücretsiz plan kişisel destelerle çalışmayı, Gold reklamsız ve kart limitsiz çalışmayı, Çalışma Kartları ise tek seferlik ödemeyle 9.575 hazır karta ömür boyu erişimi sağlamaktadır.",
+  "subheadline": "TusAnkim’de üç plan bulunmaktadır: kişisel destelerle çalışma için Ücretsiz, reklamsız ve kart limitsiz çalışma için Gold, 9.575 hazır karta ömür boyu erişim için Çalışma Kartları.",
   "tiers": [
     {
       "id": "free",
@@ -13,8 +13,8 @@
       "highlight": false,
       "summary": "Kişisel destelerle çalışma.",
       "features": [
-        "Günde 100 kart ücretsiz ve reklamsız; limit aşıldığında reklam gösterimi",
-        "Klasik kart ve 5 şıklı soru yazma; soru tipi tek dokunuşla değişir",
+        "Günde 100 kart reklamsız; limit aşıldığında reklam gösterimi",
+        "Klasik kart ve 5 şıklı soru yazma",
         "FSRS-6, Kronometre ve seçili demo sorularına sınırsız erişim",
         "Hesapla iPhone ve web arasında senkronizasyon",
         "Anki destelerini (.apkg / .colpkg) içe ve dışa aktarma"
@@ -31,8 +31,7 @@
       "highlight": false,
       "summary": "Reklamsız ve kart limitsiz çalışma.",
       "features": [
-        "Reklam ve kart limiti yok",
-        "FSRS-6, Kronometre ve demo sorular sınırsız",
+                "FSRS-6, Kronometre ve demo sorular sınırsız",
         "İnternetsiz çalışma ve cihazda otomatik yedek"
       ],
       "ctaLabel": "Ücretsiz başla"
@@ -48,7 +47,7 @@
       "summary": "Hazır TUS kartlarının tamamı.",
       "features": [
         "Gold’daki her şey",
-        "Kartlara ömür boyu sınırsız erişim",
+        "Kartlara ömür boyu erişim",
         "Destek taleplerinde öncelik",
         "9.575 kart · 7.721 not · 12 ders · 106 konu alt destesi"
       ],
@@ -58,7 +57,7 @@
   "faq": [
     {
       "q": "Ücretsiz planda günde 100 kart sınırı nasıl işler?",
-      "a": "Ücretsiz planda günde 100 karta kadar reklamsız çalışılmaktadır. Limit aşıldığında çalışma sürmekte, ancak kartların arasına reklam girmektedir."
+      "a": "Ücretsiz planda günde 100 karta kadar reklamsız çalışılmaktadır. Limit aşıldığında çalışma, kartların arasına giren reklamlarla sürmektedir."
     },
     {
       "q": "Gold ile Çalışma Kartları arasındaki fark nedir?",
@@ -70,13 +69,13 @@
     },
     {
       "q": "Web ile telefon arasında senkronizasyon var mıdır?",
-      "a": "Evet. Hesap açıldığında kartlar ve çalışma geçmişi bütün planlarda iPhone ile web arasında senkronize edilmektedir. Hesap açılmadığında veriler yalnızca cihazda saklanmakta, desteler .apkg ya da .colpkg dosyasıyla taşınabilmektedir."
+      "a": "Evet. Hesap açıldığında kartlar ve çalışma geçmişi bütün planlarda iPhone ile web arasında senkronize edilmektedir. Hesap açılmadığında veriler cihazda saklanmakta, desteler .apkg ya da .colpkg dosyasıyla taşınabilmektedir."
     }
   ],
   "clubProgram": {
     "kicker": "Öğrenci toplulukları",
     "title": "Tıp kulüpleri ve dönem temsilcileriyle iş birliği",
-    "text": "Fakülte toplulukları, çalışma grupları ve eğitim içeriği paylaşan hesaplar iş birliği için başvurabilmektedir. Ücretsiz erişim gibi koşullar başvuru sahibiyle birlikte belirlenmektedir.",
+    "text": "Fakülte toplulukları, çalışma grupları ve eğitim içeriği paylaşan hesaplar iş birliği için başvurabilmektedir; ücretsiz erişim gibi koşullar başvuru sahibiyle birlikte belirlenmektedir.",
     "cta": "Başvur"
   }
 }

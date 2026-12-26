@@ -92,7 +92,6 @@ const docSchema = {
 
     <section aria-labelledby="help-details-heading" class="help-detail-list">
       <h2 id="help-details-heading">Ayrıntılı anlatım</h2>
-      <p class="help-detail-hint">Her konu başlığına dokunularak açılmaktadır.</p>
       {groups.map((group, index) => (
         <details data-help-detail>
           <summary id={`rehber-bolum-${index + 1}`}>{group.title}</summary>
@@ -205,7 +204,7 @@ const docSchema = {
   .quick-step-screen figcaption { color: #596166; font-size: .875rem; line-height: 1.7; margin-top: .75rem; max-width: 32rem; }
   .help-note { border-left: 3px solid #0e7469; padding: .875rem 1rem; margin-top: 1.5rem; background: #f3f5f6; line-height: 1.8; color: #24292c; }
   .help-detail-list { margin-top: 2.75rem; }
-  .help-detail-hint { color: #596166; margin: .5rem 0 1.25rem; }
+  .help-detail-list h2 { margin-bottom: 1.25rem; }
   .help-detail-list details { border-bottom: 1px solid #dde1e4; }
   .help-detail-list details:first-of-type { border-top: 1px solid #dde1e4; }
   .help-reading summary { padding: 1rem .25rem; min-height: 3.5rem; cursor: pointer; font-weight: 500; line-height: 1.7; }

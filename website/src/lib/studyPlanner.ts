@@ -98,7 +98,7 @@ export const PLANNER_PRESETS: PlannerPreset[] = [
     id: 'stajyer',
     title: 'Stajyer · 4.–5. sınıf',
     horizonLabel: '365 gün',
-    tip: 'Kartlar stajla birlikte ilerletilmeli, haftada 1 gün mola verilmeli, günlük kart sayısı düşük tutulmalı ve son ay yalnızca tekrara ayrılmalıdır.',
+    tip: 'Günlük kart sayısı düşük tutulmalı ve kartlar stajla birlikte ilerletilmelidir.',
     patch: {
       mode: 'exam',
       days: 365,
@@ -115,7 +115,7 @@ export const PLANNER_PRESETS: PlannerPreset[] = [
     title: 'İntörn',
     horizonLabel: '270 gün',
     examId: '2027-2',
-    tip: 'Nöbet günlerinde yeni kart açılmamalı ve yalnızca vadesi gelen tekrarlar bitirilmeli, son 3 hafta ise denemeye ayrılmalıdır.',
+    tip: 'Nöbet günlerinde yeni kart açılmamalı, yalnızca vadesi gelen tekrarlar bitirilmelidir.',
     patch: {
       mode: 'exam',
       days: 270,
@@ -131,7 +131,7 @@ export const PLANNER_PRESETS: PlannerPreset[] = [
     id: 'mezun',
     title: 'Mezun · pratisyen',
     horizonLabel: '180 gün',
-    tip: 'Konu çalışmasının yanına günde 60 yeni kart eklendiğinde ilk tur 160. günde bitmekte ve son 20 gün yalnızca tekrara kalmaktadır.',
+    tip: 'Yeni kartlar konu çalışmasının yanında yürütülmelidir.',
     patch: {
       mode: 'exam',
       days: 180,
@@ -148,7 +148,7 @@ export const PLANNER_PRESETS: PlannerPreset[] = [
     title: 'Son 4 ay',
     horizonLabel: '120 gün',
     examId: '2027-1',
-    tip: 'Süre dar olduğu için ilk turun son 2 haftadan önce bitirilmesi ve deneme haftalarında zorlanılan konuların filtrelenmesi gerekmektedir.',
+    tip: 'Deneme haftalarında zorlanılan konular filtrelenerek çalışılmalıdır.',
     patch: {
       mode: 'exam',
       days: 120,

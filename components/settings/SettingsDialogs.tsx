@@ -110,8 +110,8 @@ export function SettingsDialogs({
 
                         <Notice title={l('Hassasiyet ayarı', 'Sensitivity')}>
                             {l(
-                                `Hassasiyet şu anda %${settings.swipeSensitivity ?? 100} olarak ayarlıdır. Yüksek değer kısa hareketleri daha kolay algılamakta, düşük değer ise daha uzun ve belirgin bir kaydırma gerektirmektedir. Varsayılan değer %100’dür.`,
-                                `Your current value is ${settings.swipeSensitivity ?? 100}%. A higher value recognizes shorter movements; a lower value requires a longer, more deliberate swipe. The default is 100%.`,
+                                `Şu anki değer %${settings.swipeSensitivity ?? 100}, varsayılan değer %100’dür. Yüksek değer kısa hareketleri daha kolay algılamakta, düşük değer daha uzun ve belirgin bir kaydırma gerektirmektedir.`,
+                                `The current value is ${settings.swipeSensitivity ?? 100}%; the default is 100%. A higher value recognizes shorter movements; a lower value requires a longer, more deliberate swipe.`,
                             )}
                         </Notice>
 

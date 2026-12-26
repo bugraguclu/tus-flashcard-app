@@ -261,9 +261,7 @@ export default function SessionEditorSheet({
             alert(
                 l('Çalışmalar çakışıyor', 'Sessions overlap'),
                 l(
-                    `${recordId === null
-                        ? 'Eklemek istediğin çalışmanın zaman aralığı var olan başka bir çalışma ile çakışıyor!'
-                        : 'Belirttiğin çalışma aralığı var olan başka bir çalışma ile çakışıyor!'}\n\n${clash.subject}: ${formatClockHhMm(clash.startMs)} – ${clash.running ? 'devam ediyor' : formatClockHhMm(clash.endMs)}`,
+                    `Bu zaman aralığı başka bir çalışmayla çakışıyor.\n\n${clash.subject}: ${formatClockHhMm(clash.startMs)} – ${clash.running ? 'devam ediyor' : formatClockHhMm(clash.endMs)}`,
                     `This session's time overlaps another session.\n\n${clash.subject}: ${formatClockHhMm(clash.startMs)} – ${clash.running ? 'running now' : formatClockHhMm(clash.endMs)}`,
                 ),
             );

@@ -82,7 +82,7 @@ Hakkında satırının alt satırına veya ayar listesine girmelidir.
 | help.settings.toolbar | **Araç çubuğunu göster**, `:1165` | alt satır | (mevcut metin) | (existing) | Mevcut — koru |
 | help.settings.answerButtons.* | **Yanıt düğmelerini göster** alt satırı ve engelleme uyarısı, `:1182`, `:1187-1191` | alt satır, uyarı | (mevcut metinler) | (existing) | Mevcut — koru |
 | help.settings.hideHardEasy | `:1200` | alt satır | (mevcut metin) | (existing) | Mevcut — koru |
-| help.settings.autoAdvance | **Otomatik ilerleme** alt satırı, `:1201` | alt satır | Deste seçeneklerindeki Otomatik ilerleme sürelerini çalıştırır. Süreleri her deste için Deste seçenekleri › Otomatik ilerleme bölümünde verin; 0 saniye kapalı demektir. | Runs the Auto Advance times set in deck options. Set them per deck in Deck Options › Auto Advance; 0 seconds means off. | Mevcut — koru |
+| help.settings.autoAdvance | **Otomatik ilerleme** alt satırı, `:1201` | alt satır | Deste seçenekleri › Otomatik ilerleme bölümünde her deste için verdiğin süreleri çalıştırır; 0 saniye kapalı demektir. | Runs the times you set per deck in Deck Options › Auto Advance; 0 seconds means off. | Mevcut — koru |
 
 ---
 

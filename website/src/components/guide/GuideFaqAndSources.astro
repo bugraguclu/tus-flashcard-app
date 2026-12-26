@@ -5,12 +5,12 @@ import { GUIDE_FAQS, OFFICIAL_SOURCES } from '../../data/studyGuide';
 import { num } from '../../lib/format';
 
 const helpfulGuides = [
-  { title: 'Hızlı başlangıç', text: 'Hazır TUS paketinin açılması ve ilk destenin seçilmesi anlatılmaktadır.', href: '/yardim/hizli-baslangic/' },
-  { title: 'FSRS-6 tekrar takvimi', text: 'Hedef hatırlama oranı, öğrenme adımları ve parametre optimizasyonu anlatılmaktadır.', href: '/yardim/fsrs/' },
-  { title: 'Deste seçenekleri', text: 'Günlük kart sınırları, Kolay günler ve sülük kart ayarı anlatılmaktadır.', href: '/yardim/deste-secenekleri/' },
-  { title: 'Filtrelenmiş deste', text: 'Birikmiş kartların bölünmesi ve sınav öncesi Önizleme modu anlatılmaktadır.', href: '/yardim/filtrelenmis-deste/' },
-  { title: 'Kronometre ve takvim', text: 'Konu, soru ve deneme oturumlarının tek takvimde izlenmesi anlatılmaktadır.', href: '/yardim/kronometre/' },
-  { title: 'Anki ile kullanma', text: 'Kişisel .apkg ve .colpkg destelerinin medyasıyla birlikte taşınması anlatılmaktadır.', href: '/yardim/anki-ile-kullanma/' },
+  { title: 'Hızlı başlangıç', text: 'Hazır TUS paketinin açılması ve ilk destenin seçilmesi', href: '/yardim/hizli-baslangic/' },
+  { title: 'FSRS-6 tekrar takvimi', text: 'Hedef hatırlama oranı, öğrenme adımları ve parametre optimizasyonu', href: '/yardim/fsrs/' },
+  { title: 'Deste seçenekleri', text: 'Günlük kart sınırları, Kolay günler ve sülük kart ayarı', href: '/yardim/deste-secenekleri/' },
+  { title: 'Filtrelenmiş deste', text: 'Birikmiş kartların bölünmesi ve sınav öncesi Önizleme modu', href: '/yardim/filtrelenmis-deste/' },
+  { title: 'Kronometre ve takvim', text: 'Konu, soru ve deneme oturumlarının tek takvimde izlenmesi', href: '/yardim/kronometre/' },
+  { title: 'Anki ile kullanma', text: 'Kişisel .apkg ve .colpkg destelerinin medyasıyla birlikte taşınması', href: '/yardim/anki-ile-kullanma/' },
 ];
 ---
 <!-- Guide FAQ Accordion (native details/summary, Expand/Collapse All) -->
@@ -122,8 +122,7 @@ const helpfulGuides = [
         İlk deste bugün açılabilir
       </h2>
       <p class="mt-3 text-white/90 leading-relaxed max-w-2xl">
-        TusAnkim tarayıcıda açılabilmekte ve {num(catalog.totals.cards)} kartlık BKA TUS paketinden bir ders seçilerek ilk tekrar yapılabilmektedir.
-        Hesap açmak gerekmemektedir; kartlar ve ilerleme cihazda saklanmaktadır.
+        TusAnkim tarayıcıda hesap açılmadan kullanılabilmekte ve {num(catalog.totals.cards)} kartlık BKA TUS paketinden bir ders seçilerek ilk tekrar yapılabilmektedir.
       </p>
     </div>
     <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">

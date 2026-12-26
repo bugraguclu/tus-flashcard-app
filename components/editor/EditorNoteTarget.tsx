@@ -64,8 +64,8 @@ export function EditorNoteTarget({ route, note, fields, view, router, locale, l 
                     alert(
                         l('Not türü değiştirilemez', 'Note Type Is Fixed'),
                         l(
-                            "Var olan bir notun türü bu ekrandan değiştirilemez. Türü değiştirmek için Kartlarım'da notu seçip Diğer › Not türünü değiştir'i kullan.",
-                            'An existing note keeps its note type on this screen. To change it, select the note in the Card Browser and use More › Change note type.',
+                            "Var olan bir notun türünü değiştirmek için Kartlarım'da notu seçip Diğer › Not türünü değiştir'i kullan.",
+                            'To change an existing note’s type, select the note in the Card Browser and use More › Change note type.',
                         ),
                     );
                     return;

@@ -111,7 +111,7 @@ export function useStudySettings({
                     value={Boolean(settings.multipleChoiceAutoGrade)}
                     onValueChange={(value) => updateSetting('multipleChoiceAutoGrade', value)}
                 />
-                <SettingSwitchRow title={l('Otomatik ilerleme', 'Auto advance')} summary={l('Deste seçeneklerindeki Otomatik ilerleme sürelerini çalıştırır. Süreleri her deste için Deste seçenekleri › Otomatik ilerleme bölümünde ver; 0 saniye kapalı demektir.', 'Runs the Auto Advance times set in deck options. Set them per deck in Deck Options › Auto Advance; 0 seconds means off.')} value={settings.autoAdvance} onValueChange={(value) => updateSetting('autoAdvance', value)} />
+                <SettingSwitchRow title={l('Otomatik ilerleme', 'Auto advance')} summary={l('Deste seçenekleri › Otomatik ilerleme bölümünde her deste için verdiğin süreleri çalıştırır; 0 saniye kapalı demektir.', 'Runs the times you set per deck in Deck Options › Auto Advance; 0 seconds means off.')} value={settings.autoAdvance} onValueChange={(value) => updateSetting('autoAdvance', value)} />
             </SettingsCard>
         </>
     );

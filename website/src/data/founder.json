@@ -5,19 +5,19 @@
   "summary": "TusAnkim’in kuruluş amacı, kartların hazırlanma yöntemi ve kartların çıkmış sorularla karşılaştırılma biçimi bu sayfada açıklanmaktadır.",
   "letterTitle": "TusAnkim hakkında",
   "letterParagraphs": [
-    "TusAnkim, TUS’a kartla hazırlanan adaylar için kurulmuş bir aralıklı tekrar uygulamasıdır. Uygulama üç ihtiyaç için geliştirilmiştir: güvenilir bir hazır deste, iPhone’da rahat çalışma ve çalışma süresinin aynı yerde kaydı. TusAnkim; hazır koleksiyonu, kişisel kart yazmayı ve kişisel Anki destelerinin aktarımını aynı uygulamada sunmaktadır.",
-    "TusAnkim iPhone’da ve web’de birlikte çalışır. Hesap açıldığında kartlar, çalışma geçmişi ve kronometre kayıtları iPhone ile web arasında senkronize edilir; hesap açılmazsa kullanıcının cihazında saklanır. FSRS-6 açıldığında her kartın bir sonraki tekrar günü bu yöntemle hesaplanır. Kronometre ve Çalışma Takvimi ise o gün fiilen ne kadar çalışıldığını gösterir.",
+    "TusAnkim, TUS’a kartla hazırlanan adaylar için kurulmuş bir aralıklı tekrar uygulamasıdır. Uygulama üç ihtiyaç için geliştirilmiştir: güvenilir bir hazır deste, iPhone’da rahat çalışma ve çalışma süresinin aynı yerde kaydı. Hazır koleksiyon, kişisel kart yazma ve Anki destelerinin aktarımı aynı uygulamadadır.",
+    "TusAnkim iPhone’da ve web’de birlikte çalışır. Hesap açıldığında kartlar, çalışma geçmişi ve kronometre kayıtları iPhone ile web arasında senkronize edilir; hesap açılmazsa kullanıcının cihazında saklanır. FSRS-6 açıldığında her kartın bir sonraki tekrar günü bu yöntemle hesaplanır. Kronometre ve Çalışma Takvimi günlük çalışma süresini gösterir.",
     "TusAnkim, kartların kalitesini beyan yerine kartların TUS sorularıyla ilişkisini yayımlayarak gösterir. Son 6 TUS’taki 1.195 sorunun 1.108’inin (%92,7) konusu kartlarda geçer. Oran, yapay zekâ desteğiyle son 6 TUS sınavı esas alınarak hesaplanmıştır.",
     "Gerçek kartlar, ödeme yapılmadan önce ana sayfadaki demoda incelenebilmektedir."
   ],
   "editorialPillars": [
     {
       "title": "Hazır koleksiyon",
-      "body": "Hazır koleksiyon 12 derse ayrılmış 9.575 karttan oluşmaktadır. Kartlarla kişinin kendi hızında çalışılabilmekte ve kartlara kişisel notlar eklenebilmektedir."
+      "body": "Hazır koleksiyon 12 derse ayrılmış 9.575 karttan oluşmaktadır. Kartlara kişisel notlar eklenebilmektedir."
     },
     {
       "title": "Sınav öncesi sürüm ve güncel sürüm",
-      "body": "2026/2 TUS’taki 200 sorunun 76’sını çözdüren bilgi sınav öncesi sürümde bulunmaktaydı; güncel sürümde bu sayı 82’dir. Sınavdan sonra güncellenen 6 kayıt ayrıca işaretlenmektedir. Sayılar yalnızca 2026/2 sınavını kapsamaktadır ve sonraki sınavlar için bir tahmin değildir."
+      "body": "2026/2 TUS’taki 200 sorunun 76’sını çözdüren bilgi sınav öncesi sürümde bulunmaktaydı; güncel sürümde bu sayı 82’dir. Sınavdan sonra güncellenen 6 kayıt ayrıca işaretlenmektedir. Bu sayılar sonraki sınavlar için bir tahmin değildir."
     },
     {
       "title": "Çıkmış soru kayıtları",

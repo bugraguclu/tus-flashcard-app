@@ -86,8 +86,8 @@ export default function StudyToolsMenu({ bottom, onOpenCalendar }: StudyToolsMen
             tool: 'planning',
             title: l('Çalışma Planlama', 'Study Planning'),
             subtitle: l(
-                'İhtiyaçlarına göre özelleştirilebilir çalışma planı ile çok daha verimli ve motive çalış',
-                'Study more efficiently with a plan shaped to your needs',
+                'İhtiyaçlarına göre özelleştirdiğin bir planla çalış',
+                'Study with a plan shaped to your needs',
             ),
         },
         {

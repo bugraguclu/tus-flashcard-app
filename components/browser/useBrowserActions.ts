@@ -148,7 +148,7 @@ export function useBrowserActions({ cards, view, selection, bumpDataVersion, t, 
         if (hasCatalogCardsSelected || hasCatalogNotesSelected) {
             alert(
                 l('Katalog Korumalı', 'Catalog Protected'),
-                l('Seçilen kartlar arasında dahili TUS kartları bulunuyor. Dahili TUS kartlarının destesi değiştirilemez.', 'The selection contains built-in TUS cards. Built-in catalog cards cannot be moved to another deck.')
+                l('Seçilen kartlar arasında destesi değiştirilemeyen dahili TUS kartları var.', 'The selection contains built-in TUS cards, which cannot be moved to another deck.')
             );
             setShowDeckPicker(false);
             return;

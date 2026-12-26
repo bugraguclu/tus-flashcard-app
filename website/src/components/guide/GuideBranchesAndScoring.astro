@@ -26,8 +26,6 @@ const branchRows = BRANCH_STUDY_NOTES.map((note) => {
   };
 });
 
-const kapsamPct = (ders: string) => pct(refBySubject.get(ders)!.konuKapsamiOran);
-
 const scoreBenchmarks = [
   { target: '55,0 puan', noPenaltyNet: '~95 net (~47–48 / oturum)', penaltyRaw: '~57,9 ham puan', penaltyNet: '~105 net' },
   { target: '60,0 puan', noPenaltyNet: '~113 net (~56–57 / oturum)', penaltyRaw: '~63,2 ham puan', penaltyNet: '~124 net' },
@@ -86,9 +84,8 @@ const scoreBenchmarks = [
       <div class="lg:col-span-7 space-y-2">
         <h3 class="display text-lg text-ink">Derslere göre çalışma önceliği</h3>
         <p class="text-sm text-inkMuted leading-relaxed">
-          Kartların konu kapsamının en yüksek olduğu dersler <strong>Mikrobiyoloji ({kapsamPct('Mikrobiyoloji')})</strong>, <strong>Farmakoloji ({kapsamPct('Farmakoloji')})</strong>,
-          <strong>Kadın Doğum ({kapsamPct('Kadın Doğum')})</strong> ve <strong>Pediatri ({kapsamPct('Pediatri')})</strong> dersleridir; bu nedenle ilk turda bu derslere öncelik verilebilir.
-          <strong>Dahiliye ({kapsamPct('Dahiliye')})</strong>, <strong>Genel Cerrahi ({kapsamPct('Genel Cerrahi')})</strong> ve <strong>Küçük Stajlar ({kapsamPct('Küçük Stajlar')})</strong>
+          İlk turda, konu kapsamı yüksek olan <strong>Mikrobiyoloji</strong>, <strong>Farmakoloji</strong>, <strong>Kadın Doğum</strong> ve
+          <strong>Pediatri</strong> derslerine öncelik verilebilir. <strong>Dahiliye</strong>, <strong>Genel Cerrahi</strong> ve <strong>Küçük Stajlar</strong>
           derslerinde ise kartlara görsel atlas, klinik algoritma ve çıkmış vaka soruları eklenmelidir.
         </p>
         <p class="text-xs text-inkMuted leading-relaxed">
@@ -98,9 +95,8 @@ const scoreBenchmarks = [
       </div>
       <div class="lg:col-span-5 text-xs text-inkMuted leading-relaxed space-y-2 lg:border-l lg:border-lineLight lg:pl-6">
         <p>
-          <strong class="text-ink">Oranların hesabı.</strong> Katalogda 12 ders bulunmaktadır (11 TUS dersi + {karmaCourse ? `${num(karmaCourse.cards)} kartlık karma Deneme ve Soru` : 'karma Deneme ve Soru'}).
-          Referans oranları 11 TUS dersi üzerinden hesaplanmıştır.
-          Bu hesap yapay zekâ destekli bir ön değerlendirmedir ve bağımsız hekim editör onayı tamamlanmamıştır.
+          <strong class="text-ink">Oranların hesabı.</strong> Oranlar 11 TUS dersi üzerinden hesaplanmıştır; katalogdaki 12. ders olan {karmaCourse ? `${num(karmaCourse.cards)} kartlık karma Deneme ve Soru` : 'karma Deneme ve Soru'} destesi hesaba katılmamıştır.
+          Hesap yapay zekâ destekli bir ön değerlendirmedir ve bağımsız hekim editör onayı tamamlanmamıştır.
           {catalog.catalogShaShort !== refSummary.katalogShaShort && ' Dağıtılan paketin içerik özeti bu analizden farklıdır.'}
         </p>
         <p>
@@ -122,7 +118,7 @@ const scoreBenchmarks = [
           TUS puanı nasıl hesaplanır?
         </h2>
         <p class="text-inkMuted leading-relaxed">
-          Her oturum <strong>100 soru ve 135 dakikadır</strong> ve <strong>4 yanlış 1 doğruyu götürmektedir</strong>. ÖSYM, netleri
+          Her testte <strong>4 yanlış 1 doğruyu götürmektedir</strong>. ÖSYM, netleri
           dönemin ortalamasına ve standart sapmasına göre standart puana çevirmekte, ardından iki puan türünü aşağıdaki ağırlıklarla hesaplamaktadır:
         </p>
 
@@ -131,21 +127,21 @@ const scoreBenchmarks = [
             <dt class="text-sm font-semibold text-teal">Klinik Tıp Puanı (K)</dt>
             <dd class="display text-2xl text-ink mt-1.5">%40 Temel + %60 Klinik</dd>
             <dd class="text-xs text-inkMuted mt-1.5 leading-relaxed">
-              Klinik uzmanlık dallarına K puanıyla yerleşildiği için bu dallarda puanın %40’ı Temel Bilimler testinden gelmektedir.
+              Klinik uzmanlık dallarına K puanıyla yerleşilmektedir.
             </dd>
           </div>
           <div class="border-t border-line pt-5">
             <dt class="text-sm font-semibold text-teal">Temel Tıp Puanı (T)</dt>
             <dd class="display text-2xl text-ink mt-1.5">%60 Temel + %40 Klinik</dd>
             <dd class="text-xs text-inkMuted mt-1.5 leading-relaxed">
-              T puanıyla yerleşilen temel bilim dallarında puanın %60’ı Temel Bilimler testinden gelmektedir.
+              Temel bilim dallarına T puanıyla yerleşilmektedir.
             </dd>
           </div>
         </dl>
 
         <ul class="space-y-2 text-sm text-inkMuted leading-relaxed list-disc pl-5">
-          <li><strong class="text-ink">45 puan barajı:</strong> Tercih yapılabilmesi için ilgili puan türünde (T veya K) en az 45 puan alınması gerekmektedir.</li>
-          <li><strong class="text-ink">Yabancı dil şartı:</strong> Yerleştirme için İngilizce, Fransızca ya da Almanca dillerinden YDS’den ya da Sağlık Bakanlığı veya YÖK’ün yaptığı ya da yaptırdığı sınavdan (TIPDİL) en az <strong>50 puan</strong> ya da buna denk kabul edilen uluslararası bir belge gerekmektedir. Sonuçlar sınav tarihinden itibaren 5 yıl geçerlidir ve şartı sağlamayan adayın TUS puanı yüksek olsa bile yerleştirmesi yapılmamaktadır.</li>
+          <li><strong class="text-ink">45 puan barajı:</strong> Tercih için ilgili puan türünde (T veya K) en az 45 puan gerekmektedir.</li>
+          <li><strong class="text-ink">Yabancı dil şartı:</strong> Yerleştirme için İngilizce, Fransızca ya da Almancada YDS’den ya da Sağlık Bakanlığı veya YÖK’ün yaptığı ya da yaptırdığı sınavdan (TIPDİL) en az <strong>50 puan</strong> ya da buna denk kabul edilen uluslararası bir belge gerekmektedir. Sonuçlar sınav tarihinden itibaren 5 yıl geçerlidir ve şartı sağlamayan adayın yerleştirmesi yapılmamaktadır.</li>
           <li><strong class="text-ink">%5 puan kesintisi (× 0,95):</strong> Uzmanlık eğitimine devam ederken sınava girenlerin yerleştirmeye esas puanından %5 düşülmektedir. Eğitimdeyken istifa edenlerde ve bir programa yerleştiği hâlde eğitime başlamayanlarda kesinti, takip eden ilk sınavda uygulanmaktadır.</li>
         </ul>
       </div>

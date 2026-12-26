@@ -312,8 +312,8 @@ export default function FsrsSimulatorSheet({ presetId, settings, preset, storedP
                     ) : null}
                     <SettingHint>
                         {l(
-                            'Tahmin, ayar grubunun parametreleri ve geçmişindeki cevap alışkanlıklarıyla her gün çalıştığını varsayar. Aynı ayarlar her seferinde aynı sonucu verir; hiçbir kart ya da ayar değişmez.',
-                            'The estimate assumes you study every day, with this preset\'s parameters and the answer habits in your history. The same inputs always give the same result; no card or setting changes.',
+                            'Tahmin, ayar grubunun parametreleri ve geçmişindeki cevap alışkanlıklarıyla her gün çalıştığını varsayar. Aynı ayarlar her seferinde aynı sonucu verir.',
+                            'The estimate assumes you study every day, with this preset\'s parameters and the answer habits in your history. The same inputs always give the same result.',
                         )}
                     </SettingHint>
                 </SheetScrollView>
