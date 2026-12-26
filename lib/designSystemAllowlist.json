@@ -165,9 +165,9 @@
     "touch": 1
   },
   "components/stopwatch/StudyPickers.tsx": {
-    "touch": 7,
-    "smallTouch": 5,
-    "input": 2
+    "touch": 3,
+    "smallTouch": 2,
+    "input": 1
   },
   "components/stopwatch/TimePickerPanel.tsx": {
     "touch": 3,

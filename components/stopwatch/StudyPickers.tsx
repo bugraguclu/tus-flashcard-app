@@ -1,6 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Keyboard, Pressable, ScrollView, StyleSheet, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { Text, TextInput, useLayoutTextScale } from '../AppText';
+import { Button } from '../ui/Button';
+import { OptionTile } from '../ui/Choice';
+import { DismissLayer } from '../ui/DismissLayer';
+import { TextField } from '../ui/Fields';
 import { fieldRowProps } from '../ui/fieldRow';
 import { Shadow, Type, Radius } from '../ui/tokens';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
@@ -108,12 +112,7 @@ export function SubjectGridPicker({ selected, recentSubjects, onSelect, onClose 
 
     return (
         <>
-            <Pressable
-                style={StyleSheet.absoluteFill}
-                onPress={onClose}
-                accessibilityRole="button"
-                accessibilityLabel={l('Ders seçimini kapat', 'Close the subject picker')}
-            />
+            <DismissLayer onPress={onClose} accessibilityLabel={l('Ders seçimini kapat', 'Close the subject picker')} />
             <View style={[styles.layer, styles.card, { backgroundColor: colors.bgCard, maxHeight: height * 0.86 }]}>
                 {/* Two columns at the largest text sizes outgrow a small iPhone: the courses scroll
                     and Kapat stays pinned under them, so closing never needs a scroll first. */}
@@ -128,19 +127,15 @@ export function SubjectGridPicker({ selected, recentSubjects, onSelect, onClose 
                         {subjects.map((subject) => {
                             const isSelected = studySubjectKey(subject) === selectedKey;
                             return (
-                                <TouchableOpacity
+                                <OptionTile
                                     key={subject}
-                                    style={[
-                                        styles.tile,
-                                        twoColumns && styles.tileWide,
-                                        isSelected
-                                            ? { backgroundColor: colors.accentLight, borderColor: colors.accent }
-                                            : { backgroundColor: colors.bgInput, borderColor: colors.border },
-                                    ]}
+                                    label={GRID_CAPTIONS[subject] ?? subject}
+                                    labelLines={2}
+                                    labelStyle={[styles.tileLabel, labelSize, { color: colors.textPrimary }]}
+                                    selected={isSelected}
                                     onPress={() => onSelect(subject)}
-                                    accessibilityRole="radio"
-                                    accessibilityState={{ checked: isSelected }}
-                                    aria-checked={isSelected}
+                                    onSurface="card"
+                                    style={[styles.tile, twoColumns && styles.tileWide]}
                                     accessibilityLabel={subject}
                                     accessibilityHint={subject === 'FHE'
                                         ? l('Fizyoloji, Histoloji ve Embriyoloji', 'Physiology, Histology and Embryology')
@@ -163,47 +158,36 @@ export function SubjectGridPicker({ selected, recentSubjects, onSelect, onClose 
                                             <Text style={[styles.initialText, { color: colors.accent }]}>{subject.charAt(0).toLocaleUpperCase('tr')}</Text>
                                         </View>
                                     )}
-                                    <Text style={[styles.tileLabel, labelSize, { color: colors.textPrimary }]} numberOfLines={2}>{GRID_CAPTIONS[subject] ?? subject}</Text>
-                                </TouchableOpacity>
+                                </OptionTile>
                             );
                         })}
                     </View>
-                    <View style={[styles.customRow, { borderColor: colors.border, backgroundColor: colors.bgInput }]} {...fieldRowProps}>
-                        <TextInput
-                            style={[styles.customInput, { color: colors.textPrimary }]}
-                            value={custom}
-                            onChangeText={setCustom}
-                            placeholder={l('Listede olmayan bir ders yaz', 'Type a subject not in the list')}
-                            placeholderTextColor={colors.textMuted}
-                            maxLength={MAX_SUBJECT_LENGTH}
-                            autoCorrect={false}
-                            returnKeyType="done"
-                            onFocus={() => setFieldFocused(true)}
-                            onBlur={() => setFieldFocused(false)}
-                            onSubmitEditing={addTyped}
-                            accessibilityLabel={l('Yeni ders adı', 'New subject name')}
-                        />
-                        {typed ? (
-                            <TouchableOpacity
-                                style={[styles.customButton, { backgroundColor: colors.accent }]}
+                    {/* The accessory is an empty view until there is a name to choose: a field that
+                        changed shape at the first letter would lose the keyboard. */}
+                    <TextField
+                        style={styles.customField}
+                        value={custom}
+                        onChangeText={setCustom}
+                        placeholder={l('Listede olmayan bir ders yaz', 'Type a subject not in the list')}
+                        maxLength={MAX_SUBJECT_LENGTH}
+                        autoCorrect={false}
+                        returnKeyType="done"
+                        onFocus={() => setFieldFocused(true)}
+                        onBlur={() => setFieldFocused(false)}
+                        onSubmitEditing={addTyped}
+                        accessibilityLabel={l('Yeni ders adı', 'New subject name')}
+                        accessory={typed ? (
+                            <Button
+                                variant="plain"
+                                label={l('Seç', 'Choose')}
                                 onPress={addTyped}
-                                accessibilityRole="button"
                                 accessibilityLabel={l(`${typed} dersini seç`, `Choose ${typed}`)}
-                            >
-                                <Text style={[styles.customButtonText, { color: colors.onAccent }]}>{l('Seç', 'Choose')}</Text>
-                            </TouchableOpacity>
-                        ) : null}
-                    </View>
+                            />
+                        ) : <View />}
+                    />
                 </ScrollView>
                 <View style={styles.gridFooter}>
-                    <TouchableOpacity
-                        style={[styles.closeButton, { backgroundColor: colors.accent }]}
-                        onPress={onClose}
-                        accessibilityRole="button"
-                        accessibilityLabel={l('Kapat', 'Close')}
-                    >
-                        <Text style={[styles.closeText, { color: colors.onAccent }]}>{l('Kapat', 'Close')}</Text>
-                    </TouchableOpacity>
+                    <Button size="compact" label={l('Kapat', 'Close')} onPress={onClose} style={styles.closeButton} />
                 </View>
             </View>
         </>
@@ -317,10 +301,6 @@ const styles = StyleSheet.create({
     tile: {
         width: '31%',
         minHeight: 74,
-        alignItems: 'center',
-        justifyContent: 'center',
-        borderRadius: Radius.inset,
-        borderWidth: 1,
         paddingHorizontal: 4,
         paddingTop: Spacing.sm,
         paddingBottom: Spacing.s6,
@@ -348,20 +328,8 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     tileLabel: { fontSize: TILE_LABEL_SIZE, fontWeight: '600', textAlign: 'center', lineHeight: TILE_LABEL_LINE_HEIGHT },
-    customRow: {
-        alignSelf: 'stretch',
-        flexDirection: 'row',
-        alignItems: 'center',
-        borderWidth: StyleSheet.hairlineWidth,
-        borderRadius: Radius.inset,
-        paddingLeft: Spacing.md,
-        paddingRight: 4,
-        minHeight: 44,
-    },
-    customInput: { flex: 1, fontSize: FontSize.md, paddingVertical: Spacing.sm },
-    customButton: { borderRadius: Radius.control, paddingHorizontal: Spacing.md, paddingVertical: 7 },
-    customButtonText: { ...Type.button },
-    closeButton: { minWidth: 120, alignItems: 'center', borderRadius: Radius.inset, paddingVertical: 10, paddingHorizontal: Spacing.xl },
+    customField: { alignSelf: 'stretch' },
+    closeButton: { minWidth: 120 },
     closeText: { ...Type.button },
     typeLayer: { flexShrink: 1, gap: Spacing.sm },
     search: {
