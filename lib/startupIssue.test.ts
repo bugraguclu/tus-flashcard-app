@@ -14,7 +14,7 @@ const h = vi.hoisted(() => ({
 
 vi.mock('react-native', () => ({
     Platform: { OS: 'ios' },
-    StyleSheet: { create: (styles: unknown) => styles },
+    StyleSheet: { flatten: (style: unknown) => Object.assign({}, ...[style].flat(Infinity)), create: (styles: unknown) => styles },
     useWindowDimensions: () => ({ width: 390, height: 844, fontScale: 1 }),
     ActivityIndicator: 'ActivityIndicator', Text: 'Text', TextInput: 'TextInput',
     TouchableOpacity: 'TouchableOpacity', View: 'View',

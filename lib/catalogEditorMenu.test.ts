@@ -13,7 +13,7 @@ vi.mock('react-native', () => {
     const run = (value: Value, config: { toValue: number }) => ({ start: () => value.setValue(config.toValue) });
     return {
         Platform: { OS: 'ios', select: (spec: { ios?: unknown; default?: unknown }) => spec.ios ?? spec.default },
-        StyleSheet: { create: (styles: unknown) => styles, absoluteFill: {}, hairlineWidth: 1 },
+        StyleSheet: { flatten: (style: unknown) => Object.assign({}, ...[style].flat(Infinity)), create: (styles: unknown) => styles, absoluteFill: {}, hairlineWidth: 1 },
         Text: 'Text', View: 'View', Pressable: 'Pressable', TouchableOpacity: 'TouchableOpacity',
         Modal: 'Modal', ScrollView: 'ScrollView',
         Easing: { bezier: () => (t: number) => t },
