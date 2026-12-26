@@ -284,9 +284,10 @@ kartlar seçildikten sonra **Diğer** › **Kartları sıfırla…** komutu kull
 ## Uygulamayı silmeden önce
 
 Yedekler uygulamanın içinde saklandığı için **uygulama silindiğinde koleksiyon ve bütün yedekler
-birlikte silinmektedir.** Hesap eşitlemesi açıksa kartlar ve çalışma geçmişi, uygulama yeniden
-kurulup aynı hesapla giriş yapıldığında ve eşitleme açıldığında geri gelmektedir; medya dosyaları ve yedekler bu yolla
-geri gelmemektedir. Uygulama silinmeden veya telefon değiştirilmeden önce koleksiyon **.colpkg**
+birlikte silinmektedir.** Hesap eşitlemesi açıksa kartlar, çalışma geçmişi ve notlardaki fotoğraf
+ve sesler, uygulama yeniden kurulup aynı hesapla giriş yapıldığında ve eşitleme açıldığında geri
+gelmektedir. Yedekler ve hesap ekranında eşitlenmediği yazılan dosyalar ile notlar bu yolla geri
+gelmemektedir. Uygulama silinmeden veya telefon değiştirilmeden önce koleksiyon **.colpkg**
 olarak dışa aktarılmalı ve dosya iCloud Drive'a, bir bilgisayara veya başka güvenli bir yere
 kaydedilmelidir. Dosya daha sonra **İçe aktar** ile geri yüklenebilmektedir.
 

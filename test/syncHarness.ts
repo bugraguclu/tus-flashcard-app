@@ -1,6 +1,7 @@
 // Two (or more) devices against one in-process sync server, each with its own real SQLite
 // collection, running the app's own lib/ code (docs/HESAP_SENKRON.md §9.1: "the real bar is the
 // same invariants on two sql.js clients with the real lib/ code").
+import { SYNC_MAX_BODY_BYTES } from '../lib/syncContract';
 import type { SqlJsStatic } from 'sql.js';
 import { AccountStore } from '../server/account/store.ts';
 import { SyncService } from '../server/account/sync.ts';
@@ -97,11 +98,25 @@ export class TestClient {
 
     readonly transport: SyncTransport = {
         state: async (): Promise<SyncStateReply> => this.call(() => this.world.service.state(this.world.userId, this.deviceId, this.name, SYNC_FORMAT)),
-        push: async (body: PushRequest): Promise<PushReply> => this.call(() => this.world.service.push(this.world.userId, this.deviceId, body as never)),
+        push: async (body: PushRequest): Promise<PushReply> => this.call(() => {
+            // As the server's HTTP layer refuses it.
+            if (Buffer.byteLength(JSON.stringify(body)) > SYNC_MAX_BODY_BYTES) throw Object.assign(new Error('too large'), { code: 'payload_too_large' });
+            return this.world.service.push(this.world.userId, this.deviceId, body as never);
+        }),
         pull: async (since: number, cursor: string | null): Promise<PullReply> =>
             this.call(() => this.world.service.pull(this.world.userId, this.deviceId, String(since), cursor)),
         wait: async (since: number): Promise<WaitReply> => this.call(() => this.world.service.wait(this.world.userId, this.deviceId, String(since))) as never,
     };
+
+    /** Makes this device's collection the one app code sees. */
+    protected activate(): void {
+        this.holder.db = this.db;
+    }
+
+    /** One request to the server, with this device's connection and faults. */
+    protected request<T>(work: () => T): T {
+        return this.call(work);
+    }
 
     private call<T>(work: () => T): T {
         if (!this.online) throw new TransportError('offline');

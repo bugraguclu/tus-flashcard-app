@@ -33,8 +33,9 @@ describe('server replies', () => {
             operatorName: '',
             contactEmail: '',
             sync: false,
+            syncMedia: false,
         });
-        expect(parseServiceConfig({ registrationOpen: true, emailReady: true, emailVerificationRequired: false, sync: true })?.sync).toBe(true);
+        expect(parseServiceConfig({ registrationOpen: true, emailReady: true, emailVerificationRequired: false, sync: true })).toMatchObject({ sync: true, syncMedia: false });
         expect(parseServiceConfig({ registrationOpen: 'yes' })).toBeNull();
     });
 

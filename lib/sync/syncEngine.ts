@@ -1,7 +1,12 @@
 import { AppState, Platform, type AppStateStatus } from 'react-native';
 import { flushDatabaseWrites, getDB, isPrimaryTab } from '../db';
 import { CATALOG_PACK_ID } from '../catalogRows';
-import type { ApplySummary } from './syncApply';
+import { mediaFiles } from '../mediaFiles';
+import { onMediaChanged } from '../mediaStore';
+import { createMediaTransport } from './mediaApi';
+import { MediaEngine, NO_MEDIA_STATUS, noteFilesChanged, type MediaSyncStatus } from './mediaEngine';
+import { forgetLocalMedia } from './mediaState';
+import { emptySummary, type ApplySummary } from './syncApply';
 import { createSyncTransport } from './syncApi';
 import { createEnv, markEverything, outboxCount, type SyncEnv } from './syncCapture';
 import { SyncClock } from './syncClock';
@@ -13,10 +18,12 @@ import {
     installCaptureTriggers,
     maxDirtySeq,
     removeCaptureTriggers,
+    setDeviceNumber,
     setMeta,
     syncTablesExist,
     type SyncDb,
 } from './syncDb';
+import { heldObjects, type HeldObject } from './syncHeld';
 import { errorCode, runSyncRound, type SyncTransport } from './syncRun';
 
 /*
@@ -39,6 +46,10 @@ export interface SyncStatus {
     errorCode: string | null;
     /** A backup taken before a large wave of deletions from another device. */
     backupBeforeDeletion: boolean;
+    /** Objects too large to send, kept back until they change. */
+    held: HeldObject[];
+    /** The notes' pictures and sounds, synced beside the collection. */
+    media: MediaSyncStatus;
 }
 
 export interface SyncAccount {
@@ -46,12 +57,17 @@ export interface SyncAccount {
     clientLabel: string;
     userId: string;
     getToken: () => string | null;
+    /** The server keeps the notes' files too. */
+    media: boolean;
 }
 
-const IDLE_STATUS: SyncStatus = { enabled: false, phase: 'off', lastSyncedAt: null, pending: 0, errorCode: null, backupBeforeDeletion: false };
+const IDLE_STATUS: SyncStatus = {
+    enabled: false, phase: 'off', lastSyncedAt: null, pending: 0, errorCode: null, backupBeforeDeletion: false, held: [], media: NO_MEDIA_STATUS,
+};
 const WRITE_SETTLE_MS = 1_500;
 const POLL_MS = 1_000;
 const MAX_BACKOFF_MS = 60_000;
+const NOTES_SETTLED_MS = 60_000;
 const VERIFY_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
 let status: SyncStatus = IDLE_STATUS;
@@ -67,6 +83,11 @@ let rerun = false;
 let roundTimer: ReturnType<typeof setTimeout> | null = null;
 let pollTimer: ReturnType<typeof setInterval> | null = null;
 let waitAbort: AbortController | null = null;
+let media: MediaEngine | null = null;
+let mediaAbort: AbortController | null = null;
+let watchingFiles = false;
+/** When the last note round went through: right after it, what no note uses is really unused. */
+let notesSettledAt = 0;
 let backoffMs = 0;
 let lastSeenSeq = 0;
 let appStateSubscription: { remove(): void } | null = null;
@@ -140,7 +161,7 @@ function buildEnv(handle: SyncDb, dev: number): SyncEnv {
 function refreshPending(): void {
     if (!env) return;
     const dirty = maxDirtySeq(env.db) > 0 ? 1 : 0;
-    setStatus({ pending: outboxCount(env.db) + dirty });
+    setStatus({ pending: outboxCount(env.db) + dirty, held: heldObjects(env.db) });
 }
 
 async function backupBeforeDeletion(): Promise<void> {
@@ -165,6 +186,7 @@ async function runRound(): Promise<void> {
     const handle = env.db;
     setStatus({ phase: 'syncing' });
     try {
+        await media?.nameNewFiles();
         const result = await runSyncRound(env, transport, { beforeLargeDeletion: backupBeforeDeletion });
         await flushDatabaseWrites();
         const now = Date.now();
@@ -172,6 +194,7 @@ async function runRound(): Promise<void> {
         backoffMs = 0;
         lastSeenSeq = maxDirtySeq(handle);
         setStatus({ phase: 'idle', lastSyncedAt: now, errorCode: null });
+        notesSettledAt = now;
         if (result.summary.changed.size > 0) {
             for (const listener of appliedListeners) listener(result.summary);
         }
@@ -181,7 +204,9 @@ async function runRound(): Promise<void> {
             markEverything(handle);
             scheduleRound(10_000);
         }
+        media?.afterNotes();
     } catch (error) {
+        notesSettledAt = 0;
         const code = errorCode(error);
         const offline = code === 'offline' || code === 'timeout' || code === 'rate_limited';
         backoffMs = Math.min(MAX_BACKOFF_MS, backoffMs ? backoffMs * 2 : 5_000);
@@ -191,6 +216,12 @@ async function runRound(): Promise<void> {
     } finally {
         refreshPending();
     }
+}
+
+/** The learner asked: notes first, then their files, whatever failed before. */
+export async function syncEverything(): Promise<void> {
+    await syncNow();
+    await media?.retryNow();
 }
 
 /** Runs a round now, or right after the one in progress. */
@@ -244,6 +275,7 @@ async function waitUntilStopped(): Promise<void> {
             const since = getNumberMeta(env.db, 'since', 0);
             const reply = await transport.wait(since, controller.signal);
             if (!running) return;
+            media?.remoteHead(reply.media);
             if (reply.changed) await syncNow();
         } catch {
             if (!running) return;
@@ -256,6 +288,7 @@ function onAppState(next: AppStateStatus): void {
     if (!running) return;
     if (next === 'active') {
         void syncNow();
+        void media?.retryNow();
         void waitLoop();
     } else if (next === 'background') {
         // iOS gives a few seconds: send what is waiting; the rest goes on the next launch.
@@ -285,11 +318,60 @@ function startLoops(): void {
         };
         document.addEventListener('visibilitychange', visibilityHandler);
     }
+    startMedia();
     void syncNow();
     void waitLoop();
 }
 
+/** Renamed files changed these notes: the screens reload them, as after another device's edit. */
+function notesRenamed(noteIds: ReadonlySet<number>): void {
+    const summary = emptySummary();
+    summary.changed.set('note', new Set([...noteIds].map(String)));
+    for (const id of noteIds) summary.notes.add(id);
+    for (const listener of appliedListeners) listener(summary);
+}
+
+function startMedia(): void {
+    if (!env || !account?.media) return;
+    notesSettledAt = 0;
+    mediaAbort = new AbortController();
+    media = new MediaEngine({
+        env,
+        transport: createMediaTransport({ ...httpOptions(account, env.db), signal: mediaAbort.signal }),
+        files: mediaFiles,
+        flush: flushDatabaseWrites,
+        onStatus: (next) => setStatus({ media: next }),
+        onNotesChanged: notesRenamed,
+        notesSettled: () => Date.now() - notesSettledAt < NOTES_SETTLED_MS,
+    });
+    setStatus({ media: { ...NO_MEDIA_STATUS, on: true } });
+}
+
+function stopMedia(): void {
+    media?.stop();
+    media = null;
+    mediaAbort?.abort();
+    mediaAbort = null;
+}
+
+/** A file written or removed while this collection belongs to an account is looked at again. */
+function watchFiles(): void {
+    if (watchingFiles) return;
+    watchingFiles = true;
+    onMediaChanged((names) => {
+        try {
+            const handle = db();
+            if (!syncedAccountId(handle)) return;
+            noteFilesChanged(handle, names);
+            media?.filesChanged(names);
+        } catch (error) {
+            console.warn('[Sync] a changed file could not be noted:', error);
+        }
+    });
+}
+
 function stopLoops(): void {
+    stopMedia();
     running = false;
     if (roundTimer) clearTimeout(roundTimer);
     if (pollTimer) clearInterval(pollTimer);
@@ -303,14 +385,13 @@ function stopLoops(): void {
     visibilityHandler = null;
 }
 
+function httpOptions(next: SyncAccount, handle: SyncDb) {
+    return { baseUrl: next.baseUrl, clientLabel: next.clientLabel, deviceId: deviceIdFor(handle), getToken: next.getToken };
+}
+
 function connect(next: SyncAccount, handle: SyncDb): void {
     account = next;
-    transport = createSyncTransport({
-        baseUrl: next.baseUrl,
-        clientLabel: next.clientLabel,
-        deviceId: deviceIdFor(handle),
-        getToken: next.getToken,
-    });
+    transport = createSyncTransport(httpOptions(next, handle));
 }
 
 /**
@@ -319,6 +400,7 @@ function connect(next: SyncAccount, handle: SyncDb): void {
  */
 export function configureSync(next: SyncAccount | null): void {
     const handle = db();
+    if (isPrimaryTab()) watchFiles();
     if (!next || !isPrimaryTab()) {
         stopLoops();
         account = next;
@@ -332,14 +414,25 @@ export function configureSync(next: SyncAccount | null): void {
         setStatus({ ...IDLE_STATUS, enabled: false });
         return;
     }
-    if (running && account?.userId === next.userId) return;
+    if (running && account?.userId === next.userId && account.media === next.media) return;
+    stopLoops();
+    // Tables added by a newer version, on a collection that has synced for a while.
+    ensureSyncTables(handle);
     connect(next, handle);
     installCaptureTriggers(handle);
     env = buildEnv(handle, getNumberMeta(handle, 'dev', 0));
     const last = getNumberMeta(handle, 'lastSync', 0);
-    setStatus({ enabled: true, phase: 'idle', lastSyncedAt: last || null, errorCode: null });
+    setStatus({ ...IDLE_STATUS, enabled: true, phase: 'idle', lastSyncedAt: last || null });
     refreshPending();
     startLoops();
+}
+
+/**
+ * Turning sync on or off is written at once: a browser otherwise saves a moment later, and closing
+ * the page in that moment would undo the choice. A failed save is reported by the database itself.
+ */
+async function saveChoice(): Promise<void> {
+    await flushDatabaseWrites().catch(() => undefined);
 }
 
 /**
@@ -358,7 +451,9 @@ export async function enableSync(next: SyncAccount): Promise<void> {
     connect(next, handle);
     const state = await transport!.state();
     const firstLink = previousUser !== next.userId || !getMeta(handle, 'dev');
-    setMeta(handle, 'dev', String(state.dev));
+    setDeviceNumber(handle, state.dev);
+    // Files may have changed while sync was off, with nobody watching them.
+    forgetLocalMedia(handle);
     setMeta(handle, 'user', next.userId);
     setMeta(handle, 'enabled', '1');
     installCaptureTriggers(handle);
@@ -368,6 +463,7 @@ export async function enableSync(next: SyncAccount): Promise<void> {
     // is nothing, so the whole collection goes up, each row stamped with when it last changed.
     markEverything(handle, { link: firstLink });
     setMeta(handle, 'lastVerify', String(Date.now()));
+    await saveChoice();
     setStatus({ enabled: true, phase: 'idle', errorCode: null, backupBeforeDeletion: false });
     stopLoops();
     startLoops();
@@ -380,6 +476,7 @@ export function disableSync(): void {
     if (syncTablesExist(handle)) {
         setMeta(handle, 'enabled', '0');
         removeCaptureTriggers(handle);
+        void saveChoice();
     }
     env = null;
     setStatus({ ...IDLE_STATUS });

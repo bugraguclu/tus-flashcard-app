@@ -7,39 +7,12 @@ import { isAccountRequestError } from '../../lib/accountApi';
 import { accountErrorMessage } from '../../lib/accountMessages';
 import { confirm } from '../../lib/confirm';
 import type { SyncDeviceInfo } from '../../lib/syncContract';
-import type { SyncStatus } from '../../lib/sync/syncEngine';
 import { Button } from '../ui/Button';
 import { Section } from '../ui/Card';
 import { Notice } from '../ui/Feedback';
 import { ListRow } from '../ui/Rows';
-
-type Localize = (turkish: string, english: string) => string;
-
-/** `az önce`, `3 sn önce`, `12 dk önce`, `2 sa önce`, then the date. */
-export function syncedAgo(at: number, now: number, l: Localize): string {
-    const seconds = Math.max(0, Math.round((now - at) / 1000));
-    if (seconds < 5) return l('az önce', 'just now');
-    if (seconds < 60) return l(`${seconds} sn önce`, `${seconds} s ago`);
-    const minutes = Math.round(seconds / 60);
-    if (minutes < 60) return l(`${minutes} dk önce`, `${minutes} min ago`);
-    const hours = Math.round(minutes / 60);
-    if (hours < 24) return l(`${hours} sa önce`, `${hours} h ago`);
-    return new Date(at).toLocaleDateString();
-}
-
-/** The status line (§13, phase 2): "Eşitlendi · 3 sn önce" or "12 değişiklik bekliyor". */
-export function syncStatusLine(status: SyncStatus, now: number, l: Localize): string {
-    if (status.phase === 'syncing') return l('Eşitleniyor…', 'Syncing…');
-    if (status.phase === 'offline') {
-        return status.pending > 0
-            ? l(`Çevrimdışı · ${status.pending} değişiklik bekliyor`, `Offline · ${status.pending} changes waiting`)
-            : l('Çevrimdışı · bağlantı gelince eşitlenecek', 'Offline · will sync when connected');
-    }
-    if (status.phase === 'error') return l('Eşitlenemedi · yeniden denenecek', 'Couldn’t sync · will try again');
-    if (status.pending > 0) return l(`${status.pending} değişiklik bekliyor`, `${status.pending} changes waiting`);
-    if (status.lastSyncedAt) return l(`Eşitlendi · ${syncedAgo(status.lastSyncedAt, now, l)}`, `Synced · ${syncedAgo(status.lastSyncedAt, now, l)}`);
-    return l('Henüz eşitlenmedi', 'Not synced yet');
-}
+import { HeldObjectsSection, MediaSyncNotices, MediaSyncRow } from './SyncDetails';
+import { syncStatusLine, syncedAgo } from './syncText';
 
 /**
  * The account page's sync section: turning sync on (the first link, which says what it will
@@ -115,6 +88,17 @@ export default function AccountSyncSection() {
         ? accountErrorMessage(sync.status.errorCode as never, l)
         : null;
 
+    // A server that does not keep files yet leaves them where they were added.
+    const filesNote = sync.syncsMedia
+        ? l(
+            'Notlarına eklediğin fotoğraf ve sesler de eşitlenir.',
+            'Photos and audio you add to your notes sync too.',
+        )
+        : l(
+            'Eklediğin fotoğraf ve ses dosyaları eşitlenmez; eklendikleri cihazda kalır.',
+            'Photos and audio you add do not sync; they stay on the device you added them on.',
+        );
+
     return (
         <View style={styles.stack}>
             {error ? <Notice tone="danger">{error}</Notice> : null}
@@ -130,17 +114,18 @@ export default function AccountSyncSection() {
                 </Notice>
             ) : null}
             {statusError ? <Notice tone="warning">{statusError}</Notice> : null}
+            {sync.status.enabled ? <MediaSyncNotices media={sync.status.media} /> : null}
             <Section
                 label={l('iPhone ve web eşitleme', 'iPhone and web sync')}
-                footnote={sync.status.enabled
+                footnote={`${sync.status.enabled
                     ? l(
-                        'Kartların, çalışma geçmişin, destelerin, öğrenme ayarların ve Kronometre’n hesabında saklanır ve cihazların arasında kendiliğinden eşitlenir. Görünüm, hareket ve bildirim ayarları her cihazda ayrı kalır. Katalog içeriği hesaba gönderilmez; yalnızca ilerlemen eşitlenir. Eklediğin fotoğraf ve ses dosyaları eşitlenmez; eklendikleri cihazda kalır.',
-                        'Your cards, study history, decks, learning settings and Kronometre are kept in your account and sync between your devices on their own. Display, gesture and notification settings stay separate on each device. Catalog content is never sent; only your progress syncs. Photos and audio you add do not sync; they stay on the device you added them on.',
+                        'Kartların, çalışma geçmişin, destelerin, öğrenme ayarların ve Kronometre’n hesabında saklanır ve cihazların arasında kendiliğinden eşitlenir. Görünüm, hareket ve bildirim ayarları her cihazda ayrı kalır. Katalog içeriği hesaba gönderilmez; yalnızca ilerlemen eşitlenir.',
+                        'Your cards, study history, decks, learning settings and Kronometre are kept in your account and sync between your devices on their own. Display, gesture and notification settings stay separate on each device. Catalog content is never sent; only your progress syncs.',
                     )
                     : l(
-                        'Açarsan aynı hesapla giriş yaptığın iPhone ve tarayıcı aynı kartları, ilerlemeyi ve Kronometre’yi gösterir. Kapalıyken kartların yalnızca bu cihazda kalır. Eklediğin fotoğraf ve ses dosyaları eşitlenmez; eklendikleri cihazda kalır.',
-                        'Turned on, the iPhone and browsers signed in to this account show the same cards, progress and Kronometre. Turned off, your cards stay only on this device. Photos and audio you add do not sync; they stay on the device you added them on.',
-                    )}
+                        'Açarsan aynı hesapla giriş yaptığın iPhone ve tarayıcı aynı kartları, ilerlemeyi ve Kronometre’yi gösterir. Kapalıyken kartların yalnızca bu cihazda kalır.',
+                        'Turned on, the iPhone and browsers signed in to this account show the same cards, progress and Kronometre. Turned off, your cards stay only on this device.',
+                    )} ${filesNote}`}
             >
                 {sync.status.enabled ? (
                     <>
@@ -150,6 +135,7 @@ export default function AccountSyncSection() {
                             chevron={false}
                             accessory={sync.status.phase === 'syncing' ? <ActivityIndicator size="small" color={colors.textSecondary} /> : undefined}
                         />
+                        <MediaSyncRow media={sync.status.media} />
                         <ListRow title={l('Şimdi eşitle', 'Sync now')} onPress={() => { void sync.syncNow(); }} chevron={false} disabled={sync.status.phase === 'syncing'} />
                         <ListRow title={l('Cihazlarım', 'My devices')} onPress={() => setDevicesOpen((open) => !open)} expanded={devicesOpen} />
                         {devicesOpen ? (devices ?? []).map((device) => (
@@ -172,6 +158,7 @@ export default function AccountSyncSection() {
                     />
                 )}
             </Section>
+            {sync.status.enabled ? <HeldObjectsSection held={sync.status.held} /> : null}
         </View>
     );
 }

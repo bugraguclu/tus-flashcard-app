@@ -10,7 +10,8 @@ import {
 } from '../syncContract';
 import { applyRemote, countDeletions, emptySummary, type ApplySummary } from './syncApply';
 import { acknowledge, captureChanges, dropShadow, markEverything, readOutbox, readShadow, type SyncEnv } from './syncCapture';
-import { getMeta, getNumberMeta, inTransaction, setMeta, withGuard } from './syncDb';
+import { getMeta, getNumberMeta, inTransaction, setDeviceNumber, setMeta, withGuard } from './syncDb';
+import { holdOversized, pushAround } from './syncHeld';
 import { reidLocalObject } from './syncReid';
 
 /*
@@ -146,6 +147,7 @@ function applyPushAnswer(env: SyncEnv, reply: PushReply, summary: ApplySummary):
 
 async function pushOutbox(env: SyncEnv, transport: SyncTransport, summary: ApplySummary, now: () => number): Promise<number> {
     const { db } = env;
+    holdOversized(db);
     const { parts, entries } = readOutbox(db, SYNC_PART_BYTES);
     if (parts.length === 0) return 0;
     // A very large outbox (a first link of years of reviews) goes as several batches, each merged
@@ -183,6 +185,24 @@ async function pushOutbox(env: SyncEnv, transport: SyncTransport, summary: Apply
     return entries.reduce((total, part) => total + part.length, 0);
 }
 
+/** After the server refused a push as too large: each part on its own, around the object at fault. */
+async function pushAroundOversized(env: SyncEnv, transport: SyncTransport, summary: ApplySummary, now: () => number): Promise<number> {
+    const { parts, entries } = readOutbox(env.db, SYNC_PART_BYTES);
+    let pushed = 0;
+    for (let index = 0; index < parts.length; index += 1) {
+        pushed += await pushAround(env.db, parts[index], entries[index], async (objs, sent) => {
+            const sentAt = now();
+            const reply = await transport.push({ format: SYNC_FORMAT, objs });
+            env.clock.calibrate(reply.now, sentAt, now());
+            acknowledge(env.db, sent);
+            for (const entry of sent) env.clock.accepted(entry.hlc);
+            env.clock.save();
+            applyPushAnswer(env, reply, summary);
+        }, (error) => errorCode(error) === 'payload_too_large');
+    }
+    return pushed;
+}
+
 async function pushWithRecovery(env: SyncEnv, transport: SyncTransport, summary: ApplySummary, now: () => number): Promise<number> {
     for (let attempt = 0; ; attempt += 1) {
         try {
@@ -196,10 +216,11 @@ async function pushWithRecovery(env: SyncEnv, transport: SyncTransport, summary:
                 continue;
             }
             if (code === 'batch_expired') continue;
+            if (code === 'payload_too_large') return await pushAroundOversized(env, transport, summary, now);
             if (code === 'device_unknown') {
                 const state = await transport.state();
                 env.dev = state.dev;
-                setMeta(env.db, 'dev', String(state.dev));
+                setDeviceNumber(env.db, state.dev);
                 continue;
             }
             throw error;

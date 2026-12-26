@@ -137,8 +137,9 @@ Sonuçlar deste, etiket veya bayrağa göre de daraltılabilir. Bkz.
 ### Telefon değiştirirken kartlar nasıl taşınır?
 
 Hesap eşitlemesi açıksa yeni telefonda aynı hesapla giriş yapılıp eşitleme açıldığında kartlar,
-çalışma geçmişi ve TUS Kartları paketindeki ilerleme hesapla gelmektedir; fotoğraf ve ses
-dosyaları eşitlenmemektedir. Eşitleme kullanılmıyorsa şu adımlar izlenir:
+notlardaki fotoğraf ve sesler, çalışma geçmişi ve TUS Kartları paketindeki ilerleme hesapla
+gelmektedir. Eski telefon silinmeden önce **Hesap** ekranındaki **Durum** ile **Fotoğraf ve
+sesler** satırlarında **Eşitlendi** yazdığı görülmelidir. Eşitleme kullanılmıyorsa şu adımlar izlenir:
 
 1. Eski telefonda **Desteler › ••• › Dışa aktar** ekranı açılır ve bütün desteler seçiliyken **Anki Koleksiyon
    Paketi (.colpkg)** biçimiyle, **Medyayı dahil et** açık olarak dışa aktarma yapılır.
@@ -159,6 +160,28 @@ derlemelerde **Hesap** ekranında **Eşitlemeyi aç** seçildiğinde kartlar ve 
 ile web arasında eşitlenmektedir; ayrıntılar [Veriler nerede durur?](01-welcome.md#your-data)
 bölümündedir. Eşitleme açık değilse kartlar başka bir cihaza veya Anki'ye dosyayla taşınmaktadır. Bkz.
 [Anki ile birlikte kullanma](19-using-with-anki.md#using-both).
+
+<a id="sync-media"></a>
+### Fotoğraf ve sesler eşitlenmekte midir?
+
+Eşitleme açıkken notlara eklenen veya bir desteyle içe aktarılan fotoğraf ve sesler de cihazlar
+arasında eşitlenmektedir. Dosyalar notlardan sonra gelebildiği için bir görsel diğer cihazda kısa
+bir süre eksik görünebilmekte, indiğinde kartta kendiliğinden belirmektedir. Kullanılan alan ve
+hesabın sınırı **Hesap** ekranındaki **Fotoğraf ve sesler** satırında yer almaktadır.
+
+Tek dosya sınırını aşan veya hesapta yer kalmadığı için gönderilemeyen dosyalar aynı ekranda
+bildirilmekte ve yalnızca bulundukları cihazda kalmaktadır; notlar bu durumda da eşitlenmektedir.
+İki cihazda aynı adı taşıyan farklı iki dosya varsa ikisi de korunmakta, birinin adına kısa bir ek
+gelmektedir. Hiçbir notun kullanmadığı dosya sunucudan 30 gün sonra silinmektedir.
+
+<a id="sync-large-note"></a>
+### Bir not neden "Eşitlenmeyen büyük notlar" bölümünde görünmektedir?
+
+Bir not en fazla 2 MB olarak eşitlenebilmektedir. Bu sınır çoğunlukla, bir görsel dosya olarak
+eklenmek yerine metnin içine yapıştırıldığında aşılmaktadır. Not yalnızca bulunduğu cihazda kalmakta,
+diğer bütün kartlar eşitlenmeye devam etmektedir. Satıra dokunulduğunda not düzenleyicide
+açılmaktadır; görsel silinip fotoğraf düğmesiyle yeniden eklendiğinde not kendiliğinden
+eşitlenmektedir.
 
 <a id="delete-app"></a>
 ### Uygulama silindiğinde ne olur?

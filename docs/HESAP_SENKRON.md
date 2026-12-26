@@ -1,6 +1,6 @@
 # Hesap ve senkron: veri altyapısı
 
-> **Durum (23 Kasım 2026):** Faz 1a, 1b ve 2 uygulandı (§15). Kod `lib/sync/`, `lib/syncContract.ts`, `contexts/SyncContext.tsx`, `components/account/AccountSyncSection.tsx` ve sunucuda `server/account/sync*.ts`. Eşitleme isteğe bağlıdır (Ayarlar › Hesap › Eşitlemeyi aç) ve yalnızca `/v1/session` yanıtında `sync: true` diyen bir sunucuyla görünür. Faz 3 (medya) ve 4 (erişim hakları) yapılmadı. Tasarımın ilk doğrulama araçları `scripts/sync-verification/` klasöründe; asıl doğrulama artık gerçek uygulama koduyla çalışan testler (§15.3).
+> **Durum (23 Kasım 2026):** Faz 1a, 1b ve 2 uygulandı (§15). Kod `lib/sync/`, `lib/syncContract.ts`, `contexts/SyncContext.tsx`, `components/account/AccountSyncSection.tsx` ve sunucuda `server/account/sync*.ts`. Eşitleme isteğe bağlıdır (Ayarlar › Hesap › Eşitlemeyi aç) ve yalnızca `/v1/session` yanıtında `sync: true` diyen bir sunucuyla görünür. Faz 3 (fotoğraf ve sesler) 26 Aralık 2026'da uygulandı (§17); Faz 4 (erişim hakları) yapılmadı. Tasarımın ilk doğrulama araçları `scripts/sync-verification/` klasöründe; asıl doğrulama artık gerçek uygulama koduyla çalışan testler (§15.3).
 
 ## 1. Hedef
 
@@ -308,7 +308,7 @@ CREATE TABLE media (name TEXT PRIMARY KEY, sha256 BLOB NOT NULL, size INTEGER NO
 | `GET /v1/sync/pull?since=&cursor=` | `usn > since` olan nesneler ve cevaplar. Sayfa sınırı (`usn`, tür, kimlik) imleciyle, bir `usn` grubunu bölmeden. |
 | `GET /v1/sync/wait?since=` | Uzun yoklama: en fazla 25 sn. Değişiklik gelince hemen döner; değişikliği gönderen cihazı uyandırmaz. |
 | `POST /v1/sync/verify` | Günlük sağlama turu (§8.4) |
-| `POST /v1/media/check`, `POST /v1/media/urls` | Eksik dosyaları bulur; yükleme ve indirme için imzalı URL verir |
+| `POST /v1/media/check`, `POST /v1/media/urls` | Eksik dosyaları bulur; yükleme ve indirme için imzalı URL verir (uygulanan uçlar farklı: §17.1) |
 | `GET /v1/devices`, `DELETE /v1/devices/:id` | Cihazlarım, uzaktan çıkış |
 | `GET /v1/account/export` | KVKK md. 11 kapsamında dışa aktarma |
 | `GET /v1/entitlements`, `POST /v1/webhooks/revenuecat` | Erişim hakları |
@@ -343,6 +343,15 @@ Sonuç uyuşmazsa 256 kovaya inilir ve yalnızca farklı kovaların satırları 
 **Geri dönüş ve dönem (epoch).** Her koleksiyon dosyasının `meta` tablosunda rastgele bir `epoch` vardır; her yanıt onu taşır. Yedek kopyasına her seferinde **yeni** bir dönem yazılır. Yedekten geri dönülünce cihaz ya dönemin değiştiğini ya da sunucu `usn`'sinin kendi gördüğünün altına düştüğünü görür (`serverWentBack`, `lib/sync/syncRun.ts`). O zaman `since`'i sıfırlayıp kopyanın tamamını çeker, ardından gölgesiyle eşleşen her grubu **kendi eski damgasıyla** yeniden gönderir (`resend` kipi). Hiçbir yerel değer silinmez ya da yeniymiş gibi damgalanmaz; sunucu kopyanın kaybettiklerini geri alır, cihazlar yeniden aynı veride buluşur (`lib/sync/syncServerRestore.test.ts`). Uzun yoklama da `usn < since` gördüğünde hemen döner.
 
 **Sınırlar.** Bir partide en fazla 64 MB bekletilir (istemci 40 parçadan, yaklaşık 30 MB'tan büyük gönderimi ayrı partilere böler); bir nesnede en fazla 2.000 grup ve 2 MB; çekme sayfası 4 MB'ta biter. Kota satırlardan ölçülür (`page_count − freelist_count`), WAL `journal_size_limit` ile 4 MB'a döner ve büyük partiden sonra katlanır.
+
+### 8.6 Sınırı aşan nesne
+
+Bir istek en fazla 2 MB taşır ve sunucu bundan büyük nesne tutmaz. Metnine büyük bir görsel yapıştırılmış bir not bu sınırı aşabilir. Böyle bir nesne tek başına **bekletilir** (`lib/sync/syncHeld.ts`, `sync_held` tablosu):
+
+- Her gönderimden önce sınırı aşan nesneler ayrılır; geri kalan her şey eşitlenmeye devam eder. Gönderim kuyruğu parçalara nesne sınırında ve UTF-8 bayt sayısıyla bölünür.
+- Sunucu yine de `payload_too_large` derse gönderim ikiye bölünerek yinelenir; tek başına sığmayan nesne bekletilir. Böylece sınırı daha düşük bir sunucu da hesabı durduramaz.
+- Bekletilen nesne içeriği değişince yeniden denenir. Silinirse yalnızca silinmesi gönderilir.
+- Hesap ekranı bekletilen notu adıyla ve boyutuyla gösterir; satıra dokununca not düzenleyicide açılır.
 
 ## 9. Doğrulama
 
@@ -490,7 +499,7 @@ Medya imzalı URL arayüzünün arkasında tutulur. Türkiye'de barındırılır
 | 1a | **Ağ olmadan, cihazın içinde:** tetikleyicilerle yakalama, kalıcı HLC, gölge, kodlayıcı (alan kimlikleri, deste yolu, askı/gömme ayrımı), not tipi alanlarına kalıcı kimlik, ayar sınıflandırması, `syncIdent` ve `sync_ident`, kuyruk defterinin taşınması, saat 0'daki varsayılanlar | Her yazma yolunun yakalandığını kanıtlayan testler; `npm run quality` |
 | 1b | Gönderme, çekme ve uzun yoklama; sunucu birleştirmesi, kimlik denetimi, kazananlar, saat sınırı, parçalı gönderim, sağlama turu | §9.1'deki değişmezler iki sql.js istemcisi ve gerçek `lib/` koduyla, rastgele işlem dizilerinde |
 | 2 | Kesintisizlik ve arayüz: durum satırı ("Eşitlendi · 3 sn önce" ya da "12 değişiklik bekliyor"), Cihazlarım, ilk bağlanma bilgisi, büyük gelen silmeden önce yedek | iPhone + web canlı testi (`docs/IOS_RELEASE_CHECKLIST.md`) |
-| 3 | Medya: imzalı URL'ler, webde ihtiyaç anında indirme, kotalar, ad çakışması | Medya çakışma ve silme testleri |
+| 3 | Medya: kotalar, ad çakışması, yarıda kalan aktarım (uygulandı, §17; imzalı URL ve webde ihtiyaç anında indirme olmadan) | Medya çakışma ve silme testleri |
 | 4 | Erişim hakları: RevenueCat webhook, BKA'nın webde hakkı olana sunucudan verilmesi | Satın alma ve iade testleri |
 
 Zamanlama, cevap kaydı, içe aktarma ve geri yükleme AGENTS'ta veri güvenliği sınırı olarak geçiyor. Bu yüzden Faz 1a'dan önce bu yolların bugünkü davranışını sabitleyen testler yazılmalı.
@@ -500,7 +509,7 @@ Zamanlama, cevap kaydı, içe aktarma ve geri yükleme AGENTS'ta veri güvenliğ
 1. **Sunucu yeri:** Türkiye mi, AB mi? Hetzner'de yeni sunucu açmak şu an kısıtlı (§11), KVKK ayrıntısı §12'de.
 2. **Web oturumu:** HttpOnly çerez mi (önerim), `localStorage`'da belirteç mi?
 3. **BKA webde:** Hakkı olana sunucudan mı verilsin (önerim)? Webde de satış yapılacak mı?
-4. **Medya:** Kota 1 GB mı olsun (önerim)? Medya senkronu herkese mi açık olsun, yalnızca BKA sahiplerine mi?
+4. **Medya:** Kota sunucu ayarıdır (`ACCOUNT_MEDIA_QUOTA_MB`); varsayılan, dosyalar sunucunun kendi diskinde durduğu için temkinli tutuldu: 250 MB (§17.6). İlk tasarım 1 GB öneriyordu. Medya şu an eşitlemeyi açan herkese açık.
 5. **Başlangıç dalı:** Hesap kodu `next-step`'te; senkron işi orada mı başlasın?
 6. **Ayar listesi:** §4.3'teki sınıflandırma uygun mu?
 7. **Aynı adlı desteler:** Birleştirilsin mi (önerim, doğrulandı), yoksa ikincisi "(2)" ekiyle ayrı mı kalsın?
@@ -560,11 +569,81 @@ Zamanlama, cevap kaydı, içe aktarma ve geri yükleme AGENTS'ta veri güvenliğ
 
 ### 15.4 Kalanlar
 
-- Faz 3: medya (fotoğraf ve ses). Bu sürümde notlar eşitlenir, dosyaları eşitlenmez; diğer cihazda resim eksik görünür.
 - Faz 4: BKA erişim hakkının sunucudan verilmesi; webde katalog kurulu değilse katalog ilerlemesi park edilip kurulunca uygulanır.
 - Aynı kart iki cihazda çevrimdışı cevaplanınca `reps`/`lapses`/FSRS belleğinin birleşmiş cevap kaydından yeniden hesaplanması (§6.4 son satırlar) yok; zamanlama son cevaplayan cihazdan gelir, cevap kaydında iki cevap da durur.
 - "Bu cihazdakini at, hesaptakini indir" seçeneği yok; ilk bağlanma her zaman birleştirir.
 - Senkronlanan `timeZone` ayarı (§7.7), HttpOnly çerezli web oturumu (§14.2) ve 180 günlük silme izi temizliği (§6.3) yok. Sunucu yedekleri 5 Aralık 2026'da eklendi (§8.5).
-- 2 MB'tan büyük tek bir nesne (alanına satır içi büyük resim gömülmüş bir not) her turda `payload_too_large` alır ve o hesabın gönderimini durdurur; istemcinin böyle bir nesneyi atlayıp bildirmesi henüz yok.
 - Sunucu yayında değil (Faz 0); gizlilik metni (`docs/privacy.html`) eşitlemeyi anlatacak şekilde güncellendi, ama barındırma yeri ve KVKK aktarım bildirimi (§12) hukukçuyla netleştirilmeli.
-- iPhone'da (expo-sqlite) canlı deneme yapılmadı. Web'de iki ayrı koleksiyonla (aynı uygulama `localhost` ve `127.0.0.1` kökenlerinden, yani iki ayrı IndexedDB) yerel hesap sunucusuna karşı denendi: eşitlemeyi açma, düzenleyiciden eklenen notun diğer cihaza gelmesi, diğer cihazda düzenlenen alanın sayfa yenilenmeden dönmesi; bir cihazdaki yazmadan diğerinde görünmesine 2,4 sn. Bu deneme bir açık buldu ve kapattı: sql.js her IndexedDB kaydında bağlantıyı kapatıp açıyor ve TEMP tetikleyicileri siliyordu (`lib/webDb.ts` artık her dışa aktarmadan hemen sonra yeniden kurar).
+- iPhone'da ilk canlı deneme 26 Aralık 2026'da simülatörde yapıldı (§17.7); gerçek iPhone'da ve hücresel bağlantıda denenmedi. Web'de iki ayrı koleksiyonla (aynı uygulama `localhost` ve `127.0.0.1` kökenlerinden, yani iki ayrı IndexedDB) yerel hesap sunucusuna karşı denendi: eşitlemeyi açma, düzenleyiciden eklenen notun diğer cihaza gelmesi, diğer cihazda düzenlenen alanın sayfa yenilenmeden dönmesi; bir cihazdaki yazmadan diğerinde görünmesine 2,4 sn. Bu deneme bir açık buldu ve kapattı: sql.js her IndexedDB kaydında bağlantıyı kapatıp açıyor ve TEMP tetikleyicileri siliyordu (`lib/webDb.ts` artık her dışa aktarmadan hemen sonra yeniden kurar).
+
+## 17. Fotoğraf ve sesler (26 Aralık 2026)
+
+Notlar bir görsele ya da sese dosya adıyla başvurur. Hesap her adı tek bir dosyanın SHA-256 özetine bağlar; ad kullanımdayken dosyası değişmez. Not eşitlemesi dosyaları beklemez: dosyaların kendi döngüsü, kendi hatası ve kendi durum satırı vardır.
+
+### 17.1 Sunucu
+
+| Yöntem ve yol | İş |
+|---|---|
+| `POST /v1/media/claim` | Adları dosyalara bağlar (en fazla 500). Her ad için `ok` ve sunucudaki bayt sayısı, `conflict` ve adın asıl dosyası, `too_large` ya da `full` döner. |
+| `GET /v1/media/list?since=&cursor=` | `usn > since` olan adlar, 2.000'lik sayfalar |
+| `PUT /v1/media/blob` | 1 MB'lık parça; hangi dosyanın neresi olduğu `X-Media: <sha256>:<konum>` başlığındadır. Yanıt sunucudaki bayt sayısını verir, istemci oradan sürdürür. |
+| `GET /v1/media/blob` | Aynı başlıkla bir parça indirir |
+| `POST /v1/media/release` | Hiçbir notun kullanmadığı adları bırakır |
+
+- Kod `lib/mediaContract.ts` (sözleşme), `server/account/media.ts`, `mediaStore.ts` ve `mediaBackup.ts`.
+- Dosyalar hesap başına bir klasörde, özetleriyle adlandırılır (`media/<hesap>/<ab>/<sha256>`). Aynı dosya hesap içinde bir kez tutulur, hesaplar arasında paylaşılmaz. Adların dizini koleksiyondan ayrı bir `index.sqlite` dosyasındadır; medya koleksiyon işlemlerini beklemez ve bekletmez.
+- Son parçadan sonra dosyanın özeti hesaplanır. Tutmazsa dosya atılır ve `media_corrupt` döner; baştan gönderilir.
+- Yarıda kalan yükleme sunucudaki bayttan sürer. Bir ad değişince diğer cihazların uzun yoklaması uyanır.
+
+### 17.2 Cihazdaki durum
+
+`lib/sync/mediaState.ts`: `sync_media` ad başına buradaki ve hesaptaki özeti, `sync_media_ref` hangi notun hangi alanının hangi adı kullandığını tutar.
+
+Başvuru alan bazında tutulur ve onu bu cihazın mı yazdığını (`mine`) bilir. Bu bilgi değişiklik yakalanırken ve başka cihazın sürümü yazılmadan hemen önce okunur; daha geç okunursa metin gitmiş olabilir. Metinden çıkan kendi başvurumuz da hatırlanır, çünkü eş zamanlı bir düzenleme onu geri getirebilir.
+
+### 17.3 Bir tur
+
+`lib/sync/mediaRun.ts`: hesabın listesini çek → buradaki dosyaların özetini hesapla → adları bağla, çakışanları yeniden adlandır → eksikleri gönder ve indir (aynı anda üç dosya) → kullanılmayanları bırak. Her adım yinelenebilir.
+
+- `mediaEngine.ts` turu not eşitlemesinden sonra, dosya eklenince ve sunucu haber verince başlatır; hata olursa 10 saniyeden 5 dakikaya uzayan aralıklarla yineler.
+- Yeni dosyaların adı, onu kullanan not gönderilmeden önce bağlanır; not bunu en fazla 3 saniye bekler.
+- İnen dosya medya klasörünün dışında birikir (iPhone'da önbellek klasörü, webde `tus-media-incoming`) ve özeti tutunca yerine konur. Uygulama kapanırsa kaldığı bayttan sürer.
+- Bir dosyanın sorunu diğerlerini durdurmaz. Açık kart, dosyası gelince görseli yeniden yükler.
+
+**iPhone'da dosya adları.** iOS, `ş` gibi harfleri ayrıştırılmış biçimde (`s` + çengel) saklar ve öyle listeler. `listStoredMediaFilenames` adları notlardaki bileşik biçime çevirir. Dosya adresi `mediaFileUri` ile kurulur; kodlanmadan verilen `Şekil #3.png` adında `#` ve sonrası atılıyor, `Şekil #4.png` aynı dosyanın üzerine yazılıyordu.
+
+### 17.4 Katalog
+
+BKA paketinin görselleri hesaba hiç gitmez. `lib/catalogMediaFiles.ts` paketin taşıdığı her dosyanın adını ve özetini tutar; bu özetteki dosya, adı ve bulunduğu not ne olursa olsun atlanır. Öğrencinin kendi dosyası katalogdaki bir adı taşıyorsa gönderilmeden yeniden adlandırılır. Paket değişince liste de yenilenmelidir: `lib/catalogMediaFiles.test.ts` paketle karşılaştırır.
+
+### 17.5 Aynı adlı iki farklı dosya
+
+Ad, hesaba önce ulaşan dosyada kalır. Diğer cihaz kendi dosyasını özetinin ilk sekiz hanesiyle yeniden adlandırır (`kalp.png` → `kalp-1a2b3c4d.png`) ve yalnızca **kendi yazdığı** başvuruları yeni ada çevirir; başka cihazdan gelen başvuru hesabın dosyasını gösterir. Yeniden adlandırmayı eş zamanlı bir düzenleme geri alırsa sonraki tur yineler.
+
+### 17.6 Kota, saklama ve yedek
+
+| Ayar | Varsayılan |
+|---|---|
+| `ACCOUNT_MEDIA_QUOTA_MB` | Hesap başına 250 MB |
+| `ACCOUNT_MEDIA_FILE_MB` | Dosya başına 25 MB |
+| `ACCOUNT_MEDIA_MIN_FREE_MB` | Diskte 2.048 MB'tan az yer kalırsa yükleme durur |
+
+- **Bırakma.** Bir adı yalnızca notları az önce eksiksiz eşitlenmiş bir cihaz bırakır; böylece henüz görülmemiş bir notun dosyası silinmez. Bırakılan dosya 30 gün saklanır ve bu sürede kotada sayılır; bir not onu yeniden kullanırsa baştan gönderilmez.
+- **Hesap silinince** dosyalar da silinir, yedek klasöründeki kopyaları sonraki yedek turunda kaldırılır.
+- **Yedek.** Saatlik yedek yalnızca yeni dosyaları ekler, silinenleri kaldırır. Yedek klasörü aynı dosya sistemindeyse dosya bağlanır ve yer kaplamaz; ayrı bir bağlama noktasındaysa (kapsayıcıdaki `/backup` gibi) kopyalanır.
+- **Disk.** En kötü durumda canlı klasör kota × hesap sayısı kadardır, kopyalanan yedek bir o kadar daha, yedek aracının deposu da bunların üzerine eklenir. 250 MB ile kotasını dolduran 100 hesap 25 GB canlı veri ve 25 GB kopya demektir.
+- **Hesap ekranı** "Fotoğraf ve sesler" satırında durumu ve kullanılan yeri, altında sınırı aşan dosyaları adlarıyla, yer kalmamasını ve cihazda yer olmamasını yazar. Medya bilmeyen eski bir sunucuda satır görünmez.
+
+### 17.7 Doğrulama
+
+- `server/account/media.test.ts`: sözleşme, kota, boyut, özet denetimi, kaldığı yerden sürme, bırakma, silme, yedek ve HTTP.
+- `lib/sync/mediaTwoDevices.test.ts`, `mediaEngine.test.ts`, `syncHeld.test.ts`: iki cihaz, gerçek `lib/` kodu.
+- `lib/sync/mediaFuzz.test.ts`: üç cihaz, kayıp istek ve yanıt, çevrimdışılık, aynı adlı dosyalar. Değişmezler: her not doğru görseli gösterir, hiçbir dosya kaybolmaz, katalog dosyası sunucuya ulaşmaz. `MEDIA_FUZZ_RUNS` ve `MEDIA_FUZZ_STEPS` koşuyu büyütür. Bu test eş zamanlı düzenlemede yanlış görsel gösteren beş durumu buldu; §17.2 ve §17.5 bunlara göre yazıldı.
+- `e2e/account-media.spec.ts`: iki tarayıcı ve yerel hesap sunucusu; yarıda kesilen bir yükleme, aynı adlı iki görsel, sınırı aşan not.
+- **iOS simülatörü (26 Aralık 2026, iOS 26.4, expo-sqlite, yerel sunucu):** notlar ve dosyalar iki yönde eşitlendi, aynı adlı iki görsel doğru notlarda kaldı, 2,2 MB'lık not adıyla listelendi ve diğerleri eşitlendi, 9 MB'lık bir ses birkaç saniyede özetlenip gönderildi, 20 MB'lık bir dosya inerken uygulama kapatıldı ve yeniden açılınca doğru özetle tamamlandı. Deneme, "iPhone'da dosya adları" başlığındaki iki hatayı buldu.
+
+### 17.8 Kalanlar
+
+- Webde dosyalar ihtiyaç anında değil, hepsi birden iner.
+- Dosyalar sunucunun kendi diskindedir; nesne deposu (§11) kullanılmaz.
+- Gerçek iPhone'da ve hücresel bağlantıda denenmedi.

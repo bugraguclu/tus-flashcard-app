@@ -11,6 +11,7 @@ import { useIsDarkTheme, useThemeColors } from '../constants/theme';
 import { CARD_CONTENT_CSP_META, CARD_WEBVIEW_ORIGIN_WHITELIST, safeExternalCardUrl } from '../lib/cardContentSecurity';
 import { isLocalMediaDocumentUrl, localMediaFileFromUrl } from '../lib/localMediaDocument';
 import { useLocalMediaWebViewSource } from '../hooks/useLocalMediaWebViewSource';
+import { useMediaRevision } from '../hooks/useMediaRevision';
 import { useWebContentRecovery } from '../hooks/useWebContentRecovery';
 import { localMediaFilename } from '../lib/mediaAttachment';
 import { confirm } from '../lib/confirm';
@@ -365,6 +366,8 @@ export default function CardWebView({
     // URLs asynchronously; until that resolves the raw html renders (text is intact,
     // any media appears one tick later). Native resolves via the WebView baseUrl.
     const [webHtml, setWebHtml] = useState(html);
+    const mediaRevision = useMediaRevision(html);
+    useEffect(() => { if (Platform.OS !== 'web' && mediaRevision > 0) webViewRef.current?.reload(); }, [mediaRevision]);
     useEffect(() => {
         if (Platform.OS !== 'web') return;
 
@@ -377,7 +380,7 @@ export default function CardWebView({
         return () => {
             cancelled = true;
         };
-    }, [html]);
+    }, [html, mediaRevision]);
 
     useEffect(() => {
         if (!playAudioSignal) return;

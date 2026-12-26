@@ -12,6 +12,7 @@ import {
 } from './syncCapture';
 import type { ShadowGroup } from './syncCodecTypes';
 import { CATALOG_KINDS } from './syncContext';
+import { indexAppliedMedia, indexBeforeApply } from './mediaState';
 import { inTransaction, withGuard } from './syncDb';
 import { reidLocalObject } from './syncReid';
 import { repairCollection } from './syncRepair';
@@ -136,6 +137,7 @@ function applyObject(env: SyncEnv, incoming: WireObject, summary: ApplySummary):
     const base = current
         ? current.groups
         : Object.fromEntries(Object.entries(groups).map(([name, group]) => [name, group[0]]));
+    if (lid !== null) indexBeforeApply(db, codec.table, lid);
     const merged = { ...base, ...winners };
     const ident = shadow?.ident ?? incomingIdent;
 
@@ -153,6 +155,7 @@ function applyObject(env: SyncEnv, incoming: WireObject, summary: ApplySummary):
             }
             codec.remove(ctx, incoming.k, lid);
             note(summary, incoming.k, lid);
+            indexAppliedMedia(db, codec.table, lid);
         }
         writeShadow(db, { kind: incoming.k, id: incoming.id, lid: null, ident, f: nextShadow });
         db.runSync('DELETE FROM sync_parked WHERE kind = ? AND id = ?', incoming.k, incoming.id);
@@ -181,6 +184,7 @@ function applyObject(env: SyncEnv, incoming: WireObject, summary: ApplySummary):
     writeShadow(db, { kind: incoming.k, id: incoming.id, lid: outcome.lid, ident, f: nextShadow });
     db.runSync('DELETE FROM sync_parked WHERE kind = ? AND id = ?', incoming.k, incoming.id);
     note(summary, incoming.k, outcome.lid);
+    indexAppliedMedia(db, codec.table, outcome.lid);
     return 'applied';
 }
 

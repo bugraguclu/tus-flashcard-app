@@ -51,7 +51,8 @@ paketi ücretsiz kurulabilmektedir.
   tutulmaktadır. Uygulama hesap olmadan kullanılabilmektedir. İsteğe bağlı hesap açıldığında ad,
   e-posta ve hesap bilgileri sunucuya gönderilmektedir. Kartlar ve çalışma geçmişi yalnızca **Ayarlar** ekranının ilk satırından açılan
   **Hesap** ekranında **Eşitlemeyi aç** seçildiğinde sunucuya gönderilmekte ve iPhone ile web
-  arasında eşitlenmektedir.
+  arasında eşitlenmektedir. Notlardaki fotoğraf ve sesler de eşitlenmektedir; hazır TUS paketinin
+  içeriği ve görselleri hesaba gönderilmemektedir.
 - Kurulu kartlarla yerel çalışma **çevrimdışı** yapılabilmektedir. Web sürümünün ilk yüklenmesi
   ve önbelleğe alınması, hazır paketin indirilmesi, hesap işlemleri ve eşitleme internet
   bağlantısı gerektirmektedir.

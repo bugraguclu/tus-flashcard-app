@@ -135,6 +135,11 @@ You can also narrow the list by deck, tag or flag. See
 <a id="new-phone"></a>
 ### I am changing phones; how do I move my cards?
 
+With account sync turned on, sign in with the same account on the new phone and turn sync on: your
+cards, the photos and audio in your notes, your study history and your progress in the TUS Kartları
+pack arrive with the account. Before you erase the old phone, check that **Status** and **Photos and
+audio** on the **Account** screen both say **Synced**. Without sync, follow these steps:
+
 1. On the old phone, open **⋮ › Export** and, with all decks selected, export in the
    **Anki Collection Package (.colpkg)** format with **Include media** on.
 2. Move the file to the new phone through AirDrop, iCloud Drive or a computer.
@@ -154,6 +159,27 @@ Not by default; TusAnkim keeps your data on your device. In builds with an accou
 web; see [Where is your data kept?](01-welcome.md#your-data). Without sync, you move cards to another
 device or to Anki with a file. See
 [Using TusAnkim with Anki](19-using-with-anki.md#using-both).
+
+<a id="sync-media"></a>
+### Do photos and audio sync?
+
+With sync turned on, the photos and audio you add to notes or import with a deck sync between your
+devices too. Files can arrive after the notes, so a picture may be missing on the other device for a
+short while; it appears on the card by itself once it is there. The **Photos and audio** row on the
+**Account** screen shows the space used and your account's limit.
+
+Files over the limit for one file, or that no longer fit in your account, are reported on the same
+screen and stay only on the device they are on; your notes keep syncing. When two devices hold
+different files with the same name, both are kept and one gets a short addition to its name. A file no
+note uses any more is deleted from the server after 30 days.
+
+<a id="sync-large-note"></a>
+### Why is a note listed under "Notes too large to sync"?
+
+A note can be at most 2 MB to sync. Most often a picture was pasted into the text instead of being
+added as a file. The note stays only on the device it is on, and everything else keeps syncing. Tap
+the row to open the note in the editor; delete the picture, add it again with the photo button, and
+the note syncs by itself.
 
 <a id="delete-app"></a>
 ### What happens if I delete the app?

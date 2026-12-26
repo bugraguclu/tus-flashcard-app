@@ -67,6 +67,8 @@ with `E2E_ACCOUNT_PORT=4592` (the account server takes the port below it) and `E
 - `stopwatch.spec.ts`: Kronometre with a break, across a reload, past sessions, daily goal, study
   plans. The page's clock is Playwright's, so 45 minutes pass at once.
 - `account.spec.ts`: a refused and an accepted sign-in, and sync between two browsers.
+- `account-media.spec.ts`: pictures between two browsers (two files of one name, a lost upload) and
+  a note over the size limit that is named while the rest syncs.
 
 Every test also fails on any uncaught error in the page (`e2e/helpers.ts`).
 

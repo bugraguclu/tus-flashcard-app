@@ -1,46 +1,5 @@
-import { randomBytes } from 'node:crypto';
-import type { Page } from '@playwright/test';
-import { appDialog, deleteDeck, expect, openDeck, revealAndGrade, settle, startFresh, studyCounts, test, visible } from './helpers';
-
-// Test accounts live only on the server Playwright starts for this run, in a temporary folder.
-interface TestAccount { email: string; password: string }
-const newAccount = (): TestAccount => ({
-    email: `ogrenci-${randomBytes(5).toString('hex')}@example.com`,
-    password: randomBytes(12).toString('base64url'),
-});
-
-async function fillSignIn(page: Page, account: TestAccount): Promise<void> {
-    await visible(page.getByLabel('E-posta', { exact: true })).fill(account.email);
-    await visible(page.getByLabel('Şifre', { exact: true })).fill(account.password);
-}
-
-async function register(page: Page, account: TestAccount): Promise<void> {
-    await page.goto('/sign-in');
-    await visible(page.getByRole('button', { name: /[Hh]esap oluştur/ })).click();
-    await fillSignIn(page, account);
-    await visible(page.getByRole('button', { name: 'Hesap oluştur', exact: true })).click();
-    await visible(page.getByRole('button', { name: 'Daha sonra doğrula' })).click();
-}
-
-async function signIn(page: Page, account: TestAccount): Promise<void> {
-    await page.goto('/sign-in');
-    await fillSignIn(page, account);
-    await visible(page.getByRole('button', { name: 'Giriş yap', exact: true })).click();
-}
-
-async function turnOnSync(page: Page): Promise<void> {
-    await page.goto('/account');
-    await visible(page.getByRole('button', { name: /^Eşitlemeyi aç/ })).click();
-    await appDialog(page, 'iPhone ve web eşitlensin mi?').getByRole('button', { name: 'Eşitlemeyi aç' }).click();
-    await expect(visible(page.getByRole('button', { name: /^Şimdi eşitle/ }))).toBeVisible();
-}
-
-async function syncNow(page: Page): Promise<void> {
-    await page.goto('/account');
-    await visible(page.getByRole('button', { name: /^Şimdi eşitle/ })).click();
-    await expect(visible(page.getByText(/^Eşitlendi · (az önce|\d sn önce)/))).toBeVisible();
-    await settle(page);
-}
+import { newAccount, register, signIn, syncNow, turnOnSync } from './accountHelpers';
+import { deleteDeck, expect, openDeck, revealAndGrade, settle, startFresh, studyCounts, test, visible } from './helpers';
 
 test('account: a wrong password is refused, the right one signs in', async ({ page, browser }) => {
     const account = newAccount();

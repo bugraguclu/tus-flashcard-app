@@ -34,14 +34,7 @@ import { useI18n } from '../hooks/useI18n';
 import ScreenHeader from '../components/ScreenHeader';
 import { PullToRefreshIndicator, usePullToRefresh } from '../components/PullToRefresh';
 import MediaCheckSection from '../components/backups/MediaCheckSection';
-
-/** A size in the language's own separators: 12,3 MB in Turkish, 12.3 MB in English. */
-function formatSize(bytes: number, localeTag: string): string {
-    if (bytes >= 1024 * 1024) {
-        return `${new Intl.NumberFormat(localeTag, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(bytes / 1024 / 1024)} MB`;
-    }
-    return `${new Intl.NumberFormat(localeTag).format(Math.max(1, Math.round(bytes / 1024)))} KB`;
-}
+import { formatFileSize } from '../lib/fileSize';
 
 function formatDate(epochMs: number, localeTag: string): string {
     if (!epochMs) return '';
@@ -300,7 +293,7 @@ export default function BackupsScreen() {
                                         <Text style={styles.rowName} numberOfLines={1}>{displayBackupName(backup.name)}</Text>
                                     )}
                                     <Text style={styles.rowSub}>
-                                        {formatDate(backup.createdAt, localeTag)} · {formatSize(backup.size, localeTag)}
+                                        {formatDate(backup.createdAt, localeTag)} · {formatFileSize(backup.size, localeTag)}
                                     </Text>
                                 </View>
                                 <View style={styles.rowActions}>

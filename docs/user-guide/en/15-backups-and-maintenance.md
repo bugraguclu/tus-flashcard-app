@@ -262,7 +262,9 @@ in the **Card Browser** and tap **More** › **Reset cards…**
 ## Before you delete the app
 
 Because backups are kept inside the app, **deleting the app deletes your collection and all your
-backups with it.** Before you delete the app or change phones, export your collection as
+backups with it.** With account sync turned on, your cards, study history and the photos and audio
+in your notes come back when you reinstall the app, sign in and turn sync on; backups, and any file
+or note the account screen lists as not synced, do not. Before you delete the app or change phones, export your collection as
 **.colpkg** and save the file to iCloud Drive, your computer or another safe place. You can bring
 it back later with **Import**.
 

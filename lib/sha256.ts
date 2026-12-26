@@ -1,9 +1,8 @@
 /**
- * SHA-256 of a UTF-8 string, as the base64 digest a Content-Security-Policy hash source expects.
- *
- * Synchronous and dependency-free on purpose: the web document head is rendered once at build
- * time, before any asynchronous Web Crypto call could return, and `crypto` is stubbed out of the
- * Metro bundle. Speed is irrelevant at the few kilobytes it is ever asked to hash.
+ * SHA-256 without dependencies, for two uses: the base64 digest a Content-Security-Policy hash
+ * source expects (the web document head is rendered once at build time, before any asynchronous
+ * Web Crypto call could return, and `crypto` is stubbed out of the Metro bundle), and the hash the
+ * media sync knows a file by.
  */
 
 const K = new Uint32Array([
@@ -42,60 +41,101 @@ function utf8Bytes(text: string): Uint8Array {
     return Uint8Array.from(bytes);
 }
 
-function digest(message: Uint8Array): Uint8Array {
-    const bitLength = message.length * 8;
-    const paddedLength = Math.ceil((message.length + 9) / 64) * 64;
-    const padded = new Uint8Array(paddedLength);
-    padded.set(message);
-    padded[message.length] = 0x80;
-    const view = new DataView(padded.buffer);
-    view.setUint32(paddedLength - 8, Math.floor(bitLength / 0x100000000));
-    view.setUint32(paddedLength - 4, bitLength >>> 0);
-
-    const hash = new Uint32Array([
+/**
+ * SHA-256 fed piece by piece, for files that are read or received in chunks. In a browser
+ * `crypto.subtle` is faster but needs the whole file at once and a secure page; iPhone's
+ * JavaScript engine has neither.
+ */
+export class Sha256 {
+    private readonly hash = new Int32Array([
         0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
     ]);
-    const words = new Uint32Array(64);
-    const rotate = (value: number, bits: number) => (value >>> bits) | (value << (32 - bits));
+    private readonly words = new Int32Array(64);
+    private readonly block = new Uint8Array(64);
+    private pending = 0;
+    private length = 0;
 
-    for (let offset = 0; offset < paddedLength; offset += 64) {
-        for (let index = 0; index < 16; index++) words[index] = view.getUint32(offset + index * 4);
-        for (let index = 16; index < 64; index++) {
-            const s0 = rotate(words[index - 15], 7) ^ rotate(words[index - 15], 18) ^ (words[index - 15] >>> 3);
-            const s1 = rotate(words[index - 2], 17) ^ rotate(words[index - 2], 19) ^ (words[index - 2] >>> 10);
-            words[index] = (words[index - 16] + s0 + words[index - 7] + s1) >>> 0;
+    update(bytes: Uint8Array): this {
+        this.length += bytes.length;
+        let offset = 0;
+        if (this.pending > 0) {
+            offset = Math.min(64 - this.pending, bytes.length);
+            this.block.set(bytes.subarray(0, offset), this.pending);
+            this.pending += offset;
+            if (this.pending < 64) return this;
+            this.compress(this.block, 0);
+            this.pending = 0;
         }
-        let [a, b, c, d, e, f, g, h] = hash;
+        for (; offset + 64 <= bytes.length; offset += 64) this.compress(bytes, offset);
+        if (offset < bytes.length) {
+            this.block.set(bytes.subarray(offset), 0);
+            this.pending = bytes.length - offset;
+        }
+        return this;
+    }
+
+    /** Ends the message; the hasher is not used again. */
+    digest(): Uint8Array {
+        const bitLength = this.length * 8;
+        const padding = new Uint8Array((this.pending < 56 ? 56 : 120) - this.pending + 8);
+        padding[0] = 0x80;
+        const view = new DataView(padding.buffer);
+        view.setUint32(padding.length - 8, Math.floor(bitLength / 0x100000000));
+        view.setUint32(padding.length - 4, bitLength >>> 0);
+        this.update(padding);
+        const output = new Uint8Array(32);
+        const outputView = new DataView(output.buffer);
+        this.hash.forEach((word, index) => outputView.setInt32(index * 4, word));
+        return output;
+    }
+
+    hex(): string {
+        return Array.from(this.digest(), (byte) => byte.toString(16).padStart(2, '0')).join('');
+    }
+
+    private compress(bytes: Uint8Array, offset: number): void {
+        const { hash, words } = this;
+        for (let index = 0, at = offset; index < 16; index++, at += 4) {
+            words[index] = (bytes[at] << 24) | (bytes[at + 1] << 16) | (bytes[at + 2] << 8) | bytes[at + 3];
+        }
+        for (let index = 16; index < 64; index++) {
+            const x = words[index - 15];
+            const y = words[index - 2];
+            const s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+            const s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+            words[index] = (words[index - 16] + s0 + words[index - 7] + s1) | 0;
+        }
+        let a = hash[0];
+        let b = hash[1];
+        let c = hash[2];
+        let d = hash[3];
+        let e = hash[4];
+        let f = hash[5];
+        let g = hash[6];
+        let h = hash[7];
         for (let index = 0; index < 64; index++) {
-            const sum1 = rotate(e, 6) ^ rotate(e, 11) ^ rotate(e, 25);
-            const choice = (e & f) ^ (~e & g);
-            const temp1 = (h + sum1 + choice + K[index] + words[index]) >>> 0;
-            const sum0 = rotate(a, 2) ^ rotate(a, 13) ^ rotate(a, 22);
-            const majority = (a & b) ^ (a & c) ^ (b & c);
-            const temp2 = (sum0 + majority) >>> 0;
+            const sum1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+            const temp1 = (h + sum1 + ((e & f) ^ (~e & g)) + K[index] + words[index]) | 0;
+            const sum0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+            const temp2 = (sum0 + ((a & b) ^ (a & c) ^ (b & c))) | 0;
             h = g;
             g = f;
             f = e;
-            e = (d + temp1) >>> 0;
+            e = (d + temp1) | 0;
             d = c;
             c = b;
             b = a;
-            a = (temp1 + temp2) >>> 0;
+            a = (temp1 + temp2) | 0;
         }
-        hash[0] = (hash[0] + a) >>> 0;
-        hash[1] = (hash[1] + b) >>> 0;
-        hash[2] = (hash[2] + c) >>> 0;
-        hash[3] = (hash[3] + d) >>> 0;
-        hash[4] = (hash[4] + e) >>> 0;
-        hash[5] = (hash[5] + f) >>> 0;
-        hash[6] = (hash[6] + g) >>> 0;
-        hash[7] = (hash[7] + h) >>> 0;
+        hash[0] += a;
+        hash[1] += b;
+        hash[2] += c;
+        hash[3] += d;
+        hash[4] += e;
+        hash[5] += f;
+        hash[6] += g;
+        hash[7] += h;
     }
-
-    const output = new Uint8Array(32);
-    const outputView = new DataView(output.buffer);
-    hash.forEach((word, index) => outputView.setUint32(index * 4, word));
-    return output;
 }
 
 const BASE64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
@@ -116,7 +156,7 @@ function toBase64(bytes: Uint8Array): string {
 
 /** Base64 SHA-256 digest of the UTF-8 encoding of `text`. */
 export function sha256Base64(text: string): string {
-    return toBase64(digest(utf8Bytes(text)));
+    return toBase64(new Sha256().update(utf8Bytes(text)).digest());
 }
 
 /** The `'sha256-…'` source that allows exactly this inline script under a CSP. */

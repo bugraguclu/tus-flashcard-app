@@ -40,10 +40,10 @@ export default defineConfig({
         screenshot: 'only-on-failure',
     },
     projects: [
-        { name: 'screens', testIgnore: '**/account.spec.ts' },
+        { name: 'screens', testIgnore: '**/account*.spec.ts' },
         ...(withAccount ? [{
             name: 'account',
-            testMatch: '**/account.spec.ts',
+            testMatch: '**/account*.spec.ts',
             use: { baseURL: `http://127.0.0.1:${ACCOUNT_PORT}` },
         }] : []),
     ],

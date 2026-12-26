@@ -296,8 +296,8 @@ TusAnkim ile Anki arasında 100 kez gidip geldikten sonra değişmeden kaldığ�
 ## Koleksiyonu yeni bir cihaza taşıma
 <!-- Uygulamada: Dışa aktar (colpkg) app/export.tsx; İçe aktar (colpkg) app/import.tsx:449-458 -->
 
-Hesap açıldığında koleksiyon iPhone ile web arasında hesapla eşitlenir. Hesap kullanılmıyorsa
-koleksiyon bir dosyayla taşınmaktadır.
+Hesapta eşitleme açıldığında koleksiyon, notlardaki fotoğraf ve seslerle birlikte iPhone ile web
+arasında eşitlenmektedir. Eşitleme kullanılmıyorsa koleksiyon bir dosyayla taşınmaktadır.
 
 1. Eski cihazda **Desteler › ••• › Dışa aktar** açılır. Bütün desteler seçili kalır, biçim
    **Anki Koleksiyon Paketi (.colpkg)** olarak seçilir ve **Medyayı dahil et** açık bırakılır.

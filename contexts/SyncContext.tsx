@@ -17,7 +17,7 @@ import {
     removeSyncDevice,
     subscribeSyncApplied,
     subscribeSyncStatus,
-    syncNow,
+    syncEverything,
     type SyncAccount,
     type SyncStatus,
 } from '../lib/sync/syncEngine';
@@ -32,6 +32,8 @@ import {
 interface SyncContextValue {
     /** The server offers sync and someone is signed in. */
     available: boolean;
+    /** The server also keeps the files the notes use. */
+    syncsMedia: boolean;
     status: SyncStatus;
     /** Turns sync on for the signed-in account (the first link). Throws an AccountRequestError. */
     enable: () => Promise<void>;
@@ -45,6 +47,7 @@ interface SyncContextValue {
 
 const SyncContext = createContext<SyncContextValue>({
     available: false,
+    syncsMedia: false,
     status: getSyncStatus(),
     enable: async () => { },
     disable: () => { },
@@ -70,8 +73,9 @@ export function SyncProvider({ children }: { children: React.ReactNode }) {
             clientLabel: Platform.OS === 'web' ? 'TusAnkim web' : 'TusAnkim iOS',
             userId,
             getToken: account.getToken,
+            media: account.config?.syncMedia === true,
         }
-        : null), [available, userId, account.baseUrl, account.getToken]);
+        : null), [available, userId, account.baseUrl, account.getToken, account.config?.syncMedia]);
 
     useEffect(() => subscribeSyncStatus(setStatus), []);
 
@@ -101,15 +105,16 @@ export function SyncProvider({ children }: { children: React.ReactNode }) {
 
     const value = useMemo<SyncContextValue>(() => ({
         available,
+        syncsMedia: syncAccount?.media === true,
         status,
         enable,
         disable: disableSync,
-        syncNow,
+        syncNow: syncEverything,
         preview: () => firstLinkPreview(),
         devices: listSyncDevices,
         removeDevice: removeSyncDevice,
         dismissDeletionBackup: acknowledgeDeletionBackup,
-    }), [available, status, enable]);
+    }), [available, syncAccount, status, enable]);
 
     return <SyncContext.Provider value={value}>{children}</SyncContext.Provider>;
 }

@@ -30,6 +30,7 @@ const KNOWN_CODES = new Set<AccountErrorCode>([
     'rate_limited', 'not_found', 'payload_too_large', 'server_error', 'offline', 'timeout',
     'not_configured', 'google_failed', 'apple_failed',
     'clock_ahead', 'format_too_old', 'device_unknown', 'quota_exceeded', 'batch_expired',
+    'media_corrupt', 'storage_full',
     'invite_invalid', 'invite_own_code', 'invite_already_used', 'invite_exhausted',
 ]);
 

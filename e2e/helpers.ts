@@ -59,6 +59,18 @@ export async function searchCards(page: Page, query: string, count: number): Pro
     await expect(visible(page.getByText(`${count} kart`, { exact: true }))).toBeVisible();
 }
 
+/** Picks a package on the import screen and imports it with the options as they are. */
+export async function importPackage(page: Page, file: string): Promise<void> {
+    await page.goto('/import');
+    const [chooser] = await Promise.all([
+        page.waitForEvent('filechooser'),
+        visible(page.getByRole('button', { name: 'Dosya seç' })).click(),
+    ]);
+    await chooser.setFiles(file);
+    await visible(page.getByRole('button', { name: 'İçe aktar', exact: true })).click();
+    await expect(visible(page.getByText('İçe aktarma günlüğü'))).toBeVisible({ timeout: 30_000 });
+}
+
 /** Deletes a deck from its menu: the confirmation, then Bitti on the notice that offers an undo. */
 export async function deleteDeck(page: Page, deck: string): Promise<void> {
     await openDeckMenuItem(page, deck, 'Desteyi sil');

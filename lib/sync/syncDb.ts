@@ -10,6 +10,8 @@
  * - `sync_out`: captured groups waiting to be pushed.
  * - `sync_parked`: incoming objects that cannot be written yet (their note, deck or the catalog
  *   is not here yet).
+ * - `sync_held`: objects too large for one request, kept back until they change (syncHeld.ts).
+ * - `sync_media…`: which files the notes refer to and what is known about each (mediaState.ts).
  * - `sync_meta`: the clock, this device's id and number, the pull position, the account.
  *
  * The tables are created only when sync is turned on, as additive tables an older build ignores.
@@ -55,6 +57,26 @@ export function ensureSyncTables(db: SyncDb): void {
             PRIMARY KEY (kind, id)
         );
         CREATE TABLE IF NOT EXISTS sync_merged (loser INTEGER PRIMARY KEY, winner INTEGER NOT NULL);
+        CREATE TABLE IF NOT EXISTS sync_held (
+            kind TEXT NOT NULL,
+            id TEXT NOT NULL,
+            version INTEGER NOT NULL,
+            bytes INTEGER NOT NULL,
+            PRIMARY KEY (kind, id)
+        );
+        CREATE TABLE IF NOT EXISTS sync_media (
+            name TEXT PRIMARY KEY,
+            lsha TEXT, lsize INTEGER,
+            rsha TEXT, rsize INTEGER, rready INTEGER NOT NULL DEFAULT 0, rdel INTEGER NOT NULL DEFAULT 0,
+            hold TEXT
+        );
+        CREATE TABLE IF NOT EXISTS sync_media_ref (
+            tbl TEXT NOT NULL, rid TEXT NOT NULL, grp TEXT NOT NULL, name TEXT NOT NULL,
+            mine INTEGER NOT NULL DEFAULT 0, used INTEGER NOT NULL DEFAULT 1, moved TEXT,
+            PRIMARY KEY (tbl, rid, grp, name)
+        );
+        CREATE INDEX IF NOT EXISTS sync_media_ref_name ON sync_media_ref(name);
+        CREATE TABLE IF NOT EXISTS sync_media_dirty (tbl TEXT NOT NULL, rid TEXT NOT NULL, PRIMARY KEY (tbl, rid));
     `);
 }
 
@@ -68,6 +90,10 @@ export function dropSyncState(db: SyncDb, keepDeviceId = true): void {
         DROP TABLE IF EXISTS sync_out;
         DROP TABLE IF EXISTS sync_parked;
         DROP TABLE IF EXISTS sync_merged;
+        DROP TABLE IF EXISTS sync_held;
+        DROP TABLE IF EXISTS sync_media;
+        DROP TABLE IF EXISTS sync_media_ref;
+        DROP TABLE IF EXISTS sync_media_dirty;
         DROP TABLE IF EXISTS sync_meta;
     `);
     if (deviceId) {
@@ -100,6 +126,13 @@ export function getNumberMeta(db: SyncDb, key: string, fallback = 0): number {
     const raw = getMeta(db, key);
     const value = raw === null ? NaN : Number(raw);
     return Number.isFinite(value) ? value : fallback;
+}
+
+/** Records the number the server knows this device by, and keeps the ones it had before. */
+export function setDeviceNumber(db: SyncDb, dev: number): void {
+    const before = getNumberMeta(db, 'dev', 0);
+    if (before && before !== dev) setMeta(db, 'pastDevs', `${getMeta(db, 'pastDevs') ?? ''},${before}`);
+    setMeta(db, 'dev', String(dev));
 }
 
 /**

@@ -278,8 +278,8 @@ unchanged after 100 passes between TusAnkim and Anki.
 ## Moving your collection to a new device
 <!-- In the app: Export (colpkg) app/export.tsx; Import (colpkg) app/import.tsx:449-458 -->
 
-With an account, your collection syncs between iPhone and web. Without an account, you move the
-collection with a file.
+With sync turned on in your account, your collection syncs between iPhone and web, with the photos
+and audio in your notes. Without sync, you move the collection with a file.
 
 1. On the old device open **Decks › ••• › Export**. Keep all decks selected, the format on **Anki
    Collection Package (.colpkg)** and **Include media** on.

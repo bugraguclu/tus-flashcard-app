@@ -6,6 +6,8 @@ import { INTERDAY_USAGE_PREFIX, revlogCodec, sessionCodec, settingCodec } from '
 import type { Codec, Encoded, Groups, ShadowGroup, ShadowRow } from './syncCodecTypes';
 import { CATALOG_KINDS, CodecContext } from './syncContext';
 import { CAPTURED_TABLES, SYNCED_SETTING_KEYS, SYNCED_SETTING_PREFIXES, deleteMeta, getMeta, inTransaction, setMeta, type SyncDb } from './syncDb';
+import { indexCapturedMedia } from './mediaState';
+import { MAX_PUSH_OBJECT_BYTES, NOT_HELD } from './syncHeld';
 
 /*
  * Capture (docs/HESAP_SENKRON.md §7.1): turns the rows the triggers marked into versioned groups.
@@ -248,7 +250,9 @@ export function captureChanges(env: SyncEnv, options: { limit?: number; mode?: S
                 const key = `${target.codec.table}\u0000${target.lid}`;
                 if (seen.has(key)) continue;
                 seen.add(key);
-                if (captureObject(env, target.codec, target.lid, mode)) changed += 1;
+                if (!captureObject(env, target.codec, target.lid, mode)) continue;
+                changed += 1;
+                indexCapturedMedia(db, target.codec.table, target.lid);
             }
         }
         db.runSync('DELETE FROM sync_dirty WHERE seq <= ?', upTo);
@@ -295,11 +299,12 @@ export interface OutboxEntry {
     hlc: number;
 }
 
-/** The waiting groups, gathered per object, in parts of about `partBytes` of JSON. */
+/** The waiting groups, without what is held back, gathered per object, in parts of about `partBytes` of JSON. */
 export function readOutbox(db: SyncDb, partBytes: number): { parts: PushObject[][]; entries: OutboxEntry[][] } {
-    const rows = db.getAllSync<{ kind: SyncKind; id: string; grp: string; v: string; hlc: number; ident: string | null }>(
-        `SELECT o.kind, o.id, o.grp, o.v, o.hlc, s.ident FROM sync_out o
+    const rows = db.getAllSync<{ kind: SyncKind; id: string; grp: string; v: string; hlc: number; bytes: number; ident: string | null }>(
+        `SELECT o.kind, o.id, o.grp, o.v, o.hlc, LENGTH(CAST(o.v AS BLOB)) AS bytes, s.ident FROM sync_out o
          LEFT JOIN sync_shadow s ON s.kind = o.kind AND s.id = o.id
+         WHERE ${NOT_HELD}
          ORDER BY o.kind, o.id`,
     );
     const parts: PushObject[][] = [];
@@ -308,6 +313,8 @@ export function readOutbox(db: SyncDb, partBytes: number): { parts: PushObject[]
     let partEntries: OutboxEntry[] = [];
     let size = 0;
     let current: PushObject | null = null;
+    let currentEntries: OutboxEntry[] = [];
+    let currentSize = 0;
     const flush = () => {
         if (part.length === 0) return;
         parts.push(part);
@@ -316,19 +323,28 @@ export function readOutbox(db: SyncDb, partBytes: number): { parts: PushObject[]
         partEntries = [];
         size = 0;
     };
+    // A part ends once it is full, and before an object it has no room for.
+    const place = () => {
+        if (!current) return;
+        if (size > partBytes || size + currentSize > MAX_PUSH_OBJECT_BYTES) flush();
+        part.push(current);
+        for (const entry of currentEntries) partEntries.push(entry);
+        size += currentSize;
+    };
     for (const row of rows) {
         if (!current || current.k !== row.kind || current.id !== row.id) {
-            if (size > partBytes) flush();
+            place();
             current = { k: row.kind, id: row.id, ident: row.ident ?? null, f: {} };
-            part.push(current);
-            size += row.id.length + 40;
+            currentEntries = [];
+            currentSize = row.id.length + 40;
         }
         let value: unknown = null;
         try { value = JSON.parse(row.v); } catch { value = null; }
         current.f[row.grp] = [value, Number(row.hlc)];
-        partEntries.push({ kind: row.kind, id: row.id, grp: row.grp, hlc: Number(row.hlc) });
-        size += row.v.length + row.grp.length + 24;
+        currentEntries.push({ kind: row.kind, id: row.id, grp: row.grp, hlc: Number(row.hlc) });
+        currentSize += Number(row.bytes) + row.grp.length + 24;
     }
+    place();
     flush();
     return { parts, entries };
 }
@@ -344,7 +360,7 @@ export function acknowledge(db: SyncDb, sent: readonly OutboxEntry[]): void {
 
 export function outboxCount(db: SyncDb): number {
     try {
-        return Number(db.getFirstSync<{ n: number }>('SELECT COUNT(*) AS n FROM (SELECT DISTINCT kind, id FROM sync_out)')?.n ?? 0);
+        return Number(db.getFirstSync<{ n: number }>(`SELECT COUNT(*) AS n FROM (SELECT DISTINCT kind, id FROM sync_out o WHERE ${NOT_HELD})`)?.n ?? 0);
     } catch {
         return 0;
     }
