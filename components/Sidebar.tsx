@@ -21,7 +21,7 @@ import GearGlyph from './GearGlyph';
 import CalendarGlyph from './CalendarGlyph';
 import DisclosureChevron from './DisclosureChevron';
 import { StopwatchIcon } from './stopwatch/StopwatchIcons';
-import { Button } from './ui/Button';
+import { Button, IconButton } from './ui/Button';
 import { HIT_TARGET, Radius } from './ui/tokens';
 import { BookGlyph, DeckGlyph, FolderGlyph } from './UiGlyphs';
 
@@ -115,22 +115,20 @@ export function Sidebar(props: SidebarProps) {
                     ]}
                 >
                     {hasChildren ? (
-                        <TouchableOpacity
+                        <IconButton
                             style={styles.deckExpandBtn}
                             onPress={() => onToggleDeckExpand?.(deck.name)}
                             // The row is 44 tall; the slop makes up the 32-wide column to a full target.
                             hitSlop={{ left: 6, right: 6, top: 1, bottom: 1 }}
-                            accessibilityRole="button"
                             accessibilityLabel={isExpanded ? t('sidebar.hideSubdecks') : t('sidebar.showSubdecks')}
-                            accessibilityState={{ expanded: isExpanded }}
-                            aria-expanded={isExpanded}
+                            expanded={isExpanded}
                         >
                             <DisclosureChevron
                                 color={isExpanded || isSelected ? colors.accent : colors.textMuted}
                                 expanded={isExpanded}
                                 size={16}
                             />
-                        </TouchableOpacity>
+                        </IconButton>
                     ) : (
                         <View style={styles.deckLeafMarker}>
                             <View style={[styles.deckLeafDot, isSelected && styles.deckLeafDotActive]} />
@@ -236,21 +234,18 @@ export function Sidebar(props: SidebarProps) {
                                         </Text>
                                     </View>
                                 </TouchableOpacity>
-                                <TouchableOpacity
-                                    style={styles.expandBtn}
+                                <IconButton
                                     onPress={() => onToggleExpand(subject.id)}
-                                    accessibilityRole="button"
                                     accessibilityLabel={isExpanded ? t('sidebar.hideTopics') : t('sidebar.showTopics')}
-                                    accessibilityState={{ expanded: isExpanded }}
-                                    aria-expanded={isExpanded}
-                                    {...webTitle(isExpanded ? t('sidebar.hideTopics') : t('sidebar.showTopics'))}
+                                    expanded={isExpanded}
+                                    tooltip={isExpanded ? t('sidebar.hideTopics') : t('sidebar.showTopics')}
                                 >
                                     <DisclosureChevron
                                         color={isExpanded ? colors.accent : colors.textMuted}
                                         expanded={isExpanded}
                                         size={16}
                                     />
-                                </TouchableOpacity>
+                                </IconButton>
                             </View>
 
                             {isExpanded && getTopicsForSubject(subject.id).map((topic) => {
@@ -413,12 +408,7 @@ function createStyles(colors: ColorScheme) {
         borderColor: colors.borderLight,
     },
     deckRowActive: { backgroundColor: colors.accentLight },
-    deckExpandBtn: {
-        width: 32,
-        minHeight: 42,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
+    deckExpandBtn: { width: 32, height: 42 },
     deckLeafMarker: { width: 32, minHeight: 42, alignItems: 'center', justifyContent: 'center' },
     deckLeafDot: { width: 5, height: 5, borderRadius: 3, backgroundColor: colors.border },
     deckLeafDotActive: { backgroundColor: colors.accent },
@@ -449,12 +439,6 @@ function createStyles(colors: ColorScheme) {
     deckCountText: { fontSize: FontSize.xs, color: colors.textMuted, fontWeight: '500', fontVariant: ['tabular-nums'] },
     deckCountTextActive: { color: colors.accent, fontWeight: '600' },
     subjectItemActive: { backgroundColor: colors.accentLight },
-    expandBtn: {
-        minWidth: HIT_TARGET,
-        minHeight: HIT_TARGET,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
     subjectIconSlot: { width: 26, alignItems: 'flex-start', justifyContent: 'center' },
     subjectName: { flex: 1, fontSize: FontSize.md, color: colors.textSecondary, fontWeight: '500' },
     subjectNameActive: { color: colors.accent, fontWeight: '600' },

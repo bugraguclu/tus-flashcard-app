@@ -1,6 +1,5 @@
 {
   "app/(tabs)/index.tsx": {
-    "touch": 1,
     "input": 1
   },
   "app/browser.tsx": {
@@ -58,7 +57,7 @@
     "input": 1
   },
   "components/Sidebar.tsx": {
-    "touch": 10,
+    "touch": 8,
     "smallTouch": 2
   },
   "components/StartupIssueScreen.tsx": {
@@ -148,7 +147,6 @@
     "touch": 1
   },
   "components/reviewer/renderAnswerBar.tsx": {
-    "touch": 1,
     "input": 1
   },
   "components/reviewer/renderGradeButtons.tsx": {
@@ -181,7 +179,7 @@
     "touch": 1
   },
   "components/stopwatch/PlannedStudyCard.tsx": {
-    "touch": 2
+    "touch": 1
   },
   "components/stopwatch/SessionActionsMenu.tsx": {
     "touch": 3,
@@ -198,9 +196,6 @@
     "touch": 7,
     "smallTouch": 5,
     "input": 2
-  },
-  "components/stopwatch/StudySessionCard.tsx": {
-    "touch": 1
   },
   "components/stopwatch/TimePickerPanel.tsx": {
     "touch": 3,

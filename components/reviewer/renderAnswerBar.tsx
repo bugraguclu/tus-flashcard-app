@@ -1,4 +1,4 @@
-import { TouchableOpacity, View, type StyleProp, type TextStyle } from 'react-native';
+import { View, type StyleProp, type TextStyle } from 'react-native';
 import type { EdgeInsets } from 'react-native-safe-area-context';
 import { type ColorScheme, Spacing } from '../../constants/theme';
 import type { useI18n } from '../../hooks/useI18n';
@@ -8,6 +8,7 @@ import type { AppSettings } from '../../lib/types';
 import { Text, TextInput } from '../AppText';
 import GearGlyph from '../GearGlyph';
 import PressableScale from '../PressableScale';
+import { IconButton } from '../ui/Button';
 import type { GradeButtons } from './renderGradeButtons';
 import type { QueueStats } from './reviewerScreen';
 import type { ReviewerStyles } from './reviewerScreenStyles';
@@ -61,14 +62,13 @@ export function renderAnswerBar({
     const typeAnswerInBar = Boolean(typeAnswerField && !typeAnswerInCard && !showingAnswer);
     const showAnswerLongPressMs = settings.showAnswerLongPressMs ?? 0;
     const toolsInlineButton = (
-        <TouchableOpacity
+        <IconButton
             style={styles.reviewerToolsInlineBtn}
             onPress={openMoreMenu}
-            accessibilityRole="button"
             accessibilityLabel={l('Araçlar', 'Tools')}
         >
             <GearGlyph color={colors.textSecondary} size={20} />
-        </TouchableOpacity>
+        </IconButton>
     );
     const answerBar = currentCard && (hasFixedReviewControls || !newStudyScreenEnabled) ? (
         <View

@@ -1,11 +1,11 @@
 import React from 'react';
-import { Pressable, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import { formatHeroDuration } from '../../lib/stopwatch';
 import { formatPlanClock, type StudyPlanBlock } from '../../lib/studyPlans';
-import { Button } from '../ui/Button';
+import { Button, IconButton } from '../ui/Button';
 import { CheckIcon, ChevronRightIcon } from '../ui/icons';
 import { ClockIcon, GearIcon } from './StopwatchIcons';
 import { studyTypeLabel } from './StudyTypeChips';
@@ -56,15 +56,14 @@ function PlannedStudyCard({ plan, onOpen, remainingMs, onStart }: PlannedStudyCa
             <View style={styles.gutter}>
                 <View style={styles.line} />
                 <View style={styles.sideButtonSlot}>
-                    <TouchableOpacity
+                    <IconButton
                         style={styles.sideButton}
                         onPress={onOpen}
-                        hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
-                        accessibilityRole="button"
+                        hitSlop={{ top: 10, right: 9, bottom: 10, left: 9 }}
                         accessibilityLabel={l('Çalışma planlarını aç', 'Open the study plans')}
                     >
                         <GearIcon color={colors.textSecondary} size={16} />
-                    </TouchableOpacity>
+                    </IconButton>
                 </View>
                 <View style={[styles.nodeSlot, { pointerEvents: 'none' }]}>
                     <View style={styles.node}>
