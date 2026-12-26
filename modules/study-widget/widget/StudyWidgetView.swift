@@ -132,9 +132,12 @@ struct StudyWidgetLayout: View {
   }
 
   private func breakdownRow(_ counts: StudySnapshot.Counts) -> some View {
-    HStack(alignment: .top, spacing: 4) {
+    // As wide as their words, so the longest one is not set smaller than the other two.
+    HStack(alignment: .top, spacing: 0) {
       breakdownColumn(labels.new, counts.new, Palette.new)
+      Spacer(minLength: 6)
       breakdownColumn(labels.learning, counts.learning, Palette.learning)
+      Spacer(minLength: 6)
       breakdownColumn(labels.review, counts.review, Palette.review)
     }
   }
@@ -151,7 +154,6 @@ struct StudyWidgetLayout: View {
     }
     .lineLimit(1)
     .minimumScaleFactor(0.7)
-    .frame(maxWidth: .infinity, alignment: .leading)
   }
 
   private func breakdownLine(_ label: String, _ value: Int, _ color: Color) -> some View {

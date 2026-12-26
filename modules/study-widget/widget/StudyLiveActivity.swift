@@ -67,15 +67,16 @@ struct StudyActivityBanner: View {
   let isStale: Bool
 
   var body: some View {
-    HStack(alignment: .center, spacing: 12) {
-      VStack(alignment: .leading, spacing: 3) {
+    VStack(alignment: .leading, spacing: 3) {
+      HStack(alignment: .center, spacing: 12) {
         StudyActivityTitle(state: state)
-        StudyActivityNote(state: state, isStale: isStale)
+        Spacer(minLength: 0)
+        StudyActivityTimer(state: state)
+          .font(.system(.title, design: .default).weight(.medium))
+          .frame(maxWidth: 116, alignment: .trailing)
+          .layoutPriority(1)
       }
-      Spacer(minLength: 8)
-      StudyActivityTimer(state: state)
-        .font(.system(.title, design: .default).weight(.medium))
-        .frame(maxWidth: 140, alignment: .trailing)
+      StudyActivityNote(state: state, isStale: isStale)
     }
     .dynamicTypeSize(...DynamicTypeSize.accessibility1)
   }
