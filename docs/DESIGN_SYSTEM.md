@@ -44,6 +44,15 @@ Text sizes come from `FontSize` (11 · 12 · 14 · 16 · 18 · 22 · 28 · 32). 
 11 points, and 13 and 15 are not sizes: a row title is 14. Weights stop at 600; the Kronometre's
 running clocks are the only heavier text.
 
+Small grey text (`colors.textMuted`) keeps a contrast of at least 4.5:1 on every surface it is drawn
+on, tints and pressed rows included, in both themes (`lib/themeContrast.test.ts`). `textFaint` does
+not, so it is only for what may be missed: a zero count, a day outside the month.
+
+Where the text is too large for the window (a 320-point iPhone with the largest text), the shared
+parts make room by themselves: a value or stepper goes under its label, a title and a segment take
+two lines, today's figures stand two by two. `useCrampedText` says when; a new part with a fixed row
+asks it too, instead of cutting its label.
+
 Icons come in three sizes: 20 inside a row or a chip, 22 in an icon button or a toolbar, 24 in a
 header. Larger drawings are the floating button's own icon (26–28) and the picture of an empty or
 error state (30 and up). A small mark (a disclosure chevron inside a button, the tick in a check

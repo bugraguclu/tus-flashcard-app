@@ -490,7 +490,9 @@ describe('lossless Anki package roundtrip', () => {
             fsrsParams: clampFsrsParameters(DEFAULT_FSRS_PARAMETERS),
             desiredRetention: 0.85,
             historicalRetention: 0.8,
-            ignoreRevlogsBeforeMs: Date.parse('2025-06-01T00:00:00'),
+            // Local midnight in Turkey, as an earlier version stored it; fixed so the test means the
+            // same in every time zone.
+            ignoreRevlogsBeforeMs: Date.parse('2025-06-01T00:00:00+03:00'),
         });
         const card = getAllAnkiCards()[0];
         saveAnkiCard({ ...card, ankiData: JSON.stringify({ s: 31.7, d: 7.4, dr: 0.85, decay: 0.1542 }) });

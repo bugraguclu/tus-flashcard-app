@@ -326,10 +326,12 @@ describe('BKA catalog installation', () => {
         expect(isBkaCatalogInstalled()).toBe(true);
         expect(getInstalledBkaCardCount()).toBe(BKA_CATALOG_EXPECTED.cards);
 
-        const browserStartedAt = performance.now();
+        // This thread's own time: other programs on the machine must not fail the budget.
+        const browserStartedAt = process.threadCpuUsage();
         const firstBrowserPage = getBrowserCards(DEFAULT_SETTINGS, { limit: 200, offset: 0 });
         const secondBrowserPage = getBrowserCards(DEFAULT_SETTINGS, { limit: 200, offset: 200 });
-        const browserLoadMs = performance.now() - browserStartedAt;
+        const browserCpu = process.threadCpuUsage(browserStartedAt);
+        const browserLoadMs = (browserCpu.user + browserCpu.system) / 1_000;
         expect(getBrowserCardCount()).toBe(BKA_CATALOG_EXPECTED.cards + 1);
         expect(firstBrowserPage).toHaveLength(200);
         expect(secondBrowserPage).toHaveLength(200);

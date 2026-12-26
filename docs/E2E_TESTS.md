@@ -66,6 +66,11 @@ with `E2E_ACCOUNT_PORT=4592` (the account server takes the port below it) and `E
   and an unknown address.
 - `stopwatch.spec.ts`: Kronometre with a break, across a reload, past sessions, daily goal, study
   plans. The page's clock is Playwright's, so 45 minutes pass at once.
+- `robustness.spec.ts`: a card that is gone, a link to a deleted deck, a damaged package, the answer
+  of a long card scrolled into view, a new study day on a screen left open, and the 320 pt iPhone
+  (dock captions, a note type's field buttons, and no cut or broken label at the largest text size).
+- `recovery.spec.ts`: a damaged collection in the browser, replaced by a backup after a confirmation
+  and kept as it was when the chosen file is no backup.
 - `account.spec.ts`: a refused and an accepted sign-in, and sync between two browsers.
 - `account-media.spec.ts`: pictures between two browsers (two files of one name, a lost upload) and
   a note over the size limit that is named while the rest syncs.

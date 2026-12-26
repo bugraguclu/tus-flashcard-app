@@ -27,6 +27,9 @@ export async function startFresh(page: Page): Promise<void> {
 export async function openDeckMenuItem(page: Page, deck: string, item: string): Promise<void> {
     await visible(page.getByLabel(`${deck} deste menüsü`)).click();
     await visible(page.getByText(item, { exact: true })).click();
+    // A closing menu keeps the focus for its last moments, which a robot types into at once.
+    await expect(page.locator('[aria-modal="true"]')
+        .filter({ hasText: 'Deste seçenekleri' }).filter({ hasText: 'Desteyi sil' })).toHaveCount(0);
 }
 
 /** Opens a deck in the reviewer from the deck list and waits for its counts. */
