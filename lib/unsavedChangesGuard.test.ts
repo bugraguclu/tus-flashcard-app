@@ -27,6 +27,7 @@ vi.mock('expo-router/react-navigation', () => ({
         h.callback = callback;
     },
 }));
+vi.mock('../hooks/useI18n', () => ({ useI18n: () => ({ l: (_tr: string, en: string) => en }) }));
 vi.mock('./confirm', () => ({
     confirmAsync: () => {
         h.asked += 1;

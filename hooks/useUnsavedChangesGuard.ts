@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Platform } from 'react-native';
 import { useNavigation } from 'expo-router';
 import { usePreventRemove } from 'expo-router/react-navigation';
+import { useI18n } from './useI18n';
 import { confirmAsync } from '../lib/confirm';
 import { isWriterTakeoverReloading } from '../lib/db';
 import { addPopStateGuard } from '../lib/webPopStateGuard';
@@ -32,6 +33,8 @@ export function useUnsavedChangesGuard(
     isDirty: boolean,
     { title, message, browserBackLeaves, beforeLeave }: UnsavedChangesGuardOptions,
 ): void {
+    const { l } = useI18n();
+    const leaveLabel = l('Kaydetmeden çık', 'Leave Without Saving');
     const navigation = useNavigation();
     const dirtyRef = useRef(isDirty);
     const beforeLeaveRef = useRef(beforeLeave);
@@ -52,8 +55,8 @@ export function useUnsavedChangesGuard(
         confirmationOpenRef.current = true;
 
         void (beforeLeaveRef.current
-            ? beforeLeaveRef.current().catch(() => false).then((saved) => saved || confirmAsync(title, message, { destructive: true }))
-            : confirmAsync(title, message, { destructive: true }))
+            ? beforeLeaveRef.current().catch(() => false).then((saved) => saved || confirmAsync(title, message, { destructive: true, confirmLabel: leaveLabel }))
+            : confirmAsync(title, message, { destructive: true, confirmLabel: leaveLabel }))
             .then((confirmed) => {
                 if (!confirmed) return;
                 allowNavigationRef.current = true;
@@ -85,8 +88,8 @@ export function useUnsavedChangesGuard(
             if (!confirmationOpenRef.current) {
                 confirmationOpenRef.current = true;
                 void (beforeLeaveRef.current
-            ? beforeLeaveRef.current().catch(() => false).then((saved) => saved || confirmAsync(title, message, { destructive: true }))
-            : confirmAsync(title, message, { destructive: true }))
+            ? beforeLeaveRef.current().catch(() => false).then((saved) => saved || confirmAsync(title, message, { destructive: true, confirmLabel: leaveLabel }))
+            : confirmAsync(title, message, { destructive: true, confirmLabel: leaveLabel }))
                     .then((confirmed) => {
                         if (!confirmed) return;
                         allowNavigationRef.current = true;
@@ -98,7 +101,7 @@ export function useUnsavedChangesGuard(
             }
             return true;
         });
-    }, [message, navigation, title]);
+    }, [leaveLabel, message, navigation, title]);
 
     // A browser tab can also be closed or reloaded, which no navigation listener sees. The browser
     // only offers its own generic prompt there, but that still stops the draft vanishing silently.

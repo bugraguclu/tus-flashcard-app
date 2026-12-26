@@ -199,8 +199,8 @@ export function CardOptionsMenu(props: CardOptionsMenuProps) {
         if (dueDateSpecValid) runAndClose(() => props.onSetDueDate(dueDateInput));
     };
 
-    const confirmAndClose = (title: string, message: string, action: () => void, destructive = false) => {
-        runAndClose(() => confirm(title, message, action, { destructive }));
+    const confirmAndClose = (title: string, message: string, action: () => void, confirmLabel: string) => {
+        runAndClose(() => confirm(title, message, action, { destructive: true, confirmLabel }));
     };
 
     const goToParent = () => {
@@ -353,7 +353,7 @@ export function CardOptionsMenu(props: CardOptionsMenuProps) {
                                             l('Notu sil', 'Delete note'),
                                             l('Bu not ve bütün kartları silinecek. Hemen ardından açılan pencerede Geri al ile geri getirebilirsin.', 'This note and all its cards will be deleted. You can bring it back with Undo in the dialog that follows.'),
                                             props.onDeleteNote,
-                                            true,
+                                            l('Sil', 'Delete'),
                                         )}
                                     />
                                 )}

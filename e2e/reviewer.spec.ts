@@ -35,7 +35,7 @@ test('delete: removing the note from the reviewer takes its card out of the coll
     await startFresh(page);
     await openDeck(page, 'Anatomi', 4);
     await cardMenu(page, 'Notu sil');
-    await appDialog(page, 'Notu sil').getByRole('button', { name: 'Tamam' }).click();
+    await appDialog(page, 'Notu sil').getByRole('button', { name: 'Sil' }).click();
     await visible(page.getByRole('button', { name: 'Bitti', exact: true })).click();
     await expect(studyCounts(page, 3)).toBeVisible();
     await settle(page);
