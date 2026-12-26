@@ -21,7 +21,7 @@ vi.mock('react-native', () => ({
 }));
 vi.mock('../constants/theme', () => ({
     useThemeColors: () => new Proxy({}, { get: () => '#000' }),
-    BorderRadius: { md: 10 }, FontSize: { sm: 12, md: 14, lg: 16 }, Spacing: { sm: 8, md: 12, lg: 16, xl: 24 },
+    BorderRadius: { md: 10 }, Shadows: {}, FontSize: { sm: 12, md: 14, lg: 16 }, Spacing: { sm: 8, md: 12, lg: 16, xl: 24 },
 }));
 vi.mock('../contexts/AppContext', () => ({ useStartupStatus: () => h.status }));
 vi.mock('../hooks/useI18n', async () => {
@@ -29,6 +29,9 @@ vi.mock('../hooks/useI18n', async () => {
     return { useI18n: () => ({ t: (key: Parameters<typeof translate>[1]) => translate('tr', key) }) };
 });
 vi.mock('../components/startup/CopyErrorReportButton', () => ({ default: 'CopyErrorReportButton' }));
+// The kit's real button draws the action; only what it never shows here is left out.
+vi.mock('../components/PressableScale', () => ({ default: 'PressableScale' }));
+vi.mock('../components/ui/icons', () => ({ CloseIcon: 'CloseIcon' }));
 vi.mock('../components/UiGlyphs', () => ({ HourglassGlyph: 'HourglassGlyph', WarningGlyph: 'WarningGlyph' }));
 
 import StartupIssueScreen from '../components/StartupIssueScreen';

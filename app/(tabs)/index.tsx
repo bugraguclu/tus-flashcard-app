@@ -3,7 +3,6 @@ import {
     View,
     ActivityIndicator,
     ScrollView,
-    TouchableOpacity,
     Platform,
     useWindowDimensions,
 } from 'react-native';
@@ -26,6 +25,7 @@ import {
 } from '../../lib/deckManager';
 import CardWebView from '../../components/CardWebView';
 import AnswerFeedbackBadge from '../../components/reviewer/AnswerFeedbackBadge';
+import { IconButton } from '../../components/ui/Button';
 import { CloseIcon } from '../../components/ui/icons';
 import { reviewerCardViewId } from '../../lib/reviewerCardView';
 import { useCarriedCardSound } from '../../components/reviewer/useCarriedCardSound';
@@ -527,18 +527,17 @@ export default function StudyScreen() {
             )}
 
             {currentCard && settings.showToolsOverlayButton && !hasFixedReviewControls && !toolsMenuVisible && !flagMenuVisible && !deckPickerVisible && !catalogUnlockVisible ? (
-                <TouchableOpacity
+                <IconButton
                     style={[
                         styles.toolsOverlayButton,
                         settings.toolsOverlayPosition === 'left' ? styles.toolsOverlayLeft : styles.toolsOverlayRight,
                         { bottom: (answerBar ? answerBarHeight : Math.max(insets.bottom, 12)) + 12 },
                     ]}
                     onPress={openMoreMenu}
-                    accessibilityRole="button"
                     accessibilityLabel={l('Araçlar', 'Tools')}
                 >
                     <GearGlyph color={colors.accent} size={22} />
-                </TouchableOpacity>
+                </IconButton>
             ) : null}
 
             </View>

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     Keyboard,
-    Modal,
     Platform,
     ScrollView,
     View,
@@ -53,6 +52,7 @@ import { TextField } from './ui/Fields';
 import { SearchIcon } from './ui/icons';
 import { MenuItem } from './ui/Menu';
 import { SelectRow, SwitchRow, ValueRow } from './ui/Rows';
+import { FullScreenModal } from './ui/ModalScreen';
 import { AppSheet } from './ui/Sheet';
 import { userFacingErrorMessage } from '../lib/userFacingError';
 
@@ -369,7 +369,7 @@ export default function FilteredDeckOptionsModal({
     };
 
     return (
-        <Modal visible={visible && !helpDetour} animationType="slide" onRequestClose={close} onDismiss={() => { reportCreated(); finishHelpDetour(); }}>
+        <FullScreenModal visible={visible && !helpDetour} onRequestClose={close} onDismiss={() => { reportCreated(); finishHelpDetour(); }}>
             <View style={[styles.screen, { paddingTop: insets.top }]} accessibilityViewIsModal>
                 <ScreenHeader
                     leading="close"
@@ -532,6 +532,6 @@ export default function FilteredDeckOptionsModal({
                     />
                 )}
             </View>
-        </Modal>
+        </FullScreenModal>
     );
 }

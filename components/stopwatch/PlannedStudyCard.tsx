@@ -1,17 +1,17 @@
 import React from 'react';
-import { Pressable, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import { formatHeroDuration } from '../../lib/stopwatch';
 import { formatPlanClock, type StudyPlanBlock } from '../../lib/studyPlans';
-import { Button } from '../ui/Button';
+import { Button, IconButton } from '../ui/Button';
 import { CheckIcon, ChevronRightIcon } from '../ui/icons';
 import { ClockIcon, GearIcon } from './StopwatchIcons';
 import { studyTypeLabel } from './StudyTypeChips';
 import { SubjectTile } from './SubjectArt';
 import { timelineStyles } from './timelineStyles';
-import { Radius } from '../ui/tokens';
+import { HIT_TARGET, Radius } from '../ui/tokens';
 
 const MINUTE_MS = 60_000;
 
@@ -56,15 +56,14 @@ function PlannedStudyCard({ plan, onOpen, remainingMs, onStart }: PlannedStudyCa
             <View style={styles.gutter}>
                 <View style={styles.line} />
                 <View style={styles.sideButtonSlot}>
-                    <TouchableOpacity
+                    <IconButton
                         style={styles.sideButton}
                         onPress={onOpen}
-                        hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
-                        accessibilityRole="button"
+                        hitSlop={{ top: 10, right: 9, bottom: 10, left: 9 }}
                         accessibilityLabel={l('Çalışma planlarını aç', 'Open the study plans')}
                     >
                         <GearIcon color={colors.textSecondary} size={16} />
-                    </TouchableOpacity>
+                    </IconButton>
                 </View>
                 <View style={[styles.nodeSlot, { pointerEvents: 'none' }]}>
                     <View style={styles.node}>
@@ -149,7 +148,7 @@ function PlannedStudyCard({ plan, onOpen, remainingMs, onStart }: PlannedStudyCa
 }
 
 const local = StyleSheet.create({
-    press: { borderRadius: Radius.card },
+    press: { minHeight: HIT_TARGET, borderRadius: Radius.card },
     content: { flex: 1, flexDirection: 'row', gap: Spacing.md },
     leftRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: Spacing.md },
     left: { fontSize: FontSize.md, fontWeight: '500' },

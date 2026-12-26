@@ -151,6 +151,9 @@ interface IconButtonProps {
     selected?: boolean;
     /** Marks what the button opens as open or closed, e.g. a help panel. */
     expanded?: boolean;
+    /** Shown by a browser while the pointer rests on the button. */
+    tooltip?: string;
+    /** Layout, or a face of its own for a button that floats over content; keep the target 44 points. */
     style?: StyleProp<ViewStyle>;
     hitSlop?: Insets;
 }
@@ -166,6 +169,7 @@ export function IconButton({
     disabled = false,
     selected,
     expanded,
+    tooltip,
     style,
     hitSlop,
 }: IconButtonProps) {
@@ -174,7 +178,7 @@ export function IconButton({
             style={[styles.icon, disabled && styles.disabled, style]}
             onPress={onPress}
             onLongPress={onLongPress}
-            {...(Platform.OS === 'web' && onContextMenu ? { onContextMenu } : {})}
+            {...(Platform.OS === 'web' ? { ...(onContextMenu ? { onContextMenu } : {}), ...(tooltip ? { title: tooltip } : {}) } : {})}
             disabled={disabled}
             hitSlop={hitSlop ?? { top: 4, right: 4, bottom: 4, left: 4 }}
             accessibilityRole="button"

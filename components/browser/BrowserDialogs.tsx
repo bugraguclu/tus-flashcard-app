@@ -1,5 +1,5 @@
 import { Fragment, type Dispatch, type SetStateAction } from 'react';
-import { Modal, Platform, View, ScrollView, TouchableOpacity } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from '../AppText';
 import { useThemeColors, type ColorScheme } from '../../constants/theme';
@@ -22,13 +22,11 @@ import { Button, CloseButton } from '../ui/Button';
 import { Divider, SectionLabel } from '../ui/Card';
 import { CheckRow } from '../ui/Choice';
 import { TextField } from '../ui/Fields';
+import { PAGE_SHEET_PULLS_DOWN, PageSheet } from '../ui/ModalScreen';
 import { ListRow } from '../ui/Rows';
 import { BackIcon, ForwardIcon } from '../ui/icons';
 import type { BrowserI18n } from './types';
 import type { BrowserStyles } from './browserStyles';
-
-/** UIKit pulls a page sheet down to dismiss it on iPhone; other platforms show it full screen. */
-const PAGE_SHEET_PULLS_DOWN = Platform.OS === 'ios';
 
 interface ChangeNoteTypeModalProps {
     l: BrowserI18n['l'];
@@ -249,19 +247,20 @@ export function GradeNowModal({
                     { grade: 2 as const, label: l('Zor', 'Hard'), color: colors.btnHard },
                     { grade: 3 as const, label: l('İyi', 'Good'), color: colors.btnGood },
                     { grade: 4 as const, label: l('Kolay', 'Easy'), color: colors.btnEasy },
-                ]).map((option) => (
-                    <TouchableOpacity
-                        key={option.grade}
-                        style={styles.gradeRow}
-                        accessibilityRole="button"
-                        onPress={() => {
-                            close();
-                            runSelectionAction(() => gradeSelectedNow(selectedActionCardIds, option.grade, settings));
-                        }}
-                    >
-                        <View style={[styles.gradeDot, { backgroundColor: option.color }]} />
-                        <Text style={styles.gradeText}>{option.label}</Text>
-                    </TouchableOpacity>
+                ]).map((option, position) => (
+                    <Fragment key={option.grade}>
+                        {position > 0 ? <Divider /> : null}
+                        <ListRow
+                            style={styles.gradeRow}
+                            icon={<View style={[styles.gradeDot, { backgroundColor: option.color }]} />}
+                            title={option.label}
+                            chevron={false}
+                            onPress={() => {
+                                close();
+                                runSelectionAction(() => gradeSelectedNow(selectedActionCardIds, option.grade, settings));
+                            }}
+                        />
+                    </Fragment>
                 ))}
             </View>
         </AppDialog>
@@ -312,27 +311,12 @@ export function CardPreviewModal({
     };
     // A native page sheet, as every routed utility screen on iPhone: pull it down to close.
     return (
-        <Modal
+        <PageSheet
             visible={previewIndex !== null}
-            animationType="slide"
-            presentationStyle="pageSheet"
-            allowSwipeDismissal
-            onRequestClose={() => setPreviewIndex(null)}
+            onClose={() => setPreviewIndex(null)}
+            closeLabel={l('Önizlemeyi kapat', 'Close preview')}
         >
             <SafeAreaView style={styles.previewContainer}>
-                {/* On iPhone the page sheet is pulled down from anywhere, so the grabber is all the
-                    chrome it needs; elsewhere the modal fills the screen and keeps a close button. */}
-                {PAGE_SHEET_PULLS_DOWN ? (
-                    <TouchableOpacity
-                        style={styles.previewGrabberArea}
-                        onPress={() => setPreviewIndex(null)}
-                        accessibilityRole="button"
-                        accessibilityLabel={l('Önizlemeyi kapat', 'Close preview')}
-                        accessibilityHint={l('Dokun veya aşağı sürükle', 'Tap or swipe down')}
-                    >
-                        <View style={styles.previewGrabber} />
-                    </TouchableOpacity>
-                ) : null}
                 <View style={styles.previewHeader}>
                     {PAGE_SHEET_PULLS_DOWN
                         ? <View style={styles.previewHeaderSide} />
@@ -380,6 +364,6 @@ export function CardPreviewModal({
                     />
                 </View>
             </SafeAreaView>
-        </Modal>
+        </PageSheet>
     );
 }

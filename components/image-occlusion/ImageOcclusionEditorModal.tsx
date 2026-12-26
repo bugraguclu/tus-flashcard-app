@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Modal, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { Text } from '../AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Path } from 'react-native-svg';
@@ -30,9 +30,11 @@ import { EllipseGlyph, RectGlyph, TextGlyph } from '../drawing/drawingGlyphs';
 import { IconFrame, iconStroke, outline } from '../icons/IconFrame';
 import { CopyGlyph, RotateLeftGlyph, RotateRightGlyph } from '../UiGlyphs';
 import ScreenHeader from '../ScreenHeader';
+import { ToolButton } from '../ui/Bars';
 import { Button, IconButton, type ButtonVariant } from '../ui/Button';
 import { AppDialog } from '../ui/Dialog';
 import { TextField } from '../ui/Fields';
+import { FullScreenModal } from '../ui/ModalScreen';
 import { RedoIcon, UndoIcon } from '../ui/icons';
 import OcclusionCanvas from './OcclusionCanvas';
 import { createOcclusionEditorStyles } from './occlusionEditorStyles';
@@ -248,7 +250,7 @@ export default function ImageOcclusionEditorModal({ visible, uri, natural, occlu
                     'Tap a mask and drag it; resize it from the square at its corner, turn it with the handle above it.');
 
     return (
-        <Modal visible={visible} animationType="slide" presentationStyle="fullScreen" onRequestClose={cancel}>
+        <FullScreenModal visible={visible} onRequestClose={cancel}>
             <SafeAreaView style={styles.container}>
                 {/* × asks before changed masks are thrown away. */}
                 <ScreenHeader
@@ -387,29 +389,29 @@ export default function ImageOcclusionEditorModal({ visible, uri, natural, occlu
 
                 <View style={styles.tools} accessibilityRole="tablist">
                     {TOOLS.map((entry) => (
-                        <TouchableOpacity
+                        <ToolButton
                             key={entry}
-                            style={[styles.tool, tool === entry && styles.toolActive]}
+                            style={styles.tool}
+                            label={toolLabel[entry]}
+                            selected={tool === entry}
                             onPress={() => changeTool(entry)}
                             accessibilityRole="tab"
                             accessibilityLabel={toolLabel[entry]}
-                            accessibilityState={{ selected: tool === entry }}
                         >
-                            <ToolIcon tool={entry} color={tool === entry ? colors.accent : colors.textMuted} />
-                            <Text style={[styles.toolText, tool === entry && styles.toolTextActive]}>{toolLabel[entry]}</Text>
-                        </TouchableOpacity>
+                            <ToolIcon tool={entry} color={tool === entry ? colors.accent : colors.textSecondary} />
+                        </ToolButton>
                     ))}
                     {tool === 'select' && (
-                        <TouchableOpacity
-                            style={[styles.tool, multiSelect && styles.toolActive]}
+                        <ToolButton
+                            style={styles.tool}
+                            label={l('Çoklu', 'Multi')}
+                            selected={multiSelect}
                             onPress={() => setMultiSelect(!multiSelect)}
                             accessibilityRole="switch"
                             accessibilityLabel={l('Çoklu seçim', 'Multiple selection')}
-                            accessibilityState={{ checked: multiSelect }}
                         >
-                            <ToolIcon tool="multi" color={multiSelect ? colors.accent : colors.textMuted} />
-                            <Text style={[styles.toolText, multiSelect && styles.toolTextActive]}>{l('Çoklu', 'Multi')}</Text>
-                        </TouchableOpacity>
+                            <ToolIcon tool="multi" color={multiSelect ? colors.accent : colors.textSecondary} />
+                        </ToolButton>
                     )}
                 </View>
 
@@ -437,7 +439,7 @@ export default function ImageOcclusionEditorModal({ visible, uri, natural, occlu
                     />
                 </AppDialog>
             </SafeAreaView>
-        </Modal>
+        </FullScreenModal>
     );
 }
 

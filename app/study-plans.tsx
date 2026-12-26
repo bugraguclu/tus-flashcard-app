@@ -10,10 +10,10 @@ import { studyTypeLabel } from '../components/stopwatch/StudyTypeChips';
 import { Button } from '../components/ui/Button';
 import { Card, Section, SectionLabel } from '../components/ui/Card';
 import { EmptyState, Notice } from '../components/ui/Feedback';
-import { ChevronDownIcon, ChevronUpIcon, DragHandleIcon, PlusIcon } from '../components/ui/icons';
+import { DragHandleIcon, PlusIcon } from '../components/ui/icons';
 import { DeckGlyph } from '../components/UiGlyphs';
 import { ListRow } from '../components/ui/Rows';
-import { Radius, Type, READABLE_WIDTH } from '../components/ui/tokens';
+import { HIT_TARGET, Radius, Type, READABLE_WIDTH } from '../components/ui/tokens';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../constants/theme';
 import { useAppSettings } from '../contexts/AppContext';
 import { useI18n } from '../hooks/useI18n';
@@ -170,34 +170,34 @@ export default function StudyPlansScreen() {
         const days = new Set(blocks.map((block) => block.fromYmd)).size;
         const first = blocks[0].fromYmd;
         const last = blocks[blocks.length - 1].fromYmd;
+        const groupSummary = l(
+            `${courses} ders · ${days} gün · ${formatStudyTotal(totalMinutes * 60_000, 'tr')}`,
+            `${courses} courses · ${days} days · ${formatStudyTotal(totalMinutes * 60_000, 'en')}`,
+        );
+        const groupDates = `${dateLabel(first)} – ${dateLabel(last)}`;
         return (
             <Card key={groupId}>
                 <View style={styles.cardBody}>
-                    {/* A disclosure header: the kit's rows carry no expanded state. */}
-                    <TouchableOpacity
+                    <ListRow
+                        style={styles.groupHeader}
+                        title={l('Detaylı Plan', 'Detailed Plan')}
+                        titleStyle={styles.title}
+                        summary={(
+                            <>
+                                <Text style={styles.meta}>{groupSummary}</Text>
+                                {'\n'}
+                                <Text style={styles.muted}>{groupDates}</Text>
+                            </>
+                        )}
+                        expanded={open}
+                        accessibilityLabel={`${l('Detaylı Plan', 'Detailed Plan')}, ${groupSummary}, ${groupDates}`}
                         onPress={() => setExpanded((current) => {
                             const next = new Set(current);
                             if (next.has(groupId)) next.delete(groupId);
                             else next.add(groupId);
                             return next;
                         })}
-                        accessibilityRole="button"
-                        accessibilityState={{ expanded: open }}
-                    >
-                        <View style={styles.groupHeader}>
-                            <Text style={styles.title}>{l('Detaylı Plan', 'Detailed Plan')}</Text>
-                            {open
-                                ? <ChevronUpIcon color={colors.textMuted} />
-                                : <ChevronDownIcon color={colors.textMuted} />}
-                        </View>
-                        <Text style={styles.meta}>
-                            {l(
-                                `${courses} ders · ${days} gün · ${formatStudyTotal(totalMinutes * 60_000, 'tr')}`,
-                                `${courses} courses · ${days} days · ${formatStudyTotal(totalMinutes * 60_000, 'en')}`,
-                            )}
-                        </Text>
-                        <Text style={styles.muted}>{`${dateLabel(first)} – ${dateLabel(last)}`}</Text>
-                    </TouchableOpacity>
+                    />
                     {open ? (
                         <View style={styles.blocks}>
                             {blocks.map((block) => (
@@ -322,9 +322,10 @@ function createStyles(colors: ColorScheme) {
         scroll: { flex: 1, backgroundColor: colors.bgPrimary },
         content: { width: '100%', maxWidth: READABLE_WIDTH, alignSelf: 'center', padding: Spacing.lg, gap: Spacing.lg },
         list: { gap: Spacing.md },
-        cardBody: { padding: Spacing.lg, gap: Spacing.sm },
+        cardBody: { minHeight: HIT_TARGET, padding: Spacing.lg, gap: Spacing.sm },
         title: { ...Type.sectionTitle, fontWeight: '600', color: colors.accent },
-        groupHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+        // The card's own padding is the row's.
+        groupHeader: { paddingHorizontal: 0, paddingVertical: 0 },
         planBody: { flexDirection: 'row', gap: Spacing.md },
         planCopy: { flex: 1, gap: Spacing.xxs },
         subject: { fontSize: FontSize.md, fontWeight: '600', color: colors.textPrimary },
@@ -332,7 +333,7 @@ function createStyles(colors: ColorScheme) {
         muted: { fontSize: FontSize.xs, color: colors.textMuted },
         note: { fontSize: FontSize.sm, color: colors.textPrimary, marginTop: Spacing.xxs },
         blocks: { gap: Spacing.sm, marginTop: Spacing.xs },
-        block: { padding: Spacing.sm, borderRadius: Radius.inset, backgroundColor: colors.bgSecondary },
+        block: { minHeight: HIT_TARGET, padding: Spacing.sm, borderRadius: Radius.inset, backgroundColor: colors.bgSecondary },
         removeGroup: { alignSelf: 'flex-start', marginLeft: -Spacing.md },
     });
 }

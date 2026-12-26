@@ -143,6 +143,8 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
                         style={local.messageRow}
                         onPress={onEditNote}
                         disabled={live.onBreak}
+                        // The line is 28 points tall; the slop reaches into the gaps around it.
+                        hitSlop={{ top: 8, bottom: 8 }}
                         focusable={false}
                         aria-hidden
                         accessibilityElementsHidden

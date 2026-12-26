@@ -1,10 +1,11 @@
 import React from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 import { Text } from '../AppText';
 import { Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import { DialogActionRowProvider } from './actionRow';
 import { CloseButton } from './Button';
+import { DismissLayer } from './DismissLayer';
 import { Radius, Type, Shadow } from './tokens';
 
 interface AppDialogProps {
@@ -71,13 +72,10 @@ export function AppDialog({
                 style={[styles.layer, { backgroundColor: colors.scrim }]}
                 behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             >
-                <Pressable
-                    style={StyleSheet.absoluteFill}
+                <DismissLayer
                     onPress={dismissOnBackdrop ? onClose : undefined}
-                    accessibilityRole="button"
                     accessibilityLabel={spokenClose}
-                    importantForAccessibility={dismissOnBackdrop ? 'auto' : 'no-hide-descendants'}
-                    accessibilityElementsHidden={!dismissOnBackdrop}
+                    hidden={!dismissOnBackdrop}
                 />
                 <View style={[styles.card, { backgroundColor: colors.bgCard }, cardStyle]} accessibilityViewIsModal>
                     <View style={styles.header}>

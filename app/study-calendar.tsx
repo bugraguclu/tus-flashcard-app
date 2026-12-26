@@ -31,6 +31,7 @@ import { FAB_SIZE, Fab } from '../components/ui/Fab';
 import { SegmentedControl } from '../components/ui/Choice';
 import { EmptyState, LoadingState } from '../components/ui/Feedback';
 import { BackIcon, ChevronDownIcon, ForwardIcon } from '../components/ui/icons';
+import { HIT_TARGET } from '../components/ui/tokens';
 import {
     FontSize,
     Spacing,
@@ -733,7 +734,7 @@ function createStyles(colors: ColorScheme, stackedToolbar: boolean, inset: numbe
         modeSwitch: { marginLeft: stackedToolbar ? 0 : 'auto', width: stackedToolbar ? '100%' : undefined },
         rangeStrip: { flexGrow: 0, flexShrink: 0 },
         rangeStripContent: { paddingHorizontal: Spacing.sm + inset },
-        stripCell: { width: STRIP_CELL_WIDTH, alignItems: 'center', paddingVertical: Spacing.xs, gap: Spacing.xs },
+        stripCell: { width: STRIP_CELL_WIDTH, minHeight: HIT_TARGET, alignItems: 'center', paddingVertical: Spacing.xs, gap: Spacing.xs },
 
         weekdayRow: { flexDirection: 'row', paddingHorizontal: Spacing.sm + inset, paddingBottom: Spacing.xs },
         weekdayLabel: {
@@ -749,6 +750,7 @@ function createStyles(colors: ColorScheme, stackedToolbar: boolean, inset: numbe
         weekChart: { paddingHorizontal: Spacing.sm + inset },
         cell: {
             width: `${100 / 7}%`,
+            minHeight: HIT_TARGET,
             alignItems: 'center',
             paddingVertical: 3,
         },

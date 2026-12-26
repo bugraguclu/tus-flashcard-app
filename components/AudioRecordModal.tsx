@@ -35,7 +35,7 @@ import { PauseIcon, PlayIcon, RetakeIcon } from './editor/AttachmentIcons';
 import { Button } from './ui/Button';
 import { ProgressBar } from './ui/Feedback';
 import { AppSheet } from './ui/Sheet';
-import { Radius } from './ui/tokens';
+import { HIT_TARGET, Radius } from './ui/tokens';
 import { focusFaceProps } from './ui/focusFace';
 
 interface AudioRecordModalProps {
@@ -608,7 +608,7 @@ function createStyles(colors: ColorScheme) {
         playButton: { borderWidth: 0, backgroundColor: colors.accent },
         recordDot: { width: 56, height: 56, borderRadius: Radius.pill, backgroundColor: record },
         stopSquare: { width: 28, height: 28, borderRadius: Radius.control, backgroundColor: record },
-        secondaryButton: { alignItems: 'center', gap: Spacing.s6 },
+        secondaryButton: { minHeight: HIT_TARGET, alignItems: 'center', gap: Spacing.s6 },
         secondaryCircle: {
             width: 48,
             height: 48,
