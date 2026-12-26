@@ -12,6 +12,7 @@ const warnings = [];
 const requireValue = (condition, message) => { if (!condition) failures.push(message); };
 const projectRoot = fileURLToPath(new URL('..', import.meta.url));
 const appStoreReleaseCheck = process.argv.includes('--app-store');
+const WIDGET = { appGroup: `group.${app.ios?.bundleIdentifier}` };
 
 function readProjectFile(relativePath) {
     return fs.readFileSync(path.join(projectRoot, relativePath), 'utf8');
@@ -58,6 +59,9 @@ function verifyGeneratedNativeIos() {
         );
     }
 
+    requireValue(plistHasBoolean(infoPlist, 'NSSupportsLiveActivities', true), 'Generated iOS Info.plist must support Live Activities (the Kronometre on the lock screen)');
+    requireValue(infoPlist.includes(`<string>${WIDGET.appGroup}</string>`), 'Generated iOS Info.plist does not name the widget app group; regenerate it with npx expo prebuild --platform ios');
+
     const entitlementFile = fs.readdirSync(nativeAppDirectory)
         .find((fileName) => fileName.endsWith('.entitlements'));
     requireValue(Boolean(entitlementFile), 'Generated iOS project is missing application entitlements');
@@ -68,6 +72,33 @@ function verifyGeneratedNativeIos() {
                 && entitlements.includes('<string>NSFileProtectionComplete</string>'),
             'Generated iOS entitlements must enable NSFileProtectionComplete',
         );
+        requireValue(entitlements.includes(`<string>${WIDGET.appGroup}</string>`), 'Generated iOS entitlements are missing the widget app group');
+    }
+
+    const widgetDirectory = path.join(iosRoot, 'TusAnkimWidget');
+    requireValue(fs.existsSync(path.join(widgetDirectory, 'Info.plist')), 'Generated ios project is missing the widget extension; regenerate it with npx expo prebuild --platform ios');
+    const projectDirectory = fs.readdirSync(iosRoot).find((name) => name.endsWith('.xcodeproj'));
+    const project = projectDirectory ? fs.readFileSync(path.join(iosRoot, projectDirectory, 'project.pbxproj'), 'utf8') : '';
+    requireValue(project.includes('TusAnkimWidget.appex in Copy Files'), 'Generated ios project does not embed the widget extension');
+}
+
+/**
+ * The widget extension and the app must name the same app group, or the widget stays empty with no
+ * error anywhere, and its bundle identifier must sit under the app's, or the store refuses the
+ * build. Only the one snapshot file may be readable on a locked phone.
+ */
+function verifyWidgetExtension() {
+    const plugin = plugins.find((entry) => Array.isArray(entry) && entry[0] === './modules/study-widget/app.plugin.js');
+    requireValue(plugin?.[1]?.bundleIdentifier === `${app.ios?.bundleIdentifier}.widget`, 'The widget bundle identifier must be the app identifier followed by .widget');
+    requireValue(plugin?.[1]?.appGroup === WIDGET.appGroup, 'The widget app group must be group. followed by the app identifier');
+
+    const store = readProjectFile('modules/study-widget/ios/StudyWidgetStore.swift');
+    requireValue(store.includes('.completeFileProtectionUntilFirstUserAuthentication'), 'The widget snapshot must stay readable while the phone is locked');
+    const module = readProjectFile('modules/study-widget/ios/StudyWidgetModule.swift');
+    requireValue(module.includes('pushType: nil'), 'The Kronometre Live Activity must not register for push updates');
+    const widgetSources = ['StudyWidgetBundle', 'StudySnapshot', 'StudyWidget', 'StudyWidgetView', 'StudyLiveActivity'];
+    for (const name of widgetSources) {
+        requireValue(fs.existsSync(path.join(projectRoot, 'modules/study-widget/widget', `${name}.swift`)), `Missing widget source: ${name}.swift`);
     }
 }
 
@@ -189,6 +220,7 @@ function verifyCatalogAtRest() {
 }
 
 verifyCatalogAtRest();
+verifyWidgetExtension();
 verifyGeneratedNativeIos();
 
 if (failures.length) {
