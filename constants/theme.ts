@@ -19,7 +19,8 @@ const LightColors = {
 
     textPrimary: '#24292c',
     textSecondary: '#596166',
-    textMuted: '#858d92',
+    // Small grey text: at least 4.5:1 on every surface it sits on (lib/themeContrast.test.ts).
+    textMuted: '#646c72',
 
     accent: '#14998a',
     accentLight: '#e4f4f1',
@@ -113,7 +114,7 @@ const DarkColors: ColorScheme = {
 
     textPrimary: '#eef1f2',
     textSecondary: '#b3bbbf',
-    textMuted: '#858e93',
+    textMuted: '#8f989d',
 
     accent: '#2db3a3',
     accentLight: '#10302c',
