@@ -26,14 +26,16 @@ import {
     type ThemeMode,
 } from '../../constants/theme';
 import { useSystemI18n } from '../../hooks/useI18n';
+import { formatErrorReport } from '../../lib/errorLog';
+import { errorLog } from '../../lib/errorReporter';
 import { userFacingErrorMessage } from '../../lib/userFacingError';
 import { hideSplash } from './splashHandoff';
 
 export class AppErrorBoundary extends React.Component<
     { children: React.ReactNode },
-    { hasError: boolean; error: string; componentStack: string }
+    { hasError: boolean; error: string; report: string }
 > {
-    state = { hasError: false, error: '', componentStack: '' };
+    state = { hasError: false, error: '', report: '' };
 
     static getDerivedStateFromError(error: unknown) {
         const msg = error instanceof Error ? error.message : String(error);
@@ -44,9 +46,10 @@ export class AppErrorBoundary extends React.Component<
         console.error('[AppErrorBoundary]', error, errorInfo);
         // A crash during startup would otherwise sit behind the launch image forever.
         hideSplash();
-        if (errorInfo?.componentStack) {
-            this.setState({ componentStack: errorInfo.componentStack });
-        }
+        // The details shown and copied are the entry the error log keeps, so neither can hold the
+        // text of a card.
+        const entry = errorLog.record(error, { kind: 'render', componentStack: errorInfo?.componentStack });
+        this.setState({ report: formatErrorReport(entry ? [entry] : []) });
     }
 
     render() {
@@ -55,8 +58,8 @@ export class AppErrorBoundary extends React.Component<
                 <FallbackTheme>
                     <LocalizedErrorFallback
                         message={this.state.error}
-                        componentStack={this.state.componentStack}
-                        onRetry={() => this.setState({ hasError: false, error: '', componentStack: '' })}
+                        report={this.state.report}
+                        onRetry={() => this.setState({ hasError: false, error: '', report: '' })}
                     />
                 </FallbackTheme>
             );
@@ -67,11 +70,11 @@ export class AppErrorBoundary extends React.Component<
 
 function LocalizedErrorFallback({
     message,
-    componentStack,
+    report,
     onRetry,
 }: {
     message: string;
-    componentStack?: string;
+    report: string;
     onRetry: () => void;
 }) {
     const { t, l } = useSystemI18n();
@@ -112,7 +115,6 @@ function LocalizedErrorFallback({
 
     const handleCopyDetails = async () => {
         try {
-            const report = `[TusAnkim Error Report]\nMessage: ${message}\nStack: ${componentStack || 'N/A'}`;
             await Clipboard.setStringAsync(report);
             setCopied(true);
             setTimeout(() => setCopied(false), 2500);
@@ -154,8 +156,7 @@ function LocalizedErrorFallback({
                     <View style={errorStyles.detailsBox}>
                         <ScrollView style={errorStyles.detailsScroll} nestedScrollEnabled>
                             <Text style={errorStyles.detailsText} selectable>
-                                {message}
-                                {componentStack ? `\n\nComponent Stack:\n${componentStack}` : ''}
+                                {report}
                             </Text>
                         </ScrollView>
                         <View style={errorStyles.copyRow}>
