@@ -7,6 +7,7 @@ import { useAccount } from '../../contexts/AccountContext';
 import { useI18n } from '../../hooks/useI18n';
 import { usePathname } from 'expo-router';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
+import { noteInterruption } from '../../lib/interruptions';
 import {
     isAccountScreenPath, rememberSignedOutNotice, signedOutNoticeSeenThisSession, signedOutNoticeText,
     SIGNED_OUT_NOTICE_DELAY_MS, SIGNED_OUT_NOTICE_VISIBLE_MS,
@@ -45,10 +46,13 @@ export default function SignedOutNotice() {
             shownThisLaunch = true;
             if (Platform.OS === 'web') rememberSignedOutNotice();
             setMounted(true);
+            noteInterruption();
             Animated.timing(progress, {
                 toValue: 1, duration: MotionDuration.fade, easing: MotionEasing.out, useNativeDriver: NATIVE_DRIVER,
             }).start();
             leave = setTimeout(() => {
+                // Also as it goes, for a study visit that began while it was up.
+                noteInterruption();
                 Animated.timing(progress, {
                     toValue: 0, duration: exitDuration(MotionDuration.fade), easing: MotionEasing.out, useNativeDriver: NATIVE_DRIVER,
                 }).start(() => setMounted(false));

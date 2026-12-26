@@ -1,5 +1,6 @@
 import { Alert, Platform } from 'react-native';
 import { translateActive } from './i18n';
+import { noteInterruption } from './interruptions';
 import { userFacingDialogText } from './userFacingError';
 
 export interface ConfirmOptions {
@@ -54,6 +55,7 @@ export function confirm(
     onConfirm: () => void,
     options: ConfirmOptions = {},
 ): void {
+    noteInterruption();
     const safeMessage = userFacingDialogText(message);
     if (webHandler) {
         webHandler({ kind: 'confirm', title, message: safeMessage, destructive: !!options.destructive, acceptLabel: options.confirmLabel, onAccept: onConfirm });
@@ -79,6 +81,7 @@ export function confirmAsync(
     message: string,
     options: ConfirmOptions = {},
 ): Promise<boolean> {
+    noteInterruption();
     const safeMessage = userFacingDialogText(message);
     return new Promise((resolve) => {
         let settled = false;
@@ -123,6 +126,7 @@ export function confirmAsync(
  * a Cancel button. Resolves to the chosen action's index, or null for Cancel or a dismissal.
  */
 export function chooseOption(title: string, message: string, options: readonly string[]): Promise<number | null> {
+    noteInterruption();
     const safeMessage = userFacingDialogText(message);
     return new Promise((resolve) => {
         let settled = false;
@@ -165,6 +169,7 @@ export function chooseOption(title: string, message: string, options: readonly s
 
 /** Cross-platform alert (info only, no yes/no). */
 export function alert(title: string, message: string, onDismiss?: () => void): void {
+    noteInterruption();
     const safeMessage = userFacingDialogText(message);
     if (webHandler) {
         webHandler({ kind: 'alert', title, message: safeMessage, destructive: false, onAccept: onDismiss });
@@ -192,6 +197,7 @@ export function choose(
     alternateLabel: string,
     options: { stacked?: boolean } = {},
 ): Promise<boolean> {
+    noteInterruption();
     const safeMessage = userFacingDialogText(message);
 
     return new Promise((resolve) => {

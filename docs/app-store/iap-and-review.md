@@ -107,6 +107,13 @@ Uygulama içi hesap silme Ayarlar › Hesap › Hesabı sil yolundadır (Guideli
 - [ ] Güncel yaş derecelendirme soruları yanıtlandı.
 - [ ] İçerik hakları beyanı yalnızca gerekli dağıtım lisansı doğrulandıktan sonra onaylandı.
 
+## Uygulamayı puanla satırı
+
+- [ ] App Store Connect › Uygulama Bilgileri › Apple ID (yalnızca rakam) EAS production environment
+      içinde `EXPO_PUBLIC_APP_STORE_ID` olarak tanımlandı. Tanımlanmayan derlemede Ayarlar ›
+      Hakkında › **Uygulamayı puanla** satırı görünmez (`lib/appStoreLink.ts`).
+- [ ] Satır görünür olduğunda kullanım kılavuzunun Hakkında bölümüne (tr ve en) eklendi.
+
 ## Gelecekte ödeme yeniden etkinleştirilirse
 
 - [ ] Paid Apps Agreement kabul edildi; banka ve vergi bilgileri tamamlandı.

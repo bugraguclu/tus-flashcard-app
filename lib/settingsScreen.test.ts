@@ -321,6 +321,22 @@ describe('saving Settings', () => {
     });
 });
 
+describe('the About page', () => {
+    it('offers the App Store review only in a build that names the App Store ID', () => {
+        mount();
+        openCategory('Hakkında');
+        expect(byText('Destek')).toBeDefined();
+        expect(byText('Uygulamayı puanla')).toBeUndefined();
+        act(() => renderer!.unmount());
+        vi.stubEnv('EXPO_PUBLIC_APP_STORE_ID', '1234567890');
+        h.pages = [];
+        mount();
+        openCategory('Hakkında');
+        expect(byText('Uygulamayı puanla')).toBeDefined();
+        vi.unstubAllEnvs();
+    });
+});
+
 describe('restoring default settings', () => {
     it('resets the app settings and keeps FSRS and the other Deck Options switches', async () => {
         saveCollectionDeckOptions({ newCardsIgnoreReviewLimit: false, limitsStartFromTop: true, fsrsEnabled: true });

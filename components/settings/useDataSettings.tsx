@@ -1,8 +1,9 @@
 import Constants from 'expo-constants';
 import type { ImperativeRouter } from 'expo-router';
 import { useCallback } from 'react';
-import { Linking } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import type { ColorScheme } from '../../constants/theme';
+import { writeReviewUrl } from '../../lib/appStoreLink';
 import { normalizeBackupPolicy } from '../../lib/backupPolicy';
 import { alert } from '../../lib/confirm';
 import { PRIVACY_URL, SUPPORT_URL } from '../../lib/legalLinks';
@@ -120,11 +121,15 @@ export function useDataSettings({
         });
     };
 
+    const reviewUrl = writeReviewUrl(Platform.OS);
     const renderAbout = () => (
         <Card divided title="TusAnkim" description={l(`Sürüm ${Constants.expoConfig?.version ?? '1.0.0'} • Anki paketleriyle çalışan, verilerini cihazında tutan bağımsız bir kart uygulaması. Anki veya Ankitects ile bağlantılı değildir.`, `Version ${Constants.expoConfig?.version ?? '1.0.0'} • An independent flashcard app that works with Anki packages and keeps its data on your device. Not affiliated with Anki or Ankitects.`)}>
             <ListRow title={l('Yardım ve kullanım kılavuzu', 'Help and user guide')} onPress={() => router.push('/help')} />
             <ListRow title={l('Gizlilik politikası', 'Privacy Policy')} onPress={() => openExternalPage(PRIVACY_URL)} accessibilityRole="link" chevron={false} accessory={<ExternalLinkIcon color={colors.textMuted} />} />
             <ListRow title={l('Destek', 'Support')} onPress={() => openExternalPage(SUPPORT_URL)} accessibilityRole="link" chevron={false} accessory={<ExternalLinkIcon color={colors.textMuted} />} />
+            {reviewUrl ? (
+                <ListRow title={l('Uygulamayı puanla', 'Rate the app')} onPress={() => openExternalPage(reviewUrl)} accessibilityRole="link" chevron={false} accessory={<ExternalLinkIcon color={colors.textMuted} />} />
+            ) : null}
         </Card>
     );
 
