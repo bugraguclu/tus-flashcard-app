@@ -7,6 +7,7 @@ import {
     Linking,
     Platform,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from './AppText';
 import { useThemeColors, type ColorScheme, Spacing, FontSize } from '../constants/theme';
 import type { Subject } from '../lib/types';
@@ -94,6 +95,8 @@ export function Sidebar(props: SidebarProps) {
         navigate,
         statsPath = '/stats',
     } = props;
+    // On an iPad the column runs under the status bar and the home indicator; a browser has neither.
+    const insets = useSafeAreaInsets();
     // On narrow screens the closed drawer is only moved off-screen, so it must also leave the
     // Tab order and the screen-reader tree; otherwise focus lands on controls nobody can see.
     const hidden = !isWide && !sidebarOpen;
@@ -178,7 +181,7 @@ export function Sidebar(props: SidebarProps) {
 
     return (
         <View
-            style={[styles.sidebar, hidden && styles.sidebarHidden, { pointerEvents: hidden ? 'none' : 'auto' }]}
+            style={[styles.sidebar, { paddingTop: insets.top, paddingBottom: insets.bottom }, hidden && styles.sidebarHidden, { pointerEvents: hidden ? 'none' : 'auto' }]}
             aria-hidden={hidden}
         >
             <TouchableOpacity

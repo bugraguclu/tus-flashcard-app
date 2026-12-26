@@ -3,13 +3,13 @@ import {
     View,
     TouchableOpacity,
     StyleSheet,
-    Dimensions,
     Keyboard,
     Pressable,
     BackHandler,
     PanResponder,
     Platform,
     ToastAndroid,
+    useWindowDimensions,
 } from 'react-native';
 import { Text } from '../../components/AppText';
 import { Stack, usePathname, useRouter } from 'expo-router';
@@ -61,7 +61,7 @@ export default function TabLayout() {
     }, [selectedSubject]);
     const [expandedDeckNames, setExpandedDeckNames] = useState<Set<string>>(new Set());
     const [sidebarOpen, setSidebarOpen] = useState(false);
-    const [windowWidth, setWindowWidth] = useState(Dimensions.get('window').width);
+    const { width: windowWidth } = useWindowDimensions();
     const [visibleSchedulingRevision, setVisibleSchedulingRevision] = useState(getSchedulingRevision);
     const lastAndroidBackPressRef = useRef(0);
 
@@ -149,17 +149,10 @@ export default function TabLayout() {
         },
     }), [isDeckScreen, isWide, settings.fullScreenNavigationDrawer, sidebarOpen]);
 
-    useEffect(() => {
-        const sub = Dimensions.addEventListener('change', ({ window }) => {
-            setWindowWidth(window.width);
-        });
-        return () => sub?.remove();
-    }, []);
-
     // The drawer's counts, courses and deck tree are read only while it can be seen. On a narrow
     // screen it opens only from Android's edge swipe: the hamburger needs a tab other than the
-    // deck list and the reviewer, which this layout never shows, and the iPhone app is
-    // portrait-only, so it is never 768 pt wide. iPhone used to run these queries anyway, on every
+    // deck list and the reviewer, which this layout never shows, and an iPhone is upright only, so
+    // it is never 768 pt wide (an iPad is). iPhone used to run these queries anyway, on every
     // collection change and on every move between the deck list and the reviewer.
     const sidebarVisible = isWide || sidebarOpen;
     const navigationCounts = useMemo(() => {
