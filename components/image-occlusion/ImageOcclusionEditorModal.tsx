@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, TouchableOpacity, View } from 'react-native';
 import { Text } from '../AppText';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Path } from 'react-native-svg';
 import { useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
@@ -65,6 +65,7 @@ const TURN_STEP = 15;
 export default function ImageOcclusionEditorModal({ visible, uri, natural, occlusion, onCancel, onDone }: Props) {
     const { l } = useI18n();
     const colors = useThemeColors();
+    const insets = useSafeAreaInsets();
     const styles = useMemo(() => createOcclusionEditorStyles(colors), [colors]);
     const [shapes, setShapes] = useState<OcclusionShape[]>([]);
     const [history, setHistory] = useState<History>({ past: [], future: [] });
@@ -249,7 +250,8 @@ export default function ImageOcclusionEditorModal({ visible, uri, natural, occlu
 
     return (
         <Modal visible={visible} animationType="slide" presentationStyle="fullScreen" onRequestClose={cancel}>
-            <SafeAreaView style={styles.container}>
+            {/* A SafeAreaView finds no provider inside a Modal's own window and leaves no room. */}
+            <View style={[styles.container, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
                 {/* × asks before changed masks are thrown away. */}
                 <ScreenHeader
                     leading="close"
@@ -436,7 +438,7 @@ export default function ImageOcclusionEditorModal({ visible, uri, natural, occlu
                         placeholder={l('Örn. Sol ventrikül', 'e.g. Left ventricle')}
                     />
                 </AppDialog>
-            </SafeAreaView>
+            </View>
         </Modal>
     );
 }
