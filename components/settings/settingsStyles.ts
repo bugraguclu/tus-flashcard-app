@@ -127,3 +127,5 @@ export function createSettingsStyles(colors: ColorScheme, textScale = 1, width =
         dialogRow: { paddingHorizontal: 0 },
     });
 }
+
+export type SettingsStyles = ReturnType<typeof createSettingsStyles>;
