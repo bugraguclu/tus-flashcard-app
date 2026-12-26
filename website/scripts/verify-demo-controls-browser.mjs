@@ -91,7 +91,7 @@ for (const engine of ['chromium', 'webkit']) {
         assert(await dialog.isVisible(), 'Search Back closed the picker');
         await dialog.getByRole('button', { name: 'Deste ara', exact: true }).click();
         await dialog.getByRole('searchbox', { name: 'Deste ara' }).fill('Farmakoloji');
-        await dialog.getByRole('radio', { name: 'Farmakoloji', exact: true }).click();
+        await dialog.getByRole('button', { name: 'Farmakoloji', exact: true }).click();
         await dialog.waitFor({ state: 'hidden' });
         assert.equal(await root.locator('[data-demo-deck-title]').textContent(), 'Farmakoloji');
         await menu.click();

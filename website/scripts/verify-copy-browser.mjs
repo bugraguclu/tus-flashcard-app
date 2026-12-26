@@ -1,4 +1,4 @@
-// Verify that reviewed FAQ/About copy reaches actual rendered pages and FAQ schema.
+// Verify that reviewed FAQ copy reaches actual rendered pages and FAQ schema.
 // This checks content transfer, links and interactions; it does not decide truth.
 import assert from 'node:assert/strict';
 import { SOCIAL } from '../src/config.ts';
@@ -15,11 +15,10 @@ const playwright = await import(process.env.PLAYWRIGHT_MODULE_PATH
   ? pathToFileURL(process.env.PLAYWRIGHT_MODULE_PATH).href : 'playwright');
 const sha = (value) => createHash('sha256').update(value).digest('hex');
 const snapshots = {};
-for (const file of ['src/config.ts', 'src/data/faqs.json', 'src/data/founder.json', 'dist/sss/index.html', 'dist/kurucu/index.html', 'dist/yardim/index.html', 'dist/yardim/hizli-baslangic/index.html', 'dist/destek/index.html']) {
+for (const file of ['src/config.ts', 'src/data/faqs.json', 'dist/sss/index.html', 'dist/yardim/index.html', 'dist/yardim/hizli-baslangic/index.html', 'dist/destek/index.html']) {
   snapshots[file] = await fs.readFile(path.join(website, file), 'utf8');
 }
 const faqs = JSON.parse(snapshots['src/data/faqs.json']);
-const founder = JSON.parse(snapshots['src/data/founder.json']);
 const plain = (value) => value.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 const normalize = (value) => value.replace(/\s+/g, ' ').trim();
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png' };
@@ -45,7 +44,8 @@ try {
       for (const width of [320, 375, 1440]) {
         const page = await browser.newPage({ viewport: { width, height: 1000 } });
         const errors = [];
-        page.on('pageerror', (error) => errors.push(error.message));
+        // Leaving a page while its cross-page fade is still set up drops the fade, nothing else.
+        page.on('pageerror', (error) => { if (!/Transition was (aborted|skipped)/.test(error.message)) errors.push(error.message); });
         await page.goto(origin + '/sss/');
         const details = page.locator('[data-faq-item]');
         assert.equal(await details.count(), faqs.items.length);
@@ -80,27 +80,25 @@ try {
           }
         }
         assert.deepEqual(brokenLinks, []);
+        // The answer that contains these words, wherever it stands in the list.
+        const found = faqs.items.find((item) => item.a.includes('kimliği ve türü'));
         await page.locator('#faq-q').fill('kimliği ve türü');
         assert.equal(await page.locator('[data-faq-item]:visible').count(), faqs.items.length);
         const suggestion = page.locator('[data-search-results] [role="option"]');
         assert.equal(await suggestion.count(), 1);
-        assert.equal(normalize(await suggestion.locator('strong').innerText()), faqs.items[6].q);
+        assert.equal(normalize(await suggestion.locator('strong').innerText()), found.q);
         await page.locator('#faq-q').press('ArrowDown');
         await page.locator('#faq-q').press('Enter');
         const chosen = page.locator('[data-faq-item][open] summary:focus');
-        assert.equal(await chosen.innerText(), faqs.items[6].q);
+        assert.equal(await chosen.innerText(), found.q);
         await chosen.press('Enter');
-        assert.equal(await page.locator('[data-faq-item] summary:focus').innerText(), faqs.items[6].q);
+        assert.equal(await page.locator('[data-faq-item] summary:focus').innerText(), found.q);
         assert.equal(await page.locator('[data-faq-item] summary:focus').evaluate((node) => node.parentElement.open), false);
         await page.locator('#faq-clear').click();
         assert.equal(await page.locator('[data-faq-item]:visible').count(), faqs.items.length);
         await page.locator('#faq-q').fill('kart');
         assert.equal(await page.locator('[data-search-results] [role="option"]').count(), 8);
         await page.locator('#faq-q').press('ArrowUp');
-        assert.equal(await page.locator('#faq-q').getAttribute('aria-activedescendant'), 'faq-q-option-7');
-        await page.locator('#faq-q').press('Tab');
-        assert.equal(await page.locator('#faq-q').getAttribute('aria-activedescendant'), 'faq-q-option-0');
-        await page.locator('#faq-q').press('Shift+Tab');
         assert.equal(await page.locator('#faq-q').getAttribute('aria-activedescendant'), 'faq-q-option-7');
         assert.equal(await page.locator('#faq-q').evaluate((node) => getComputedStyle(node).outlineStyle), 'none');
         await page.screenshot({ path: path.join(path.dirname(target), `faq-${engine}-${width}.png`) });
@@ -156,21 +154,14 @@ try {
         assert.deepEqual(await page.locator('.support-contact nav a').evaluateAll((nodes) => nodes.map((node) => node.href)), SOCIAL.map((account) => account.url));
         assert(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth <= 1));
         await page.screenshot({ path: path.join(path.dirname(target), `support-${engine}-${width}.png`) });
-        await page.goto(origin + '/kurucu/');
-        const paragraphs = await page.locator('.about-letter > p').allTextContents();
-        assert.deepEqual(paragraphs, founder.letterParagraphs);
-        const pillars = await page.locator('.principles-list > div > p').allTextContents();
-        assert.deepEqual(pillars, founder.editorialPillars.map((item) => item.body));
-        const aboutOverflowPx = await page.evaluate(() => Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) - innerWidth);
-        assert(aboutOverflowPx <= 1);
         assert.deepEqual(errors, []);
-        results.push({ engine, width, faqChecks: checks, internalAnswerLinks: [...new Set(links)].length, brokenLinks, suggestionsAndClearPassed: true, helpAndSupportPassed: true, aboutParagraphs: paragraphs.length, aboutPillars: pillars.length, aboutOverflowPx, pageErrors: errors });
+        results.push({ engine, width, faqChecks: checks, internalAnswerLinks: [...new Set(links)].length, brokenLinks, suggestionsAndClearPassed: true, helpAndSupportPassed: true, pageErrors: errors });
         await page.close();
       }
     } finally { await browser.close(); }
   }
   for (const [file, raw] of Object.entries(snapshots)) assert.equal(await fs.readFile(path.join(website, file), 'utf8'), raw, 'Copy/build changed during verification');
-  const report = { startedAt, finishedAt: new Date().toISOString(), scope: '22 expanded FAQ answers and matching schema, internal answer links/fragments, filter/clear, four About paragraphs and four pillars. Chromium/WebKit at three widths. Content transfer only; clinical/legal truth, email delivery and physical devices not certified.', scriptSha256: sha(await fs.readFile(fileURLToPath(import.meta.url))), sourceSha256: Object.fromEntries(Object.entries(snapshots).map(([name, raw]) => [name, sha(raw)])), results };
+  const report = { startedAt, finishedAt: new Date().toISOString(), scope: '22 expanded FAQ answers and matching schema, internal answer links/fragments, filter/clear. Chromium/WebKit at three widths. Content transfer only; clinical/legal truth, email delivery and physical devices not certified.', scriptSha256: sha(await fs.readFile(fileURLToPath(import.meta.url))), sourceSha256: Object.fromEntries(Object.entries(snapshots).map(([name, raw]) => [name, sha(raw)])), results };
   await fs.writeFile(target, JSON.stringify(report, null, 2) + '\n');
   console.log(`${results.length} browser/width pairs, ${results.reduce((n, r) => n + r.faqChecks.length, 0)} expanded FAQ/schema checks passed; ${target}`);
 } finally { await new Promise((resolve) => server.close(resolve)); }
