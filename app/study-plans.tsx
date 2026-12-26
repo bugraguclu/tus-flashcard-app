@@ -120,7 +120,7 @@ export default function StudyPlansScreen() {
             } catch (error) {
                 reportFailure(error);
             }
-        }, { destructive: true });
+        }, { destructive: true, confirmLabel: l('Sil', 'Delete') });
     };
 
     const planSummary = (plan: StudyPlanBlock) => (

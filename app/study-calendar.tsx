@@ -64,6 +64,7 @@ import {
     type StudySession,
 } from '../lib/studyCalendar';
 import { buildStudyRangeCells, emptyDayMarks, studyTimelineDayNumbers, type StudyCalendarRange } from '../lib/studyCalendarView';
+import { counterFor } from '../lib/i18n';
 
 type ViewMode = 'month' | 'week' | 'range';
 
@@ -102,6 +103,7 @@ function shiftAnchor(anchor: AnchorDate, mode: 'month' | 'week', direction: 1 | 
 
 export default function StudyCalendarScreen() {
     const { l, locale, localeTag } = useI18n();
+    const n = counterFor(l);
     const colors = useThemeColors();
     const windowWidth = useWindowDimensions().width;
     const isCompact = windowWidth < 430;
@@ -234,7 +236,7 @@ export default function StudyCalendarScreen() {
     }, [snapshot, aggregate.days, visibleDayNumbers, plans, localeTag, todayDayNumber, l]);
 
     // As the timeline scrolls, the day at its top is marked on the month or week above it.
-    const { followedDay, setFollowedDay, timelineViewability } = useTimelineFollowedDay(
+    const { followedDay, travelTo, timelineViewability } = useTimelineFollowedDay(
         `${cells[0]?.dayNumber}-${cells[cells.length - 1]?.dayNumber}`,
     );
     const markedDay = followedDay;
@@ -255,11 +257,11 @@ export default function StudyCalendarScreen() {
         const sectionIndex = sections.findIndex((section) => section.dayNumber === scrollTarget.dayNumber);
         setScrollTarget(null);
         if (sectionIndex < 0) return;
-        setFollowedDay(scrollTarget.dayNumber);
+        travelTo(scrollTarget.dayNumber);
         // After this render lays the sections out. Clearing the target re-runs this effect, so the
         // scroll is not tied to its cleanup.
         setTimeout(() => scrollToSection(sectionIndex, scrollTarget.animated), 0);
-    }, [scrollTarget, loading, sections, setFollowedDay, scrollToSection]);
+    }, [scrollTarget, loading, sections, travelTo, scrollToSection]);
     // A day not drawn yet is reached in two steps: near it by the average row height, then onto it.
     const handleScrollToIndexFailed = useCallback((info: { index: number; averageItemLength: number }) => {
         listRef.current?.getScrollResponder()?.scrollTo({ y: info.index * info.averageItemLength, animated: false });
@@ -341,8 +343,8 @@ export default function StudyCalendarScreen() {
             .toLocaleDateString(localeTag, { day: 'numeric', month: 'long', year: 'numeric' });
         const counts = session.source === 'cards'
             ? [
-                l(`Kart sayısı: ${session.cardCount}`, `Cards: ${session.cardCount}`),
-                l(`Yanıt sayısı: ${session.reviewCount}`, `Answers: ${session.reviewCount}`),
+                l(`Kart sayısı: ${n(session.cardCount)}`, `Cards: ${n(session.cardCount)}`),
+                l(`Yanıt sayısı: ${n(session.reviewCount)}`, `Answers: ${n(session.reviewCount)}`),
             ]
             : [];
         const type = session.source === 'cards' ? null : studyTypeLabel(l, session.kind ?? 'pass', session.pass ?? 1);
@@ -420,7 +422,7 @@ export default function StudyCalendarScreen() {
             {
                 key: 'details',
                 label: l('Oturum ayrıntıları', 'Session details'),
-                hint: session.source === 'cards' ? l(`${session.cardCount} kart`, `${session.cardCount} cards`) : undefined,
+                hint: session.source === 'cards' ? l(`${n(session.cardCount)} kart`, `${n(session.cardCount)} cards`) : undefined,
                 onPress: () => { close(); handleShowDetails(session); },
             },
             {
@@ -455,7 +457,7 @@ export default function StudyCalendarScreen() {
                                 alert(l('Silinemedi', 'Could not delete'), l('Oturum silinemedi. Lütfen yeniden dene.', 'The session could not be deleted. Please try again.'));
                             }
                         },
-                        { destructive: true },
+                        { destructive: true, confirmLabel: l('Sil', 'Delete') },
                     );
                 },
             });

@@ -342,7 +342,8 @@ Kart oturumları cevaplardan kendiliğinden oluşmaktadır:
   destede veya özel çalışmada yanıtlanan kartlar kendi destelerinin altında sayılmaktadır.
 - İki cevap arasında 30 dakikadan fazla geçerse yeni bir oturum başlamaktadır.
 - **Çalışma**, cevaplara harcanan süredir (her cevap en fazla **En fazla cevap süresi** kadar);
-  **Mola**, oturum içinde cevaplar arasında geçen boş süredir.
+  **Mola**, oturum içinde cevaplar arasında geçen boş süredir. Karışık çalışmada başka derslerin
+  kartlarına ve bu sırada kronometreye harcanan süre mola sayılmamaktadır.
 - Kaydedilmiş bir Kronometre oturumu sırasında verilen cevaplar o oturumun içinde sayılmakta,
   ayrı bir kart oturumu olarak görünmemektedir.
 

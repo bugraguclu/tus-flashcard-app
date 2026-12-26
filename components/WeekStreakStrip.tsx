@@ -138,12 +138,11 @@ export default function WeekStreakStrip({
             <View style={styles.daysRow}>
                 {days.map((day, i) => {
                     const studied = studiedDays.has(day.ymd);
-                    const tooltip = day.isToday
-                        ? (studied ? l('Bugün — çalışıldı', 'Today — studied') : l('Bugün — henüz çalışılmadı', 'Today — not studied yet'))
-                        : (studied ? l(`${day.ymd} — çalışıldı`, `${day.ymd} — studied`) : l(`${day.ymd} — çalışılmadı`, `${day.ymd} — not studied`));
+                    // "Çarşamba, 23 Aralık", as a person says it, for VoiceOver and the web's tooltip.
+                    const date = new Date(`${day.ymd}T12:00:00`).toLocaleDateString(localeTag, { weekday: 'long', day: 'numeric', month: 'long' });
                     const label = day.isToday
                         ? (studied ? l('Bugün, çalışıldı', 'Today, studied') : l('Bugün, henüz çalışılmadı', 'Today, not studied yet'))
-                        : `${dayLabels[i]}, ${day.ymd}, ${studied ? l('çalışıldı', 'studied') : l('çalışılmadı', 'not studied')}`;
+                        : `${date}, ${studied ? l('çalışıldı', 'studied') : l('çalışılmadı', 'not studied')}`;
                     const box = (
                         <StudyDayBox
                             dateOfMonth={day.dateOfMonth}
@@ -152,7 +151,7 @@ export default function WeekStreakStrip({
                             dimmed={day.isFuture && !highContrast}
                             isCompact={isCompact}
                             highContrast={highContrast}
-                            {...(onSelectDay ? {} : { accessible: true, accessibilityLabel: label, ...webTitle(tooltip) })}
+                            {...(onSelectDay ? {} : { accessible: true, accessibilityLabel: label, ...webTitle(label) })}
                         />
                     );
                     return (
@@ -169,7 +168,7 @@ export default function WeekStreakStrip({
                                     accessibilityRole="button"
                                     accessibilityLabel={label}
                                     accessibilityHint={l('Bu günü Çalışma Takvimi\'nde açar', 'Opens this day in the Study Calendar')}
-                                    {...webTitle(tooltip)}
+                                    {...webTitle(label)}
                                 >
                                     {box}
                                 </TouchableOpacity>

@@ -48,9 +48,10 @@ export default function WeekHoursChart({ days, markedDay }: WeekHoursChartProps)
                         style={[styles.gridLine, { bottom: (mark / topHours) * CHART_HEIGHT, borderTopColor: colors.borderLight }]}
                     />
                 ))}
-                {/* The hour marks sit over the left edge, so the bars stay under their days. */}
+                {/* The hour marks sit over the left edge, so the bars stay under their days, and each hangs
+                    from its line: above it, the top one ran into the day totals in larger text. */}
                 {marks.slice(1).map((mark) => (
-                    <Text key={`label-${mark}`} style={[styles.axisLabel, { bottom: (mark / topHours) * CHART_HEIGHT + 1, color: colors.textMuted }]}>
+                    <Text key={`label-${mark}`} style={[styles.axisLabel, { top: (1 - mark / topHours) * CHART_HEIGHT + 1, color: colors.textMuted }]}>
                         {l(`${mark} sa`, `${mark}h`)}
                     </Text>
                 ))}

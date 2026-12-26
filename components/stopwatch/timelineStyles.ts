@@ -89,6 +89,9 @@ function createTimelineStyles(colors: ColorScheme) {
         },
         body: { flex: 1, gap: Spacing.xs },
         titleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+        // Large text: the type goes under the subject, which then keeps its whole name.
+        titleStack: { gap: Spacing.xxs },
+        subjectStacked: { fontSize: FontSize.md, fontWeight: '600', color: colors.accent },
         subject: { flex: 1, fontSize: FontSize.md, fontWeight: '600', color: colors.accent },
         // The type ("1. Tekrar") as plain accent-coloured text beside the subject, not an outlined chip.
         chip: {},

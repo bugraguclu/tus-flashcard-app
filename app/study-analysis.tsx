@@ -5,6 +5,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect, useRouter } from 'expo-router';
 import ScreenHeader from '../components/ScreenHeader';
 import { studyTypeLabel } from '../components/stopwatch/StudyTypeChips';
+import { formatWeekRange } from '../components/StudyDayBox';
 import { Button, IconButton } from '../components/ui/Button';
 import { Card, Section, SectionFootnote } from '../components/ui/Card';
 import { Chip, SegmentedControl } from '../components/ui/Choice';
@@ -14,6 +15,7 @@ import { Type, READABLE_WIDTH } from '../components/ui/tokens';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../constants/theme';
 import { useAppSettings, useCollectionInvalidation } from '../contexts/AppContext';
 import { useI18n } from '../hooks/useI18n';
+import { ymdToLocalDayNumber } from '../lib/ankiState';
 import { goBackOr } from '../lib/backNavigation';
 import { TUS_STUDY_SUBJECTS, formatStudyTotal, studySubjectKey, type StudySessionRecord } from '../lib/stopwatch';
 import { fetchStudySessionsBetween } from '../lib/stopwatchStore';
@@ -39,6 +41,8 @@ import { addDaysYmd, ymdToLocalDate, type StudyPlanBlock } from '../lib/studyPla
 type AnalysisView = 'repetitions' | StudyAnalysisPeriod;
 
 const MINUTE_MS = 60_000;
+/** Room for a two-digit day of the month under its bar, larger text included. */
+const BAR_LABEL_WIDTH = 28;
 
 /**
  * "Çalışma Analizin": the Kronometre's sessions by pass and type ("Tekrarlar"), and by week or
@@ -96,7 +100,7 @@ export default function StudyAnalysisScreen() {
         if (day === addDaysYmd(todayYmd, -1)) return l('Dün', 'Yesterday');
         return formatDay(day, { day: 'numeric', month: 'long' });
     };
-    const daysLabel = (count: number) => l(`${count} Gün`, count === 1 ? '1 day' : `${count} days`);
+    const daysLabel = (count: number) => l(`${count} gün`, count === 1 ? '1 day' : `${count} days`);
 
     const renderRepetitions = () => {
         // Every course is listed under each pass, at 0 hours until it is studied, as TUSBuddy does.
@@ -140,7 +144,8 @@ export default function StudyAnalysisScreen() {
                 const label = formatDay(first, { month: 'long', year: 'numeric' });
                 return label.charAt(0).toLocaleUpperCase(localeTag) + label.slice(1);
             })()
-            : `${formatDay(first, { day: 'numeric', month: 'short' })} – ${formatDay(last, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+            // "21 – 27 Ara 2026", as the calendar and Statistics write the same week.
+            : formatWeekRange(ymdToLocalDayNumber(first, 0), ymdToLocalDayNumber(last, 0), localeTag);
         const maxDayMs = Math.max(...analysis.dayStudyMs, 0);
         const includesToday = todayYmd >= first && todayYmd <= last;
         const metrics: [string, string][] = [
@@ -240,13 +245,24 @@ export default function StudyAnalysisScreen() {
                                             { height: `${maxDayMs > 0 ? Math.max(ms > 0 ? 4 : 0, (ms / maxDayMs) * 100) : 0}%` },
                                         ]} />
                                     </View>
-                                    <Text style={styles.barLabel} numberOfLines={1}>
-                                        {showLabel ? (period === 'week' ? formatDay(day, { weekday: 'narrow' }) : String(dayNumber)) : ''}
-                                    </Text>
+                                    {/* A month's columns are narrower than "25", so its number lies over the neighbours' empty labels. */}
+                                    <View style={styles.barLabelSlot}>
+                                        {showLabel ? (
+                                            <Text style={[styles.barLabel, period === 'month' && styles.barLabelWide]} numberOfLines={1} maxFontSizeMultiplier={1.3}>
+                                                {period === 'week' ? formatDay(day, { weekday: 'narrow' }) : String(dayNumber)}
+                                            </Text>
+                                        ) : null}
+                                    </View>
                                 </View>
                             );
                         })}
                     </View>
+                    {/* The bars have no scale of their own: the tallest one's length says what they measure. */}
+                    {maxDayMs > 0 ? (
+                        <Text style={styles.chartNote}>
+                            {l('En uzun gün', 'Longest day')}: {formatDay(analysis.days[analysis.dayStudyMs.indexOf(maxDayMs)], { day: 'numeric', month: 'long' })} · {duration(maxDayMs)}
+                        </Text>
+                    ) : null}
                     {analysis.sessions.length === 0 ? (
                         <Text style={styles.chartEmpty}>{l('Bu dönemde çalışma kaydın yok.', 'No sessions in this period.')}</Text>
                     ) : null}
@@ -331,7 +347,11 @@ function createStyles(colors: ColorScheme) {
         barArea: { flex: 1, width: '100%', justifyContent: 'flex-end', alignItems: 'center' },
         bar: { width: '70%', maxWidth: 22, borderTopLeftRadius: 4, borderTopRightRadius: 4, backgroundColor: colors.accent },
         barToday: { backgroundColor: colors.accentHover },
-        barLabel: { fontSize: FontSize.xs, color: colors.textMuted, marginTop: 4, height: 14 },
+        barLabelSlot: { alignItems: 'center', width: '100%', marginTop: Spacing.xs, minHeight: 16 },
+        barLabel: { fontSize: FontSize.xs, color: colors.textMuted },
+        // maxWidth: one-line text on the web is held to its parent's width otherwise.
+        barLabelWide: { width: BAR_LABEL_WIDTH, maxWidth: BAR_LABEL_WIDTH, marginHorizontal: -BAR_LABEL_WIDTH / 2, textAlign: 'center' },
+        chartNote: { marginTop: Spacing.sm, fontSize: FontSize.xs, color: colors.textMuted },
         chartEmpty: { fontSize: FontSize.sm, color: colors.textMuted },
         shareRow: { gap: 5 },
         shareHeader: { flexDirection: 'row', justifyContent: 'space-between', gap: Spacing.sm },

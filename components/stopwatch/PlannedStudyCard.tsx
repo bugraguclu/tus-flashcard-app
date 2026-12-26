@@ -10,6 +10,7 @@ import { CheckIcon, ChevronRightIcon } from '../ui/icons';
 import { ClockIcon, GearIcon } from './StopwatchIcons';
 import { studyTypeLabel } from './StudyTypeChips';
 import { SubjectTile } from './SubjectArt';
+import { TimelineTitle } from './TimelineTitle';
 import { timelineStyles } from './timelineStyles';
 import { HIT_TARGET, Radius } from '../ui/tokens';
 
@@ -100,12 +101,7 @@ function PlannedStudyCard({ plan, onOpen, remainingMs, onStart }: PlannedStudyCa
                             <SubjectTile subject={plan.subject} />
                         </View>
                         <View style={styles.body} pointerEvents="box-none">
-                            <View style={[styles.titleRow, { pointerEvents: 'none' }]}>
-                                <Text style={styles.subject} numberOfLines={1}>{plan.subject}</Text>
-                                <View style={styles.chip}>
-                                    <Text style={styles.chipText}>{type}</Text>
-                                </View>
-                            </View>
+                            <TimelineTitle subject={plan.subject} type={type} style={{ pointerEvents: 'none' }} />
                             <View style={local.leftRow} pointerEvents="box-none">
                                 <View style={{ pointerEvents: 'none' }}>
                                     {done ? (
@@ -140,7 +136,7 @@ function PlannedStudyCard({ plan, onOpen, remainingMs, onStart }: PlannedStudyCa
                     </View>
                 </View>
                 <Text style={styles.timeRange}>
-                    {l('Plan', 'Plan')} : {formatPlanClock(plan.startMinute)} - {end}
+                    {l('Plan', 'Plan')}: {formatPlanClock(plan.startMinute)} – {end}
                 </Text>
             </View>
         </View>

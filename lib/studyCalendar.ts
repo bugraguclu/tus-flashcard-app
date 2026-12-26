@@ -45,10 +45,13 @@ export interface StudyReviewRow {
  * - `studyMs` ("Çalışma") is the sum of the answers' own durations — the active study time.
  * - `spanMs` is the session's wall-clock span, from the moment the first answer was started
  *   (`atMs - timeMs`) to the moment the last one was recorded, never shorter than `studyMs`.
- * - `breakMs` ("Mola") is the idle remainder inside that span, i.e. `spanMs - studyMs`.
+ * - `breakMs` ("Mola") is the idle remainder inside that span: neither this subject's answers nor
+ *   other study. Mixed reviews answer several subjects in turn, so their sessions overlap; the
+ *   minutes spent on Pediatri are study, not a break from Patoloji.
  *
- * By construction `studyMs + breakMs === spanMs` and both parts are non-negative. A Kronometre
- * session counts what its stopwatch measured, and its span is the time between start and stop.
+ * `studyMs + breakMs` is therefore `spanMs` for a session nothing else was studied during, and
+ * less for one that shared its time. Both parts are never negative. A Kronometre session counts
+ * what its stopwatch measured, and its span is the time between start and stop.
  */
 export interface StudySession {
     /** Stable list key. */
@@ -270,6 +273,26 @@ function mergeSpans(spans: TimeSpan[]): TimeSpan[] {
     return merged;
 }
 
+/** How much of a range the merged spans cover; the running total makes each question a search. */
+function coveredTimeWithin(spans: TimeSpan[]): (startMs: number, endMs: number) => number {
+    const before: number[] = [0];
+    for (const span of spans) before.push(before[before.length - 1]! + (span.endMs - span.startMs));
+    const coveredUntil = (atMs: number) => {
+        // The first span that starts after `atMs`.
+        let low = 0;
+        let high = spans.length;
+        while (low < high) {
+            const middle = (low + high) >> 1;
+            if (spans[middle]!.startMs <= atMs) low = middle + 1;
+            else high = middle;
+        }
+        if (low === 0) return 0;
+        const last = spans[low - 1]!;
+        return before[low - 1]! + Math.min(atMs, last.endMs) - last.startMs;
+    };
+    return (startMs, endMs) => Math.max(0, coveredUntil(endMs) - coveredUntil(startMs));
+}
+
 function isInsideSpans(atMs: number, spans: TimeSpan[]): boolean {
     let low = 0;
     let high = spans.length - 1;
@@ -321,6 +344,12 @@ export function aggregateStudyCalendar(
         else buckets.set(key, { dayNumber, subject, rows: [row] });
     }
 
+    // Every answer's own time and every stopwatch's: what a card session's break must leave out.
+    const studiedWithin = coveredTimeWithin(mergeSpans([
+        ...coveredSpans,
+        ...rows.map((row) => ({ startMs: row.atMs - Math.max(0, row.timeMs), endMs: row.atMs })),
+    ]));
+
     const sessions: StudySession[] = [];
     for (const bucket of buckets.values()) {
         const ordered = [...bucket.rows].sort((a, b) => a.atMs - b.atMs || a.cardId - b.cardId);
@@ -340,7 +369,7 @@ export function aggregateStudyCalendar(
         if (run.length > 0) runs.push(run);
 
         runs.forEach((runRows, index) => {
-            sessions.push(buildSession(runRows, bucket.dayNumber, bucket.subject, index + 1));
+            sessions.push(buildSession(runRows, bucket.dayNumber, bucket.subject, index + 1, studiedWithin));
         });
     }
 
@@ -381,14 +410,14 @@ function buildSession(
     dayNumber: number,
     subject: string,
     repeatIndex: number,
+    studiedWithin: (startMs: number, endMs: number) => number,
 ): StudySession {
     const first = rows[0]!;
     const last = rows[rows.length - 1]!;
     const studyMs = rows.reduce((sum, row) => sum + Math.max(0, row.timeMs), 0);
     const startMs = first.atMs - Math.max(0, first.timeMs);
     const endMs = last.atMs;
-    // Clamped so a mid-session clock change or overlapping answer can never yield a negative
-    // break; `studyMs + breakMs === spanMs` therefore always holds.
+    // Clamped so a mid-session clock change or overlapping answer can never yield a negative break.
     const spanMs = Math.max(endMs - startMs, studyMs);
     const cardIds = new Set<number>();
     for (const row of rows) cardIds.add(row.cardId);
@@ -403,7 +432,7 @@ function buildSession(
         endMs,
         spanMs,
         studyMs,
-        breakMs: spanMs - studyMs,
+        breakMs: spanMs - Math.max(studyMs, Math.min(spanMs, studiedWithin(startMs, endMs))),
         reviewCount: rows.length,
         cardCount: cardIds.size,
         repeatIndex,

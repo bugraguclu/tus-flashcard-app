@@ -191,6 +191,45 @@ describe('Çalışma / Mola accounting', () => {
         expect(session.studyMs + session.breakMs).toBe(session.spanMs);
     });
 
+    it('does not call the time spent on other subjects a break', () => {
+        // Mixed reviews from the package's root: three subjects in turn for half an hour, one
+        // answer a minute, with one real two-minute pause in the middle.
+        const subjects = ['Patoloji', 'Pediatri', 'Dahiliye'];
+        const start = new Date('2026-08-06T10:00:00').getTime();
+        const rows = Array.from({ length: 30 }, (_, index) => ({
+            atMs: start + (index + 1) * MINUTE + (index >= 15 ? 2 * MINUTE : 0),
+            timeMs: MINUTE,
+            cardId: index,
+            deckName: subjects[index % 3]!,
+        }));
+        const { sessions } = aggregate(rows).days[0]!;
+        expect(sessions).toHaveLength(3);
+        for (const session of sessions) {
+            expect(session.studyMs).toBe(10 * MINUTE);
+            expect(session.breakMs).toBe(2 * MINUTE);
+        }
+        // The day is what it was: thirty answers of a minute each.
+        expect(aggregate(rows).days[0]!.studyMs).toBe(30 * MINUTE);
+    });
+
+    it('does not call a stopwatch session inside a card session a break', () => {
+        const at = (time: string) => new Date(`2026-08-06T${time}:00`).getTime();
+        const sessions = aggregateStudyCalendar([
+            { atMs: at('10:00'), timeMs: MINUTE, cardId: 1, deckName: 'Anatomi' },
+            { atMs: at('10:26'), timeMs: MINUTE, cardId: 2, deckName: 'Anatomi' },
+        ], {
+            rolloverHour: ROLLOVER,
+            dayNumbers: new Set([localDayNumber(at('10:00'), ROLLOVER)]),
+            timerSessions: [{
+                id: 1, subject: 'Patoloji', kind: 'pass', pass: 1, startMs: at('10:02'), endMs: at('10:22'),
+                studyMs: 20 * MINUTE, breakMs: 0, breakCount: 0, note: '', source: 'timer',
+            }],
+        }).days[0]!.sessions;
+        const cards = sessions.find((session) => session.source === 'cards')!;
+        // 10:00–10:02 and 10:22–10:25; the stopwatch's twenty minutes were study.
+        expect(cards.breakMs).toBe(5 * MINUTE);
+    });
+
     it('counts distinct cards, not answers', () => {
         const session = aggregate([
             review('2026-08-06T10:00:00', 10, 'Anatomi', 1),

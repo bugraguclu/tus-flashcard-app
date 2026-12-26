@@ -18,7 +18,7 @@ import { Card, Section } from '../ui/Card';
 import { Chip } from '../ui/Choice';
 import { Notice } from '../ui/Feedback';
 import { TextField } from '../ui/Fields';
-import { ListRow, ValueRow } from '../ui/Rows';
+import { SelectRow, ValueRow } from '../ui/Rows';
 import { AppSheet } from '../ui/Sheet';
 import { Stepper } from '../ui/Stepper';
 import { Type } from '../ui/tokens';
@@ -123,8 +123,9 @@ export default function StudyPlanEditorSheet({ plan, isNew, recentSubjects, onCl
                         accessibilityLabel={l('Plan adı', 'Plan name')}
                     />
                     <Card>
-                        <ListRow
-                            title={draft.subject}
+                        <SelectRow
+                            label={l('Ders', 'Subject')}
+                            value={draft.subject}
                             onPress={() => setStep('subject')}
                             accessibilityLabel={l(`Ders: ${draft.subject}. Değiştirmek için dokun.`, `Subject: ${draft.subject}. Tap to change.`)}
                         />
@@ -174,6 +175,8 @@ export default function StudyPlanEditorSheet({ plan, isNew, recentSubjects, onCl
                                 return (
                                     <Chip
                                         key={weekday}
+                                        even
+                                        style={styles.day}
                                         label={weekdayShortName(weekday, locale)}
                                         selected={selected}
                                         onPress={() => update({
@@ -248,7 +251,9 @@ const styles = StyleSheet.create({
     daysHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 24 },
     // A small red word in the corner, as the plan form's other headings carry no buttons.
     clearDays: { marginVertical: -Spacing.sm, marginRight: -Spacing.sm },
-    days: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xs },
+    // The week on one line: "Paz" used to fall to a line of its own on an iPhone.
+    days: { flexDirection: 'row', gap: Spacing.xs },
+    day: { flex: 1 },
     count: { alignSelf: 'flex-end', fontSize: FontSize.sm, fontVariant: ['tabular-nums'] },
     footer: { paddingTop: Spacing.md, paddingBottom: Spacing.xs, gap: Spacing.sm },
 });

@@ -101,7 +101,7 @@ export default function StudyClearScreen() {
                     alert(l('Çalışmalar temizlenemedi', 'Sessions could not be cleared'), l('Kayıtların değiştirilmedi.', 'Your sessions were not changed.'));
                 }
             },
-            { destructive: true },
+            { destructive: true, confirmLabel: l('Temizle', 'Clear') },
         );
     };
 

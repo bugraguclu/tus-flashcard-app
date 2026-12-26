@@ -469,7 +469,7 @@ export default function StopwatchScreen() {
                                 reportFailure(error);
                             }
                         },
-                        { destructive: true },
+                        { destructive: true, confirmLabel: l('Sil', 'Delete') },
                     );
                 },
             },

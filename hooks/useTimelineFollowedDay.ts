@@ -13,18 +13,37 @@ export function topVisibleDay(tokens: readonly Pick<ViewToken, 'section'>[]): nu
     return null;
 }
 
+/** How long the mark waits on the day the list is travelling to. */
+const TRAVEL_LIMIT_MS = 2500;
+
 /**
  * The day at the top of the study calendar's timeline, which the month or week above marks as the
  * list scrolls, as TUSBuddy's calendar does. It starts over when `resetKey` changes (another
  * period), and the handlers keep one identity, as a VirtualizedList requires.
+ *
+ * `travelTo` marks a day the list is about to be sent to. A day far down a long month is reached
+ * in several jumps, and the days passed on the way are not marked: the mark waits on that day
+ * until the list shows it, or for `TRAVEL_LIMIT_MS` when it cannot (the last day of a short list).
  */
 export function useTimelineFollowedDay(resetKey: string) {
     const [followedDay, setFollowedDay] = useState<number | null>(null);
-    useEffect(() => { setFollowedDay(null); }, [resetKey]);
+    const travel = useRef<{ dayNumber: number; untilMs: number } | null>(null);
+    useEffect(() => {
+        travel.current = null;
+        setFollowedDay(null);
+    }, [resetKey]);
+    const travelTo = useRef((dayNumber: number) => {
+        travel.current = { dayNumber, untilMs: Date.now() + TRAVEL_LIMIT_MS };
+        setFollowedDay(dayNumber);
+    }).current;
     const onViewableItemsChanged = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
         const day = topVisibleDay(viewableItems);
-        if (day !== null) setFollowedDay(day);
+        if (day === null) return;
+        const target = travel.current;
+        if (target && day !== target.dayNumber && Date.now() < target.untilMs) return;
+        travel.current = null;
+        setFollowedDay(day);
     }).current;
     const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 10 }).current;
-    return { followedDay, setFollowedDay, timelineViewability: { onViewableItemsChanged, viewabilityConfig } };
+    return { followedDay, travelTo, timelineViewability: { onViewableItemsChanged, viewabilityConfig } };
 }

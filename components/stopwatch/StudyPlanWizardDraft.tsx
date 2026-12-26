@@ -110,7 +110,7 @@ export function StudyPlanWizardProvider({ children }: { children: React.ReactNod
         finally { operation.current = false; setBusy(false); }
     };
     const discard = () => confirm(l('Plan taslağı silinsin mi?', 'Discard the saved draft?'),
-        l('Kaldığın adım ve bilgiler silinir; yeni planla başlanır.', 'The saved step and entries will be cleared to start a new plan.'), () => { void reset(); }, { destructive: true });
+        l('Kaldığın adım ve bilgiler silinir; yeni planla başlanır.', 'The saved step and entries will be cleared to start a new plan.'), () => { void reset(); }, { destructive: true, confirmLabel: l('Sil', 'Discard') });
     const create = async () => {
         if (operation.current || loaded.status === 'error') return;
         const fresh = generateDetailedPlan(draft); if (!fresh.ok) return;

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Text } from '../AppText';
+import { Text, useLayoutTextScale } from '../AppText';
 import { useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import {
@@ -13,6 +13,7 @@ import { IconButton } from '../ui/Button';
 import { MoreIcon } from '../ui/icons';
 import { SubjectTile } from './SubjectArt';
 import { studyTypeLabel } from './StudyTypeChips';
+import { TimelineTitle } from './TimelineTitle';
 import { timelineStyles } from './timelineStyles';
 
 interface StudySessionCardProps {
@@ -37,6 +38,8 @@ function StudySessionCard({ session, onOpenMenu }: StudySessionCardProps) {
         ? l(`${session.repeatIndex}. Tekrar`, `Session ${session.repeatIndex}`)
         : studyTypeLabel(l, session.kind ?? 'pass', session.pass);
     const breakCount = session.breakCount ?? 0;
+    // With large text the number of breaks takes its own line instead of breaking in the middle.
+    const stacked = useLayoutTextScale() >= 1.15;
 
     return (
         <View style={styles.row}>
@@ -65,12 +68,7 @@ function StudySessionCard({ session, onOpenMenu }: StudySessionCardProps) {
                 <View style={styles.card}>
                     <SubjectTile subject={session.subject} />
                     <View style={styles.body}>
-                        <View style={styles.titleRow}>
-                            <Text style={styles.subject} numberOfLines={1}>{session.subject}</Text>
-                            <View style={styles.chip}>
-                                <Text style={styles.chipText}>{repeatLabel}</Text>
-                            </View>
-                        </View>
+                        <TimelineTitle subject={session.subject} type={repeatLabel} />
                         <View style={styles.metricsRow}>
                             <View style={styles.metric}>
                                 <Text style={styles.metricLabel}>{l('Çalışma', 'Study')}</Text>
@@ -82,7 +80,7 @@ function StudySessionCard({ session, onOpenMenu }: StudySessionCardProps) {
                                     {formatSessionDuration(session.breakMs, locale)}
                                     {breakCount > 0 ? (
                                         <Text style={styles.metricAside}>
-                                            {' · '}{l(`${breakCount} mola`, breakCount === 1 ? '1 break' : `${breakCount} breaks`)}
+                                            {stacked ? '\n' : ' · '}{l(`${breakCount} mola`, breakCount === 1 ? '1 break' : `${breakCount} breaks`)}
                                         </Text>
                                     ) : null}
                                 </Text>
@@ -92,7 +90,7 @@ function StudySessionCard({ session, onOpenMenu }: StudySessionCardProps) {
                     </View>
                 </View>
                 <Text style={styles.timeRange}>
-                    {l('Zaman aralığı', 'Time range')} : {formatClockHhMm(session.startMs)} - {formatClockHhMm(session.endMs)}
+                    {l('Zaman aralığı', 'Time range')}: {formatClockHhMm(session.startMs)} – {formatClockHhMm(session.endMs)}
                 </Text>
             </View>
         </View>

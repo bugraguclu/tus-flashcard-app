@@ -310,7 +310,8 @@ Card sessions are made from your answers automatically:
   a filtered deck or Custom Study count under their own deck.
 - If more than 30 minutes pass between two answers, a new session starts.
 - **Study** is the time spent on answers (each counted up to the **Maximum answer time**);
-  **Break** is the idle time between answers within the session.
+  **Break** is the idle time between answers within the session. In mixed study, the time spent on
+  other subjects' cards or on the stopwatch in between is not counted as a break.
 - Answers you give during a saved stopwatch session count inside that session and do not show up as
   a separate card session.
 

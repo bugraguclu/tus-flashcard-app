@@ -10,6 +10,7 @@ import { formatClockHhMm, formatSessionDuration } from '../../lib/studyCalendar'
 import { BookIcon, CheckIcon } from './StopwatchIcons';
 import { studyTypeLabel } from './StudyTypeChips';
 import { SubjectTile } from './SubjectArt';
+import { TimelineTitle } from './TimelineTitle';
 import { timelineStyles } from './timelineStyles';
 
 const MINUTE_MS = 60_000;
@@ -113,12 +114,7 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
                     <View style={local.top}>
                         <SubjectTile subject={live.subject} />
                         <View style={styles.body}>
-                            <View style={styles.titleRow}>
-                                <Text style={styles.subject} numberOfLines={1}>{live.subject}</Text>
-                                <View style={styles.chip}>
-                                    <Text style={styles.chipText}>{type}</Text>
-                                </View>
-                            </View>
+                            <TimelineTitle subject={live.subject} type={type} />
                             <View style={styles.metricsRow}>
                                 <View style={styles.metric}>
                                     <Text style={styles.metricLabel}>{l('Çalışma', 'Study')}</Text>
@@ -180,7 +176,7 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
                     ) : null}
                 </View>
                 <Text style={styles.timeRange}>
-                    {l('Zaman aralığı', 'Time range')} : {formatClockHhMm(live.startMs)} - . . .
+                    {l('Zaman aralığı', 'Time range')}: {formatClockHhMm(live.startMs)} – …
                 </Text>
             </View>
         </View>

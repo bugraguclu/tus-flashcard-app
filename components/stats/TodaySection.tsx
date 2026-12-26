@@ -6,6 +6,7 @@ import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../const
 import { dayNumberToYmd } from '../../lib/ankiState';
 import { openOrDismissTo } from '../../lib/backNavigation';
 import type { StudyStreak, TodayAnswerStats } from '../../lib/reviewLogger';
+import { formatStudyTotal } from '../../lib/stopwatchDisplay';
 import WeekStreakStrip from '../WeekStreakStrip';
 import { Card } from '../ui/Card';
 import { Radius } from '../ui/tokens';
@@ -39,6 +40,10 @@ export default function TodaySection({ today, streak, rolloverHour, dataVersion,
     const styles = useMemo(() => createStyles(colors), [colors]);
     const f = useStatsFormat();
     const { l } = f;
+    // The plan's figures come from the Kronometre and are written as it writes them: "1 sa 30 dk", with
+    // a part of a minute still to go rounded up.
+    const planTime = (ms: number) => formatStudyTotal(ms, f.locale);
+    const timeLeft = (ms: number) => planTime(Math.ceil(ms / 60_000) * 60_000);
     const days = (value: number) => l(`${f.count(value)} gün`, `${f.count(value)} ${value === 1 ? 'day' : 'days'}`);
 
     const figures = [
@@ -81,7 +86,7 @@ export default function TodaySection({ today, streak, rolloverHour, dataVersion,
             </View>
             {todayPlanFailed ? <Notice tone="danger">{l('Bugünkü plan okunamadı.', "Today's plan could not be read.")}</Notice> : todayPlan?.hasPlan ? <View style={{ gap: Spacing.sm }}>
                 <Text style={[styles.best, { textAlign: 'left' }]}>{l('Kronometre planı · Tüm dersler', 'Stopwatch plan · All courses')}</Text>
-                <Text style={[styles.label, { color: colors.textPrimary }]}>{l(`Planlanan ${f.duration(todayPlan.plannedMs)} · Çalışılan ${f.duration(todayPlan.studiedMs)} · Kalan ${f.duration(todayPlan.remainingMs)}`, `Planned ${f.duration(todayPlan.plannedMs)} · Studied ${f.duration(todayPlan.studiedMs)} · Remaining ${f.duration(todayPlan.remainingMs)}`)}</Text>
+                <Text style={[styles.label, { color: colors.textPrimary }]}>{l(`Planlanan ${planTime(todayPlan.plannedMs)} · Çalışılan ${planTime(todayPlan.studiedMs)} · Kalan ${timeLeft(todayPlan.remainingMs)}`, `Planned ${planTime(todayPlan.plannedMs)} · Studied ${planTime(todayPlan.studiedMs)} · Remaining ${timeLeft(todayPlan.remainingMs)}`)}</Text>
                 <ProgressBar value={todayPlan.progressRatio} accessibilityLabel={l('Bugünkü plan ilerlemesi', "Today's plan progress")} />
                 <Text style={styles.label}>{l(`${todayPlan.completedBlocks} / ${todayPlan.totalBlocks} blok tamamlandı`, `${todayPlan.completedBlocks} / ${todayPlan.totalBlocks} blocks completed`)}</Text>
                 <Button variant="plain" size="compact" label={todayPlan.nextBlock ? `${todayPlan.nextBlock.subject} · ${todayPlan.nextBlock.clockRange}` : l('Plan tamamlandı', 'Plan completed')} onPress={() => router.push(todayPlan.nextBlock ? '/stopwatch' : '/study-plans')} />
