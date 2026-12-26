@@ -367,7 +367,14 @@ export default function OcclusionCanvas(props: Props) {
 
 function ZoomButton({ label, accessibilityLabel, onPress }: { label: string; accessibilityLabel: string; onPress: () => void }) {
     return (
-        <TouchableOpacity style={styles.zoomButton} onPress={onPress} accessibilityRole="button" accessibilityLabel={accessibilityLabel}>
+        <TouchableOpacity
+            style={styles.zoomButton}
+            onPress={onPress}
+            // 40-point discs, 8 points apart: the slop makes each a 44-point target of its own.
+            hitSlop={{ top: 2, right: 2, bottom: 2, left: 2 }}
+            accessibilityRole="button"
+            accessibilityLabel={accessibilityLabel}
+        >
             <Text style={styles.zoomText}>{label}</Text>
         </TouchableOpacity>
     );

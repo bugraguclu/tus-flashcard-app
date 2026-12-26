@@ -138,6 +138,8 @@ export function Sidebar(props: SidebarProps) {
                     )}
                     <TouchableOpacity
                         style={styles.deckItem}
+                        // A root deck's row spends a point of its 44 on each edge.
+                        hitSlop={{ top: 1, bottom: 1 }}
                         onPress={() => onDeckPress?.(deck.name)}
                         accessibilityRole="button"
                         accessibilityLabel={deck.name.replaceAll('::', ' › ')}
@@ -361,6 +363,7 @@ function createStyles(colors: ColorScheme) {
             : { transform: [{ translateX: -SIDEBAR_WIDTH }] }),
     },
     sidebarHeader: {
+        minHeight: HIT_TARGET,
         paddingHorizontal: Spacing.lg,
         paddingVertical: 18,
         borderBottomWidth: 1,
@@ -388,6 +391,7 @@ function createStyles(colors: ColorScheme) {
         flex: 1,
         flexDirection: 'row',
         alignItems: 'center',
+        alignSelf: 'stretch',
         minWidth: 0,
         minHeight: 42,
         paddingVertical: Spacing.s6,

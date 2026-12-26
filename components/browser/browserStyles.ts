@@ -1,6 +1,6 @@
 import { StyleSheet, Platform } from 'react-native';
 import { Spacing, FontSize, type ColorScheme } from '../../constants/theme';
-import { Radius, Type } from '../ui/tokens';
+import { HIT_TARGET, Radius, Type } from '../ui/tokens';
 
 /**
  * Styles for the card browser, its rows, bars, menus and dialogs. `inset` is the extra side
@@ -53,6 +53,7 @@ export function createBrowserStyles(colors: ColorScheme, inset = 0) {
     emptyState: { flex: 1 },
 
     cardItem: {
+        minHeight: HIT_TARGET,
         backgroundColor: colors.bgCard,
         borderWidth: 1,
         borderColor: colors.border,

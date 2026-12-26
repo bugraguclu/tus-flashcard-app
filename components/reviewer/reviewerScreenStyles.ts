@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { FontSize, Spacing, type ColorScheme } from '../../constants/theme';
-import { Radius, Shadow } from '../ui/tokens';
+import { HIT_TARGET, Radius, Shadow } from '../ui/tokens';
 import { CARD_FRAME_RADIUS } from './reviewerScreen';
 
 /** The study screen's styles, shared by the pieces it is drawn from. */
@@ -218,6 +218,7 @@ export function createStyles(colors: ColorScheme, isCompact: boolean) {
     // basis) on web, which squeezed the button to its padding. The row stretches it to the grades' height.
     reviewerToolsGradeBtn: {
         width: isCompact ? 48 : 56,
+        minHeight: HIT_TARGET,
         flexShrink: 0,
         alignItems: 'center',
         justifyContent: 'center',
@@ -291,6 +292,7 @@ export function createStyles(colors: ColorScheme, isCompact: boolean) {
     emptyActions: { alignItems: 'center', gap: Spacing.sm },
     emptyActionWidth: { minWidth: 220 },
     catalogPurchaseBtn: {
+        minHeight: HIT_TARGET,
         width: '100%',
         maxWidth: 420,
         marginTop: Spacing.lg,

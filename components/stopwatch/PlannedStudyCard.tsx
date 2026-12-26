@@ -11,7 +11,7 @@ import { ClockIcon, GearIcon } from './StopwatchIcons';
 import { studyTypeLabel } from './StudyTypeChips';
 import { SubjectTile } from './SubjectArt';
 import { timelineStyles } from './timelineStyles';
-import { Radius } from '../ui/tokens';
+import { HIT_TARGET, Radius } from '../ui/tokens';
 
 const MINUTE_MS = 60_000;
 
@@ -149,7 +149,7 @@ function PlannedStudyCard({ plan, onOpen, remainingMs, onStart }: PlannedStudyCa
 }
 
 const local = StyleSheet.create({
-    press: { borderRadius: Radius.card },
+    press: { minHeight: HIT_TARGET, borderRadius: Radius.card },
     content: { flex: 1, flexDirection: 'row', gap: Spacing.md },
     leftRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: Spacing.md },
     left: { fontSize: FontSize.md, fontWeight: '500' },
