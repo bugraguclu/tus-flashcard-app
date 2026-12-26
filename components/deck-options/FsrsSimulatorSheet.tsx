@@ -6,6 +6,7 @@ import { Notice } from '../ui/Feedback';
 import { ListRow, SwitchRow } from '../ui/Rows';
 import { AppSheet } from '../ui/Sheet';
 import { Spacing } from '../../constants/theme';
+import { ChartEntranceProvider, useChartEntranceScope } from '../../hooks/useChartEntrance';
 import { useI18n } from '../../hooks/useI18n';
 import { localDayNumber } from '../../lib/ankiState';
 import { getDecksUsingConfig } from '../../lib/deckManager';
@@ -72,6 +73,8 @@ export default function FsrsSimulatorSheet({ presetId, settings, preset, storedP
     const [progress, setProgress] = useState(0);
     const [outcome, setOutcome] = useState<Outcome | null>(null);
     const [message, setMessage] = useState('');
+    // The result usually lands below the fold; its chart grows once the learner scrolls to it.
+    const chartEntrances = useChartEntranceScope();
     const stopRef = useRef(false);
     const mounted = useRef(true);
     useEffect(() => () => {
@@ -237,6 +240,8 @@ export default function FsrsSimulatorSheet({ presetId, settings, preset, storedP
                     contentContainerStyle={styles.content}
                     keyboardShouldPersistTaps="handled"
                     keyboardDismissMode="on-drag"
+                    onScroll={chartEntrances.check}
+                    onContentSizeChange={chartEntrances.check}
                 >
                     <SettingsCard>
                         {numberRow('days', l('Simüle edilecek gün', 'Days to simulate'))}
@@ -291,7 +296,9 @@ export default function FsrsSimulatorSheet({ presetId, settings, preset, storedP
                     {outcome ? (
                         <View style={styles.results}>
                             <Suspense fallback={<ActivityIndicator accessibilityLabel={l('Grafik yükleniyor', 'Loading the chart')} />}>
-                                <SimulatorResults result={outcome.result} today={outcome.today} timeAvailable={outcome.timeAvailable} />
+                                <ChartEntranceProvider value={chartEntrances}>
+                                    <SimulatorResults result={outcome.result} today={outcome.today} timeAvailable={outcome.timeAvailable} />
+                                </ChartEntranceProvider>
                             </Suspense>
                             {outcome.skipped > 0 ? (
                                 <SettingHint>

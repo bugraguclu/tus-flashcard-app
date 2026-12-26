@@ -163,6 +163,12 @@ copy them; change them only on the owner's word.
   and comes back on any small move up, at the top and the end of the list and on every return to
   the screen, never on a timer (`lib/dockScroll.ts`). It stays put for a screen reader and in a
   wide window; with Reduce Motion it fades instead of sliding.
+- A statistics chart enters once, the first time the learner reaches it (`useChartEntrance`): axis,
+  grid, labels and figures stand from the first frame and only the bars grow from their baseline
+  (`ChartBars`, `GrowIn`; a line is uncovered with `WipeIn`), 440 ms in all. It never plays again on
+  a scroll, a selection or a new period or deck: new values are drawn at once. Reduce Motion shows
+  the finished chart. A chart in a scroll view other than Statistics' needs that view to call
+  `useChartEntranceScope().check` on scroll, as the FSRS simulator does.
 - Disabled controls fade with `DISABLED_OPACITY`. Every state a control has (disabled, checked,
   selected, expanded, busy) is passed both as `accessibilityState` and as the matching `aria-*`
   prop: react-native-web reads only the `aria-*` props, iOS reads both.

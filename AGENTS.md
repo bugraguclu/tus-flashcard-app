@@ -68,8 +68,10 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
   Copy: `lib/i18n.ts` keys and inline `l('Türkçe', 'English')`. Web-only code is in `*.web.ts`.
 - Motion: the rules and numbers in `lib/motion.ts`, as easings and springs in
   `constants/motion.ts`; `hooks/useReduceMotion.ts`, `hooks/usePresence.ts` (keep a surface
-  mounted while it leaves), `components/Popover.tsx` (menus that grow from their button) and
-  `components/PressableScale.tsx` (buttons that sink under the finger).
+  mounted while it leaves), `components/Popover.tsx` (menus that grow from their button),
+  `components/PressableScale.tsx` (buttons that sink under the finger) and
+  `hooks/useChartEntrance.ts` with `components/stats/ChartEntrance.tsx` (a statistics chart growing
+  the first time it is in view; timing in `lib/chartEntrance.ts`).
 - Design system: `components/ui/` holds one part per UI job (buttons, icon buttons, rows, cards,
   sections, chips, segmented controls, fields, steppers, notices, sheets, dialogs, menus, control
   icons) on the tokens in `constants/theme.ts`; `components/ScreenHeader.tsx` is every routed

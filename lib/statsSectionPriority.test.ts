@@ -14,6 +14,7 @@ vi.mock('react-native', () => {
         _value: number;
         constructor(initial: number) { this._value = initial; }
         setValue = vi.fn();
+        stopAnimation = vi.fn();
         interpolate = () => ({});
     }
     return {
