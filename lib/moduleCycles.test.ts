@@ -56,6 +56,8 @@ describe('study and deck modules load without import cycles', () => {
     it.each([
         'lib/filteredDecks.ts',
         'lib/settingsStore.ts',
+        'lib/settingsValidation.ts',
+        'lib/templates.ts',
         'lib/deckStore.ts',
         'lib/deckTree.ts',
         'lib/studyQueue.ts',

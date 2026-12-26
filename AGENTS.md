@@ -16,9 +16,12 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
   (`app/settings/`, `app/study-plan-wizard/`): each `_layout.tsx` holds the draft its pages share,
   and the pages render `components/settings/SettingsScreen.tsx` and
   `components/stopwatch/StudyPlanWizardScreen.tsx`.
-- A screen's pieces (dialogs, rows, toolbars, styles) live in `components/<feature>/`: `editor`,
-  `deck-options`, `browser`, `photo-editor`, `import`, `stats`, `stopwatch`. Shared components sit in
-  `components/`.
+- A screen's pieces (hooks, dialogs, rows, toolbars, styles) live in `components/<feature>/`:
+  `reviewer`, `decks`, `settings`, `startup` (the splash hand-over, gates and error screen of the root
+  layout), `editor`, `deck-options`, `browser`, `photo-editor`, `import`, `stats`, `stopwatch`. Shared
+  components sit in `components/`. The reviewer, deck list, Kartlarım and Settings screens are a list
+  of hooks called in a fixed order: each returns one object (`session`, `studyQueue`, `answering`, ...)
+  that later ones take whole, so add state to the hook it belongs to, not to the route.
 - Study data: `lib/studyRepository.ts` re-exports `studyQueue` (today's queue), `studyAnswer`
   (answer, undo, suspend, bury), `resetCards` (Reset Card), `filteredDeckQueue`, `browserRepository` (browser queries),
   `studyCardRows` and `studySearchSql` (search to SQL). Queue ordering is `lib/queueBuild.ts`,
@@ -38,7 +41,7 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
   `app/card-plan/` and `components/card-plan/`. It writes nothing until "Planı uygula".
 - Scheduling: `lib/scheduler.ts` (classic), `lib/fsrs*.ts` (FSRS), `lib/ankiState.ts` (card state,
   day numbers). Reviewer behaviour: `lib/reviewer*.ts`; card rendering `components/CardWebView.tsx`
-  with `lib/templates.ts` and `lib/cardAppearance.ts`.
+  with `lib/templates.ts` (clozes in `lib/templateCloze.ts`) and `lib/cardAppearance.ts`.
 - Decks: `lib/deckManager.ts` re-exports `deckStore`, `deckPresets`, `deckLimits`, `filteredDecks`
   (with Custom Study sessions) and `deckTree`. Notes and cards: `lib/noteManager.ts` re-exports
   `noteStore`, `noteTypeStore`, `noteTagStore` and `tusCards` (the editor's save path).

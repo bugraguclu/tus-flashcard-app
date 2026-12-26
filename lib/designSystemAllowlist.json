@@ -3,13 +3,9 @@
     "touch": 2,
     "smallTouch": 1
   },
-  "app/(tabs)/decks.tsx": {
-    "touch": 1
-  },
   "app/(tabs)/index.tsx": {
-    "touch": 8,
-    "smallTouch": 5,
-    "input": 2
+    "touch": 1,
+    "input": 1
   },
   "app/browser.tsx": {
     "touch": 1
@@ -109,6 +105,9 @@
     "touch": 1,
     "smallTouch": 1
   },
+  "components/decks/useLockedCatalogCard.tsx": {
+    "touch": 1
+  },
   "components/drawing/DrawingPadModal.tsx": {
     "modal": 1
   },
@@ -151,15 +150,37 @@
   "components/photo-editor/PhotoEditorModal.tsx": {
     "modal": 1
   },
+  "components/reviewer/ReviewerCardStage.tsx": {
+    "touch": 3,
+    "smallTouch": 3
+  },
   "components/reviewer/ReviewerDeckScope.tsx": {
+    "touch": 1
+  },
+  "components/reviewer/ReviewerRestState.tsx": {
+    "touch": 1,
+    "smallTouch": 1
+  },
+  "components/reviewer/renderAnswerBar.tsx": {
+    "touch": 1,
+    "input": 1
+  },
+  "components/reviewer/renderGradeButtons.tsx": {
+    "touch": 1,
+    "smallTouch": 1
+  },
+  "components/reviewer/renderReviewerToolbars.tsx": {
     "touch": 1
   },
   "components/settings/KeyboardSettingsSection.tsx": {
     "input": 1
   },
   "components/settings/SettingsScreen.tsx": {
-    "touch": 3,
+    "touch": 1,
     "smallTouch": 1
+  },
+  "components/settings/useControlsSettings.tsx": {
+    "touch": 2
   },
   "components/stats/DeckProgressSection.tsx": {
     "touch": 1,
