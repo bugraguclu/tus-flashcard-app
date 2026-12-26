@@ -56,6 +56,18 @@ describe('AppText at the designed size', () => {
         expect(text.props.numberOfLines).toBe(1);
         expect(input.props.style).toBe(style);
     });
+
+    it('writes uppercase text with Turkish capitals, which iOS does not', () => {
+        render(1, React.createElement(React.Fragment, null,
+            React.createElement(Text, { style: { textTransform: 'uppercase' } }, 'Hedefin · ', 2026),
+            React.createElement(Text, { style: { textTransform: 'uppercase' } }, 'a', React.createElement(Text, null, 'i')),
+        ));
+        const [plain, mixed] = hosts('Text');
+        expect(plain.props.children).toBe('HEDEFİN · 2026');
+        expect(drawnStyle(plain).textTransform).toBe('none');
+        // Text around other elements keeps the native style, which nested text inherits.
+        expect(drawnStyle(mixed).textTransform).toBe('uppercase');
+    });
 });
 
 describe('AppText at a larger step', () => {

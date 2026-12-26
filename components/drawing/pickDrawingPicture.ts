@@ -1,23 +1,10 @@
 import * as ImagePicker from 'expo-image-picker';
-import { promptPermissionSettings } from '../../lib/permissions';
 
-type Localize = (turkish: string, english: string) => string;
-
-/** Ask for the library, then for one picture from it. Null means the user backed out. */
-export async function pickDrawingPicture(l: Localize, cancelLabel: string): Promise<ImagePicker.ImagePickerAsset | null> {
-    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) {
-        await promptPermissionSettings({
-            title: l('İzin gerekli', 'Permission Required'),
-            message: l(
-                'Sayfaya görsel eklemek için galeri izni gerekiyor. Ayarlardan erişim iznini açabilirsin.',
-                'Allow photo library access to add a picture to the page. You can enable access in Settings.',
-            ),
-            settingsLabel: l('Ayarları Aç', 'Open Settings'),
-            cancelLabel,
-        });
-        return null;
-    }
+/**
+ * One picture from the library, or null when the user backed out. iOS runs its picker outside the
+ * app and hands over only what was picked, so it needs no access to the library.
+ */
+export async function pickDrawingPicture(): Promise<ImagePicker.ImagePickerAsset | null> {
     const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ['images'],
         allowsEditing: false,

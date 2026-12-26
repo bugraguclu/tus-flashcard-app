@@ -701,6 +701,8 @@ function createStyles(colors: ColorScheme, inset: number) {
         sectionHeader: {
             flexDirection: 'row',
             alignItems: 'center',
+            // At a very large text size the button goes under the title instead of off the screen.
+            flexWrap: 'wrap',
             justifyContent: 'space-between',
             paddingHorizontal: Spacing.lg + inset,
             paddingTop: Spacing.lg,

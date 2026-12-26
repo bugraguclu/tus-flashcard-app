@@ -296,7 +296,7 @@ export default function DrawingPadModal({ visible, onClose, onSaved }: DrawingPa
     /** Put a picture from the library in the middle of the page, ready to be moved. */
     const addPicture = async () => {
         try {
-            const asset = await pickDrawingPicture(l, t('common.cancel'));
+            const asset = await pickDrawingPicture();
             if (!asset) return;
             const box = drawingImageBox(asset, canvasSizeRef.current, brushRef.current.sizes.image);
             const picture: PhotoImage = {

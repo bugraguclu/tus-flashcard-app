@@ -122,6 +122,8 @@ const BoundedIntegerInput = forwardRef<BoundedIntegerInputHandle, Props>(functio
             onPress={() => textInputRef.current?.focus()}
             // It only hands a tap to the field; on the web the field is the one Tab stop.
             tabIndex={-1}
+            // As an element of its own it hides the field, and VoiceOver never says the number.
+            accessible={false}
             style={[styles.container, bare && styles.bareContainer, style]}
             // A bare value is as tall as the stepper's buttons; its slop makes up the touch target.
             hitSlop={bare ? { top: (HIT_TARGET - 32) / 2, bottom: (HIT_TARGET - 32) / 2 } : undefined}

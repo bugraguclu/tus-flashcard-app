@@ -51,7 +51,7 @@ export default function WeekHoursChart({ days, markedDay }: WeekHoursChartProps)
                 {/* The hour marks sit over the left edge, so the bars stay under their days. */}
                 {marks.slice(1).map((mark) => (
                     <Text key={`label-${mark}`} style={[styles.axisLabel, { bottom: (mark / topHours) * CHART_HEIGHT + 1, color: colors.textMuted }]}>
-                        {l(`${mark}s`, `${mark}h`)}
+                        {l(`${mark} sa`, `${mark}h`)}
                     </Text>
                 ))}
                 {days.map((day) => {

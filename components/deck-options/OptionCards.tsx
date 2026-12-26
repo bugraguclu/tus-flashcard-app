@@ -16,6 +16,7 @@ import type {
     NewCardSortOrder,
     ReviewSortOrder,
 } from '../../lib/types';
+import { parseEasyDays } from '../../lib/loadBalancer';
 import { reviewSortOrderChoices, type ReviewSortOrderLabelId } from '../../lib/deckOptionsRules';
 import {
     Field,
@@ -365,7 +366,8 @@ export function EasyDaysCard({ form, wide, help, l, onCycleDay }: Pick<OptionCar
     onCycleDay: (index: number) => void;
 }) {
     const dayLabels = l('Pzt,Sal,Çar,Per,Cum,Cmt,Paz', 'Mon,Tue,Wed,Thu,Fri,Sat,Sun').split(',');
-    const factorLabel = (factor: number) => factor === 1 ? l('Normal', 'Normal') : factor === 0.5 ? l('Azaltılmış', 'Reduced') : l('Yok', 'None');
+    const kinds = parseEasyDays(form.easyDays);
+    const kindLabel = { normal: l('Normal', 'Normal'), reduced: l('Azaltılmış', 'Reduced'), minimum: l('Yok', 'None') };
 
     return (
         <OptionCard wide={wide} title={l('Kolay günler', 'Easy Days')} help={help}>
@@ -373,17 +375,17 @@ export function EasyDaysCard({ form, wide, help, l, onCycleDay }: Pick<OptionCar
             <SettingHint>{l('Değiştirmek için güne dokun: Normal → Azaltılmış → Yok. Tekrarlar o günlerden kaydırılır.', 'Tap a day to cycle: Normal → Reduced → None. Reviews are shifted away from those days.')}</SettingHint>
             <View style={styles.easyDays}>
                 {dayLabels.map((label, index) => {
-                    const factor = form.easyDays[index];
+                    const kind = kinds[index];
                     return (
                         <Chip
                             key={label}
-                            label={`${label} · ${factorLabel(factor)}`}
+                            label={`${label} · ${kindLabel[kind]}`}
                             // A day whose load is cut stands out from the normal ones:
                             // orange when reduced, red when it takes no reviews.
-                            selected={factor !== 1}
-                            tone={factor === 0 ? 'danger' : 'warning'}
+                            selected={kind !== 'normal'}
+                            tone={kind === 'minimum' ? 'danger' : 'warning'}
                             onPress={() => onCycleDay(index)}
-                            accessibilityLabel={`${label}: ${factorLabel(factor)}`}
+                            accessibilityLabel={`${label}: ${kindLabel[kind]}`}
                         />
                     );
                 })}

@@ -16,7 +16,7 @@ vi.mock('react-native', async () => ({
     // The kit's buttons are built on Pressable (PressableScale), even where a test never presses one.
     Pressable: 'Pressable',
     Platform: { OS: 'ios' }, Keyboard: { dismiss: vi.fn() },
-    StyleSheet: { create: (styles: unknown) => styles, hairlineWidth: 1 },
+    StyleSheet: { flatten: (style: unknown) => Object.assign({}, ...[style].flat(Infinity)), create: (styles: unknown) => styles, hairlineWidth: 1 },
     Text: 'Text', View: 'View', TextInput: 'TextInput', TouchableOpacity: 'TouchableOpacity',
 }));
 vi.mock('../constants/theme', () => ({

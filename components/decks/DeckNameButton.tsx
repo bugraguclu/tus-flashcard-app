@@ -14,6 +14,8 @@ interface DeckNameButtonProps {
     style: StyleProp<ViewStyle>;
     accessibilityLabel: string;
     accessibilityHint?: string;
+    /** Spoken after the label on iPhone, where the label hides the counts drawn inside the button. */
+    spokenValue?: string;
     title?: string;
     onPress: () => void;
     drag?: DeckNameDragHandlers;
@@ -157,7 +159,8 @@ export default function DeckNameButton(props: DeckNameButtonProps) {
         if (gesture.current.active) latest.current.drag?.cancel();
     }, []);
 
-    const { children, style, accessibilityLabel, accessibilityHint, title, onPress, drag, secondary } = props;
+    const { children, style, accessibilityLabel, accessibilityHint, spokenValue, title, onPress, drag, secondary } = props;
+    const spoken = Platform.OS !== 'web' && spokenValue ? { accessibilityValue: { text: spokenValue } } : {};
     const rowData = secondary ? undefined : ROW_PRIMARY_DATA;
     const webProps = Platform.OS === 'web' ? {
         title,
@@ -181,6 +184,7 @@ export default function DeckNameButton(props: DeckNameButtonProps) {
             onLongPress={props.onHold ? () => { blockedHold.current = true; release(); props.onHold?.(); } : undefined}
             onPressOut={release}
             accessibilityLabel={accessibilityLabel}
+            {...spoken}
             {...(Platform.OS === 'web' ? { title, dataSet: rowData } : {})}>
             {children}
         </Pressable>
@@ -189,7 +193,7 @@ export default function DeckNameButton(props: DeckNameButtonProps) {
     return (
         <View {...responder.panHandlers} {...webProps} style={[style, faded && { opacity: PRESSED_OPACITY }]}
             accessible accessibilityRole="button" accessibilityLabel={accessibilityLabel}
-            accessibilityHint={accessibilityHint} onAccessibilityTap={onPress}>
+            accessibilityHint={accessibilityHint} {...spoken} onAccessibilityTap={onPress}>
             {children}
         </View>
     );

@@ -56,7 +56,8 @@ export default function ScoreSlider({ value, min, max, step = 1, onChange, dimme
             accessible
             accessibilityRole="adjustable"
             accessibilityLabel={label}
-            accessibilityValue={{ min, max, now: value }}
+            // Without a text iOS speaks now / (max - min) as a percentage: 55 on a 40-80 slider read "138%".
+            accessibilityValue={{ min, max, now: value, text: String(value) }}
             accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
             onAccessibilityAction={(event) => {
                 if (event.nativeEvent.actionName === 'increment') onChange(Math.min(max, value + step));

@@ -5,6 +5,7 @@ import {
     remainingSystemMultiplier,
     scaleTextStyle,
 } from '../lib/textScale';
+import { upperCaseActive } from '../lib/i18n';
 
 /**
  * Text and TextInput drawn at the in-app text size (Settings → General → Text size). Screens
@@ -43,6 +44,20 @@ export function useLayoutTextScale(): number {
     return useTextScale() * (fontScale > 0 ? fontScale : 1);
 }
 
+const NO_TRANSFORM = { textTransform: 'none' } as const;
+
+/**
+ * The capitals of plain text styled `textTransform: 'uppercase'`, or null for anything else. iOS
+ * applies that style without a language, so "Hedefin" came out "HEDEFIN"; written in capitals here,
+ * it reads "HEDEFİN" on every platform.
+ */
+function capitals(style: { textTransform?: string } | undefined, children: React.ReactNode): string | null {
+    if (style?.textTransform !== 'uppercase') return null;
+    const parts = React.Children.toArray(children);
+    if (!parts.every((part) => typeof part === 'string' || typeof part === 'number')) return null;
+    return upperCaseActive(parts.join(''));
+}
+
 export type Text = NativeText;
 type TextProps = React.ComponentPropsWithRef<typeof NativeText>;
 
@@ -52,15 +67,20 @@ export function Text(props: TextProps) {
     const inner = useMemo<TextScale>(() => ({ multiplier: own, nested: true }), [own]);
     // Keep this tree stable at every step: inserting a provider only above/below 1 remounts
     // native text and everything nested in it, losing selection and doing a second layout pass.
-    const patch = own === 1 ? null : scaleTextStyle(StyleSheet.flatten(props.style), own, scale.nested);
+    const flat = StyleSheet.flatten(props.style);
+    const patch = own === 1 ? null : scaleTextStyle(flat, own, scale.nested);
+    const upper = capitals(flat, props.children);
+    const base = upper === null ? props.style : [props.style, NO_TRANSFORM];
     return (
         <TextScaleContext.Provider value={inner}>
             <NativeText
                 lineBreakStrategyIOS="push-out"
                 {...props}
-                style={patch ? [props.style, patch] : props.style}
+                style={patch ? [base, patch] : base}
                 maxFontSizeMultiplier={remainingSystemMultiplier(props.maxFontSizeMultiplier, own)}
-            />
+            >
+                {upper ?? props.children}
+            </NativeText>
         </TextScaleContext.Provider>
     );
 }

@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Platform, ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Stack, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { Spacing, FontSize, useThemeColors, type ColorScheme } from '../constants/theme';
-import { Button, CloseButton } from '../components/ui/Button';
+import ScreenHeader from '../components/ScreenHeader';
+import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { ListRow } from '../components/ui/Rows';
 import { PlusIcon } from '../components/ui/icons';
@@ -14,8 +15,8 @@ import { isLegacyTusNoteType, type NoteType } from '../lib/models';
 import { noteCountsByType } from '../lib/noteTypeManage';
 import { useI18n } from '../hooks/useI18n';
 import { useSystemSheetHasGrabber } from '../hooks/useSheetPresentation';
-import { goBackOr } from '../lib/backNavigation';
 import { localizeNoteTypeName } from '../lib/i18n';
+import { goBackOr } from '../lib/backNavigation';
 import AddNoteTypeSheet from '../components/note-types/AddNoteTypeSheet';
 
 export default function NoteTypesScreen() {
@@ -27,8 +28,8 @@ export default function NoteTypesScreen() {
     const noteTypes = useMemo(() => getAllNoteTypes().filter((noteType) => !isLegacyTusNoteType(noteType)), [dataVersion]);
     const noteCounts = useMemo(() => noteCountsByType(), [dataVersion]);
     const [adding, setAdding] = useState(false);
-    // On an iPad the sheet is a card in the middle of the window, without a grabber.
-    const needsClose = !useSystemSheetHasGrabber() && Platform.OS === 'ios';
+    // An iPhone sheet's grabber and a pull-down close it; on an iPad or the web it closes with ×.
+    const hasGrabber = useSystemSheetHasGrabber();
 
     // Anki's Add: the learner picks what to start from and names it first (AddNoteTypeSheet).
     const handleCreated = (noteType: NoteType) => {
@@ -40,13 +41,14 @@ export default function NoteTypesScreen() {
 
     return (
         <SafeAreaView style={styles.container}>
-            <Stack.Screen
-                options={{
-                    headerLeft: needsClose
-                        ? () => <CloseButton accessibilityLabel={t('common.close')} onPress={() => goBackOr(router)} />
-                        : undefined,
-                }}
-            />
+            <View style={hasGrabber && styles.headerUnderGrabber}>
+                <ScreenHeader
+                    leading={hasGrabber ? 'none' : 'close'}
+                    title={t('root.noteTypes')}
+                    backAccessibilityLabel={t('common.close')}
+                    onBack={() => goBackOr(router)}
+                />
+            </View>
             <ScrollView contentContainerStyle={styles.content}>
                 <Text style={styles.help}>{l('Not türlerini, alanlarını ve kart şablonlarını düzenle. Yeni not türü hazır bir türle başlar ya da kendi türlerinden birinin kopyasıdır.', 'Edit note types, their fields and card templates. A new note type starts from a stock type or as a copy of one of yours.')}</Text>
 
@@ -88,6 +90,8 @@ export default function NoteTypesScreen() {
 function createStyles(colors: ColorScheme) {
     return StyleSheet.create({
     container: { flex: 1, backgroundColor: colors.bgPrimary },
+    // Clear of the native sheet's grabber.
+    headerUnderGrabber: { paddingTop: Spacing.md, backgroundColor: colors.bgCard },
     content: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: Spacing.lg, gap: Spacing.sm },
     help: { fontSize: FontSize.sm, color: colors.textSecondary, marginBottom: Spacing.sm },
     addButton: { marginTop: Spacing.sm, alignSelf: 'flex-start' },

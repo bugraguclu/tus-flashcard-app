@@ -372,7 +372,8 @@ export function renameDeck(id: number, newName: string): void {
 
     const newParentName = getParentDeckName(newName);
     if (newParentName) {
-        if (deck.isFiltered) {
+        // An imported filtered deck may already sit under a parent; there it can still be renamed.
+        if (deck.isFiltered && newParentName !== getParentDeckName(deck.name)) {
             throw new Error(translateActive('decks.filteredCannotBeSubdeck'));
         }
         if (newParentName === deck.name || newParentName.startsWith(`${deck.name}::`)) {

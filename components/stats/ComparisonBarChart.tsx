@@ -21,6 +21,7 @@ import { useStatsFormat } from './useStatsFormat';
 
 const PLOT_TOP = 6;
 const AXIS_BAND = 20;
+/** The widest slot a label gets; short ones ("G1") take less, so every bar keeps its name. */
 const LABEL_SLOT = 52;
 const LABEL_CHAR_WIDTH = 5.6;
 
@@ -88,7 +89,10 @@ export default function ComparisonBarChart({
     const plotBottom = PLOT_TOP + plotHeight;
     const svgHeight = plotBottom + AXIS_BAND;
     const step = buckets.length > 0 ? plotWidth / buckets.length : plotWidth;
-    const ticks = useMemo(() => labelIndexes(buckets.length, plotWidth, LABEL_SLOT), [buckets.length, plotWidth]);
+    const ticks = useMemo(() => {
+        const longest = Math.max(0, ...buckets.map((bucket) => bucket.label.length));
+        return labelIndexes(buckets.length, plotWidth, Math.min(LABEL_SLOT, longest * LABEL_CHAR_WIDTH + 14));
+    }, [buckets, plotWidth]);
 
     const scrubHandlers = useChartScrub({
         enabled: hasData,

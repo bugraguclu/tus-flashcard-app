@@ -1,0 +1,16 @@
+/* What VoiceOver says; the keys are checked by lib/nativeAccessibilityStrings.test.ts. */
+
+/* checkbox */
+"nRsHXLIm" = "onay kutusu";
+/* radio button */
+"-klAA4UZ" = "seçenek";
+/* checked */
+"fQm6AybK" = "seçili";
+/* unchecked */
+"pOmNq0xe" = "seçili değil";
+/* mixed */
+"dlNf9vdU" = "kısmen seçili";
+/* expanded */
+"2lvaPbP3" = "açık";
+/* busy */
+"HzPjT6Bm" = "meşgul";
