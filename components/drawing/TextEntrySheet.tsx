@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, TouchableOpacity, View, type TextStyle } from 'react-native';
+import { StyleSheet, View, type TextStyle } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import { photoTextColors, type PhotoTextStyle } from '../../lib/photoEditor';
 import { Button } from '../ui/Button';
+import { OptionTile } from '../ui/Choice';
 import { TextField } from '../ui/Fields';
 import { SheetNoDrag } from '../SwipeDismissSheet';
 import { AppSheet } from '../ui/Sheet';
-import { Radius } from '../ui/tokens';
 
 interface TextEntrySheetProps {
     visible: boolean;
@@ -110,18 +110,16 @@ export function TextEntrySheet({
                         {labelStyles.map((style) => {
                             const selected = style === labelStyle;
                             return (
-                                <TouchableOpacity
+                                <OptionTile
                                     key={style}
-                                    style={[styles.styleTile, selected && styles.styleTileActive]}
+                                    row
+                                    label={styleName(style)}
+                                    selected={selected}
                                     onPress={() => onLabelStyleChange?.(style)}
-                                    accessibilityRole="radio"
-                                    accessibilityLabel={styleName(style)}
-                                    accessibilityState={{ selected }}
-                                    aria-checked={selected}
+                                    style={styles.styleTile}
                                 >
                                     {styleSample(style)}
-                                    <Text style={[styles.styleLabel, selected && styles.styleLabelActive]}>{styleName(style)}</Text>
-                                </TouchableOpacity>
+                                </OptionTile>
                             );
                         })}
                     </View>
@@ -145,22 +143,7 @@ function createStyles(colors: ColorScheme) {
         body: { gap: Spacing.md },
         input: { minHeight: 72, maxHeight: 180 },
         styleRow: { flexDirection: 'row', gap: Spacing.sm },
-        styleTile: {
-            flex: 1,
-            minHeight: 44,
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: Spacing.xs,
-            paddingHorizontal: Spacing.xs,
-            borderRadius: Radius.inset,
-            borderWidth: 1,
-            borderColor: colors.border,
-            backgroundColor: colors.bgCard,
-        },
-        styleTileActive: { borderColor: colors.accent, backgroundColor: colors.accentLight },
-        styleLabel: { fontSize: FontSize.sm, fontWeight: '500', color: colors.textSecondary },
-        styleLabelActive: { color: colors.accent },
+        styleTile: { flex: 1 },
         samplePlate: { borderRadius: 5, paddingHorizontal: 4, paddingVertical: 1 },
         sampleText: { fontSize: FontSize.md, fontWeight: '600' },
         actions: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: Spacing.sm },

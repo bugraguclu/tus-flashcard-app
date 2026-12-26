@@ -81,14 +81,7 @@
   "components/decks/useLockedCatalogCard.tsx": {
     "touch": 1
   },
-  "components/drawing/PageOptionsSheet.tsx": {
-    "touch": 1,
-    "smallTouch": 1
-  },
   "components/drawing/SelectionFrame.tsx": {
-    "touch": 1
-  },
-  "components/drawing/TextEntrySheet.tsx": {
     "touch": 1
   },
   "components/editor/FormatPickerModals.tsx": {
