@@ -23,11 +23,12 @@ import {
 import { useAccount } from '../../contexts/AccountContext';
 import { useAppSettings, useStartupStatus } from '../../contexts/AppContext';
 import { useSystemI18n } from '../../hooks/useI18n';
-import { errorLog } from '../../lib/errorReporter';
+import { errorLog, startupErrorReport } from '../../lib/errorReporter';
 import { initWebDb, isPrimaryTab, isStorageReadError } from '../../lib/db';
 import { textSizeMultiplier } from '../../lib/textScale';
 import { userFacingErrorMessage } from '../../lib/userFacingError';
 import { errorStyles } from './AppErrorBoundary';
+import CopyErrorReportButton from './CopyErrorReportButton';
 import { useSplashHandoff } from './splashHandoff';
 
 const APP_MARK = require('../../assets/app-mark.png');
@@ -86,6 +87,7 @@ export function WebDbGate({ children }: { children: React.ReactNode }) {
                             // second attempt in place fails at once; a reload starts everything afresh.
                             onPress={() => window.location.reload()}
                         />
+                        <CopyErrorReportButton report={startupErrorReport} />
                     </View>
                 </View>
             </View>
