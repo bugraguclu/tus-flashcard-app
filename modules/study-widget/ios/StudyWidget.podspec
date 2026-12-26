@@ -13,4 +13,5 @@ Pod::Spec.new do |s|
 
   s.dependency 'ExpoModulesCore'
   s.source_files = '**/*.swift'
+  s.resource_bundles = { 'StudyWidget_privacy' => ['PrivacyInfo.xcprivacy'] }
 end
