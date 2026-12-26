@@ -1,4 +1,5 @@
 import { decodeDescriptionEntities } from './deckNavigation';
+import { replaceClosed, replaceContainers } from './linearHtml';
 
 /**
  * The description HTML Anki shows on a deck's overview (`Overview._desc` in qt/aqt/overview.py):
@@ -32,9 +33,9 @@ const BLOCK_TAG = /^<\/?(?:address|article|aside|blockquote|dd|details|div|dl|dt
  * drops the rest, including script and style content, so it can be shown as native text.
  */
 export function deckDescriptionRuns(html: string): DescriptionRun[] {
-    const source = (html || '')
-        .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
-        .replace(/<!--[\s\S]*?-->/g, '');
+    const source = replaceClosed(
+        replaceContainers(html || '', 'script|style', '', { closer: 'trailing' }), '-->', /<!--[\s\S]*?-->/g, '',
+    );
     const runs: DescriptionRun[] = [];
     const state = { bold: 0, italic: 0, underline: 0 };
     const links: (string | undefined)[] = [];
@@ -53,11 +54,13 @@ export function deckDescriptionRuns(html: string): DescriptionRun[] {
             runs.push(run);
         }
     };
-    const tagPattern = /<\s*(\/)?\s*([a-z0-9]+)([^>]*)>/gi;
+    const tagPattern = /<\s*(?:(\/)\s*)?([a-z0-9]+)([^>]*)>/gi;
+    // Past the last `>` no tag can end, so a run of unclosed `<b` is not read again and again.
+    const tagged = source.slice(0, source.lastIndexOf('>') + 1);
     let index = 0;
     // A block boundary is one line break however many block tags meet there, as on a page.
     let atBlockBreak = true;
-    for (let match = tagPattern.exec(source); match; match = tagPattern.exec(source)) {
+    for (let match = tagPattern.exec(tagged); match; match = tagPattern.exec(tagged)) {
         const between = decodeDescriptionEntities(source.slice(index, match.index)).replace(/\s+/g, ' ');
         push(between);
         if (between.trim()) atBlockBreak = false;
@@ -94,18 +97,32 @@ export function deckDescriptionRuns(html: string): DescriptionRun[] {
     for (const run of runs) run.text = run.text.replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n');
     while (runs.length && !runs[0].text.replace(/^\s+/, '')) runs.shift();
     if (runs.length) runs[0].text = runs[0].text.replace(/^\s+/, '');
-    while (runs.length && !runs[runs.length - 1].text.replace(/\s+$/, '')) runs.pop();
-    if (runs.length) runs[runs.length - 1].text = runs[runs.length - 1].text.replace(/\s+$/, '');
+    while (runs.length && !runs[runs.length - 1].text.trimEnd()) runs.pop();
+    if (runs.length) runs[runs.length - 1].text = runs[runs.length - 1].text.trimEnd();
     return runs;
 }
 
+/**
+ * Emphasis and links pair up over any distance, so the time they take grows with the square of a
+ * paragraph. A description is a few sentences; a longer paragraph is shown as it is written.
+ */
+const MAX_INLINE_MARKDOWN = 5_000;
+
 function markdownInline(text: string): string {
+    if (text.length > MAX_INLINE_MARKDOWN) return text;
     return text
         .replace(/`([^`]+)`/g, '$1')
         .replace(/\[([^\]]+)\]\(\s*([^)\s]+)(?:\s+"[^"]*")?\s*\)/g, '<a href="$2">$1</a>')
         .replace(/<(https?:\/\/[^>\s]+)>/g, '<a href="$1">$1</a>')
         .replace(/(\*\*|__)(?=\S)([\s\S]*?\S)\1/g, '<b>$2</b>')
         .replace(/(\*|_)(?=\S)([\s\S]*?\S)\1/g, '<i>$2</i>');
+}
+
+/** A heading's text without the `#`s that may close it. */
+function headingText(text: string): string {
+    let end = text.trimEnd().length;
+    while (end > 0 && text[end - 1] === '#') end--;
+    return text.slice(0, end).trimEnd();
 }
 
 /**
@@ -121,8 +138,8 @@ export function markdownDescriptionHtml(markdown: string): string {
         if (!paragraph.length) return;
         const joined = paragraph
             .map((line, index) => {
-                const hard = index < paragraph.length - 1 && /( {2,}|\\)$/.test(line);
-                const text = line.replace(/( {2,}|\\)$/, '').trim();
+                const hard = index < paragraph.length - 1 && (line.endsWith('  ') || line.endsWith('\\'));
+                const text = (line.endsWith('\\') ? line.slice(0, -1) : line).trim();
                 return hard ? `${text}<br>` : `${text} `;
             })
             .join('')
@@ -131,11 +148,11 @@ export function markdownDescriptionHtml(markdown: string): string {
         paragraph = [];
     };
     for (const line of (markdown || '').replace(/\r\n?/g, '\n').split('\n')) {
-        const heading = line.match(/^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$/);
+        const heading = line.match(/^\s{0,3}#{1,6}\s+(.*)$/);
         const bullet = line.match(/^\s*[-*+]\s+(.*)$/);
         const numbered = line.match(/^\s*(\d+)[.)]\s+(.*)$/);
         if (!line.trim()) flush();
-        else if (heading) { flush(); blocks.push(`<div><b>${markdownInline(heading[1])}</b></div>`); }
+        else if (heading) { flush(); blocks.push(`<div><b>${markdownInline(headingText(heading[1]))}</b></div>`); }
         else if (bullet) { flush(); blocks.push(`<div>• ${markdownInline(bullet[1])}</div>`); }
         else if (numbered) { flush(); blocks.push(`<div>${numbered[1]}. ${markdownInline(numbered[2])}</div>`); }
         else paragraph.push(line);

@@ -1,3 +1,5 @@
+import { stripMarkup } from './linearHtml';
+
 /** Independently implemented SHA-1 checksum (not a security primitive here).
  * Anki stores the unsigned big-endian first four digest bytes of the HTML-free first field:
  * https://github.com/ankitects/anki/blob/main/rslib/src/notes/mod.rs
@@ -71,16 +73,46 @@ export function decodeEntitiesLikeAnki(text: string): string {
 }
 
 /** Media tags whose filename Anki keeps when it strips a field: img/audio/video/object/source. */
-const MEDIA_TAG = /<\b(?:img|audio|video|object|source)\b[^>]+\b(?:src|data)=(?:"([^"]+)"|'([^']+)'|([^ >]+))[^>]*>/gi;
-const HTML_MARKUP = /<!--[\s\S]*?-->|<style\b[\s\S]*?>[\s\S]*?<\/style>|<script\b[\s\S]*?>[\s\S]*?<\/script>|<[\s\S]*?>/gi;
+const MEDIA_HEAD = /<(?:img|audio|video|object|source)\b/gi;
+const MEDIA_SOURCE = /\b(?:src|data)=/gi;
+const MEDIA_VALUE = /(?:"([^"]+)"|'([^']+)'|([^ >]+))[^>]*>/y;
+
+/**
+ * Each media tag as its file name between spaces. The last `src=` or `data=` before the tag's first
+ * `>` counts, and only a quoted value may itself hold a `>`. A tag without one is stepped over whole:
+ * a media tag that starts inside it has none either.
+ */
+function mediaTagsAsFilenames(text: string): string {
+    const head = new RegExp(MEDIA_HEAD);
+    const value = new RegExp(MEDIA_VALUE);
+    let out = '';
+    let copied = 0;
+    for (let tag = head.exec(text); tag; tag = head.exec(text)) {
+        const from = head.lastIndex;
+        const end = text.indexOf('>', from);
+        if (end < 0) break;
+        head.lastIndex = end + 1;
+        // At least one character stands between the element name and the attribute.
+        const sources = [...text.slice(from, end).matchAll(MEDIA_SOURCE)].filter((source) => source.index > 0);
+        for (let index = sources.length - 1; index >= 0; index--) {
+            value.lastIndex = from + sources[index].index + sources[index][0].length;
+            const found = value.exec(text);
+            if (!found) continue;
+            out += `${text.slice(copied, tag.index)} ${found[1] ?? found[2] ?? found[3] ?? ''} `;
+            copied = value.lastIndex;
+            head.lastIndex = copied;
+            break;
+        }
+    }
+    return out + text.slice(copied);
+}
 
 /**
  * The text the checksum covers: the field as Anki stores it (NFC), then Anki's
  * `strip_html_preserving_media_filenames`. Decoded entities are not normalized again.
  */
 export function checksumFieldText(field: string): string {
-    const withFilenames = field.normalize('NFC').replace(MEDIA_TAG, (_tag, dq?: string, sq?: string, bare?: string) => ` ${dq ?? sq ?? bare ?? ''} `);
-    return decodeEntitiesLikeAnki(withFilenames.replace(HTML_MARKUP, ''));
+    return decodeEntitiesLikeAnki(stripMarkup(mediaTagsAsFilenames(field.normalize('NFC'))));
 }
 export function ankiFieldChecksum(field: string): number {
     const bytes: number[] = [];

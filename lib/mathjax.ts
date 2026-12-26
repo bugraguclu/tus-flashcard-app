@@ -22,6 +22,8 @@
  * (`_containsMathjax` in ts/reviewer/index.ts), so an ordinary card pays nothing.
  */
 
+import { replaceBetween, replaceContainers, stripMarkup } from './linearHtml';
+
 /** The vendored MathJax release. */
 export const MATHJAX_VERSION = '3.2.2';
 /** Length of `es5/tex-svg-full.js` in `mathjax@3.2.2` (ASCII, so characters equal bytes). */
@@ -43,9 +45,13 @@ const PENDING_REVEAL_MS = 1500;
 /** How long the iPhone document waits before it stops waiting for MathJax altogether. */
 const TYPESET_GIVE_UP_MS = 4000;
 
-const STYLE_BLOCK = /<style\b[^>]*>[\s\S]*?<\/style\s*>/gi;
 /** A complete `\(…\)` or `\[…\]` pair, the test Anki's reviewer loads MathJax by. */
-const MATH_PAIR = /\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/;
+function hasMathPair(text: string): boolean {
+    return [['\\(', '\\)'], ['\\[', '\\]']].some(([open, close]) => {
+        const start = text.indexOf(open);
+        return start >= 0 && text.indexOf(close, start + open.length) >= 0;
+    });
+}
 
 /**
  * True when a side's HTML holds inline or display math, so its document needs MathJax. Stylesheets
@@ -53,13 +59,12 @@ const MATH_PAIR = /\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/;
  */
 export function containsMathDelimiters(html: string): boolean {
     if (!html || (!html.includes('\\(') && !html.includes('\\['))) return false;
-    return MATH_PAIR.test(html.replace(STYLE_BLOCK, ''));
+    return hasMathPair(replaceContainers(html, 'style', '', { closer: 'trailing' }));
 }
 
 /** From an opening `\(` or `\[` to the nearest `\)` or `\]` after it, whichever kind it is. */
-const MATH_SPAN = /(\\[([])([\s\S]*?)(\\[)\]])/g;
-/** Comments, style and script blocks, then any other tag. */
-const MARKUP = /<!--[\s\S]*?-->|<style\b[\s\S]*?<\/style\s*>|<script\b[\s\S]*?<\/script\s*>|<[^>]*>/gi;
+const MATH_OPEN = /\\[([]/g;
+const MATH_CLOSE = /\\[)\]]/g;
 
 /**
  * What Anki's cloze filter does after it has revealed the deletions: inside every MathJax
@@ -70,8 +75,8 @@ const MARKUP = /<!--[\s\S]*?-->|<style\b[\s\S]*?<\/style\s*>|<script\b[\s\S]*?<\
  */
 export function stripHtmlInsideMath(html: string): string {
     if (!html.includes('\\(') && !html.includes('\\[')) return html;
-    return html.replace(MATH_SPAN, (_match, open: string, inner: string, close: string) => (
-        `${open}${inner.replace(MARKUP, '')}${close}`
+    return replaceBetween(html, MATH_OPEN, MATH_CLOSE, (inner, _open, match) => (
+        `${match.slice(0, 2)}${stripMarkup(inner, 'trailing')}${match.slice(-2)}`
     ));
 }
 

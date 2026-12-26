@@ -12,11 +12,12 @@
 import { getDB } from './db';
 import { checksumField, type Note, type NoteType } from './models';
 import { isCatalogPackRow } from './catalogRows';
+import { replaceClosed } from './linearHtml';
 import { sortFieldText } from './noteChecksum';
 
 /** Markup an editor leaves in a field the learner emptied. */
 function isBlankField(value: string): boolean {
-    return value.replace(/<\/?(?:br|div|p|span)\b[^>]*>|&nbsp;|\s/gi, '') === '';
+    return replaceClosed(value, '>', /<\/?(?:br|div|p|span)\b[^>]*>/gi, '').replace(/&nbsp;|\s/gi, '') === '';
 }
 
 /** `fields` cut to `fieldCount`, with the text of the fields beyond it kept in the last one. */

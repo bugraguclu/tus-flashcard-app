@@ -1,3 +1,6 @@
+import { findContainers, replaceClosed, replaceContainers, stripTags } from './linearHtml';
+import { ownValue } from './ownValue';
+
 /** A single text-to-speech item in Anki's audio queue. */
 export interface AnkiTtsSegment {
     text: string;
@@ -17,8 +20,8 @@ export interface AnkiTtsVoice {
 
 export type AnkiTtsPlatform = 'ios' | 'android' | 'web' | 'unknown';
 
-const NON_SPOKEN_CONTAINER = /<\s*(style|script|svg|math|template|iframe|object|embed|audio|video)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi;
-const HIDDEN_CONTAINER = /<([a-z][\w:-]*)\b(?=[^>]*(?:\shidden(?:\s|=|>)|\saria-hidden\s*=\s*(?:["']true["']|true)|\sstyle\s*=\s*(?:["'][^"']*display\s*:\s*none|[^\s>]*display\s*:\s*none)))[^>]*>[\s\S]*?<\/\1\s*>/gi;
+const NON_SPOKEN_ELEMENTS = 'style|script|svg|math|template|iframe|object|embed|audio|video';
+const HIDDEN_TAG = /\shidden(?:\s|=|>)|\saria-hidden\s*=\s*(?:["']true["']|true)|\sstyle\s*=\s*(?:["'][^"']*display\s*:\s*none|[^\s>]*display\s*:\s*none)/i;
 
 function decodeHtmlEntities(value: string): string {
     const named: Record<string, string> = {
@@ -39,7 +42,7 @@ function decodeHtmlEntities(value: string): string {
             }
             return '';
         }
-        return named[token] ?? named[token.toLowerCase()] ?? match;
+        return ownValue(named, token) ?? ownValue(named, token.toLowerCase()) ?? match;
     });
 }
 
@@ -47,6 +50,17 @@ function attributeValue(attributes: string, name: string): string {
     const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const match = attributes.match(new RegExp(`(?:^|\\s)${escaped}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'));
     return decodeHtmlEntities(match?.[1] ?? match?.[2] ?? match?.[3] ?? '');
+}
+
+/**
+ * An arrow is read as a pause. A dash run is part of it when it has two dashes (`-->`, `--→`), an
+ * equals run always is before an arrow sign, and `->` or `=>` on their own stay as written.
+ */
+function spokenArrow(match: string, run?: string, head?: string): string {
+    if (!run) return /[→⇒➜➝]/.test(match) ? ': ' : match;
+    if (head === '>') return run.length >= 2 && run[0] === '-' ? ': ' : match;
+    if (run === '-') return `${match.slice(0, match.indexOf('-') + 1)}: `;
+    return ': ';
 }
 
 /**
@@ -58,21 +72,23 @@ function attributeValue(attributes: string, name: string): string {
 export function ankiTtsPlainText(html: string): string {
     let value = html;
     for (let pass = 0; pass < 6; pass++) {
-        const next = value
-            .replace(NON_SPOKEN_CONTAINER, ' ')
-            .replace(HIDDEN_CONTAINER, ' ');
+        const next = replaceContainers(
+            replaceContainers(value, NON_SPOKEN_ELEMENTS, ' ', { closer: 'loose', looseOpening: true }),
+            null, ' ', { closer: 'trailing', accept: (opening) => HIDDEN_TAG.test(opening) },
+        );
         if (next === value) break;
         value = next;
     }
-    return decodeHtmlEntities(value
-        .replace(/<!--[\s\S]*?-->/g, ' ')
-        .replace(/\[sound:[^\]]*\]/gi, ' ')
+    value = replaceClosed(value, '-->', /<!--[\s\S]*?-->/g, ' ');
+    value = replaceClosed(value, ']', /\[sound:[^\]]*\]/gi, ' ');
+    return decodeHtmlEntities(stripTags(value
         .replace(/<(?:br|hr)\s*\/?>/gi, '\n')
         .replace(/<\/(?:address|article|aside|blockquote|div|dl|dt|dd|fieldset|figcaption|figure|footer|h[1-6]|header|li|main|nav|ol|p|pre|section|table|tr|ul)>/gi, '\n')
-        .replace(/<\/(?:td|th)>/gi, ', ')
-        .replace(/<[^>]+>/g, ' '))
+        .replace(/<\/(?:td|th)>/gi, ', '), ' '))
         .replace(/[\u00ad\u200b-\u200d\ufeff]/g, '')
-        .replace(/[ \t]*(?:-{2,}|=+)?(?:→|⇒|➜|➝|--+>)[ \t]*/g, ': ')
+        // Runs of spaces are collapsed before the arrows are read, so a run is never tried twice.
+        .replace(/[ \t\f\v]+/g, ' ')
+        .replace(/ ?(?:(-+|=+)(>|[→⇒➜➝])|[→⇒➜➝]) ?|-+|=+/g, spokenArrow)
         .replace(/^[ \t]*[•●▪◦][ \t]*/gm, '')
         .replace(/[ \t\f\v]+/g, ' ')
         .replace(/ *\n */g, '\n')
@@ -160,21 +176,20 @@ export function splitAnkiTtsText(text: string, maximumLength: number): string[] 
  */
 export function extractAnkiTtsSegments(html: string, fallbackToWholeCard = true): AnkiTtsSegment[] {
     const explicit: AnkiTtsSegment[] = [];
-    const tag = /<tts\b([^>]*)>([\s\S]*?)<\/tts\s*>/gi;
-    let match: RegExpExecArray | null;
-    while ((match = tag.exec(html)) !== null) {
-        const service = attributeValue(match[1], 'service').toLowerCase();
+    for (const { opening, inner } of findContainers(html, 'tts', { closer: 'trailing' })) {
+        const attributes = opening.slice('<tts'.length, -1);
+        const service = attributeValue(attributes, 'service').toLowerCase();
         if (service !== 'anki' && service !== 'android') continue;
-        const text = ankiTtsPlainText(match[2]);
+        const text = ankiTtsPlainText(inner);
         if (!text) continue;
-        const requestedRate = Number.parseFloat(attributeValue(match[1], 'data-speed'));
-        const voices = attributeValue(match[1], 'data-voices')
+        const requestedRate = Number.parseFloat(attributeValue(attributes, 'data-speed'));
+        const voices = attributeValue(attributes, 'data-voices')
             .split(',')
             .map((voice) => voice.trim())
             .filter(Boolean);
         explicit.push({
             text,
-            language: attributeValue(match[1], 'voice'),
+            language: attributeValue(attributes, 'voice'),
             rate: Number.isFinite(requestedRate) && requestedRate > 0 ? requestedRate : 1,
             voices,
         });

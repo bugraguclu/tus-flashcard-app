@@ -1,5 +1,7 @@
 import { decodeHTMLStrict } from 'entities';
+import { forwardFinder } from './linearHtml';
 import { sanitizeMediaFilename } from './mediaFilename';
+import { ownValue } from './ownValue';
 
 /** Matches any media reference a field can carry (image/video/audio tag or [sound:] marker). */
 export const FIELD_MEDIA_RE = /<img\b|<video\b|<audio\b|<a\b[^>]*\bhref=|\[sound:/i;
@@ -61,14 +63,55 @@ export function mediaReferenceSnippet(
  * not read as a `src`, and the prefix and suffix are captured so a rewrite can put a new name
  * back without disturbing how the reference was written.
  */
-const MEDIA_REFERENCE_RE = new RegExp([
-    // [sound:name]
-    /\[sound:([^\]]*)\]/,
-    // src|href|poster = "name" | 'name' | name
-    /(\s(?:src|href|poster)\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'`=<>]+))/,
-    // url("name") | url('name') | url(name)
-    /(url\(\s*)(?:"([^"]*)"|'([^']*)'|([^"')]*))(\s*\))/,
-].map((part) => part.source).join('|'), 'gi');
+const REFERENCE_START = /\[sound:|\s(?:src|href|poster)\s*=|url\(/gi;
+// src|href|poster = "name" | 'name' | name
+const ATTRIBUTE_REFERENCE = /(\s(?:src|href|poster)\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'`=<>]+))/iy;
+// url("name") | url('name') | url(name); a bare name holds no bracket, as in CSS
+const URL_REFERENCE = /(url\(\s*)(?!\s)(?:"([^"]*)"|'([^']*)'|((?:[^"'()\s]+(?:\s+[^"'()\s]+)*)?))(\s*\))/iy;
+
+interface MediaReference {
+    kind: 'sound' | 'attribute' | 'url';
+    start: number;
+    end: number;
+    /** What stands before and after the name and its quotes. */
+    prefix: string;
+    suffix: string;
+    quote: '"' | "'" | '';
+    value: string;
+}
+
+/** Every media reference of a text, in order. */
+function mediaReferences(source: string): MediaReference[] {
+    const found: MediaReference[] = [];
+    const starts = new RegExp(REFERENCE_START);
+    const nextBracket = forwardFinder(source, /\]/g);
+    for (let match = starts.exec(source); match; match = starts.exec(source)) {
+        const start = match.index;
+        if (match[0][0] === '[') {
+            const bracket = nextBracket(starts.lastIndex);
+            if (!bracket) continue;
+            found.push({
+                kind: 'sound', start, end: bracket.end, prefix: '', suffix: '', quote: '',
+                value: source.slice(starts.lastIndex, bracket.start),
+            });
+            starts.lastIndex = bracket.end;
+            continue;
+        }
+        const kind = match[0].endsWith('(') ? 'url' : 'attribute';
+        const pattern = kind === 'url' ? URL_REFERENCE : ATTRIBUTE_REFERENCE;
+        pattern.lastIndex = start;
+        const parts = pattern.exec(source);
+        if (!parts) continue;
+        const end = start + parts[0].length;
+        found.push({
+            kind, start, end, prefix: parts[1], suffix: parts[5] ?? '',
+            quote: parts[2] !== undefined ? '"' : parts[3] !== undefined ? "'" : '',
+            value: parts[2] ?? parts[3] ?? parts[4] ?? '',
+        });
+        starts.lastIndex = end;
+    }
+    return found;
+}
 
 /**
  * The stored filename a reference points at, or null when it points somewhere else entirely — a
@@ -84,20 +127,13 @@ export function localMediaFilename(raw: string): string | null {
     return sanitizeMediaFilename(value) || null;
 }
 
-/** The value each alternative of the pattern captured, whichever one matched. */
-function referenceValue(match: RegExpExecArray): string {
-    return match[1] ?? match[3] ?? match[4] ?? match[5] ?? match[7] ?? match[8] ?? match[9] ?? '';
-}
-
 /** Every local media filename referred to by these fields, templates or stylesheets. */
 export function extractMediaFilenames(sources: Iterable<string>): Set<string> {
     const filenames = new Set<string>();
     for (const source of sources) {
         if (typeof source !== 'string' || source === '') continue;
-        MEDIA_REFERENCE_RE.lastIndex = 0;
-        let match: RegExpExecArray | null;
-        while ((match = MEDIA_REFERENCE_RE.exec(source)) !== null) {
-            const filename = localMediaFilename(referenceValue(match));
+        for (const { value } of mediaReferences(source)) {
+            const filename = localMediaFilename(value);
             if (filename) filenames.add(filename);
         }
     }
@@ -122,36 +158,20 @@ export function rewriteMediaReferences(source: string, renames: Record<string, s
     const target = (raw: string): string | null => {
         const current = localMediaFilename(raw);
         if (!current) return null;
-        const renamed = renames[current];
+        const renamed = ownValue(renames, current);
         return renamed && renamed !== current ? renamed : null;
     };
-    MEDIA_REFERENCE_RE.lastIndex = 0;
-    return source.replace(MEDIA_REFERENCE_RE, (match, ...groups) => {
-        const [sound, attrPrefix, attrDouble, attrSingle, attrBare,
-            urlPrefix, urlDouble, urlSingle, urlBare, urlSuffix] = groups as (string | undefined)[];
-
-        if (sound !== undefined) {
-            const renamed = target(sound);
-            return renamed ? `[sound:${soundSafeMediaFilename(renamed)}]` : match;
-        }
-        if (attrPrefix !== undefined) {
-            if (attrDouble !== undefined) {
-                const renamed = target(attrDouble);
-                return renamed ? `${attrPrefix}"${escapeForQuote(renamed, '"')}"` : match;
-            }
-            if (attrSingle !== undefined) {
-                const renamed = target(attrSingle);
-                return renamed ? `${attrPrefix}'${escapeForQuote(renamed, "'")}'` : match;
-            }
-            const renamed = target(attrBare ?? '');
-            // An unquoted value cannot hold a space, so the new name is given quotes to sit in.
-            return renamed ? `${attrPrefix}"${escapeForQuote(renamed, '"')}"` : match;
-        }
-        if (urlPrefix !== undefined) {
-            const raw = urlDouble ?? urlSingle ?? urlBare ?? '';
-            const renamed = target(raw);
-            return renamed ? `${urlPrefix}"${escapeForQuote(renamed, '"')}"${urlSuffix ?? ''}` : match;
-        }
-        return match;
-    });
+    let out = '';
+    let copied = 0;
+    for (const reference of mediaReferences(source)) {
+        const renamed = target(reference.value);
+        if (!renamed) continue;
+        // An unquoted value cannot hold a space, so the new name is given quotes to sit in.
+        const quote = reference.kind === 'attribute' && reference.quote ? reference.quote : '"';
+        out += source.slice(copied, reference.start) + (reference.kind === 'sound'
+            ? `[sound:${soundSafeMediaFilename(renamed)}]`
+            : `${reference.prefix}${quote}${escapeForQuote(renamed, quote)}${quote}${reference.suffix}`);
+        copied = reference.end;
+    }
+    return out + source.slice(copied);
 }

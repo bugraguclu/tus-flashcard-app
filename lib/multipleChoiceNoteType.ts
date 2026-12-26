@@ -10,6 +10,7 @@
  */
 
 import type { NoteType } from './models';
+import { stripTags } from './linearHtml';
 
 /** This app's id for the built-in copy; one imported from a package keeps its own id. */
 export const MULTIPLE_CHOICE_NOTE_TYPE_ID = 10;
@@ -92,7 +93,7 @@ export function isMultipleChoiceNoteType(noteType: Pick<NoteType, 'id' | 'kind' 
 
 /** The letter a stored answer field names, read the way the card's CSS reads it; null if none. */
 export function multipleChoiceAnswerLetter(value: string): MultipleChoiceLetter | null {
-    const text = value.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim().toUpperCase();
+    const text = stripTags(value).replace(/&nbsp;/g, ' ').trim().toUpperCase();
     return (MULTIPLE_CHOICE_LETTERS as readonly string[]).includes(text) ? text as MultipleChoiceLetter : null;
 }
 
@@ -101,7 +102,7 @@ export type MultipleChoiceProblem = 'options' | 'answer' | 'emptyAnswerOption';
 
 function filled(value: string | undefined): boolean {
     return Boolean(value)
-        && (/<(?:img|audio|video)\b/i.test(value!) || value!.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim() !== '');
+        && (/<(?:img|audio|video)\b/i.test(value!) || stripTags(value!).replace(/&nbsp;/g, ' ').trim() !== '');
 }
 
 /** The index of the field to correct for a problem: the first empty option, or the answer's own. */

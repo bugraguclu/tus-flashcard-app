@@ -1,3 +1,5 @@
+import { replaceClosed } from './linearHtml';
+
 // Search normalisation so a query matches regardless of Turkish vs ASCII spelling and case.
 // "cografya" finds "coğrafya", "isi" finds "ısı"/"İSİ", "resume" finds "résumé". Turkish
 // letters that do not decompose are folded explicitly; Unicode combining marks are removed.
@@ -17,9 +19,7 @@ const LATIN_FOLD: Record<string, string> = {
 /** Lower-case (Turkish rules), strip HTML, fold Turkish letters, then drop remaining diacritics. */
 export function normalizeSearchText(input: string): string {
     if (!input) return '';
-    const lowered = input
-        .replace(/<[^>]*>/g, ' ')
-        .replace(/\[sound:[^\]]*\]/gi, ' ')
+    const lowered = replaceClosed(replaceClosed(input, '>', /<[^>]*>/g, ' '), ']', /\[sound:[^\]]*\]/gi, ' ')
         .replace(/&nbsp;|&#160;/gi, ' ')
         .toLocaleLowerCase('tr');
     const folded = lowered.replace(/[ıçğöşüâîû]/g, (ch) => TR_FOLD[ch] ?? ch);

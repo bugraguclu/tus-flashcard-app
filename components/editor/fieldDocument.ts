@@ -3,15 +3,12 @@ import { editorContentSecurityPolicy } from '../../lib/cardContentSecurity';
 import { editorFieldFontFamily } from '../../lib/editorFieldStyle';
 import type { EmbeddedWebViewScrollMode } from '../../lib/embeddedWebViewScroll';
 import { prepareEditorContent } from '../../lib/richTextEditorContent';
+import { escapeHtml } from '../../lib/templateEscaping';
 import {
     RICH_TEXT_EDITOR_CONFIG_ID,
     RICH_TEXT_EDITOR_SCRIPT,
     richTextEditorConfigJson,
 } from '../../lib/richTextEditorScript';
-
-function safeJsValue(value: string): string {
-    return JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
-}
 
 export function createEditorNonce(): string {
     const bytes = new Uint8Array(16);
@@ -78,7 +75,7 @@ export function editorDocument(
 </style>
 </head>
 <body>
-  <div id="editor" dir="${rtl ? 'rtl' : 'auto'}" contenteditable="${editable ? 'true' : 'false'}" autocapitalize="${capitalizeSentences ? 'sentences' : 'none'}" spellcheck="true" data-placeholder=${safeJsValue(placeholder)}></div>
+  <div id="editor" dir="${rtl ? 'rtl' : 'auto'}" contenteditable="${editable ? 'true' : 'false'}" autocapitalize="${capitalizeSentences ? 'sentences' : 'none'}" spellcheck="true" data-placeholder="${escapeHtml(placeholder)}"></div>
   <script type="application/json" id="${RICH_TEXT_EDITOR_CONFIG_ID}">${richTextEditorConfigJson({
     html: prepared.html,
     preserved: prepared.preserved,

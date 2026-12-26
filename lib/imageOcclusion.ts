@@ -1,3 +1,5 @@
+import { replaceBetween } from './linearHtml';
+
 /**
  * Image Occlusion shapes as Anki stores them in a note's `Occlusion` field.
  *
@@ -41,7 +43,7 @@ export const OCCLUSION_TEXT_DEFAULT_FILL = '#000000';
 export const OCCLUSION_DEFAULT_TEXT_PIXELS = 40;
 
 const ANGLE_UNITS = 10000;
-const DELETION = /\{\{c(\d+)(?:,\d+)*::image-occlusion:([\s\S]*?)\}\}/g;
+const DELETION_HEAD = /\{\{c(\d+)(?:,\d+)*::image-occlusion:/g;
 
 /** The properties after the shape name, read the way Anki reads them. */
 export function parseOcclusionProperties(text: string): OcclusionProperty[] {
@@ -87,10 +89,11 @@ export function parseOcclusionBody(body: string): { kind: string; properties: Oc
 /** Every occlusion deletion in an `Occlusion` field, in field order. */
 export function parseOcclusionField(field: string): OcclusionShape[] {
     const shapes: OcclusionShape[] = [];
-    for (const match of field.matchAll(DELETION)) {
-        const { kind, properties } = parseOcclusionBody(match[2]);
-        shapes.push({ ordinal: Number(match[1]), kind, properties, source: match[0] });
-    }
+    replaceBetween(field, DELETION_HEAD, /\}\}/g, (body, head, source) => {
+        const { kind, properties } = parseOcclusionBody(body);
+        shapes.push({ ordinal: Number(head[1]), kind, properties, source });
+        return '';
+    });
     return shapes;
 }
 
@@ -378,7 +381,17 @@ export function ungroupOcclusionShapes(shapes: readonly OcclusionShape[], select
 
 /** The file an `Image` field shows: the first `<img src="…">`, its entities decoded. */
 export function occlusionImageFilename(imageField: string): string | null {
-    const match = /<img\b[^>]*?\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(imageField);
+    // The first picture with a source: a tag without one has none for a tag inside it either.
+    let match: RegExpExecArray | null = null;
+    for (const tag of imageField.matchAll(/<img\b([^>]*)(>?)/gi)) {
+        const source = /\ssrc\s*=/i.exec(tag[1]);
+        if (source) {
+            const value = /\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/y;
+            value.lastIndex = tag.index + 4 + source.index + source[0].length;
+            match = value.exec(imageField);
+        }
+        if (match || !tag[2]) break;
+    }
     const raw = match ? match[1] ?? match[2] ?? match[3] ?? '' : '';
     if (!raw) return null;
     return raw.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');

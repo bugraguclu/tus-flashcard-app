@@ -20,6 +20,7 @@ import { dayNumberToYmd, localDayNumber } from './ankiState';
 import { loadSettings } from './storage';
 import { isCatalogCard, isCatalogDeck, isCatalogNote, catalogExportBlockedError } from './catalogProtection';
 import { stringifyAnkiJson } from './ankiJson';
+import { replaceContainers } from './linearHtml';
 import { collectionConf, rememberedCollection, type AnkiCollectionMeta } from './ankiCollectionConfig';
 import type { AppSettings } from './types';
 import { ANKI_DEFAULT_PRESET, deckJson, noteTypeJson, presetJson } from './ankiSchema11';
@@ -427,7 +428,7 @@ function csvField(value: string): string {
 
 /** One side of a card as Anki's "Cards in Plain Text" writes it; the answer starts after the question. */
 function textCardSide(value: string, withHtml: boolean, answerSide: boolean): string {
-    let result = value.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
+    let result = replaceContainers(value, 'style', '');
     if (answerSide) result = result.replace(/^[\s\S]*?<hr\s+id=["']?answer["']?\s*\/?>\s*/i, '');
     return withHtml ? result : fieldToPlainText(result);
 }

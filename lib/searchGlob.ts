@@ -6,6 +6,8 @@
 // lib/ankiSearchParity.test.ts and lib/searchSyntax.test.ts.
 
 import { ankiRegex } from './ankiRegex';
+import { replaceClosed } from './linearHtml';
+import { ownValue } from './ownValue';
 
 /**
  * Case folding for text searches. Anki's SQL LIKE folds only ASCII letters, which leaves a Turkish
@@ -126,28 +128,40 @@ const HTML_ENTITIES: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt
  * formatting changes mid-word is still found there.
  */
 export function stripHtmlForSearch(value: string): string {
-    return value
-        .replace(/<img[^>]*?src=["']?([^"'>\s]+)["']?[^>]*>/gi, ' $1 ')
-        .replace(/<[^>]*>/g, '')
+    const named = replaceClosed(value, '>', /<img[^>]*>/gi, (tag) => tag.replace(/^<img[^>]*?src=["']?([^"'>\s]+)["']?[^>]*>/i, ' $1 '));
+    return replaceClosed(named, '>', /<[^>]*>/g, '')
         .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity, body: string) => {
             if (body[0] === '#') {
                 const code = body[1] === 'x' || body[1] === 'X' ? parseInt(body.slice(2), 16) : Number(body.slice(1));
                 return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : entity;
             }
-            return HTML_ENTITIES[body.toLowerCase()] ?? entity;
+            return ownValue(HTML_ENTITIES, body.toLowerCase()) ?? entity;
         });
 }
 
 /** `sc:` reads through cloze markup: `{{c1::answer::hint}}` is searched as `answer`. */
 export function withoutClozeMarkup(value: string): string {
-    let previous: string;
-    let text = value;
-    // Nested clozes are unwrapped from the inside out.
-    do {
-        previous = text;
-        text = text.replace(/\{\{c\d+::((?:(?!\{\{c\d+::)[\s\S])*?)(?:::(?:(?!\{\{c\d+::)[\s\S])*?)?\}\}/g, '$1');
-    } while (text !== previous);
-    return text;
+    // Nested clozes are unwrapped from the inside out: `open` holds the text of each unclosed one.
+    const open: { head: string; text: string }[] = [];
+    let out = '';
+    let copied = 0;
+    const put = (text: string) => {
+        if (open.length) open[open.length - 1].text += text;
+        else out += text;
+    };
+    for (const token of value.matchAll(/\{\{c\d+::|\}\}/g)) {
+        put(value.slice(copied, token.index));
+        copied = token.index + token[0].length;
+        if (token[0] !== '}}') open.push({ head: token[0], text: '' });
+        else if (!open.length) put('}}');
+        else {
+            const inner = open.pop()!.text;
+            const hint = inner.indexOf('::');
+            put(hint < 0 ? inner : inner.slice(0, hint));
+        }
+    }
+    put(value.slice(copied));
+    return out + open.map(({ head, text }) => head + text).join('');
 }
 
 /**

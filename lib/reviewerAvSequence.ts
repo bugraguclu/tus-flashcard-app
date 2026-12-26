@@ -12,7 +12,21 @@
 export type AvKind = 'sound' | 'tts';
 
 const SOUND_TAG = /<(audio|video)\b/i;
-const TTS_TAG = /<tts\b[^>]*\bservice\s*=\s*["']?(anki|android)\b/i;
+const TTS_HEAD = /<tts\b/gi;
+const TTS_SERVICE = /\bservice\s*=\s*["']?(?:anki|android)\b/i;
+
+/** Where the first `<tts>` tag this app speaks starts, or -1. */
+function firstTtsTag(html: string): number {
+    for (const match of html.matchAll(TTS_HEAD)) {
+        const from = match.index + match[0].length;
+        const end = html.indexOf('>', from);
+        const attributes = end < 0 ? html.slice(from) : html.slice(from, end);
+        if (TTS_SERVICE.test(attributes)) return match.index;
+        // An unclosed tag runs to the end of the side, so no later one says anything else.
+        if (end < 0) return -1;
+    }
+    return -1;
+}
 
 /**
  * The kinds a rendered side plays, in the order its first tag of each kind appears. Whole-card
@@ -20,7 +34,7 @@ const TTS_TAG = /<tts\b[^>]*\bservice\s*=\s*["']?(anki|android)\b/i;
  */
 export function avPlaybackOrder(html: string, wholeCardReading: boolean): AvKind[] {
     const sound = html.search(SOUND_TAG);
-    const tts = html.search(TTS_TAG);
+    const tts = firstTtsTag(html);
     if (sound < 0) return tts >= 0 || wholeCardReading ? ['tts'] : [];
     if (tts < 0) return wholeCardReading ? ['sound', 'tts'] : ['sound'];
     return sound < tts ? ['sound', 'tts'] : ['tts', 'sound'];

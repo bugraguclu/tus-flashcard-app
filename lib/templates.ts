@@ -3,6 +3,8 @@ import { sanitizeUntrustedHtml as normalizeFieldHtml, scrubCss } from './templat
 export { sanitizeUntrustedHtml } from './templateSecurity';
 import { escapeHtml } from './templateEscaping';
 import { stripHtmlInsideMath } from './mathjax';
+import { forwardFinder, replaceContainers, replaceTtsBlocks, stripTags } from './linearHtml';
+import { ownValue } from './ownValue';
 import { typeAnswerPlainText, renderTypeAnswerDiff } from './templateTypedAnswer';
 export { getTypeAnswerField, typeAnswerPlainText, renderTypeAnswerDiff } from './templateTypedAnswer';
 import { extractClozeNumbers, clozeFieldIndex, renderClozeOnly, parseClozeNodes, renderClozeChildren } from './templateCloze';
@@ -60,7 +62,7 @@ type ConditionalNode =
     | { kind: 'section'; field: string; inverted: boolean; children: ConditionalNode[] };
 
 function parseConditionalNodes(template: string): ConditionalNode[] {
-    const tokenRegex = /\{\{\s*([#^\/])([^{}]+?)\s*\}\}/g;
+    const tokenRegex = /\{\{\s*([#^\/])([^{}]+)\}\}/g;
     const root: { kind: 'section'; field: string; inverted: boolean; children: ConditionalNode[] } = {
         kind: 'section',
         field: '__root__',
@@ -126,18 +128,26 @@ export function isAnkiFieldEmpty(value: string): boolean {
 
 function renderConditionalNodes(nodes: ConditionalNode[], fields: Record<string, string>): string {
     let out = '';
-
-    for (const node of nodes) {
+    // Sections may nest as deep as a template likes, so the levels wait here and not on the call stack.
+    const levels = [{ nodes, next: 0 }];
+    const emptyFields = new Map<string, boolean>();
+    while (levels.length > 0) {
+        const level = levels[levels.length - 1];
+        if (level.next === level.nodes.length) {
+            levels.pop();
+            continue;
+        }
+        const node = level.nodes[level.next++];
         if (node.kind === 'text') {
             out += node.value;
             continue;
         }
-
-        const empty = isAnkiFieldEmpty(fields[node.field] || '');
-        const shouldRender = node.inverted ? empty : !empty;
-        if (shouldRender) {
-            out += renderConditionalNodes(node.children, fields);
+        let empty = emptyFields.get(node.field);
+        if (empty === undefined) {
+            empty = isAnkiFieldEmpty(ownValue(fields, node.field) || '');
+            emptyFields.set(node.field, empty);
         }
+        if (node.inverted ? empty : !empty) levels.push({ nodes: node.children, next: 0 });
     }
 
     return out;
@@ -153,8 +163,44 @@ const BUILTIN_FILTERS = new Set([
     'hint', 'cloze', 'cloze-only', 'type', 'type-cloze', 'type-nc',
 ]);
 
-/** Anki's `word[reading]` ruby syntax; the leading space is part of the match, as in Anki. */
-const RUBY = / ?([^ >]+?)\[(.+?)\]/g;
+/**
+ * What one side of a card may spend on its fields, in characters read and written. A template can
+ * name the same long field a hundred thousand times; past this the rest of its fields stay empty,
+ * so the card opens instead of closing the app each time it is next. Far above any real card.
+ */
+const MAX_FIELD_CHARS_PER_SIDE = 64_000_000;
+
+/**
+ * Anki's `word[reading]` ruby syntax; the leading space is part of the match, as in Anki.
+ * `/ ?([^ >]+?)\[(.+?)\]/g`: a word up to its first `[` that a `]` closes on the same line. The word
+ * is read once; the pattern tried every letter of a long one, and a picture stored as text is one.
+ */
+function replaceRuby(value: string, replacement: (base: string, reading: string) => string): string {
+    if (!value.includes('[')) return value;
+    const nextOpen = forwardFinder(value, /\[/g);
+    const nextClose = forwardFinder(value, /\]/g);
+    const nextBreak = forwardFinder(value, /[\n\r\u2028\u2029]/g);
+    const nextGap = forwardFinder(value, /[ >]/g);
+    let out = '';
+    let copied = 0;
+    let wordEnd = 0;
+    for (let start = 0; start < value.length; start = Math.max(copied, wordEnd + 1)) {
+        wordEnd = nextGap(start)?.start ?? value.length;
+        for (let bracket = nextOpen(start + 1); bracket && bracket.start < wordEnd; bracket = nextOpen(bracket.end)) {
+            const open = bracket.start;
+            const close = nextClose(open + 2);
+            if (!close) return out + value.slice(copied);
+            const lineBreak = nextBreak(open + 1);
+            if (lineBreak && lineBreak.start < close.start) continue;
+            const from = start > copied && value[start - 1] === ' ' ? start - 1 : start;
+            out += value.slice(copied, from) + replacement(value.slice(start, open), value.slice(open + 1, close.start));
+            copied = close.end;
+            wordEnd = copied - 1;
+            break;
+        }
+    }
+    return out + value.slice(copied);
+}
 
 /** Combining marks, stripped by the `nc` filter so "elite" and "élite" compare equal. */
 const COMBINING_MARKS = /[\u0300-\u036f]/g;
@@ -173,8 +219,7 @@ function hintId(text: string, field: string): string {
 
 /** Anki's strip_html: tags removed, entities decoded. */
 function stripHtmlToText(value: string): string {
-    return value
-        .replace(/<[^>]+>/g, '')
+    return stripTags(value)
         .replace(/&nbsp;/gi, ' ')
         .replace(/&lt;/gi, '<')
         .replace(/&gt;/gi, '>')
@@ -211,11 +256,11 @@ function applyTemplateFilter(
         case 'nc':
             return value.normalize('NFKD').replace(COMBINING_MARKS, '');
         case 'furigana':
-            return value.replace(RUBY, '<ruby><rb>$1</rb><rt>$2</rt></ruby>');
+            return replaceRuby(value, (base, reading) => `<ruby><rb>${base}</rb><rt>${reading}</rt></ruby>`);
         case 'kana':
-            return value.replace(RUBY, '$2');
+            return replaceRuby(value, (_base, reading) => reading);
         case 'kanji':
-            return value.replace(RUBY, '$1');
+            return replaceRuby(value, (base) => base);
         case 'cloze':
         case 'cloze-only': {
             if (ctx.clozeOrd === undefined) return value;
@@ -244,10 +289,10 @@ function applyTemplateFilter(
             // the text box. The reviewer may insert its own inert input at this exact location;
             // only the trusted WebView bridge can read it, while card-authored scripts stay
             // stripped and blocked by CSP.
-            const rawFieldText = ctx.fields[field] ?? value;
+            const rawFieldText = ownValue(ctx.fields, field) ?? value;
             const isCloze = ctx.clozeOrd !== undefined
                 || name === 'type-cloze'
-                || /<span\b[^>]*\bclass=["']cloze["'][^>]*>/i.test(value)
+                || (value.match(/<span\b[^>]*/gi) ?? []).some((tag) => /\bclass=["']cloze["']/i.test(tag))
                 || /\{\{c\d+::/i.test(rawFieldText);
             const targetClozeOrd = ctx.clozeOrd ?? 1;
             const targetAnswer = isCloze
@@ -313,7 +358,13 @@ export function renderTemplate(template: string, ctx: RenderContext): string {
 
     // One pass over every `{{...}}` replacement. Anki splits the token from the right: the last
     // segment is the field, the rest are filters applied nearest-to-the-field first.
+    let budget = MAX_FIELD_CHARS_PER_SIDE;
+    const spend = (text: string): string => {
+        budget -= text.length;
+        return budget < 0 ? '' : text;
+    };
     result = result.replace(/\{\{([^{}]+?)\}\}/g, (_match, raw: string) => {
+        if (budget < 0) return '';
         const segments = String(raw).split(':');
         const key = (segments.pop() ?? '').trim();
         const filters = segments.map((segment) => segment.trim()).filter(Boolean).reverse();
@@ -323,23 +374,23 @@ export function renderTemplate(template: string, ctx: RenderContext): string {
         const typeIndex = filters.indexOf('type');
         if (typeIndex > 0 && filters[typeIndex - 1] === 'nc') filters.splice(typeIndex - 1, 2, 'type-nc');
 
-        if (key === 'FrontSide' && !(key in ctx.fields)) return ctx.omitFrontSide ? '' : (ctx.frontSide || '');
+        const own = ownValue(ctx.fields, key);
+        if (key === 'FrontSide' && own === undefined) return ctx.omitFrontSide ? '' : spend(ctx.frontSide || '');
 
-        let value = key in ctx.fields ? ctx.fields[key] : specialFields[key];
         // A template that references a field the note type does not have renders as empty rather
         // than aborting the whole card, so one stale reference cannot hide the rest of the note.
-        if (value === undefined) value = '';
+        let value = spend(own ?? ownValue(specialFields, key) ?? '');
 
         for (const filter of filters) {
             const filtered = applyTemplateFilter(filter, value, key, ctx);
-            if (filtered !== null) value = filtered;
+            if (filtered !== null) value = spend(filtered);
         }
         return value;
     });
 
     // Anki's newer block form can combine literals and multiple rendered fields. Like the field
     // filter above, it enters the audio queue and remains invisible in the card document.
-    return result.replace(/\[anki:tts\s+([^\]]+)\]([\s\S]*?)\[\/anki:tts\]/gi, (_match, rawOptions: string, content: string) => {
+    return replaceTtsBlocks(result, (rawOptions, content) => {
         const language = attributeValueFromTtsOptions(rawOptions, 'lang');
         const speed = attributeValueFromTtsOptions(rawOptions, 'speed') || '1';
         const voices = attributeValueFromTtsOptions(rawOptions, 'voices');
@@ -422,10 +473,7 @@ export function renderCardHtml(
     // A text export writes the card as Anki renders it; only a card shown on screen is sanitized.
     const normalize = options?.forTextExport ? (html: string) => html : normalizeFieldHtml;
     const renderSide = (source: string, ctx: RenderContext): string => normalize(
-        renderTemplate(source, ctx).replace(
-            /<style\b[^>]*>([\s\S]*?)<\/style>/gi,
-            (_match, block: string) => { templateCss.push(block); return ''; },
-        ),
+        replaceContainers(renderTemplate(source, ctx), 'style', ({ inner }) => { templateCss.push(inner); return ''; }),
     );
 
     // A card whose front no longer renders is kept until Empty Cards removes it. Anki shows it
@@ -508,7 +556,7 @@ export function shouldGenerateCard(
     const active = renderConditionalNodes(parseConditionalNodes(template.qfmt), fields);
     return [...active.matchAll(/\{\{([^{}]+?)\}\}/g)].some(match => {
         const name = match[1].split(':').pop()!.trim();
-        return !isAnkiFieldEmpty(fields[name] ?? '');
+        return !isAnkiFieldEmpty(ownValue(fields, name) ?? '');
     });
 }
 

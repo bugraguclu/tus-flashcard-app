@@ -1,4 +1,5 @@
 import { decodeHTML, decodeHTMLAttribute } from 'entities';
+import { forwardFinder, replaceClosed, replaceContainers, replaceHtmlTags, tagTailStart } from './linearHtml';
 import { escapeHtml } from './templateEscaping';
 
 // ---- Helpers ----
@@ -10,9 +11,6 @@ function decodeSecurityEntities(text: string): string {
         .replace(/&colon;/gi, ':')
         .replace(/&(?:tab|newline);/gi, ' ');
 }
-
-/** A tag, tolerating `>` inside quoted attribute values the way a browser's parser does. */
-const HTML_TAG = /<[a-zA-Z!\/?][^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>/g;
 
 /** Name, then an optional `=` and a quoted or bare value. */
 const HTML_ATTRIBUTE = /([^\s=\/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
@@ -120,7 +118,7 @@ function scrubTagAttributes(tag: string): string {
     const head = tag.match(/^<\s*(\/?)\s*([a-zA-Z0-9:_-]+)/);
     if (!head) return tag;
     const selfClosing = /\/\s*>$/.test(tag);
-    const attributeRegion = tag.slice(head[0].length).replace(/\/?\s*>$/, '');
+    const attributeRegion = tag.slice(head[0].length, Math.max(head[0].length, tagTailStart(tag) ?? tag.length));
 
     let changed = false;
     let rebuilt = `<${head[1]}${head[2]}`;
@@ -167,23 +165,22 @@ function normalizeFieldHtml(text: string): string {
     // stripping any unmatched opening/closing tag remnants.
     for (let pass = 0; pass < 4; pass++) {
         const before = result;
-        result = result.replace(
-            /<\s*(script|svg|math|style|iframe|object|embed|frame|frameset|form)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi,
-            '',
+        result = replaceContainers(
+            result, 'script|svg|math|style|iframe|object|embed|frame|frameset|form', '',
+            { closer: 'loose', looseOpening: true },
         );
         if (result === before) break;
     }
-    result = result
-        .replace(/<\/?\s*(?:script|svg|math|style|iframe|object|embed|frame|frameset|form|maction|annotation-xml|meta|link|base)\b[^>]*>/gi, '')
-        .replace(/<\?(?:xml|php)[\s\S]*?\?>/gi, '')
-        .replace(/<!DOCTYPE[\s\S]*?>/gi, '');
+    result = replaceClosed(result, '>', /<\/?\s*(?:script|svg|math|style|iframe|object|embed|frame|frameset|form|maction|annotation-xml|meta|link|base)\b[^>]*>/gi, '');
+    result = replaceClosed(result, '?>', /<\?(?:xml|php)[\s\S]*?\?>/gi, '');
+    result = replaceClosed(result, '>', /<!DOCTYPE[\s\S]*?>/gi, '');
 
     // Attribute scrubbing walks each tag's attribute list. Running the patterns over raw text —
     // even over a whole tag — also rewrites anything that merely looks like an attribute, and a
     // cloze answer parked in `data-cloze="…style=&quot;color:red&quot;…"` is exactly that.
-    result = result.replace(HTML_TAG, (rawTag) => scrubTagAttributes(rawTag));
+    result = replaceHtmlTags(result, (rawTag) => scrubTagAttributes(rawTag));
 
-    result = result.replace(/\[sound:([^\]]+)\]/gi, (_match, filename) => {
+    result = replaceClosed(result, ']', /\[sound:([^\]]+)\]/gi, (_match, filename) => {
         return `<audio controls src="${escapeHtml(filename)}" disableRemotePlayback controlsList="nodownload"></audio>`;
     });
 
@@ -201,9 +198,6 @@ export function sanitizeUntrustedHtml(text: string): string {
     return normalizeFieldHtml(text);
 }
 
-/** A stylesheet whole, so nothing inside one is read as markup; otherwise one tag. */
-const STYLE_BLOCK_OR_TAG = new RegExp(`<style\\b[^>]*>[\\s\\S]*?<\\/style\\s*>|${HTML_TAG.source}`, 'gi');
-
 /** The characters of a file name that a relative URL reads as something else, as escapes. */
 function encodeMediaName(name: string): string {
     return name.replace(/[#?]|%(?![0-9a-fA-F]{2})/g, (character) => (
@@ -214,9 +208,9 @@ function encodeMediaName(name: string): string {
 function encodeTagMediaSources(tag: string): string {
     if (!/(?:src|poster)\s*=/i.test(tag)) return tag;
     const head = tag.match(/^<\s*[a-zA-Z0-9:_-]+/);
-    const end = tag.match(/\/?\s*>$/);
-    if (!head || !end) return tag;
-    const region = tag.slice(head[0].length, tag.length - end[0].length);
+    const tail = tagTailStart(tag);
+    if (!head || tail === null || tail < head[0].length) return tag;
+    const region = tag.slice(head[0].length, tail);
     const encoded = region.replace(HTML_ATTRIBUTE, (attribute: string, name: string, double?: string, single?: string, bare?: string) => {
         const raw = double ?? single ?? bare;
         if (raw === undefined || !MEDIA_SOURCE_ATTRIBUTES.has(name.toLowerCase())) return attribute;
@@ -227,7 +221,7 @@ function encodeTagMediaSources(tag: string): string {
         const url = encodeMediaName(value);
         return url === value ? attribute : `${name}="${escapeHtml(url)}"`;
     });
-    return encoded === region ? tag : `${head[0]}${encoded}${end[0]}`;
+    return encoded === region ? tag : `${head[0]}${encoded}${tag.slice(tail)}`;
 }
 
 /**
@@ -247,19 +241,19 @@ function encodeTagMediaSources(tag: string): string {
  * https://docs.ankiweb.net/media.html
  */
 export function encodeLocalMediaUrls(html: string): string {
-    return html.replace(STYLE_BLOCK_OR_TAG, (piece) => (/^<style\b/i.test(piece) ? piece : encodeTagMediaSources(piece)));
+    return replaceHtmlTags(html, { tag: encodeTagMediaSources, skipStyleBlocks: true });
 }
 
 /** One tag without the attributes that start something as soon as the card is drawn. */
 function dropSelfStart(tag: string): string {
     if (!/auto(?:play|focus)/i.test(tag)) return tag;
     const head = tag.match(/^<\s*[a-zA-Z0-9:_-]+/);
-    const end = tag.match(/\/?\s*>$/);
-    if (!head || !end) return tag;
-    const region = tag.slice(head[0].length, tag.length - end[0].length);
+    const tail = tagTailStart(tag);
+    if (!head || tail === null || tail < head[0].length) return tag;
+    const region = tag.slice(head[0].length, tail);
     const kept = region.replace(HTML_ATTRIBUTE, (attribute: string, name: string) => (
         /^auto(?:play|focus)$/i.test(name) ? '' : attribute));
-    return kept === region ? tag : `${head[0]}${kept}${end[0]}`;
+    return kept === region ? tag : `${head[0]}${kept}${tag.slice(tail)}`;
 }
 
 /**
@@ -269,7 +263,7 @@ function dropSelfStart(tag: string): string {
  * itself, by the deck's own setting.
  */
 export function withoutSelfStart(html: string): string {
-    return html.replace(STYLE_BLOCK_OR_TAG, (piece) => (/^<style\b/i.test(piece) ? piece : dropSelfStart(piece)));
+    return replaceHtmlTags(html, { tag: dropSelfStart, skipStyleBlocks: true });
 }
 
 /** Decode CSS escapes browsers resolve before deciding whether a value is a URL. */
@@ -280,16 +274,37 @@ function decodeCssSecurityEscapes(css: string): string {
     }).replace(/\\([^\r\n\f0-9a-f])/gi, '$1');
 }
 
+/** Every `url(…)`, quoted or bare, kept when it names a stored file or media data, else `none`. */
+function replaceCssUrls(css: string): string {
+    const head = /url\(\s*(['"]?)/gi;
+    const nextEnd = {
+        '"': forwardFinder(css, /"\s*\)/g),
+        "'": forwardFinder(css, /'\s*\)/g),
+        '': forwardFinder(css, /\)/g),
+    };
+    let out = '';
+    let copied = 0;
+    for (let match = head.exec(css); match; match = head.exec(css)) {
+        const quote = match[1] as '"' | "'" | '';
+        const quoted = quote ? nextEnd[quote](head.lastIndex) : null;
+        // An opening quote that never closes before a `)` is part of a bare value.
+        const end = quoted ?? nextEnd[''](head.lastIndex);
+        if (!end) break;
+        const value = css.slice(quoted ? head.lastIndex : head.lastIndex - quote.length, end.start).trim();
+        out += css.slice(copied, match.index)
+            + (isSafeLocalMediaUrl(value) ? `url("${value.replace(/"/g, '%22')}")` : 'none');
+        copied = end.end;
+        head.lastIndex = copied;
+    }
+    return out + css.slice(copied);
+}
+
 /** Prevent CSS breakout and network/script-capable CSS imports from imported stylesheets. */
 export function scrubCss(css: string): string {
-    return decodeCssSecurityEscapes(decodeSecurityEntities(css))
+    const text = replaceCssUrls(decodeCssSecurityEscapes(decodeSecurityEntities(css))
         .replace(/<\/style/gi, '<\\/style')
-        .replace(/@import[\s\S]*?(?:;|$)/gi, '')
-        .replace(/url\(\s*(['"]?)([\s\S]*?)\1\s*\)/gi, (_match, _quote: string, raw: string) => {
-            const value = raw.trim();
-            return isSafeLocalMediaUrl(value) ? `url("${value.replace(/"/g, '%22')}")` : 'none';
-        })
-        .replace(/(?:image-set|-webkit-image-set|cross-fade|image)\s*\([^)]*\)/gi, 'none')
+        .replace(/@import[\s\S]*?(?:;|$)/gi, ''));
+    return replaceClosed(text, ')', /(?:image-set|-webkit-image-set|cross-fade|image)\s*\([^)]*\)/gi, 'none')
         .replace(/(?:expression|behavior|-moz-binding)\s*:[^;}]*/gi, '');
 }
 

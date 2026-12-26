@@ -10,6 +10,7 @@ import { getDB } from './db';
 import { getAllDecks } from './deckManager';
 import { isCatalogDeck, isCatalogNote, catalogExportBlockedError } from './catalogProtection';
 import { decodeEntitiesLikeAnki } from './noteChecksum';
+import { replaceClosed, replaceContainers, replaceTtsBlocks } from './linearHtml';
 
 function escapeField(value: string): string {
     // Anki's text exporter uses real CSV quoting, even though the separator is a tab.
@@ -24,9 +25,9 @@ function escapeField(value: string): string {
  * into a text file would re-import them as literal text.
  */
 function stripRedundantSections(value: string): string {
-    return value
-        .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
-        .replace(/\[\[type:[^\]]+\]\]/g, '');
+    const text = replaceContainers(value, 'style', '');
+    // Read up to the first `]`, then kept unless a second one follows it.
+    return replaceClosed(text, ']', /\[\[type:[^\]]+\](\]?)/g, (match, second: string) => (second ? '' : match));
 }
 
 /**
@@ -40,14 +41,12 @@ function stripRedundantSections(value: string): string {
  * https://docs.ankiweb.net/exporting.html
  */
 export function fieldToPlainText(value: string): string {
-    return decodeEntitiesLikeAnki(stripRedundantSections(value)
-        .replace(/<br\s*\/?>|<div>|\n/gi, ' ')
-        .replace(/\[sound:[^\]]*\]/gi, '')
-        .replace(/\[anki:tts\b[^\]]*\][\s\S]*?\[\/anki:tts\]/gi, '')
-        .replace(/<!--[\s\S]*?-->/g, '')
-        .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
-        .replace(/<[^>]*>/g, ''))
-        .trim();
+    let text = stripRedundantSections(value).replace(/<br\s*\/?>|<div>|\n/gi, ' ');
+    text = replaceClosed(text, ']', /\[sound:[^\]]*\]/gi, '');
+    text = replaceTtsBlocks(text, () => '');
+    text = replaceClosed(text, '-->', /<!--[\s\S]*?-->/g, '');
+    text = replaceContainers(text, 'script|style', '');
+    return decodeEntitiesLikeAnki(replaceClosed(text, '>', /<[^>]*>/g, '')).trim();
 }
 
 

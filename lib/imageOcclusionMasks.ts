@@ -17,7 +17,7 @@
 
 import { occlusionGeometry, type OcclusionShape } from './imageOcclusion';
 
-const SHAPE = /<div class="(cloze|cloze-inactive|cloze-highlight)" data-ordinal="[^"]*" ([^>]*)><\/div>/g;
+const SHAPE = /<div class="(cloze|cloze-inactive|cloze-highlight)" data-ordinal="[^"]*" ([^<>]*)><\/div>/g;
 const ATTRIBUTE = /data-([\w-]+)="([^"]*)"/g;
 
 type Kind = 'cloze' | 'cloze-inactive' | 'cloze-highlight';

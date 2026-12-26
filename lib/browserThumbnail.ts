@@ -127,9 +127,11 @@ export function extractFirstImageFilenameFromHtml(html: string | null | undefine
     // Fast reject before regex scan for plain-text cards (the common case during fast scrolling).
     if (!html.includes('<img') && !html.includes('<IMG') && !/<img\b/i.test(html)) return null;
 
+    // Past the last `>` no tag can end, so unclosed ones are not read again and again.
+    const tagged = html.slice(0, html.lastIndexOf('>') + 1);
     IMG_TAG_RE.lastIndex = 0;
     let match: RegExpExecArray | null;
-    while ((match = IMG_TAG_RE.exec(html)) !== null) {
+    while ((match = IMG_TAG_RE.exec(tagged)) !== null) {
         const srcMatch = SRC_ATTR_RE.exec(match[0]);
         if (!srcMatch) continue;
         const rawSrc = srcMatch[1] ?? srcMatch[2] ?? srcMatch[3] ?? '';

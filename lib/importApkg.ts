@@ -21,7 +21,7 @@ import { BUILTIN_NOTE_TYPES, type NoteType } from './models';
 import { resolveSubjectDeckId } from './subjects';
 import { applyAnkiProgress, readAnkiProgress } from './importApkgProgress';
 import { sourcePackageId } from './importApkgIdentity';
-import { assertSafeAnkiArchive, assertZipEntrySize, decompressZstdBounded } from './archiveSecurity';
+import { assertSafeAnkiArchive, decompressZstdBounded, inflateZipEntry } from './archiveSecurity';
 import { translateActive } from './i18n';
 import { deserializeFtsSafeDatabaseSync } from './sqliteOpenOptions';
 import { FIELD_SEPARATOR, MEDIA_RE, type ApkgImportOptions, type ApkgImportResult, type ApkgReader, type JSZipType, type SqliteReader } from './apkgFormat';
@@ -299,29 +299,19 @@ export async function extractCollectionFromZip(zip: JSZipType): Promise<Uint8Arr
 }
 
 async function readCollectionEntry(zip: JSZipType): Promise<Uint8Array> {
-    async function inflate(file: import('jszip').JSZipObject): Promise<Uint8Array> {
-        assertZipEntrySize(file, MAX_COLLECTION_BYTES, 'Koleksiyon');
-        const bytes = await file.async('uint8array');
-        if (bytes.length > MAX_COLLECTION_BYTES) {
-            throw new Error(translateActive('import.tooLarge'));
-        }
-        return bytes;
-    }
-
     const legacy = zip.file(LEGACY_COLLECTION_NAME);
-    if (legacy) return inflate(legacy);
+    if (legacy) return inflateZipEntry(legacy, MAX_COLLECTION_BYTES, 'Koleksiyon');
 
     // Current Anki packages use zstd-compressed schema-18 SQLite. Both names have
     // appeared in official clients, so accept either spelling.
     const compressed = zip.file('collection.anki21b') ?? zip.file('collection.21b');
     if (compressed) {
-        assertZipEntrySize(compressed, MAX_COLLECTION_BYTES, 'Sıkıştırılmış koleksiyon');
-        const packed = await compressed.async('uint8array');
+        const packed = await inflateZipEntry(compressed, MAX_COLLECTION_BYTES, 'Sıkıştırılmış koleksiyon');
         return decompressZstdBounded(packed, MAX_COLLECTION_BYTES, 'Koleksiyon');
     }
 
     const oldest = zip.file(OLDEST_COLLECTION_NAME);
-    if (oldest) return inflate(oldest);
+    if (oldest) return inflateZipEntry(oldest, MAX_COLLECTION_BYTES, 'Koleksiyon');
 
     throw new Error(translateActive('import.noCollection'));
 }

@@ -1,3 +1,5 @@
+import { stripTags } from './linearHtml';
+
 /**
  * Content-based topic rules for the BKA TUS catalog.
  *
@@ -34,8 +36,7 @@ const topic = (name: string, ...keywords: string[]): BkaContentTopic => ({ name,
  * happens in the invariant locale on purpose — Turkish casing maps "I" to a dotless "ı".
  */
 export function foldNoteText(value: string): string {
-    return ` ${value
-        .replace(/<[^>]+>/g, ' ')
+    return ` ${stripTags(value, ' ')
         .replace(/\{\{c\d+(?:,\d+)*::/g, ' ')
         .replace(/\}\}/g, ' ')
         .replace(/&[a-z]+;/gi, ' ')

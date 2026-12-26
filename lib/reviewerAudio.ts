@@ -1,4 +1,5 @@
 import { extractAnkiTtsSegments } from './ankiTts';
+import { findContainers } from './linearHtml';
 
 /** Independently derived from Anki's documented automatic/replay audio rules. */
 export type ReviewerPlaybackScope = 'question' | 'answer' | 'both';
@@ -9,7 +10,8 @@ export function reviewerPlaybackScope(answer: boolean, skipQuestion: boolean, au
 
 /** Input is already rendered/sanitized HTML. FrontSide is omitted from ownAnswerHtml. */
 export function reviewerMediaHtml(questionHtml: string, ownAnswerHtml: string, scope: ReviewerPlaybackScope): string {
-    const media = (html: string) => html.match(/<(audio|video)\b[^>]*>[\s\S]*?<\/\1\s*>/gi)?.join('') ?? '';
+    const media = (html: string) => findContainers(html, 'audio|video', { closer: 'trailing' })
+        .map(({ match }) => match).join('');
     return (scope !== 'answer' ? media(questionHtml) : '') + (scope !== 'question' ? media(ownAnswerHtml) : '');
 }
 

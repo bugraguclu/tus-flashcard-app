@@ -3,15 +3,36 @@
 // "card name" is unreadable, so media becomes a small labeled icon and tags are dropped.
 
 import { decodeHtmlText } from './htmlEntities';
+import { replaceBetween, replaceClosed, replaceContainers, stripTags } from './linearHtml';
 
-const MEDIA_PLACEHOLDERS: Array<[RegExp, string]> = [
-    [/\[sound:[^\]]*\]/gi, ' 🔊 Ses '],
-    [/<audio\b[^>]*>[\s\S]*?<\/audio>/gi, ' 🔊 Ses '],
-    [/<audio\b[^>]*\/?>/gi, ' 🔊 Ses '],
-    [/<video\b[^>]*>[\s\S]*?<\/video>/gi, ' 🎬 Video '],
-    [/<video\b[^>]*\/?>/gi, ' 🎬 Video '],
-    [/<img\b[^>]*\/?>/gi, ' 🖼️ Görsel '],
-];
+const SOUND = ' 🔊 Ses ';
+const VIDEO = ' 🎬 Video ';
+const PICTURE = ' 🖼️ Görsel ';
+
+const OCCLUSION_HEAD = /\{\{c\d+::image-occlusion:/g;
+
+/** Every run of Image Occlusion deletions, white space between them included, as one label. */
+function replaceOcclusionRuns(text: string, label: string): string {
+    const head = new RegExp(OCCLUSION_HEAD);
+    let out = '';
+    let copied = 0;
+    let runEnd = -1;
+    for (let match = head.exec(text); match; match = head.exec(text)) {
+        const brace = text.indexOf('}', head.lastIndex);
+        if (brace < 0) break;
+        if (text[brace + 1] !== '}') {
+            head.lastIndex = brace;
+            continue;
+        }
+        let end = brace + 2;
+        while (end < text.length && /\s/.test(text[end])) end++;
+        if (match.index !== runEnd) out += text.slice(copied, match.index) + label;
+        copied = end;
+        runEnd = end;
+        head.lastIndex = end;
+    }
+    return copied === 0 ? text : out + text.slice(copied);
+}
 
 const BLOCK_TAG = /<\/?(?:address|article|aside|blockquote|dd|details|div|dl|dt|figcaption|figure|footer|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|summary|table|tbody|td|tfoot|th|thead|tr|ul)\b[^>]*>/gi;
 
@@ -43,40 +64,28 @@ function audioSourceFromTag(tag: string): string {
 export function humanizeCardText(text: string, options: HumanizeCardTextOptions = {}): string {
     let result = text || '';
 
-    if (options.showAudioFilenames) {
-        result = result
-            .replace(/\[sound:([^\]]*)\]/gi, (_match, filename: string) => {
-                const safe = safeAudioFilename(filename);
-                return safe ? ` 🔊 ${safe} ` : ' 🔊 Ses ';
-            })
-            .replace(/<audio\b[^>]*>[\s\S]*?<\/audio>/gi, (tag) => {
-                const safe = audioSourceFromTag(tag);
-                return safe ? ` 🔊 ${safe} ` : ' 🔊 Ses ';
-            })
-            .replace(/<audio\b[^>]*\/?>/gi, (tag) => {
-                const safe = audioSourceFromTag(tag);
-                return safe ? ` 🔊 ${safe} ` : ' 🔊 Ses ';
-            });
-    }
-
-    for (const [pattern, placeholder] of MEDIA_PLACEHOLDERS) {
-        result = result.replace(pattern, options.showImageIcon === false ? placeholder.replace('🖼️ ', '') : placeholder);
-    }
+    const audioLabel = (filename: string) => (options.showAudioFilenames && filename ? ` 🔊 ${filename} ` : SOUND);
+    result = replaceClosed(result, ']', /\[sound:([^\]]*)\]/gi, (_match, filename: string) => audioLabel(safeAudioFilename(filename)));
+    result = replaceContainers(result, 'audio', ({ match }) => audioLabel(audioSourceFromTag(match)));
+    result = replaceClosed(result, '>', /<audio\b[^>]*>/gi, (tag) => audioLabel(audioSourceFromTag(tag)));
+    result = replaceContainers(result, 'video', VIDEO);
+    result = replaceClosed(result, '>', /<video\b[^>]*>/gi, VIDEO);
+    result = replaceClosed(result, '>', /<img\b[^>]*>/gi, options.showImageIcon === false ? PICTURE.replace('🖼️ ', '') : PICTURE);
 
     // Image Occlusion keeps its masks as clozes ("{{c1::image-occlusion:rect:left=.1:…}}"). They
     // are shapes drawn over the picture, not words, so a run of them reads as one label.
-    result = result.replace(/(?:\{\{c\d+::image-occlusion:[^}]*\}\}\s*)+/g, options.showImageIcon === false ? ' Görüntü örtme ' : ' 🖼️ Görüntü örtme ');
+    result = replaceOcclusionRuns(result, options.showImageIcon === false ? ' Görüntü örtme ' : ' 🖼️ Görüntü örtme ');
 
     // Cloze notes store their prompt as "{{c1::answer::hint}}". A list row is not a review, so
     // show the text a human would read rather than the deletion syntax.
-    result = result.replace(/\{\{c\d+::([\s\S]*?)(?:::[\s\S]*?)?\}\}/g, '$1');
+    result = replaceBetween(result, /\{\{c\d+::/g, /\}\}/g, (inner) => {
+        const hint = inner.indexOf('::');
+        return hint < 0 ? inner : inner.slice(0, hint);
+    });
 
-    result = result
-        .replace(/<br\s*\/?>/gi, ' ')
-        // A block boundary separates words; inline formatting sits inside a word run, so
-        // "<b>Mitral</b>, triküspit" reads "Mitral, triküspit", not "Mitral , triküspit".
-        .replace(BLOCK_TAG, ' ')
-        .replace(/<[^>]+>/g, '');
+    // A block boundary separates words; inline formatting sits inside a word run, so
+    // "<b>Mitral</b>, triküspit" reads "Mitral, triküspit", not "Mitral , triküspit".
+    result = stripTags(replaceClosed(result.replace(/<br\s*\/?>/gi, ' '), '>', BLOCK_TAG, ' '));
 
     // The markup is gone, so what is left is text: "&#x27;" is an apostrophe and "&uuml;" a "ü".
     return decodeHtmlText(result).replace(/\s+/g, ' ').trim();

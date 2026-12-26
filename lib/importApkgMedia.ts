@@ -3,7 +3,7 @@ import { readMediaBytes, saveMediaBytes } from './mediaStore';
 import { rewriteMediaReferences } from './mediaAttachment';
 import { sanitizeMediaFilename } from './mediaFilename';
 import { getDB } from './db';
-import { assertZipEntrySize, decompressZstdBounded } from './archiveSecurity';
+import { decompressZstdBounded, inflateZipEntry } from './archiveSecurity';
 import type { JSZipType } from './apkgFormat';
 import { sha1Hex } from './sha1';
 
@@ -42,9 +42,7 @@ export async function importMediaFromZip(
 
     let manifest: Record<string, unknown>;
     try {
-        assertZipEntrySize(manifestFile, MAX_MEDIA_MANIFEST_BYTES, 'Medya listesi');
-        let bytes = await manifestFile.async('uint8array');
-        if (bytes.length > MAX_MEDIA_MANIFEST_BYTES) throw new Error('Medya listesi çok büyük.');
+        let bytes = await inflateZipEntry(manifestFile, MAX_MEDIA_MANIFEST_BYTES, 'Medya listesi');
         if (isZstd(bytes)) {
             bytes = decompressZstdBounded(bytes, MAX_MEDIA_MANIFEST_BYTES, 'Medya listesi');
             manifest = parseModernMediaManifest(bytes);
@@ -78,8 +76,7 @@ export async function importMediaFromZip(
         }
 
         try {
-            assertZipEntrySize(entry, MAX_MEDIA_FILE_BYTES, 'Medya dosyası');
-            let bytes = await entry.async('uint8array');
+            let bytes = await inflateZipEntry(entry, MAX_MEDIA_FILE_BYTES, 'Medya dosyası');
             // Current packages may zstd-compress individual media entries.
             if (isZstd(bytes)) {
                 bytes = decompressZstdBounded(bytes, MAX_MEDIA_FILE_BYTES, 'Medya dosyası');

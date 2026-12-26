@@ -18,6 +18,9 @@
  * the reviewer, whatever their note type declares.
  */
 
+import { findContainers, replaceClosed } from './linearHtml';
+import { ownValue } from './ownValue';
+
 /** A background whose relative luminance reaches this is "paper": white, off-white or cream. */
 const LIGHT_CANVAS_LUMINANCE = 0.8;
 
@@ -135,7 +138,7 @@ export function parseCssColor(raw: string): Rgba | null {
     const value = raw.trim().toLowerCase();
     if (value.startsWith('#')) return parseHexColor(value);
     if (/^(rgba?|hsla?)\(/.test(value)) return parseFunctionalColor(value);
-    const named = NAMED_COLORS[value];
+    const named = ownValue(NAMED_COLORS, value);
     return named ? parseHexColor(named) : null;
 }
 
@@ -164,12 +167,16 @@ function isCanvasSelector(selector: string): boolean {
     return subject.length > 0 && /^(?:html|body)?(?:\.card\d*|#qa)*$/i.test(subject);
 }
 
+/** A longer `background` value is no plain colour; it is kept as the author wrote it. */
+const MAX_JUDGED_BACKGROUND = 2_000;
+
 /** The colour a background declaration paints, 'none', or null when it paints more than a colour. */
 function backgroundPaint(property: string, rawValue: string): Rgba | 'none' | null {
     const value = rawValue.replace(/!important/i, '').trim().toLowerCase();
     if (!value || NO_PAINT.has(value)) return 'none';
     if (property === 'background-image') return null;
     if (property === 'background-color') return parseCssColor(value);
+    if (value.length > MAX_JUDGED_BACKGROUND) return null;
     // The shorthand can carry an image, a gradient or a variable; none of those can be judged.
     if (/url\(|gradient\(|image-set\(|var\(|element\(/.test(value)) return null;
     const tokens = value.match(/#[0-9a-f]+|(?:rgba?|hsla?)\([^)]*\)|[a-z-]+/g) ?? [];
@@ -182,6 +189,22 @@ function backgroundPaint(property: string, rawValue: string): Rgba | 'none' | nu
     return tokens.every((token) => /^[a-z-]+$/.test(token)) ? 'none' : null;
 }
 
+/** The selector and body of every block that holds no other block. */
+function* innermostRules(css: string): Generator<[selector: string, body: string]> {
+    let selectorStart = 0;
+    let open = -1;
+    for (const { 0: brace, index } of css.matchAll(/[{}]/g)) {
+        if (brace === '}') {
+            if (open >= 0) yield [css.slice(selectorStart, open), css.slice(open + 1, index)];
+            selectorStart = index + 1;
+            open = -1;
+        } else {
+            if (open >= 0) selectorStart = open + 1;
+            open = index;
+        }
+    }
+}
+
 export type AuthoredCanvas = 'none' | 'light' | 'custom';
 
 /**
@@ -192,12 +215,12 @@ export type AuthoredCanvas = 'none' | 'light' | 'custom';
  * author's page is kept exactly as written.
  */
 export function authoredCanvas(css: string): AuthoredCanvas {
-    const source = css.replace(/\/\*[\s\S]*?\*\//g, '');
+    const source = replaceClosed(css, '*/', /\/\*[\s\S]*?\*\//g, '');
     let sawLight = false;
     // Innermost rule blocks only, so a rule inside @media is read with its own selector.
-    for (const rule of source.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
-        if (!rule[1].split(',').some(isCanvasSelector)) continue;
-        for (const declaration of rule[2].split(';')) {
+    for (const [selector, body] of innermostRules(source)) {
+        if (!selector.split(',').some(isCanvasSelector)) continue;
+        for (const declaration of body.split(';')) {
             const separator = declaration.indexOf(':');
             if (separator === -1) continue;
             const property = declaration.slice(0, separator).trim().toLowerCase();
@@ -213,7 +236,7 @@ export function authoredCanvas(css: string): AuthoredCanvas {
 
 /** Every stylesheet in a rendered card document, in order. */
 export function documentCss(html: string): string {
-    return Array.from(html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi), (match) => match[1]).join('\n');
+    return findContainers(html, 'style').map(({ inner }) => inner).join('\n');
 }
 
 export interface ReviewerCanvasCssOptions {

@@ -360,7 +360,33 @@ export async function getWebMediaUrl(filename: string): Promise<string | null> {
     }
 }
 
-const MEDIA_SRC_RE = /(<(?:img|audio|video|source)\b[^>]*\ssrc=")([^"]+)(")/gi;
+const MEDIA_TAG_HEAD = /<(?:img|audio|video|source)\b/gi;
+
+/**
+ * Every media tag's `src="…"` value, rewritten. The last one that starts before the tag's first `>`
+ * counts; a tag without one is stepped over whole, so an unclosed tag is not read again and again.
+ */
+function replaceMediaSources(html: string, replacement: (src: string) => string): string {
+    const head = new RegExp(MEDIA_TAG_HEAD);
+    let out = '';
+    let copied = 0;
+    for (let tag = head.exec(html); tag; tag = head.exec(html)) {
+        const from = head.lastIndex;
+        const close = html.indexOf('>', from);
+        const tagEnd = close < 0 ? html.length : close;
+        const source = [...html.slice(from, tagEnd).matchAll(/\ssrc="/gi)].pop();
+        head.lastIndex = tagEnd;
+        if (!source) continue;
+        const start = from + source.index + source[0].length;
+        const end = html.indexOf('"', start);
+        if (end < 0) break;
+        if (end === start) continue;
+        out += html.slice(copied, start) + replacement(html.slice(start, end));
+        copied = end;
+        head.lastIndex = end + 1;
+    }
+    return out + html.slice(copied);
+}
 
 /** Bare filename refs (Anki convention) need resolving; absolute/external URLs do not. */
 export function isBareMediaReference(src: string): boolean {
@@ -386,9 +412,10 @@ export async function resolveWebMediaInHtml(html: string): Promise<string> {
     if (Platform.OS !== 'web') return html;
 
     const refs = new Set<string>();
-    for (const match of html.matchAll(MEDIA_SRC_RE)) {
-        if (isBareMediaReference(match[2])) refs.add(match[2]);
-    }
+    replaceMediaSources(html, (src) => {
+        if (isBareMediaReference(src)) refs.add(src);
+        return src;
+    });
     if (refs.size === 0) return html;
 
     const resolved = new Map<string, string>();
@@ -398,8 +425,5 @@ export async function resolveWebMediaInHtml(html: string): Promise<string> {
     }
     if (resolved.size === 0) return html;
 
-    return html.replace(MEDIA_SRC_RE, (full, prefix, src, suffix) => {
-        const url = resolved.get(src);
-        return url ? `${prefix}${url}${suffix}` : full;
-    });
+    return replaceMediaSources(html, (src) => resolved.get(src) ?? src);
 }

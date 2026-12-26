@@ -1,5 +1,6 @@
 import { getDbSetting, setDbSetting } from './storage';
 import type { NoteType } from './models';
+import { replaceClosed, replaceContainers } from './linearHtml';
 
 export type EditorField = 'question' | 'answer' | 'reverseAnswer';
 
@@ -13,6 +14,25 @@ export interface StickyFieldEntry {
     value: string;
 }
 
+/** The text without `<name …>` elements that hold only white space. */
+function withoutBlankBlocks(text: string, name: 'p' | 'div'): string {
+    const head = new RegExp(`<${name}\\b`, 'gi');
+    const blankTail = new RegExp(`(?:&nbsp;|\\s)*</${name}>`, 'iy');
+    let out = '';
+    let copied = 0;
+    for (let match = head.exec(text); match; match = head.exec(text)) {
+        const tagEnd = text.indexOf('>', head.lastIndex);
+        if (tagEnd < 0) break;
+        blankTail.lastIndex = tagEnd + 1;
+        head.lastIndex = tagEnd + 1;
+        if (!blankTail.test(text)) continue;
+        out += text.slice(copied, match.index);
+        copied = blankTail.lastIndex;
+        head.lastIndex = copied;
+    }
+    return out + text.slice(copied);
+}
+
 /**
  * Strips Anki media tags and markers ([sound:...], <img>, <video>, <audio>) from sticky text.
  * Ensures media attachments (voice recordings, camera photos, files) are specific to the card
@@ -20,13 +40,10 @@ export interface StickyFieldEntry {
  */
 export function stripMediaFromStickyText(html: string): string {
     if (!html || typeof html !== 'string') return '';
-    return html
-        .replace(/\[sound:[^\]]+\]/gi, '')
-        .replace(/<\s*(?:img|video|audio)\b[^>]*>(?:<\s*\/\s*(?:img|video|audio)\s*>)?/gi, '')
-        .replace(/<a\b[^>]*\bhref=[^>]*>([\s\S]*?)<\/a>/gi, '$1')
-        .replace(/<p\b[^>]*>\s*(?:&nbsp;|\s)*<\/p>/gi, '')
-        .replace(/<div\b[^>]*>\s*(?:&nbsp;|\s)*<\/div>/gi, '')
-        .trim();
+    let text = replaceClosed(html, ']', /\[sound:[^\]]+\]/gi, '');
+    text = replaceClosed(text, '>', /<\s*(?:img|video|audio)\b[^>]*>(?:<\s*\/\s*(?:img|video|audio)\s*>)?/gi, '');
+    text = replaceContainers(text, 'a', ({ inner }) => inner, { accept: (opening) => /\bhref=/i.test(opening) });
+    return withoutBlankBlocks(withoutBlankBlocks(text, 'p'), 'div').trim();
 }
 
 /**

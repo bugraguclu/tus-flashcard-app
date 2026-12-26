@@ -10,6 +10,15 @@ export const MAX_ARCHIVE_UNCOMPRESSED_BYTES = 2 * 1024 * 1024 * 1024;
 export const MAX_ZIP_ENTRY_BYTES = 220 * 1024 * 1024;
 const MAX_COMPRESSION_RATIO = 300;
 
+/** JSZip's own stream of an entry's contents; its typings leave it out. */
+interface ZipStream {
+    on(event: 'data', listener: (chunk: Uint8Array) => void): ZipStream;
+    on(event: 'error', listener: (error: Error) => void): ZipStream;
+    on(event: 'end', listener: () => void): ZipStream;
+    pause(): ZipStream;
+    resume(): ZipStream;
+}
+
 type ZipSizes = { compressed?: number; uncompressed?: number };
 
 /** JSZip keeps trusted central-directory sizes internally after loadAsync(). */
@@ -53,6 +62,46 @@ export function assertZipEntrySize(entry: JSZipObject, maxBytes: number, _label:
     if (uncompressed !== undefined && uncompressed > maxBytes) {
         throw new Error(translateActive('import.tooLarge'));
     }
+}
+
+/**
+ * One entry inflated, stopping as soon as it yields more than `maxBytes` or than the archive says it
+ * holds. The sizes the checks above read are the archive's own word: an entry declared as 1,000 bytes
+ * used to be inflated whole, hundreds of megabytes of it, before the difference was noticed.
+ */
+export function inflateZipEntry(entry: JSZipObject, maxBytes: number, label: string): Promise<Uint8Array> {
+    assertZipEntrySize(entry, maxBytes, label);
+    const declared = zipEntrySizes(entry).uncompressed ?? maxBytes;
+    return new Promise((resolve, reject) => {
+        const chunks: Uint8Array[] = [];
+        let total = 0;
+        let stopped = false;
+        const stream = (entry as JSZipObject & { internalStream(type: 'uint8array'): ZipStream }).internalStream('uint8array');
+        stream
+            .on('data', (chunk) => {
+                if (stopped) return;
+                total += chunk.length;
+                if (total > maxBytes || total > declared) {
+                    stopped = true;
+                    chunks.length = 0;
+                    stream.pause();
+                    reject(new Error(translateActive(total > maxBytes ? 'import.tooLarge' : 'import.unusualCompression')));
+                    return;
+                }
+                chunks.push(chunk);
+            })
+            .on('error', reject)
+            .on('end', () => {
+                const output = new Uint8Array(total);
+                let offset = 0;
+                for (const chunk of chunks) {
+                    output.set(chunk, offset);
+                    offset += chunk.length;
+                }
+                resolve(output);
+            })
+            .resume();
+    });
 }
 
 type ZstdFrameInfo = { contentSize: number; windowSize: number; frameEnd: number };

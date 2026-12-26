@@ -1,6 +1,7 @@
 import { SYNC_MAX_BODY_BYTES, type PushObject, type SyncKind } from '../syncContract';
 import type { OutboxEntry } from './syncCapture';
 import { inTransaction, type SyncDb } from './syncDb';
+import { stripTags } from '../linearHtml';
 
 /*
  * Objects too large to send (docs/HESAP_SENKRON.md §8.6). One request carries at most 2 MB, and the
@@ -120,6 +121,6 @@ export function heldObjects(db: SyncDb): HeldObject[] {
                 : row.kind === 'deck' || row.kind === 'cdeck' ? title('SELECT name AS t FROM decks WHERE id = ?') : '';
         const cardId = row.kind === 'note' || row.kind === 'cnote'
             ? db.getFirstSync<{ id: number }>('SELECT id FROM anki_cards WHERE noteId = ? ORDER BY ord LIMIT 1', lid)?.id ?? null : null;
-        return { kind: row.kind, id: String(lid || row.id), cardId: cardId === null ? null : Number(cardId), bytes: Number(row.bytes), title: name.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) };
+        return { kind: row.kind, id: String(lid || row.id), cardId: cardId === null ? null : Number(cardId), bytes: Number(row.bytes), title: stripTags(name, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) };
     });
 }

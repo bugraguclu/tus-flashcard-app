@@ -2,6 +2,7 @@
  * Unsupported nodes stay as inert placeholders and altered attributes are remembered, so
  * editing nearby text cannot rewrite Anki media markers, links or imported HTML.
  */
+import { replaceClosed, replaceContainers, replaceHtmlTags } from './linearHtml';
 import { sanitizeUntrustedHtml } from './templates';
 export type PreservedEditorSource = Record<string, { kind: 'node' | 'tag'; source: string; safe?: string }>;
 /** A field the plain-text stand-in can edit without touching markup: no tags, entities or media. */
@@ -17,13 +18,12 @@ export function prepareEditorContent(source: string, namespace = `e${Date.now().
         preserved[id] = { kind: 'node', source: raw };
         return `<tus-source data-tus-source="${id}" contenteditable="false">${display}</tus-source>`;
     };
-    let html = source.replace(/<\s*(script|svg|math|style|iframe|object|embed|frame|frameset|form)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, raw => remember(raw, '◈'));
-    html = html.replace(/<\/?\s*(?:script|svg|math|style|iframe|object|embed|frame|frameset|form|meta|link|base)\b[^>]*>/gi, raw => remember(raw, '◈'));
+    let html = replaceContainers(source, 'script|svg|math|style|iframe|object|embed|frame|frameset|form', ({ match }) => remember(match, '◈'), { closer: 'loose', looseOpening: true });
+    html = replaceClosed(html, '>', /<\/?\s*(?:script|svg|math|style|iframe|object|embed|frame|frameset|form|meta|link|base)\b[^>]*>/gi, raw => remember(raw, '◈'));
     // Only text-level sound markers: one inside an attribute value (an alt or title, say) is part
     // of that tag and must not have a placeholder element written into the middle of it.
-    html = html.replace(/(<[a-zA-Z!\/?][^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>)|\[sound:([^\]]+)\]/gi, (raw, tag?: string) => (
-        tag ? raw : remember(raw, sanitizeUntrustedHtml(raw))));
-    html = html.replace(/<[a-zA-Z!\/?][^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>/g, raw => {
+    html = replaceHtmlTags(html, { tag: raw => raw, sound: raw => remember(raw, sanitizeUntrustedHtml(raw)) });
+    html = replaceHtmlTags(html, raw => {
         if (/^<\/?tus-source\b/i.test(raw)) return raw;
         // The display sanitizer turns [sound:x] into a player; inside an attribute that would
         // break the tag, so the displayed copy carries it as inert text (restored on save).

@@ -1,4 +1,5 @@
 import { checksumFieldText } from './noteChecksum';
+import { stripTags } from './linearHtml';
 
 export interface EditorDraftState {
     question?: string;
@@ -29,8 +30,7 @@ export function isFieldContentBlank(value: string | undefined): boolean {
     if (!value || typeof value !== 'string') return true;
     if (/\[sound:[^\]]+\]/i.test(value)) return false;
     if (/<\s*(?:img|video|audio)\b/i.test(value)) return false;
-    const plainText = value
-        .replace(/<[^>]+>/g, '')
+    const plainText = stripTags(value)
         .replace(/&nbsp;/gi, ' ')
         .replace(/&lt;/gi, '<')
         .replace(/&gt;/gi, '>')

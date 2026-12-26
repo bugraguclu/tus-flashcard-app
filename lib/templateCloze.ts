@@ -1,5 +1,6 @@
 import { parseOcclusionBody } from './imageOcclusion';
 import type { NoteType } from './models';
+import { ownValue } from './ownValue';
 
 // ---- Cloze Parsing ----
 // Anki's cloze grammar, ported from rslib/src/cloze.rs: `{{c1::text}}`, multi-ordinal
@@ -20,6 +21,19 @@ interface ClozeNode {
 
 /** Sticky so the scanner can test for an opening at one exact offset. */
 const CLOZE_OPEN = /\{\{c(\d+(?:,\d+)*)::/y;
+
+/**
+ * How many deletions may stand inside one another. Real notes nest two or three; past this an
+ * opening is ordinary text, so a field of nothing but `{{c1::` cannot exhaust the stack.
+ */
+const MAX_CLOZE_DEPTH = 64;
+
+/**
+ * The longest hidden text written into `data-cloze`. Encoding an attribute that already holds an
+ * encoded one multiplies its length, so each deletion of the same card inside another nearly tripled
+ * the page: thirteen took half a minute. Nothing in the app reads the value; past this it is left empty.
+ */
+const MAX_DATA_CLOZE_CHARS = 20_000;
 
 interface ClozeFrame {
     ordinals: number[];
@@ -80,7 +94,7 @@ export function parseClozeNodes(text: string): ClozeChild[] {
     };
 
     while (index < text.length) {
-        if (text.charCodeAt(index) === 123 /* { */ && text.startsWith('{{c', index)) {
+        if (stack.length < MAX_CLOZE_DEPTH && text.charCodeAt(index) === 123 /* { */ && text.startsWith('{{c', index)) {
             CLOZE_OPEN.lastIndex = index;
             const open = CLOZE_OPEN.exec(text);
             if (open) {
@@ -117,7 +131,8 @@ export function parseClozeNodes(text: string): ClozeChild[] {
     while (stack.length > 0) {
         const frame = stack.pop()!;
         const parent = stack.length ? stack[stack.length - 1].children : root;
-        parent.push({ kind: 'text', value: frame.literal }, ...frame.children);
+        parent.push({ kind: 'text', value: frame.literal });
+        for (const child of frame.children) parent.push(child);
     }
     return root;
 }
@@ -153,7 +168,7 @@ function renderOcclusion(text: string, ordinals: string, className: string): str
     let out = `<div class="${className}" data-ordinal="${ordinals}" `;
     if (kind) out += `data-shape="${kind}" `;
     for (const property of properties) {
-        const name = OCCLUSION_PROPERTIES[property.name];
+        const name = ownValue(OCCLUSION_PROPERTIES, property.name);
         if (!name) continue;
         out += `data-${name}="${name === 'text' ? encodeClozeAttribute(property.value) : property.value}" `;
     }
@@ -188,7 +203,7 @@ export function renderClozeChildren(
             // dim or colour them (`.cloze-inactive`).
             out += `<span class="cloze-inactive" data-ordinal="${child.ordinalsText}">${inner}</span>`;
         } else if (side === 'question') {
-            out += `<span class="cloze" data-cloze="${encodeClozeAttribute(inner)}"`
+            out += `<span class="cloze" data-cloze="${inner.length > MAX_DATA_CLOZE_CHARS ? '' : encodeClozeAttribute(inner)}"`
                 + ` data-ordinal="${child.ordinalsText}">[${child.hint ?? '...'}]</span>`;
         } else {
             out += `<span class="cloze" data-ordinal="${child.ordinalsText}">${inner}</span>`;
@@ -216,7 +231,7 @@ export function extractClozeNumbers(text: string): number[] {
  * note, or (Anki's "same cloze" shortcut) the highest number itself; 1 for a note without any.
  */
 export function nextClozeNumber(fields: string[], same = false): number {
-    const highest = Math.max(0, ...fields.flatMap((field) => extractClozeNumbers(field || '')));
+    const highest = fields.reduce((most, field) => Math.max(most, extractClozeNumbers(field || '').pop() ?? 0), 0);
     return same ? Math.max(1, highest) : highest + 1;
 }
 

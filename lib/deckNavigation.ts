@@ -1,3 +1,5 @@
+import { replaceClosed, replaceContainers } from './linearHtml';
+
 /** Top-level deck that owns a selected Anki deck path. */
 export function getRootDeckName(deckName: string | null | undefined): string | null {
     if (!deckName) return null;
@@ -147,15 +149,13 @@ export function decodeDescriptionEntities(text: string): string {
  * become line breaks and other markup is dropped instead of being shown as raw tags (DST-11).
  */
 export function deckDescriptionText(html: string): string {
-    return html
-        .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
-        .replace(/<!--[\s\S]*?-->/g, '')
-        .replace(/<br\s*\/?>/gi, '\n')
-        .replace(/<li\b[^>]*>/gi, '\n• ')
-        .replace(/<\/?(?:p|div|h[1-6]|ul|ol|li|tr|table|blockquote|pre|hr)\b[^>]*>/gi, '\n')
-        .replace(/<[^>]*>/g, '')
+    let text = replaceContainers(html, 'script|style', '', { closer: 'trailing' });
+    text = replaceClosed(text, '-->', /<!--[\s\S]*?-->/g, '').replace(/<br\s*\/?>/gi, '\n');
+    text = replaceClosed(text, '>', /<li\b[^>]*>/gi, '\n• ');
+    text = replaceClosed(text, '>', /<\/?(?:p|div|h[1-6]|ul|ol|li|tr|table|blockquote|pre|hr)\b[^>]*>/gi, '\n');
+    return replaceClosed(text, '>', /<[^>]*>/g, '')
         .replace(/&(?:#x[\da-f]+|#\d+|[a-z]+);/gi, (entity) => decodeDescriptionEntities(entity))
-        .replace(/[ \t]+\n/g, '\n')
+        .replace(/[ \t]+(\n?)/g, (spaces, lineBreak: string) => lineBreak || spaces)
         .replace(/\n{3,}/g, '\n\n')
         .trim();
 }

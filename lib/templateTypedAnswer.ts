@@ -1,5 +1,7 @@
 import { decodeHtmlText } from './htmlEntities';
+import { collapseLineBreaks, replaceClosed, stripTags } from './linearHtml';
 import { escapeHtml } from './templateEscaping';
+
 const COMBINING_MARKS = /[\u0300-\u036f]/g;
 
 // ---- Type-in-the-answer ----
@@ -52,6 +54,13 @@ function longestSharedRun(
 }
 
 /**
+ * How many character pairs one comparison may look at. A real answer takes a few thousand; without a
+ * limit, a page of text in the expected answer kept the reviewer busy for minutes. Once it is used
+ * up, the rest of both answers is shown as different.
+ */
+const MAX_COMPARED_PAIRS = 8_000_000;
+
+/**
  * The runs two answers share, in order: the longest shared run first, then the same search on
  * either side of it. Taking whole runs, rather than the longest common subsequence, keeps a
  * matched word together instead of pairing stray letters across the answer.
@@ -59,8 +68,11 @@ function longestSharedRun(
 function sharedRuns(typed: string[], expected: string[]): SharedRun[] {
     const runs: SharedRun[] = [];
     const pending: Array<[number, number, number, number]> = [[0, typed.length, 0, expected.length]];
+    let budget = MAX_COMPARED_PAIRS;
     while (pending.length > 0) {
         const [typedStart, typedEnd, expectedStart, expectedEnd] = pending.pop()!;
+        budget -= (typedEnd - typedStart) * (expectedEnd - expectedStart);
+        if (budget < 0) break;
         const run = longestSharedRun(typed, expected, typedStart, typedEnd, expectedStart, expectedEnd);
         if (run.length === 0) continue;
         runs.push(run);
@@ -117,17 +129,12 @@ const MAX_OMISSION_MARKS = 3;
  * dropped, matching what Anki diffs against.
  */
 export function typeAnswerPlainText(value: string): string {
-    const stripped = value
-        .replace(/\[sound:[^\]]*\]/gi, ' ')
-        .replace(/<(?:img|audio|video|source)\b[^>]*>/gi, ' ')
-        .replace(/<\/?(?:div|p|br|li|tr|h[1-6])\b[^>]*>/gi, '\n')
-        .replace(/<[^>]+>/g, '');
+    let stripped = replaceClosed(value, ']', /\[sound:[^\]]*\]/gi, ' ');
+    stripped = replaceClosed(stripped, '>', /<(?:img|audio|video|source)\b[^>]*>/gi, ' ');
+    stripped = stripTags(replaceClosed(stripped, '>', /<\/?(?:div|p|br|li|tr|h[1-6])\b[^>]*>/gi, '\n'));
     // Anki decodes every character reference of the expected answer: a field stored as
     // "Türkiye&#x27;de" is the answer "Türkiye'de", which is what the learner types.
-    return decodeHtmlText(stripped)
-        .replace(/[ \t]+/g, ' ')
-        .replace(/\s*\n\s*/g, ' ')
-        .trim();
+    return collapseLineBreaks(decodeHtmlText(stripped).replace(/[ \t]+/g, ' ')).trim();
 }
 
 type TypeAnswerClass = 'typeGood' | 'typeBad' | 'typeMissed';
@@ -217,7 +224,7 @@ export function renderTypeAnswerDiff(typed: string, correct: string, options: Ty
     const typedTrimmed = (ignoreCombining
         ? typed.normalize('NFKD').replace(COMBINING_MARKS, '')
         : typed.normalize('NFC')).trim();
-    const correctTrimmed = correct.normalize('NFC').replace(/\s*\n\s*/g, ' ').trim();
+    const correctTrimmed = collapseLineBreaks(correct.normalize('NFC')).trim();
     const expected = expectedAnswerUnits(correctTrimmed, ignoreCombining);
     const correctDisplay = expected.units.join('');
 
