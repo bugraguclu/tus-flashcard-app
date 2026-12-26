@@ -1,5 +1,5 @@
 import { Fragment, type Dispatch, type SetStateAction } from 'react';
-import { View, ScrollView, TouchableOpacity } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from '../AppText';
 import { useThemeColors, type ColorScheme } from '../../constants/theme';
@@ -247,19 +247,20 @@ export function GradeNowModal({
                     { grade: 2 as const, label: l('Zor', 'Hard'), color: colors.btnHard },
                     { grade: 3 as const, label: l('İyi', 'Good'), color: colors.btnGood },
                     { grade: 4 as const, label: l('Kolay', 'Easy'), color: colors.btnEasy },
-                ]).map((option) => (
-                    <TouchableOpacity
-                        key={option.grade}
-                        style={styles.gradeRow}
-                        accessibilityRole="button"
-                        onPress={() => {
-                            close();
-                            runSelectionAction(() => gradeSelectedNow(selectedActionCardIds, option.grade, settings));
-                        }}
-                    >
-                        <View style={[styles.gradeDot, { backgroundColor: option.color }]} />
-                        <Text style={styles.gradeText}>{option.label}</Text>
-                    </TouchableOpacity>
+                ]).map((option, position) => (
+                    <Fragment key={option.grade}>
+                        {position > 0 ? <Divider /> : null}
+                        <ListRow
+                            style={styles.gradeRow}
+                            icon={<View style={[styles.gradeDot, { backgroundColor: option.color }]} />}
+                            title={option.label}
+                            chevron={false}
+                            onPress={() => {
+                                close();
+                                runSelectionAction(() => gradeSelectedNow(selectedActionCardIds, option.grade, settings));
+                            }}
+                        />
+                    </Fragment>
                 ))}
             </View>
         </AppDialog>

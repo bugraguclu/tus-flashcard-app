@@ -62,9 +62,6 @@
   "components/browser/BrowserCardRow.tsx": {
     "touch": 1
   },
-  "components/browser/BrowserDialogs.tsx": {
-    "touch": 1
-  },
   "components/browser/FindDuplicatesDialog.tsx": {
     "touch": 1
   },

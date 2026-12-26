@@ -186,9 +186,8 @@ export function createBrowserStyles(colors: ColorScheme, inset = 0) {
     optionGroup: { gap: Spacing.sm },
     optionTitle: { ...Type.rowTitle, color: colors.textPrimary },
     optionCaption: { ...Type.caption, color: colors.textMuted },
-    gradeRow: { minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: Spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.borderLight },
+    gradeRow: { paddingHorizontal: 0, gap: Spacing.s6 },
     gradeDot: { width: 12, height: 12, borderRadius: 6 },
-    gradeText: { color: colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },
     // The card preview is a native page sheet: grabber, a header with × and the side switch, the
     // card, and Previous / Next along the bottom.
     previewContainer: { flex: 1, backgroundColor: colors.bgPrimary },
