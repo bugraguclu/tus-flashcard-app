@@ -8,7 +8,7 @@ import {
     clearLegacyCardStates,
     migrateLegacySettingsIfNeeded,
 } from '../lib/storage';
-import { initDB, dbIndexAllCards, getDB } from '../lib/db';
+import { initDB, dbIndexAllCards, getDB, isDamagedDatabaseError } from '../lib/db';
 import { createDeck, getDeckByName } from '../lib/deckManager';
 import { runDailyMaintenance } from '../lib/maintenance';
 import { pruneQueueBookkeeping } from '../lib/queueBookkeeping';
@@ -164,6 +164,10 @@ let startupComplete = false;
 // cheap: when nothing is due they read one settings row and stop.
 const AUTO_BACKUP_POLL_MS = 5 * 60 * 1000;
 
+// How often an app left open asks whether the study day has turned over. A tick on the same day
+// reads two settings rows and stops.
+const DAY_ROLLOVER_POLL_MS = 60 * 1000;
+
 let appForegroundState: ForegroundState = 'active';
 // Set when a due snapshot was held back because the learner was mid-review, so the next quiet
 // window runs it instead of waiting out another poll interval.
@@ -237,7 +241,7 @@ export function useAppStartup(refreshData: () => void, bumpDataVersion: () => vo
         console.warn('[App] Startup error:', error);
         errorLog.record(error, { kind: 'startup', fatal: true });
         if (!mountedRef.current || observationTokenRef.current !== token) return;
-        setStartupError('failed');
+        setStartupError(Platform.OS === 'web' && isDamagedDatabaseError(error) ? 'damaged' : 'failed');
         setStartupActionPending(false);
         setIsLoading(false);
     }, []);
@@ -293,6 +297,28 @@ export function useAppStartup(refreshData: () => void, bumpDataVersion: () => vo
         observe(startupCoordinator.start(runStartupCore), true);
     }, [observe, startupActionPending]);
 
+    // The day's housekeeping, and a fresh read of every screen when a new study day has begun.
+    const startNewDayIfDue = useCallback(() => {
+        const { didRun } = runDailyMaintenance();
+        if (!didRun) return;
+        bumpDataVersion();
+        refreshData();
+    }, [bumpDataVersion, refreshData]);
+
+    // An app that stays on screen past the rollover hour (a night session, a browser tab) gets no
+    // AppState change, so buried cards stayed buried and Statistics kept yesterday as "today".
+    useEffect(() => {
+        const timer = setInterval(() => {
+            if (!startupComplete || appForegroundState !== 'active') return;
+            try {
+                startNewDayIfDue();
+            } catch (e) {
+                console.warn('[App] Day rollover failed:', e);
+            }
+        }, DAY_ROLLOVER_POLL_MS);
+        return () => clearInterval(timer);
+    }, [startNewDayIfDue]);
+
     // Re-run day-rollover housekeeping when the app returns to the foreground, so a
     // new day (past the rollover hour) unburies cards even if the app stayed open.
     useEffect(() => {
@@ -307,11 +333,7 @@ export function useAppStartup(refreshData: () => void, bumpDataVersion: () => vo
             }
 
             try {
-                const { didRun } = runDailyMaintenance();
-                if (didRun) {
-                    bumpDataVersion();
-                    refreshData();
-                }
+                startNewDayIfDue();
                 // Interval-guarded, so returning to the foreground catches up safely.
                 scheduleAutoBackup({ prune: false });
             } catch (e) {
@@ -319,7 +341,7 @@ export function useAppStartup(refreshData: () => void, bumpDataVersion: () => vo
             }
         });
         return () => sub.remove();
-    }, [bumpDataVersion, refreshData]);
+    }, [startNewDayIfDue]);
 
     // A snapshot held back during review runs the moment the reviewer loses focus, rather than
     // waiting out the rest of the poll interval on the screen the learner moved to.

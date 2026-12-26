@@ -34,18 +34,8 @@ import { useI18n } from '../hooks/useI18n';
 import ScreenHeader from '../components/ScreenHeader';
 import { PullToRefreshIndicator, usePullToRefresh } from '../components/PullToRefresh';
 import MediaCheckSection from '../components/backups/MediaCheckSection';
+import { formatBackupDate } from '../lib/backupDate';
 import { formatFileSize } from '../lib/fileSize';
-
-function formatDate(epochMs: number, localeTag: string): string {
-    if (!epochMs) return '';
-    return new Date(epochMs).toLocaleString(localeTag, {
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    });
-}
 
 export default function BackupsScreen() {
     const { t, l, localeTag } = useI18n();
@@ -208,10 +198,10 @@ export default function BackupsScreen() {
     const backupTitle = (backup: BackupInfo) => isPreRestoreBackup(backup.name)
         ? l('Geri yükleme öncesi kopya', 'Pre-restore snapshot')
         : `“${displayBackupName(backup.name)}”`;
-    const backupLabel = (backup: BackupInfo) => [backupTitle(backup), formatDate(backup.createdAt, localeTag)].filter(Boolean).join(', ');
+    const backupLabel = (backup: BackupInfo) => [backupTitle(backup), formatBackupDate(backup.createdAt, localeTag)].filter(Boolean).join(', ');
 
     const handleDelete = (backup: BackupInfo) => {
-        const date = formatDate(backup.createdAt, localeTag);
+        const date = formatBackupDate(backup.createdAt, localeTag);
         const shown = date ? `${backupTitle(backup)} (${date})` : backupTitle(backup);
         confirm(l('Yedeği sil', 'Delete Backup'), l(`${shown} kalıcı olarak silinecek.`, `${shown} will be permanently deleted.`), () =>
             void withBusy(async () => {
@@ -293,7 +283,7 @@ export default function BackupsScreen() {
                                         <Text style={styles.rowName} numberOfLines={1}>{displayBackupName(backup.name)}</Text>
                                     )}
                                     <Text style={styles.rowSub}>
-                                        {formatDate(backup.createdAt, localeTag)} · {formatFileSize(backup.size, localeTag)}
+                                        {formatBackupDate(backup.createdAt, localeTag)} · {formatFileSize(backup.size, localeTag)}
                                     </Text>
                                 </View>
                                 <View style={styles.rowActions}>

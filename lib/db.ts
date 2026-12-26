@@ -84,6 +84,37 @@ export function isStorageReadError(error: unknown): boolean {
     return error instanceof Error && error.name === 'WebStorageReadError';
 }
 
+/**
+ * Whether an error says the collection's file itself is damaged, as SQLite puts it, rather than
+ * that one operation failed. A collection from a newer build is not damaged, and must never be
+ * offered up for replacement.
+ */
+export function isDamagedDatabaseError(error: unknown): boolean {
+    if (error instanceof Error && error.name === 'WebStorageDamagedError') return true;
+    const message = error instanceof Error ? error.message : String(error);
+    return /file is not a database|database disk image is malformed/i.test(message);
+}
+
+/**
+ * Web only: build a new collection in the place of a damaged one. `fill` runs with `getDB()`
+ * answering from an empty, migrated database; storage changes only once it has finished
+ * (lib/webDb.ts). On a failure the previous handle is back and nothing stored has changed.
+ */
+export async function replaceDamagedCollection(fill: () => Promise<void>): Promise<void> {
+    const { replaceDamagedWebDatabase } = require('./webDb') as typeof import('./webDb');
+    const previous = _db;
+    try {
+        await replaceDamagedWebDatabase(async (db) => {
+            _db = db;
+            initDB();
+            await fill();
+        });
+    } catch (error) {
+        _db = previous;
+        throw error;
+    }
+}
+
 // ---------- Migrations ----------
 interface Migration {
     version: number;

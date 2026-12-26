@@ -53,6 +53,18 @@ const WRITER_LOCK = 'tus-flashcard-writer';
 /** `Error.name` of the failure thrown when a saved collection exists but cannot be read back. */
 export const STORAGE_READ_ERROR_NAME = 'WebStorageReadError';
 
+/** `Error.name` of the failure thrown when the saved collection was read but is not a usable database. */
+export const STORAGE_DAMAGED_ERROR_NAME = 'WebStorageDamagedError';
+
+/** Where a damaged collection is kept once a backup has taken its place (`damaged-<epoch ms>`). */
+const DAMAGED_KEY_PREFIX = 'damaged-';
+/** How many damaged collections are kept; each can be as large as the collection itself. */
+const KEEP_DAMAGED_COPIES = 2;
+
+// True while a backup is being written into a new database (replaceDamagedWebDatabase): nothing is
+// saved then, so a page closed half way leaves the stored collection as it was.
+let _savesHeld = false;
+
 /** Open the IndexedDB database, lazily creating the snapshot object store. */
 function openIdb(): Promise<IDBDatabase> {
     return new Promise((resolve, reject) => {
@@ -157,7 +169,7 @@ function exportSnapshot(db: SqlJsDatabase): Uint8Array {
  * saves so a burst of writes queues at most one extra save and the newest state wins.
  */
 function persistToIdb(): Promise<void> {
-    if (!_sqlDb || !_isPrimary) return Promise.resolve();
+    if (!_sqlDb || !_isPrimary || _savesHeld) return Promise.resolve();
     if (_saveInFlight) {
         _saveDirty = true;
         return _saveInFlight;
@@ -204,7 +216,7 @@ function flushPersist(): void {
         clearTimeout(_saveTimer);
         _saveTimer = null;
     }
-    if (!_sqlDb || !_isPrimary) return;
+    if (!_sqlDb || !_isPrimary || _savesHeld) return;
     // The page can be discarded right after this event, so the write starts now on the open
     // connection, even while an earlier save is still committing: IndexedDB commits the two in
     // the order they started, and this one carries the newest state.
@@ -221,6 +233,14 @@ function flushPersist(): void {
         }
     }
     persistInBackground();
+}
+
+let _writerElection: Promise<void> | null = null;
+
+/** Run the writer election once per page, whichever comes first: opening or replacing the collection. */
+function ensureWriterElected(): Promise<void> {
+    _writerElection ??= electWriter();
+    return _writerElection;
 }
 
 /**
@@ -427,6 +447,89 @@ async function requestPersistentStorage(): Promise<void> {
     }
 }
 
+/**
+ * Open the saved bytes, or say that they are damaged. sql.js takes any bytes and fails only at the
+ * first query, which would come from whichever screen happened to ask first; so the first query is
+ * made here, which also finds a file cut short. Damage deeper in the file still
+ * surfaces later, as SQLite's "malformed" (`isDamagedDatabaseError` in lib/db.ts).
+ */
+function openSavedCollection(SQL: Awaited<ReturnType<typeof initSqlJs>>, bytes: Uint8Array): SqlJsDatabase {
+    const db = new SQL.Database(bytes);
+    try {
+        db.exec('SELECT COUNT(*) FROM sqlite_master');
+        return db;
+    } catch (cause) {
+        db.close();
+        const error = new Error('The saved collection is damaged.', { cause });
+        error.name = STORAGE_DAMAGED_ERROR_NAME;
+        throw error;
+    }
+}
+
+/** Copy the stored collection, as it is, to a key of its own, and drop all but the newest copies. */
+async function keepDamagedCollection(): Promise<void> {
+    const db = await openIdb();
+    try {
+        await new Promise<void>((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            const store = tx.objectStore(IDB_STORE);
+            const stored = store.get(IDB_KEY);
+            stored.onsuccess = () => {
+                if (stored.result) store.put(stored.result, `${DAMAGED_KEY_PREFIX}${Date.now()}`);
+                const keys = store.getAllKeys();
+                keys.onsuccess = () => {
+                    const copies = keys.result.map(String).filter((key) => key.startsWith(DAMAGED_KEY_PREFIX)).sort();
+                    for (const key of copies.slice(0, -KEEP_DAMAGED_COPIES)) store.delete(key);
+                };
+            };
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+            tx.onabort = () => reject(tx.error);
+        });
+    } finally {
+        db.close();
+    }
+}
+
+/**
+ * Put a new collection in the place of a damaged one. `fill` writes it into an empty database
+ * through the handle it is given. Nothing reaches storage until `fill` has finished: the damaged
+ * bytes are copied to a key of their own first, and a failure at any step leaves the stored
+ * collection, and the database this page had open, as they were.
+ */
+export async function replaceDamagedWebDatabase(fill: (db: WebSQLiteDatabase) => Promise<void>): Promise<void> {
+    const SQL = await loadSqlJs();
+    await ensureWriterElected();
+    if (!_isPrimary) throw new Error('Cannot replace the collection in a read-only tab.');
+    if (_saveTimer) {
+        clearTimeout(_saveTimer);
+        _saveTimer = null;
+    }
+    await _saveInFlight?.catch(() => undefined);
+    await keepDamagedCollection();
+
+    const previous = _sqlDb;
+    const next = new SQL.Database();
+    _savesHeld = true;
+    _sqlDb = next;
+    try {
+        await fill(createWrapper(next));
+        await idbSave(exportSnapshot(next));
+    } catch (error) {
+        _sqlDb = previous;
+        next.close();
+        throw error;
+    } finally {
+        // The save those writes asked for is either done above or no longer wanted.
+        if (_saveTimer) {
+            clearTimeout(_saveTimer);
+            _saveTimer = null;
+        }
+        _savesHeld = false;
+    }
+    previous?.close();
+}
+
 /** Initialise the web database: boot WASM, restore the snapshot, and wire unload flushes. */
 export function initWebDatabase(): Promise<WebSQLiteDatabase> {
     // React development/static hydration can mount an effect twice. Without a shared promise,
@@ -439,9 +542,9 @@ export function initWebDatabase(): Promise<WebSQLiteDatabase> {
     _initPromise = (async () => {
         const SQL = await loadSqlJs();
         const savedData = await loadPersisted();
-        _sqlDb = savedData ? new SQL.Database(savedData) : new SQL.Database();
+        _sqlDb = savedData ? openSavedCollection(SQL, savedData) : new SQL.Database();
 
-        await electWriter();
+        await ensureWriterElected();
         void requestPersistentStorage();
         if (_isPrimary) {
             // Only the writer saves; without the kept connection saves still open one each time.

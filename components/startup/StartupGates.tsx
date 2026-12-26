@@ -24,10 +24,11 @@ import { useAccount } from '../../contexts/AccountContext';
 import { useAppSettings, useStartupStatus } from '../../contexts/AppContext';
 import { useSystemI18n } from '../../hooks/useI18n';
 import { errorLog } from '../../lib/errorReporter';
-import { initWebDb, isPrimaryTab, isStorageReadError } from '../../lib/db';
+import { initWebDb, isDamagedDatabaseError, isPrimaryTab, isStorageReadError } from '../../lib/db';
 import { textSizeMultiplier } from '../../lib/textScale';
 import { userFacingErrorMessage } from '../../lib/userFacingError';
 import { errorStyles } from './AppErrorBoundary';
+import CollectionRecovery from './CollectionRecovery';
 import { useSplashHandoff } from './splashHandoff';
 
 const APP_MARK = require('../../assets/app-mark.png');
@@ -54,6 +55,7 @@ export function WebDbGate({ children }: { children: React.ReactNode }) {
     const { t } = useSystemI18n();
     const [ready, setReady] = useState(Platform.OS !== 'web');
     const [error, setError] = useState<string | null>(null);
+    const [damaged, setDamaged] = useState(false);
 
     useEffect(() => {
         if (Platform.OS !== 'web') return;
@@ -63,11 +65,17 @@ export function WebDbGate({ children }: { children: React.ReactNode }) {
             .catch((e) => {
                 console.error('[WebDbGate] initWebDb failed:', e);
                 errorLog.record(e, { kind: 'startup', fatal: true });
+                if (isDamagedDatabaseError(e)) {
+                    setDamaged(true);
+                    return;
+                }
                 setError(isStorageReadError(e)
                     ? t('root.storageReadError')
                     : e instanceof Error ? e.message : String(e));
             });
     }, []);
+
+    if (damaged) return <CollectionRecovery />;
 
     if (error) {
         const safeMessage = userFacingErrorMessage(error, t('common.genericError'));

@@ -4,7 +4,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 const h = vi.hoisted(() => ({
     status: {
-        startupError: null as 'timeout' | 'failed' | null,
+        startupError: null as 'timeout' | 'failed' | 'damaged' | null,
         isLoading: false,
         startupActionPending: false,
         continueStartupWait: (() => undefined) as () => void,
@@ -31,6 +31,7 @@ vi.mock('../hooks/useI18n', async () => {
 // The kit's real button draws the action; only what it never shows here is left out.
 vi.mock('../components/PressableScale', () => ({ default: 'PressableScale' }));
 vi.mock('../components/ui/icons', () => ({ CloseIcon: 'CloseIcon' }));
+vi.mock('../components/startup/CollectionRecovery', () => ({ default: 'CollectionRecovery' }));
 vi.mock('../components/UiGlyphs', () => ({ HourglassGlyph: 'HourglassGlyph', WarningGlyph: 'WarningGlyph' }));
 
 import StartupIssueScreen from '../components/StartupIssueScreen';
@@ -41,7 +42,7 @@ beforeAll(() => { (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REAC
 let renderer: TestRenderer.ReactTestRenderer | undefined;
 afterEach(() => { if (renderer) act(() => renderer?.unmount()); renderer = undefined; });
 
-function mount(startupError: 'timeout' | 'failed' | null, startupActionPending = false) {
+function mount(startupError: 'timeout' | 'failed' | 'damaged' | null, startupActionPending = false) {
     const continueStartupWait = vi.fn();
     const retryStartup = vi.fn();
     h.status = { startupError, isLoading: false, startupActionPending, continueStartupWait, retryStartup };
@@ -77,6 +78,12 @@ describe('startup screen', () => {
         press(buttons()[0]);
         expect(actions.retryStartup).toHaveBeenCalledOnce();
         expect(actions.continueStartupWait).not.toHaveBeenCalled();
+    });
+
+    it('hands a damaged collection to the restore screen, with no retry of its own', () => {
+        mount('damaged');
+        expect(renderer!.root.findAllByType('CollectionRecovery' as never)).toHaveLength(1);
+        expect(renderer!.root.findAllByType('TouchableOpacity' as never)).toHaveLength(0);
     });
 
     it('holds the button while the attempt it started is being watched', () => {

@@ -28,18 +28,21 @@ import {
 import { useSystemI18n } from '../../hooks/useI18n';
 import { formatErrorReport } from '../../lib/errorLog';
 import { errorLog } from '../../lib/errorReporter';
+import { isDamagedDatabaseError } from '../../lib/db';
 import { userFacingErrorMessage } from '../../lib/userFacingError';
+import CollectionRecovery from './CollectionRecovery';
 import { hideSplash } from './splashHandoff';
 
 export class AppErrorBoundary extends React.Component<
     { children: React.ReactNode },
-    { hasError: boolean; error: string; report: string }
+    { hasError: boolean; damaged: boolean; error: string; report: string }
 > {
-    state = { hasError: false, error: '', report: '' };
+    state = { hasError: false, damaged: false, error: '', report: '' };
 
     static getDerivedStateFromError(error: unknown) {
         const msg = error instanceof Error ? error.message : String(error);
-        return { hasError: true, error: msg };
+        // On the web a damaged collection can surface in whichever screen reads it first.
+        return { hasError: true, damaged: Platform.OS === 'web' && isDamagedDatabaseError(error), error: msg };
     }
 
     componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
@@ -56,11 +59,13 @@ export class AppErrorBoundary extends React.Component<
         if (this.state.hasError) {
             return (
                 <FallbackTheme>
+                    {this.state.damaged ? <CollectionRecovery /> : (
                     <LocalizedErrorFallback
                         message={this.state.error}
                         report={this.state.report}
-                        onRetry={() => this.setState({ hasError: false, error: '', report: '' })}
+                        onRetry={() => this.setState({ hasError: false, damaged: false, error: '', report: '' })}
                     />
+                    )}
                 </FallbackTheme>
             );
         }

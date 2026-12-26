@@ -5,6 +5,7 @@ import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../constant
 import { useStartupStatus } from '../contexts/AppContext';
 import { useI18n } from '../hooks/useI18n';
 import { startupIssueView } from '../lib/startupIssue';
+import CollectionRecovery from './startup/CollectionRecovery';
 import { Button } from './ui/Button';
 import { HourglassGlyph, WarningGlyph } from './UiGlyphs';
 
@@ -12,7 +13,7 @@ import { HourglassGlyph, WarningGlyph } from './UiGlyphs';
  * Shown in place of the deck list (and of an x-callback request on the web) while startup has an
  * issue: it is still running after its budget, or it failed. Each state has its own text and one
  * button (lib/startupIssue.ts). Waiting again never starts a second migration; retrying runs only
- * after a failure. While the attempt that button started is watched, the button stays disabled;
+ * after a failure. A damaged collection on the web gets the restore screen instead. While the attempt that button started is watched, the button stays disabled;
  * once startup succeeds the app shell replaces this screen.
  */
 export default function StartupIssueScreen() {
@@ -22,6 +23,7 @@ export default function StartupIssueScreen() {
     const styles = useMemo(() => createStyles(colors), [colors]);
 
     if (!startupError) return null;
+    if (startupError === 'damaged') return <CollectionRecovery />;
     const view = startupIssueView(startupError, t);
     const runAction = view.action === 'keepWaiting' ? continueStartupWait : retryStartup;
 

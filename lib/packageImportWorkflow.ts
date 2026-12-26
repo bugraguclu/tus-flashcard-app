@@ -9,6 +9,17 @@ interface PackageImportDeps {
     backupDeps?: BackupDeps;
 }
 
+/** Import a package; one that replaces the collection brings its own collection settings too. */
+export async function importPackage(bytes: Uint8Array, options: ApkgImportOptions): Promise<ApkgImportResult> {
+    const result = await importApkg(bytes, options);
+    const collection = options.replaceCollection ? rememberedCollection() : null;
+    if (collection) {
+        const saved = saveSettings({ ...loadSettings(), ...settingsFromCollection(collection.conf) });
+        if (!saved.ok) console.warn('[Import] the collection settings could not be applied');
+    }
+    return result;
+}
+
 /**
  * The import screen's package path: a durable safety backup, then the import.
  *
@@ -25,11 +36,5 @@ export async function importPackageWithBackup(
     deps: PackageImportDeps = {},
 ): Promise<ApkgImportResult> {
     await createBackupNow(deps.backupDeps, { requireRestorable: options.replaceCollection === true });
-    const result = await importApkg(bytes, options);
-    const collection = options.replaceCollection ? rememberedCollection() : null;
-    if (collection) {
-        const saved = saveSettings({ ...loadSettings(), ...settingsFromCollection(collection.conf) });
-        if (!saved.ok) console.warn('[Import] the collection settings could not be applied');
-    }
-    return result;
+    return importPackage(bytes, options);
 }
