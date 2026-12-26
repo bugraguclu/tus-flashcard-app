@@ -28,22 +28,13 @@ export function createNoteToolStyles(colors: ColorScheme) {
         resultSummary: { marginTop: Spacing.md, color: colors.textPrimary, fontSize: FontSize.sm, fontWeight: '600' },
         groupList: { flexGrow: 0, flexShrink: 1, marginTop: Spacing.xs },
         groupRow: {
-            minHeight: 50,
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: Spacing.sm,
-            paddingVertical: Spacing.sm,
+            // The dialog's own padding is the row's.
+            paddingHorizontal: 0,
             borderBottomWidth: StyleSheet.hairlineWidth,
             borderBottomColor: colors.borderLight,
         },
-        // How many notes share the value: muted text at the line's end, not a pill.
-        groupCount: {
-            flexShrink: 0,
-            color: colors.textMuted,
-            fontSize: FontSize.xs,
-            fontWeight: '600',
-        },
-        groupValue: { flex: 1, color: colors.textPrimary, fontSize: FontSize.sm, lineHeight: 19 },
+        // The shared value is a whole question: body text, so two lines hold more of it.
+        groupValue: { fontWeight: '400', fontSize: FontSize.sm, lineHeight: 19 },
     });
 }
 
