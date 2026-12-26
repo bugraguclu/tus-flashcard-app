@@ -160,7 +160,7 @@ describe('registration', () => {
     it('limits sign-ups per address', async () => {
         const harness = createHarness();
         // A lecture hall on one campus address can sign up together; a script cannot go on all day.
-        for (let index = 0; index < 60; index += 1) {
+        for (let index = 0; index < 120; index += 1) {
             await harness.service.register(registration({ email: `learner${index}@example.com` }), harness.context);
         }
         const error = await failure(() => harness.service.register(registration({ email: 'one-more@example.com' }), harness.context));
@@ -423,6 +423,16 @@ describe('e-mail verification', () => {
         mailer.ready = false;
         expect((await failure(() => service.requestVerification({}, grant.token, context))).code).toBe('email_unavailable');
         expect(service.publicConfig().emailReady).toBe(false);
+    });
+
+    it('caps code requests from one network at sixty an hour, whoever they are for', async () => {
+        const { service, context, clock } = createHarness();
+        for (let index = 0; index < 60; index += 1) await service.requestPasswordReset({ email: `learner${index}@example.com` }, context);
+        expect((await failure(() => service.requestPasswordReset({ email: 'one-more@example.com' }, context))).code).toBe('rate_limited');
+        expect((await failure(() => service.requestVerification({ email: 'one-more@example.com' }, null, context))).code).toBe('rate_limited');
+        await service.requestPasswordReset({ email: 'one-more@example.com' }, { ...context, ip: '198.51.100.7' });
+        clock.advance(HOUR + 1);
+        await service.requestPasswordReset({ email: 'one-more@example.com' }, context);
     });
 
     it('caps codes per address at five an hour', async () => {

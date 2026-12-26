@@ -109,7 +109,7 @@ uzantılı bir yönlendirme adresi verir; hesap o adresle açılır.
 - Parola kuralı: en az 8 karakter; yaygın parolalar ve ada/e-postaya dayalı parolalar reddedilir.
 - Kodlar: 15 dakika geçerli, tek kullanımlık, 5 hatalı denemede geri çekilir; aynı adrese dakikada
   bir, saatte beş, günde on kod. Kodlar sunucuda HMAC-SHA256 (`ACCOUNT_SECRET`) özetiyle saklanır.
-- Hız sınırları: kayıt (IP başına saatte 60), kod isteme (IP başına saatte 30), giriş (IP başına
+- Hız sınırları: kayıt (IP başına saatte 120), kod isteme (IP başına saatte 60), giriş (IP başına
   15 dakikada 30 **başarısız** deneme, adres başına 10), kod denemeleri (IP başına 15 dakikada 30
   başarısız deneme), şifre işlemleri (hesap başına saatte 10). Başarılı girişler IP sayacından
   düşülür ve kayıt sınırı geniştir: hastane, yurt ve mobil operatör ağlarında yüzlerce kişi aynı

@@ -103,10 +103,10 @@ const SESSION_TOUCH_INTERVAL = HOUR;
  * one address, so a sign-in that succeeds gives its use back: these count failures, and a sign-up
  * wave after a lecture still fits. What one account or e-mail address may do is limited separately.
  */
-const REGISTER_PER_IP_HOUR = 60;
+const REGISTER_PER_IP_HOUR = 120;
 const FAILED_SIGN_IN_PER_IP = 30;
 const FAILED_CODE_PER_IP = 30;
-const CODE_REQUEST_PER_IP_HOUR = 30;
+const CODE_REQUEST_PER_IP_HOUR = 60;
 /** Google or Apple sign-ins of one account in 15 minutes (each opens a session). */
 const PROVIDER_SIGN_IN_PER_USER = 20;
 const ACTIVITY_LIMIT = 20;
