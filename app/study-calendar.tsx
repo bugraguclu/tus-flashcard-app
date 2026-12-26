@@ -101,6 +101,9 @@ function shiftAnchor(anchor: AnchorDate, mode: 'month' | 'week', direction: 1 | 
     return anchorFromDate(new Date(anchor.year, anchor.month, anchor.day + direction * 7));
 }
 
+/** How long the day the calendar opened on is kept at the top while its rows are measured. */
+const OPENING_HOLD_MS = 3000;
+
 export default function StudyCalendarScreen() {
     const { l, locale, localeTag } = useI18n();
     const n = counterFor(l);
@@ -241,15 +244,17 @@ export default function StudyCalendarScreen() {
     );
     const markedDay = followedDay;
 
+    const pendingLocation = useRef<{ sectionIndex: number; animated: boolean; holdUntilMs: number } | null>(null);
     // Another period starts at its top, unless a day of it is waiting to be scrolled to.
     const scrollTargetRef = useRef(scrollTarget);
     scrollTargetRef.current = scrollTarget;
     useEffect(() => {
-        if (scrollTargetRef.current === null) listRef.current?.getScrollResponder()?.scrollTo({ y: 0, animated: false });
+        if (scrollTargetRef.current !== null) return;
+        pendingLocation.current = null;
+        listRef.current?.getScrollResponder()?.scrollTo({ y: 0, animated: false });
     }, [cells]);
-    const pendingLocation = useRef<{ sectionIndex: number; animated: boolean } | null>(null);
     const scrollToSection = useCallback((sectionIndex: number, animated: boolean) => {
-        pendingLocation.current = { sectionIndex, animated };
+        pendingLocation.current = { sectionIndex, animated, holdUntilMs: Date.now() + OPENING_HOLD_MS };
         listRef.current?.scrollToLocation({ sectionIndex, itemIndex: 0, viewOffset: 0, animated });
     }, []);
     useEffect(() => {
@@ -270,6 +275,19 @@ export default function StudyCalendarScreen() {
             if (pending) listRef.current?.scrollToLocation({ sectionIndex: pending.sectionIndex, itemIndex: 0, viewOffset: 0, animated: pending.animated });
         }, 80);
     }, []);
+    // Rows above that day may still change height as they are drawn (large text on iPhone), which
+    // left the day before it at the top. An opening scroll is repeated, once the rows have reported
+    // their new places, until the learner scrolls or OPENING_HOLD_MS is over.
+    const holdTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    useEffect(() => () => clearTimeout(holdTimer.current), []);
+    const holdOpeningDay = useCallback(() => {
+        clearTimeout(holdTimer.current);
+        holdTimer.current = setTimeout(() => {
+            const pending = pendingLocation.current;
+            if (pending && !pending.animated && Date.now() < pending.holdUntilMs) listRef.current?.scrollToLocation({ sectionIndex: pending.sectionIndex, itemIndex: 0, viewOffset: 0, animated: false });
+        }, 60);
+    }, []);
+    const releaseOpeningDay = useCallback(() => { pendingLocation.current = null; }, []);
     // Room under the last day, so that it too can reach the top of the list and be marked.
     const [timelineHeight, setTimelineHeight] = useState(0);
 
@@ -648,6 +666,8 @@ export default function StudyCalendarScreen() {
                 initialNumToRender={40}
                 windowSize={11}
                 onScrollToIndexFailed={handleScrollToIndexFailed}
+                onContentSizeChange={holdOpeningDay}
+                onScrollBeginDrag={releaseOpeningDay}
                 {...timelineViewability}
                 ListEmptyComponent={error ? (
                     <EmptyState icon={<CalendarIcon color={colors.textMuted} size={34} />} title={emptyMessage} />

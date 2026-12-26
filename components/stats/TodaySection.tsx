@@ -86,7 +86,12 @@ export default function TodaySection({ today, streak, rolloverHour, dataVersion,
             </View>
             {todayPlanFailed ? <Notice tone="danger">{l('Bugünkü plan okunamadı.', "Today's plan could not be read.")}</Notice> : todayPlan?.hasPlan ? <View style={{ gap: Spacing.sm }}>
                 <Text style={[styles.best, { textAlign: 'left' }]}>{l('Kronometre planı · Tüm dersler', 'Stopwatch plan · All courses')}</Text>
-                <Text style={[styles.label, { color: colors.textPrimary }]}>{l(`Planlanan ${planTime(todayPlan.plannedMs)} · Çalışılan ${planTime(todayPlan.studiedMs)} · Kalan ${timeLeft(todayPlan.remainingMs)}`, `Planned ${planTime(todayPlan.plannedMs)} · Studied ${planTime(todayPlan.studiedMs)} · Remaining ${timeLeft(todayPlan.remainingMs)}`)}</Text>
+                <Text style={[styles.label, { color: colors.textPrimary }]}>{[
+                    [l('Planlanan', 'Planned'), planTime(todayPlan.plannedMs)],
+                    [l('Çalışılan', 'Studied'), planTime(todayPlan.studiedMs)],
+                    [l('Kalan', 'Remaining'), timeLeft(todayPlan.remainingMs)],
+                    // Unbroken inside, so a narrow line breaks between two figures and not in "1 sa 30 dk".
+                ].map((part) => part.join(' ').replaceAll(' ', '\u00a0')).join(' · ')}</Text>
                 <ProgressBar value={todayPlan.progressRatio} accessibilityLabel={l('Bugünkü plan ilerlemesi', "Today's plan progress")} />
                 <Text style={styles.label}>{l(`${todayPlan.completedBlocks} / ${todayPlan.totalBlocks} blok tamamlandı`, `${todayPlan.completedBlocks} / ${todayPlan.totalBlocks} blocks completed`)}</Text>
                 <Button variant="plain" size="compact" label={todayPlan.nextBlock ? `${todayPlan.nextBlock.subject} · ${todayPlan.nextBlock.clockRange}` : l('Plan tamamlandı', 'Plan completed')} onPress={() => router.push(todayPlan.nextBlock ? '/stopwatch' : '/study-plans')} />
