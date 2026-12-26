@@ -71,3 +71,10 @@ test('empty cards: a clean collection says so', async ({ page }) => {
     await visible(page.getByLabel('Destelere dön')).click();
     await expect(visible(page.getByLabel('Anatomi destesini çalış'))).toBeVisible();
 });
+
+test('deck options: an address of a deleted deck does not open another deck', async ({ page }) => {
+    await startFresh(page);
+    await settle(page);
+    await page.goto('/deck-options?deckId=99999');
+    await expect(visible(page.getByText('Deste bulunamadı.'))).toBeVisible();
+});
