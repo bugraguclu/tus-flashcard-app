@@ -17,7 +17,8 @@ açarsa gelir** (`docs/HESAP_SENKRON.md`). Eşitleme kapalıyken sunucunun bildi
 e-posta, parola özeti, koşul kabulü sürümü ve hesap olaylarıdır (yöntem ve saat; içerik yok).
 Eşitleme açıkken her hesabın verisi ayrı bir SQLite dosyasında (`collections/<hesapKimliği>.sqlite`)
 alan grupları olarak tutulur; sunucu değerlerin içini okumaz. Notlardaki fotoğraf ve sesler
-`media/<hesapKimliği>/` klasöründe durur. Katalog içeriği ve görselleri hiç gelmez.
+`media/<hesapKimliği>/` klasöründe durur. Kataloğun görselleri hiç
+gelmez; metni yalnızca öğrencinin düzenlediği katalog kartlarında gelir.
 
 ## Çalıştırma (geliştirme)
 
@@ -138,7 +139,7 @@ uzantılı bir yönlendirme adresi verir; hesap o adresle açılır.
    **Yedekler** bölümüne bakın.
 
 Yayından önce gizlilik politikasının hesap bölümü (`docs/privacy.html`), App Store gizlilik
-etiketi (Ad ve E-posta, kullanıcıya bağlı, uygulama işlevi) ve gerçek bir gelen kutusuna kod
+etiketi (`docs/app-store/iap-and-review.md`) ve gerçek bir gelen kutusuna kod
 teslimi kontrol edilmelidir. Ayrıntılar: [docs/HESAP_GIRIS.md](../../docs/HESAP_GIRIS.md).
 
 ## Testler

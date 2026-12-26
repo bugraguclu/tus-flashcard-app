@@ -4,6 +4,8 @@ export const legalIdentityPlaceholders = [
     /\[AÇIK ADRES\]/,
     /\[ADDRESS\]/,
     /\[E-POSTA\]/,
+    /\[SUNUCU ÜLKESİ\]/,
+    /\[SERVER COUNTRY\]/,
     /\[EMAIL\]/,
     /\[APP STORE CONNECT HESAP SAHİBİNİN YASAL ADI\]/,
 ];

@@ -115,8 +115,8 @@ export default function SignInScreen({ variant, initialMode, sendCodeOnOpen, onC
             )
             : welcome
             ? l(
-                'Hesap isteğe bağlıdır. Kartların ve çalışma geçmişin her durumda bu cihazda kalır.',
-                'An account is optional. Your cards and study history stay on this device either way.',
+                'Hesap isteğe bağlıdır. Eşitlemeyi açmadıkça kartların ve çalışma geçmişin yalnızca bu cihazda kalır.',
+                'An account is optional. Unless you turn on sync, your cards and study history stay only on this device.',
             )
             : l('Kartların ve çalışma geçmişin yine bu cihazda kalır.', 'Your cards and study history still stay on this device.'),
         forgot: l('E-postana 6 haneli bir kod gönderelim.', 'We’ll email you a 6-digit code.'),

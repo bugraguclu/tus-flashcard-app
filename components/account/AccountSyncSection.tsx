@@ -119,8 +119,8 @@ export default function AccountSyncSection() {
                 label={l('iPhone ve web eşitleme', 'iPhone and web sync')}
                 footnote={`${sync.status.enabled
                     ? l(
-                        'Kartların, çalışma geçmişin, destelerin, öğrenme ayarların ve Kronometre’n hesabında saklanır ve cihazların arasında kendiliğinden eşitlenir. Görünüm, hareket ve bildirim ayarları her cihazda ayrı kalır. Katalog içeriği hesaba gönderilmez; yalnızca ilerlemen eşitlenir.',
-                        'Your cards, study history, decks, learning settings and Kronometre are kept in your account and sync between your devices on their own. Display, gesture and notification settings stay separate on each device. Catalog content is never sent; only your progress syncs.',
+                        'Kartların, çalışma geçmişin, destelerin, öğrenme ayarların ve Kronometre’n hesabında saklanır ve cihazların arasında kendiliğinden eşitlenir. Görünüm, hareket ve bildirim ayarları her cihazda ayrı kalır. TUS Kartları’nın içeriği hesaba gönderilmez; ilerlemen, etiketlerin ve düzenlediğin kartların metni eşitlenir.',
+                        'Your cards, study history, decks, learning settings and Kronometre are kept in your account and sync between your devices on their own. Display, gesture and notification settings stay separate on each device. The TUS cards’ content is not sent; your progress, your tags and the text of cards you edit sync.',
                     )
                     : l(
                         'Açarsan aynı hesapla giriş yaptığın iPhone ve tarayıcı aynı kartları, ilerlemeyi ve Kronometre’yi gösterir. Kapalıyken kartların yalnızca bu cihazda kalır.',
