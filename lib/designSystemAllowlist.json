@@ -40,9 +40,6 @@
     "smallTouch": 2,
     "modal": 1
   },
-  "components/ImportLogView.tsx": {
-    "touch": 1
-  },
   "components/Popover.tsx": {
     "modal": 1
   },

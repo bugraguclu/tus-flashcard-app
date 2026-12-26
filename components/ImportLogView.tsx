@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Text } from './AppText';
 import { FontSize, Spacing, type ColorScheme } from '../constants/theme';
 import { Card } from './ui/Card';
-import { ChevronDownIcon, ChevronUpIcon } from './ui/icons';
-import { HIT_TARGET, Radius, Type } from './ui/tokens';
+import { ListRow } from './ui/Rows';
+import { Radius, Type } from './ui/tokens';
 import {
     IMPORT_LOG_STATUSES,
     importLogFailureCount,
@@ -155,28 +155,23 @@ export default function ImportLogView({ log, colors, l, extraLines = [] }: Impor
                 const tone = statusTone(status);
                 return (
                     <View key={status} style={styles.group}>
-                        {/* A disclosure header: the kit's rows carry no expanded state. */}
-                        <TouchableOpacity
+                        <ListRow
                             style={styles.groupHeader}
+                            icon={(
+                                <View
+                                    style={[
+                                        styles.groupDot,
+                                        tone === 'good' && styles.groupDotGood,
+                                        tone === 'bad' && styles.groupDotBad,
+                                    ]}
+                                />
+                            )}
+                            title={statusHeading(status, l)}
+                            value={String(counts[status])}
+                            expanded={isOpen}
                             onPress={() => toggle(status)}
-                            accessibilityRole="button"
-                            accessibilityState={{ expanded: isOpen }}
                             accessibilityLabel={`${statusHeading(status, l)}: ${counts[status]}`}
-                        >
-                            <View
-                                style={[
-                                    styles.groupDot,
-                                    tone === 'good' && styles.groupDotGood,
-                                    tone === 'bad' && styles.groupDotBad,
-                                ]}
-                            />
-                            <Text style={styles.groupTitle} numberOfLines={1}>{statusHeading(status, l)}</Text>
-                            <Text style={styles.groupCount}>{counts[status]}</Text>
-                            <Text style={styles.groupToggle}>{isOpen ? l('Gizle', 'Hide') : l('Göster', 'Show')}</Text>
-                            {isOpen
-                                ? <ChevronUpIcon color={colors.accent} size={16} />
-                                : <ChevronDownIcon color={colors.accent} size={16} />}
-                        </TouchableOpacity>
+                        />
                         {isOpen ? (
                             <View style={styles.groupBody}>
                                 <Text style={styles.groupDetail}>{statusDetail(status, l)}</Text>
@@ -223,20 +218,10 @@ function createStyles(colors: ColorScheme) {
             borderColor: colors.border,
             overflow: 'hidden',
         },
-        groupHeader: {
-            minHeight: HIT_TARGET + 2,
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: Spacing.sm,
-            paddingHorizontal: Spacing.md,
-            backgroundColor: colors.bgSecondary,
-        },
+        groupHeader: { paddingLeft: Spacing.s6, paddingRight: Spacing.md, gap: Spacing.s6, backgroundColor: colors.bgSecondary },
         groupDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.textMuted },
         groupDotGood: { backgroundColor: colors.success },
         groupDotBad: { backgroundColor: colors.danger },
-        groupTitle: { flex: 1, fontSize: FontSize.sm, fontWeight: '600', color: colors.textPrimary },
-        groupCount: { fontSize: FontSize.sm, fontWeight: '600', color: colors.textPrimary },
-        groupToggle: { fontSize: FontSize.xs, fontWeight: '600', color: colors.accent },
         groupBody: { padding: Spacing.md, gap: Spacing.s6 },
         groupDetail: { fontSize: FontSize.xs, color: colors.textMuted, marginBottom: Spacing.xxs },
         entryRow: {
