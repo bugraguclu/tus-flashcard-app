@@ -32,7 +32,7 @@ const legalLinks = FOOTER_LEGAL_IDS.map(page).filter((p) => p.published);
       <div class="footer-top">
         <div class="footer-about">
           <a class="footer-brand" href="/" aria-label="TusAnkim — Ana sayfa">
-            <img src="/images/logo-yatay.svg" alt="" width="146" height="48" loading="lazy" decoding="async" draggable="false" />
+            <img src="/images/logo-yatay-koyu.svg" alt="" width="146" height="48" loading="lazy" decoding="async" draggable="false" />
           </a>
           <p>{SITE.tagline}</p>
         </div>
@@ -99,8 +99,8 @@ const legalLinks = FOOTER_LEGAL_IDS.map(page).filter((p) => p.published);
   .footer-main .footer-inner { padding-block: 6rem 2.5rem; }
   .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
   .footer-brand { display: inline-flex; align-items: center; min-height: 3rem; }
-  /* One-colour logo on the dark ground. */
-  .footer-brand img { width: 146px; height: auto; filter: brightness(0) invert(1); }
+  /* Dark-ground logo file: the logo is drawn in colour, so it is not filtered to white. */
+  .footer-brand img { width: 146px; height: auto; }
   .footer-brand { border-radius: .5rem; -webkit-touch-callout: none; }
   @media (hover: hover) and (pointer: fine) {
     .footer-brand img { transition: opacity var(--motion-press) ease; }

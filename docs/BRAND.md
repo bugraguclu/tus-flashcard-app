@@ -97,6 +97,7 @@ Not: Uygulamanın arayüz vurgusu hâlâ turkuaz (`#14998a`, `constants/theme.ts
 | `assets/favicon.png` | Web uygulamasının favicon'u (48) |
 | `public/icons/*.png` | Web uygulamasının PWA ve apple-touch ikonları (içerik maskeli güvenli alanda) |
 | `website/public/images/logo-yatay.svg` | Site üst menüsü ve paylaşım görsellerindeki yatay logo |
+| `website/public/images/logo-yatay-koyu.svg` | Koyu zeminde yatay logo: site alt bölümü ve ana sayfada fotoğraf üstündeki menü. Logo renkli çizildiği için CSS filtresiyle beyaza çevrilmez |
 | `website/public/favicon.svg` | Sitenin favicon'u; `npm run assets:build` diğer favicon boyutlarını bundan üretir |
 | `website/public/favicon-32.png`, `favicon.png`, `favicon.ico`, `apple-touch-icon.png` | Sitenin diğer favicon boyutları ve ana ekran ikonu |
 | `assets/brand/svg/` | Tüm logo sürümleri (yatay, dikey, sembol, yazı × renkli, koyu-zemin, beyaz, siyah) |
@@ -124,7 +125,8 @@ Renkli ve koyu zemin logoları da artık Logo Stüdyosu'ndan gelmez (stüdyo dol
 
 1. `tus-ankim-sembol-`, `-yatay-`, `-dikey-` dosyalarının `-renkli` ve `-koyu-zemin` sürümlerinde ve
    `profil-yazili.svg`'de sembol grubunu düzenle.
-2. `tus-ankim-yatay-renkli-dar.svg` → `website/public/images/logo-yatay.svg` (aynı dosya).
+2. `tus-ankim-yatay-renkli-dar.svg` → `website/public/images/logo-yatay.svg` (aynı dosya);
+   `tus-ankim-yatay-koyu-zemin-dar.svg` → `website/public/images/logo-yatay-koyu.svg`.
 3. Sembolü 1024 px kare, şeffaf zeminli PNG'ye çevir (gölge dahil ~940 px genişlik):
    açık sürüm → `assets/app-mark.png`, koyu sürüm → `assets/app-mark-dark.png`.
 4. `cd website && npm run assets:build`: sitedeki sembol (`images/app-mark.png`), favicon'lar,

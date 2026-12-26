@@ -155,7 +155,10 @@ const nextExam = exams.find((exam) => exam.days >= 0);
   @media (prefers-reduced-motion: no-preference) {
     :global(html[data-hero-header]) .top-bar { transition: background-color 500ms ease-in-out; }
   }
-  :global(html[data-hero-header]) .site-header:not([data-solid]) .brand img { filter: brightness(0) invert(1); }
+  /* The logo is drawn in colour (white card, shadows), so it cannot be filtered to white: over the
+     photo the dark-ground lockup shows as the link's background and the image only keeps its box. */
+  :global(html[data-hero-header]) .site-header:not([data-solid]) .brand { background: url('/images/logo-yatay-koyu.svg') left center / var(--brand-logo-width) auto no-repeat; }
+  :global(html[data-hero-header]) .site-header:not([data-solid]) .brand img { visibility: hidden; }
   :global(html[data-hero-header]) .site-header:not([data-solid]) :is(.nav-trigger, #site-search-open, #mobile-nav-open) { color: #fff; }
   :global(html[data-hero-header]) .site-header:not([data-solid]) .header-actions .button-primary { background: #fff; color: #24292c; }
   :global(html[data-hero-header]) .site-header:not([data-solid]) :is(.nav-trigger, .header-actions > *):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
@@ -169,7 +172,8 @@ const nextExam = exams.find((exam) => exam.days >= 0);
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: clamp(.75rem, 2vw, 2rem); height: var(--site-nav-height); }
   .brand { display: inline-flex; align-items: center; gap: .625rem; min-height: 2.75rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -.035em; }
   /* Yatay logo: 40 px yükseklik; dar ekranda 32 px. Altına inmez (ANKİM ~7 px'in altında okunmaz) */
-  .brand img { width: 122px; height: auto; }
+  .brand { --brand-logo-width: 122px; }
+  .brand img { width: var(--brand-logo-width); height: auto; }
   /* The logo is the way home: it answers the pointer like any other control. */
   .brand { border-radius: .5rem; -webkit-touch-callout: none; }
   .brand:focus-visible { outline: 2px solid #0e7469; outline-offset: 4px; }
@@ -269,7 +273,7 @@ const nextExam = exams.find((exam) => exam.days >= 0);
     .desktop-nav { display: none; }
     #mobile-nav-open { display: grid; margin-right: -.5rem; }
     .brand { gap: .375rem; font-size: 1rem; }
-    .brand img { width: 97.6px; height: auto; }
+    .brand { --brand-logo-width: 97.6px; }
     .header-actions .button-primary { padding-inline: .875rem; font-size: .875rem; }
   }
   @container (max-width: 60rem) {
@@ -287,7 +291,7 @@ const nextExam = exams.find((exam) => exam.days >= 0);
       .desktop-nav { display: none; }
       #mobile-nav-open { display: grid; }
       .header-inner { gap: .5rem; }
-      .brand img { width: 97.6px; height: auto; }
+      .brand { --brand-logo-width: 97.6px; }
     }
     @media (max-width: 384px) {
       .header-actions .button-primary { display: none; }
