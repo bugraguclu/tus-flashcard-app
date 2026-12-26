@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { Text } from '../AppText';
-import Svg, { Circle, G, Line, Path, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, G, Line, Path } from 'react-native-svg';
+import ChartText from './ChartText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
 import { barGeometry, indexAtPosition } from '../../lib/chartAxis';
 import { CHART_AXIS_WIDTH, CHART_RIGHT_GUTTER } from './StatsBarChart';
@@ -91,9 +92,9 @@ export default function StatsRateStrip({
                                         stroke={colors.borderLight}
                                         strokeWidth={0.75}
                                     />
-                                    <SvgText x={plotLeft - 6} y={yFor(tick) + 3.5} fill={colors.textSecondary} fontSize={FontSize.xs} textAnchor="end">
+                                    <ChartText x={plotLeft - 6} y={yFor(tick) + 3.5} fill={colors.textSecondary} fontSize={FontSize.xs} textAnchor="end">
                                         {formatRate(tick)}
-                                    </SvgText>
+                                    </ChartText>
                                 </G>
                             ))}
                             {selectedIndex !== null && rates[selectedIndex] !== null && rates[selectedIndex] !== undefined && (

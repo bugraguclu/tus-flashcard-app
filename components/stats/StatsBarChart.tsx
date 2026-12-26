@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, View, type AccessibilityActionEvent, type LayoutChangeEvent } from 'react-native';
 import { Text } from '../AppText';
-import Svg, { G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
+import Svg, { G, Line, Path, Rect } from 'react-native-svg';
+import ChartText from './ChartText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
 import {
     axisTicks,
@@ -247,7 +248,7 @@ export default function StatsBarChart({
                                             stroke={tick === 0 ? colors.border : colors.borderLight}
                                             strokeWidth={tick === 0 ? 1 : 0.75}
                                         />
-                                        <SvgText
+                                        <ChartText
                                             x={plotLeft - 6}
                                             y={y + 3.5}
                                             fill={colors.textSecondary}
@@ -255,7 +256,7 @@ export default function StatsBarChart({
                                             textAnchor="end"
                                         >
                                             {formatAxisValue(tick)}
-                                        </SvgText>
+                                        </ChartText>
                                     </G>
                                 );
                             })}
@@ -282,7 +283,7 @@ export default function StatsBarChart({
                                         strokeWidth={1}
                                         strokeDasharray="3 3"
                                     />
-                                    <SvgText
+                                    <ChartText
                                         x={plotLeft + marker.index * geometry.step + 4}
                                         y={PLOT_TOP + 9}
                                         fill={colors.textSecondary}
@@ -290,7 +291,7 @@ export default function StatsBarChart({
                                         fontWeight="600"
                                     >
                                         {marker.label}
-                                    </SvgText>
+                                    </ChartText>
                                 </G>
                             )}
 
@@ -304,7 +305,7 @@ export default function StatsBarChart({
                                     Math.max(plotLeft + halfWidth, width - halfWidth),
                                 );
                                 return (
-                                    <SvgText
+                                    <ChartText
                                         key={`tick-${index}`}
                                         x={x}
                                         y={plotBottom + 14}
@@ -314,7 +315,7 @@ export default function StatsBarChart({
                                         textAnchor="middle"
                                     >
                                         {label}
-                                    </SvgText>
+                                    </ChartText>
                                 );
                             })}
                         </Svg>

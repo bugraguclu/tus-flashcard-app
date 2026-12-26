@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, View, type AccessibilityActionEvent, type LayoutChangeEvent } from 'react-native';
-import Svg, { G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
+import Svg, { G, Line, Path, Rect } from 'react-native-svg';
+import ChartText from './ChartText';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
 import {
@@ -197,7 +198,7 @@ export default function ComparisonBarChart({
                                             stroke={tick === 0 ? colors.border : colors.borderLight}
                                             strokeWidth={1}
                                         />
-                                        <SvgText
+                                        <ChartText
                                             x={plotLeft - 6}
                                             y={y + 3}
                                             fill={colors.textSecondary}
@@ -205,7 +206,7 @@ export default function ComparisonBarChart({
                                             textAnchor="end"
                                         >
                                             {formatAxisTick(tick)}
-                                        </SvgText>
+                                        </ChartText>
                                     </G>
                                 );
                             })}
@@ -229,7 +230,7 @@ export default function ComparisonBarChart({
                                 const half = (bucket.label.length * LABEL_CHAR_WIDTH) / 2;
                                 const x = Math.max(plotLeft + half, Math.min(plotRight - half, center));
                                 return (
-                                    <SvgText
+                                    <ChartText
                                         key={index}
                                         x={x}
                                         y={plotBottom + 14}
@@ -239,7 +240,7 @@ export default function ComparisonBarChart({
                                         textAnchor="middle"
                                     >
                                         {bucket.label}
-                                    </SvgText>
+                                    </ChartText>
                                 );
                             })}
                         </Svg>
