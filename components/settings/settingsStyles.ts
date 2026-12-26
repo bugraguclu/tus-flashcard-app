@@ -19,8 +19,14 @@ export function createSettingsStyles(colors: ColorScheme, textScale = 1, width =
         headerSaveButton: { width: 104 * Math.min(textScale, 1.6), flexShrink: 0, paddingHorizontal: Spacing.sm },
         scrollContent: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: Spacing.lg, paddingBottom: 100, gap: Spacing.md },
         sections: { gap: Spacing.md },
-        // Sits between the header and the scrolling settings, as wide as they are.
-        pinnedPreview: { width: '100%', maxWidth: 760, alignSelf: 'center', paddingHorizontal: Spacing.lg, paddingTop: Spacing.sm, paddingBottom: Spacing.s6 },
+        // Sits between the header and the scrolling settings, as a bar of its own: the space and the
+        // line under it keep a heading that scrolls away from looking cut off by the preview.
+        pinnedPreview: {
+            paddingHorizontal: Spacing.lg,
+            paddingBottom: Spacing.lg,
+            borderBottomWidth: 1,
+            borderBottomColor: colors.border,
+        },
 
         // A card's content that is not a row of its own, padded like the kit's rows.
         block: { paddingHorizontal: Spacing.lg, paddingVertical: Spacing.md, gap: Spacing.sm },

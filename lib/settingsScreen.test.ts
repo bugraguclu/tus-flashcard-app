@@ -58,7 +58,7 @@ vi.mock('react-native', async () => ({
     // The shared parts animate (menus grow, buttons sink); here every animation ends at once.
     ...(await import('../test/animatedMock')).animatedModules(),
     Platform: { OS: 'ios', select: (spec: Record<string, unknown>) => spec.ios ?? spec.default },
-    Keyboard: { dismiss: () => {} },
+    Keyboard: { dismiss: () => {}, isVisible: () => false, addListener: () => ({ remove: () => {} }) },
     useWindowDimensions: () => ({ width: 390, height: 844, fontScale: 1 }),
     Linking: { openURL: async () => true },
     StyleSheet: { create: (styles: unknown) => styles, flatten: (styles: any): any => Array.isArray(styles) ? Object.assign({}, ...styles.map((style: any) => Array.isArray(style) ? Object.assign({}, ...style.filter(Boolean)) : style).filter(Boolean)) : styles, hairlineWidth: 1, absoluteFill: {} },

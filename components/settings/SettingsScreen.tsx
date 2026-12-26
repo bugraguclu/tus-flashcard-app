@@ -4,9 +4,11 @@ import {
     Keyboard,
     Platform,
     ScrollView,
+    type StyleProp,
     TouchableWithoutFeedback,
     useWindowDimensions,
     View,
+    type ViewStyle,
 } from 'react-native';
 import { useLayoutTextScale } from '../AppText';
 import { type TapSide, type GesturePickerTarget } from './settingsRows';
@@ -40,6 +42,7 @@ import InviteSettingsRow from '../gold/InviteSettingsRow';
 import { ListRow } from '../ui/Rows';
 import { CheckIcon } from '../ui/icons';
 import { DATA_EXPORT_ROUTE, DATA_IMPORT_ROUTE } from '../../lib/dataManagementRoutes';
+import { useKeyboardVisible } from '../../hooks/useKeyboardVisible';
 import { useSuccessPulse } from '../../hooks/useSuccessPulse';
 
 import { useSettingsLabels } from './useSettingsLabels';
@@ -258,7 +261,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                     </Animated.View>
                 ) : undefined}
             />
-            {preview && previewPinned ? <View style={styles.pinnedPreview}>{preview}</View> : null}
+            {preview && previewPinned ? <PinnedPreview style={styles.pinnedPreview}>{preview}</PinnedPreview> : null}
             <ScrollView
                 ref={scrollRef}
                 showsVerticalScrollIndicator={false}
@@ -336,6 +339,14 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
         </SafeAreaView>
         </KeyboardDismissArea>
     );
+}
+
+/**
+ * The bar that keeps the preview above the scrolling settings. It makes way while a number is
+ * typed: the keyboard needs the room, and without the preview the field moves up, clear of it.
+ */
+function PinnedPreview({ style, children }: { style: StyleProp<ViewStyle>; children: React.ReactNode }) {
+    return useKeyboardVisible() ? null : <View style={style}>{children}</View>;
 }
 
 /**

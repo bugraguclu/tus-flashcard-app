@@ -44,6 +44,34 @@ test('settings: the study screen preview follows the switches before they are sa
     await expect(preview.getByText('İyi', { exact: true })).toBeVisible();
 });
 
+test('settings: the preview keeps its card clear of the largest answer buttons', async ({ page }) => {
+    await startFresh(page);
+    await settle(page);
+    await page.goto('/settings/accessibility');
+    const preview = visible(page.getByTestId('study-screen-preview'));
+    const boxOf = async (text: string) => (await preview.getByText(text, { exact: true }).boundingBox())!;
+    const expectNoOverlap = async () => {
+        const frame = (await preview.boundingBox())!;
+        const answer = await boxOf('Diyastolik üfürüm');
+        const again = await boxOf('<1dk');
+        const last = await boxOf('Kolay');
+        expect(answer.y + answer.height).toBeLessThan(again.y);
+        expect(last.y + last.height).toBeLessThan(frame.y + frame.height);
+    };
+    const enlarge = async (name: string, percent: number) => {
+        const more = visible(page.getByRole('button', { name: `${name} artır` }));
+        for (let value = 100; value < percent; value += 10) await more.click();
+        await expect(visible(page.getByRole('textbox', { name, exact: true }))).toHaveValue(String(percent));
+    };
+    await expectNoOverlap();
+    await enlarge('Yanıt düğmesi boyutu', 175);
+    await visible(page.getByRole('switch', { name: /iki satırda göster/ })).click();
+    await expectNoOverlap();
+    await enlarge('Kart yakınlaştırma', 200);
+    await enlarge('Görsel yakınlaştırma', 200);
+    await expectNoOverlap();
+});
+
 test('settings: a changed tap zone can be put back, and the space key is named in Turkish', async ({ page }) => {
     await startFresh(page);
     await settle(page);
