@@ -1,12 +1,13 @@
-import { useMemo, useState } from 'react';
-import { Keyboard, Pressable, ScrollView, StyleSheet, TouchableOpacity, View, useWindowDimensions } from 'react-native';
-import { Text, TextInput, useLayoutTextScale } from '../AppText';
+import { Fragment, useMemo, useState } from 'react';
+import { Keyboard, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Text, useLayoutTextScale } from '../AppText';
 import { Button } from '../ui/Button';
+import { Divider } from '../ui/Card';
 import { OptionTile } from '../ui/Choice';
 import { DismissLayer } from '../ui/DismissLayer';
-import { TextField } from '../ui/Fields';
-import { fieldRowProps } from '../ui/fieldRow';
-import { Shadow, Type, Radius } from '../ui/tokens';
+import { SearchField, TextField } from '../ui/Fields';
+import { ListRow } from '../ui/Rows';
+import { Radius, Shadow } from '../ui/tokens';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import { useKeyboardVisible } from '../../hooks/useKeyboardVisible';
@@ -18,7 +19,7 @@ import {
     studySubjectKey,
     type StudyKind,
 } from '../../lib/stopwatch';
-import { CheckIcon, SearchIcon } from './StopwatchIcons';
+import { CheckIcon } from './StopwatchIcons';
 import { listedStudyKinds, studyTypeLabel } from './StudyTypeChips';
 import { useCustomStudyKinds } from '../../hooks/useCustomStudyKinds';
 import { subjectArtName } from '../../lib/subjectArt';
@@ -229,59 +230,33 @@ export function StudyTypePicker({ kind, pass, onSelect, onClose }: StudyTypePick
 
     return (
         <>
-            <Pressable
-                style={StyleSheet.absoluteFill}
-                onPress={onClose}
-                accessibilityRole="button"
-                accessibilityLabel={l('Tür seçimini kapat', 'Close the type picker')}
-            />
+            <DismissLayer onPress={onClose} accessibilityLabel={l('Tür seçimini kapat', 'Close the type picker')} />
             <View style={[styles.layer, styles.typeLayer, { maxHeight: height * 0.9 }]}>
-                <View style={[styles.search, { backgroundColor: colors.bgCard }]} {...fieldRowProps}>
-                    <SearchIcon color={colors.textMuted} size={20} />
-                    <TextInput
-                        style={[styles.searchInput, { color: colors.textPrimary }]}
-                        value={query}
-                        onChangeText={setQuery}
-                        placeholder={l('Ara', 'Search')}
-                        placeholderTextColor={colors.textMuted}
-                        autoCorrect={false}
-                        accessibilityLabel={l('Tür ara', 'Search types')}
-                    />
-                </View>
+                <SearchField
+                    value={query}
+                    onChangeText={setQuery}
+                    placeholder={l('Ara', 'Search')}
+                    clearLabel={l('Aramayı temizle', 'Clear search')}
+                    accessibilityLabel={l('Tür ara', 'Search types')}
+                />
                 <View style={[styles.listCard, { backgroundColor: colors.bgCard }]}>
                     <ScrollView keyboardShouldPersistTaps="handled" accessibilityRole="radiogroup" accessibilityLabel={l('Tür', 'Type')}>
-                        {visible.map((option) => {
-                            const isSelected = option.kind === kind && (option.kind !== 'pass' || option.pass === pass);
-                            return (
-                                <TouchableOpacity
-                                    key={option.label}
-                                    style={[styles.typeRow, { borderBottomColor: colors.borderLight }]}
+                        {visible.map((option, index) => (
+                            <Fragment key={option.label}>
+                                {index > 0 ? <Divider /> : null}
+                                <ListRow
+                                    title={option.label}
+                                    selected={option.kind === kind && (option.kind !== 'pass' || option.pass === pass)}
                                     onPress={() => onSelect(option.kind, option.pass)}
-                                    accessibilityRole="radio"
-                                    accessibilityState={{ checked: isSelected }}
-                                    aria-checked={isSelected}
-                                    accessibilityLabel={option.label}
-                                >
-                                    <Text style={[styles.typeText, { color: isSelected ? colors.accent : colors.textSecondary }, isSelected && styles.typeTextSelected]}>
-                                        {option.label}
-                                    </Text>
-                                    {isSelected ? <CheckIcon color={colors.accent} size={20} /> : null}
-                                </TouchableOpacity>
-                            );
-                        })}
+                                />
+                            </Fragment>
+                        ))}
                         {visible.length === 0 ? (
                             <Text style={[styles.empty, { color: colors.textMuted }]}>{l('Eşleşen tür yok', 'No matching type')}</Text>
                         ) : null}
                     </ScrollView>
                 </View>
-                <TouchableOpacity
-                    style={[styles.closeWide, { backgroundColor: colors.accent }]}
-                    onPress={onClose}
-                    accessibilityRole="button"
-                    accessibilityLabel={l('Kapat', 'Close')}
-                >
-                    <Text style={[styles.closeText, { color: colors.onAccent }]}>{l('Kapat', 'Close')}</Text>
-                </TouchableOpacity>
+                <Button label={l('Kapat', 'Close')} onPress={onClose} />
             </View>
         </>
     );
@@ -330,27 +305,7 @@ const styles = StyleSheet.create({
     tileLabel: { fontSize: TILE_LABEL_SIZE, fontWeight: '600', textAlign: 'center', lineHeight: TILE_LABEL_LINE_HEIGHT },
     customField: { alignSelf: 'stretch' },
     closeButton: { minWidth: 120 },
-    closeText: { ...Type.button },
     typeLayer: { flexShrink: 1, gap: Spacing.sm },
-    search: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: Spacing.sm,
-        minHeight: 48,
-        borderRadius: Radius.inset,
-        paddingHorizontal: Spacing.md,
-    },
-    searchInput: { flex: 1, fontSize: FontSize.lg, paddingVertical: Spacing.sm },
-    listCard: { flexShrink: 1, borderRadius: Radius.inset, paddingHorizontal: Spacing.md, paddingVertical: Spacing.xs },
-    typeRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        minHeight: 46,
-        paddingHorizontal: Spacing.sm,
-        borderBottomWidth: StyleSheet.hairlineWidth,
-    },
-    typeText: { flex: 1, fontSize: FontSize.lg },
-    typeTextSelected: { fontWeight: '600' },
+    listCard: { flexShrink: 1, borderRadius: Radius.card, paddingVertical: Spacing.xs, overflow: 'hidden' },
     empty: { textAlign: 'center', paddingVertical: Spacing.lg, fontSize: FontSize.md },
-    closeWide: { alignItems: 'center', borderRadius: Radius.inset, paddingVertical: 12 },
 });
