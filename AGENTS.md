@@ -73,7 +73,7 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
 - App Store rating: `lib/ratingPrompt.ts` (when Apple's prompt may be asked for),
   `lib/ratingPromptStore.ts` (its memory and the request), `components/reviewer/useRatingPrompt.ts`
   (after a finished study only) and `lib/interruptions.ts` (dialogs, sheets and notices call
-  `noteInterruption`, which keeps the prompt away).
+  `noteInterruption`, which keeps the prompt away). `lib/appStoreLink.ts` opens the review page.
 - Design system: `components/ui/` holds one part per UI job (buttons, icon buttons, rows, cards,
   sections, chips, segmented controls, fields, steppers, notices, sheets, dialogs, menus, control
   icons) on the tokens in `constants/theme.ts`; `components/ScreenHeader.tsx` is every routed
