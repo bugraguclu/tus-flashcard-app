@@ -10,10 +10,11 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = Number(process.env.E2E_PORT || 4391);
 // The account flows need a second export that names an account server (`npm run build:e2e-account`)
 // and that server itself; without the export they are left out of the run. The page's own address
-// is written into the export (e2e/server.mjs passes its account calls on), so the ports are fixed.
+// is written into the export (e2e/server.mjs passes its account calls on), so a run on another port
+// (E2E_ACCOUNT_PORT, when a second checkout is testing too) needs its export built with that port.
 const ACCOUNT_DIST = process.env.E2E_ACCOUNT_DIST || 'outputs/e2e-account-dist';
-const ACCOUNT_API_PORT = 4491;
-const ACCOUNT_PORT = 4492;
+const ACCOUNT_PORT = Number(process.env.E2E_ACCOUNT_PORT || 4492);
+const ACCOUNT_API_PORT = ACCOUNT_PORT - 1;
 const withAccount = existsSync(`${ACCOUNT_DIST}/index.html`);
 if (process.env.CI && !withAccount) throw new Error(`No account export at ${ACCOUNT_DIST}. Run \`npm run build:e2e-account\` first.`);
 const accountData = mkdtempSync(path.join(tmpdir(), 'tusankim-e2e-account-'));

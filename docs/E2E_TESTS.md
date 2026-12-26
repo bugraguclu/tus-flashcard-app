@@ -34,6 +34,9 @@ databases in a temporary folder, and serves the export on 4492. The published pa
 its own origin or an HTTPS server, so `e2e/server.mjs` passes `/v1/…` on instead of the policy
 being loosened for the tests.
 
+Two checkouts can test at once: give one of them other ports, for the build and the run alike,
+with `E2E_ACCOUNT_PORT=4592` (the account server takes the port below it) and `E2E_PORT=4427`.
+
 ## The nine daily flows (`e2e/flows.spec.ts`)
 
 1. First run: Skip opens the deck list with the sample decks, and a reload does not bring the
