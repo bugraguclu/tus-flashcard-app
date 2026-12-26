@@ -11,6 +11,7 @@
 import { Platform } from 'react-native';
 import { getDB } from './db';
 import { extractMediaFilenames } from './mediaAttachment';
+import { mediaFileUri } from './mediaFilename';
 import * as mediaStore from './mediaStore';
 import { ensureMediaDir, listStoredMediaFilenames } from './mediaStore';
 import { getLegacyFileSystem } from './files';
@@ -81,11 +82,11 @@ export async function moveUnusedMediaToTrash(names: readonly string[]): Promise<
     let failed = 0;
     for (const name of names) {
         if (stillUsed.has(name) || name.startsWith('_') || name.includes('/') || name.startsWith('.')) continue;
-        const from = `${mediaDir}${name}`;
+        const from = mediaFileUri(mediaDir, name);
         try {
             const info = await fs.getInfoAsync(from);
             if (!info.exists || info.isDirectory) continue;
-            await fs.moveAsync({ from, to: `${folder}${name}` });
+            await fs.moveAsync({ from, to: mediaFileUri(folder, name) });
             moved++;
         } catch (error) {
             console.warn('[Media] could not move to the trash:', name, error);
@@ -111,12 +112,12 @@ export async function restoreMediaTrash(): Promise<{ restored: number; skipped: 
     for (const folder of await fs.readDirectoryAsync(root)) {
         const dir = `${root}${folder}/`;
         for (const name of await fs.readDirectoryAsync(dir)) {
-            const target = `${mediaDir}${name}`;
+            const target = mediaFileUri(mediaDir, name);
             try {
                 if ((await fs.getInfoAsync(target)).exists) { skipped++; continue; }
-                await fs.moveAsync({ from: `${dir}${name}`, to: target });
+                await fs.moveAsync({ from: mediaFileUri(dir, name), to: target });
                 restored++;
-                restoredNames.push(name);
+                restoredNames.push(name.normalize('NFC'));
             } catch (error) {
                 console.warn('[Media] could not restore from the trash:', name, error);
                 failed++;

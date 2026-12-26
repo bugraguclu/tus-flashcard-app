@@ -11,7 +11,7 @@
 
 import { Platform } from 'react-native';
 import { getLegacyFileSystem as getFileSystem, toFileUri, readUriBytes } from './files';
-import { sanitizeMediaFilename } from './mediaFilename';
+import { mediaFileUri, sanitizeMediaFilename } from './mediaFilename';
 import { isReservedMediaDirectoryEntry } from './localMediaDocument';
 
 export { sanitizeMediaFilename };
@@ -170,6 +170,17 @@ export function bytesToBase64(bytes: Uint8Array): string {
     return out;
 }
 
+/** Store a file the web app holds as a Blob already, under its (sanitized) name. */
+export async function saveWebMediaBlob(filename: string, blob: Blob): Promise<void> {
+    const safe = sanitizeMediaFilename(filename);
+    await idbPut(safe, blob);
+    // The next lookup must see the new content, not a cached miss or a stale URL.
+    const previousUrl = objectUrlCache.get(safe);
+    if (previousUrl) URL.revokeObjectURL(previousUrl);
+    objectUrlCache.delete(safe);
+    notifyMediaChanged([safe]);
+}
+
 /** Store one media file by (sanitized) filename; overwrites an existing file of the same name. */
 export async function saveMediaBytes(filename: string, bytes: Uint8Array, mimeType?: string): Promise<void> {
     const safe = sanitizeMediaFilename(filename);
@@ -180,18 +191,13 @@ export async function saveMediaBytes(filename: string, bytes: Uint8Array, mimeTy
         // <img> sniffs a typeless blob happily, but <audio>/<video> refuse to play it.
         const type = mimeType || guessMimeFromFilename(safe);
         const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
-        await idbPut(safe, new Blob([buffer], type ? { type } : undefined));
-        // The next lookup must see the new content, not a cached miss or a stale URL.
-        const previousUrl = objectUrlCache.get(safe);
-        if (previousUrl) URL.revokeObjectURL(previousUrl);
-        objectUrlCache.delete(safe);
-        notifyMediaChanged([safe]);
+        await saveWebMediaBlob(safe, new Blob([buffer], type ? { type } : undefined));
         return;
     }
 
     const dir = await ensureMediaDir();
     const fs = getFileSystem();
-    await fs.writeAsStringAsync(`${dir}${safe}`, bytesToBase64(bytes), { encoding: fs.EncodingType.Base64 });
+    await fs.writeAsStringAsync(mediaFileUri(dir, safe), bytesToBase64(bytes), { encoding: fs.EncodingType.Base64 });
     notifyMediaChanged([safe]);
 }
 
@@ -209,7 +215,7 @@ export async function saveMediaFromUri(filename: string, uri: string, mimeType?:
     const fs = getFileSystem();
     const sourceLocation = toFileUri(uri);
     try {
-        await fs.copyAsync({ from: sourceLocation, to: `${dir}${safe}` });
+        await fs.copyAsync({ from: sourceLocation, to: mediaFileUri(dir, safe) });
         notifyMediaChanged([safe]);
     } catch (e) {
         console.warn('[mediaStore] copyAsync failed, falling back to byte copy:', e);
@@ -241,11 +247,10 @@ export async function removeMediaExcept(filenames: Iterable<string>): Promise<{ 
 
     const dir = await ensureMediaDir();
     const fs = getFileSystem();
-    // The WebViews' own documents and hidden files are not media; they are neither kept nor counted.
-    const existing = (await fs.readDirectoryAsync(dir)).filter((name) => !isReservedMediaDirectoryEntry(name));
+    const existing = await listStoredMediaFilenames();
     const stale = existing.filter((name) => !keep.has(name));
     for (const name of stale) {
-        await fs.deleteAsync(`${dir}${name}`, { idempotent: true });
+        await fs.deleteAsync(mediaFileUri(dir, name), { idempotent: true });
     }
     notifyMediaChanged(stale);
     return { deleted: stale.length, remaining: existing.length - stale.length };
@@ -268,7 +273,7 @@ export async function removeMediaFiles(filenames: readonly string[]): Promise<vo
     } else {
         const dir = await ensureMediaDir();
         const fs = getFileSystem();
-        for (const name of names) await fs.deleteAsync(`${dir}${name}`, { idempotent: true });
+        for (const name of names) await fs.deleteAsync(mediaFileUri(dir, name), { idempotent: true });
     }
     notifyMediaChanged(names);
 }
@@ -278,11 +283,17 @@ export async function removeMediaFiles(filenames: readonly string[]): Promise<vo
  * media — `sanitizeMediaFilename` strips that dot from every stored name — but the folder also
  * holds the documents the iPhone WebViews load (lib/localMediaDocument.ts) and whatever hidden
  * files the system leaves, so those are left out of the media check and of exports.
+ *
+ * iOS writes an accented name in its decomposed form (`ş` as `s` and a cedilla) and lists it so,
+ * while notes and `sanitizeMediaFilename` use the composed one. The names are given back as notes
+ * write them; the file system finds the file under either form.
  */
 export async function listStoredMediaFilenames(): Promise<string[]> {
     if (Platform.OS === 'web') return idbKeys();
     const dir = await ensureMediaDir();
-    return (await getFileSystem().readDirectoryAsync(dir)).filter((name) => !isReservedMediaDirectoryEntry(name));
+    return (await getFileSystem().readDirectoryAsync(dir))
+        .filter((name) => !isReservedMediaDirectoryEntry(name))
+        .map((name) => name.normalize('NFC'));
 }
 
 /** Read a stored media file for Anki package export. Missing files return null. */
@@ -293,7 +304,7 @@ export async function readMediaBytes(filename: string): Promise<Uint8Array | nul
         return blob ? new Uint8Array(await blob.arrayBuffer()) : null;
     }
     const fs = getFileSystem();
-    const uri = `${await ensureMediaDir()}${safe}`;
+    const uri = mediaFileUri(await ensureMediaDir(), safe);
     const info = await fs.getInfoAsync(uri);
     if (!info.exists) return null;
     const encoded = await fs.readAsStringAsync(uri, { encoding: fs.EncodingType.Base64 });

@@ -18,13 +18,13 @@ vi.mock('./files', () => ({
         makeDirectoryAsync: vi.fn(async () => undefined),
         readDirectoryAsync: vi.fn(async () => [...fixture.files]),
         deleteAsync: vi.fn(async (uri: string) => {
-            const name = uri.split('/').pop()!;
+            const name = decodeURIComponent(uri.split('/').pop()!).normalize('NFD');
             fixture.files.delete(name);
             fixture.deleted.push(name);
         }),
         copyAsync: vi.fn(async ({ from, to }: { from: string; to: string }) => {
             fixture.copied.push({ from, to });
-            const name = to.split('/').pop()!;
+            const name = decodeURIComponent(to.split('/').pop()!).normalize('NFD');
             fixture.files.add(name);
         }),
     }),
@@ -59,6 +59,16 @@ describe('full collection media replacement', () => {
         expect(result).toEqual({ deleted: 2, remaining: 2 });
         expect(fixture.files.has('.tus-view-0a1b2c.html')).toBe(true);
         expect(fixture.files.has('.DS_Store')).toBe(true);
+    });
+
+    it('knows an accented name in the form iOS lists it in', async () => {
+        fixture.files.add('şema.png'.normalize('NFD'));
+
+        expect(await listStoredMediaFilenames()).toContain('şema.png'.normalize('NFC'));
+        const result = await removeMediaExcept(['bka.png', 'bka-audio.mp3', 'şema.png']);
+
+        expect(result).toEqual({ deleted: 2, remaining: 3 });
+        expect(fixture.files.has('şema.png'.normalize('NFD'))).toBe(true);
     });
 
     it('saves media from local uri using native copy without corruption', async () => {

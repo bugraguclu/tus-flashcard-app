@@ -14,6 +14,16 @@ export function sanitizeMediaFilename(name: string): string {
     return truncateFilename(cleaned || 'media', MAX_FILENAME_LENGTH);
 }
 
+/**
+ * The address of the file called `name` in a folder on the iPhone. The file system calls take an
+ * address, not a path: unencoded, all of "Şekil #3.png" after the `#` would be left out of it, and
+ * "Şekil #4.png" would be written over the same file.
+ */
+export function mediaFileUri(folder: string, name: string): string {
+    // Half of a surrogate pair, left by a cut name, cannot be encoded.
+    return `${folder}${encodeURIComponent(name.replace(/\p{Cs}/gu, '_'))}`;
+}
+
 /** Cap a filename's length, keeping a short trailing extension when present. */
 function truncateFilename(name: string, max: number): string {
     if (name.length <= max) return name;

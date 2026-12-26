@@ -20,6 +20,7 @@ import {
     thumbnailTargetEdge,
 } from './browserThumbnail';
 import { getLegacyFileSystem, toFileUri } from './files';
+import { mediaFileUri } from './mediaFilename';
 import {
     ensureMediaDir,
     onMediaChanged,
@@ -360,7 +361,7 @@ const defaultWebAdapter: WebThumbnailAdapter = {
 const defaultNativeAdapter: NativeThumbnailAdapter = {
     async getSourceUri(filename: string): Promise<string | null> {
         const dir = await ensureMediaDir();
-        return dir ? `${dir}${filename}` : null;
+        return dir ? mediaFileUri(dir, filename) : null;
     },
     async getCacheDir(): Promise<string | null> {
         const fs = getLegacyFileSystem();
