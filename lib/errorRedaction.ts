@@ -133,7 +133,7 @@ function codeFile(location: string): string | null {
     return CODE_FILE.test(file) ? file : null;
 }
 
-function stackFrame(line: string): string | null {
+function stackFrame(line: string, components: boolean): string | null {
     const text = line.trim();
     if (!text || text.length > 1_000) return null;
     // Hermes and V8: "at name (file:line:col)", or without a name "at file:line:col".
@@ -148,21 +148,37 @@ function stackFrame(line: string): string | null {
         const place = [file, lineNumber, column].filter(Boolean).join(':');
         return FUNCTION_NAME.test(name) ? `${name} (${place})` : place;
     }
-    // React's component stack where it has no source position: "in Name (at …)" or "in Name".
+    // React's component stack where it has no source position: "in Name (at …)" or "in Name". Never
+    // read in an error's own stack, whose message may hold a line of card text that starts with "in".
+    if (!components) return null;
     const component = /^in ([A-Z][\w$.]{0,79})(?: \(.*\))?$/.exec(text);
     return component ? component[1] : null;
 }
 
-/** The code frames of a stack, without the message that heads it and without folders or addresses. */
-export function redactStack(raw: unknown): string[] {
+function framesOf(raw: unknown, components: boolean): string[] {
     if (typeof raw !== 'string') return [];
     const frames: string[] = [];
     for (const line of raw.slice(0, MAX_STACK_INPUT_LENGTH).split('\n')) {
-        const frame = stackFrame(line);
+        const frame = stackFrame(line, components);
         if (frame) frames.push(frame);
         if (frames.length === MAX_STACK_FRAMES) break;
     }
     return frames;
+}
+
+/** The names in React's component stack, without folders or addresses. */
+export function redactComponentStack(raw: unknown): string[] {
+    return framesOf(raw, true);
+}
+
+/** The code frames of a thrown value, without the message that heads its stack. */
+function errorFrames(value: unknown): string[] {
+    const stack = property(value, 'stack');
+    const message = property(value, 'message');
+    if (typeof stack !== 'string' || typeof message !== 'string' || !message) return framesOf(stack, false);
+    // Taken out whole: a message of several lines may hold one that looks like a frame.
+    const at = stack.indexOf(message);
+    return framesOf(at < 0 ? stack : stack.slice(at + message.length), false);
 }
 
 export interface ErrorDescription {
@@ -198,10 +214,10 @@ export function describeError(value: unknown): ErrorDescription {
         ownMessage(value),
         cause !== undefined && cause !== null ? `(cause: ${errorName(cause)}: ${ownMessage(cause)})` : '',
     ].filter(Boolean).join(' ');
-    const stack = redactStack(property(value, 'stack'));
+    const stack = errorFrames(value);
     return {
         name: errorName(value),
         message: message.slice(0, MAX_MESSAGE_LENGTH),
-        stack: stack.length > 0 ? stack : redactStack(property(cause, 'stack')),
+        stack: stack.length > 0 ? stack : errorFrames(cause),
     };
 }

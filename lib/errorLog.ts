@@ -1,4 +1,4 @@
-import { describeError, redactStack } from './errorRedaction';
+import { describeError, redactComponentStack } from './errorRedaction';
 
 /**
  * The error log: what broke on this device, kept on this device. Nothing here sends anything; the
@@ -150,17 +150,21 @@ export function createErrorLog(
     now: () => number = Date.now,
 ): ErrorLog {
     // Read when first needed, so an app that never fails never opens the file at startup.
-    let cached: ErrorLogEntry[] | null = null;
+    let cached: ErrorLogEntry[] = [];
+    let loaded = false;
     let recording = false;
     let lastWriteAt = Number.NEGATIVE_INFINITY;
     let pendingWrite: ReturnType<typeof setTimeout> | null = null;
 
     const load = (): ErrorLogEntry[] => {
-        if (!cached) {
+        if (!loaded) {
             try {
-                cached = parseErrorLog(storage.read());
+                const stored = parseErrorLog(storage.read());
+                // What this run kept while the file could not be read goes on top of what is in it.
+                cached = cached.reduceRight(withEntry, stored);
+                loaded = true;
             } catch {
-                cached = [];
+                // The phone is locked, say: the file is not empty, so it must not be written over.
             }
         }
         return cached;
@@ -173,9 +177,11 @@ export function createErrorLog(
 
     const write = () => {
         cancelPendingWrite();
+        const current = load();
+        if (!loaded) return;
         lastWriteAt = now();
         try {
-            storage.write(serialize(load()));
+            storage.write(serialize(current));
         } catch {
             // A full disk or blocked storage: the entry lives on in memory for this run.
         }
@@ -194,7 +200,7 @@ export function createErrorLog(
                     kind: details.kind,
                     fatal: details.fatal === true,
                     ...describeError(error),
-                    components: redactStack(details.componentStack),
+                    components: redactComponentStack(details.componentStack),
                     ...environment(),
                 };
                 cached = withEntry(load(), entry);
@@ -217,6 +223,7 @@ export function createErrorLog(
                 return false;
             }
             cached = [];
+            loaded = true;
             return true;
         },
     };

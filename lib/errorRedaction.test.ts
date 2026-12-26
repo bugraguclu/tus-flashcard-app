@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeError, MAX_MESSAGE_LENGTH, MAX_STACK_FRAMES, redactErrorText, redactStack } from './errorRedaction';
+import { describeError, MAX_MESSAGE_LENGTH, MAX_STACK_FRAMES, redactComponentStack, redactErrorText } from './errorRedaction';
 
 describe('redactErrorText', () => {
     it('keeps what the engine says about the code', () => {
@@ -58,9 +58,19 @@ describe('redactErrorText', () => {
     });
 });
 
-describe('redactStack', () => {
+/** The frames kept of an error whose stack is this text. */
+const framesOf = (stack: string) => describeError({ stack }).stack;
+
+describe('stacks', () => {
+    it('takes nothing from a message of several lines, whatever its lines look like', () => {
+        const message = 'Render failed for <b>Etiyoloji</b>\nin Tetani\nin Vitro (x)\nTetani@Miyokard.js:1:2\nat Vitro (Kalp.js:3:4)';
+        const error = Object.assign(new Error(message), { stack: `Error: ${message}\n    at render (a.js:1:2)` });
+        expect(describeError(error).stack).toEqual(['render (a.js:1:2)']);
+        expect(framesOf('Error: x\nin Tetani\n    at render (a.js:1:2)')).toEqual(['render (a.js:1:2)']);
+    });
+
     it('keeps function, file and position from every engine, without folders or addresses', () => {
-        expect(redactStack([
+        expect(framesOf([
             'TypeError: Miyokard',
             '    at renderCard (address at /private/var/containers/Bundle/ayse/main.jsbundle:1:23456)',
             '    at map (native)',
@@ -79,12 +89,12 @@ describe('redactStack', () => {
     });
 
     it('does not take a line of the message for a frame', () => {
-        expect(redactStack('Error: at home (Miyokard)\nat Miyokard enfarktüsü\nayse@example.com:1:2\nin Miyokard ve kalp')).toEqual([]);
+        expect(framesOf('Error: at home (Miyokard)\nat Miyokard enfarktüsü\nayse@example.com:1:2\nin Miyokard ve kalp')).toEqual([]);
     });
 
     it('reads a component stack and stops at the limit', () => {
-        expect(redactStack('\n    in DeckRow (at decks.tsx:12)\n    in Card')).toEqual(['DeckRow', 'Card']);
-        expect(redactStack('at f (a.js:1:2)\n'.repeat(500))).toHaveLength(MAX_STACK_FRAMES);
+        expect(redactComponentStack('\n    in DeckRow (at decks.tsx:12)\n    in Card')).toEqual(['DeckRow', 'Card']);
+        expect(framesOf('at f (a.js:1:2)\n'.repeat(500))).toHaveLength(MAX_STACK_FRAMES);
     });
 });
 

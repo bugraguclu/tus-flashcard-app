@@ -26,7 +26,7 @@ const PREFS = { focusMinutes: 50, breakMinutes: 10 };
 const OFF = { focusMinutes: 0, breakMinutes: 0 };
 const studying = () => startStopwatch('Farmakoloji', 1, START);
 const content = (state: RunningStopwatch, nowMs: number, prefs = PREFS) => stopwatchActivityContent(state, prefs, 'tr', nowMs);
-const none = (patch: Partial<StudyActivityState> = {}): StudyActivityState => ({ enabled: true, live: [], lastStartedPhaseKey: null, ...patch });
+const none = (patch: Partial<StudyActivityState> = {}): StudyActivityState => ({ enabled: true, live: [], ended: [], lastStartedPhaseKey: null, ...patch });
 
 describe('what the Live Activity says', () => {
     it('counts the session up from its start and names the block’s end', () => {
@@ -95,6 +95,14 @@ describe('which activity runs', () => {
         const removed = none({ lastStartedPhaseKey: stopwatchPhaseKey(state) });
         expect(stopwatchActivitySteps(state, removed, START + MIN)).toEqual([]);
         expect(stopwatchActivitySteps(pauseStopwatch(state, START + MIN), removed, START + MIN)).toEqual([{ kind: 'start' }]);
+    });
+
+    it('clears the card of one iOS ended when the stopwatch finishes or a new one takes its place', () => {
+        const ended = none({ ended: [own], lastStartedPhaseKey: stopwatchPhaseKey(state) });
+        expect(stopwatchActivitySteps(state, ended, START + MIN)).toEqual([]);
+        expect(stopwatchActivitySteps(null, ended, START + MIN)).toEqual([{ kind: 'end', id: 'a' }]);
+        expect(stopwatchActivitySteps(pauseStopwatch(state, START + MIN), ended, START + MIN)).toEqual([{ kind: 'end', id: 'a' }, { kind: 'start' }]);
+        expect(stopwatchActivitySteps(state, none({ live: [own], ended: [{ id: 'old', sessionKey: '1' }] }), START)).toEqual([{ kind: 'end', id: 'old' }, { kind: 'update', id: 'a' }]);
     });
 
     it('starts none while Live Activities are off, and still ends leftovers', () => {

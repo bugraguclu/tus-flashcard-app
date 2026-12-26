@@ -36,6 +36,8 @@ export interface StudyActivityState {
     /** Live Activities are allowed for the app in iOS Settings. */
     enabled: boolean;
     live: LiveStudyActivity[];
+    /** Ended by iOS after its longest running time, with the card still on the lock screen. */
+    ended: LiveStudyActivity[];
     /** The phase an activity was last started for, kept across launches. */
     lastStartedPhaseKey: string | null;
 }

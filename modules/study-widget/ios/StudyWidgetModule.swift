@@ -39,11 +39,16 @@ internal struct StudyActivityContentRecord: Record {
 }
 
 public final class StudyWidgetModule: Module {
-  /// Activities still on the lock screen; an ended or dismissed one is gone for our purposes.
+  /// Activities that still take updates.
   private var live: [Activity<StudyActivityAttributes>] {
     Activity<StudyActivityAttributes>.activities.filter {
       $0.activityState == .active || $0.activityState == .stale
     }
+  }
+
+  /// Ended by iOS after eight hours; the card can stay on the lock screen for four more.
+  private var ended: [Activity<StudyActivityAttributes>] {
+    Activity<StudyActivityAttributes>.activities.filter { $0.activityState == .ended }
   }
 
   public func definition() -> ModuleDefinition {
@@ -61,6 +66,7 @@ public final class StudyWidgetModule: Module {
       [
         "enabled": ActivityAuthorizationInfo().areActivitiesEnabled,
         "live": self.live.map { ["id": $0.id, "sessionKey": $0.attributes.sessionKey] },
+        "ended": self.ended.map { ["id": $0.id, "sessionKey": $0.attributes.sessionKey] },
         "lastStartedPhaseKey": UserDefaults.standard.string(forKey: lastStartedPhaseDefaultsKey),
       ]
     }
@@ -84,7 +90,7 @@ public final class StudyWidgetModule: Module {
     }
 
     AsyncFunction("endActivityAsync") { (id: String) async in
-      guard let activity = self.live.first(where: { $0.id == id }) else { return }
+      guard let activity = (self.live + self.ended).first(where: { $0.id == id }) else { return }
       await activity.end(nil, dismissalPolicy: .immediate)
     }
   }

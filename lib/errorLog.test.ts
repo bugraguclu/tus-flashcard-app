@@ -94,6 +94,23 @@ describe('error log', () => {
         expect(parseErrorLog(mixed)).toEqual([good]);
     });
 
+    it('keeps the stored log when it cannot be read yet, and joins the two once it can', () => {
+        const { state, storage } = memoryStorage();
+        createErrorLog(storage, environment).record(failure(1), { kind: 'uncaught' });
+        let locked = true;
+        const log = createErrorLog({
+            ...storage,
+            read: () => { if (locked) throw new Error('locked'); return storage.read(); },
+        }, environment);
+        log.record(failure(2), { kind: 'uncaught', fatal: true });
+        expect(log.entries()).toHaveLength(1);
+        expect(parseErrorLog(state.contents).map((entry) => entry.stack[0])).toEqual(['f (a.js:1:1)']);
+
+        locked = false;
+        log.record(failure(3), { kind: 'uncaught', fatal: true });
+        expect(parseErrorLog(state.contents).map((entry) => entry.stack[0])).toEqual(['f (a.js:3:1)', 'f (a.js:2:1)', 'f (a.js:1:1)']);
+    });
+
     it('never throws: storage, environment and clock may all fail', () => {
         const fail = () => { throw new Error('disk full'); };
         const log = createErrorLog({ read: fail, write: fail, remove: fail }, environment);

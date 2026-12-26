@@ -72,6 +72,8 @@ export type StopwatchActivityStep =
  * it), is ended. A running stopwatch without one gets one once per phase: if the learner swiped it
  * away or iOS ended it after eight hours, coming back to the app does not bring it back, but the
  * next break or study block does. One that looks forgotten is not started until it is confirmed.
+ * The card of an activity iOS ended stays on the lock screen for hours; it goes with its stopwatch,
+ * or when a new activity takes its place.
  */
 export function stopwatchActivitySteps(
     running: RunningStopwatch | null,
@@ -79,14 +81,17 @@ export function stopwatchActivitySteps(
     nowMs: number,
 ): StopwatchActivityStep[] {
     const end = (activity: LiveStudyActivity): StopwatchActivityStep => ({ kind: 'end', id: activity.id });
-    if (!running) return current.live.map(end);
+    if (!running) return [...current.live, ...current.ended].map(end);
     const sessionKey = stopwatchSessionKey(running);
     const own = current.live.filter((activity) => activity.sessionKey === sessionKey);
     const others = current.live.filter((activity) => activity.sessionKey !== sessionKey);
-    const steps = [...others, ...own.slice(1)].map(end);
+    const leftovers = current.ended.filter((activity) => activity.sessionKey !== sessionKey);
+    const steps = [...others, ...own.slice(1), ...leftovers].map(end);
     if (own.length > 0) return [...steps, { kind: 'update', id: own[0].id }];
     const mayStart = current.enabled
         && current.lastStartedPhaseKey !== stopwatchPhaseKey(running)
         && !looksForgotten(running, nowMs);
-    return mayStart ? [...steps, { kind: 'start' }] : steps;
+    if (!mayStart) return steps;
+    const replaced = current.ended.filter((activity) => activity.sessionKey === sessionKey);
+    return [...steps, ...replaced.map(end), { kind: 'start' }];
 }
