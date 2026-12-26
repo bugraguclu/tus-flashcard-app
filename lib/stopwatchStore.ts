@@ -23,7 +23,9 @@ import {
     normalizeStudyNote,
     normalizeSubjectName,
     parseRunningStopwatch,
+    setStopwatchDetails,
     studySubjectKey,
+    touchStopwatch,
     withStudySessionDefaults,
     type RunningStopwatch,
     type StopwatchPrefs,
@@ -116,6 +118,23 @@ export function startStoredStopwatch(subject: string, pass: number, kind: StudyK
         const nextPrefs = saveStopwatchPrefs({ ...prefs, ...(program ? { program } : {}), plan: { subject: running.subject, kind: running.kind, pass: running.pass } });
         saveRunningStopwatch(running);
         return { running, prefs: nextPrefs };
+    });
+}
+
+/**
+ * Correct the running session's subject, type and note. The next start offers the corrected
+ * subject and type, not the one chosen by mistake. Nothing happens if no stopwatch runs.
+ */
+export function updateStoredStopwatchDetails(
+    details: Pick<RunningStopwatch, 'subject' | 'kind' | 'pass' | 'note'>,
+    nowMs = Date.now(),
+): void {
+    transition(() => {
+        const current = loadRunningStopwatch();
+        if (!current) return;
+        const next = touchStopwatch(setStopwatchDetails(current, details), nowMs);
+        saveRunningStopwatch(next);
+        saveStopwatchPrefs({ ...loadStopwatchPrefs(), plan: { subject: next.subject, kind: next.kind, pass: next.pass } });
     });
 }
 

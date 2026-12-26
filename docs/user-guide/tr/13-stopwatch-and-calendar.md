@@ -7,7 +7,7 @@ web_path: /yardim/kronometre
 app_help: help?article=stopwatch
 app_screens:
   - "Kronometre — app/stopwatch.tsx"
-  - "Kronometre sayfaları — components/stopwatch/ (StudyStartSheet, StudyPickers, SessionEditorSheet, RunningNoteSheet, StopwatchSettingsSheet, StopwatchAlertsSheet, SessionActionsMenu)"
+  - "Kronometre sayfaları — components/stopwatch/ (StudyStartSheet, StudyPickers, SessionEditorSheet, RunningSessionSheet, StopwatchSettingsSheet, StopwatchAlertsSheet, SessionActionsMenu)"
   - "Çalışma Takvimi — app/study-calendar.tsx"
 verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 ---
@@ -17,7 +17,8 @@ verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 **Kronometre**, kartların dışında yapılan çalışmayı (ders okuma, soru çözme, deneme sınavı) da
 ölçmekte ve günlük hedefe eklemektedir. **Çalışma Takvimi** kart çalışmalarını ve Kronometre
 oturumlarını gün gün listelemektedir. Kronometre, **Desteler** ekranının alt çubuğundaki
-**Kronometre** düğmesiyle veya **İstatistikler** ekranındaki **Çalışma serisi** kartına dokunularak
+**Kronometre** düğmesiyle (kronometre çalışırken düğmenin altında oturumun süresi, moladayken
+**Mola** yazmaktadır) veya **İstatistikler** ekranındaki **Çalışma serisi** kartına dokunularak
 açılmaktadır;
 Çalışma Takvimi'ni Kronometre başlığındaki takvim düğmesi açmaktadır.
 
@@ -35,15 +36,17 @@ açılmaktadır;
 - **Halka:** Bugünkü toplam çalışma süresini göstermekte ve günlük hedefe doğru dolmaktadır.
   Yanında **Günlük hedef** ve **Başla** düğmesi bulunmaktadır.
 - **Kronometre çalışırken** üst bölümde **Bugün** ve **Hedef** süreleri ile günlük hedefe doğru
-  dolan bir çubuk görünmektedir. Altında dersin adı, oturumun çalışma süresini gösteren büyük bir saat ve
-  **Sonlandır** ile **Mola ver** düğmeleri yer almaktadır.
+  dolan bir çubuk görünmektedir. Altında dersin adı, oturumun çalışma süresini gösteren büyük bir saat,
+  mola zamanına kalan süre (ör. **Molaya 20 dk**) ve **Sonlandır** ile **Mola ver** düğmeleri yer
+  almaktadır. Süre dolduğunda bu satırda **Mola zamanı** ve aşılan süre, oturumlu programın son
+  oturumu bittiğinde ise **Program tamamlandı** yazısı görünmektedir.
 - **Son çalışmaların:** Bugün ve dün listelenmektedir; her günün en yeni oturumu en üsttedir. Daha
   önceki günler listenin altındaki **Çalışma takvimin** kartından açılmaktadır. Üst bölüm ve
   **Son çalışmaların** başlığı yerinde durmakta, yalnızca liste kaymaktadır.
 - Oturum ve plan kartlarında dersin resmi bulunmaktadır (ör. Karışık için kitaplar, Dahiliye için
   steteskop); kullanıcının yazdığı bir dersin yerinde baş harfi görünür.
 - Başlıkta zil (hatırlatmalar), takvim (Çalışma Takvimi) ve dişli (Kronometre ayarları)
-  düğmeleri, sağ altta turuncu çalışma araçları düğmesi yer almaktadır. Turuncu düğme **Çalışma
+  düğmeleri, sağ altta çalışma araçları düğmesi yer almaktadır. Çalışma araçları düğmesi **Çalışma
   Takvimi**, **Çalışma Analizin**, **Çalışma Planlama** ve **Çalışmaları Temizle** kartlarını
   açmaktadır.
 
@@ -81,16 +84,18 @@ Sayfa en son başlatılan ders ve türle açılmaktadır (ilk seferde **Karış�
 Bir ders seçildiğinde tekrar sayısı o dersin son "N. Tekrar" oturumundan devam eder.
 
 - **Mola ver:** Çalışma süresi durmakta ve mola süresi işlemeye başlamaktadır; büyük saatin altında
-  **Mola** süresi görünmektedir. **Devam et** çalışmaya döndürmektedir.
+  **Mola** süresi ve molanın kalan ya da aşılan süresi görünmektedir. **Devam et** çalışmaya döndürmektedir.
 - Çalışan oturum **Bugün**'ün en üstünde kendi kartında gösterilmektedir. Kartta **Çalışma** ve
   **Mola** süreleri, **Oturum süren** ve ders bloğunun ilerleyişi (ör. **%60 · 20 dk kaldı**)
   yer almakta; blok dolduğunda aşılan süre gösterilmektedir (**15 dk aşıldı**). Moladayken kartta
   **Mola süren**, "Molanın keyfini çıkar" yazısı ve molanın ilerleyişi görünmektedir; mola süresi
   aşıldığında **Mola aşımı: 3 dk** gibi bir yazı çıkmaktadır.
-- **Çalışma notu:** Çalışan oturum kartının solundaki kitap düğmesi **Çalışma notu** sayfasını
-  açmaktadır. Not (en fazla 100 karakter) **Not ekle** ile, sonradan **Çalışma notunu güncelle**
-  ile kaydedilmektedir. Not, kartta "İyi çalışmalar" yazısının yerinde görünmekte ve oturum bitince onunla
-  birlikte kaydedilmektedir.
+- **Çalışan oturumu düzeltmek ve not eklemek:** Çalışan oturum kartına veya solundaki kalem
+  düğmesine dokunulduğunda **Çalışan oturum** sayfası açılmaktadır. Yanlış seçilen **Ders** ve
+  **Tür** burada değiştirilebilmekte, **Çalışma notu** (en fazla 100 karakter) yazılabilmektedir;
+  **Kaydet** değişiklikleri kaydetmektedir. Kronometre bu sırada çalışmaya devam etmekte, ölçülen süre
+  değişmemektedir. Not, kartta "İyi çalışmalar" yazısının yerinde görünmekte ve oturumla birlikte
+  kaydedilmektedir.
 
 <a id="finish"></a>
 ## Bitirmek
@@ -103,11 +108,13 @@ Kaydedilen oturum **Bugün** altında ve Çalışma Takvimi'nde görünmekte, g�
 **Çalışma serisi**'ne sayılmaktadır.
 
 Beş dakikadan kısa çalışmalar kaydedilmez: **Kısa çalışma** uyarısındaki **Sil** kronometreyi
-kaydetmeden sıfırlar. Daha uzun bir oturumun kaydedilmemesi için oturum bitirildikten sonra
+kaydetmeden sıfırlar. Molayla birlikte beş dakikayı geçen bir oturumda uyarı **Süreyi düzelt**
+seçeneğini de sunmaktadır; molada da çalışıldıysa bitiş saati ve toplam mola düzeltilerek oturum
+kaydedilebilmektedir. Daha uzun bir oturumun kaydedilmemesi için oturum bitirildikten sonra
 silinmelidir (bkz. [Oturumlar](#sessions)).
 
-Kronometreye dört saat boyunca hiç dokunulmazsa (mola verilmez, devam edilmez, not veya program
-değiştirilmez) **Kronometre açık mı kaldı?** sorusu gelmektedir. Kronometre ekranı açıksa soru o
+Kronometreye dört saat boyunca hiç dokunulmazsa (mola verilmez, devam edilmez, ders, tür, not
+veya program değiştirilmez) **Kronometre açık mı kaldı?** sorusu gelmektedir. Kronometre ekranı açıksa soru o
 anda, değilse ekrana dönüldüğünde çıkmaktadır; hatırlatmalar açıksa o anda **Kronometre hâlâ
 açık** bildirimi de gelmektedir.
 
@@ -116,8 +123,8 @@ açık** bildirimi de gelmektedir.
   bitmektedir. Ardından oturum düzenleme sayfası açılmakta ve **Çalışma bitişi** gerçekte
   bırakılan saate çekilebilmektedir.
 - **Hayır, çalışıyorum:** Kronometre hiçbir şey olmamış gibi çalışmaya devam etmekte ve dört saat
-  sonra yeniden sormaktadır. Soru **Sonlandır**'dan geldiyse ardından her zamanki sonlandırma
-  onayı çıkmaktadır.
+  sonra yeniden sormaktadır. Soru **Sonlandır** veya bir planın **Başlat** düğmesinden sonra geldiyse
+  ardından o işlemin her zamanki onayı çıkmaktadır.
 
 <a id="sessions"></a>
 ## Son çalışmaların ve oturumlar
@@ -154,16 +161,18 @@ Kronometre açılmadan yapılan bir çalışma sonradan eklenebilmektedir:
    çalışmanı ekle** sayfası açılır.
 2. **Ders seç** ve **Tür seç** ile ders ve tür, başlatırken olduğu gibi seçilir.
 3. **Çalışma başlangıcı** ve **Çalışma bitişi**'ne dokunulduğunda altta tarih ve saat çarkları
-   açılır; **Tamam** seçilen saati alır, **İptal** alanı olduğu gibi bırakır. Bitiş şimdiye,
-   başlangıç bir saat öncesine ayarlı açılmaktadır.
-4. **Mola Sayısı** ve dakika cinsinden **Toplam Mola Süresi** girilir; istenirse **Çalışma Notu**
-   yazılır (en fazla 100 karakter, **Kalan** sayacı gösterir).
+   açılır; **Tamam** seçilen saati alır, **İptal** alanı olduğu gibi bırakır. Sayfa,
+   son bir saatin başka oturumla dolu olmayan bölümüne ayarlı açılmaktadır; bu süre doluysa
+   ondan önceki boş saat seçilmektedir.
+4. **Mola sayısı** ve dakika cinsinden **Toplam mola süresi** girilir; altlarındaki **Çalışma
+   süresi** geriye kalan süreyi göstermektedir. İstenirse **Çalışma notu** yazılır (en fazla 100 karakter, **Kalan** sayacı gösterir).
 5. **Çalışma Ekle**'ye dokunulur.
 
 Çalışma süresi, başlangıç ile bitiş arasındaki süreden toplam mola çıkarılarak hesaplanmaktadır.
 Oturum gelecekte bitemez, son 24 saat içinde başlamış olmalıdır (tarih çarkında yalnızca dün ve
 bugün bulunur) ve 24 saatten uzun olamaz; molalar bu aralığı aşamaz ve geriye en az 5 dakika
-çalışma kalmalıdır. **Toplam Mola Süresi** girilmişse **Mola Sayısı** sıfır olamaz. Bir sorun
+çalışma kalmalıdır. Mola süresi girildiğinde mola sayısı kendiliğinden bire çıkmakta, mola sayısı
+sıfırlandığında mola süresi de sıfırlanmaktadır. Bir sorun
 varsa düğmenin altında yazar.
 
 Oturumun zaman aralığı başka bir Kronometre oturumuyla veya çalışan kronometreyle çakışıyorsa
@@ -254,9 +263,13 @@ bildirime dokunulduğunda Kronometre açılır.
 - Erken mola, mevcut bloğun kalan çalışma süresini korumaktadır. **Oturumlu** programda sonraki
   çalışma bloklarının bildirimleri de önceden kurulmakta; mola, düzenleme ve sonlandırma bekleyen
   bildirimleri yenilemektedir.
+- **Oturumlu** programın son oturumu bittiğinde "Çalışma programın tamamlandı" bildirimi
+  gelmektedir.
 - Moladan dönülmezse mola bittikten 1, 3 ve 5 dakika sonra "Mola süreni 1 dakika aştın"
   gibi yeni hatırlatmalar gelmektedir. **Devam et** bekleyen hatırlatmaları kaldırmaktadır.
-- Anahtar açıldığında iPhone bildirim izni istemektedir. İzin kapalıysa sayfada bunu bildiren bir satır
+- iPhone bildirim iznini, süreli bir çalışma ilk kez başlatıldığında veya anahtar açıldığında
+  istemektedir. Bildirimler sessiz geliyorsa hatırlatma, Kronometre açıkken ekranda da
+  gösterilmektedir. İzin kapalıysa sayfada bunu bildiren bir satır
   ve **Ayarları Aç** düğmesi görünmektedir. Bu durumda zil soluk görünmekte ve hatırlatma,
   Kronometre ekranı açıkken ekranın üstünde bir uyarı olarak çıkmaktadır; **Tamam** onu
   kapatmaktadır.
@@ -306,7 +319,7 @@ bitirildiğinde gösterim kalkmaktadır.
 <!-- Uygulamada: Çalışma Takvimi başlığındaki ⓘ (yeni, app/study-calendar.tsx:327-334) bilgi sayfasının "Daha fazla bilgi" bağlantısı → bu bölüm -->
 
 Çalışma Takvimi; Kronometre başlığındaki takvim düğmesiyle, zaman çizelgesinin altındaki
-**Çalışma takvimin** kartıyla veya turuncu araçlar düğmesindeki **Çalışma Takvimi** kartıyla
+**Çalışma takvimin** kartıyla veya çalışma araçları düğmesindeki **Çalışma Takvimi** kartıyla
 açılmaktadır.
 
 - Üstte **Haftalık** / **Aylık** / **Tarih aralığı** görünümleri ve önceki-sonraki okları
@@ -326,7 +339,7 @@ açılmaktadır.
 - **•••** menüsü bütün oturumlarda **Oturum ayrıntıları** ve **Bu günü haftalık görünümde aç**
   seçeneklerini sunmaktadır. Kart oturumlarında ayrıca **Bu desteye git** (destenin genel
   bakışını açmaktadır), Kronometre oturumlarında **Düzenle** ve **Oturumu sil** bulunmaktadır.
-- Sağ üstteki grafik simgesi **İstatistikler**'i, sağ alttaki turuncu düğme Kronometre'yi
+- Sağ üstteki grafik simgesi **İstatistikler**'i, sağ alttaki çalışma araçları düğmesi Kronometre'yi
   açmaktadır.
 
 Çalışmakta olan kronometre, bitirildiğinde takvime eklenmektedir.

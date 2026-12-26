@@ -33,6 +33,10 @@ The reference's temporary timer/manual-test data was removed. Its original 60-mi
   callbacks, foreground reload, delayed durable commit, quota failure/retry and read-only tabs.
 - `lib/stopwatchWrites.test.ts`: failed manual insertion, edit and deletion roll back without
   losing the original row, id, source or fields.
+- `lib/manualSession.test.ts`: overlap on whole minutes and the free time a new entry opens on.
+- `lib/stopwatchBlockStatus.test.ts`: the time left, overrun and program end shown under the clock.
+- `lib/stopwatchInAppSignal.test.ts`: which reminders the screen shows itself, and when starting a
+  timed program asks for permission.
 - `lib/stopwatchForms.render.test.ts`: failed overlap lookup blocks saving, a pending Save
   cannot run twice or dismiss the form, and older measured recordings remain editable.
 - `lib/studyNotifications.native.test.ts` and `lib/stopwatchAlerts.render.test.ts`: quiet

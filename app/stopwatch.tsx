@@ -3,7 +3,6 @@ import { Animated, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../components/AppText';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation, useRouter } from 'expo-router';
-import * as Haptics from 'expo-haptics';
 import ScreenHeader, { HeaderIconButton } from '../components/ScreenHeader';
 import { Button } from '../components/ui/Button';
 import { Notice } from '../components/ui/Feedback';
@@ -12,7 +11,7 @@ import StopwatchHero from '../components/stopwatch/StopwatchHero';
 import StopwatchTimeline from '../components/stopwatch/StopwatchTimeline';
 import StudyStartSheet, { type StudyChoice } from '../components/stopwatch/StudyStartSheet';
 import SessionEditorSheet, { editorInitialFor, type SessionEditorInitial } from '../components/stopwatch/SessionEditorSheet';
-import RunningNoteSheet from '../components/stopwatch/RunningNoteSheet';
+import RunningSessionSheet from '../components/stopwatch/RunningSessionSheet';
 import StopwatchSettingsSheet from '../components/stopwatch/StopwatchSettingsSheet';
 import PetPickerSheet from '../components/pet/PetPickerSheet';
 import { DEFAULT_STUDY_PET, petGoalReached, petMood } from '../lib/pets';
@@ -20,6 +19,7 @@ import ExamTargetSheet from '../components/stopwatch/ExamTargetSheet';
 import StopwatchAlertsSheet from '../components/stopwatch/StopwatchAlertsSheet';
 import SessionActionsMenu, { type SessionMenuItem } from '../components/stopwatch/SessionActionsMenu';
 import StudyToolsMenu, { STUDY_TOOLS_FAB_SIZE } from '../components/stopwatch/StudyToolsMenu';
+import { lightHaptic, useFinishFlow } from '../components/stopwatch/useFinishFlow';
 import { studyTypeLabel } from '../components/stopwatch/StudyTypeChips';
 import { BellIcon, CalendarIcon, GearIcon } from '../components/stopwatch/StopwatchIcons';
 import { PlusIcon } from '../components/ui/icons';
@@ -36,26 +36,20 @@ import { localDayNumber, dayNumberToYmd } from '../lib/ankiState';
 import { goBackOr, openOrReturnTo } from '../lib/backNavigation';
 import { readStudyPlansForDisplay } from '../lib/studyPlanStore';
 import { plannedTimeLeftMs, plansOnDay, type StudyPlanBlock } from '../lib/studyPlans';
-import { alert, chooseOption, confirm } from '../lib/confirm';
+import { alert, confirm } from '../lib/confirm';
 import { stopwatchAlertCopy } from '../lib/stopwatchAlertCopy';
 import { targetExamYmd } from '../lib/tusExamDates';
 import {
-    MIN_SESSION_MS,
     examDaysLeft,
-    finishForgottenStopwatch,
-    finishStopwatch,
-    forgottenAtMs,
-    looksForgotten,
     stepDailyGoal,
-    stopwatchBlockElapsed,
     studyDayYmd,
     studySubjectKey,
     type RunningStopwatch,
     type StudySessionDraft,
 } from '../lib/stopwatch';
-import { DEFAULT_STOPWATCH_PROGRAM, programPhasePosition, stopwatchBlockMinutes } from '../lib/stopwatchProgram';
+import { runningBlock } from '../lib/stopwatchBlockStatus';
+import { DEFAULT_STOPWATCH_PROGRAM } from '../lib/stopwatchProgram';
 import { deleteStudySessionDurably, saveStudySessionDurably } from '../lib/stopwatchWrites';
-import { loadRunningStopwatch } from '../lib/stopwatchStore';
 import {
     formatClockHhMm,
     formatSessionDuration,
@@ -74,14 +68,6 @@ const RECENT_DAYS = 2;
 const EMPTY_AGGREGATE: StudyCalendarAggregate = { days: [], totalsByDay: new Map() };
 /** What "Çalışmaya Başla" offers before the stopwatch has ever run, as TUSBuddy does. */
 const FIRST_CHOICE: StudyChoice = { subject: 'Karışık', kind: 'pass', pass: 1 };
-
-function lightHaptic(): void {
-    try {
-        void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
-    } catch {
-        // Haptics unavailable on this platform.
-    }
-}
 
 /**
  * Kronometre: today's study time against the daily goal, a stopwatch with breaks, and today and
@@ -109,15 +95,22 @@ export default function StopwatchScreen() {
         setSchedulingRevision(getSchedulingRevision());
     }, [getSchedulingRevision]));
 
-
     // The reminders' words follow TUSBuddy's: the title says what is due, the body adds the subject.
     const buildAlertCopy = useCallback((state: RunningStopwatch) => stopwatchAlertCopy(locale, state), [locale]);
 
     const stopwatch = useStopwatch(buildAlertCopy, locale);
     const { prefs, running, nowMs, elapsed } = stopwatch;
-    const { signal, dismissSignal, permission } = useStopwatchInAppSignal(running, prefs, nowMs, buildAlertCopy);
-    // "Açık" only when a reminder can actually appear: allowed by the system, or shown in the app.
-    const remindersBlocked = prefs.alertsEnabled && (permission?.state === 'denied' || permission?.state === 'unavailable');
+    const { signal, dismissSignal, permission, askForPermission } = useStopwatchInAppSignal(running, prefs, nowMs, buildAlertCopy);
+    // Said as it is: a reminder appears outside the app only once the system allows it.
+    const remindersInAppOnly = permission !== null && permission.state !== 'granted' && permission.state !== 'limited';
+    const remindersLabel = !prefs.alertsEnabled
+        ? l('Hatırlatmalar kapalı', 'Reminders off')
+        : remindersInAppOnly
+            ? l('Hatırlatmalar yalnızca uygulamada: bildirim izni yok', 'Reminders in the app only: notifications are not allowed')
+            : permission?.state === 'limited'
+                ? l('Hatırlatmalar açık, bildirimler sessiz geliyor', 'Reminders on, notifications arrive quietly')
+                : l('Hatırlatmalar açık', 'Reminders on');
+    const block = running ? runningBlock(running, prefs, nowMs, locale) : null;
 
     const todayDayNumber = localDayNumber(nowMs, rolloverHour);
     // Cards answered in the running stopwatch's study time are its own; those on its breaks count
@@ -178,7 +171,7 @@ export default function StopwatchScreen() {
 
     const [startOpen, setStartOpen] = useState(false);
     const [editor, setEditor] = useState<{ initial: SessionEditorInitial | null } | null>(null);
-    const [noteOpen, setNoteOpen] = useState(false);
+    const [detailsOpen, setDetailsOpen] = useState(false);
     const [settingsOpen, setSettingsOpen] = useState(false);
     // The pet's picker opens from the settings sheet once that sheet has gone.
     const [petOpen, setPetOpen] = useState(false);
@@ -214,141 +207,15 @@ export default function StopwatchScreen() {
         }
     };
 
-    /** Save the running session as it stood at `atMs`: when Finish was tapped, as its dialog said. */
-    const saveFinished = async (atMs: number): Promise<boolean> => {
-        try {
-            await stopwatch.finish(false, atMs);
-            invalidateCollection();
-            return true;
-        } catch (error) {
-            reportFailure(error);
-            return false;
-        }
-    };
-
-    /**
-     * A stopwatch untouched for hours: did the learner forget it? "Evet" saves the session as it
-     * stood when it started to look forgotten and opens it in the editor, where its end can be
-     * moved; "Hayır" lets it run on as if nothing was asked (and, from Finish, goes on to finish).
-     */
-    const forgottenAsked = useRef<number | null>(null);
-    const askForgotten = (state: RunningStopwatch, fromFinish = false) => {
-        forgottenAsked.current = forgottenAtMs(state);
-        const draft = finishForgottenStopwatch(state);
-        const since = formatClockHhMm(Math.max(state.phaseStartedAtMs, state.touchedAtMs ?? 0));
-        void chooseOption(
-            l('Kronometre açık mı kaldı?', 'Did you leave the stopwatch running?'),
-            l(
-                `${state.subject} kronometresi ${since}'den beri hiç dokunulmadan ${state.phase === 'study' ? 'çalışıyor' : 'molada'}. Kapatmayı unuttuysan çalışman ${formatClockHhMm(draft.endMs)}'de bitmiş sayılır (${formatSessionDuration(draft.studyMs, locale)} çalışma); bitiş saatini hemen ardından düzeltebilirsin.`,
-                `The ${state.subject} stopwatch has been ${state.phase === 'study' ? 'running' : 'on a break'} untouched since ${since}. If you forgot to stop it, the session ends at ${formatClockHhMm(draft.endMs)} (${formatSessionDuration(draft.studyMs, locale)} of study); you can correct the end right after.`,
-            ),
-            [
-                l('Evet, unuttum', 'Yes, I forgot'),
-                l('Hayır, çalışıyorum', 'No, I am still studying'),
-            ],
-        ).then(async (choice) => {
-            if (choice === 0) {
-                try {
-                    // Under five minutes of study (a stopwatch left on a break soon after it
-                    // started): it is not dropped. The editor opens on it so its end can be moved
-                    // to when the study really ended; saving there replaces the stopwatch.
-                    const current = loadRunningStopwatch();
-                    const forgotten = current ? finishForgottenStopwatch(current) : null;
-                    if (forgotten && forgotten.studyMs < MIN_SESSION_MS) {
-                        openEditor({
-                            recordId: null,
-                            fromStopwatch: true,
-                            subject: forgotten.subject,
-                            kind: forgotten.kind,
-                            pass: forgotten.pass,
-                            startMs: forgotten.startMs,
-                            endMs: forgotten.endMs,
-                            studyMs: forgotten.studyMs,
-                            breakMs: forgotten.breakMs,
-                            breakCount: forgotten.breakCount,
-                            note: forgotten.note,
-                        });
-                        return;
-                    }
-                    const record = await stopwatch.finish(true);
-                    invalidateCollection();
-                    if (record) {
-                        const { id, source: _source, ...session } = record;
-                        openEditor({ recordId: id, ...session });
-                    }
-                } catch (error) {
-                    reportFailure(error);
-                }
-            } else if (choice === 1) {
-                if (await attempt(stopwatch.keepRunning) && fromFinish) confirmFinish();
-            }
-        });
-    };
-
-    // Asked by itself as soon as the stopwatch looks forgotten while the Kronometre is open, or
-    // when the learner comes back to it; once for each time it starts to look forgotten.
-    useEffect(() => {
-        if (!running || !looksForgotten(running, nowMs)) return;
-        if (forgottenAsked.current === forgottenAtMs(running)) return;
-        askForgotten(running);
-    });
-
-    const handleFinish = () => {
-        if (!running) return;
-        const draft = finishStopwatch(running, Date.now());
-        // A stopwatch left on for hours is asked about first, even with little study measured:
-        // "Evet, unuttum" lets the learner correct it instead of only deleting it.
-        if (looksForgotten(running, Date.now())) {
-            askForgotten(running, true);
-            return;
-        }
-        if (draft.studyMs < MIN_SESSION_MS) {
-            confirmShortDiscard();
-            return;
-        }
-        confirmFinish();
-    };
-
-    // TUSBuddy's warning, then what will be saved.
-    const confirmShortDiscard = () => {
-        confirm(
-            l('Kısa çalışma', 'Short session'),
-            l(
-                'Kronometreyle tutulan beş dakikadan kısa çalışmalar kaydedilmez. Çalışmayı silmek istiyor musun?',
-                'Stopwatch sessions shorter than five minutes are not saved. Delete this session?',
-            ),
-            () => { attempt(stopwatch.discard); },
-            { destructive: true, confirmLabel: l('Sil', 'Delete') },
-        );
-    };
-
-    const confirmFinish = () => {
-        // Read again: after "Hayır, çalışıyorum" the state on screen is one write behind.
-        const current = loadRunningStopwatch();
-        if (!current) return;
-        const tappedAtMs = Date.now();
-        const draft = finishStopwatch(current, tappedAtMs);
-        if (draft.studyMs < MIN_SESSION_MS) {
-            confirmShortDiscard();
-            return;
-        }
-        confirm(
-            l('Çalışmayı sonlandır', 'Finish the session'),
-            l(
-                `'${current.subject}' çalışman sonlandırılacak. Çalışmayı sonlandırdıktan sonra aynı çalışmayı devam ettiremezsin.\n\n${formatSessionDuration(draft.studyMs, locale)} çalışma ve ${formatSessionDuration(draft.breakMs, locale)} mola kaydedilecek.`,
-                `Your '${current.subject}' session will be finished. Once it is finished, it cannot be continued.\n\n${formatSessionDuration(draft.studyMs, locale)} of study and ${formatSessionDuration(draft.breakMs, locale)} of break will be saved.`,
-            ),
-            async () => {
-                if (await saveFinished(tappedAtMs)) lightHaptic();
-            },
-            { confirmLabel: l('Sonlandır', 'Finish') },
-        );
-    };
+    const { finish, switchTo } = useFinishFlow({ stopwatch, openEditor, attempt, onSaved: invalidateCollection });
 
     const startSession = async (choice: StudyChoice) => {
         if (await attempt(() => stopwatch.start(choice.subject, choice.pass, choice.kind, choice.program))) {
             setStartOpen(false);
             lightHaptic();
+            // The program's reminders were set before the answer; set them again with it.
+            const timed = choice.program ? choice.program.mode !== 'free' : prefs.focusMinutes > 0;
+            if (await askForPermission(timed)) stopwatch.reload();
         }
     };
 
@@ -362,24 +229,7 @@ export default function StopwatchScreen() {
             return;
         }
         if (studySubjectKey(running.subject) === studySubjectKey(planned.subject)) return;
-        const tappedAtMs = Date.now();
-        const short = finishStopwatch(running, tappedAtMs).studyMs < MIN_SESSION_MS;
-        confirm(
-            l('Derse geç', 'Switch subject'),
-            short
-                ? l(
-                    `${running.subject} çalışması beş dakikadan kısa olduğu için kaydedilmeyecek ve silinecek. ${planned.subject} başlatılsın mı?`,
-                    `The ${running.subject} session is shorter than five minutes, so it will be deleted, not saved. Start ${planned.subject}?`,
-                )
-                : l(
-                    `${running.subject} çalışması kaydedilip ${planned.subject} başlatılsın mı?`,
-                    `Save the ${running.subject} session and start ${planned.subject}?`,
-                ),
-            async () => {
-                if (await saveFinished(tappedAtMs)) await startSession(choice);
-            },
-            short ? { destructive: true, confirmLabel: l('Sil ve başlat', 'Delete and start') } : {},
-        );
+        switchTo(planned.subject, () => startSession(choice));
     };
 
     const handleSaveSession = async (draft: StudySessionDraft, recordId: number | null) => {
@@ -503,14 +353,10 @@ export default function StopwatchScreen() {
                 actions={(
                     <>
                         <HeaderIconButton
-                            accessibilityLabel={!prefs.alertsEnabled
-                                ? l('Hatırlatmalar kapalı', 'Reminders off')
-                                : remindersBlocked
-                                    ? l('Hatırlatmalar yalnızca uygulamada: bildirim izni yok', 'Reminders in the app only: notifications are not allowed')
-                                    : l('Hatırlatmalar açık', 'Reminders on')}
+                            accessibilityLabel={remindersLabel}
                             onPress={() => setAlertsOpen(true)}
                         >
-                            <BellIcon color={colors.accent} size={24} muted={!prefs.alertsEnabled || remindersBlocked} />
+                            <BellIcon color={colors.accent} size={24} muted={!prefs.alertsEnabled || remindersInAppOnly} />
                         </HeaderIconButton>
                         <HeaderIconButton
                             accessibilityLabel={l('Çalışma Takvimi', 'Study Calendar')}
@@ -536,11 +382,12 @@ export default function StopwatchScreen() {
                     goalMinutes={prefs.dailyGoalMinutes}
                     running={running}
                     elapsed={elapsed}
+                    blockStatus={block?.status ?? null}
                     onStepGoal={(direction) => { attempt(() => stopwatch.updatePrefs((current) => ({ dailyGoalMinutes: stepDailyGoal(current.dailyGoalMinutes, direction) }))); }}
                     onStart={openStart}
                     onPause={async () => { if (await attempt(stopwatch.pause)) lightHaptic(); }}
                     onResume={async () => { if (await attempt(stopwatch.resume)) lightHaptic(); }}
-                    onFinish={handleFinish}
+                    onFinish={finish}
                 />
 
                 {signal ? (
@@ -585,8 +432,9 @@ export default function StopwatchScreen() {
                         live={running && elapsed
                             ? {
                                 program: running.program,
-                                programIndex: running.program ? programPhasePosition(running.program, 'study', elapsed.studyMs)?.index : undefined,
-                                blockMs: stopwatchBlockElapsed(running, nowMs),
+                                programIndex: block?.programIndex,
+                                progress: block?.progress ?? null,
+                                status: block?.status ?? null,
                                 subject: running.subject,
                                 kind: running.kind,
                                 pass: running.pass,
@@ -598,12 +446,12 @@ export default function StopwatchScreen() {
                                 note: running.note,
                             }
                             : null}
-                        focusMinutes={running ? stopwatchBlockMinutes({ ...running, studyMs: elapsed?.studyMs, phase: 'study' }, prefs) : prefs.focusMinutes}
-                        // The break now running, or the next one: counted from the breaks already finished.
-                        breakMinutes={running ? stopwatchBlockMinutes({ ...running, phase: 'break' }, prefs) : prefs.breakMinutes}
                         onOpenExamSettings={() => setExamOpen(true)}
                         onSessionMenu={setMenuSession}
-                        onEditLiveNote={() => setNoteOpen(true)}
+                        onEditLive={() => {
+                            loadRecentSubjects();
+                            setDetailsOpen(true);
+                        }}
                         onProgramChange={(program) => { void attempt(() => stopwatch.setProgram(program)); }}
                         onOpenCalendar={openCalendar}
                         todayPlans={todayPlans}
@@ -642,13 +490,14 @@ export default function StopwatchScreen() {
                 onClose={() => setEditor(null)}
                 onSave={handleSaveSession}
             />
-            <RunningNoteSheet
-                visible={noteOpen && running !== null}
-                subject={running?.subject ?? ''}
-                note={running?.note ?? ''}
-                onClose={() => setNoteOpen(false)}
-                onSave={async (note) => {
-                    if (await attempt(() => stopwatch.setNote(note))) setNoteOpen(false);
+            <RunningSessionSheet
+                visible={detailsOpen && running !== null}
+                session={running}
+                recentSubjects={recentSubjects}
+                passOf={passOf}
+                onClose={() => setDetailsOpen(false)}
+                onSave={async (details) => {
+                    if (await attempt(() => stopwatch.setDetails(details))) setDetailsOpen(false);
                 }}
             />
             <StopwatchSettingsSheet

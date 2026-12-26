@@ -249,6 +249,8 @@ interface DockItemProps {
     accessibilityLabel?: string;
     /** A 24-point icon in `colors.textPrimary`. */
     icon: React.ReactNode;
+    /** Something behind this button is under way (the stopwatch runs): its caption takes the accent. */
+    active?: boolean;
     onPress: () => void;
 }
 
@@ -260,7 +262,7 @@ interface DockItemProps {
 const WEB_CAPTION = Platform.OS === 'web' ? ({ whiteSpace: 'nowrap' } as object) : null;
 
 /** One shortcut of a `Dock`: an icon over a one-line caption, sinking under the finger. */
-export function DockItem({ label, accessibilityLabel, icon, onPress }: DockItemProps) {
+export function DockItem({ label, accessibilityLabel, icon, active = false, onPress }: DockItemProps) {
     const colors = useThemeColors();
     const { fontSize, maxFontSizeMultiplier } = useCaptionSize();
     return (
@@ -274,7 +276,7 @@ export function DockItem({ label, accessibilityLabel, icon, onPress }: DockItemP
         >
             {icon}
             <Text
-                style={[styles.caption, WEB_CAPTION, { color: colors.textSecondary, fontSize }]}
+                style={[styles.caption, WEB_CAPTION, { color: active ? colors.accent : colors.textSecondary, fontSize }]}
                 numberOfLines={Platform.OS === 'web' ? undefined : 1}
                 maxFontSizeMultiplier={maxFontSizeMultiplier}
                 adjustsFontSizeToFit

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-vi.mock('react-native', () => ({ AppState: { addEventListener: () => ({ remove: () => undefined }) } }));
+vi.mock('react-native', () => ({ Platform: { OS: 'ios' }, AppState: { addEventListener: () => ({ remove: () => undefined }) } }));
 vi.mock('expo-router', () => ({ useFocusEffect: () => undefined }));
-vi.mock('./stopwatchNotifications', () => ({ getStopwatchAlertPermission: vi.fn(), stopwatchAlertsSupported: () => true }));
-import { remindersDueBetween, systemShowsReminders } from '../hooks/useStopwatchInAppSignal';
+vi.mock('./stopwatchNotifications', () => ({ getStopwatchAlertPermission: vi.fn(), requestStopwatchAlertPermission: vi.fn(), stopwatchAlertsSupported: () => true }));
+import { remindersDueBetween, shouldAskForReminders, systemShowsReminders } from '../hooks/useStopwatchInAppSignal';
 import { pauseStopwatch, startStopwatch, stopwatchReminders } from './stopwatch';
 import { stopwatchAlertCopy } from './stopwatchAlertCopy';
 
@@ -25,11 +25,23 @@ describe('the Kronometre\'s own reminder signal (L9)', () => {
         expect(due.map((alert) => alert.kind)).toEqual(['break', 'breakOver', 'breakOver', 'breakOver']);
     });
 
-    it('says the system shows reminders only when they are allowed', () => {
+    it('counts a reminder as shown by the system only when it is seen and heard, not filed quietly', () => {
         expect(systemShowsReminders({ state: 'granted', canAskAgain: false })).toBe(true);
-        expect(systemShowsReminders({ state: 'limited', canAskAgain: true })).toBe(true);
+        expect(systemShowsReminders({ state: 'limited', canAskAgain: true })).toBe(false);
         expect(systemShowsReminders({ state: 'denied', canAskAgain: false })).toBe(false);
         expect(systemShowsReminders(null)).toBe(false);
+    });
+
+    it('asks for permission on starting a timed program only while the prompt can still appear', () => {
+        expect(shouldAskForReminders({ state: 'undetermined', canAskAgain: true }, true, true)).toBe(true);
+        expect(shouldAskForReminders({ state: 'limited', canAskAgain: true }, true, true)).toBe(true);
+        expect(shouldAskForReminders({ state: 'limited', canAskAgain: false }, true, true)).toBe(false);
+        expect(shouldAskForReminders({ state: 'denied', canAskAgain: false }, true, true)).toBe(false);
+        expect(shouldAskForReminders({ state: 'granted', canAskAgain: false }, true, true)).toBe(false);
+        // Not with the reminders off, and not for the free mode, which has none.
+        expect(shouldAskForReminders({ state: 'undetermined', canAskAgain: true }, false, true)).toBe(false);
+        expect(shouldAskForReminders({ state: 'undetermined', canAskAgain: true }, true, false)).toBe(false);
+        expect(shouldAskForReminders(null, true, true)).toBe(false);
     });
 
     it('schedules the "still running?" reminder when the stopwatch starts to look forgotten', () => {

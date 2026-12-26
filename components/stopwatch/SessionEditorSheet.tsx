@@ -10,6 +10,8 @@ import {
     clampBreakCount,
     draftFromManualEntry,
     formatGoalClock,
+    formatStudyTotal,
+    freeEntrySpan,
     manualSessionProblem,
     overlappingSession,
     type ManualSessionProblem,
@@ -34,8 +36,7 @@ import { studyTypeLabel } from './StudyTypeChips';
 import TimePickerPanel from './TimePickerPanel';
 
 const MINUTE_MS = 60_000;
-const HOUR_MS = 60 * MINUTE_MS;
-const DAY_MS = 24 * HOUR_MS;
+const DAY_MS = 24 * 60 * MINUTE_MS;
 /** Longest total break the form steps to: the longest a session may span. */
 const MAX_BREAK_MINUTES = 24 * 60;
 
@@ -43,8 +44,8 @@ export interface SessionEditorInitial {
     /** The stored session being corrected, or null for a new session filled in from `fromStopwatch`. */
     recordId: number | null;
     /**
-     * The running stopwatch, left forgotten with under five minutes of study, being corrected into
-     * a session: saving replaces the stopwatch, so it is not taken for an overlapping session.
+     * The running stopwatch, which measured under five minutes of study, being corrected into a
+     * session: saving replaces the stopwatch, so it is not taken for an overlapping session.
      */
     fromStopwatch?: boolean;
     subject: string;
@@ -109,10 +110,20 @@ export function wheelStartMs(editedStartMs: number | null, nowMs: number = Date.
     return Math.min(dayAgo, new Date(edited.getFullYear(), edited.getMonth(), edited.getDate()).getTime());
 }
 
-/** A new entry opens as the hour that has just ended, so the form is valid as it opens. */
+/** A new entry opens as the last hour no session takes up, the one the stopwatch is timing included. */
 export function newEntrySpan(nowMs: number = Date.now()): { startMs: number; endMs: number } {
-    const endMs = startOfMinute(nowMs);
-    return { startMs: endMs - HOUR_MS, endMs };
+    let taken: Pick<SessionSpan, 'startMs' | 'endMs'>[] = [];
+    try {
+        const running = loadRunningStopwatch();
+        taken = [
+            ...fetchStudySessionsBetween(nowMs - DAY_MS, nowMs),
+            ...(running ? [{ startMs: running.startedAtMs, endMs: nowMs }] : []),
+        ];
+    } catch (error) {
+        // The form still opens; saving checks the other sessions again.
+        console.warn('[Stopwatch] free time lookup failed:', error);
+    }
+    return freeEntrySpan(nowMs, taken);
 }
 
 export default function SessionEditorSheet({
@@ -124,7 +135,7 @@ export default function SessionEditorSheet({
     onClose,
     onSave,
 }: SessionEditorSheetProps) {
-    const { l, localeTag } = useI18n();
+    const { l, locale, localeTag } = useI18n();
     const colors = useThemeColors();
     const savingRef = useRef(false);
     const [saving, setSaving] = useState(false);
@@ -194,7 +205,7 @@ export default function SessionEditorSheet({
             case 'break': return l('Mola süresi, başlangıç ile bitiş arasındaki süreyi aşamaz.', 'The breaks cannot be longer than the session.');
             case 'breakCount': return l('Mola süresi girildiği için mola sayısı sıfırdan büyük olmalıdır.', 'A break time is entered, so the number of breaks must be above zero.');
             default: return original?.fromStopwatch
-                ? l('Kronometre beş dakikadan kısa çalışma ölçtü. Bitişi çalışmayı bıraktığın saate getir.', 'The stopwatch measured under five minutes of study. Move the end to when you stopped studying.')
+                ? l('Kronometre beş dakikadan kısa çalışma ölçtü. Bitiş saatini veya toplam molayı düzelt.', 'The stopwatch measured under five minutes of study. Correct the end or the total break.')
                 : l('Molalar düşüldükten sonra en az 5 dakika çalışma kalmalı.', 'At least five minutes of study must be left after the breaks.');
         }
     };
@@ -281,6 +292,7 @@ export default function SessionEditorSheet({
                 setSubject(chosen);
                 // A new session continues the subject's pass; an edited one keeps its own.
                 if (recordId === null) setPass(passOf(chosen));
+                setPicker(null);
             }}
             onClose={() => setPicker(null)}
         />
@@ -320,8 +332,20 @@ export default function SessionEditorSheet({
             accessibilityHint={l('Tarih ve saat seçiciyi açar', 'Opens the date and time picker')}
         />
     );
-    const stepBreakMinutes = (direction: 1 | -1) => setBreakMs(Math.max(0, Math.min(MAX_BREAK_MINUTES, breakMinutes + direction)) * MINUTE_MS);
-    const stepBreakCount = (direction: 1 | -1) => setBreakCount((current) => clampBreakCount(current + direction));
+    // Break time belongs to at least one break, and no break has none, so the two follow each other
+    // over zero instead of the form refusing what was entered.
+    const stepBreakMinutes = (direction: 1 | -1) => {
+        const minutes = Math.max(0, Math.min(MAX_BREAK_MINUTES, breakMinutes + direction));
+        setBreakMs(minutes * MINUTE_MS);
+        if (minutes > 0 && breakCount === 0) setBreakCount(1);
+    };
+    const stepBreakCount = (direction: 1 | -1) => {
+        const count = clampBreakCount(breakCount + direction);
+        setBreakCount(count);
+        if (count === 0) setBreakMs(0);
+    };
+    // Untouched times keep the study time as stored, as saving does.
+    const studyMs = measuredTimesUnchanged && original ? original.studyMs : Math.max(0, endMs - startMs - breakMs);
 
     return (
         <AppSheet
@@ -365,36 +389,21 @@ export default function SessionEditorSheet({
                     {timeRow('start', l('Çalışma başlangıcı', 'Start'), startMs)}
                     {timeRow('end', l('Çalışma bitişi', 'End'), endMs)}
                 </Card>
-                <Notice tone="info">
-                    {original?.fromStopwatch ? (
-                        <Text style={[Type.caption, { color: colors.textPrimary }]}>
-                            {l(
-                                'Kronometre molada açık kaldığı için beş dakikadan kısa çalışma ölçtü. Çalışma bitişini, çalışmayı bıraktığın saate getir; kaydedince kronometre kapanır.',
-                                'The stopwatch was left on a break, so it measured under five minutes of study. Move the end to when you stopped studying; saving stops the stopwatch.',
-                            )}
+                {original?.fromStopwatch || recordId === null ? (
+                    <Notice tone="info">
+                        <Text style={[Type.caption, { color: original?.fromStopwatch ? colors.textPrimary : colors.textSecondary }]}>
+                            {original?.fromStopwatch
+                                ? l(
+                                    'Kronometre beş dakikadan kısa çalışma ölçtü. Bitiş saatini ve toplam molayı gerçekte olduğu gibi düzelt; kaydedince kronometre kapanır.',
+                                    'The stopwatch measured under five minutes of study. Correct the end and the total break to what they really were; saving stops the stopwatch.',
+                                )
+                                : l(
+                                    'Yalnızca son 24 saat içinde başladığın bir çalışmayı ekleyebilirsin. Eklediğin çalışma günlük hedefine, takvimine ve çalışma serine sayılır.',
+                                    'You can add a session that started within the last 24 hours. It counts towards your daily goal, calendar and streak.',
+                                )}
                         </Text>
-                    ) : null}
-                    {recordId === null && !original?.fromStopwatch ? (
-                        <Text style={[Type.caption, { color: colors.textSecondary }]}>
-                            {l(
-                                'Yalnızca son 24 saat içinde başladığın bir çalışmayı ekleyebilirsin.',
-                                'You can add a session that started within the last 24 hours.',
-                            )}
-                        </Text>
-                    ) : null}
-                    <Text style={[Type.caption, { color: colors.textSecondary }]}>
-                        {l(
-                            'Çalışma süren, başlangıç ile bitiş arasındaki süreden toplam mola çıkarılarak hesaplanır.',
-                            'Your study time is the time from start to end less the total break.',
-                        )}
-                    </Text>
-                    <Text style={[Type.caption, { color: colors.textSecondary }]}>
-                        {l(
-                            'Elle eklediğin çalışmalar da günlük hedefine, takvimine ve çalışma serine sayılır.',
-                            'Sessions you add by hand count towards your daily goal, calendar and streak too.',
-                        )}
-                    </Text>
-                </Notice>
+                    </Notice>
+                ) : null}
                 <Card divided>
                     <ValueRow label={l('Mola sayısı', 'Breaks')}>
                         <Stepper
@@ -418,6 +427,11 @@ export default function SessionEditorSheet({
                             canIncrement={breakMinutes < MAX_BREAK_MINUTES}
                         />
                     </ValueRow>
+                    <ValueRow
+                        label={l('Çalışma süresi', 'Study time')}
+                        summary={l('Başlangıç ile bitiş arasından mola çıkarılır.', 'The time from start to end less the break.')}
+                        value={formatStudyTotal(studyMs, locale)}
+                    />
                 </Card>
 
                 <View style={styles.noteSection}>

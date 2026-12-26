@@ -16,6 +16,7 @@ import type { DeckTreeNode } from '../lib/deckManager';
 import { getDeckDisplayName } from '../lib/models';
 import { localizeTopicName } from '../lib/i18n';
 import { useI18n } from '../hooks/useI18n';
+import { useRunningStopwatchCaption } from '../hooks/useRunningStopwatchCaption';
 import InfoCircleGlyph from './InfoCircleGlyph';
 import CardsGlyph from './CardsGlyph';
 import StatsGlyph from './StatsGlyph';
@@ -71,6 +72,7 @@ function DeckFolderIcon({ color, root = false }: { color: string; root?: boolean
 
 export function Sidebar(props: SidebarProps) {
     const { t, l, locale } = useI18n();
+    const runningStopwatch = useRunningStopwatchCaption();
     const colors = useThemeColors();
     const styles = useMemo(() => createStyles(colors), [colors]);
     const {
@@ -307,10 +309,13 @@ export function Sidebar(props: SidebarProps) {
                 </View>
 
                 <Button
-                    label={l('Kronometre', 'Stopwatch')}
+                    label={runningStopwatch
+                        ? `${l('Kronometre', 'Stopwatch')} · ${runningStopwatch.caption}`
+                        : l('Kronometre', 'Stopwatch')}
+                    accessibilityLabel={runningStopwatch ? `${l('Kronometre', 'Stopwatch')}. ${runningStopwatch.spoken}` : undefined}
                     variant="secondary"
                     size="compact"
-                    icon={<StopwatchIcon color={colors.textSecondary} size={16} />}
+                    icon={<StopwatchIcon color={runningStopwatch ? colors.accent : colors.textSecondary} size={16} />}
                     onPress={() => navigate('/stopwatch')}
                     style={styles.settingsBtn}
                 />

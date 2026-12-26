@@ -35,8 +35,9 @@ export function stopwatchActivityContent(
     const l = (turkish: string, english: string) => (locale === 'tr' ? turkish : english);
     const onBreak = state.phase === 'break';
     // A programme studied straight through has one end after another: show the one still ahead.
-    const ends = stopwatchAlerts(state, prefs).filter((alert) => alert.kind !== 'breakOver').map((alert) => alert.atMs);
-    const endMs = ends.find((atMs) => atMs > nowMs) ?? ends[ends.length - 1] ?? null;
+    const ends = stopwatchAlerts(state, prefs).filter((alert) => alert.kind !== 'breakOver');
+    const end = ends.find((alert) => alert.atMs > nowMs) ?? ends[ends.length - 1];
+    const endMs = end?.atMs ?? null;
     const status = onBreak ? l('Mola', 'Break') : l('Çalışma', 'Study');
     return {
         onBreak,
@@ -50,7 +51,9 @@ export function stopwatchActivityContent(
         ) : null,
         endMs,
         endLabel: l('Bitiş', 'Ends'),
-        dueLabel: onBreak ? l('Mola süren bitti', 'Your break is over') : l('Çalışma süresi doldu', 'Study time is up'),
+        dueLabel: onBreak
+            ? l('Mola süren bitti', 'Your break is over')
+            : end?.kind === 'done' ? l('Programın tamamlandı', 'Program complete') : l('Çalışma süresi doldu', 'Study time is up'),
         // A block already over has nothing left to announce but the forgotten stopwatch.
         staleMs: endMs !== null && endMs > nowMs ? endMs : forgottenAtMs(state),
         staleLabel: l('Kronometre hâlâ açık', 'The stopwatch is still running'),

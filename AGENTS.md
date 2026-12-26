@@ -30,7 +30,8 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
 - Kronometre (study stopwatch, opened from the deck list's bottom bar and the Statistics streak
   card): `lib/stopwatch.ts` (pure state machine, preferences, display), `lib/stopwatchStore.ts`
   (the `study_sessions` table, its preferences and the running stopwatch),
-  `lib/stopwatchNotifications*.ts` (block reminders);
+  `lib/stopwatchNotifications*.ts` (block reminders), `lib/stopwatchBlockStatus.ts` (time left, in
+  words), `lib/manualSession.ts` (hand entry), `components/stopwatch/useFinishFlow.ts` (how a session ends);
   its Live Activity (lock screen, Dynamic Island): `lib/stopwatchActivity.ts` (what it says, when one
   starts or ends), `lib/stopwatchActivitySync.ts`, `hooks/useStopwatchActivitySync.ts`;
   `lib/studyCalendar.ts` merges its sessions with card sessions for the timeline and the calendar.

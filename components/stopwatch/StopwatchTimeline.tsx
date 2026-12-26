@@ -37,12 +37,10 @@ interface StopwatchTimelineProps {
     examHidden: boolean;
     onShowExam: () => void;
     live: LiveSession | null;
-    /** Length of a study block and of a break, which the running session's card counts against. */
-    focusMinutes: number;
-    breakMinutes: number;
     onOpenExamSettings: () => void;
     onSessionMenu: (session: StudySession) => void;
-    onEditLiveNote: () => void;
+    /** Opens the running session's subject, type and note. */
+    onEditLive: () => void;
     onProgramChange?: (program: StopwatchProgram) => void;
     onOpenCalendar: () => void;
     /** Today's blocks from "Çalışma Planlama". */
@@ -73,11 +71,9 @@ export default function StopwatchTimeline({
     examHidden,
     onShowExam,
     live,
-    focusMinutes,
-    breakMinutes,
     onOpenExamSettings,
     onSessionMenu,
-    onEditLiveNote,
+    onEditLive,
     onProgramChange,
     onOpenCalendar,
     todayPlans,
@@ -157,9 +153,7 @@ export default function StopwatchTimeline({
                     {index === 0 && live ? (
                         <LiveSessionCard
                             live={live}
-                            focusMinutes={focusMinutes}
-                            breakMinutes={breakMinutes}
-                            onEditNote={onEditLiveNote}
+                            onEdit={onEditLive}
                             onProgramChange={onProgramChange}
                         />
                     ) : null}

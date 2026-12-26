@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { appendProgramSession, normalizeStopwatchProgram, programPhasePosition, stepProgramMinutes, stopwatchBlockMinutes } from './stopwatchProgram';
-import { startStopwatch, pauseStopwatch, resumeStopwatch, parseRunningStopwatch, nextStopwatchAlert, normalizeStopwatchPrefs, stopwatchBlockElapsed, stopwatchAlerts } from './stopwatch';
+import { startStopwatch, pauseStopwatch, resumeStopwatch, parseRunningStopwatch, nextStopwatchAlert, normalizeStopwatchPrefs, stopwatchAlertContent, stopwatchBlockElapsed, stopwatchAlerts } from './stopwatch';
+import { stopwatchAlertCopy } from './stopwatchAlertCopy';
 
 const T0 = 1_800_000_000_000;
 const MINUTE = 60_000;
@@ -107,4 +108,13 @@ it('shows a break run past its end as that break\'s overrun, not as time in the 
     const back = resumeStopwatch(onBreak, T0 + 38 * MINUTE);
     expect(stopwatchBlockMinutes({ ...back, phase: 'break' }, prefs)).toBe(10);
     expect(stopwatchBlockElapsed(pauseStopwatch(back, T0 + 80 * MINUTE), T0 + 80 * MINUTE)).toBe(3 * MINUTE);
+});
+
+it('says the program is done after its last block, and to take a break after the others', () => {
+    const state = startStopwatch('Anatomi', 1, T0, 'pass', { mode: 'sessions', studyMinutes: [30, 30], breakMinutes: [10] });
+    const alerts = stopwatchAlerts(state, { focusMinutes: 50, breakMinutes: 10 });
+    expect(alerts.map((alert) => alert.kind)).toEqual(['focus', 'done']);
+    const copy = stopwatchAlertCopy('tr', state);
+    expect(stopwatchAlertContent(alerts[1], copy).title).toBe('Çalışma programın tamamlandı');
+    expect(stopwatchAlertContent(alerts[0], copy).title).not.toBe(stopwatchAlertContent(alerts[1], copy).title);
 });

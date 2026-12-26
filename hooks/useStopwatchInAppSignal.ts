@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import {
     stopwatchAlertContent,
@@ -10,6 +10,7 @@ import {
 } from '../lib/stopwatch';
 import {
     getStopwatchAlertPermission,
+    requestStopwatchAlertPermission,
     stopwatchAlertsSupported,
     type StopwatchAlertPermission,
 } from '../lib/stopwatchNotifications';
@@ -19,9 +20,22 @@ export interface StopwatchSignal {
     body: string;
 }
 
-/** Whether a reminder the system was asked for will actually be shown. */
+/**
+ * Whether a reminder the system was asked for will be seen and heard as it falls due. A quiet
+ * ("limited") permission only files it in the notification list, so the screen shows its own too.
+ */
 export function systemShowsReminders(permission: StopwatchAlertPermission | null): boolean {
-    return permission !== null && (permission.state === 'granted' || permission.state === 'limited');
+    return permission?.state === 'granted';
+}
+
+/** Whether starting a timed program should ask iPhone for permission: only while its prompt can still appear. */
+export function shouldAskForReminders(
+    permission: StopwatchAlertPermission | null,
+    alertsEnabled: boolean,
+    timed: boolean,
+): boolean {
+    if (!alertsEnabled || !timed || permission === null) return false;
+    return permission.state === 'undetermined' || (permission.state === 'limited' && permission.canAskAgain);
 }
 
 /**
@@ -92,5 +106,20 @@ export function useStopwatchInAppSignal(
     const phaseKey = running ? `${running.phase}:${running.phaseStartedAtMs}` : null;
     useEffect(() => { setSignal(null); }, [phaseKey]);
 
-    return { signal, dismissSignal: () => setSignal(null), permission, systemShows };
+    /**
+     * The learner has just started a program with set times: on iPhone, ask for the permission its
+     * reminders need, once. True when the prompt was shown, so the reminders can be set again.
+     */
+    const askForPermission = async (timed: boolean): Promise<boolean> => {
+        if (Platform.OS !== 'ios' || !shouldAskForReminders(permission, prefs.alertsEnabled, timed)) return false;
+        try {
+            setPermission(await requestStopwatchAlertPermission());
+            return true;
+        } catch (error) {
+            console.warn('[Stopwatch] permission request failed:', error);
+            return false;
+        }
+    };
+
+    return { askForPermission, signal, dismissSignal: () => setSignal(null), permission, systemShows };
 }

@@ -65,7 +65,7 @@ describe('live stopwatch actions', () => {
         const actions = api;
         await act(async () => { await actions.start('Anatomi', 2, 'video'); });
         vi.setSystemTime(T0 + 30 * MINUTE);
-        await act(async () => { await Promise.all([actions.pause(), actions.pause(), actions.setNote('Kemikler')]); });
+        await act(async () => { await Promise.all([actions.pause(), actions.pause(), actions.setDetails({ subject: 'Anatomi', kind: 'video', pass: 2, note: 'Kemikler' })]); });
         expect(api.running).toMatchObject({ phase: 'break', breakCount: 1, studyMs: 30 * MINUTE, note: 'Kemikler' });
         vi.setSystemTime(T0 + 35 * MINUTE);
         await act(async () => { await actions.resume(); });
@@ -76,10 +76,21 @@ describe('live stopwatch actions', () => {
         await act(async () => { await api.start('Anatomi', 1, 'pass'); });
         const actions = api;
         vi.setSystemTime(T0 + 10 * MINUTE);
-        await act(async () => { await Promise.all([actions.finish(), actions.pause(), actions.setNote('late'), actions.finish()]); });
+        await act(async () => { await Promise.all([actions.finish(), actions.pause(), actions.setDetails({ subject: 'Anatomi', kind: 'pass', pass: 1, note: 'late' }), actions.finish()]); });
         expect(api.running).toBeNull();
         expect(loadRunningStopwatch()).toBeNull();
         expect(readStudySessionsForBackup()).toHaveLength(1);
+    });
+
+    it('corrects the running session\'s subject and type without touching its time, and offers them next time', async () => {
+        await act(async () => { await api.start('Anatomi', 1, 'pass'); });
+        vi.setSystemTime(T0 + 20 * MINUTE);
+        await act(async () => { await api.setDetails({ subject: ' Fizyoloji ', kind: 'video', pass: 3, note: 'Kalp' }); });
+        expect(api.running).toMatchObject({ subject: 'Fizyoloji', kind: 'video', pass: 3, note: 'Kalp', startedAtMs: T0, touchedAtMs: T0 + 20 * MINUTE });
+        expect(api.elapsed?.studyMs).toBe(20 * MINUTE);
+        expect(loadStopwatchPrefs().plan).toMatchObject({ subject: 'Fizyoloji', kind: 'video', pass: 3 });
+        await act(async () => { await api.finish(); });
+        expect(readStudySessionsForBackup()[0]).toMatchObject({ subject: 'Fizyoloji', studyMs: 20 * MINUTE });
     });
 
     it('keeps earlier preference edits made within the same render', async () => {

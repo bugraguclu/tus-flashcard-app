@@ -67,7 +67,6 @@ test('stopwatch: a past session can be added by hand and cleared again', async (
     await visible(page.getByLabel('Geçmiş çalışma ekle')).click();
     await visible(page.getByLabel(/^Ders: /)).click();
     await visible(page.getByRole('radio', { name: 'Patoloji', exact: true })).click();
-    await visible(page.getByRole('button', { name: 'Kapat', exact: true })).click();
     await expect(visible(page.getByLabel('Ders: Patoloji'))).toBeVisible();
     await visible(page.getByRole('dialog').getByRole('button', { name: 'Çalışma ekle', exact: true })).click();
     await expect(visible(page.getByLabel(/^Bugün toplam çalışma [1-9]/))).toBeVisible();
@@ -94,4 +93,35 @@ test('study plan: a simple plan is saved, listed and deleted', async ({ page }) 
     await visible(page.getByRole('button', { name: /[Pp]lanı sil/ })).click();
     await visible(page.getByRole('alert')).getByRole('button').last().click();
     await expect(page.getByRole('button', { name: /^Sabah tekrarı/ }).locator('visible=true')).toHaveCount(0);
+});
+
+test('stopwatch: the deck list shows it running, and a wrong subject is corrected while it runs', async ({ page }) => {
+    await startFresh(page);
+    await visible(page.getByLabel('Kronometreyi aç')).click();
+    await startStopwatch(page);
+    await page.clock.fastForward('25:00');
+    // The first fixed program is 60 / 15 minutes.
+    await expect(visible(page.getByText('Molaya 35 dk', { exact: true }))).toBeVisible();
+    await visible(page.getByLabel('Çalışan oturumun dersini, türünü ve notunu düzenle')).click();
+    await visible(page.getByRole('button', { name: /^Ders: / })).click();
+    await visible(page.getByRole('radio', { name: 'Patoloji', exact: true })).click();
+    await visible(page.getByRole('dialog').getByRole('button', { name: 'Kaydet', exact: true })).click();
+    await expect(visible(page.getByLabel(/^Şu an Patoloji/))).toBeVisible();
+    await visible(page.getByLabel('Geri dön')).click();
+    await expect(visible(page.getByLabel('Kronometreyi aç. Patoloji çalışılıyor, 25 dk'))).toBeVisible();
+});
+
+test('stopwatch: a session left on its break can be corrected instead of deleted', async ({ page }) => {
+    await startFresh(page);
+    await visible(page.getByLabel('Kronometreyi aç')).click();
+    await startStopwatch(page);
+    await page.clock.fastForward('02:00');
+    await visible(page.getByLabel('Mola ver')).click();
+    await page.clock.fastForward('30:00');
+    await visible(page.getByLabel('Çalışmayı sonlandır ve kaydet')).click();
+    await page.getByRole('button', { name: 'Süreyi düzelt' }).click();
+    await visible(page.getByLabel('Bir mola az')).click();
+    await visible(page.getByRole('button', { name: 'Kaydet ve kronometreyi kapat' })).click();
+    await expect(visible(page.getByLabel(/^Bugün toplam çalışma 32 dk/))).toBeVisible();
+    await expect(visible(page.getByRole('button', { name: 'Kronometreyi başlat' }))).toBeVisible();
 });

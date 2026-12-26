@@ -50,7 +50,8 @@ import { alert, confirm } from '../lib/confirm';
 import { dayNumberToYmd, localDayNumber, ymdToLocalDayNumber } from '../lib/ankiState';
 import { getStudiedDaysBetween } from '../lib/reviewLogger';
 import type { StudySessionDraft } from '../lib/stopwatch';
-import { deleteStudySession, loadStopwatchPrefs, updateStudySession } from '../lib/stopwatchStore';
+import { loadStopwatchPrefs } from '../lib/stopwatchStore';
+import { deleteStudySessionDurably, saveStudySessionDurably } from '../lib/stopwatchWrites';
 import { readStudyPlansForDisplay } from '../lib/studyPlanStore';
 import { plansOnDay, type StudyPlanBlock } from '../lib/studyPlans';
 import {
@@ -399,10 +400,10 @@ export default function StudyCalendarScreen() {
     }, [l, locale, localeTag]);
 
     // The session is corrected over the calendar, which refreshes in place once it is saved.
-    const handleSaveEdit = useCallback((draft: StudySessionDraft, recordId: number | null) => {
+    const handleSaveEdit = useCallback(async (draft: StudySessionDraft, recordId: number | null) => {
         if (recordId === null) return;
         try {
-            updateStudySession(recordId, draft);
+            await saveStudySessionDurably(draft, recordId);
             setEditing(null);
             invalidateCollection();
         } catch (saveError) {
@@ -467,9 +468,9 @@ export default function StudyCalendarScreen() {
                     confirm(
                         l('Oturum silinsin mi?', 'Delete this session?'),
                         l(`${session.subject} oturumu kalıcı olarak silinecek.`, `The ${session.subject} session will be deleted for good.`),
-                        () => {
+                        async () => {
                             try {
-                                deleteStudySession(recordId);
+                                await deleteStudySessionDurably(recordId);
                                 invalidateCollection();
                             } catch (deleteError) {
                                 console.warn('[StudyCalendar] delete failed:', deleteError);

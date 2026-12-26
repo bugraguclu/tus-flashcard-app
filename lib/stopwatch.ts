@@ -14,7 +14,6 @@ import { MAX_BREAK_SPANS, normalizeBreakSpans, validBreakSpans, type StudyBreakS
 import { normalizeStudyPet, type StudyPet } from './pets';
 
 const MINUTE_MS = 60_000;
-const DAY_MS = 86_400_000;
 
 /** Longest subject name kept; a deck-length name is still readable on a session card. */
 export const MAX_SUBJECT_LENGTH = 80;
@@ -24,10 +23,6 @@ export const MAX_STUDY_PASS = 20;
 export const LISTED_STUDY_PASSES = 8;
 /** A stopwatch stopped sooner than this is discarded rather than saved as a session. */
 export const MIN_SESSION_MS = 5 * MINUTE_MS;
-/** A newly entered session also needs five minutes of active study. */
-export const MIN_MANUAL_STUDY_MS = 5 * MINUTE_MS;
-/** Longest session one hand entry may hold, from its start to its end. */
-export const MAX_MANUAL_SESSION_MS = DAY_MS;
 /** Longest study note ("Çalışma Notu"), in UTF-16 units as the text field counts them. */
 export const MAX_STUDY_NOTE_LENGTH = 100;
 /** Most breaks ("Mola Sayısı") one session records. */
@@ -193,6 +188,22 @@ export function setStopwatchNote(state: RunningStopwatch, note: string): Running
     return { ...state, note: normalizeStudyNote(note) };
 }
 
+/**
+ * Correct what the running session is: its subject, type and pass, and its note. The time measured
+ * so far stays with it, so a stopwatch started on the wrong subject need not be stopped.
+ */
+export function setStopwatchDetails(
+    state: RunningStopwatch,
+    details: Pick<RunningStopwatch, 'subject' | 'kind' | 'pass' | 'note'>,
+): RunningStopwatch {
+    return {
+        ...setStopwatchNote(state, details.note),
+        subject: normalizeSubjectName(details.subject) || state.subject,
+        kind: normalizeStudyKind(details.kind),
+        pass: clampPass(details.pass),
+    };
+}
+
 /** Time in the current phase. A clock set backwards counts as no time rather than negative time. */
 function currentPhaseMs(state: RunningStopwatch, nowMs: number): number {
     return Math.max(0, nowMs - state.phaseStartedAtMs);
@@ -255,8 +266,10 @@ export function stopwatchBlockElapsed(state: RunningStopwatch, nowMs: number): n
         }
         // A break stays the break it began as: running past its end is that break's overrun
         // ("Mola aşımı"), which the next break then gives back, not time already in the next one.
+        // Once every planned break is used up, a further one is a break of its own, as long as the
+        // last: it is not over the moment it starts.
         const atStart = programPhasePosition(state.program, 'break', state.breakMs);
-        return atStart ? atStart.elapsedMs + elapsed.phaseMs : elapsed.phaseMs;
+        return atStart && !atStart.completed ? atStart.elapsedMs + elapsed.phaseMs : elapsed.phaseMs;
     }
     return Math.max(0, state.phase === 'study'
         ? elapsed.studyMs - (state.programStudyOffsetMs ?? 0)
@@ -450,92 +463,17 @@ export function withStudySessionDefaults(row: StudySessionRow): StudySessionReco
 
 // --- Hand entry ("Geçmiş Çalışmanı Ekle") ---
 
-/**
- * A session as the hand-entry form holds it: when it started and ended, and the total break
- * ("Toplam Mola Süresi") inside that span. The study time is what the breaks leave of the span.
- */
-export interface ManualSessionEntry {
-    subject: string;
-    kind: StudyKind;
-    pass: number;
-    startMs: number;
-    endMs: number;
-    breakMs: number;
-    breakCount: number;
-    note: string;
-}
-
-/**
- * `order`: it does not end after it starts. `future`: it ends later than now. `tooLong`: it spans
- * more than a day. `break`: the breaks are longer than the span. `tooShort`: less than a minute of
- * study is left once the breaks are taken out. `breakCount`: a total break is entered with no
- * break counted, which TUSBuddy refuses too ("Mola süresi girildiği için mola sayısı sıfırdan büyük
- * olmalıdır.").
- */
-export type ManualSessionProblem = 'order' | 'future' | 'tooLong' | 'break' | 'tooShort' | 'breakCount' | 'past';
-
-/**
- * What stops a hand entry from being saved, or null. The end may lie up to a minute past `nowMs`,
- * because the form's clocks show whole minutes and "now" is the minute that has just begun. The
- * break count is only checked when it is given.
- */
-export function manualSessionProblem(
-    entry: Pick<ManualSessionEntry, 'startMs' | 'endMs' | 'breakMs'> & { breakCount?: number },
-    nowMs: number,
-    allowPastStart = false,
-): ManualSessionProblem | null {
-    const spanMs = entry.endMs - entry.startMs;
-    if (!(spanMs > 0)) return 'order';
-    if (entry.endMs > nowMs + MINUTE_MS) return 'future';
-    if (spanMs > MAX_MANUAL_SESSION_MS) return 'tooLong';
-    if (!allowPastStart && entry.startMs < Math.floor(nowMs / MINUTE_MS) * MINUTE_MS - DAY_MS) return 'past';
-    if (!(entry.breakMs >= 0) || entry.breakMs > spanMs) return 'break';
-    if (spanMs - entry.breakMs < MIN_MANUAL_STUDY_MS) return 'tooShort';
-    if (entry.breakCount !== undefined && entry.breakCount <= 0 && entry.breakMs >= MINUTE_MS) return 'breakCount';
-    return null;
-}
-
-/** A span of time a session takes up, with the id of the stored session it belongs to, if any. */
-export interface SessionSpan {
-    id: number | null;
-    startMs: number;
-    endMs: number;
-}
-
-/**
- * The first of `sessions` whose time overlaps `[startMs, endMs)`, leaving out the session with
- * `excludeId` (the one being edited), or null. Sessions that only touch — one ending the minute
- * the other starts — do not overlap. A hand entry that overlaps another session would count the
- * same time twice, so the form refuses it, as TUSBuddy does ("…var olan başka bir çalışma ile
- * çakışıyor!").
- */
-export function overlappingSession<T extends SessionSpan>(
-    span: Pick<SessionSpan, 'startMs' | 'endMs'>,
-    sessions: readonly T[],
-    excludeId: number | null,
-): T | null {
-    for (const session of sessions) {
-        if (excludeId !== null && session.id === excludeId) continue;
-        if (session.startMs < span.endMs && span.startMs < session.endMs) return session;
-    }
-    return null;
-}
-
-/** The session a valid hand entry saves: its span less its breaks is the study time. */
-export function draftFromManualEntry(entry: ManualSessionEntry): StudySessionDraft {
-    const breakMs = Math.max(0, entry.breakMs);
-    return {
-        subject: entry.subject,
-        kind: entry.kind,
-        pass: entry.pass,
-        startMs: entry.startMs,
-        endMs: entry.endMs,
-        studyMs: Math.max(0, entry.endMs - entry.startMs - breakMs),
-        breakMs,
-        breakCount: entry.breakCount,
-        note: entry.note,
-    };
-}
+export {
+    MAX_MANUAL_SESSION_MS,
+    MIN_MANUAL_STUDY_MS,
+    draftFromManualEntry,
+    freeEntrySpan,
+    manualSessionProblem,
+    overlappingSession,
+    type ManualSessionEntry,
+    type ManualSessionProblem,
+    type SessionSpan,
+} from './manualSession';
 
 // --- Preferences ---
 
@@ -650,10 +588,11 @@ export function stepBlockMinutes(minutes: number, direction: 1 | -1, max: number
 
 export interface StopwatchAlert {
     /**
-     * `focus`: the study block is over, take a break. `break`: the break is over. `breakOver`: the
-     * break has run `overMinutes` past its end ("Mola süreni 3 dakika aştın").
+     * `focus`: the study block is over, take a break. `done`: the last block of an ordered program
+     * is over, and no break follows it. `break`: the break is over. `breakOver`: the break has run
+     * `overMinutes` past its end ("Mola süreni 3 dakika aştın").
      */
-    kind: 'focus' | 'break' | 'breakOver' | 'forgotten';
+    kind: 'focus' | 'done' | 'break' | 'breakOver' | 'forgotten';
     atMs: number;
     /** Minutes past the break's end; 0 for the other kinds. */
     overMinutes: number;
@@ -682,6 +621,9 @@ export function nextStopwatchAlert(
 export interface StopwatchAlertCopy {
     focusTitle: string;
     focusBody: string;
+    /** "Programın tamamlandı", for the last block of an ordered program; `focus` without it. */
+    doneTitle?: string;
+    doneBody?: string;
     breakTitle: string;
     breakBody: string;
     /** "Mola süreni 3 dakika aştın" for a break `minutes` past its end. */
@@ -694,7 +636,8 @@ export interface StopwatchAlertCopy {
 
 /** The title and body a reminder is shown with. */
 export function stopwatchAlertContent(alert: StopwatchAlert, copy: StopwatchAlertCopy): { title: string; body: string } {
-    if (alert.kind === 'focus') return { title: copy.focusTitle, body: copy.focusBody };
+    if (alert.kind === 'done' && copy.doneTitle) return { title: copy.doneTitle, body: copy.doneBody ?? '' };
+    if (alert.kind === 'focus' || alert.kind === 'done') return { title: copy.focusTitle, body: copy.focusBody };
     if (alert.kind === 'break') return { title: copy.breakTitle, body: copy.breakBody };
     if (alert.kind === 'forgotten') return { title: copy.forgottenTitle ?? '', body: copy.forgottenBody ?? '' };
     return { title: copy.breakOverTitle(alert.overMinutes), body: copy.breakOverBody };
@@ -711,9 +654,10 @@ export function stopwatchAlerts(
 ): StopwatchAlert[] {
     if (state.program?.mode === 'sessions' && state.phase === 'study') {
         let studyMs = 0;
+        const last = state.program.studyMinutes.length - 1;
         return state.program.studyMinutes.map((minutes, blockIndex) => {
             studyMs += minutes * MINUTE_MS;
-            return { kind: 'focus' as const, atMs: state.phaseStartedAtMs + studyMs - state.studyMs, overMinutes: 0, blockIndex };
+            return { kind: blockIndex === last ? 'done' as const : 'focus' as const, atMs: state.phaseStartedAtMs + studyMs - state.studyMs, overMinutes: 0, blockIndex };
         });
     }
     const first = nextStopwatchAlert(state, prefs);

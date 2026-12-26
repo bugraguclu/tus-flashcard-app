@@ -25,8 +25,8 @@ interface StopwatchAlertsSheetProps {
 
 /**
  * The bell: whether the Kronometre reminds the learner when a study block or a break is over,
- * and what the system currently allows. Turning reminders on asks for permission only here, from
- * the learner's own tap.
+ * and what the system currently allows. Permission is asked for from the learner's own tap only:
+ * here, or on starting a program with set times (`useStopwatchInAppSignal`).
  */
 export default function StopwatchAlertsSheet({ visible, prefs, onChange, onClose }: StopwatchAlertsSheetProps) {
     const { l } = useI18n();

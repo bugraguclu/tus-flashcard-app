@@ -6,8 +6,10 @@ import { useI18n } from '../../hooks/useI18n';
 import type { StopwatchProgram } from '../../lib/stopwatchProgram';
 import StopwatchProgramEditor from './StopwatchProgramEditor';
 import { IconButton } from '../ui/Button';
-import { blockProgress, formatStopwatchClock, type StudyKind } from '../../lib/stopwatch';
+import { formatStopwatchClock, type BlockProgress, type StudyKind } from '../../lib/stopwatch';
 import { formatClockHhMm, formatSessionDuration } from '../../lib/studyCalendar';
+import type { BlockStatusText } from '../../lib/stopwatchBlockStatus';
+import { PencilIcon } from '../ui/icons';
 import { BookIcon, CheckIcon } from './StopwatchIcons';
 import { studyTypeLabel } from './StudyTypeChips';
 import { SubjectTile } from './SubjectArt';
@@ -20,7 +22,9 @@ const MINUTE_MS = 60_000;
 export interface LiveSession {
     program?: StopwatchProgram;
     programIndex?: number;
-    blockMs?: number;
+    /** The current study block or break against its length, and in words; null when it has none. */
+    progress: BlockProgress | null;
+    status: BlockStatusText | null;
     subject: string;
     kind: StudyKind;
     pass: number;
@@ -35,42 +39,27 @@ export interface LiveSession {
 
 interface LiveSessionCardProps {
     live: LiveSession;
-    /** Length of a study block and of a break; 0 when that reminder is off. */
-    focusMinutes: number;
-    breakMinutes: number;
-    onEditNote: () => void;
+    /** Opens the session's subject, type and note. */
+    onEdit: () => void;
     onProgramChange?: (program: StopwatchProgram) => void;
 }
 
 /**
- * The session the stopwatch is timing, at the top of today as TUSBuddy shows it: the book beside
- * it for the session's note, the course's picture, its study and break so far, "Oturum süren"
- * (on a break, "Mola süren"), the note (or "İyi çalışmalar"; on a break, "Molanın keyfini
+ * The session the stopwatch is timing, at the top of today as TUSBuddy shows it: the pencil beside
+ * it for the session's subject, type and note (a tap on the card opens them too), the course's
+ * picture, its study and break so far, "Oturum süren" (on a break, "Mola süren"), the note (or "İyi çalışmalar"; on a break, "Molanın keyfini
  * çıkar") and how far the current study block or break has gone against its length — "%60 · 20
  * dk kaldı", "%100 · 15 dk aşıldı", "Mola aşımı: 3 dk" — with the start of its time range.
  */
-export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEditNote, onProgramChange }: LiveSessionCardProps) {
+export default function LiveSessionCard({ live, onEdit, onProgramChange }: LiveSessionCardProps) {
     const { l, locale } = useI18n();
     const colors = useThemeColors();
     const styles = timelineStyles(colors);
-    const progress = blockProgress(live.blockMs ?? live.phaseMs, live.onBreak ? breakMinutes : focusMinutes);
+    const progress = live.progress;
+    const status = live.status?.card ?? null;
     const type = studyTypeLabel(l, live.kind, live.pass);
     const barColor = live.onBreak ? colors.streak : colors.success;
 
-    const overMinutes = progress ? Math.floor(progress.overMs / MINUTE_MS) : 0;
-    // Past an hour the overrun reads in hours ("3 sa 5 dk aşıldı"), not as "185 dk".
-    const overHours = Math.floor(overMinutes / 60);
-    const overTr = overHours > 0 ? `${overHours} sa${overMinutes % 60 ? ` ${overMinutes % 60} dk` : ''}` : `${overMinutes} dk`;
-    const overEn = overHours > 0 ? `${overHours} h${overMinutes % 60 ? ` ${overMinutes % 60} min` : ''}` : `${overMinutes} min`;
-    const status = !progress
-        ? null
-        : overMinutes >= 1
-            ? live.onBreak
-                ? l(`Mola aşımı: ${overTr}`, `Break over by ${overEn}`)
-                : l(`${overTr} aşıldı`, `${overEn} over`)
-            : progress.remainingMs <= 0
-                ? l('Süresi doldu', "Time's up")
-                : l(`${Math.ceil(progress.remainingMs / MINUTE_MS)} dk kaldı`, `${Math.ceil(progress.remainingMs / MINUTE_MS)} min left`);
     const statusColor = progress && progress.remainingMs <= 0
         ? live.onBreak ? colors.danger : colors.success
         : colors.textSecondary;
@@ -84,12 +73,11 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
                 <View style={styles.line} />
                 <View style={[styles.sideButtonSlot, local.gutterControls, local.noteControl]}>
                     <IconButton
-                        onPress={onEditNote}
-                        accessibilityLabel={live.note
-                            ? l(`Çalışma notunu düzenle: ${live.note}`, `Edit the study note: ${live.note}`)
-                            : l('Çalışmaya not ekle', 'Add a note to the session')}
+                        onPress={onEdit}
+                        accessibilityLabel={l('Çalışan oturumun dersini, türünü ve notunu düzenle', 'Edit the running session\'s subject, type and note')}
+                        accessibilityHint={live.note ? l(`Not: ${live.note}`, `Note: ${live.note}`) : undefined}
                     >
-                        <BookIcon color={colors.success} size={20} />
+                        <PencilIcon color={colors.accent} size={20} />
                     </IconButton>
                 </View>
                 <View style={[styles.nodeSlot, local.gutterControls, { pointerEvents: 'none' }]}>
@@ -99,59 +87,53 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
                 </View>
             </View>
             <View style={styles.column}>
-                <View
-                    style={[styles.card, local.card]}
-                    accessible={live.program?.mode !== 'sessions'}
-                    accessibilityLabel={live.onBreak
-                        ? l(
-                            `Şu an ${live.subject}, ${type}, molada. Mola süren ${formatStopwatchClock(live.phaseMs)}.${status ? ` ${status}.` : ''}`,
-                            `Now ${live.subject}, ${type}, on a break. Break time ${formatStopwatchClock(live.phaseMs)}.${status ? ` ${status}.` : ''}`,
-                        )
-                        : l(
-                            `Şu an ${live.subject}, ${type}. Oturum süren ${formatStopwatchClock(live.studyMs)}.${status ? ` ${status}.` : ''}`,
-                            `Now ${live.subject}, ${type}. Session time ${formatStopwatchClock(live.studyMs)}.${status ? ` ${status}.` : ''}`,
-                        )}
-                >
-                    <View style={local.top}>
-                        <SubjectTile subject={live.subject} />
-                        <View style={styles.body}>
-                            <TimelineTitle subject={live.subject} type={type} />
-                            <View style={styles.metricsRow}>
-                                <View style={styles.metric}>
-                                    <Text style={styles.metricLabel}>{l('Çalışma', 'Study')}</Text>
-                                    <Text style={styles.metricValue}>{formatSessionDuration(Math.floor(live.studyMs / MINUTE_MS) * MINUTE_MS, locale)}</Text>
-                                </View>
-                                <View style={styles.metric}>
-                                    <Text style={styles.metricLabelBreak}>{l('Mola', 'Break')}</Text>
-                                    <Text style={styles.metricValue}>{formatSessionDuration(Math.floor(live.breakMs / MINUTE_MS) * MINUTE_MS, locale)}</Text>
+                <View style={[styles.card, local.card]}>
+                    <TouchableOpacity
+                        activeOpacity={PRESS_OPACITY.plain}
+                        style={local.details}
+                        onPress={onEdit}
+                        accessibilityRole="button"
+                        accessibilityLabel={live.onBreak
+                            ? l(
+                                `Şu an ${live.subject}, ${type}, molada. Mola süren ${formatStopwatchClock(live.phaseMs)}.${status ? ` ${status}.` : ''}`,
+                                `Now ${live.subject}, ${type}, on a break. Break time ${formatStopwatchClock(live.phaseMs)}.${status ? ` ${status}.` : ''}`,
+                            )
+                            : l(
+                                `Şu an ${live.subject}, ${type}. Oturum süren ${formatStopwatchClock(live.studyMs)}.${status ? ` ${status}.` : ''}`,
+                                `Now ${live.subject}, ${type}. Session time ${formatStopwatchClock(live.studyMs)}.${status ? ` ${status}.` : ''}`,
+                            )}
+                        accessibilityHint={l('Dersi, türü ve notu düzenlemek için aç', 'Opens the subject, type and note to edit')}
+                    >
+                        <View style={local.top}>
+                            <SubjectTile subject={live.subject} />
+                            <View style={styles.body}>
+                                <TimelineTitle subject={live.subject} type={type} />
+                                <View style={styles.metricsRow}>
+                                    <View style={styles.metric}>
+                                        <Text style={styles.metricLabel}>{l('Çalışma', 'Study')}</Text>
+                                        <Text style={styles.metricValue}>{formatSessionDuration(Math.floor(live.studyMs / MINUTE_MS) * MINUTE_MS, locale)}</Text>
+                                    </View>
+                                    <View style={styles.metric}>
+                                        <Text style={styles.metricLabelBreak}>{l('Mola', 'Break')}</Text>
+                                        <Text style={styles.metricValue}>{formatSessionDuration(Math.floor(live.breakMs / MINUTE_MS) * MINUTE_MS, locale)}</Text>
+                                    </View>
                                 </View>
                             </View>
                         </View>
-                    </View>
-                    <View style={local.sessionPill}>
-                        <Text style={[local.sessionText, { color: colors.textSecondary }]}>
-                            {live.onBreak ? l('Mola süren: ', 'Break time: ') : l('Oturum süren: ', 'Session time: ')}
-                            {/* A break shows in the clock's colour; nothing sits behind the line. */}
-                            <Text style={[local.sessionClock, { color: live.onBreak ? colors.streak : colors.textPrimary }]}>{formatStopwatchClock(live.phaseMs)}</Text>
-                        </Text>
-                    </View>
-                    <View style={[local.rule, { backgroundColor: colors.borderLight }]} />
-                    <TouchableOpacity
-                        activeOpacity={PRESS_OPACITY.plain}
-                        style={local.messageRow}
-                        onPress={onEditNote}
-                        disabled={live.onBreak}
-                        // The line is 28 points tall; the slop reaches into the gaps around it.
-                        hitSlop={{ top: 8, bottom: 8 }}
-                        focusable={false}
-                        aria-hidden
-                        accessibilityElementsHidden
-                        importantForAccessibility="no-hide-descendants"
-                    >
-                        <View style={local.bookBadge}>
-                            <BookIcon color={live.onBreak ? colors.streak : colors.success} size={16} />
+                        <View style={local.sessionPill}>
+                            <Text style={[local.sessionText, { color: colors.textSecondary }]}>
+                                {live.onBreak ? l('Mola süren: ', 'Break time: ') : l('Oturum süren: ', 'Session time: ')}
+                                {/* A break shows in the clock's colour; nothing sits behind the line. */}
+                                <Text style={[local.sessionClock, { color: live.onBreak ? colors.streak : colors.textPrimary }]}>{formatStopwatchClock(live.phaseMs)}</Text>
+                            </Text>
                         </View>
-                        <Text style={[local.message, { color: live.onBreak ? colors.streak : colors.textPrimary }]} numberOfLines={2}>{message}</Text>
+                        <View style={[local.rule, { backgroundColor: colors.borderLight }]} />
+                        <View style={local.messageRow}>
+                            <View style={local.bookBadge}>
+                                <BookIcon color={live.onBreak ? colors.streak : colors.success} size={16} />
+                            </View>
+                            <Text style={[local.message, { color: live.onBreak ? colors.streak : colors.textPrimary }]} numberOfLines={2}>{message}</Text>
+                        </View>
                     </TouchableOpacity>
                     {progress ? (
                         <View style={local.progress}>
@@ -191,6 +173,8 @@ const local = StyleSheet.create({
     // The decorative timeline node must not cover the note button's keyboard ring.
     noteControl: { zIndex: 1 },
     card: { flexDirection: 'column', gap: Spacing.sm },
+    // Subject, type, time and note: a tap opens them to be corrected. Always taller than 44 points.
+    details: { gap: Spacing.sm, minHeight: 44 },
     top: { flexDirection: 'row', gap: Spacing.md },
     sessionPill: { alignItems: 'center', paddingVertical: Spacing.xxs },
     sessionText: { fontSize: FontSize.md },

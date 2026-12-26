@@ -5,7 +5,7 @@ const mocks = vi.hoisted(() => ({ fetch: vi.fn(), running: vi.fn(), alert: vi.fn
 vi.mock('react-native', () => ({ View: 'View', StyleSheet: { create: (styles: unknown) => styles } }));
 vi.mock('../components/AppText', () => ({ Text: 'Text' }));
 vi.mock('../constants/theme', () => ({ Spacing: {}, FontSize: {}, BorderRadius: {}, Shadows: {}, useThemeColors: () => ({}) }));
-vi.mock('../hooks/useI18n', () => ({ useI18n: () => ({ l: (tr: string) => tr, localeTag: 'tr-TR' }) }));
+vi.mock('../hooks/useI18n', () => ({ useI18n: () => ({ l: (tr: string) => tr, locale: 'tr', localeTag: 'tr-TR' }) }));
 vi.mock('../components/SwipeDismissSheet', () => ({ SheetScrollView: 'SheetScrollView', SheetNoDrag: 'SheetNoDrag' }));
 vi.mock('../components/ui/Button', () => ({ Button: 'Button' }));
 vi.mock('../components/ui/Card', () => ({ Card: 'Card' }));
@@ -102,4 +102,34 @@ it('lets the start of a session older than 24 hours be corrected (A2)', async ()
     expect(button().props.disabled).toBe(false);
     await act(async () => { await button().props.onPress(); });
     expect(save).toHaveBeenCalledWith(expect.objectContaining({ startMs: start + 1_800_000, endMs: start + 7_200_000, studyMs: 5_400_000 }), 44);
+});
+
+it('opens a new entry on free time, before the running stopwatch', () => {
+    const now = T0 + 3_600_000;
+    mocks.running.mockReturnValue({ subject: 'Patoloji', startedAtMs: now - 1_800_000 });
+    expect(newEntrySpan(now)).toEqual({ startMs: now - 5_400_000, endMs: now - 1_800_000 });
+    mocks.running.mockImplementation(() => { throw new Error('read failed'); });
+    expect(newEntrySpan(now)).toEqual({ startMs: T0, endMs: now });
+});
+
+it('keeps the break count and the break time in step over zero, and shows the study time left', () => {
+    mount();
+    const row = (label: string) => renderer.root.findAllByType('ValueRow' as any).find((item) => item.props.label === label)!;
+    const stepper = (label: string) => row(label).findByType('Stepper' as any).props;
+    expect(row('Çalışma süresi').props.value).toBe('1 sa');
+    act(() => stepper('Toplam mola süresi').onIncrement());
+    expect(stepper('Mola sayısı').value).toBe('1');
+    expect(row('Çalışma süresi').props.value).toBe('59 dk');
+    expect(button().props.disabled).toBe(false);
+    act(() => stepper('Mola sayısı').onDecrement());
+    expect(stepper('Toplam mola süresi').value).toBe('00:00');
+    expect(row('Çalışma süresi').props.value).toBe('1 sa');
+});
+
+it('closes the subject list once a subject is chosen', () => {
+    mount();
+    act(() => renderer.root.findAllByType('SelectRow' as any).find((item) => item.props.label === 'Ders seç')!.props.onPress());
+    act(() => renderer.root.findByType('AppSheet' as any).props.overlay.props.onSelect('Patoloji'));
+    expect(renderer.root.findByType('AppSheet' as any).props.overlay).toBeNull();
+    expect(renderer.root.findAllByType('SelectRow' as any)[0].props.value).toBe('Patoloji');
 });

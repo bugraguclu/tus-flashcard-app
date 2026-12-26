@@ -27,6 +27,7 @@ import {
     useStudyScope,
 } from '../../contexts/AppContext';
 import { useI18n } from '../../hooks/useI18n';
+import { useRunningStopwatchCaption } from '../../hooks/useRunningStopwatchCaption';
 import CustomStudyModal from '../../components/CustomStudyModal';
 import FilteredDeckOptionsModal from '../../components/FilteredDeckOptionsModal';
 import CardsGlyph from '../../components/CardsGlyph';
@@ -85,6 +86,7 @@ const VirtualizedDeckRow = React.memo(function VirtualizedDeckRow({
 
 export default function DecksScreen() {
     const { t, l, locale } = useI18n();
+    const runningStopwatch = useRunningStopwatchCaption();
     const router = useRouter();
     const { width } = useWindowDimensions();
     const isCompact = width < 600;
@@ -410,9 +412,10 @@ export default function DecksScreen() {
                     onPress={() => router.push('/browser' as any)}
                 />
                 <DockItem
-                    label={l('Kronometre', 'Stopwatch')}
-                    accessibilityLabel={l('Kronometreyi aç', 'Open stopwatch')}
-                    icon={<StopwatchIcon color={colors.textPrimary} size={24} />}
+                    label={runningStopwatch?.caption ?? l('Kronometre', 'Stopwatch')}
+                    accessibilityLabel={`${l('Kronometreyi aç', 'Open stopwatch')}${runningStopwatch ? `. ${runningStopwatch.spoken}` : ''}`}
+                    icon={<StopwatchIcon color={runningStopwatch ? colors.accent : colors.textPrimary} size={24} />}
+                    active={runningStopwatch !== null}
                     onPress={() => router.push('/stopwatch' as any)}
                 />
                 <DockItem

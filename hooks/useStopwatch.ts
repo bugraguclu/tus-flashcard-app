@@ -7,7 +7,6 @@ import {
     alignStopwatchToClock,
     pauseStopwatch,
     resumeStopwatch,
-    setStopwatchNote,
     stopwatchElapsed,
     touchStopwatch,
     type RunningStopwatch,
@@ -25,6 +24,7 @@ import {
     loadStopwatchPrefs,
     saveRunningStopwatch,
     saveStopwatchPrefs,
+    updateStoredStopwatchDetails,
 } from '../lib/stopwatchStore';
 import {
     cancelStopwatchAlert,
@@ -143,7 +143,10 @@ export function useStopwatch(
         return touchStopwatch({ ...current, program: next }, Date.now());
     }), [changeRunning]);
 
-    const setNote = useCallback((note: string) => changeRunning((current) => touchStopwatch(setStopwatchNote(current, note), Date.now())), [changeRunning]);
+    /** Correct the running session's subject, type and note; its measured time stays. */
+    const setDetails = useCallback((details: Pick<RunningStopwatch, 'subject' | 'kind' | 'pass' | 'note'>) => (
+        perform(() => updateStoredStopwatchDetails(details))
+    ), [perform]);
 
     /** "Hayır, unutmadım": the stopwatch runs on and is not suspected again for another while. */
     const keepRunning = useCallback(() => {
@@ -189,7 +192,7 @@ export function useStopwatch(
         start,
         pause,
         resume,
-        setNote,
+        setDetails,
         setProgram,
         finish,
         keepRunning,

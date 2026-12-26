@@ -19,6 +19,7 @@ import {
     type RunningStopwatch,
     type StopwatchElapsed,
 } from '../../lib/stopwatch';
+import type { BlockStatusText } from '../../lib/stopwatchBlockStatus';
 import ProgressRing from './ProgressRing';
 import { HeroStepper } from './HeroStepper';
 import { PauseIcon, PlayIcon, StopIcon } from './StopwatchIcons';
@@ -31,6 +32,8 @@ interface StopwatchHeroProps {
     goalMinutes: number;
     running: RunningStopwatch | null;
     elapsed: StopwatchElapsed | null;
+    /** Time left in the running study block or break; null when it has no set length. */
+    blockStatus: BlockStatusText | null;
     onStepGoal: (direction: 1 | -1) => void;
     onStart: () => void;
     onPause: () => void;
@@ -42,13 +45,15 @@ interface StopwatchHeroProps {
  * The top of the Kronometre, as TUSBuddy lays it out. Idle: two halves — today's study time on a
  * ring that fills towards the daily goal, and the goal's − / + over "Başla", each centred in its
  * half. Running: today against the goal on a bar, the subject, the session's study time as a
- * large clock (and the break's while on one), and "Sonlandır" and "Mola Ver" / "Devam Et".
+ * large clock, how long the study block still has (on a break, the break's time and what is left
+ * of it), and "Sonlandır" and "Mola Ver" / "Devam Et".
  */
 export default function StopwatchHero({
     todayStudyMs,
     goalMinutes,
     running,
     elapsed,
+    blockStatus,
     onStepGoal,
     onStart,
     onPause,
@@ -76,8 +81,8 @@ export default function StopwatchHero({
         const onBreak = running.phase === 'break';
         const sessionClock = formatStopwatchClock(elapsed?.studyMs ?? 0);
         const summary = l(
-            `${running.subject} çalışılıyor${onBreak ? ', molada' : ''}. Bu oturum ${sessionClock}. Bugün ${total}, hedef ${goal}.`,
-            `Studying ${running.subject}${onBreak ? ', on a break' : ''}. This session ${sessionClock}. Today ${total} of a ${goal} goal.`,
+            `${running.subject} çalışılıyor${onBreak ? ', molada' : ''}. Bu oturum ${sessionClock}.${blockStatus ? ` ${blockStatus.hero}.` : ''} Bugün ${total}, hedef ${goal}.`,
+            `Studying ${running.subject}${onBreak ? ', on a break' : ''}. This session ${sessionClock}.${blockStatus ? ` ${blockStatus.hero}.` : ''} Today ${total} of a ${goal} goal.`,
         );
         return (
             <View style={[styles.hero, styles.heroRunning, heroInset]}>
@@ -102,7 +107,10 @@ export default function StopwatchHero({
                     {onBreak ? (
                         <Text style={styles.breakLine} accessibilityLiveRegion="polite">
                             {l('Mola: ', 'Break: ')}{formatStopwatchClock(elapsed?.phaseMs ?? 0)}
+                            {blockStatus ? ` · ${blockStatus.hero}` : ''}
                         </Text>
+                    ) : blockStatus ? (
+                        <Text style={[styles.blockLine, blockStatus.over && styles.blockLineOver]}>{blockStatus.hero}</Text>
                     ) : null}
                 </View>
                 <View style={styles.runningButtons}>
@@ -246,6 +254,8 @@ function createStyles(colors: ColorScheme) {
         runningSubject: { marginTop: Spacing.xs, fontSize: FontSize.md, fontWeight: '600', color: colors.accent },
         bigClock: { fontSize: 54, lineHeight: 62, fontWeight: '600', color: colors.textPrimary, fontVariant: ['tabular-nums'] },
         breakLine: { fontSize: FontSize.md, fontWeight: '600', color: colors.streak, fontVariant: ['tabular-nums'] },
+        blockLine: { fontSize: FontSize.md, fontWeight: '500', color: colors.textSecondary, fontVariant: ['tabular-nums'] },
+        blockLineOver: { fontWeight: '600', color: colors.streak },
         runningButtons: { flexDirection: 'row', justifyContent: 'center', gap: Spacing.md },
         runningButton: { minWidth: 132 },
     });
