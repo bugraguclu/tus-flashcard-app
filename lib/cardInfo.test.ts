@@ -18,6 +18,11 @@ describe('revlogFactorText', () => {
         expect(revlogFactorText(2500)).toBe('250%');
         expect(revlogFactorText(1300)).toBe('130%');
     });
+
+    it('writes the sign where the language puts it', () => {
+        expect(revlogFactorText(600, 'tr')).toBe('D:%50');
+        expect(revlogFactorText(2500, 'tr')).toBe('%250');
+    });
 });
 
 describe('revlogKind', () => {

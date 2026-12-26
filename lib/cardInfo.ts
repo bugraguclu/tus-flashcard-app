@@ -2,6 +2,8 @@
  * What Card Info reads off a card and its review log, following the card info screen of Anki's
  * own clients (https://docs.ankiweb.net/stats.html#card-info); independently implemented.
  */
+import type { SupportedLocale } from './i18n';
+import { formatPercent } from './statsPresentation';
 import type { AnkiCard } from './models';
 import { filteredCardAtHome } from './filteredCardHome';
 
@@ -12,10 +14,10 @@ interface LogEntry { id: number; ease: number; type: number }
  * FSRS the shifted difficulty (0.1–1.1, so 100–1100); 0 marks a row with neither, such as a
  * learning step or a Forget. Anki shows FSRS difficulty as `D:45%` and leaves 0 blank.
  */
-export function revlogFactorText(factor: number): string {
+export function revlogFactorText(factor: number, locale: SupportedLocale = 'en'): string {
     if (!factor) return '';
     const tenths = factor / 10;
-    return tenths <= 110 ? `D:${Math.round(tenths - 10)}%` : `${Math.round(tenths)}%`;
+    return tenths <= 110 ? `D:${formatPercent(Math.round(tenths - 10), locale)}` : formatPercent(Math.round(tenths), locale);
 }
 
 export type RevlogKind = 'learn' | 'review' | 'relearn' | 'filtered' | 'manual' | 'rescheduled';

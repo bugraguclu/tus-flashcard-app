@@ -4,7 +4,7 @@ import {
     ScrollView,
     StyleSheet,
 } from 'react-native';
-import { Text } from '../components/AppText';
+import { Text, useLayoutTextScale } from '../components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Spacing, FontSize, useThemeColors, type ColorScheme } from '../constants/theme';
@@ -24,9 +24,10 @@ import { fsrsLastReviewTimeMs, withFsrsInputs } from '../lib/fsrsCardInputs';
 import { recordedDecayFor } from '../lib/fsrsScheduler';
 import { resolveSettingsForDeck } from '../lib/studyCardRows';
 import { memoryStateFromCardData, parseAnkiCardData } from '../lib/fsrsCardData';
-import { cardFlagName, localizeNoteTypeName } from '../lib/i18n';
+import { cardFlagName, localizeCardTemplateName, localizeNoteTypeName } from '../lib/i18n';
 import { ankiCardToCardState, dayNumberToYmd, localDayNumber } from '../lib/ankiState';
 import { useAppSettings } from '../contexts/AppContext';
+import { formatPercent } from '../lib/statsPresentation';
 import LeechExplainer from '../components/LeechExplainer';
 import { answeredEntries, cardCreatedAt, lastAnsweredAt, revlogFactorText, revlogKind, scheduleShownFor } from '../lib/cardInfo';
 
@@ -46,6 +47,7 @@ export default function CardInfoScreen() {
     const colors = useThemeColors();
     const styles = useMemo(() => createStyles(colors), [colors]);
     const cardId = parseCardId(params.cardId);
+    const stackedHistory = useLayoutTextScale() >= 1.15;
 
     const payload = useMemo(() => {
         const card = getAnkiCard(cardId);
@@ -99,7 +101,8 @@ export default function CardInfoScreen() {
     const { card, note, noteType, deck, homeDeck, reviews, createdAt, modifiedAt } = payload;
     // In an imported filtered deck `due` is the deck's gather position; the home schedule is in `odue`.
     const shown = scheduleShownFor(card);
-    const deckLabel = homeDeck && deck ? `${homeDeck.name} (${deck.name})` : deck?.name || '—';
+    const deckPath = (name: string) => name.replaceAll('::', ' › ');
+    const deckLabel = homeDeck && deck ? `${deckPath(homeDeck.name)} (${deckPath(deck.name)})` : deck ? deckPath(deck.name) : '—';
     const template = noteType?.kind === 'cloze'
         ? noteType.templates[0] ? `${noteType.templates[0].name} ${card.ord + 1}` : null
         : noteType?.templates.find((entry) => entry.ord === card.ord)?.name ?? null;
@@ -141,9 +144,8 @@ export default function CardInfoScreen() {
                         : t('anki.review');
 
     const formatDate = (value: Date | null) => (value ? value.toLocaleDateString(localeTag) : '—');
-    const formatDateTime = (value: Date | null) => (
-        value ? `${value.toLocaleDateString(localeTag)} ${value.toLocaleTimeString(localeTag, { hour: '2-digit', minute: '2-digit' })}` : '—'
-    );
+    const formatClock = (value: Date) => value.toLocaleTimeString(localeTag, { hour: '2-digit', minute: '2-digit' });
+    const formatDateTime = (value: Date | null) => (value ? `${value.toLocaleDateString(localeTag)} ${formatClock(value)}` : '—');
 
     const formatRelativeDays = (days: number) => {
         if (days === 0) return l('bugün', 'today');
@@ -265,7 +267,7 @@ export default function CardInfoScreen() {
                     <InfoRow label={l('Sonraki gösterim', 'Due')} value={dueLabel} />
                     <InfoRow label={l('Aralık', 'Interval')} value={card.ivl ? formatIvl(card.ivl) : '—'} />
                     {!settings.fsrsEnabled && (
-                        <InfoRow label={l('Kolaylık', 'Ease')} value={card.factor > 0 ? `${(card.factor / 10).toFixed(0)}%` : '—'} />
+                        <InfoRow label={l('Kolaylık', 'Ease')} value={card.factor > 0 ? formatPercent(card.factor / 10, locale) : '—'} />
                     )}
                     <InfoRow label={l('Tekrar sayısı', 'Reviews')} value={String(card.reps)} />
                     <InfoRow label={l('Unutma sayısı', 'Lapses')} value={String(card.lapses)} highlight={card.lapses > 0} />
@@ -279,18 +281,18 @@ export default function CardInfoScreen() {
                         />
                         <InfoRow
                             label={l('Zorluk', 'Difficulty')}
-                            value={`${(((memory.difficulty - 1) / 9) * 100).toFixed(0)}%`}
+                            value={formatPercent(((memory.difficulty - 1) / 9) * 100, locale)}
                         />
                         {retrievability !== null && (
                             <InfoRow
                                 label={l('Hatırlanabilirlik', 'Retrievability')}
-                                value={`${(retrievability * 100).toFixed(0)}%`}
+                                value={formatPercent(retrievability * 100, locale)}
                             />
                         )}
                         {cardData.desiredRetention !== undefined && (
                             <InfoRow
                                 label={l('Hedeflenen hatırlama', 'Desired retention')}
-                                value={cardData.desiredRetention.toFixed(2)}
+                                value={formatPercent(cardData.desiredRetention * 100, locale)}
                             />
                         )}
                     </InfoSection>
@@ -313,7 +315,7 @@ export default function CardInfoScreen() {
                         label={l('Toplam süre', 'Total time')}
                         value={answeredReviews.length > 0 ? formatTime(totalReviewMs) : '—'}
                     />
-                    <InfoRow label={l('Kart şablonu', 'Card template')} value={template ?? `#${card.ord + 1}`} />
+                    <InfoRow label={l('Kart şablonu', 'Card template')} value={template ? localizeCardTemplateName(locale, template) : `#${card.ord + 1}`} />
                 </InfoSection>
 
                 <InfoSection title={`${l('Çalışma geçmişi', 'Review History')} (${reviews.length})`}>
@@ -321,26 +323,47 @@ export default function CardInfoScreen() {
                         <Text style={styles.emptyHint}>{l('Bu kart henüz hiç çalışılmadı.', 'This card has not been reviewed yet.')}</Text>
                     )}
 
-                    {reviews.length > 0 && <View style={styles.tableHeader}>
-                        <Text style={[styles.th, { flex: 2 }]}>{l('Tarih', 'Date')}</Text>
-                        <Text style={[styles.th, { flex: 1 }]}>{l('Yanıt', 'Answer')}</Text>
-                        <Text style={[styles.th, { flex: 1 }]}>{l('Aralık', 'Interval')}</Text>
-                        <Text style={[styles.th, { flex: 1 }]}>{l('Kolaylık', 'Ease')}</Text>
-                        <Text style={[styles.th, { flex: 1 }]}>{l('Süre', 'Time')}</Text>
-                        <Text style={[styles.th, { flex: 1 }]}>{l('Tür', 'Type')}</Text>
-                    </View>}
+                    {reviews.length > 0 && !stackedHistory ? (
+                        <View style={styles.tableHeader}>
+                            <Text style={[styles.th, styles.colDate]}>{l('Tarih', 'Date')}</Text>
+                            <Text style={[styles.th, styles.colAnswer]}>{l('Yanıt', 'Answer')}</Text>
+                            <Text style={[styles.th, styles.colInterval]}>{l('Aralık', 'Interval')}</Text>
+                            <Text style={[styles.th, styles.colEase]}>{l('Kolaylık', 'Ease')}</Text>
+                            <Text style={[styles.th, styles.colTime]}>{l('Süre', 'Time')}</Text>
+                            <Text style={[styles.th, styles.colType]}>{l('Tür', 'Type')}</Text>
+                        </View>
+                    ) : null}
 
                     {history.map((rev, index) => {
                         const ease = easeLabel(rev.ease);
                         const date = new Date(rev.id);
+                        const rowStyle = [styles.tableRow, index % 2 === 0 && styles.tableRowEven];
+                        // Large text leaves no room for six columns: the answer keeps a line of its
+                        // own and the figures run on under it.
+                        if (stackedHistory) {
+                            return (
+                                <View key={rev.id} style={[...rowStyle, styles.stackedRow]}>
+                                    <View style={styles.stackedTop}>
+                                        <Text style={[styles.td, styles.answer, { color: ease.color }]}>{ease.text}</Text>
+                                        <Text style={styles.td}>{formatDateTime(date)}</Text>
+                                    </View>
+                                    <Text style={styles.tdMuted}>
+                                        {[formatIvl(rev.ivl), revlogFactorText(rev.factor, locale), formatTime(rev.time), reviewTypeLabel(rev.type)].filter(Boolean).join(' · ')}
+                                    </Text>
+                                </View>
+                            );
+                        }
                         return (
-                            <View key={rev.id} style={[styles.tableRow, index % 2 === 0 && styles.tableRowEven]}>
-                                <Text style={[styles.td, { flex: 2 }]}>{formatDateTime(date)}</Text>
-                                <Text style={[styles.td, { flex: 1, color: ease.color, fontWeight: '600' }]}>{ease.text}</Text>
-                                <Text style={[styles.td, { flex: 1 }]}>{formatIvl(rev.ivl)}</Text>
-                                <Text style={[styles.td, { flex: 1 }]}>{revlogFactorText(rev.factor)}</Text>
-                                <Text style={[styles.td, { flex: 1 }]}>{formatTime(rev.time)}</Text>
-                                <Text style={[styles.td, { flex: 1 }]}>{reviewTypeLabel(rev.type)}</Text>
+                            <View key={rev.id} style={rowStyle}>
+                                <View style={styles.colDate}>
+                                    <Text style={styles.td}>{formatDate(date)}</Text>
+                                    <Text style={styles.tdMuted}>{formatClock(date)}</Text>
+                                </View>
+                                <Text style={[styles.td, styles.answer, styles.colAnswer, { color: ease.color }]}>{ease.text}</Text>
+                                <Text style={[styles.td, styles.colInterval]}>{formatIvl(rev.ivl)}</Text>
+                                <Text style={[styles.td, styles.colEase]}>{revlogFactorText(rev.factor, locale)}</Text>
+                                <Text style={[styles.td, styles.colTime]}>{formatTime(rev.time)}</Text>
+                                <Text style={[styles.td, styles.colType]}>{reviewTypeLabel(rev.type)}</Text>
                             </View>
                         );
                     })}
@@ -405,8 +428,20 @@ function createStyles(colors: ColorScheme) {
 
     emptyHint: { fontSize: FontSize.sm, color: colors.textMuted, paddingVertical: Spacing.s6 },
 
+    // The columns keep a gap, and the date and its hour take a line each: side by side they ran
+    // into the answer ("08:31İyi") on some rows and wrapped on others.
+    colDate: { flex: 1.5 },
+    colAnswer: { flex: 0.95 },
+    colInterval: { flex: 0.95 },
+    colEase: { flex: 1.15 },
+    colTime: { flex: 0.9 },
+    colType: { flex: 1.2 },
+    answer: { fontWeight: '600' },
+    stackedRow: { flexDirection: 'column', gap: Spacing.xxs },
+    stackedTop: { flexDirection: 'row', justifyContent: 'space-between', gap: Spacing.md },
     tableHeader: {
         flexDirection: 'row',
+        gap: Spacing.s6,
         paddingVertical: Spacing.s6,
         borderBottomWidth: 1,
         borderBottomColor: colors.border,
@@ -416,9 +451,10 @@ function createStyles(colors: ColorScheme) {
         fontWeight: '600',
         color: colors.textMuted,
     },
-    tableRow: { flexDirection: 'row', paddingVertical: Spacing.s6 },
+    tableRow: { flexDirection: 'row', gap: Spacing.s6, paddingVertical: Spacing.s6 },
     tableRowEven: { backgroundColor: colors.bgSecondary },
     td: { fontSize: FontSize.xs, color: colors.textSecondary },
+    tdMuted: { fontSize: FontSize.xs, color: colors.textMuted },
 
     // Clear of the native sheet's grabber.
     headerUnderGrabber: { paddingTop: Spacing.md },
