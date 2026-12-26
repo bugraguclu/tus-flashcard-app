@@ -317,6 +317,15 @@ function AppStack() {
                     }}
                 />
                 <Stack.Screen
+                    name="error-log"
+                    options={{
+                        presentation: 'card',
+                        gestureEnabled: true,
+                        gestureDirection: 'horizontal',
+                        headerShown: false,
+                    }}
+                />
+                <Stack.Screen
                     name="sign-in"
                     options={{
                         // A form with a keyboard: a full-screen surface with its own close button,

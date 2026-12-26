@@ -241,8 +241,10 @@ Kartlar eğitim amaçlıdır; klinik kararlar için güncel kaynaklara başvurul
 2. Sorun sürerse **Ana Ekrana Dön** ile deste listesine dönülür.
 3. Sorun yine sürerse uygulama tamamen kapatılıp yeniden açılır.
 
-Hata bildirilirken **Teknik detayları göster** ile açılan metin destek mesajına eklenmelidir. Bu
-ekran verileri etkilemez.
+Hata bildirilirken **Teknik detayları göster** ile açılan metin destek mesajına eklenmelidir. Aynı
+bilgi daha sonra **Ayarlar › Veri yönetimi › Bakım › Hata kayıtları** ekranından da
+paylaşılabilmektedir ([Hata kayıtları](15-backups-and-maintenance.md#error-log)). Bu ekran verileri
+etkilemez.
 
 Uygulama açılırken bu başlıkla yalnızca **Tekrar dene** düğmesi görünüyorsa uygulama
 başlatılamamıştır ve veriler silinmez; **Tekrar dene** başlatmayı yeniden çalıştırır. Açılışta

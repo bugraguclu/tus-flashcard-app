@@ -241,7 +241,9 @@ easier. The cards are for education; for clinical decisions, rely on current sou
 3. If the problem continues, close the app completely and open it again.
 
 If you want to report it to us, add the text that opens with **Show technical details** to your
-support message. Your data is not affected by this screen.
+support message. You can also share the same details later from **Settings › Data Management ›
+Maintenance › Error log** ([Error log](15-backups-and-maintenance.md#error-log)). Your data is not
+affected by this screen.
 
 If this title appears while the app is opening and shows only **Try Again**, the app could not
 start; your data is not deleted. **Try Again** runs startup again. If opening says **Startup is

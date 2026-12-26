@@ -11,6 +11,7 @@ app_screens:
   - "Yedeği dışa aktar — app/export.tsx (?backup=…)"
   - "Ayarlar › Veri yönetimi (Yedekleme, Bakım) — app/settings.tsx"
   - "Boş kartlar — app/empty-cards.tsx"
+  - "Hata kayıtları — app/error-log.tsx"
 verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 ---
 
@@ -243,6 +244,26 @@ listelemektedir.
 - Tekrar geçmişi korunmaktadır. Silmeden önce uygulama geri yüklenebilir bir güvenlik yedeği
   almakta, yedek alınamazsa hiçbir şey silinmemektedir. Silme işlemi, sonuç mesajında adı geçen
   yedek **Yedekler** ekranından geri yüklenerek geri alınabilmektedir.
+
+<a id="error-log"></a>
+## Hata kayıtları
+<!-- Uygulamada: Ayarlar › Veri yönetimi › Bakım › Hata kayıtları → app/error-log.tsx -->
+
+Uygulamada beklenmeyen bir hata oluştuğunda hatanın zamanı, uygulama ve iOS sürümü, açık olan ekranın
+adı ve teknik ayrıntısı cihaza kaydedilmektedir. **Ayarlar › Veri yönetimi › Bakım › Hata kayıtları**
+ekranı en fazla son 50 kaydı listelemekte, bir satıra dokunulduğunda kaydın tam metni açılmaktadır.
+
+- Kayıtlar kendiliğinden hiçbir yere gönderilmemektedir; eşitlemeye ve yedeklere de dahil değildir.
+- Kart içeriği, arama metni, e-posta adresi ve dosya yolu kayda yazılmamaktadır. Hata iletisindeki
+  teknik olmayan sözcüklerin yerinde **…** görünmektedir.
+- **Paylaş**, kayıtları düz metin dosyası olarak paylaşım sayfasına verir. Dosya, destek mesajına
+  eklenebilmektedir.
+- **Temizle**, onaydan sonra bütün kayıtları siler. Kartlar ve çalışma geçmişi etkilenmez.
+
+iOS'un uygulamayı doğrudan kapattığı durumlar (ör. belleğin dolması) kaydedilememektedir. Cihazda yer
+kalmadığında iOS bu kayıtları silebilmektedir.
+
+> **Web sürümünde:** Kayıtlar tarayıcıda tutulmakta, **Paylaş** masaüstünde dosyayı indirmektedir.
 
 <a id="reset-progress"></a>
 ## Koleksiyonu sıfırla: baştan başlama

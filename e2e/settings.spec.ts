@@ -1,4 +1,5 @@
-import { expect, settle, startFresh, test, visible } from './helpers';
+import { readFile } from 'node:fs/promises';
+import { appDialog, expect, settle, startFresh, test, visible } from './helpers';
 
 test('settings: dark theme and English stay after a reload', async ({ page }) => {
     await startFresh(page);
@@ -56,4 +57,38 @@ test('unknown address: the page says so and leads back to the decks', async ({ p
     await page.goto('/yok-boyle-bir-yer');
     await visible(page.getByRole('button', { name: 'Destelere dön' })).click();
     await expect(visible(page.getByLabel('Anatomi destesini çalış'))).toBeVisible();
+});
+
+test('error log: an error is listed without the card text it quoted, shared as a file and cleared', async ({ page }) => {
+    await startFresh(page);
+    await page.goto('/settings/data');
+    await expect(visible(page.getByRole('button', { name: 'Hata kayıtları, Kayıt yok' }))).toBeVisible();
+
+    // One error nothing catches and one failed promise, each quoting what the learner wrote.
+    await page.evaluate(() => {
+        setTimeout(() => { JSON.parse('Miyokard enfarktüsü'); }, 0);
+        void Promise.reject(new Error('near "Miyokard": syntax error'));
+    });
+    await page.waitForTimeout(1_500);
+    // The log survives a reload.
+    await page.goto('/settings/data');
+    await visible(page.getByRole('button', { name: 'Hata kayıtları, 2 kayıt' })).click();
+
+    await visible(page.getByRole('button', { name: /^Tamamlanamayan işlem/ })).click();
+    await expect(visible(page.getByText("Error: near '…': syntax error"))).toBeVisible();
+    await expect(visible(page.getByText('Screen: settings/[section]'))).toBeVisible();
+
+    const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        visible(page.getByRole('button', { name: 'Paylaş', exact: true })).click(),
+    ]);
+    expect(download.suggestedFilename()).toBe('tusankim-hata-kayitlari.txt');
+    const report = await readFile(await download.path(), 'utf8');
+    expect(report).toContain('TusAnkim error report (2)');
+    expect(report).toContain('SyntaxError');
+    expect(report).not.toMatch(/miyokard|enfarkt/i);
+
+    await visible(page.getByRole('button', { name: 'Temizle', exact: true })).click();
+    await appDialog(page, 'Hata kayıtlarını temizle').getByRole('button', { name: 'Temizle' }).click();
+    await expect(visible(page.getByText('Hata kaydı yok'))).toBeVisible();
 });
