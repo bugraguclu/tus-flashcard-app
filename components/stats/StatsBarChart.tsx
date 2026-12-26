@@ -78,8 +78,8 @@ export const CHART_RIGHT_GUTTER = 6;
 const AXIS_BAND = 20;
 const PLOT_TOP = 6;
 const LABEL_SLOT = 56;
-/** Average advance of one 10pt axis character, for keeping end labels inside the chart. */
-const LABEL_CHAR_WIDTH = 5.6;
+/** Average advance of one axis character, for keeping end labels inside the chart. */
+const LABEL_CHAR_WIDTH = 6.6;
 
 /**
  * The bar chart behind most statistics sections: one value axis, thin bars with rounded data
@@ -266,26 +266,15 @@ export default function StatsBarChart({
                             )}
 
                             {marker && marker.index > 0 && marker.index < points.length && (
-                                <G>
-                                    <Line
-                                        x1={plotLeft + marker.index * geometry.step}
-                                        x2={plotLeft + marker.index * geometry.step}
-                                        y1={PLOT_TOP}
-                                        y2={plotBottom}
-                                        stroke={colors.textSecondary}
-                                        strokeWidth={1}
-                                        strokeDasharray="3 3"
-                                    />
-                                    <SvgText
-                                        x={plotLeft + marker.index * geometry.step + 4}
-                                        y={PLOT_TOP + 9}
-                                        fill={colors.textSecondary}
-                                        fontSize={FontSize.xs}
-                                        fontWeight="600"
-                                    >
-                                        {marker.label}
-                                    </SvgText>
-                                </G>
+                                <Line
+                                    x1={plotLeft + marker.index * geometry.step}
+                                    x2={plotLeft + marker.index * geometry.step}
+                                    y1={PLOT_TOP}
+                                    y2={plotBottom}
+                                    stroke={colors.textSecondary}
+                                    strokeWidth={1}
+                                    strokeDasharray="3 3"
+                                />
                             )}
 
                             {points.map((point, pointIndex) => {
@@ -317,6 +306,22 @@ export default function StatsBarChart({
                                     </G>
                                 );
                             })}
+
+                            {/* Over the bars, outlined in the card's colour so a tall bar cannot hide it. */}
+                            {marker && marker.index > 0 && marker.index < points.length && (['outline', 'text'] as const).map((layer) => (
+                                <SvgText
+                                    key={`marker-${layer}`}
+                                    x={plotLeft + marker.index * geometry.step + 4}
+                                    y={PLOT_TOP + 9}
+                                    fill={layer === 'outline' ? colors.bgCard : colors.textSecondary}
+                                    stroke={layer === 'outline' ? colors.bgCard : 'none'}
+                                    strokeWidth={layer === 'outline' ? 4 : 0}
+                                    fontSize={FontSize.xs}
+                                    fontWeight="600"
+                                >
+                                    {marker.label}
+                                </SvgText>
+                            ))}
 
                             {ticks.map((index) => {
                                 const label = points[index]?.label ?? '';
