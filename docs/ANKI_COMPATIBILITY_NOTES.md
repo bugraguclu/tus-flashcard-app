@@ -37,6 +37,13 @@ revlog, buried siblings and filtered-build bookkeeping so retry cannot count the
 `lib/collectionWrite.test.ts` covers pending/error acknowledgement and rejection before mutation
 in a read-only tab.
 
+The reviewer's other actions (bury, suspend, flag, mark, delete, reset, due date, tags) wait for that same
+save on the web: one pressed while an answer is still being stored is ignored, so it cannot land on
+the card that was just answered. On every platform a write that fails leaves the card as it was and
+says so in an alert (`lib/reviewerCardActions.test.ts`, `e2e/reviewer.spec.ts`).
+`lib/studyInvariants.fuzz.test.ts` runs random study histories and checks after them that undo
+restores every row, that the deck list agrees with the queue, and that Check Database finds nothing.
+
 Undo applies only the operation delta to existing rows, preserving later note fields, unrelated tags, deck and flag edits; deleted cards are never recreated. Answer undo restores scheduling and known scheduler data while preserving opaque card data. This is a reviewer-local stack, not Anki's collection-wide undo stack (`lib/ai2Safety.test.ts`).
 
 A card's scheduling columns (type, queue, due, ivl, factor, reps, lapses, left, odue, odid, last review, the data blob, and the deck when a filtered home moves) are restored as one unit: once anything else rescheduled the card (an answer, the Browser's Grade Now, Forget or Set Due Date), the step is refused and the undo history is cleared, as Anki clears it behind a change it cannot undo, instead of writing a mixed card. Every row of a step is written inside one SQLite savepoint and the stacks move only after the durable write; a failed step stays on its stack. Steps whose rows were deleted elsewhere are dropped together with everything older. Undo puts the card it took back on screen. Redo replays an answer in its original filtered context (`lib/reviewerUndoSafety.test.ts`, `lib/reviewerQueueRefresh.test.ts`).
@@ -184,9 +191,10 @@ through SQLite.
 - Check Database sets each non-new card's `lrt` to its last scheduling-affecting answer after the
   last reset, corrects a wrong value and removes it when no answer counts. New cards and cards
   without review-log rows are left alone. The audit counts these cards, the backed-up repair
-  fixes them, and Settings reports both. The answer path stamps `lrt` at the start of the answer,
-  while its review-log id is taken a few milliseconds later; when that crosses a second boundary,
-  the next check corrects `lrt` by one second.
+  fixes them, and Settings reports both. An answer reads the clock once for both
+  `lrt` and its review-log id, so the two agree (`lib/studyAnswer.clock.test.ts`). Cards
+  answered before that, here or in another client, can differ by one second; no interval depends
+  on it, so the audit accepts a difference of up to one second instead of reporting the card.
 - A future "Ignore reviews before" date is saved, and used by Optimize, as the collection's today
   (rollover hour included). The text field clamps a complete future date like a date picker's
   maximum. Package import reads the date as written.
@@ -432,6 +440,11 @@ The web reviewer and editor share `components/WebHtmlFrame.tsx`: their HTML is w
 **Next compatibility gate:** Apple Pencil-only mode is pending.
 
 ## Browser, card/note table modes, tags, flags, marks, suspend/bury, reposition
+
+**Selections are written whole (2026-12-26):** Suspend, bury, flag and Set Due Date on a selection run
+in one savepoint: if one card cannot be written, none is changed and Kartlarım shows an error
+(`lib/browserSelection.atomic.test.ts`). Saving an edited note is one savepoint too, deck move
+included (`lib/tusCards.deckMove.test.ts`).
 
 **Selected Havuz presentation (2026-11-23):** Flag/tag pickers show counts for the active deck,
 search and other filters. The browser's own WHERE builder supplies the scope. Sibling flags

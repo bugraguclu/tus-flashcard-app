@@ -1,6 +1,7 @@
 import { getDB } from './db';
 import type { CardState, AppSettings, Grade, StudyCard } from './types';
 import type { AnkiCard, DeckConfig } from './models';
+import { uniqueId } from './models';
 import {
     ankiCardToCardState,
     cardStateToAnkiCard,
@@ -357,6 +358,9 @@ export function answerStudyCard(
         }
     }
 
+    // The card and the log row carry the moment of the answer. Read apart, an answer that crossed
+    // into the next second left the two a second apart, and Check Database reported a healthy card.
+    const answerLogId = uniqueId(nowMs);
     const updatedAnkiCard: AnkiCard = {
         ...converted,
         // Anki records the answer time on the card itself (`lrt`), which FSRS reads back, and
@@ -401,6 +405,7 @@ export function answerStudyCard(
             answerTimeMs,
             revlogFields.type,
             deckConfig.maxAnswerSecs,
+            answerLogId,
         );
         reviewLogId = reviewLog.id;
         if (currentAnkiCard.queue === 3) {

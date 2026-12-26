@@ -86,3 +86,27 @@ test('leaving for the editor and back keeps the shown answer and the undo steps'
     await page.keyboard.press('ControlOrMeta+z');
     await expect(studyCounts(page, 4)).toBeVisible();
 });
+
+test('keyboard: burying straight after a grade never buries the card just answered', async ({ page }) => {
+    await startFresh(page);
+    await openDeck(page, 'Anatomi', 4);
+    await page.keyboard.press(' ');
+    // A grade tapped right after the reveal counts as a double tap and is ignored on purpose.
+    await page.waitForTimeout(1_200);
+    // Both keys before the answer has reached storage, as on a large collection.
+    await page.evaluate(() => {
+        for (const key of ['3', '-']) {
+            const target = document.activeElement ?? document.body;
+            target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+        }
+    });
+    await expect(visible(page.getByRole('button', { name: 'Cevabı göster' }))).toBeVisible();
+    await page.waitForTimeout(800);
+    await page.goto('/browser');
+    const count = async (query: string) => {
+        await visible(page.getByPlaceholder('Kartlarda ara')).fill(query);
+        await page.waitForTimeout(1_200);
+        return (await page.locator('body').innerText()).match(/(\d+) kart/)?.[1];
+    };
+    expect({ answered: await count('rated:1'), buriedAnswered: await count('rated:1 is:buried') }).toEqual({ answered: '1', buriedAnswered: '0' });
+});

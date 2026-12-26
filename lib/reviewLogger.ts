@@ -35,11 +35,13 @@ export function logReview(
     timeTakenMs: number,
     reviewType: 0 | 1 | 2 | 3 | 4, // learn, review, relearn, filtered, manual
     maxAnswerSecs: number = 60,
+    /** The row's id and time, when the caller has recorded that time elsewhere too. */
+    id: number = uniqueId(),
 ): ReviewLog {
     // Clamp to [0, the deck's max answer time] so an idle pause can't skew time stats.
     const timeCapMs = Math.max(1, maxAnswerSecs) * 1000;
     const entry: ReviewLog = {
-        id: uniqueId(),
+        id,
         cardId: card.id,
         usn: -1,
         ease,

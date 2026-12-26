@@ -55,6 +55,9 @@ export function lastReviewTimeDefects(db: Db): LastReviewTimeDefect[] {
             ? Math.floor(answerId / 1000)
             : null;
         const stored = parseAnkiCardData(card.ankiData).lastReviewTimeSecs ?? null;
+        // Answers saved before the two shared one clock reading, here or in Anki, can sit a second
+        // apart. No interval depends on that second, so it is not a defect to report.
+        if (stored !== null && expectedSecs !== null && Math.abs(stored - expectedSecs) <= 1) continue;
         if (stored !== expectedSecs) defects.push({ id: Number(row.id), data: row.data, expectedSecs });
     }
     return defects;

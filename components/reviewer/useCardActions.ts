@@ -19,6 +19,7 @@ import {
 } from '../../lib/noteManager';
 import { canonifyTags, sameTagSet } from '../../lib/noteTags';
 import { captureReviewerOpState, type ReviewerOpName } from '../../lib/reviewerUndo';
+import { runInReviewerSavepoint } from '../../lib/reviewerUndoSteps';
 import { rememberSetDueDateInput } from '../../lib/setDueDateDefaults';
 import {
     getResetCardDefaults,
@@ -49,7 +50,7 @@ interface CardActionsInput {
 export function useCardActions({
     session, studyQueue, settings, markSchedulingStale, invalidateCollection, router, l, t,
 }: CardActionsInput) {
-    const { setUndoStack, setRedoStack, currentCard, targetDeckId, setFilteredOptionsDeck } = session;
+    const { setUndoStack, setRedoStack, currentCard, targetDeckId, setFilteredOptionsDeck, isMutatingRef } = session;
     const { buildQueue } = studyQueue;
 
     /**
@@ -59,36 +60,49 @@ export function useCardActions({
      * the same stack the answers use — so Undo steps back through "Bury Card" and "Answer Card"
      * in the order they happened instead of skipping to the last answer. Starting a new operation
      * ends the redo branch, as performing anything does in Anki.
+     *
+     * Returns whether it ran. It does not while an answer or an undo is still being saved, which on
+     * the web lasts until the collection is copied to the browser's storage: the card in front is
+     * then the one just answered, so a quick "3" and "-" buried that card instead of the next one
+     * and put the two undo steps in the wrong order. A write that fails says so; left uncaught it
+     * would close the iPhone app.
      */
     const recordUndoableOp = useCallback((
         op: ReviewerOpName,
         cardIds: number[],
         noteIds: number[],
         mutate: () => (ReviewLog | null)[] | void,
-    ) => {
-        const before = captureReviewerOpState(cardIds, noteIds);
-        const written = mutate() ?? [];
-        setUndoStack((prev) => [
-            ...prev.slice(-29),
-            { kind: 'op', op, before, after: captureReviewerOpState(cardIds, noteIds, written) },
-        ]);
-        setRedoStack([]);
-    }, []);
+    ): boolean => {
+        if (isMutatingRef.current) return false;
+        try {
+            const before = captureReviewerOpState(cardIds, noteIds);
+            const written = mutate() ?? [];
+            const after = captureReviewerOpState(cardIds, noteIds, written);
+            setUndoStack((prev) => [...prev.slice(-29), { kind: 'op', op, before, after }]);
+            setRedoStack([]);
+            return true;
+        } catch (error) {
+            console.warn(`[Study] ${op} failed:`, error);
+            alert(l('Kayıt başarısız', 'Save failed'), userFacingErrorMessage(error,
+                l('Değişiklik kaydedilemedi. Lütfen tekrar dene.', 'Could not save the change. Please try again.')));
+            return false;
+        }
+    }, [l]);
 
     const handleSuspend = useCallback(() => {
         if (!currentCard) return;
-        recordUndoableOp('suspendCard', [currentCard.cardId], [], () => {
+        if (!recordUndoableOp('suspendCard', [currentCard.cardId], [], () => {
             setCardSuspended(currentCard.cardId, true, settings.dayRolloverHour);
-        });
+        })) return;
         markSchedulingStale();
         buildQueue();
     }, [currentCard, settings.dayRolloverHour, markSchedulingStale, buildQueue, recordUndoableOp]);
 
     const handleBury = useCallback(() => {
         if (!currentCard) return;
-        recordUndoableOp('buryCard', [currentCard.cardId], [], () => {
+        if (!recordUndoableOp('buryCard', [currentCard.cardId], [], () => {
             setCardBuried(currentCard.cardId, true, settings.dayRolloverHour);
-        });
+        })) return;
         markSchedulingStale();
         buildQueue();
     }, [currentCard, settings.dayRolloverHour, markSchedulingStale, buildQueue, recordUndoableOp]);
@@ -98,25 +112,25 @@ export function useCardActions({
     const handleToggleSuspendCard = useCallback(() => {
         if (!currentCard) return;
         const suspend = !currentCard.state.suspended;
-        recordUndoableOp(suspend ? 'suspendCard' : 'unsuspendCard', [currentCard.cardId], [], () => {
+        if (!recordUndoableOp(suspend ? 'suspendCard' : 'unsuspendCard', [currentCard.cardId], [], () => {
             setCardSuspended(currentCard.cardId, suspend, settings.dayRolloverHour);
-        });
+        })) return;
         markSchedulingStale();
         buildQueue();
     }, [currentCard, settings.dayRolloverHour, markSchedulingStale, buildQueue, recordUndoableOp]);
 
     const handleFlag = useCallback((flag: CardFlag) => {
         if (!currentCard) return;
-        recordUndoableOp('setFlag', [currentCard.cardId], [], () => {
+        if (!recordUndoableOp('setFlag', [currentCard.cardId], [], () => {
             setCardFlag(currentCard.cardId, flag);
-        });
+        })) return;
         // Anki leaves its study queue alone for a flag and only redraws the card.
         invalidateCollection({ keepsStudyQueue: true });
     }, [currentCard, invalidateCollection, recordUndoableOp]);
 
     const handleResetCard = useCallback((options: ResetCardOptions) => {
         if (!currentCard) return;
-        recordUndoableOp('forgetCard', [currentCard.cardId], [], () => resetCardsToNew([currentCard.cardId], options, 'reviewer'));
+        if (!recordUndoableOp('forgetCard', [currentCard.cardId], [], () => resetCardsToNew([currentCard.cardId], options, 'reviewer'))) return;
         markSchedulingStale();
         buildQueue();
     }, [currentCard, markSchedulingStale, buildQueue, recordUndoableOp]);
@@ -127,9 +141,9 @@ export function useCardActions({
         const range = parseDueRange(spec);
         if (!range) return;
         rememberSetDueDateInput('reviewer', spec);
-        recordUndoableOp('setDueDate', [currentCard.cardId], [], () => (
+        if (!recordUndoableOp('setDueDate', [currentCard.cardId], [], () => (
             setSelectedDueDate([currentCard.cardId], range, settings)
-        ));
+        ))) return;
         markSchedulingStale();
         buildQueue();
     }, [currentCard, settings, markSchedulingStale, buildQueue, recordUndoableOp]);
@@ -143,9 +157,9 @@ export function useCardActions({
         if (sameTagSet(note.tags, tags)) return;
         // The editor's tag-only write: it never touches the fields, and it keeps the search index's
         // subject and topic, which come from the tags, in step with the note.
-        recordUndoableOp('updateTags', [], [currentCard.noteId], () => {
+        if (!recordUndoableOp('updateTags', [], [currentCard.noteId], () => {
             setNoteTags(currentCard.noteId, tags);
-        });
+        })) return;
         // A tag edit changes note text, not scheduling. Anki redraws the card in place for that,
         // so the queue is left alone here and a revealed answer stays revealed.
         invalidateCollection({ keepsStudyQueue: true });
@@ -173,18 +187,20 @@ export function useCardActions({
         if (!currentCard) return;
         const note = getNote(currentCard.noteId);
         if (!note) return;
-        recordUndoableOp(isNoteMarked(note) ? 'unmarkNote' : 'markNote', [], [currentCard.noteId], () => {
+        if (!recordUndoableOp(isNoteMarked(note) ? 'unmarkNote' : 'markNote', [], [currentCard.noteId], () => {
             toggleNoteMark(currentCard.noteId);
-        });
+        })) return;
         invalidateCollection({ keepsStudyQueue: true });
     }, [currentCard, invalidateCollection, recordUndoableOp]);
 
     const handleBuryNote = useCallback(() => {
         if (!currentCard) return;
         const siblingIds = getCardsForNote(currentCard.noteId).map((card) => card.id);
-        recordUndoableOp('buryNote', siblingIds, [], () => {
-            for (const cardId of siblingIds) setCardBuried(cardId, true, settings.dayRolloverHour);
-        });
+        if (!recordUndoableOp('buryNote', siblingIds, [], () => {
+            runInReviewerSavepoint(() => {
+                for (const cardId of siblingIds) setCardBuried(cardId, true, settings.dayRolloverHour);
+            });
+        })) return;
         markSchedulingStale();
         buildQueue();
     }, [currentCard, settings.dayRolloverHour, markSchedulingStale, buildQueue, recordUndoableOp]);
@@ -192,9 +208,11 @@ export function useCardActions({
     const handleSuspendNote = useCallback(() => {
         if (!currentCard) return;
         const siblingIds = getCardsForNote(currentCard.noteId).map((card) => card.id);
-        recordUndoableOp('suspendNote', siblingIds, [], () => {
-            for (const cardId of siblingIds) setCardSuspended(cardId, true, settings.dayRolloverHour);
-        });
+        if (!recordUndoableOp('suspendNote', siblingIds, [], () => {
+            runInReviewerSavepoint(() => {
+                for (const cardId of siblingIds) setCardSuspended(cardId, true, settings.dayRolloverHour);
+            });
+        })) return;
         markSchedulingStale();
         buildQueue();
     }, [currentCard, settings.dayRolloverHour, markSchedulingStale, buildQueue, recordUndoableOp]);
@@ -205,7 +223,14 @@ export function useCardActions({
             alert(l('Korumalı Kart', 'Protected Card'), l('Dahili TUS kartları silinemez.', 'Built-in TUS cards cannot be deleted.'));
             return;
         }
-        const deletion = deleteNote(currentCard.noteId);
+        if (isMutatingRef.current) return;
+        let deletion: ReturnType<typeof deleteNote>;
+        try {
+            deletion = deleteNote(currentCard.noteId);
+        } catch (error) {
+            alert(t('common.error'), userFacingErrorMessage(error, l('Not silinemedi.', 'Could not delete the note.')));
+            return;
+        }
         invalidateCollection();
         buildQueue();
         // The same one-shot Undo the editor and deck list offer after a deletion.

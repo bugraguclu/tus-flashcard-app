@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 import {
     Animated,
     View,
@@ -16,7 +16,6 @@ import { PRESS_OPACITY } from '../constants/motion';
 import { useAppSettings, useCollectionInvalidation, useStudyScope } from '../contexts/AppContext';
 import type { StudyCard } from '../lib/types';
 import {
-    setCardSuspended,
     type BrowserCardSortKey,
 } from '../lib/studyRepository';
 import { useI18n } from '../hooks/useI18n';
@@ -113,12 +112,6 @@ export default function BrowserScreen() {
         loadNextPage,
     } = cards;
 
-    const toggleSuspend = useCallback((cardId: number, isSuspended: boolean) => {
-        setCardSuspended(cardId, !isSuspended, settings.dayRolloverHour);
-        bumpDataVersion();
-        reload();
-    }, [reload, bumpDataVersion, settings.dayRolloverHour]);
-
     const sortLabels: Record<BrowserCardSortKey, string> = {
         sortField: l('Sıralama alanı', 'Sort Field'),
         cardType: tableMode === 'notes' ? l('Kart sayısı', 'Card Count') : l('Kart türü', 'Card Type'),
@@ -143,7 +136,7 @@ export default function BrowserScreen() {
 
     const actions = useBrowserActions({ cards, view, selection, bumpDataVersion, t, l, settings });
     const {
-        clearColoredFlagFilters, clearNoFlagFilter, toggleSelectionSuspended,
+        clearColoredFlagFilters, clearNoFlagFilter, toggleSelectionSuspended, toggleSuspend,
     } = actions;
 
     const filters = useBrowserFilters({ scope, view, selection, locale, setDeckName });

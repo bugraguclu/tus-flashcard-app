@@ -485,8 +485,7 @@ export const DEFAULT_DECKS: Deck[] = [
 
 // Monotonic id counter so cards created in the same millisecond don't collide.
 let _lastId = 0;
-export function uniqueId(): number {
-    const now = Date.now();
+export function uniqueId(now: number = Date.now()): number {
     _lastId = now > _lastId ? now : _lastId + 1;
     return _lastId;
 }

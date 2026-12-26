@@ -1,16 +1,16 @@
 import { useCallback } from 'react';
 import type { useI18n } from '../../hooks/useI18n';
 import { flagForSelection } from '../../lib/browserFlags';
-import { toggleSelectedSuspend } from '../../lib/browserSelection';
+import { flagSelectedCards, toggleSelectedSuspend } from '../../lib/browserSelection';
 import { isCatalogDeck } from '../../lib/catalogProtection';
 import { alert } from '../../lib/confirm';
 import { getDeck } from '../../lib/deckManager';
 import type { CollectionChange } from '../../lib/deferredInvalidation';
 import { moveCardsToDeckWithFsrs } from '../../lib/fsrsMaintenance';
 import type { CardFlag } from '../../lib/models';
-import { setCardFlag, undoCardsMovedToDeck } from '../../lib/noteManager';
+import { undoCardsMovedToDeck } from '../../lib/noteManager';
 import { setDbSetting } from '../../lib/storage';
-import type { BrowserCardSortKey, BrowserTableMode } from '../../lib/studyRepository';
+import { type BrowserCardSortKey, type BrowserTableMode, setCardSuspended } from '../../lib/studyRepository';
 import type { AppSettings } from '../../lib/types';
 import { userFacingErrorMessage } from '../../lib/userFacingError';
 import { ALL_CARD_FLAGS } from './browserHelpers';
@@ -106,13 +106,13 @@ export function useBrowserActions({ cards, view, selection, bumpDataVersion, t, 
 
     const applyFlag = useCallback((flag: CardFlag) => {
         if (flagPickerMode === 'selection') {
-            const applied = flagForSelection(selectedActionCardIds, flag);
-            for (const cardId of selectedActionCardIds) setCardFlag(cardId, applied);
-            bumpDataVersion({ keepsStudyQueue: true });
-            reload();
+            runSelectionAction(
+                () => flagSelectedCards(selectedActionCardIds, flagForSelection(selectedActionCardIds, flag)),
+                { keepsStudyQueue: true },
+            );
         }
         setFlagPickerMode(null);
-    }, [flagPickerMode, selectedActionCardIds, bumpDataVersion, reload]);
+    }, [flagPickerMode, selectedActionCardIds, runSelectionAction]);
 
     const toggleFlagFilter = useCallback((flag: CardFlag) => {
         setFlagFilters((current) => (
@@ -176,23 +176,27 @@ export function useBrowserActions({ cards, view, selection, bumpDataVersion, t, 
     const undoDeckMove = useCallback(() => {
         setShowOverflowMenu(false);
         if (lastDeckMove.length === 0) return;
-        undoCardsMovedToDeck(lastDeckMove);
-        setLastDeckMove([]);
-        bumpDataVersion();
-        reload();
-    }, [lastDeckMove, bumpDataVersion, reload]);
+        runSelectionAction(() => {
+            undoCardsMovedToDeck(lastDeckMove);
+            setLastDeckMove([]);
+        });
+    }, [lastDeckMove, runSelectionAction]);
 
     const toggleSelectionSuspended = useCallback(() => {
         if (selectedActionCardIds.length === 0) return;
-        toggleSelectedSuspend(selectedActionCardIds, settings.dayRolloverHour);
-        refreshSelection();
-    }, [selectedActionCardIds, settings.dayRolloverHour, refreshSelection]);
+        runSelectionAction(() => { toggleSelectedSuspend(selectedActionCardIds, settings.dayRolloverHour); });
+    }, [selectedActionCardIds, settings.dayRolloverHour, runSelectionAction]);
+
+    /** The Suspend button of one row. */
+    const toggleSuspend = useCallback((cardId: number, isSuspended: boolean) => {
+        runSelectionAction(() => setCardSuspended(cardId, !isSuspended, settings.dayRolloverHour));
+    }, [settings.dayRolloverHour, runSelectionAction]);
 
     return {
         clearColoredFlagFilters, clearNoFlagFilter, toggleSelectionSuspended, openSelectionTags,
         refreshSelection, runSelectionAction, openFlagFilter, toggleAllFlagFilters, toggleFlagFilter,
         undoDeckMove, updateSort, updateSortDirection, applyFlag, updateBrowserOption, updateTableMode,
-        moveSelectionToDeck,
+        moveSelectionToDeck, toggleSuspend,
     };
 }
 

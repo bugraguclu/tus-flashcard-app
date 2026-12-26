@@ -6,7 +6,7 @@ import { createAppDb, type SyncDb } from '../test/sqljsHarness';
 const holder = vi.hoisted(() => ({ db: null as any }));
 vi.mock('./db', () => ({ getDB: () => holder.db, dbUpsertFtsCard: () => {} }));
 import { BUILTIN_NOTE_TYPES, DEFAULT_DECK_CONFIG } from './models';
-import { createNote, getAnkiCard, saveAnkiCard } from './noteStore';
+import { createNote, getAnkiCard, getCardsForNote, getNote, saveAnkiCard } from './noteStore';
 import { createDeck } from './deckStore';
 import { assignDeckConfig, saveDeckConfig } from './deckPresets';
 import { updateTusCardByCardId } from './tusCards';
@@ -109,5 +109,25 @@ describe('what an editor save touched', () => {
         const fields = ['{{c1::one}} {{c2::two}}', ''];
         const saved = updateTusCardByCardId(cards[0].id, { question: fields[0], answer: '', fieldValues: fields, deckId: from.id });
         expect(saved?.cardsChanged).toBe(true);
+    });
+});
+
+describe('an edit that cannot be finished', () => {
+    it('leaves the note as it was when a card of the new text cannot be written', () => {
+        const deck = createDeck('Deck');
+        const cloze = BUILTIN_NOTE_TYPES.find((type) => type.kind === 'cloze')!;
+        const { note, cards } = createNote(cloze, ['{{c1::bir}}', ''], deck.id);
+        const real = db.runSync;
+        vi.spyOn(db, 'runSync').mockImplementation((sql, ...params) => {
+            if (/INTO anki_cards/.test(sql)) throw new Error('database or disk is full');
+            real(sql, ...params);
+        });
+        const fields = ['{{c1::bir}} {{c2::iki}}', ''];
+        expect(() => updateTusCardByCardId(cards[0].id, { question: fields[0], answer: '', fieldValues: fields })).toThrow('disk is full');
+        vi.restoreAllMocks();
+        expect(getNote(note.id)?.fields[0]).toBe('{{c1::bir}}');
+        // Nothing is left open: the next save goes through.
+        expect(updateTusCardByCardId(cards[0].id, { question: fields[0], answer: '', fieldValues: fields })?.cardsChanged).toBe(true);
+        expect(getCardsForNote(note.id)).toHaveLength(2);
     });
 });

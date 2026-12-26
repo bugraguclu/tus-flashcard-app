@@ -184,19 +184,19 @@ export function createTusCard(input: {
     return { note, card: cards[0], cards };
 }
 
-export function updateTusCardByCardId(
-    cardId: number,
-    input: {
-        subject?: string;
-        topic?: string;
-        tags?: string[];
-        question: string;
-        answer: string;
-        reverseAnswer?: string;
-        deckId?: number;
-        fieldValues?: string[];
-    },
-): {
+/** What a save from the note editor may change; `fieldValues` gives every field in order. */
+export interface TusCardEdit {
+    subject?: string;
+    topic?: string;
+    tags?: string[];
+    question: string;
+    answer: string;
+    reverseAnswer?: string;
+    deckId?: number;
+    fieldValues?: string[];
+}
+
+export interface TusCardEditResult {
     note: Note;
     card: AnkiCard;
     /**
@@ -204,7 +204,28 @@ export function updateTusCardByCardId(
      * Otherwise only the note changed, and a study session keeps its queue (as Anki's does).
      */
     cardsChanged: boolean;
-} | null {
+}
+
+/**
+ * Saves an edited note: its fields and tags, the cards the new text asks for, and the deck. All of
+ * it lands or none does, so a full device cannot leave the new text without its card behind a
+ * "could not save" message.
+ */
+export function updateTusCardByCardId(cardId: number, input: TusCardEdit): TusCardEditResult | null {
+    const db = getDB();
+    // A savepoint also works inside a caller's own transaction, as Find and Replace uses.
+    db.execSync('SAVEPOINT update_note');
+    try {
+        const result = writeCardEdit(cardId, input);
+        db.execSync('RELEASE update_note');
+        return result;
+    } catch (error) {
+        db.execSync('ROLLBACK TO update_note; RELEASE update_note');
+        throw error;
+    }
+}
+
+function writeCardEdit(cardId: number, input: TusCardEdit): TusCardEditResult | null {
     const card = getAnkiCard(cardId);
     if (!card) return null;
 

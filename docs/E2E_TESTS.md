@@ -56,7 +56,8 @@ with `E2E_ACCOUNT_PORT=4592` (the account server takes the port below it) and `E
 
 ## The other files
 
-- `reviewer.spec.ts`: suspend, bury, flag, mark, delete, card info and Tekrar's learning card.
+- `reviewer.spec.ts`: suspend, bury, flag, mark, delete, card info, Tekrar's learning card, and
+  burying straight after a grade.
 - `decks.spec.ts`: create, rename, delete, filtered decks, custom study, empty cards.
 - `browser.spec.ts`: suspending, moving, deleting and editing notes in Kartlarım.
 - `content.spec.ts`: five-option questions graded by the app, note types, replacing the collection

@@ -1,14 +1,16 @@
 import type { AppSettings, Grade } from './types';
-import type { AnkiCard, ReviewLog } from './models';
+import type { AnkiCard, CardFlag, ReviewLog } from './models';
 import { localDayNumber, nextRolloverMs } from './ankiState';
 import { memoryStateFromCardData, parseAnkiCardData, updateAnkiCardData } from './fsrsCardData';
 import { setDueDateInterval, type DueRange } from './schedulingIntervals';
 import { logManualEntry, revlogFactorForScheduling } from './reviewLogger';
 import { resolveSettingsForDeck } from './studyCardRows';
+import { runInReviewerSavepoint } from './reviewerUndoSteps';
 import {
     getAnkiCard,
     getCardsForNote,
     saveAnkiCard,
+    setCardFlag,
 } from './noteManager';
 import {
     answerStudyCard,
@@ -54,12 +56,22 @@ export function cardIdsInSelectionOrder(selected: Iterable<number>, listedIds: r
     return [...selected].filter((cardId) => listed.has(cardId));
 }
 
+/*
+ * A selection changes as a whole or not at all: each action below writes inside one savepoint. It is
+ * also one commit instead of one per card, which a selection of thousands is made to wait for.
+ */
+
+/** Flag every selected card; 0 takes the flag off. */
+export function flagSelectedCards(cardIds: number[], flag: CardFlag): void {
+    runInReviewerSavepoint(() => { for (const cardId of cardIds) setCardFlag(cardId, flag); });
+}
+
 /** Anki toggles every selected card based on the current (first selected) card. */
 export function toggleSelectedSuspend(cardIds: number[], rolloverHour: number): number {
     const cards = selectedCards(cardIds);
     if (cards.length === 0) return 0;
     const suspend = cards[0].queue !== -1;
-    for (const card of cards) setCardSuspended(card.id, suspend, rolloverHour);
+    runInReviewerSavepoint(() => { for (const card of cards) setCardSuspended(card.id, suspend, rolloverHour); });
     return cards.length;
 }
 
@@ -68,7 +80,7 @@ export function toggleSelectedBury(cardIds: number[], rolloverHour: number): num
     const cards = selectedCards(cardIds);
     if (cards.length === 0) return 0;
     const bury = cards[0].queue !== -2 && cards[0].queue !== -3;
-    for (const card of cards) setCardBuried(card.id, bury, rolloverHour);
+    runInReviewerSavepoint(() => { for (const card of cards) setCardBuried(card.id, bury, rolloverHour); });
     return cards.length;
 }
 
@@ -91,7 +103,7 @@ export function setSelectedDueDate(cardIds: number[], range: DueRange, settings:
     const span = range.maxDays - range.minDays + 1;
     const written: ReviewLog[] = [];
 
-    cards.forEach((card) => {
+    runInReviewerSavepoint(() => cards.forEach((card) => {
         const days = range.minDays + (span <= 1 ? 0 : Math.min(span - 1, Math.floor(random() * span)));
         const cardData = parseAnkiCardData(card.ankiData);
         const memory = memoryStateFromCardData(cardData);
@@ -132,7 +144,7 @@ export function setSelectedDueDate(cardIds: number[], range: DueRange, settings:
         };
         saveAnkiCard(updated);
         written.push(logManualEntry(updated, 'manual', ivl, card.ivl, revlogFactorForScheduling(memory, factor)));
-    });
+    }));
     return written;
 }
 
