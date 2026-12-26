@@ -96,9 +96,6 @@
   "components/image-occlusion/OcclusionCanvas.tsx": {
     "touch": 1
   },
-  "components/import/ImportControls.tsx": {
-    "touch": 1
-  },
   "components/photo-editor/AdjustmentSlider.tsx": {
     "touch": 1
   },
