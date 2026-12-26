@@ -1,10 +1,11 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Modal, Pressable, ScrollView, type StyleProp, StyleSheet, TouchableOpacity, View, type ViewStyle } from 'react-native';
+import { Animated, Modal, ScrollView, type StyleProp, StyleSheet, TouchableOpacity, View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import { PopoverBackdrop, PopoverItem, PopoverModal, usePopoverItemStyle } from '../Popover';
+import { DismissLayer } from './DismissLayer';
 import { CheckIcon, ChevronDownIcon, ChevronRightIcon, ChevronUpIcon, MinusIcon } from './icons';
 import { DISABLED_OPACITY, Radius, Shadow, Type } from './tokens';
 
@@ -186,12 +187,7 @@ export function MenuDialog({ visible, title, onClose, onDismissed, closeAtOnce =
             statusBarTranslucent
         >
             <View style={[styles.dialogLayer, { backgroundColor: colors.scrim }]}>
-                <Pressable
-                    style={StyleSheet.absoluteFill}
-                    onPress={onClose}
-                    accessibilityRole="button"
-                    accessibilityLabel={closeLabel ?? l('Menüyü kapat', 'Close menu')}
-                />
+                <DismissLayer onPress={onClose} accessibilityLabel={closeLabel ?? l('Menüyü kapat', 'Close menu')} />
                 <MenuDialogCard title={title}>{children}</MenuDialogCard>
                 {onDismissed ? <DismissedSignal onDismissed={onDismissed} /> : null}
             </View>

@@ -5,13 +5,12 @@ import {
     KeyboardAvoidingView,
     Modal,
     Platform,
-    Pressable,
     StyleSheet,
     TouchableOpacity,
     View,
 } from 'react-native';
 import { Text } from './AppText';
-import { FontSize, Spacing, type ColorScheme } from '../constants/theme';
+import { Spacing, type ColorScheme } from '../constants/theme';
 import { buildDeckTree } from '../lib/deckManager';
 import { getDeckDisplayName, type Deck } from '../lib/models';
 import { useI18n } from '../hooks/useI18n';
@@ -20,6 +19,7 @@ import DisclosureChevron from './DisclosureChevron';
 import { userFacingErrorMessage } from '../lib/userFacingError';
 import { Button, CloseButton, IconButton } from './ui/Button';
 import { SelectedMark } from './ui/Choice';
+import { DismissLayer } from './ui/DismissLayer';
 import { EmptyState, Notice } from './ui/Feedback';
 import { SearchField, TextField } from './ui/Fields';
 import { BackIcon, PlusIcon, SearchIcon } from './ui/icons';
@@ -199,12 +199,7 @@ export default function DeckPickerModal({
                 style={[styles.layer, { backgroundColor: colors.scrim }]}
                 behavior={Platform.OS === 'ios' && (searching || creating) ? 'padding' : undefined}
             >
-                <Pressable
-                    style={StyleSheet.absoluteFill}
-                    onPress={onClose}
-                    accessibilityRole="button"
-                    accessibilityLabel={closeAccessibilityLabel}
-                />
+                <DismissLayer onPress={onClose} accessibilityLabel={closeAccessibilityLabel} />
                 <View style={styles.card} accessibilityViewIsModal>
                     <View style={styles.header}>
                         {inStep ? (
@@ -308,19 +303,18 @@ export default function DeckPickerModal({
                                     ]}
                                 >
                                     {hasChildren ? (
-                                        <TouchableOpacity
+                                        <IconButton
                                             style={styles.disclosureButton}
                                             onPress={() => toggleExpanded(node.deck.name)}
                                             // The slop makes the 38-wide column a full target, into the row's inset.
                                             hitSlop={{ left: 6 }}
-                                            accessibilityRole="button"
                                             accessibilityLabel={isExpanded
                                                 ? l(`${displayName} alt destelerini gizle`, `Hide ${displayName} subdecks`)
                                                 : l(`${displayName} alt destelerini göster`, `Show ${displayName} subdecks`)}
-                                            accessibilityState={{ expanded: isExpanded }}
+                                            expanded={isExpanded}
                                         >
                                             <DisclosureChevron expanded={isExpanded} color={colors.textPrimary} />
-                                        </TouchableOpacity>
+                                        </IconButton>
                                     ) : (
                                         <View style={styles.disclosureSpacer} />
                                     )}
@@ -395,7 +389,7 @@ function createStyles(colors: ColorScheme) {
         },
         rowLast: { borderBottomWidth: 0 },
         allIcon: { width: 38, alignItems: 'center' },
-        disclosureButton: { width: 38, height: 54, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
+        disclosureButton: { width: 38, height: 54, flexShrink: 0 },
         disclosureSpacer: { width: 38 },
         rowMain: { flex: 1, minHeight: 54, flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
         rowText: { flex: 1, color: colors.textPrimary, ...Type.rowTitle },

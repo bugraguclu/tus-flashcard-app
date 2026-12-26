@@ -6,7 +6,6 @@ import {
     type LayoutChangeEvent,
     Modal,
     Platform,
-    Pressable,
     type StyleProp,
     StyleSheet,
     useWindowDimensions,
@@ -18,6 +17,7 @@ import { MotionDuration, MotionEasing, POPOVER_START_SCALE, exitDuration } from 
 import { Spacing, useThemeColors } from '../constants/theme';
 import type { SheetPresentation } from '../lib/sheetPresentation';
 import SwipeDismissSheet from './SwipeDismissSheet';
+import { DismissLayer } from './ui/DismissLayer';
 
 // The browser has no native animation driver; asking for it only logs a fallback warning.
 const NATIVE_DRIVER = Platform.OS !== 'web';
@@ -222,14 +222,7 @@ export default function BottomSheetModal({
                 <Animated.View
                     style={[StyleSheet.absoluteFill, { backgroundColor: colors.scrim, opacity: backdropOpacity, pointerEvents: 'none' }]}
                 />
-                <Pressable
-                    style={StyleSheet.absoluteFill}
-                    onPress={onClose}
-                    accessibilityRole="button"
-                    accessibilityLabel={closeLabel}
-                    importantForAccessibility={backdropHidden ? 'no-hide-descendants' : 'auto'}
-                    accessibilityElementsHidden={backdropHidden}
-                />
+                <DismissLayer onPress={onClose} accessibilityLabel={closeLabel} hidden={backdropHidden} />
                 <SwipeDismissSheet
                     key={pageKey}
                     active={visible}

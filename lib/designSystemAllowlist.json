@@ -1,8 +1,4 @@
 {
-  "app/(tabs)/_layout.tsx": {
-    "touch": 2,
-    "smallTouch": 1
-  },
   "app/(tabs)/index.tsx": {
     "touch": 1,
     "input": 1
@@ -30,8 +26,6 @@
     "smallTouch": 1
   },
   "components/BottomSheetModal.tsx": {
-    "touch": 1,
-    "smallTouch": 1,
     "modal": 1
   },
   "components/BoundedIntegerInput.tsx": {
@@ -39,16 +33,13 @@
     "input": 1
   },
   "components/CardOptionsMenu.tsx": {
-    "touch": 1,
-    "smallTouch": 1,
     "modal": 1
   },
   "components/CustomStudyModal.tsx": {
     "input": 1
   },
   "components/DeckPickerModal.tsx": {
-    "touch": 4,
-    "smallTouch": 1,
+    "touch": 2,
     "modal": 1
   },
   "components/DialogHost.tsx": {
