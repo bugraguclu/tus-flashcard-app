@@ -12,8 +12,7 @@
     "touch": 1
   },
   "app/study-plans.tsx": {
-    "touch": 3,
-    "smallTouch": 1
+    "touch": 2
   },
   "components/AudioRecordModal.tsx": {
     "touch": 3
