@@ -332,7 +332,6 @@ function AppStack() {
                 <Stack.Screen
                     name="error-log"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
                         gestureDirection: 'horizontal',
                         headerShown: false,
