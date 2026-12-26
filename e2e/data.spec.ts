@@ -49,6 +49,33 @@ test('text import: a semicolon CSV becomes notes in the chosen deck', async ({ p
     await searchCards(page, 'glomerulosa', 1);
 });
 
+test('text import: a sheet’s title row is not added as a card', async ({ page }) => {
+    await startFresh(page);
+    await settle(page);
+    await page.goto('/import');
+    const [chooser] = await Promise.all([
+        page.waitForEvent('filechooser'),
+        visible(page.getByRole('button', { name: 'Dosya seç' })).click(),
+    ]);
+    await chooser.setFiles({
+        name: 'tablo.csv', mimeType: 'text/csv',
+        buffer: Buffer.from('Soru;Cevap;Kaynak;Etiket\nMitral stenozda üfürüm?;Diyastolik rulman;Ders notu;kalp\n', 'utf8'),
+    });
+    const toggle = visible(page.getByRole('checkbox', { name: 'İlk satır sütun adları' }));
+    await expect(toggle).toBeChecked();
+    await expect(visible(page.getByText('1 not', { exact: true }))).toBeVisible();
+    // The learner can turn the guess over, and back.
+    await toggle.click();
+    await expect(visible(page.getByText('2 not', { exact: true }))).toBeVisible();
+    await toggle.click();
+    await visible(page.getByRole('button', { name: 'İçe aktar', exact: true })).click();
+    await expect(visible(page.getByText('1 yeni not içe aktarıldı.'))).toBeVisible({ timeout: 30_000 });
+    await settle(page);
+    await page.goto('/browser');
+    // The tags come from the column called "Etiket", not from the first column after the fields.
+    await searchCards(page, 'tag:kalp', 1);
+});
+
 test('statistics: an answer shows up in Bugün and in the week strip', async ({ page }) => {
     await startFresh(page);
     await openDeck(page, 'Anatomi', 4);

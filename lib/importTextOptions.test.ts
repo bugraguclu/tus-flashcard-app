@@ -44,6 +44,11 @@ describe('buildTextImportOptions', () => {
         expect(buildTextImportOptions(choices({ deck: { kind: 'new', name: 'X' } }))).not.toHaveProperty('useFileDefaults');
     });
 
+    it('passes on that the first row names the columns, and nothing when it does not', () => {
+        expect(buildTextImportOptions(choices({ skipHeaderRow: true })).skipHeaderRow).toBe(true);
+        expect(buildTextImportOptions(choices())).not.toHaveProperty('skipHeaderRow');
+    });
+
     it('turns the mapping table into field columns and a 1-based tags column', () => {
         const mapping: Record<number, ColumnMapping> = { 0: 'field:1', 1: 'none', 2: 'field:0', 3: 'tags' };
         const options = buildTextImportOptions(choices({

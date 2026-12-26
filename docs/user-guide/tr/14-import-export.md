@@ -126,8 +126,10 @@ E-Tablolar ile hazırlanabilmektedir:
 
 - Türkçe karakterlerin doğru görünmesi için dosya **UTF-8** olarak kaydedilmelidir (Excel'de
   **CSV UTF-8** biçimi).
-- İlk satırdaki "Soru, Cevap" gibi sütun başlıkları da not olarak eklenmektedir. Bu satır
-  silinmeli ya da başına `#` konmalıdır; `#` ile başlayan satırlar not sayılmamaktadır.
+- İlk satır "Soru, Cevap, Etiket" gibi sütun adlarıysa **İlk satır sütun adları** seçeneği
+  kendiliğinden açılmakta ve bu satır not olarak eklenmemektedir. Tahmin yanlışsa seçenek elle
+  değiştirilebilir; önizleme hemen güncellenir. "Etiket" adlı sütun etiketlere eşlenmektedir.
+- `#` ile başlayan satırlar not sayılmamaktadır.
 - `.tsv` dosyalarında sütunlar sekmeyle ayrılmaktadır. `.csv` ve `.txt` dosyalarında ayırıcıyı uygulama
   tahmin etmektedir.
 

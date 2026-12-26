@@ -39,8 +39,8 @@ import { MAX_APKG_BYTES } from '../lib/importApkg';
 import { importPackageWithBackup } from '../lib/packageImportWorkflow';
 import { getAllNoteTypes, getNoteType, type SearchIndexCard } from '../lib/noteManager';
 import { BUILTIN_NOTE_TYPES } from '../lib/models';
-import { localizeNoteTypeName } from '../lib/i18n';
-import { defaultDelimitedMapping, delimitedContainsHtml, parseDelimited } from '../lib/importDelimited';
+import { counterFor, formatCount, localizeFieldName, localizeNoteTypeName } from '../lib/i18n';
+import { defaultDelimitedMapping, delimitedContainsHtml, headerTagsColumn, looksLikeHeaderRow, parseDelimited } from '../lib/importDelimited';
 import { dbUpsertFtsCard, readOnlyTabMessage } from '../lib/db';
 import { commitCollectionWrite } from '../lib/collectionWrite';
 import { useI18n } from '../hooks/useI18n';
@@ -95,6 +95,7 @@ type ImportOutcome = {
 
 export default function ImportScreen() {
     const { t, l, locale } = useI18n();
+    const n = counterFor(l);
     const router = useRouter();
     const params = useLocalSearchParams<{
         incomingUri?: string | string[];
@@ -121,6 +122,8 @@ export default function ImportScreen() {
     const [separator, setSeparator] = useState<string | null>(null);
     const [guessedSeparator, setGuessedSeparator] = useState<string>(',');
     const [allowHtml, setAllowHtml] = useState(false);
+    /** The learner's own answer to "is the first row a title row?"; null follows the guess. */
+    const [headerRowChoice, setHeaderRowChoice] = useState<boolean | null>(null);
     const [noteTypeId, setNoteTypeId] = useState<number>(DEFAULT_NOTE_TYPE_ID);
     const [deckChoice, setDeckChoice] = useState<ImportDeckChoice>(
         () => ({ kind: 'existing', deckId: resolveInitialTargetDeckId(params) }),
@@ -165,8 +168,13 @@ export default function ImportScreen() {
 
     const parsed = useMemo(() => {
         if (!file || file.text === null) return null;
-        return parseDelimited(file.text, separator ? { delimiter: separator } : {});
-    }, [file, separator]);
+        const options = separator ? { delimiter: separator } : {};
+        const whole = parseDelimited(file.text, options);
+        const canHaveHeader = !whole.metadata.columns && whole.rows.length > 1;
+        const fieldNames = selectedNoteType.fields.flatMap((field) => [field.name, localizeFieldName(locale, field.name)]);
+        const skipHeaderRow = canHaveHeader && (headerRowChoice ?? looksLikeHeaderRow(whole, fieldNames));
+        return { ...(skipHeaderRow ? parseDelimited(file.text, { ...options, skipHeaderRow }) : whole), canHaveHeader, skipHeaderRow };
+    }, [file, separator, headerRowChoice, selectedNoteType, locale]);
 
     const metadata = parsed?.metadata;
     /** Columns Anki reserves for guid/tags/deck/notetype directives; they are never note fields. */
@@ -196,12 +204,14 @@ export default function ImportScreen() {
     const defaultMapping = useMemo(() => {
         const mapping = new Map<number, ColumnMapping>();
         if (!metadata) return mapping;
-        const defaults = defaultDelimitedMapping(metadata, columnCount, selectedNoteType.fields.map((field) => field.name));
+        // A column titled "Etiket" holds the tags wherever it stands, so no field takes it.
+        const titled = metadata.tagsColumn ? -1 : headerTagsColumn(parsed?.headerRow);
+        const defaults = defaultDelimitedMapping(titled >= 0 ? { ...metadata, tagsColumn: titled + 1 } : metadata, columnCount, selectedNoteType.fields.map((field) => field.name));
         for (let column = 0; column < columnCount; column++) if (!metaColumns.has(column)) mapping.set(column, 'none');
         defaults.fieldColumns.forEach((column, index) => { if (column >= 0 && !metaColumns.has(column)) mapping.set(column, `field:${index}`); });
         if (defaults.tagsColumn && !metaColumns.has(defaults.tagsColumn - 1)) mapping.set(defaults.tagsColumn - 1, 'tags');
         return mapping;
-    }, [columnCount, metaColumns, metadata, selectedNoteType]);
+    }, [columnCount, metaColumns, metadata, parsed?.headerRow, selectedNoteType]);
 
     // `#if matches:` and `#match scope:` preselect the matching choices, as in Anki.
     useEffect(() => {
@@ -228,6 +238,7 @@ export default function ImportScreen() {
         setOutcome(null);
         setColumnMappings({});
         setSeparator(null);
+        setHeaderRowChoice(null);
         setNoteTypeId(DEFAULT_NOTE_TYPE_ID);
         setDeckChoice({ kind: 'existing', deckId: resolveInitialTargetDeckId(params) });
         setHeaderNewDeckName(null);
@@ -321,6 +332,7 @@ export default function ImportScreen() {
         deck: deckChoice.kind === 'new' ? deckChoice : { kind: 'existing', deckId: targetDeck?.id ?? 1 },
         fallbackDeckId: targetDeck?.id ?? 1,
         separator,
+        skipHeaderRow: parsed?.skipHeaderRow,
         perRowNoteTypes,
         columnCount,
         metaColumns,
@@ -438,7 +450,7 @@ export default function ImportScreen() {
                         'Bu işlem tüm kartlarını, destelerini ve çalışma geçmişini paketteki koleksiyonla değiştirecek. İşlem başlamadan önce güvenlik yedeği alınacaktır.',
                         'This will replace all cards, decks, and review history with the collection in the package. A safety backup will be created before it starts.',
                     ),
-                    { destructive: true },
+                    { destructive: true, confirmLabel: l('Değiştir', 'Replace') },
                 );
                 if (!accepted) return;
             }
@@ -465,10 +477,10 @@ export default function ImportScreen() {
                     const accepted = await confirmAsync(
                         l('Mevcut notlar güncellensin mi?', 'Update Existing Notes?'),
                         l(
-                            `${preview.added} yeni not eklenecek, ${preview.updated} mevcut notun alanları ve etiketleri değiştirilecek, ${preview.duplicates} not atlanacak. İşlemden önce güvenlik yedeği alınacaktır.`,
-                            `${preview.added} new notes will be added, ${preview.updated} existing notes will have their fields and tags replaced, and ${preview.duplicates} notes will be skipped. A safety backup will be created first.`,
+                            `${n(preview.added)} yeni not eklenecek, ${n(preview.updated)} mevcut notun alanları ve etiketleri değiştirilecek, ${n(preview.duplicates)} not atlanacak. İşlemden önce güvenlik yedeği alınacaktır.`,
+                            `${n(preview.added)} new notes will be added, ${n(preview.updated)} existing notes will have their fields and tags replaced, and ${n(preview.duplicates)} notes will be skipped. A safety backup will be created first.`,
                         ),
-                        { destructive: true },
+                        { destructive: true, confirmLabel: l('Güncelle', 'Update') },
                     );
                     if (!accepted) return;
                 }
@@ -499,7 +511,7 @@ export default function ImportScreen() {
                     <Section label={l('Dosya', 'File')}>
                         <ValueRow
                             label={file.name}
-                            summary={packageImport ? undefined : l(`${parsed?.rows.length ?? 0} not`, `${parsed?.rows.length ?? 0} notes`)}
+                            summary={packageImport ? undefined : l(`${formatCount(parsed?.rows.length ?? 0, locale)} not`, `${formatCount(parsed?.rows.length ?? 0, locale)} notes`)}
                         >
                             <Button
                                 label={l('Değiştir', 'Change')}
@@ -530,6 +542,7 @@ export default function ImportScreen() {
                                 setSeparator(value);
                                 setColumnMappings({});
                             }}
+                            headerRow={parsed?.canHaveHeader ? { checked: parsed.skipHeaderRow, onToggle: () => setHeaderRowChoice(!parsed.skipHeaderRow) } : undefined}
                             allowHtml={allowHtml}
                             setAllowHtml={setAllowHtml}
                             notetypeColumn={metadata?.notetypeColumn}
@@ -563,6 +576,7 @@ export default function ImportScreen() {
                             columnCount={columnCount}
                             visibleColumnCount={visibleColumnCount}
                             previewRows={previewRows}
+                            headerRow={parsed?.headerRow}
                             metaColumns={metaColumns}
                             defaultMapping={defaultMapping}
                             mappingFor={mappingFor}

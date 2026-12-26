@@ -267,6 +267,12 @@ export function formatCount(value: number, locale: SupportedLocale): string {
     return value.toLocaleString(localeTag(locale));
 }
 
+/** `formatCount` for code that is handed only the `l` picker: `const n = counterFor(l)`. */
+export function counterFor(l: (turkish: string, english: string) => string): (value: number) => string {
+    const tag = l('tr-TR', 'en-US');
+    return (value) => value.toLocaleString(tag);
+}
+
 export function localeTag(locale: SupportedLocale): 'tr-TR' | 'en-US' {
     return locale === 'tr' ? 'tr-TR' : 'en-US';
 }

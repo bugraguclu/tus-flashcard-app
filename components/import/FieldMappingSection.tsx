@@ -32,6 +32,8 @@ export default function FieldMappingSection(props: {
     columnCount: number;
     visibleColumnCount: number;
     previewRows: string[][];
+    /** The file's own column titles, when its first row is one. */
+    headerRow?: readonly string[];
     metaColumns: ReadonlyMap<number, string>;
     defaultMapping: ReadonlyMap<number, ColumnMapping>;
     mappingFor: (column: number) => ColumnMapping;
@@ -43,7 +45,7 @@ export default function FieldMappingSection(props: {
     l: (tr: string, en: string) => string;
 }) {
     const {
-        fields, notetypeColumn, columnCount, visibleColumnCount, previewRows, metaColumns, defaultMapping,
+        fields, notetypeColumn, columnCount, visibleColumnCount, previewRows, headerRow, metaColumns, defaultMapping,
         mappingFor, setColumnMappings, styles, cancelLabel, locale, l,
     } = props;
     const perRowNoteTypes = Boolean(notetypeColumn);
@@ -81,7 +83,8 @@ export default function FieldMappingSection(props: {
                 {(perRowNoteTypes ? [] : Array.from({ length: visibleColumnCount })).map((_, column) => {
                     const meta = metaColumns.get(column);
                     const sample = sampleLine(previewRows.map((row) => row[column] ?? '').find(Boolean) ?? '') || l('(boş)', '(empty)');
-                    const label = l(`Sütun ${column + 1}`, `Column ${column + 1}`);
+                    const title = sampleLine(headerRow?.[column] ?? '');
+                    const label = title || l(`Sütun ${column + 1}`, `Column ${column + 1}`);
                     // A column the file's headers reserve (its note type, deck or tags) is shown locked.
                     return meta ? (
                         <ValueRow key={column} label={label} summary={sample} value={meta} />
@@ -99,7 +102,7 @@ export default function FieldMappingSection(props: {
 
             {previewRows.length > 0 ? (
                 <Section
-                    label={l(`ÖNİZLEME (İLK ${previewRows.length} SATIR)`, `PREVIEW (FIRST ${previewRows.length} ROWS)`)}
+                    label={l(`Önizleme (ilk ${previewRows.length} satır)`, `Preview (first ${previewRows.length} rows)`)}
                     padded
                 >
                     <ScrollView horizontal showsHorizontalScrollIndicator>

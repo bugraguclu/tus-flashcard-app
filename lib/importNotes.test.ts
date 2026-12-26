@@ -103,6 +103,13 @@ describe('importDelimitedNotes', () => {
         expect(res.added).toBe(1);
     });
 
+    it('does not make a note of a row that names the columns when told so', () => {
+        const text = 'Soru,Cevap\nHeart,Kalp\nLung,Akciğer';
+        const res = importDelimitedNotes(text, { noteType: NT, deckId: 1, skipHeaderRow: true });
+        expect(res).toMatchObject({ totalRows: 2, added: 2 });
+        expect(previewDelimitedNotes(text, { noteType: NT, deckId: 1 }).totalRows).toBe(3);
+    });
+
     it('updates duplicates of existing notes by first field by default', () => {
         h.store.notes.push({ csum: h.fnv('Heart'), noteTypeId: 4, data: JSON.stringify({ id: 10, guid: 'old', noteTypeId: 4, fields: ['Heart', 'Eski'], tags: [], sortFieldIdx: 0 }) });
         const res = importDelimitedNotes('Heart,Kalp\nLung,Akciğer', { noteType: NT, deckId: 1 });

@@ -22,6 +22,8 @@ export interface TextImportChoices {
     fallbackDeckId: number;
     /** The separator the learner picked, or null for the guessed one. */
     separator: string | null;
+    /** The first row names the columns and is not a note. */
+    skipHeaderRow?: boolean;
     /** A `#notetype column` gives each row its own fields, so no mapping table is sent. */
     perRowNoteTypes: boolean;
     columnCount: number;
@@ -63,6 +65,7 @@ export function buildTextImportOptions(choices: TextImportChoices): ImportOption
             ? { deckId: deck.deckId }
             : { deckId: choices.fallbackDeckId, deckName: deck.name }),
         ...(choices.separator ? { delimiter: choices.separator } : {}),
+        ...(choices.skipHeaderRow ? { skipHeaderRow: true } : {}),
         ...(perRowNoteTypes ? {} : { fieldColumns }),
         tagsColumn,
         defaultFields: new Array(noteType.fields.length).fill(''),

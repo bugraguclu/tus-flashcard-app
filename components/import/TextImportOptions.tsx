@@ -18,6 +18,8 @@ export default function TextImportOptions(props: {
     separator: string | null;
     guessedSeparator: string;
     onSeparator: (value: string) => void;
+    /** Absent when the file cannot have a title row: it has one row, or a `#columns:` line. */
+    headerRow?: { checked: boolean; onToggle: () => void };
     allowHtml: boolean;
     setAllowHtml: (update: (value: boolean) => boolean) => void;
     notetypeColumn?: number;
@@ -41,7 +43,7 @@ export default function TextImportOptions(props: {
     l: (tr: string, en: string) => string;
 }) {
     const {
-        separator, guessedSeparator, onSeparator, allowHtml, setAllowHtml, notetypeColumn, deckColumn,
+        separator, guessedSeparator, onSeparator, headerRow, allowHtml, setAllowHtml, notetypeColumn, deckColumn,
         noteTypeName, deckName, newDeckNotice, onPickNoteType, onPickDeck, duplicateResolution, setDuplicateResolution,
         matchScope, setMatchScope, tagAllNotes, setTagAllNotes, tagUpdatedNotes, setTagUpdatedNotes,
         styles, cancelLabel, l,
@@ -64,11 +66,17 @@ export default function TextImportOptions(props: {
                     separatorLabel(separator ?? guessedSeparator),
                     () => setPicker('separator'),
                 )}
+                {headerRow ? renderToggleRow(
+                    l('İlk satır sütun adları', 'First row names the columns'),
+                    l('Açıkken ilk satır kart olarak eklenmez.', 'When on, the first row is not added as a card.'),
+                    headerRow.checked,
+                    headerRow.onToggle,
+                ) : null}
                 {renderToggleRow(
                     l('Alanlarda HTML’e izin ver', 'Allow HTML in fields'),
                     l(
-                        'Kapalıyken metin kaçışlanır ve satır sonları <br> olur.',
-                        'When off, text is escaped and line breaks become <br>.',
+                        'Kapalıyken metin dosyada yazıldığı gibi görünür.',
+                        'When off, text appears exactly as written in the file.',
                     ),
                     allowHtml,
                     () => setAllowHtml((value) => !value),

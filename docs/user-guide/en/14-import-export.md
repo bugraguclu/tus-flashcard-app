@@ -122,8 +122,10 @@ Excel, Numbers or Google Sheets:
 
 - Save the file as **UTF-8** so that accented and Turkish characters come out right (in Excel,
   the **CSV UTF-8** format).
-- Column titles in the first line, such as "Question, Answer", are imported as a note too. Delete
-  that line or put `#` at its start; lines starting with `#` are not notes.
+- When the first line is column titles, such as "Question, Answer, Tags", **First row names the
+  columns** turns on by itself and that line is not imported as a note. If the guess is wrong,
+  change it; the preview updates at once. A column titled "Tags" is mapped to the tags.
+- Lines starting with `#` are not notes.
 - In `.tsv` files columns are separated by tabs. For `.csv` and `.txt` files the app guesses the
   separator.
 

@@ -46,6 +46,8 @@ export interface ImportOptions {
      */
     deckName?: string;
     delimiter?: string;
+    /** The first row names the columns and is not a note. */
+    skipHeaderRow?: boolean;
     /** Note field index → source column index. Defaults to identity (field i ← column i). */
     fieldColumns?: number[];
     /** Fallback value per field index, used when the mapped column is empty or absent. */
@@ -373,7 +375,7 @@ interface PreparedDelimitedImport {
 }
 
 function prepareDelimitedImport(text: string, options: ImportOptions): PreparedDelimitedImport {
-    const parsed = parseDelimited(text, options.delimiter ? { delimiter: options.delimiter } : {});
+    const parsed = parseDelimited(text, { ...(options.delimiter ? { delimiter: options.delimiter } : {}), skipHeaderRow: options.skipHeaderRow });
     const { guidColumn, deckColumn, notetypeColumn } = parsed.metadata;
     const incomingGuids = guidColumn ? parsed.rows.map((row) => row[guidColumn - 1] ?? '') : undefined;
     // Check before resolving/creating destination decks, so a rejected paid-text export is a

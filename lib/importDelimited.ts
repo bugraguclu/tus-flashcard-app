@@ -31,6 +31,8 @@ export interface ParsedDelimited {
     delimiter: string;
     metadata: DelimitedMetadata;
     commentLines: number;
+    /** The first row, left out of `rows` because it names the columns (`skipHeaderRow`). */
+    headerRow?: string[];
     /**
      * The line (from 1) of a quote that opens a field and is never closed, when it took later lines
      * with it. Everything after it is one field, so the notes on those lines are not read as notes.
@@ -246,7 +248,7 @@ function csvParse(
     return rows;
 }
 
-export function parseDelimited(text: string, options: { delimiter?: string } = {}): ParsedDelimited {
+export function parseDelimited(text: string, options: { delimiter?: string; skipHeaderRow?: boolean } = {}): ParsedDelimited {
     let src = text;
     if (src.charCodeAt(0) === 0xfeff) src = src.slice(1); // strip UTF-8 BOM
 
@@ -286,7 +288,45 @@ export function parseDelimited(text: string, options: { delimiter?: string } = {
 
     if (columnsRaw !== undefined) metadata.columns = columnsRaw.split(delimiter);
 
-    return { rows, delimiter, metadata, commentLines, ...(unclosedQuoteLine === undefined ? {} : { unclosedQuoteLine }) };
+    const headerRow = options.skipHeaderRow ? rows.shift() : undefined;
+
+    return { rows, delimiter, metadata, commentLines, ...(headerRow ? { headerRow } : {}), ...(unclosedQuoteLine === undefined ? {} : { unclosedQuoteLine }) };
+}
+
+/** What people title the columns of a question sheet, in Turkish and English, without punctuation. */
+const COLUMN_TITLES = new Set([
+    'soru', 'sorular', 'soru metni', 'cevap', 'cevaplar', 'doğru cevap', 'yanıt', 'doğru yanıt', 'ön', 'ön yüz', 'arka', 'arka yüz',
+    'açıklama', 'metin', 'terim', 'tanım', 'kavram', 'anlam', 'kelime', 'ders', 'konu', 'kaynak', 'not', 'ek', 'deste',
+    'question', 'questions', 'answer', 'answers', 'correct answer', 'front', 'back', 'explanation', 'text', 'term',
+    'definition', 'meaning', 'word', 'topic', 'subject', 'source', 'note', 'notes', 'extra', 'back extra', 'deck',
+]);
+const TAG_TITLES = new Set(['etiket', 'etiketler', 'tag', 'tags']);
+
+/** A cell as a title: lower case by the language's rules, without a colon or the spaces around it. */
+function titleForms(cell: string): string[] {
+    const text = cell.replace(/[:*]+\s*$/, '').replace(/\s+/g, ' ').trim();
+    return [text.toLocaleLowerCase('tr'), text.toLocaleLowerCase('en')];
+}
+
+/**
+ * Whether a file's first row names its columns ("Soru;Cevap;Etiket") rather than being a note, as
+ * a sheet saved from Excel or Numbers usually starts. Only a guess the import screen shows and
+ * the learner can turn over, so it asks for a lot: the first two columns must both be known
+ * titles or names of the note type's own fields, and there must be a row under them. A file with
+ * a `#columns:` line has already named them.
+ */
+export function looksLikeHeaderRow(parsed: Pick<ParsedDelimited, 'rows' | 'metadata'>, fieldNames: readonly string[] = []): boolean {
+    if (parsed.metadata.columns || parsed.rows.length < 2) return false;
+    const own = new Set(fieldNames.flatMap(titleForms));
+    const isTitle = (cell: string | undefined) => titleForms(cell ?? '')
+        .some((form) => form !== '' && (COLUMN_TITLES.has(form) || TAG_TITLES.has(form) || own.has(form)));
+    const [first, second] = parsed.rows[0]!;
+    return isTitle(first) && isTitle(second);
+}
+
+/** The column (from 0) a header row calls "Etiket", or -1. */
+export function headerTagsColumn(headerRow: readonly string[] | undefined): number {
+    return headerRow?.findIndex((cell) => titleForms(cell).some((form) => TAG_TITLES.has(form))) ?? -1;
 }
 
 /** Anki preselects Allow HTML when a preview field contains a tag. Explicit choices win. */

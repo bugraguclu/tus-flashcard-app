@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseDelimited, SEPARATOR_CHOICES, separatorChoiceForDelimiter } from './importDelimited';
+import { headerTagsColumn, looksLikeHeaderRow, parseDelimited, SEPARATOR_CHOICES, separatorChoiceForDelimiter } from './importDelimited';
 
 describe('parseDelimited — delimiters', () => {
     it('parses comma-separated rows', () => {
@@ -168,5 +168,43 @@ describe('a quote that is never closed', () => {
         expect(parseDelimited('a;b\n"son satır;c\n').unclosedQuoteLine).toBeUndefined();
         expect(parseDelimited('"çok\nsatırlı";b\nc;d').unclosedQuoteLine).toBeUndefined();
         expect(parseDelimited('5" boru;b\nc;d').unclosedQuoteLine).toBeUndefined();
+    });
+});
+
+describe('a first row that names the columns', () => {
+    const rowsOf = (text: string) => parseDelimited(text);
+
+    it('is recognised in the sheets people write', () => {
+        for (const text of [
+            'Soru;Cevap;Etiket\nMitral stenoz?;Diyastolik rulman;kalp',
+            'SORU;CEVAP\nx;y',
+            'Ön Yüz\tArka Yüz\nx\ty',
+            'Etiket;Soru;Cevap\nkalp;x;y',
+        ]) expect(looksLikeHeaderRow(rowsOf(text)), text).toBe(true);
+        expect(looksLikeHeaderRow(parseDelimited('Question:,Answer:\nx,y', { delimiter: ',' }))).toBe(true);
+        expect(looksLikeHeaderRow(rowsOf('Köken;Uç\nx;y'), ['Köken', 'Uç'])).toBe(true);
+    });
+
+    it('leaves a real first card, a lone row and a file with #columns alone', () => {
+        for (const text of [
+            'Mitral stenozda üfürüm;Diyastolik rulman\nx;y',
+            'Soru;Hangi sinir?\nx;y',
+            'Soru;Cevap',
+            '#columns:Soru;Cevap\nSoru;Cevap\nx;y',
+            'Soru\nx',
+            '',
+        ]) expect(looksLikeHeaderRow(rowsOf(text)), text).toBe(false);
+    });
+
+    it('is taken off the rows only when asked, and says where the tags are', () => {
+        const text = 'Soru;Etiketler;Cevap\nx;kalp;y';
+        expect(parseDelimited(text).rows).toHaveLength(2);
+        expect(parseDelimited(text)).not.toHaveProperty('headerRow');
+        const parsed = parseDelimited(text, { skipHeaderRow: true });
+        expect(parsed.rows).toEqual([['x', 'kalp', 'y']]);
+        expect(parsed.headerRow).toEqual(['Soru', 'Etiketler', 'Cevap']);
+        expect(headerTagsColumn(parsed.headerRow)).toBe(1);
+        expect(headerTagsColumn(['Soru', 'Cevap'])).toBe(-1);
+        expect(headerTagsColumn(undefined)).toBe(-1);
     });
 });
