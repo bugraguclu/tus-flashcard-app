@@ -1,11 +1,16 @@
 import { createServer, request as httpRequest } from 'node:http';
 import type { IncomingHttpHeaders, IncomingMessage, Server } from 'node:http';
+import { connect } from 'node:net';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
-import { bearerToken, clientAddress, createAccountHandler, isAllowedOrigin, limitedAddress, MAX_BODY_BYTES } from './http.ts';
+import { bearerToken, clientAddress, createAccountHandler, isAllowedOrigin, limitedAddress, MAX_BODY_BYTES, parseTarget } from './http.ts';
 import type { Logger } from './mailer.ts';
 import { hashToken } from './secrets.ts';
+import { SyncService } from './sync.ts';
+import { SyncCollections } from './syncStore.ts';
 import { createHarness, PASSWORD, registration } from './testing.ts';
+
+const SILENT: Logger = { info: () => undefined, warn: () => undefined, error: () => undefined };
 
 interface Reply {
     status: number;
@@ -20,7 +25,8 @@ afterEach(async () => {
 });
 
 async function start(options: { allowedOrigins?: string[]; allowLocalOrigins?: boolean; trustProxy?: boolean } = {}) {
-    const harness = createHarness();
+    const harness = createHarness({ syncEnabled: true });
+    const sync = new SyncService({ accounts: harness.store, collections: new SyncCollections(':memory:'), log: SILENT });
     const logged: string[] = [];
     const log: Logger = {
         info: (message) => logged.push(message),
@@ -31,7 +37,7 @@ async function start(options: { allowedOrigins?: string[]; allowLocalOrigins?: b
         allowedOrigins: options.allowedOrigins ?? ['https://app.example.com'],
         allowLocalOrigins: options.allowLocalOrigins ?? false,
         trustProxy: options.trustProxy ?? false,
-    }, log));
+    }, log, sync));
     servers.push(server);
     await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
     const { port } = server.address() as AddressInfo;
@@ -78,7 +84,7 @@ async function start(options: { allowedOrigins?: string[]; allowLocalOrigins?: b
         });
     }
 
-    return { ...harness, call, oversized, logged };
+    return { ...harness, port, call, oversized, logged };
 }
 
 describe('routing and responses', () => {
@@ -310,5 +316,47 @@ describe('request details', () => {
         expect(limitedAddress('2001:db8:85a4::1')).not.toBe(one);
         expect(limitedAddress('fe80::1%en0')).toBe('fe80:0:0:0::/64');
         expect(limitedAddress('unknown')).toBe('unknown');
+    });
+});
+
+describe('requests from anybody', () => {
+    /** Sends raw bytes and returns what comes back within `waitMs`, then hangs up. */
+    const raw = (port: number, text: string, waitMs = 150) => new Promise<string>((resolve) => {
+        const socket = connect(port, '127.0.0.1', () => socket.write(text));
+        let received = '';
+        socket.on('data', (chunk) => { received += String(chunk); });
+        socket.on('error', () => undefined);
+        setTimeout(() => { socket.destroy(); resolve(received); }, waitMs);
+    });
+
+    it('reads any address in no time, however many slashes it has', () => {
+        expect(parseTarget('/v1/health/?probe=1')?.path).toBe('/v1/health');
+        expect(parseTarget('//')?.path).toBe('/');
+        expect(parseTarget('*')).toBeNull();
+        const started = performance.now();
+        // This took the whole server seconds, before any sign-in.
+        parseTarget(`/${'/'.repeat(15_000)}x`);
+        expect(performance.now() - started).toBeLessThan(100);
+    });
+
+    it('answers odd addresses with a 404 and logs nothing', async () => {
+        const { port, logged } = await start();
+        for (const target of ['//', '//evil.example/v1', '*', 'http://[']) {
+            expect((await raw(port, `GET ${target} HTTP/1.1\r\nHost: x\r\n\r\n`)).split('\r\n')[0]).toBe('HTTP/1.1 404 Not Found');
+        }
+        expect(logged).toEqual([]);
+    });
+
+    it('does not log a client that went away while sending', async () => {
+        const { port, logged } = await start();
+        await raw(port, 'POST /v1/login HTTP/1.1\r\nHost: x\r\nContent-Type: application/json\r\nContent-Length: 100\r\n\r\n{"a"', 50);
+        await new Promise((resolve) => { setTimeout(resolve, 50); });
+        expect(logged).toEqual([]);
+    });
+
+    it('refuses a sync body without a session before reading it', async () => {
+        const { port } = await start();
+        const reply = await raw(port, 'POST /v1/sync/push HTTP/1.1\r\nHost: x\r\nContent-Type: application/json\r\nContent-Length: 2000000\r\n\r\n{');
+        expect(reply.split('\r\n')[0]).toBe('HTTP/1.1 401 Unauthorized');
     });
 });

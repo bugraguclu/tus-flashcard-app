@@ -155,9 +155,10 @@ describe('Sign in with Apple', () => {
         expect(again.user).toMatchObject({ id: first.user.id, name: 'Ayşe Yılmaz' });
     });
 
-    it('links an existing account with the same address and keeps its password', async () => {
-        const { service, context } = harness();
-        const made = await service.register(registration(), context) as { user: { id: string } };
+    it('links an existing, verified account with the same address and keeps its password', async () => {
+        const { service, context, mailer } = harness();
+        const made = await service.register(registration(), context) as { token: string; user: { id: string } };
+        await service.confirmVerification({ code: mailer.lastCode('verify') }, made.token, context);
         const grant = await service.appleSignIn({ ...signIn, identityToken: appleToken({ email: 'ayse@example.com' }) }, context);
         expect(grant.user).toMatchObject({ id: made.user.id, apple: true, hasPassword: true, emailVerified: true });
         await expect(service.login({ email: 'ayse@example.com', password: PASSWORD }, context)).resolves.toBeTruthy();
@@ -183,8 +184,9 @@ describe('Sign in with Apple', () => {
     });
 
     it('revokes at Apple when a linked account is deleted with its password', async () => {
-        const { service, context, apple } = harness();
-        await service.register(registration(), context);
+        const { service, context, apple, mailer } = harness();
+        const made = await service.register(registration(), context) as { token: string };
+        await service.confirmVerification({ code: mailer.lastCode('verify') }, made.token, context);
         const grant = await service.appleSignIn({ ...signIn, identityToken: appleToken({ email: 'ayse@example.com' }) }, context);
         await service.deleteAccount(grant.token, { password: PASSWORD });
         expect(apple.calls.at(-1)).toBe(`revoke refresh-1 for ${BUNDLE_ID}`);

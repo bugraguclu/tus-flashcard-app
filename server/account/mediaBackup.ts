@@ -14,7 +14,8 @@ import { newEpoch, setEpoch } from './syncStore.ts';
  *
  * A stored file never changes, so each run only adds the new ones and removes those that are gone.
  * Where the backup folder is on the same filesystem a file is linked and takes no extra space;
- * otherwise it is copied. Everything is asynchronous: requests are answered while it works.
+ * otherwise it is copied. An account's copy goes only when both its folder and the account are gone,
+ * as in backup.ts. Everything is asynchronous: requests are answered while it works.
  */
 
 export interface MediaBackupResult {
@@ -119,8 +120,7 @@ export async function runMediaBackup(
     const result: MediaBackupResult = { copied: 0, removed: 0, failures: 0, ms: 0 };
     const copies = join(dir, 'media');
     await mkdir(copies, { recursive: true, mode: 0o700 });
-    const live = new Set(mediaAccountIds(mediaDir).filter(exists));
-    for (const userId of live) {
+    for (const userId of mediaAccountIds(mediaDir)) {
         try {
             await backupAccount(join(mediaDir, userId), join(copies, userId), result);
         } catch (error) {
@@ -130,7 +130,7 @@ export async function runMediaBackup(
         }
     }
     for (const userId of mediaAccountIds(copies)) {
-        if (live.has(userId) && exists(userId)) continue;
+        if (existsSync(join(mediaDir, userId)) || exists(userId)) continue;
         await rm(join(copies, userId), { recursive: true, force: true });
     }
     result.ms = Date.now() - started;

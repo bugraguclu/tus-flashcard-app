@@ -1,4 +1,4 @@
-import { chmodSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync, utimesSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
@@ -13,8 +13,11 @@ import { collectionIds, newEpoch, setEpoch } from './syncStore.ts';
  *   <dir>/accounts.sqlite
  *   <dir>/collections/<accountId>.sqlite
  *
- * A collection is copied again only when its file or WAL changed after its last copy; the copy of a
- * deleted account (or of a file no account owns) is removed on the next run. Every collection copy
+ * A collection is copied again only when its file or WAL changed since its last copy. A copy is
+ * removed only when both its collection and its account are gone (the account was deleted): one
+ * without the other says that something is wrong with the live files, which is when the copies are
+ * needed. For the same reason nothing is written over the backup of another account
+ * database (an empty volume mounted by mistake). Every collection copy
  * gets a new epoch: restored, it tells each device that the server went back in time, and the device
  * pulls everything and sends again what the copy lacks (lib/sync/syncRun.ts). The account database
  * is copied last, so it knows every device the collection copies can name.
@@ -86,6 +89,29 @@ function writtenAt(path: string): number {
     return Math.max(modifiedAt(path), walStat && walStat.size > 0 ? walStat.mtimeMs : 0);
 }
 
+function databaseId(path: string): number {
+    const db = openExisting(path);
+    try {
+        return Number((db.prepare('PRAGMA application_id').get() as { application_id: number }).application_id);
+    } finally {
+        db.close();
+    }
+}
+
+/**
+ * Throws when `dir` holds the backup of another account database than the live one. Copies made
+ * before databases had a number (0) are taken over.
+ */
+export function assertOwnBackup(dir: string, accountsPath: string): void {
+    const copy = join(dir, 'accounts.sqlite');
+    if (!existsSync(copy)) return;
+    const theirs = databaseId(copy);
+    if (theirs !== 0 && theirs !== databaseId(accountsPath)) {
+        throw new Error(`${dir} holds the backup of another account database; nothing was written. `
+            + 'If the live data is missing, restore it from there; if it is right, move that folder away');
+    }
+}
+
 function accountIds(accountsPath: string): Set<string> {
     const db = openExisting(accountsPath);
     try {
@@ -99,16 +125,24 @@ export function runBackup({ dir, accountsPath, collectionsDir }: BackupPaths, lo
     const started = Date.now();
     const result: BackupResult = { collectionsCopied: 0, collectionsRemoved: 0, failures: 0, ms: 0 };
     mkdirSync(dir, { recursive: true, mode: 0o700 });
+    try {
+        assertOwnBackup(dir, accountsPath);
+    } catch (error) {
+        log.error('[account] backup refused', error);
+        return { ...result, failures: 1, ms: Date.now() - started };
+    }
 
     if (collectionsDir && existsSync(collectionsDir)) {
         const copies = join(dir, 'collections');
         mkdirSync(copies, { recursive: true, mode: 0o700 });
-        const accounts = accountIds(accountsPath);
-        const live = new Set(collectionIds(collectionsDir).filter((userId) => accounts.has(userId)));
+        const live = new Set(collectionIds(collectionsDir));
         for (const userId of live) {
             const source = join(collectionsDir, `${userId}.sqlite`);
             const target = join(copies, `${userId}.sqlite`);
-            if (writtenAt(source) <= modifiedAt(target)) continue;
+            // The copy carries the time its source was last written before it was read, not its own:
+            // a push that lands while a large collection is copied is then seen by the next run.
+            const written = writtenAt(source);
+            if (Math.abs(written - modifiedAt(target)) < 1) continue;
             try {
                 replaceWithSnapshot(target, (path) => {
                     snapshot(source, path);
@@ -118,6 +152,7 @@ export function runBackup({ dir, accountsPath, collectionsDir }: BackupPaths, lo
                     } finally {
                         copy.close();
                     }
+                    utimesSync(path, written / 1000, written / 1000);
                 });
                 result.collectionsCopied += 1;
             } catch (error) {
@@ -130,9 +165,10 @@ export function runBackup({ dir, accountsPath, collectionsDir }: BackupPaths, lo
                 log.error(`[account] backup of collection ${userId} failed`, error);
             }
         }
+        const accounts = accountIds(accountsPath);
         for (const name of readdirSync(copies)) {
             const userId = name.endsWith('.sqlite') ? name.slice(0, -'.sqlite'.length) : null;
-            if (userId && live.has(userId)) continue;
+            if (userId && (live.has(userId) || accounts.has(userId))) continue;
             // A deleted account's copy, or a temporary file a crash left behind.
             rmSync(join(copies, name), { force: true });
             if (userId) result.collectionsRemoved += 1;

@@ -90,7 +90,7 @@ const COPY = {
         },
         greeting: (name: string) => (name ? `Merhaba ${name},` : 'Merhaba,'),
         validity: `Kod ${CODE_TTL_MINUTES} dakika geçerlidir ve yalnızca bir kez kullanılabilir.`,
-        footer: 'Kartların ve çalışma geçmişin cihazında kalır; bu e-posta yalnızca hesabınla ilgilidir.',
+        footer: 'Bu e-posta yalnızca TusAnkim hesabınla ilgilidir.',
     },
     en: {
         verify: {
@@ -107,7 +107,7 @@ const COPY = {
         },
         greeting: (name: string) => (name ? `Hi ${name},` : 'Hi,'),
         validity: `The code is valid for ${CODE_TTL_MINUTES} minutes and works once.`,
-        footer: 'Your cards and study history stay on your device; this e-mail is only about your account.',
+        footer: 'This e-mail is only about your TusAnkim account.',
     },
 } as const;
 
@@ -125,6 +125,18 @@ export function spacedCode(code: string): string {
     return code.length === 6 ? `${code.slice(0, 3)} ${code.slice(3)}` : code;
 }
 
+/**
+ * The name as the mail greets it, or empty. Anybody can sign up with somebody else's address, and
+ * the name they type travels in our mail: only something that reads as a name may, never a link, an
+ * address or a sentence.
+ */
+export function greetingName(name: string): string {
+    const clean = name.trim();
+    const words = clean.split(' ');
+    const isWord = (word: string) => /^\p{L}[\p{L}\p{M}'’-]*\.?$/u.test(word);
+    return Array.from(clean).length <= 40 && words.length <= 4 && words.every(isWord) ? clean : '';
+}
+
 export function codeMail(input: { purpose: CodePurpose; code: string; name: string; locale: AccountLocale }): {
     subject: string;
     text: string;
@@ -132,7 +144,7 @@ export function codeMail(input: { purpose: CodePurpose; code: string; name: stri
 } {
     const copy = COPY[input.locale] ?? COPY.tr;
     const purpose = copy[input.purpose];
-    const greeting = copy.greeting(input.name.trim());
+    const greeting = copy.greeting(greetingName(input.name));
     const code = spacedCode(input.code);
     const text = [
         greeting,

@@ -322,11 +322,4 @@ export class MediaService {
         this.heads.delete(userId);
         this.log.info('[media] a deleted account’s files were removed');
     }
-
-    /** Removes folders whose account is gone (the process stopped in the middle of a deletion). */
-    sweepOrphans(exists: (userId: string) => boolean): void {
-        for (const userId of this.folders.userIds()) {
-            if (!exists(userId)) this.deleteUser(userId);
-        }
-    }
 }

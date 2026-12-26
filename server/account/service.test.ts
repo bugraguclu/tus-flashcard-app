@@ -587,3 +587,56 @@ describe('account management', () => {
         for (const call of calls) expect((await failure(call)).status).toBe(401);
     });
 });
+
+describe('requests that overlap', () => {
+    it('does not open a session with a password that was replaced while it was being checked', async () => {
+        const { service, store, context, grant } = await signedUp();
+        const racing = failure(() => service.login({ email: 'ayse@example.com', password: PASSWORD }, context));
+        store.setPassword(grant.user.id, await new PasswordHasher({ N: 2, r: 1, p: 1 }).hash(NEW_PASSWORD), 1);
+        store.deleteUserSessions(grant.user.id);
+        expect((await racing).code).toBe('invalid_credentials');
+        expect(store.countSessions(grant.user.id)).toBe(0);
+    });
+
+    it('answers a sign-in whose account is deleted meanwhile like any failed one', async () => {
+        const { service, store, context, grant } = await signedUp();
+        const racing = failure(() => service.login({ email: 'ayse@example.com', password: PASSWORD }, context));
+        store.deleteUser(grant.user.id, 1);
+        expect((await racing).code).toBe('invalid_credentials');
+    });
+
+    it('changes nothing for a session that ended while the password was being checked', async () => {
+        const { service, store, context, grant } = await signedUp();
+        const before = store.findUserById(grant.user.id)!.passwordHash;
+        const changing = failure(() => service.changePassword(grant.token, { currentPassword: PASSWORD, password: NEW_PASSWORD }, context));
+        const deleting = failure(() => service.deleteAccount(grant.token, { password: PASSWORD }));
+        store.deleteUserSessions(grant.user.id);
+        expect((await changing).code).toBe('unauthorized');
+        expect((await deleting).code).toBe('unauthorized');
+        expect(store.findUserById(grant.user.id)?.passwordHash).toBe(before);
+    });
+});
+
+describe('what one account may pile up', () => {
+    it('limits renames, each of which is kept as an event', async () => {
+        const { service, grant } = await signedUp();
+        for (let index = 0; index < 30; index += 1) service.updateProfile(grant.token, { name: `Ad ${index}` });
+        expect((await failure(() => service.updateProfile(grant.token, { name: 'Bir daha' }))).code).toBe('rate_limited');
+    });
+
+    it('keeps the hundred sessions used last', async () => {
+        const { service, store, clock, context, grant } = await signedUp();
+        clock.advance(2 * HOUR);
+        const second = await service.login({ email: 'ayse@example.com', password: PASSWORD }, context);
+        clock.advance(2 * HOUR);
+        // The first session is older but still in use.
+        service.sessionInfo(grant.token);
+        for (let index = 0; index < 99; index += 1) {
+            clock.advance(2 * MINUTE);
+            await service.login({ email: 'ayse@example.com', password: PASSWORD }, context);
+        }
+        expect(store.countSessions(grant.user.id)).toBe(100);
+        expect(service.sessionInfo(grant.token).user?.id).toBe(grant.user.id);
+        expect((await failure(() => service.sessionInfo(second.token))).code).toBe('unauthorized');
+    });
+});

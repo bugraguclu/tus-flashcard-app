@@ -44,6 +44,8 @@ export class IdTokenError extends Error {
 const CLOCK_SKEW_MS = 5 * 60_000;
 const KEY_FETCH_TIMEOUT_MS = 5_000;
 const DEFAULT_KEY_LIFETIME_MS = 60 * 60_000;
+/** A key ID the list lacks fetches the list again at most this often: anybody can make one up. */
+const MISSING_KEY_REFRESH_MS = 60_000;
 
 export type FetchLike = (url: string, init: { signal: AbortSignal }) => Promise<{ ok: boolean; headers: { get(name: string): string | null }; json(): Promise<unknown> }>;
 
@@ -51,6 +53,7 @@ export type FetchLike = (url: string, init: { signal: AbortSignal }) => Promise<
 export class JwksKeys implements KeySource {
     private keys = new Map<string, JsonWebKey>();
     private expiresAt = 0;
+    private loadedAt = 0;
     private loading: Promise<void> | null = null;
     // Plain fields, not constructor parameter properties: Node runs this file by stripping types.
     private readonly url: string;
@@ -64,7 +67,9 @@ export class JwksKeys implements KeySource {
     }
 
     async key(kid: string): Promise<JsonWebKey | null> {
-        if (this.now() >= this.expiresAt || !this.keys.has(kid)) await this.refresh();
+        const now = this.now();
+        const expired = now >= this.expiresAt;
+        if (expired || (!this.keys.has(kid) && now - this.loadedAt >= MISSING_KEY_REFRESH_MS)) await this.refresh();
         return this.keys.get(kid) ?? null;
     }
 
@@ -86,7 +91,8 @@ export class JwksKeys implements KeySource {
         }
         const maxAge = /max-age=(\d+)/.exec(response.headers.get('cache-control') ?? '');
         this.keys = next;
-        this.expiresAt = this.now() + (maxAge ? Number(maxAge[1]) * 1000 : DEFAULT_KEY_LIFETIME_MS);
+        this.loadedAt = this.now();
+        this.expiresAt = this.loadedAt + (maxAge ? Number(maxAge[1]) * 1000 : DEFAULT_KEY_LIFETIME_MS);
     }
 }
 

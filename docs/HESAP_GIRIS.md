@@ -54,6 +54,9 @@ kaynaklar incelenerek sadeleştirildi. Kurallar ve kaynakları:
   kurallarındaki dört renkli "G", beyaz zeminli kenarlı düğme), altında "veya e-postayla" ve
   e-posta formu. Tek dokunuş: hesap yoksa açılır, varsa giriş yapılır; aynı e-postayla açılmış
   şifreli hesap varsa Google'ın doğruladığı adres ona bağlanır ve doğrulanmış sayılır.
+  Hesabın adresi daha önce hiç doğrulanmadıysa eski şifresi ve açık oturumları geçersiz olur
+  (26 Aralık 2026): hesabı adresin sahibi değil, onun gelmesini bekleyen başka biri açmış olabilir.
+  Kartlar ve eşitlenen veriler hesapta kalır.
 - iPhone'da `@react-native-google-signin/google-signin` (Google'ın kendi oturum açma sayfası),
   web önizlemesinde Google Identity Services (`lib/googleSignIn*.ts`). Uygulama Google oturumu
   tutmaz; yalnızca kimlik belirtecini alıp hesap sunucusuna verir. Sunucu belirteci Google'ın

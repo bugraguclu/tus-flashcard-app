@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readdirSync, rmSync, utimesSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync, utimesSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -75,9 +75,7 @@ describe('server snapshots', () => {
         collections.get('alice').setUsn(1);
         collections.get('bob').setUsn(1);
         run();
-        // Make the existing copies look newer than any write so far, then change only alice.
-        const later = new Date(Date.now() + 60_000);
-        for (const name of ['alice', 'bob']) utimesSync(join(dir, 'collections', `${name}.sqlite`), later, later);
+        expect(run().collectionsCopied).toBe(0);
         collections.get('alice').setUsn(2);
         const path = join(collections.dir, 'alice.sqlite');
         const evenLater = new Date(Date.now() + 120_000);
@@ -90,10 +88,11 @@ describe('server snapshots', () => {
     });
 
     it("removes a deleted account's copy and leftover temporary files", () => {
-        const { collections, dir, run } = setup();
+        const { store, collections, dir, run } = setup();
         collections.get('alice').setUsn(1);
         collections.get('bob').setUsn(1);
         run();
+        store.transaction(() => store.deleteUser('bob', 2));
         collections.delete('bob');
 
         const result = run();
@@ -114,12 +113,62 @@ describe('server snapshots', () => {
         collections.closeAll();
     });
 
-    it('does not copy, and removes, a collection that no account owns', () => {
+    it('keeps what looks wrong: a collection no account owns, and the copy of one that went missing', () => {
         const { collections, dir, run } = setup();
         collections.get('alice').setUsn(1);
         collections.get('ghost').setUsn(1);
         run();
-        expect(readdirSync(join(dir, 'collections'))).toEqual(['alice.sqlite']);
+        collections.delete('alice');
+        expect(run()).toMatchObject({ collectionsRemoved: 0, failures: 0 });
+        expect(readdirSync(join(dir, 'collections')).sort()).toEqual(['alice.sqlite', 'ghost.sqlite']);
+        collections.closeAll();
+    });
+
+    it('takes a change that arrives while the collection is being copied on the next run', () => {
+        const { collections, dir, run } = setup();
+        collections.get('alice').setUsn(1);
+        // A push lands after the copy was read and before it is in place.
+        const { prepare } = DatabaseSync.prototype;
+        let pushed = false;
+        DatabaseSync.prototype.prepare = function patched(this: DatabaseSync, sql: string) {
+            if (!pushed && sql.includes("VALUES ('epoch'")) {
+                pushed = true;
+                collections.get('alice').setUsn(2);
+            }
+            return prepare.call(this, sql);
+        };
+        try {
+            run();
+        } finally {
+            DatabaseSync.prototype.prepare = prepare;
+        }
+        expect(pushed).toBe(true);
+        expect(usnOf(join(dir, 'collections', 'alice.sqlite'))).toBe(1);
+        run();
+        expect(usnOf(join(dir, 'collections', 'alice.sqlite'))).toBe(2);
+        collections.closeAll();
+    });
+
+    it('never writes over the backup of another account database', () => {
+        const { root, collections, dir, run } = setup();
+        collections.get('alice').setUsn(5);
+        run();
+        // The server comes up on an empty volume, and somebody signs up on it.
+        const wrong = new AccountStore(join(root, 'wrong', 'accounts.sqlite'));
+        stores.push(wrong);
+        wrong.insertUser({ id: 'carol', email: 'carol@example.com', name: 'carol', passwordHash: '', emailVerifiedAt: null, createdAt: 1, updatedAt: 1, googleSub: null, appleSub: null });
+        const empty = new SyncCollections(join(root, 'wrong', 'collections'));
+        const errors: unknown[] = [];
+        const result = runBackup({ dir, accountsPath: wrong.path, collectionsDir: empty.dir }, { error: (_, error) => { errors.push(error); } });
+        expect(result).toMatchObject({ collectionsCopied: 0, collectionsRemoved: 0, failures: 1 });
+        expect(String(errors[0])).toMatch(/another account database/);
+        expect(usnOf(join(dir, 'collections', 'alice.sqlite'))).toBe(5);
+
+        // The backup itself, restored, goes on being backed up in the same place.
+        cpSync(dir, join(root, 'restored'), { recursive: true });
+        const restored = new AccountStore(join(root, 'restored', 'accounts.sqlite'));
+        stores.push(restored);
+        expect(runBackup({ dir, accountsPath: restored.path, collectionsDir: join(root, 'restored', 'collections') }, SILENT).failures).toBe(0);
         collections.closeAll();
     });
 

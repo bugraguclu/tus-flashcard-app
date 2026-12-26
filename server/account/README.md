@@ -115,6 +115,14 @@ uzantılı bir yönlendirme adresi verir; hesap o adresle açılır.
   düşülür ve kayıt sınırı geniştir: hastane, yurt ve mobil operatör ağlarında yüzlerce kişi aynı
   IP'den gelir. Tek bir hesabı koruyan sınırlar adres ve hesap başına olanlardır. IPv6 adresleri
   /64 ağına göre sayılır. Sınırlar bellekte tutulur; tek örnek (instance) varsayılır.
+- Google ya da Apple, adresi **hiç doğrulanmamış** bir hesaba bağlanırsa o hesabın şifresi, açık
+  oturumları ve bekleyen kodları geçersiz olur: hesabı adresin sahibi değil, onu bekleyen başka biri
+  açmış olabilir. Adresi doğrulanmış hesap şifresini korur.
+- Şifre denetlenirken hesap silinir ya da şifre değişirse süren giriş reddedilir. Bir hesap en çok 100
+  oturum tutar; yenisi açılınca en uzun süredir kullanılmayan kapanır. Ad saatte en çok 30 kez değişir.
+- Kod e-postasındaki selam, yazılan ad gerçekten ada benziyorsa adı taşır; bağlantı ya da cümle
+  içeren ad e-postaya girmez (hesap başkasının adresiyle de açılabilir).
+- Eşitleme ve medya isteklerinde oturum, gövde okunmadan önce denetlenir.
 - Yanıtlar `Cache-Control: no-store`, `nosniff`, kısıtlayıcı CSP taşır; gövde 16 KB ile sınırlıdır.
   CORS yalnızca `ACCOUNT_ALLOWED_ORIGINS` adreslerine açılır (iPhone uygulamasının Origin'i yoktur).
 
@@ -159,14 +167,16 @@ testleri de çalıştırır.
 | `ACCOUNT_SYNC` | `1` | `0` eşitleme uçlarını kapatır; uygulama eşitleme bölümünü göstermez |
 | `ACCOUNT_SYNC_DIR` | veritabanının yanında `collections/` | Hesap başına koleksiyon dosyalarının klasörü |
 | `ACCOUNT_SYNC_QUOTA_MB` | `512` | Bir hesabın eşitlenen koleksiyonu için üst sınır (`quota_exceeded`) |
-
 | `ACCOUNT_MEDIA` | `1` | `0` fotoğraf ve ses eşitlemesini kapatır; notlar eşitlenmeye devam eder |
 | `ACCOUNT_MEDIA_DIR` | veritabanının yanında `media/` | Dosyaların klasörü |
 | `ACCOUNT_MEDIA_QUOTA_MB` | `250` | Bir hesabın fotoğraf ve sesleri için üst sınır |
 | `ACCOUNT_MEDIA_FILE_MB` | `25` | Tek dosyanın üst sınırı |
 | `ACCOUNT_MEDIA_MIN_FREE_MB` | `2048` | Diskte bundan az yer kalınca yükleme durur (`storage_full`) |
 
-Hesap silinince o hesabın koleksiyon dosyası ve medya klasörü de silinir.
+Hesap silinince o hesabın koleksiyon dosyası ve medya klasörü de silinir. Hesabın kimliği, dosyaların
+tamamı silinene kadar `deleted_accounts` tablosunda durur; süreç yarıda kapanırsa silme sonraki bakım
+turunda tamamlanır (`upkeep.ts`). Hesap veritabanında **hiç görünmeyen** bir hesabın dosyaları ise
+silinmez, açılışta uyarı yazılır: bu, yanlış ya da eski bir hesap veritabanının açıldığını gösterir.
 
 **Disk hesabı.** En kötü durumda canlı medya `kota × hesap sayısı` kadar yer kaplar. `/backup` ayrı
 bir bağlama noktası olduğundan dosyalar oraya kopyalanır: aynı miktar bir kez daha gerekir, yedek
@@ -203,7 +213,13 @@ açılışta, her `ACCOUNT_BACKUP_MINUTES` dakikada bir ve kapanırken (`backup.
 - dosyası ya da WAL'ı son kopyadan sonra değişen her koleksiyonu `<klasör>/collections/<hesap>.sqlite`
   olarak yazar,
 - yeni fotoğraf ve sesleri `<klasör>/media/<hesap>/` altına ekler, silinenleri kaldırır,
-- silinen hesapların kopyalarını kaldırır.
+- silinen hesapların kopyalarını kaldırır. Yalnızca hem dosyası hem hesabı olmayan kopya silinir; biri
+  duruyorsa canlı veride bir sorun vardır ve kopya gereklidir.
+
+Her hesap veritabanının kendi numarası vardır (`PRAGMA application_id`) ve kopyası da onu taşır. Klasörde
+**başka** bir veritabanının yedeği varsa (sunucu boş ya da yanlış bir birimle açıldıysa) hiçbir şey
+yazılmaz ve günlüğe `backup refused` düşer. Canlı veri kayıpsa o klasörden geri yükleyin; canlı veri
+doğruysa klasörü başka yere taşıyın, sunucu yenisini oluşturur.
 
 Kapanışta dosyalara en çok 3, veritabanı kopyalarına en çok 5 saniye tanınır; yetişmeyenler açılıştaki
 turda alınır.

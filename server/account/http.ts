@@ -22,6 +22,8 @@ const CLIENT_LABEL_LIMIT = 60;
 const ALLOWED_HEADERS = `authorization, content-type, x-client, ${SYNC_DEVICE_HEADER}, ${MEDIA_HEADER}`;
 /** Paths whose bodies may be as large as a sync part; the account endpoints keep 16 KB. */
 const LARGE_BODY_PATHS = new Set(['/v1/sync/push', '/v1/media/claim', '/v1/media/release']);
+/** Everything below these needs a session, which is checked before a body of megabytes is read. */
+const SESSION_PREFIXES = ['/v1/sync/', '/v1/media/'];
 /** The one path that takes bytes instead of JSON: a chunk of a file. */
 const MEDIA_CHUNK_PATH = '/v1/media/blob';
 /**
@@ -204,6 +206,27 @@ function clientLabel(header: string | string[] | undefined): string | null {
     return clean || null;
 }
 
+/** The client went away while it was still sending: there is nobody to answer and nothing to log. */
+class ClientGoneError extends Error {}
+
+/**
+ * The address asked for, without trailing slashes, or null when it is not one. The slashes are
+ * walked, not matched with `/\/+$/`: on a long run of them that pattern takes seconds, and this
+ * runs before anything is known about the sender.
+ */
+export function parseTarget(target: string): { path: string; query: URLSearchParams } | null {
+    let url: URL;
+    try {
+        // Appended to the origin: resolved against it, `//name` would be read as a host.
+        url = new URL(target.startsWith('/') ? `http://account.invalid${target}` : target);
+    } catch {
+        return null;
+    }
+    let end = url.pathname.length;
+    while (end > 1 && url.pathname[end - 1] === '/') end -= 1;
+    return { path: url.pathname.slice(0, end) || '/', query: url.searchParams };
+}
+
 function readBytes(request: IncomingMessage, maxBytes: number): Promise<Buffer> {
     return new Promise((resolve, reject) => {
         const declared = Number(request.headers['content-length']);
@@ -224,10 +247,10 @@ function readBytes(request: IncomingMessage, maxBytes: number): Promise<Buffer> 
             }
             chunks.push(chunk);
         });
-        request.on('error', (error) => {
+        request.on('error', () => {
             if (settled) return;
             settled = true;
-            reject(error);
+            reject(new ClientGoneError());
         });
         request.on('end', () => {
             if (settled) return;
@@ -331,8 +354,9 @@ export function createAccountHandler(
         const corsAllowed = typeof origin === 'string' && isAllowedOrigin(origin, settings);
         if (corsAllowed) response.setHeader('Access-Control-Allow-Origin', origin);
 
-        const url = new URL(request.url ?? '/', 'http://account.invalid');
-        const path = url.pathname.replace(/\/+$/, '') || '/';
+        const target = parseTarget(request.url ?? '/');
+        if (!target) throw new AccountError('not_found', 404);
+        const { path, query } = target;
         const route = routes.get(path);
         const method = (request.method ?? 'GET').toUpperCase();
 
@@ -355,6 +379,8 @@ export function createAccountHandler(
             throw new AccountError('not_found', 405, 'Bu adres bu yöntemi desteklemiyor.');
         }
 
+        const token = bearerToken(request.headers.authorization);
+        if (method !== 'GET' && SESSION_PREFIXES.some((prefix) => path.startsWith(prefix))) service.authenticatedUserId(token);
         const chunked = path === MEDIA_CHUNK_PATH;
         const bytes = chunked && method === 'PUT' ? await readBytes(request, MEDIA_CHUNK_BYTES) : new Uint8Array(0);
         const body = method === 'GET' || chunked ? {} : await readBody(request, LARGE_BODY_PATHS.has(path) ? SYNC_MAX_BODY_BYTES : MAX_BODY_BYTES);
@@ -366,12 +392,12 @@ export function createAccountHandler(
             body,
             bytes,
             chunk: (Array.isArray(chunkHeader) ? chunkHeader[0] : chunkHeader) ?? null,
-            token: bearerToken(request.headers.authorization),
+            token,
             context: {
                 ip: limitedAddress(clientAddress(request, settings.trustProxy)),
                 client: clientLabel(request.headers['x-client']),
             },
-            query: url.searchParams,
+            query,
             device: (Array.isArray(deviceHeader) ? deviceHeader[0] : deviceHeader) ?? null,
             signal: gone.signal,
         });
@@ -383,7 +409,7 @@ export function createAccountHandler(
 
     return (request, response) => {
         handle(request, response).catch((error: unknown) => {
-            if (response.headersSent) {
+            if (response.headersSent || error instanceof ClientGoneError) {
                 response.destroy();
                 return;
             }

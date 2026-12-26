@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -166,6 +167,14 @@ const MIGRATIONS = [
         claimed_at INTEGER NOT NULL
     );
     `,
+    // 6: Accounts whose files are still to be removed (server/account/upkeep.ts). Only these are:
+    // a collection nobody seems to own may just as well mean that the wrong database was opened.
+    `
+    CREATE TABLE deleted_accounts (
+        id TEXT PRIMARY KEY,
+        deleted_at INTEGER NOT NULL
+    );
+    `,
 ];
 
 const USER_COLUMNS = `id, email, name, password_hash AS passwordHash, email_verified_at AS emailVerifiedAt,
@@ -215,6 +224,17 @@ export class AccountStore {
         if (path !== ':memory:') this.db.exec('PRAGMA journal_mode = WAL');
         this.db.exec('PRAGMA synchronous = FULL');
         this.migrate();
+        this.identify();
+    }
+
+    /**
+     * Gives this database a number of its own, once. Its backup copies carry the same number, so a
+     * server started on an empty or a wrong disk does not overwrite another one's backups
+     * (server/account/backup.ts).
+     */
+    private identify(): void {
+        const row = this.one<{ application_id: number }>('PRAGMA application_id');
+        if (!row?.application_id) this.db.exec(`PRAGMA application_id = ${randomInt(1, 2 ** 31)}`);
     }
 
     private migrate(): void {
@@ -338,9 +358,21 @@ export class AccountStore {
         this.run('UPDATE users SET name = ?, updated_at = ? WHERE id = ?', name, now, userId);
     }
 
-    /** Removes the account; its sessions, consents and events go with it. */
-    deleteUser(userId: string): void {
-        this.run('DELETE FROM users WHERE id = ?', userId);
+    /**
+     * Removes the account; its sessions, consents and events go with it, and its id stays until its
+     * files are gone too (`forgetDeletedAccount`). Call it inside a transaction.
+     */
+    deleteUser(userId: string, now: number): void {
+        if (this.run('DELETE FROM users WHERE id = ?', userId) === 0) return;
+        this.run('INSERT OR IGNORE INTO deleted_accounts (id, deleted_at) VALUES (?, ?)', userId, now);
+    }
+
+    deletedAccountIds(): string[] {
+        return this.all<{ id: string }>('SELECT id FROM deleted_accounts').map((row) => row.id);
+    }
+
+    forgetDeletedAccount(userId: string): void {
+        this.run('DELETE FROM deleted_accounts WHERE id = ?', userId);
     }
 
     userIds(): Set<string> {
@@ -375,6 +407,16 @@ export class AccountStore {
 
     deleteUserSessions(userId: string): number {
         return this.run('DELETE FROM sessions WHERE user_id = ?', userId);
+    }
+
+    /** Keeps the account's `keep` most recently used sessions. */
+    trimSessions(userId: string, keep: number): number {
+        return this.run(
+            `DELETE FROM sessions WHERE token_hash IN (
+                SELECT token_hash FROM sessions WHERE user_id = ? ORDER BY last_used_at DESC, rowid DESC LIMIT -1 OFFSET ?
+            )`,
+            userId, keep,
+        );
     }
 
     countSessions(userId: string): number {

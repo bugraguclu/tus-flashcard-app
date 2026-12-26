@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { dirname } from 'node:path';
 import { clearInterval, setInterval, setTimeout } from 'node:timers';
+import { assertOwnBackup } from './backup.ts';
 import { BackupRunner } from './backupWorker.ts';
 import { ConfigError, loadConfig } from './config.ts';
 import type { ServerConfig } from './config.ts';
@@ -18,6 +19,7 @@ import { AccountStore } from './store.ts';
 import { SyncService } from './sync.ts';
 import { SyncCollections } from './syncStore.ts';
 import { TrialService } from './trial.ts';
+import { countUnownedFiles, finishDeletions, removeAccountFiles, runJobs } from './upkeep.ts';
 
 /*
  * Entry point: `node server/account/main.ts` (Node 24 runs the TypeScript directly).
@@ -82,6 +84,7 @@ function main(): void {
             changed: (userId, deviceId) => sync?.nudge(userId, deviceId),
         })
         : null;
+    const files = { store, sync, media, syncDirectory: config.syncDirectory, mediaDirectory: config.mediaDirectory };
     const service = new AccountService({
         store,
         config,
@@ -89,10 +92,7 @@ function main(): void {
         limiter,
         hasher: new PasswordHasher(),
         log,
-        onAccountDeleted: (userId) => {
-            sync?.deleteUser(userId);
-            media?.deleteUser(userId);
-        },
+        onAccountDeleted: (userId) => removeAccountFiles(files, userId),
     });
 
     const trial = new TrialService({ store, limiter, secret: config.secret });
@@ -106,44 +106,21 @@ function main(): void {
     // A media backup cut short by the shutdown may still ask after the store closed; it keeps all.
     let storeOpen = true;
     const accountExists = (userId: string) => !storeOpen || Boolean(store.findUserById(userId));
-    const sweepOrphans = () => {
-        // A collection whose account is gone (the process stopped between deleting the account
-        // and its file) holds personal data nobody can reach: remove it.
-        if (!collections) return;
-        const accounts = store.userIds();
-        for (const userId of collections.userIds()) {
-            if (!accounts.has(userId)) {
-                collections.delete(userId);
-                log.info('[sync] removed a collection with no account');
-            }
-        }
-    };
     const vitals = startVitals(log, dirname(config.databasePath), () => ({
         accounts: store.countUsers(),
         connected: sync?.waitingCount() ?? 0,
         openCollections: collections?.openCount ?? 0,
     }));
-    const maintenance = setInterval(() => {
-        try {
-            vitals();
-            limiter.sweep();
-            store.purgeExpired(Date.now());
-            sweepOrphans();
-            media?.sweepOrphans(accountExists);
-            media?.sweep();
-        } catch (error) {
-            log.error('[account] maintenance failed', error);
-        }
-    }, MAINTENANCE_INTERVAL_MS);
+    const maintenance = setInterval(() => runJobs({
+        vitals,
+        'rate limits': () => limiter.sweep(),
+        'expired sessions and codes': () => store.purgeExpired(Date.now()),
+        'deleted accounts': () => finishDeletions(files),
+        'released media': () => media?.sweep(),
+    }, log), MAINTENANCE_INTERVAL_MS);
     unref(maintenance);
 
-    const flushSeen = () => {
-        try {
-            sync?.flushSeen();
-        } catch (error) {
-            log.error('[sync] device times could not be saved', error);
-        }
-    };
+    const flushSeen = () => runJobs({ 'device times': () => sync?.flushSeen() }, log);
     const seen = setInterval(flushSeen, SEEN_INTERVAL_MS);
     unref(seen);
 
@@ -158,6 +135,12 @@ function main(): void {
     let mediaBackup: Promise<void> | null = null;
     const backupMedia = (): Promise<void> => {
         if (!config.backupDirectory || !folders) return Promise.resolve();
+        try {
+            assertOwnBackup(config.backupDirectory, config.databasePath);
+        } catch {
+            // The database backup, which runs beside this one, says so in the log.
+            return Promise.resolve();
+        }
         mediaBackup ??= runMediaBackup({ dir: config.backupDirectory, mediaDir: folders.dir, exists: accountExists }, log)
             .then((result) => log.info(`[media] backup: ${result.copied} files copied, ${result.removed} removed, ${result.failures} failures, ${result.ms} ms`))
             .catch((error: unknown) => log.error('[media] backup failed', error))
@@ -171,8 +154,13 @@ function main(): void {
         }, config.backupIntervalMs)
         : null;
     if (backups) unref(backups);
-    sweepOrphans();
-    media?.sweepOrphans(accountExists);
+    runJobs({
+        'deleted accounts': () => finishDeletions(files),
+        'unowned files': () => {
+            const unowned = countUnownedFiles({ store, collections, folders });
+            if (unowned > 0) log.warn(`[account] ${unowned} accounts have synced files but are not in ${config.databasePath}; the files are kept. Is this the right database?`);
+        },
+    }, log);
     void backup?.run();
     void backupMedia();
 

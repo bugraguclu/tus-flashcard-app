@@ -28,6 +28,14 @@ services:
       - /tmp
     security_opt:
       - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # Docker günlükleri kendiliğinden döndürmez; sınırsız büyüyen günlük diski doldurur.
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
 
 volumes:
   account-data:

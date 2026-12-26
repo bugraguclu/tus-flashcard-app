@@ -1,7 +1,7 @@
 import { createServer, type Server, type Socket } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SmtpError, sendSmtp } from './smtp.ts';
-import { codeMail } from './mailer.ts';
+import { codeMail, greetingName } from './mailer.ts';
 
 /*
  * A plain-text SMTP relay that answers like a real one and remembers the conversation, so the
@@ -101,10 +101,14 @@ describe('SMTP delivery', () => {
         expect(decodePart(message, 'text/html')).toContain('Şifreni yenile');
     });
 
-    it('escapes the learner’s name in the HTML part', () => {
-        const mail = codeMail({ purpose: 'verify', code: '123456', name: '<b>Ali</b>', locale: 'en' });
-        expect(mail.html).toContain('Hi &lt;b&gt;Ali&lt;/b&gt;,');
-        expect(mail.html).not.toContain('<b>Ali</b>');
+    it('greets by name only when it reads as one: strangers choose it for other people’s addresses', () => {
+        for (const name of ['Ayşe Yılmaz', 'Dr. Ali Can', "Zeynep D'Angelo", 'Anne-Marie']) expect(greetingName(` ${name} `)).toBe(name);
+        for (const name of ['<b>Ali</b>', 'http://evil.example', 'evil.example', 'Hesabın kapandı bize yaz 0555', 'a@b.co', 'Hesabın bugün saat beşte kapanacak', '']) {
+            expect(greetingName(name)).toBe('');
+        }
+        const mail = codeMail({ purpose: 'verify', code: '123456', name: '<b>evil.example</b>', locale: 'en' });
+        expect(mail.text).toMatch(/^Hi,\n/);
+        expect(`${mail.html}${mail.text}`).not.toContain('evil.example');
         expect(mail.subject).toBe('123456 · your TusAnkim verification code');
     });
 
@@ -126,6 +130,36 @@ describe('SMTP delivery', () => {
         )).rejects.toThrow(/STARTTLS/);
         // The password never left the client.
         expect(relay.commands.some((line) => line.startsWith('AUTH'))).toBe(false);
+    });
+
+    it('refuses words slipped in before the TLS upgrade', async () => {
+        const server = createServer((socket) => {
+            socket.on('error', () => undefined);
+            socket.write('220 relay.test ESMTP ready\r\n');
+            socket.on('data', (chunk) => {
+                const line = chunk.toString('utf8');
+                if (line.startsWith('EHLO')) socket.write('250-relay.test\r\n250 STARTTLS\r\n');
+                // In one packet with the go-ahead, somebody on the way adds a reply of their own.
+                else if (line.startsWith('STARTTLS')) socket.write('220 go ahead\r\n250 injected\r\n');
+            });
+        });
+        servers.push(server);
+        await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+        const { port } = server.address() as { port: number };
+        await expect(sendSmtp(
+            { host: '127.0.0.1', port, startTls: true, implicitTls: false, clientName: 'x', timeoutMs: 5000 },
+            { from: 'a@example.com', to: 'b@example.com', subject: 'x', text: 'x', html: 'x' },
+        )).rejects.toThrow(/before the TLS upgrade/);
+    });
+
+    it('does not send the mail after it has said that time ran out', async () => {
+        const relay = await startRelay();
+        await expect(sendSmtp(
+            { host: '127.0.0.1', port: relay.port, startTls: false, implicitTls: false, clientName: 'x', timeoutMs: 0 },
+            { from: 'a@example.com', to: 'b@example.com', subject: 'x', text: 'x', html: 'x' },
+        )).rejects.toThrow(/did not finish/);
+        await new Promise((resolve) => { setTimeout(resolve, 200); });
+        expect(relay.commands).toEqual([]);
     });
 
     it('refuses header injection through the subject', async () => {

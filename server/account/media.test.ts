@@ -253,15 +253,13 @@ describe('losing and removing files', () => {
         expect(fetchAll(media, sha, 700).equals(bytes)).toBe(true);
     });
 
-    it('removes everything with the account, and folders left behind by a crash', () => {
-        const { media, folders, dir } = setup();
+    it('removes everything with the account', () => {
+        const { media, dir } = setup();
         media.claim(USER, PHONE, [file('a.png', randomBytes(10))]);
         media.claim('user-2', PHONE, [file('a.png', randomBytes(10))]);
         media.deleteUser(USER);
         expect(readdirSync(join(dir, 'media'))).toEqual(['user-2']);
         expect(media.head(USER)).toBe(0);
-        media.sweepOrphans(() => false);
-        expect(folders.userIds()).toEqual([]);
     });
 
     it('tells the other devices once for a burst of files', () => {
@@ -282,7 +280,6 @@ describe('backups', () => {
         media.claim(USER, PHONE, [file('a', a), file('b', b)]);
         send(media, a);
         send(media, b);
-        media.claim('gone', PHONE, [file('a', a)]);
         const target = join(dir, 'backup');
         const run = (exists: (id: string) => boolean = (id) => id === USER) => runMediaBackup({ dir: target, mediaDir: folders.dir, exists }, SILENT);
         expect(await run()).toMatchObject({ copied: 2, removed: 0, failures: 0 });
@@ -308,6 +305,9 @@ describe('backups', () => {
         expect(statSync(copyOf(c)).size).toBe(20);
 
         media.deleteUser(USER);
+        // The folder alone went missing: the copy is what brings it back.
+        await run(() => true);
+        expect(readdirSync(join(target, 'media'))).toEqual([USER]);
         await run(() => false);
         expect(readdirSync(join(target, 'media'))).toEqual([]);
     });

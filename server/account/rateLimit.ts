@@ -9,10 +9,13 @@ export type RateDecision = { ok: true } | { ok: false; retryAfter: number };
 
 /** Past this many keys, expired windows are swept on the next `take`. */
 const SWEEP_THRESHOLD = 50_000;
+/** A sweep walks every key, so while they are all still live it is not repeated for each request. */
+const SWEEP_INTERVAL_MS = 10_000;
 
 export class RateLimiter {
     private readonly windows = new Map<string, { count: number; resetAt: number }>();
     private readonly now: Clock;
+    private sweptAt = Number.NEGATIVE_INFINITY;
 
     constructor(now: Clock = Date.now) {
         this.now = now;
@@ -21,7 +24,7 @@ export class RateLimiter {
     /** Counts one use of `key`; refuses once `limit` uses fall inside the current window. */
     take(key: string, limit: number, windowMs: number): RateDecision {
         const now = this.now();
-        if (this.windows.size > SWEEP_THRESHOLD) this.sweep();
+        if (this.windows.size > SWEEP_THRESHOLD && Math.abs(now - this.sweptAt) >= SWEEP_INTERVAL_MS) this.sweep();
         let window = this.windows.get(key);
         if (!window || window.resetAt <= now) {
             window = { count: 0, resetAt: now + windowMs };
@@ -44,6 +47,7 @@ export class RateLimiter {
 
     sweep(): void {
         const now = this.now();
+        this.sweptAt = now;
         for (const [key, window] of this.windows) {
             if (window.resetAt <= now) this.windows.delete(key);
         }

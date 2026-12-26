@@ -71,7 +71,7 @@ describe('the free Gold week', () => {
         harness.clock.advance(3 * 24 * HOUR);
         expect(harness.trial.status(id, {}).grants).toEqual(first.grants);
 
-        harness.store.deleteUser(id);
+        harness.store.deleteUser(id, 1);
         const again = await account(harness, 'ayse@example.com');
         expect(harness.trial.status(again, {}).grants).toEqual([]);
     });
@@ -225,7 +225,7 @@ describe('invitations', () => {
         expect(failure(() => trial.redeem(mehmet, { code: codeZ }, '198.51.100.1')).code).toBe('invite_already_used');
         expect(failure(() => trial.redeem(mehmet, { code: codeA }, '198.51.100.1')).code).toBe('invite_already_used');
 
-        harness.store.deleteUser(mehmet);
+        harness.store.deleteUser(mehmet, 1);
         const reborn = await account(harness, 'mehmet@example.com');
         expect(failure(() => trial.redeem(reborn, { code: codeZ }, '198.51.100.2')).code).toBe('invite_already_used');
     });

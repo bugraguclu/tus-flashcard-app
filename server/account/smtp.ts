@@ -77,8 +77,14 @@ class ReplyReader {
         socket.on('close', this.onClose);
     }
 
-    /** Stops listening so the socket can be handed to TLS. */
+    /**
+     * Stops listening so the socket can be handed to TLS. Whatever already arrived was sent in the
+     * clear, by anybody on the way: read after the upgrade it would pass for the server's own words.
+     */
     detach(): void {
+        if (this.buffer || this.pending.length > 0 || this.replies.length > 0) {
+            throw new SmtpError('The mail server sent data before the TLS upgrade');
+        }
         this.socket.off('data', this.onData);
         this.socket.off('error', this.onError);
         this.socket.off('close', this.onClose);
@@ -200,11 +206,18 @@ function serverName(host: string): string | undefined {
     return isIP(host) ? undefined : host;
 }
 
-function open(options: SmtpOptions): Promise<Socket> {
+/** The conversation's current socket, so the deadline can end it whatever stage it is at. */
+interface Active {
+    socket: Socket | null;
+}
+
+function open(options: SmtpOptions, active: Active): Promise<Socket> {
     return new Promise((resolve, reject) => {
         const socket: Socket = options.implicitTls
             ? connectTls({ host: options.host, port: options.port, servername: serverName(options.host), ...options.tls })
             : connectPlain({ host: options.host, port: options.port });
+        // At once: a connection still being made when time runs out must not go on to send the mail.
+        active.socket = socket;
         const onError = (error: Error) => {
             socket.destroy();
             reject(error);
@@ -219,6 +232,8 @@ function open(options: SmtpOptions): Promise<Socket> {
 
 function upgrade(socket: Socket, options: SmtpOptions): Promise<TLSSocket> {
     return new Promise((resolve, reject) => {
+        // Its reader has let go; an error nobody listens for would stop the whole server.
+        socket.on('error', reject);
         const secure = connectTls({ socket, servername: serverName(options.host), ...options.tls });
         const onError = (error: Error) => reject(error);
         secure.once('error', onError);
@@ -268,13 +283,12 @@ async function authenticate(socket: Socket, reader: ReplyReader, options: SmtpOp
     await command(socket, reader, Buffer.from(password, 'utf8').toString('base64'), [235], 'the password');
 }
 
-async function converse(options: SmtpOptions, message: MailMessage, active: { socket: Socket | null }): Promise<void> {
+async function converse(options: SmtpOptions, message: MailMessage, active: Active): Promise<void> {
     const sender = parseAddress(message.from).address;
     const recipient = parseAddress(message.to).address;
     const payload = buildMessage(message);
 
-    let socket = await open(options);
-    active.socket = socket;
+    let socket = await open(options, active);
     const reader = new ReplyReader(socket);
     await expectReply(reader, [220], 'the connection');
     let extensions = await hello(socket, reader, options.clientName);
@@ -303,7 +317,7 @@ async function converse(options: SmtpOptions, message: MailMessage, active: { so
 /** Delivers one message to the relay, or rejects with an `SmtpError` / socket error. */
 export async function sendSmtp(options: SmtpOptions, message: MailMessage): Promise<void> {
     const timeoutMs = options.timeoutMs ?? 20_000;
-    const active: { socket: Socket | null } = { socket: null };
+    const active: Active = { socket: null };
     let timer: ReturnType<typeof setTimeout> | undefined;
     const deadline = new Promise<never>((_, reject) => {
         timer = setTimeout(() => {

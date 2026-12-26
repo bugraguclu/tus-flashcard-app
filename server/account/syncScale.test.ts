@@ -90,7 +90,7 @@ describe('a large first link', () => {
         const { id } = await account('heavy@example.com');
         await sync.pushInSlices(id, PHONE, { format: SYNC_FORMAT, objs: objects(20_000), ...batch('batch-0003', 0, false) });
         const merge = sync.pushInSlices(id, PHONE, { format: SYNC_FORMAT, objs: objects(20_000, 20_000), ...batch('batch-0003', 1, true) });
-        store.deleteUser(id);
+        store.deleteUser(id, 1);
         sync.deleteUser(id);
         await expect(merge).rejects.toMatchObject({ code: 'unauthorized' });
         expect(collections.userIds()).toEqual([]);

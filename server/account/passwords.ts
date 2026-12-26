@@ -69,7 +69,11 @@ export class PasswordHasher {
      * address and a wrong password take as long as each other.
      */
     async verifyAgainstNothing(password: string): Promise<false> {
-        this.dummyHash ??= this.hash('tusankim-no-such-account');
+        this.dummyHash ??= this.hash('tusankim-no-such-account').catch((error: unknown) => {
+            // Tried again next time; a remembered failure would answer every unknown address with a 500.
+            this.dummyHash = null;
+            throw error;
+        });
         await this.verify(password, await this.dummyHash);
         return false;
     }

@@ -99,6 +99,21 @@ describe('Google ID token check', () => {
         expect(fetches).toBe(2);
         expect(await source.key('missing')).toBeNull();
     });
+
+    it('does not ask Google again for every made-up key, and still finds a new one a minute later', async () => {
+        let fetches = 0;
+        let now = NOW;
+        let published: JsonWebKey[] = [PUBLIC_JWK];
+        const source = new GoogleKeys(async () => {
+            fetches += 1;
+            return { ok: true, headers: { get: () => 'max-age=3600' }, json: async () => ({ keys: published }) };
+        }, () => now);
+        for (let index = 0; index < 5; index += 1) expect(await source.key(`made-up-${index}`)).toBeNull();
+        expect(fetches).toBe(1);
+        published = [PUBLIC_JWK, { ...PUBLIC_JWK, kid: 'key-2' }];
+        now += 61_000;
+        expect(await source.key('key-2')).toMatchObject({ kid: 'key-2' });
+    });
 });
 
 describe('Sign in with Google', () => {
@@ -129,10 +144,26 @@ describe('Sign in with Google', () => {
             .toBe('invalid_credentials');
     });
 
-    it('links an existing account with the same address and marks it verified', async () => {
-        const { service, context } = harness();
-        const made = await service.register(registration(), context) as { user: { id: string; emailVerified: boolean } };
-        expect(made.user.emailVerified).toBe(false);
+    it('ends the password and sessions of an account whose address was never verified', async () => {
+        const { service, context, mailer } = harness();
+        // Somebody signs up with an address that is not theirs and waits for its owner.
+        const stranger = await service.register(registration(), context) as { token: string; user: { id: string } };
+        const waitingCode = mailer.lastCode('verify');
+
+        const owner = await service.googleSignIn({ idToken: googleToken() }, context);
+        expect(owner.user).toMatchObject({ id: stranger.user.id, emailVerified: true, hasPassword: false, google: true });
+        expect((await accountFailure(() => service.sessionInfo(stranger.token))).code).toBe('unauthorized');
+        expect((await accountFailure(() => service.login({ email: 'ayse@example.com', password: PASSWORD }, context))).code)
+            .toBe('invalid_credentials');
+        expect((await accountFailure(() => service.confirmVerification({ email: 'ayse@example.com', code: waitingCode }, null, context))).code)
+            .toBe('code_expired');
+        expect(service.sessionInfo(owner.token).user?.id).toBe(owner.user.id);
+    });
+
+    it('links an existing, verified account with the same address and keeps its password', async () => {
+        const { service, context, mailer } = harness();
+        const made = await service.register(registration(), context) as { token: string; user: { id: string } };
+        await service.confirmVerification({ code: mailer.lastCode('verify') }, made.token, context);
         const grant = await service.googleSignIn({ idToken: googleToken() }, context);
         expect(grant.created).toBe(false);
         expect(grant.user).toMatchObject({ id: made.user.id, emailVerified: true, hasPassword: true, google: true });

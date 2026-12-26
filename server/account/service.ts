@@ -109,6 +109,10 @@ const FAILED_CODE_PER_IP = 30;
 const CODE_REQUEST_PER_IP_HOUR = 60;
 /** Google or Apple sign-ins of one account in 15 minutes (each opens a session). */
 const PROVIDER_SIGN_IN_PER_USER = 20;
+/** Each rename is kept as an account event. */
+const RENAMES_PER_USER_HOUR = 30;
+/** Sessions one account keeps; past it the least recently used one is signed out. */
+const MAX_SESSIONS_PER_USER = 100;
 const ACTIVITY_LIMIT = 20;
 const POLICY_VERSION_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -275,7 +279,7 @@ export class AccountService {
                     this.refund(quota);
                     this.store.transaction(() => {
                         this.store.deleteCodes(email);
-                        this.store.deleteUser(user.id);
+                        this.store.deleteUser(user.id, this.now());
                     });
                     throw error;
                 }
@@ -316,9 +320,10 @@ export class AccountService {
         if (!user || !valid) throw new AccountError('invalid_credentials', 401);
         this.refund([`login:${context.ip}`]);
 
-        if (this.hasher.needsRehash(user.passwordHash)) {
-            this.store.setPassword(user.id, await this.hasher.hash(input.password), this.now());
-        }
+        const upgraded = this.hasher.needsRehash(user.passwordHash) ? await this.hasher.hash(input.password) : null;
+        // Hashing lets other requests run: a password reset or a deletion meanwhile wins over this one.
+        if (this.store.findUserById(user.id)?.passwordHash !== user.passwordHash) throw new AccountError('invalid_credentials', 401);
+        if (upgraded) this.store.setPassword(user.id, upgraded, this.now());
 
         if (this.config.emailVerificationRequired && user.emailVerifiedAt === null) {
             if (!this.mailer.ready) throw new AccountError('email_unavailable', 503);
@@ -372,6 +377,10 @@ export class AccountService {
      * Sign in with a provider, creating the account on first use. The provider has verified the
      * address, so an existing account with that address is the learner's own: it is linked and
      * marked verified. A new account needs the same consent as a sign-up and no password.
+     *
+     * An account whose address was never verified may have been made by somebody else, waiting for
+     * the owner to arrive. Its password and open sessions prove nothing, so they end here; the
+     * learner goes on with the provider, or sets a password with a reset code.
      */
     private async providerSignIn(
         provider: Provider,
@@ -394,6 +403,9 @@ export class AccountService {
                         else this.store.setAppleSub(known.id, identity.subject, now);
                     }
                     if (known.emailVerifiedAt === null) {
+                        this.store.setPassword(known.id, '', now);
+                        this.store.deleteUserSessions(known.id);
+                        this.store.deleteCodes(known.email);
                         this.store.markVerified(known.id, now);
                         this.store.insertEvent(known.id, 'email_verified', provider, now);
                     }
@@ -430,6 +442,7 @@ export class AccountService {
             // A second tap that raced the first: sign in to the account it made.
             const existing = this.findBySub(provider, identity.subject);
             if (existing) return { ...this.openSession(existing, context, provider), created: false };
+            if (isUniqueEmailViolation(error)) throw new AccountError('email_taken', 409);
             throw error;
         }
         return { ...this.openSession(user, context, provider), created: true };
@@ -550,6 +563,8 @@ export class AccountService {
         if (!user) throw new AccountError('code_expired', 400);
 
         const passwordHash = await this.hasher.hash(input.password);
+        // Deleted while the password was hashed.
+        if (!this.store.findUserById(user.id)) throw new AccountError('code_expired', 400);
         const now = this.now();
         this.store.transaction(() => {
             this.store.setPassword(user.id, passwordHash, now);
@@ -571,6 +586,8 @@ export class AccountService {
         }
 
         const passwordHash = await this.hasher.hash(input.password);
+        // A reset on another device while this one was hashing has ended the session.
+        this.authenticate(token);
         const now = this.now();
         this.store.transaction(() => {
             this.store.setPassword(user.id, passwordHash, now);
@@ -588,6 +605,7 @@ export class AccountService {
         if (hasIssues(issues)) throw invalidInput(issues);
         const name = normalizeName(raw);
         if (name === user.name) return { user: this.toUser(user) };
+        this.limit(`rename:${user.id}`, RENAMES_PER_USER_HOUR, HOUR);
         const now = this.now();
         this.store.transaction(() => {
             this.store.setName(user.id, name, now);
@@ -615,10 +633,12 @@ export class AccountService {
                 throw new AccountError('wrong_password', 400, undefined, { fields: { password: 'password_wrong' } });
             }
         }
+        // The checks above wait; the session must still stand when the account goes.
+        this.authenticate(token);
         const appleGrant = this.store.appleGrant(user.id);
         this.store.transaction(() => {
             this.store.deleteCodes(user.email);
-            this.store.deleteUser(user.id);
+            this.store.deleteUser(user.id, this.now());
         });
         this.log.info('[account] an account was deleted at its owner’s request');
         if (this.onAccountDeleted) {
@@ -812,6 +832,7 @@ export class AccountService {
                 expiresAt,
                 client: context.client,
             });
+            this.store.trimSessions(user.id, MAX_SESSIONS_PER_USER);
             if (signInMethod) this.store.insertEvent(user.id, 'signed_in', signInMethod, now);
         });
         return { user: this.toUser(user), token, expiresAt: iso(expiresAt) };
