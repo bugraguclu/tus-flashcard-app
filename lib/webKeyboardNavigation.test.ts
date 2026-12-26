@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appShortcutFor, axisForRole, coversLayer, FRAME_HANDOFF_MS, frameFocusRing, isFocusNavigationKey, isRowLayout, isShowingRoute, stepIndex } from './webKeyboardNavigation';
+import { appShortcutFor, axisForRole, coversLayer, FRAME_HANDOFF_MS, frameFocusRing, isFocusNavigationKey, isRowLayout, isShortcutHeldBack, isShowingRoute, stepIndex } from './webKeyboardNavigation';
 
 const press = (key: string, extra: Partial<Parameters<typeof appShortcutFor>[0]> = {}) => ({
     key,
@@ -79,6 +79,15 @@ describe('appShortcutFor', () => {
         expect(appShortcutFor(press('D', { shiftKey: true }), false)).toBeNull();
         expect(appShortcutFor(press('d', { repeat: true }), false)).toBeNull();
         expect(appShortcutFor(press('x'), false)).toBeNull();
+    });
+});
+
+describe('isShortcutHeldBack', () => {
+    it('keeps stray letters from leaving a note that is being written', () => {
+        for (const route of ['/stats', '/editor', '/decks'] as const) expect(isShortcutHeldBack('/editor', { kind: 'route', route })).toBe(true);
+        expect(isShortcutHeldBack('/editor', { kind: 'help' })).toBe(true);
+        expect(isShortcutHeldBack('/editor', { kind: 'route', route: '/settings' })).toBe(false);
+        expect(isShortcutHeldBack('/decks', { kind: 'route', route: '/editor' })).toBe(false);
     });
 });
 

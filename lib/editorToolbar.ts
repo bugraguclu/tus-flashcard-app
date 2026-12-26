@@ -52,7 +52,7 @@ export const EDITOR_TOOLBAR_LAYOUT = {
         'p', 'h1', 'h2', 'h3', 'blockquote', 'pre',
         'listBullet', 'listNumber', 'indent', 'outdent', 'lineSpacing',
     ],
-    insert: ['table', 'link', 'callout', 'rule', 'math', 'html'],
+    insert: ['attach', 'table', 'link', 'callout', 'rule', 'math', 'html'],
 } as const satisfies Record<EditorToolbarTabId, readonly string[]>;
 
 export type EditorToolKey = (typeof EDITOR_TOOLBAR_LAYOUT)[EditorToolbarTabId][number];
@@ -87,15 +87,31 @@ export function blockFormatValue(key: EditorBlockStyleKey): string {
     return style ? `<${style.tag}>` : '<p>';
 }
 
-/** Callout tones. The colours are literals so a note keeps its look in any deck's stylesheet. */
+/**
+ * Callout tones. The colours are literals so a note keeps its look in any deck's stylesheet, and
+ * the fill is translucent: the text in the box keeps the card's own colour, so an opaque light
+ * fill made it unreadable on a dark card.
+ */
 export const EDITOR_CALLOUTS = [
-    { key: 'info', tr: 'Bilgi', en: 'Info', border: '#3b82f6', background: '#eff6ff' },
-    { key: 'warning', tr: 'Uyarı', en: 'Warning', border: '#f59e0b', background: '#fffbeb' },
-    { key: 'danger', tr: 'Dikkat', en: 'Caution', border: '#ef4444', background: '#fef2f2' },
-    { key: 'success', tr: 'İpucu', en: 'Tip', border: '#22c55e', background: '#f0fdf4' },
+    { key: 'info', tr: 'Bilgi', en: 'Info', border: '#3b82f6', background: 'rgba(59,130,246,0.12)' },
+    { key: 'warning', tr: 'Uyarı', en: 'Warning', border: '#f59e0b', background: 'rgba(245,158,11,0.14)' },
+    { key: 'danger', tr: 'Dikkat', en: 'Caution', border: '#ef4444', background: 'rgba(239,68,68,0.12)' },
+    { key: 'success', tr: 'İpucu', en: 'Tip', border: '#22c55e', background: 'rgba(34,197,94,0.12)' },
 ] as const;
 
 export type EditorCalloutKey = (typeof EDITOR_CALLOUTS)[number]['key'];
+
+/** Highlight colours, translucent for the same reason as the callout fills. */
+export const EDITOR_HIGHLIGHTS = [
+    { key: 'yellow', tr: 'Sarı', en: 'Yellow', color: 'rgba(234,179,8,0.4)' },
+    { key: 'green', tr: 'Yeşil', en: 'Green', color: 'rgba(34,197,94,0.34)' },
+    { key: 'blue', tr: 'Mavi', en: 'Blue', color: 'rgba(59,130,246,0.34)' },
+    { key: 'pink', tr: 'Pembe', en: 'Pink', color: 'rgba(236,72,153,0.32)' },
+    { key: 'orange', tr: 'Turuncu', en: 'Orange', color: 'rgba(249,115,22,0.36)' },
+] as const;
+
+/** What the highlight command takes to remove a highlight and leave the rest of the formatting. */
+export const EDITOR_NO_HIGHLIGHT = 'transparent';
 
 const CELL_STYLE = 'border:1px solid #cbd5e1;padding:6px;min-width:48px;';
 
@@ -103,14 +119,14 @@ const CELL_STYLE = 'border:1px solid #cbd5e1;padding:6px;min-width:48px;';
  * A table whose borders survive a deck that ships no stylesheet of its own.
  *
  * The first row is `th` so the table means something to a screen reader and to Anki's own
- * renderer. Cells hold a non-breaking space because an empty `td` collapses to nothing and the
- * caret then has nowhere to land.
+ * renderer. Cells hold a line break because an empty `td` collapses to nothing and the caret then
+ * has nowhere to land; unlike a space, the break goes away with the first letter typed.
  */
 export function tableHtml(rows: number, columns: number): string {
     const safeRows = clampDimension(rows);
     const safeColumns = clampDimension(columns);
     const buildRow = (cellTag: 'th' | 'td') =>
-        `<tr>${`<${cellTag} style="${CELL_STYLE}">&nbsp;</${cellTag}>`.repeat(safeColumns)}</tr>`;
+        `<tr>${`<${cellTag} style="${CELL_STYLE}"><br></${cellTag}>`.repeat(safeColumns)}</tr>`;
     const body = Array.from({ length: safeRows - 1 }, () => buildRow('td')).join('');
     return '<table style="border-collapse:collapse;width:100%;">'
         + `<thead>${buildRow('th')}</thead>`
@@ -124,11 +140,14 @@ function clampDimension(value: number): number {
     return Math.min(8, Math.max(1, Math.floor(value)));
 }
 
-/** A tinted block for a definition, a warning or an exam tip. */
+/**
+ * A tinted block for a definition, a warning or an exam tip. The text sits in a block of its own
+ * inside the tinted one, so Enter starts a new line in the box instead of a second box.
+ */
 export function calloutHtml(key: EditorCalloutKey): string {
     const tone = EDITOR_CALLOUTS.find((entry) => entry.key === key) ?? EDITOR_CALLOUTS[0];
     return `<div style="border-left:4px solid ${tone.border};background:${tone.background};`
-        + 'padding:8px 12px;margin:8px 0;border-radius:4px;">&nbsp;</div><p><br></p>';
+        + 'padding:8px 12px;margin:8px 0;border-radius:4px;"><div><br></div></div><p><br></p>';
 }
 
 /**

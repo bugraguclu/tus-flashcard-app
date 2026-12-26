@@ -1,7 +1,7 @@
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { DECORATIVE_SVG_PROPS } from '../decorativeSvgProps';
 import { IconFrame, iconStroke, outline } from '../icons/IconFrame';
-import { EyeGlyph, RedoGlyph, UndoGlyph } from '../UiGlyphs';
+import { EyeGlyph, PhotoGlyph, RedoGlyph, UndoGlyph } from '../UiGlyphs';
 
 export function EyeIcon({ color, size = 24 }: { color: string; size?: number }) {
     return <EyeGlyph color={color} size={size} />;
@@ -52,6 +52,7 @@ export type AnkiToolbarIconName =
     | 'alignJustify'
     | 'indent'
     | 'outdent'
+    | 'attach'
     | 'table'
     | 'link'
     | 'quote'
@@ -103,6 +104,7 @@ const LIST_NUMERALS = 'M4.4 5.25 5.6 4.5v4M4.25 10.6a1.3 1.3 0 0 1 2.5.4c0 .45-.
 export function AnkiToolbarIcon({ name, color, size = 24 }: { name: AnkiToolbarIconName; color: string; size?: number }) {
     if (name === 'undo') return <UndoGlyph color={color} size={size} />;
     if (name === 'redo') return <RedoGlyph color={color} size={size} />;
+    if (name === 'attach') return <PhotoGlyph color={color} size={size} />;
     const lines = TOOLBAR_LINES[name];
     if (lines) {
         const width = iconStroke(size);

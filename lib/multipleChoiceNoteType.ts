@@ -99,13 +99,25 @@ export function multipleChoiceAnswerLetter(value: string): MultipleChoiceLetter 
 /** Why a multiple-choice note cannot be added as it stands, or null when it can. */
 export type MultipleChoiceProblem = 'options' | 'answer' | 'emptyAnswerOption';
 
+function filled(value: string | undefined): boolean {
+    return Boolean(value)
+        && (/<(?:img|audio|video)\b/i.test(value!) || value!.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim() !== '');
+}
+
+/** The index of the field to correct for a problem: the first empty option, or the answer's own. */
+export function multipleChoiceProblemField(fields: readonly string[], problem: MultipleChoiceProblem): number {
+    const answerField = MULTIPLE_CHOICE_LETTERS.length + 1;
+    if (problem === 'answer') return answerField;
+    if (problem === 'options') return 1 + MULTIPLE_CHOICE_LETTERS.findIndex((_, index) => !filled(fields[index + 1]));
+    const letter = multipleChoiceAnswerLetter(fields[answerField] ?? '');
+    return letter ? 1 + MULTIPLE_CHOICE_LETTERS.indexOf(letter) : answerField;
+}
+
 /**
  * A question needs at least two options and a correct letter whose option has text; a picture
  * counts as text. Fields are in the note type's order (Question, A–E, Answer, Explanation).
  */
 export function multipleChoiceProblem(fields: readonly string[]): MultipleChoiceProblem | null {
-    const filled = (value: string | undefined) => Boolean(value)
-        && (/<(?:img|audio|video)\b/i.test(value!) || value!.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim() !== '');
     const options = MULTIPLE_CHOICE_LETTERS.map((_, index) => fields[index + 1]);
     if (options.filter(filled).length < 2) return 'options';
     const letter = multipleChoiceAnswerLetter(fields[MULTIPLE_CHOICE_LETTERS.length + 1] ?? '');

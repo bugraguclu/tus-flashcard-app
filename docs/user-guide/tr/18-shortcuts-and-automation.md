@@ -205,7 +205,8 @@ yokken Esc, başlıktaki geri düğmesi gibi bir önceki ekrana dönmektedir. D�
 bırakılan düğmededir; yeni açılan bir ekranda ise ilk Tab ekranın ilk düğmesine gitmekte ve ↑ ↓,
 Page Up/Down, Boşluk, Home ve End ekranı kaydırmaktadır.
 
-Bir metin alanında yazılmıyorken şu harfler her ekranda çalışmaktadır:
+Bir metin alanında yazılmıyorken şu tuşlar **Not ekle** dışındaki her ekranda çalışmaktadır;
+**Not ekle** ekranında yalnızca Ayarlar kısayolu geçerlidir:
 
 | Tuş | Ne yapar |
 |---|---|

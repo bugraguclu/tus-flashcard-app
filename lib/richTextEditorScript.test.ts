@@ -500,7 +500,7 @@ describe('attachments from the paper-clip', () => {
 });
 
 describe('the caret the form scrolls to', () => {
-    const selection = { rangeCount: 1, focusNode: {}, focusOffset: 0, anchorNode: {}, getRangeAt: () => ({ cloneRange: () => ({}) }) };
+    const selection = { rangeCount: 1, focusNode: { nodeType: 3, length: 0 }, focusOffset: 0, anchorNode: {}, getRangeAt: () => ({ cloneRange: () => ({}) }) };
     const carets = (field: ReturnType<typeof runEditorScript>) => field.posted
         .map((entry) => entry.message as { type: string; top?: number; bottom?: number })
         .filter((message) => message.type === 'caret')
