@@ -38,17 +38,13 @@ type Copy = (tr: string, en: string) => string;
  * folder under a new name, and returns that name; null when nothing was chosen.
  */
 export async function pickOcclusionImage(source: 'library' | 'camera', l: Copy): Promise<PickedOcclusionImage | null> {
-    const permission = source === 'camera'
-        ? await ImagePicker.requestCameraPermissionsAsync()
-        : await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) {
+    // Only the camera needs a permission: iOS runs its photo picker outside the app and hands over
+    // just the picture that was picked.
+    if (source === 'camera' && !(await ImagePicker.requestCameraPermissionsAsync()).granted) {
         await promptPermissionSettings({
             title: l('İzin gerekli', 'Permission Required'),
-            message: source === 'camera'
-                ? l('Kamerayı kullanmak için izin vermen gerekiyor. Ayarlardan kamera iznini açabilirsin.',
-                    'Allow camera access to take a photo. You can enable camera access in Settings.')
-                : l('Galeriye erişmek için izin vermen gerekiyor. Ayarlardan erişim iznini açabilirsin.',
-                    'Allow photo library access to choose a photo. You can enable access in Settings.'),
+            message: l('Kamerayı kullanmak için izin vermen gerekiyor. Ayarlardan kamera iznini açabilirsin.',
+                'Allow camera access to take a photo. You can enable camera access in Settings.'),
             settingsLabel: l('Ayarları Aç', 'Open Settings'),
             cancelLabel: translateActive('common.cancel'),
         });
