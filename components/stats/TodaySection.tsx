@@ -3,6 +3,7 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../AppText';
 import { useNavigation, useRouter } from 'expo-router';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { dayNumberToYmd } from '../../lib/ankiState';
 import { openOrDismissTo } from '../../lib/backNavigation';
 import type { StudyStreak, TodayAnswerStats } from '../../lib/reviewLogger';
@@ -44,6 +45,7 @@ export default function TodaySection({ today, streak, rolloverHour, dataVersion,
     // a part of a minute still to go rounded up.
     const planTime = (ms: number) => formatStudyTotal(ms, f.locale);
     const timeLeft = (ms: number) => planTime(Math.ceil(ms / 60_000) * 60_000);
+    const cramped = useCrampedText();
     const days = (value: number) => l(`${f.count(value)} gün`, `${f.count(value)} ${value === 1 ? 'day' : 'days'}`);
 
     const figures = [
@@ -74,9 +76,9 @@ export default function TodaySection({ today, streak, rolloverHour, dataVersion,
                 </TouchableOpacity>
             )}
         >
-            <View style={styles.figures}>
+            <View style={[styles.figures, cramped && styles.figuresWrapped]}>
                 {figures.map((figure) => (
-                    <View key={figure.key} style={styles.figure} accessible accessibilityLabel={`${figure.label}: ${figure.value}`}>
+                    <View key={figure.key} style={[styles.figure, cramped && styles.figureHalf]} accessible accessibilityLabel={`${figure.label}: ${figure.value}`}>
                         <Text style={styles.value} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.3}>
                             {figure.value}
                         </Text>
@@ -130,6 +132,9 @@ function createStyles(colors: ColorScheme) {
         streakText: { color: colors.textSecondary, fontSize: FontSize.sm, fontWeight: '600' },
         figures: { flexDirection: 'row', gap: Spacing.sm },
         figure: { flex: 1, minWidth: 0 },
+        // Two by two where four labels do not fit side by side.
+        figuresWrapped: { flexWrap: 'wrap', rowGap: Spacing.md },
+        figureHalf: { flexGrow: 1, flexShrink: 1, flexBasis: '40%' },
         value: { color: colors.textPrimary, fontSize: FontSize.xxl, fontWeight: '600' },
         label: { color: colors.textSecondary, fontSize: FontSize.sm, marginTop: Spacing.xxs },
         week: {

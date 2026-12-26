@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Platform, StyleSheet, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
@@ -11,8 +11,10 @@ import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { MotionCurve } from '../../lib/motion';
 import {
     DOCK,
+    dockActionSlot,
     dockBottom,
     dockButtonBottom,
+    dockCaptionLimit,
     dockClearance,
     dockHiddenOffset,
     dockNotch,
@@ -29,8 +31,6 @@ import { Radius, Shadow, Type } from './tokens';
  * should get out of the way.
  */
 
-/** Room for the raised button and the notch's fillets between the two halves of the shortcuts. */
-const ACTION_SLOT = 2 * (FAB_SIZE / 2 + DOCK.notchGap + DOCK.notchFillet);
 /** The raised button with its caption: a little wider than the button, so the caption fits. */
 const ACTION_WIDTH = FAB_SIZE + 2 * Spacing.sm;
 /** Every caption's distance from the panel's bottom edge, the raised button's included. */
@@ -62,6 +62,15 @@ export interface DockAction {
     onPress: () => void;
     /** For an action that opens a menu: whether it is showing. */
     expanded?: boolean;
+}
+
+/** The largest size the captions of this dock fit at; every one is drawn at the same size. */
+const DockCaptionContext = createContext(Number.POSITIVE_INFINITY);
+
+function useCaptionSize(): { fontSize: number; maxFontSizeMultiplier: number } {
+    const limit = useContext(DockCaptionContext);
+    const fontSize = Math.min(Type.micro.fontSize, limit);
+    return { fontSize, maxFontSizeMultiplier: Math.max(1, Math.min(1.15, limit / fontSize)) };
 }
 
 interface DockProps {
@@ -151,6 +160,11 @@ export function Dock({ children, action, hidden = false }: DockProps) {
 
     const items = React.Children.toArray(children);
     const half = Math.ceil(items.length / 2);
+    const actionSlot = hasAction ? dockActionSlot(width, FAB_SIZE) : 0;
+    const captionLimit = dockCaptionLimit(
+        items.map((item) => (React.isValidElement<DockItemProps>(item) ? item.props.label ?? '' : '')),
+        (width - 2 * ITEM_INSET - actionSlot) / Math.max(1, items.length),
+    );
 
     return (
         <Animated.View
@@ -180,17 +194,19 @@ export function Dock({ children, action, hidden = false }: DockProps) {
                             </Svg>
                         ) : null}
                     </View>
+                    <DockCaptionContext.Provider value={captionLimit}>
                     <View style={styles.row}>
                         {hasAction ? items.slice(0, half) : items}
                         {/* The raised button sits in its slot, so Tab and VoiceOver meet it
                             between the two halves, where it shows, not after them. */}
                         {action ? (
-                            <View style={styles.actionSlot} pointerEvents="box-none">
+                            <View style={{ width: actionSlot }} pointerEvents="box-none">
                                 <RaisedAction action={action} />
                             </View>
                         ) : null}
                         {hasAction ? items.slice(half) : null}
                     </View>
+                    </DockCaptionContext.Provider>
                 </View>
             </View>
         </Animated.View>
@@ -200,6 +216,7 @@ export function Dock({ children, action, hidden = false }: DockProps) {
 /** The raised button and its caption: one button, so the caption takes the press too. */
 function RaisedAction({ action }: { action: DockAction }) {
     const colors = useThemeColors();
+    const { fontSize, maxFontSizeMultiplier } = useCaptionSize();
     return (
         <View style={styles.raisedLayer} pointerEvents="box-none">
             <PressableScale
@@ -212,9 +229,9 @@ function RaisedAction({ action }: { action: DockAction }) {
             >
                 <FabFace>{action.icon}</FabFace>
                 <Text
-                    style={[styles.caption, { color: colors.textSecondary }]}
+                    style={[styles.caption, { color: colors.textSecondary, fontSize }]}
                     numberOfLines={1}
-                    maxFontSizeMultiplier={1.15}
+                    maxFontSizeMultiplier={maxFontSizeMultiplier}
                     adjustsFontSizeToFit
                     minimumFontScale={0.8}
                 >
@@ -245,6 +262,7 @@ const WEB_CAPTION = Platform.OS === 'web' ? ({ whiteSpace: 'nowrap' } as object)
 /** One shortcut of a `Dock`: an icon over a one-line caption, sinking under the finger. */
 export function DockItem({ label, accessibilityLabel, icon, onPress }: DockItemProps) {
     const colors = useThemeColors();
+    const { fontSize, maxFontSizeMultiplier } = useCaptionSize();
     return (
         <PressableScale
             style={styles.item}
@@ -256,9 +274,9 @@ export function DockItem({ label, accessibilityLabel, icon, onPress }: DockItemP
         >
             {icon}
             <Text
-                style={[styles.caption, WEB_CAPTION, { color: colors.textSecondary }]}
+                style={[styles.caption, WEB_CAPTION, { color: colors.textSecondary, fontSize }]}
                 numberOfLines={Platform.OS === 'web' ? undefined : 1}
-                maxFontSizeMultiplier={1.15}
+                maxFontSizeMultiplier={maxFontSizeMultiplier}
                 adjustsFontSizeToFit
                 minimumFontScale={0.8}
             >
@@ -288,7 +306,6 @@ const styles = StyleSheet.create({
         borderRadius: DOCK.topRadius - ITEM_INSET,
     },
     caption: { ...Type.micro, textAlign: 'center' },
-    actionSlot: { width: ACTION_SLOT },
     // Rises out of its slot in the panel into the notch above it.
     raisedLayer: { position: 'absolute', left: 0, right: 0, bottom: 0, height: DOCK.height + FAB_SIZE / 2, alignItems: 'center' },
     raised: {

@@ -15,6 +15,7 @@ import {
 import { Text, useLayoutTextScale } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { MotionDuration, MotionEasing, NATIVE_DRIVER } from '../../constants/motion';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { fitCaptionFontSize } from '../../lib/captionFit';
 import { focusFaceProps } from './focusFace';
@@ -211,6 +212,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
     // The chosen segment's pill slides to a new choice, easing in and out, instead of jumping
     // there; Reduce Motion, the first placement and a layout change move it at once.
     const reduceMotion = useReduceMotion();
+    const cramped = useCrampedText();
     const [layouts, setLayouts] = useState<Partial<Record<T, LayoutRectangle>>>({});
     const pillX = useRef(new Animated.Value(0)).current;
     const pillWidth = useRef(new Animated.Value(0)).current;
@@ -219,9 +221,10 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
     const chosen = layouts[value];
     // Segments of equal width cannot give a long label more room, and with large text it was cut
     // ("Seçtikler…"). The labels of such a row shrink together to what the longest one needs, and
-    // never below the size they have with text at its normal size.
+    // never below the size they have with text at its normal size. A cramped window shares the row by
+    // the labels' length and gives them two lines instead (`segmentFit`), so they keep their size.
     const textScale = Math.min(useLayoutTextScale(), SEGMENT_MAX_TEXT_SCALE);
-    const labelSize = fill && textScale > 1
+    const labelSize = fill && textScale > 1 && !cramped
         ? Math.max(FontSize.sm / textScale, Math.min(...options.map((option) => (option.trailing ? FontSize.sm : fitCaptionFontSize(
             option.label, (layouts[option.value]?.width ?? 0) - 2 * SEGMENT_FILL_PADDING, FontSize.sm, textScale,
         )))))
@@ -286,6 +289,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
                         style={({ pressed }) => [
                             styles.segment,
                             fill && styles.segmentFill,
+                            fill && cramped && styles.segmentFit,
                             // Until the segments are measured the chosen one carries its own pill.
                             selected && !chosen && [styles.segmentSelected, { backgroundColor: colors.segmentSelected }],
                             pressed && !selected && styles.segmentPressed,
@@ -302,8 +306,8 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
                         aria-expanded={option.expanded}
                     >
                         <Text
-                            style={[styles.segmentText, { fontSize: labelSize, color: selected ? colors.textPrimary : colors.textSecondary }, selected && styles.segmentTextSelected]}
-                            numberOfLines={1}
+                            style={[styles.segmentText, { fontSize: labelSize, color: selected ? colors.textPrimary : colors.textSecondary }, selected && styles.segmentTextSelected, cramped && styles.segmentTextCentred]}
+                            numberOfLines={cramped ? 2 : 1}
                             maxFontSizeMultiplier={SEGMENT_MAX_TEXT_SCALE}
                         >
                             {option.label}
@@ -453,6 +457,8 @@ const styles = StyleSheet.create({
     trackFill: { alignSelf: 'stretch' },
     segment: { minHeight: 30, paddingHorizontal: 10, flexDirection: 'row', gap: 4, alignItems: 'center', justifyContent: 'center', borderRadius: Radius.inset - 2 },
     segmentFill: { flex: 1, paddingHorizontal: SEGMENT_FILL_PADDING },
+    // Shares the row by the length of the labels, so a long one is not cut beside a short one.
+    segmentFit: { flexBasis: 'auto', flexGrow: 1, flexShrink: 1 },
     segmentSelected: Shadow.card,
     // Drawn under the labels once the segments are measured.
     segmentPillSlot: { position: 'absolute', left: 0, top: 2, bottom: 2 },
@@ -460,6 +466,7 @@ const styles = StyleSheet.create({
     segmentPressed: { opacity: 0.6 },
     segmentText: { fontSize: FontSize.sm, fontWeight: '500' },
     segmentTextSelected: { fontWeight: '600' },
+    segmentTextCentred: { textAlign: 'center' },
     boxTarget: { minWidth: HIT_TARGET, minHeight: HIT_TARGET, alignItems: 'center', justifyContent: 'center' },
     box: { width: 22, height: 22, borderRadius: 4, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
     checkRow: {

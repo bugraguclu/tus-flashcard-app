@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { useCrampedText } from '../hooks/useCrampedText';
 import { useOpeningAccessibilityFocus } from '../hooks/useOpeningAccessibilityFocus';
 import { Platform, StyleSheet, View } from 'react-native';
 import { Text, useLayoutTextScale } from './AppText';
@@ -38,10 +39,11 @@ export default function ScreenHeader({
     tint,
 }: ScreenHeaderProps) {
     const colors = useThemeColors();
+    const cramped = useCrampedText();
     const headingRef = useRef<any>(null);
     useOpeningAccessibilityFocus(headingRef);
     // Large text gives a long title a second line instead of cutting it.
-    const titleLines = useLayoutTextScale() >= 1.15 ? 2 : 1;
+    const titleLines = useLayoutTextScale() >= 1.15 || cramped ? 2 : 1;
     const foreground = tint?.foreground ?? colors.textPrimary;
 
     return (
@@ -64,7 +66,7 @@ export default function ScreenHeader({
                 </View>
             )}
             <View style={[styles.titleBlock, leading === 'none' && styles.titleBlockCentred]}>
-                <Text ref={headingRef} style={[Type.title, { color: foreground }]} numberOfLines={titleLines} accessibilityRole="header">
+                <Text ref={headingRef} style={[Type.title, cramped && title.length > CRAMPED_TITLE_LENGTH && styles.crampedTitle, { color: foreground }]} numberOfLines={titleLines} accessibilityRole="header">
                     {title}
                 </Text>
                 {subtitle ? (
@@ -89,6 +91,9 @@ export function HeaderIconButton({ accessibilityLabel, onPress, children }: Head
     return <IconButton accessibilityLabel={accessibilityLabel} onPress={onPress}>{children}</IconButton>;
 }
 
+/** Titles up to this long ("İstatistikler") keep their size where the text is too large for the window. */
+const CRAMPED_TITLE_LENGTH = 13;
+
 const styles = StyleSheet.create({
     header: {
         minHeight: 56,
@@ -98,6 +103,8 @@ const styles = StyleSheet.create({
     },
     titleBlock: { flex: 1, minWidth: 0, paddingVertical: Spacing.xs },
     titleBlockCentred: { alignItems: 'center' },
+    // Two lines, and small enough for the longest single word beside a button on the right.
+    crampedTitle: { fontSize: FontSize.md, lineHeight: 20 },
     subtitle: { fontSize: FontSize.sm },
     spacer: { width: 44 },
     actions: { flexDirection: 'row', alignItems: 'center' },

@@ -500,7 +500,9 @@ function createStyles(colors: ColorScheme) {
     help: { fontSize: FontSize.md, color: colors.textMuted, padding: Spacing.lg },
     label: { marginTop: Spacing.sm },
     fieldRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs },
-    fieldName: { flex: 1 },
+    // A browser's text box is never narrower than ~20 letters unless told so: on a 320 pt phone it
+    // pushed the row's delete button off the screen.
+    fieldName: { flex: 1, minWidth: 0 },
     templateTabs: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm - 2 },
     saveButton: { marginTop: Spacing.md },
     });

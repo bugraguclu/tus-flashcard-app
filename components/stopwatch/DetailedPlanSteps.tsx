@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { useI18n } from '../../hooks/useI18n';
 import { formatStudyTotal } from '../../lib/stopwatch';
 import {
@@ -35,6 +36,7 @@ const PREVIEW_DAY_LIMIT = 120;
 export function CoursesStep({ courses, onChange }: { courses: StudyWorkload[]; onChange: (courses: StudyWorkload[]) => void }) {
     const { l } = useI18n();
     const colors = useThemeColors();
+    const cramped = useCrampedText();
     const update = (index: number, patch: Partial<StudyWorkload>) => onChange(courses.map((course, at) => (at === index ? { ...course, ...patch } : course)));
     const move = (index: number, direction: 1 | -1) => {
         const target = index + direction;
@@ -58,7 +60,7 @@ export function CoursesStep({ courses, onChange }: { courses: StudyWorkload[]; o
                 return (
                     <View key={course.subject} style={styles.course}>
                         <View style={styles.courseHeader}>
-                            <Text style={[styles.courseName, { color: colors.accent }]} numberOfLines={1}>{`${index + 1}. ${course.subject}`}</Text>
+                            <Text style={[styles.courseName, { color: colors.accent }]} numberOfLines={cramped ? undefined : 1}>{`${index + 1}. ${course.subject}`}</Text>
                             <IconButton
                                 onPress={() => move(index, -1)}
                                 disabled={index === 0}

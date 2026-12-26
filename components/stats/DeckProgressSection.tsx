@@ -2,6 +2,7 @@ import { Fragment, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { useChartEntrance } from '../../hooks/useChartEntrance';
 import type { StatsDeckProgress } from '../../lib/screenSnapshots';
 import { Card } from '../ui/Card';
@@ -29,6 +30,7 @@ export default function DeckProgressSection({ title, decks, onSelectDeck }: Deck
     const styles = useMemo(() => createStyles(colors), [colors]);
     const f = useStatsFormat();
     const { l } = f;
+    const cramped = useCrampedText();
     const entrance = useChartEntrance(decks.length > 0);
     if (decks.length === 0) return null;
 
@@ -55,7 +57,7 @@ export default function DeckProgressSection({ title, decks, onSelectDeck }: Deck
                             )}
                         >
                             <View style={styles.rowHeader}>
-                                <Text style={styles.name} numberOfLines={1}>{deck.displayName}</Text>
+                                <Text style={styles.name} numberOfLines={cramped ? 2 : 1}>{deck.displayName}</Text>
                                 <Text style={styles.pct} maxFontSizeMultiplier={1.3}>{f.percent(deck.pct)}</Text>
                                 <ChevronRightIcon color={colors.textMuted} size={16} />
                             </View>
@@ -72,7 +74,7 @@ export default function DeckProgressSection({ title, decks, onSelectDeck }: Deck
                                     )) : <View style={[styles.segment, { flexGrow: 1, backgroundColor: colors.borderLight }]} />}
                                 </GrowIn>
                             </View>
-                            <Text style={styles.detail} numberOfLines={1}>
+                            <Text style={styles.detail} numberOfLines={cramped ? 2 : 1}>
                                 {deck.total === 0
                                     ? l('Boş deste', 'Empty deck')
                                     : l(

@@ -15,6 +15,7 @@ vi.mock('react-native', async () => ({
     ...(await import('../test/animatedMock')).animatedModules(),
     // The kit's buttons are built on Pressable (PressableScale), even where a test never presses one.
     Pressable: 'Pressable',
+    useWindowDimensions: () => ({ width: 390, height: 844 }),
     Platform: { OS: 'ios' }, Keyboard: { dismiss: vi.fn() },
     StyleSheet: { flatten: (style: unknown) => Object.assign({}, ...[style].flat(Infinity)), create: (styles: unknown) => styles, hairlineWidth: 1 },
     Text: 'Text', View: 'View', TextInput: 'TextInput', TouchableOpacity: 'TouchableOpacity',

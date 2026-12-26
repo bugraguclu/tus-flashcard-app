@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Platform, type StyleProp, StyleSheet, Switch, type TextStyle, TouchableOpacity, View, type ViewStyle } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { SelectedMark } from './Choice';
 import { ChevronDownIcon, ChevronRightIcon, ChevronUpIcon } from './icons';
 import { DISABLED_OPACITY, Type } from './tokens';
@@ -200,7 +201,8 @@ interface ValueRowProps {
     children?: React.ReactNode;
     /**
      * Keeps a short label ("1. Çalışma") on one line and moves a wide control (a stepper) under it
-     * when the row is too narrow for both, instead of breaking the label letter by letter.
+     * when the row is too narrow for both, instead of breaking the label letter by letter. Every
+     * row wraps this way where the text is too large for the window (`useCrampedText`).
      */
     wrapControl?: boolean;
     style?: StyleProp<ViewStyle>;
@@ -209,17 +211,19 @@ interface ValueRowProps {
 /** A label with its value or its control at the end. */
 export function ValueRow({ label, value, summary, children, wrapControl = false, style }: ValueRowProps) {
     const colors = useThemeColors();
+    const cramped = useCrampedText();
+    const wraps = wrapControl || cramped;
     return (
-        <View style={[styles.row, wrapControl && styles.wrapRow, style]}>
-            <View style={wrapControl ? styles.wrapCopy : styles.copy}>
-                <Text style={[Type.body, { color: colors.textPrimary }]} numberOfLines={wrapControl ? 1 : undefined}>{label}</Text>
+        <View style={[styles.row, wraps && styles.wrapRow, style]}>
+            <View style={wraps ? styles.wrapCopy : styles.copy}>
+                <Text style={[Type.body, { color: colors.textPrimary }]} numberOfLines={wrapControl && !cramped ? 1 : undefined}>{label}</Text>
                 {summary ? <Text style={[Type.caption, { color: colors.textMuted }]}>{summary}</Text> : null}
             </View>
             {value !== undefined ? (
-                <Text style={[Type.bodyStrong, styles.tabular, { color: colors.textSecondary }]}>{value}</Text>
+                <Text style={[Type.bodyStrong, styles.tabular, wraps && styles.wrapControl, { color: colors.textSecondary }]}>{value}</Text>
             ) : null}
             {/* Wrapped under its label, the control still ends the row, as it does beside a shorter label. */}
-            {wrapControl && children ? <View style={styles.wrapControl}>{children}</View> : children}
+            {wraps && children ? <View style={styles.wrapControl}>{children}</View> : children}
         </View>
     );
 }
@@ -280,8 +284,8 @@ const styles = StyleSheet.create({
     copy: { flex: 1, minWidth: 0, gap: Spacing.xxs },
     // The copy keeps its own width and the control wraps to the next line when both do not fit.
     wrapRow: { flexWrap: 'wrap', rowGap: Spacing.sm },
-    wrapCopy: { flexGrow: 1, flexShrink: 0, flexBasis: 'auto', gap: Spacing.xxs },
-    wrapControl: { marginLeft: 'auto' },
+    wrapCopy: { flexGrow: 1, flexShrink: 0, flexBasis: 'auto', maxWidth: '100%', gap: Spacing.xxs },
+    wrapControl: { marginLeft: 'auto', maxWidth: '100%' },
     value: { maxWidth: '45%', fontSize: FontSize.md, textAlign: 'right' },
     tabular: { fontVariant: ['tabular-nums'], textAlign: 'right' },
     selectValue: { maxWidth: '55%', fontSize: FontSize.md, fontWeight: '500', textAlign: 'right' },

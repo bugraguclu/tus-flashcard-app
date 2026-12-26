@@ -5,6 +5,8 @@ import {
     DOCK,
     dockBottom,
     dockButtonBottom,
+    dockActionSlot,
+    dockCaptionLimit,
     dockClearance,
     dockHiddenOffset,
     dockNotch,
@@ -76,6 +78,22 @@ describe('dockOutlinePath', () => {
         expect(Math.min(...floor) + Math.max(...floor)).toBe(366);
         // Every point stays inside the panel.
         expect(drawn.every(([x, y]) => x >= 0 && x <= 366 && y >= 0 && y <= DOCK.height)).toBe(true);
+    });
+
+    it('draws every caption at one size that keeps neighbours apart', () => {
+        const captions = ['Kartlarım', 'Kronometre', 'İstatistik', 'Ayarlar'];
+        const limitAt = (window: number) => {
+            const panel = window - 2 * DOCK.sideInset;
+            return dockCaptionLimit(captions, (panel - 12 - dockActionSlot(panel, 56)) / captions.length);
+        };
+        // 320 pt (Display Zoom) shrinks them; from 375 pt on they keep their designed 11 pt.
+        expect(limitAt(320)).toBe(9.5);
+        expect(limitAt(375)).toBeGreaterThanOrEqual(11);
+        expect(limitAt(393)).toBeGreaterThanOrEqual(11);
+        // Never unreadably small, and no limit before the dock has a width.
+        expect(dockCaptionLimit(['Çok uzun bir kısayol adı'], 48)).toBe(9);
+        expect(dockCaptionLimit(captions, 0)).toBe(Number.POSITIVE_INFINITY);
+        expect(dockCaptionLimit([], 48)).toBe(Number.POSITIVE_INFINITY);
     });
 
     it('keeps a stroke whole by drawing inside the box', () => {

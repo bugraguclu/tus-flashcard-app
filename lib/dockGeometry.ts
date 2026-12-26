@@ -27,6 +27,36 @@ export const DOCK = {
     shadowReach: 24,
 } as const;
 
+/** A caption letter's average width as a share of its size, in the app's semibold system font. */
+const CAPTION_LETTER = 0.58;
+/** A caption may reach this far past its slot in all: the shorter one beside it leaves room. */
+const CAPTION_SPILL = 2;
+/** Smaller than this a caption is no longer read, so it is cut instead. */
+const CAPTION_MIN_SIZE = 9;
+
+/**
+ * The size all of the dock's captions fit their slots at, so that none runs into the one beside
+ * it: on a 320 pt iPhone (Display Zoom) "Kartlarım" and "Kronometre" were drawn over each other.
+ */
+export function dockCaptionLimit(labels: readonly string[], slotWidth: number): number {
+    const longest = Math.max(0, ...labels.map((label) => label.length));
+    if (!(slotWidth > 0) || longest === 0) return Number.POSITIVE_INFINITY;
+    const fits = (slotWidth + CAPTION_SPILL) / (longest * CAPTION_LETTER);
+    return Math.max(CAPTION_MIN_SIZE, Math.floor(fits * 2) / 2);
+}
+
+/** Narrower than this, the panel's shortcuts need part of the room beside the raised button. */
+const NARROW_PANEL = 330;
+
+/**
+ * The width kept free around the raised button: the notch, or on a narrow panel a little less.
+ * Only the ends of the captions reach under the notch there; the icons stay clear of it.
+ */
+export function dockActionSlot(panelWidth: number, buttonSize: number): number {
+    const notch = 2 * (buttonSize / 2 + DOCK.notchGap + DOCK.notchFillet);
+    return panelWidth < NARROW_PANEL ? notch - 20 : notch;
+}
+
 /** Distance between the panel and the screen's bottom edge: clear of the home indicator. */
 export function dockBottom(safeAreaBottom: number): number {
     return Math.max(DOCK.minBottom, safeAreaBottom);

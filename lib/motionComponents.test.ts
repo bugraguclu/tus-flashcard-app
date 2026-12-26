@@ -63,6 +63,7 @@ vi.mock('react-native', () => {
         View: 'View',
         ActivityIndicator: 'ActivityIndicator',
         Modal: 'Modal',
+        useWindowDimensions: () => ({ width: 390, height: 844 }),
         Pressable: 'Pressable',
         Easing: { bezier: () => (t: number) => t, linear: (t: number) => t },
         AccessibilityInfo: {
