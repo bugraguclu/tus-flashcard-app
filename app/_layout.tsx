@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Stack, useNavigationContainerRef, usePathname, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
@@ -72,6 +72,21 @@ const dismissibleSheetPresentation = Platform.OS === 'ios'
 function AppStack() {
     const pathname = usePathname();
     const rootOwnsMain = pathname !== '/' && pathname !== '/decks';
+    const appMainRef = useRef<View>(null);
+    // Written on the element rather than passed as `role`: react-native-web draws a view with the
+    // main role as <main> instead of <div>, and that change of element rebuilt every screen under
+    // it, so opening the editor from a card lost its shown answer, its undo steps and its ink.
+    useEffect(() => {
+        if (Platform.OS !== 'web') return;
+        const main = appMainRef.current as unknown as HTMLElement | null;
+        if (rootOwnsMain) {
+            main?.setAttribute('role', 'main');
+            main?.setAttribute('tabindex', '-1');
+        } else {
+            main?.removeAttribute('role');
+            main?.removeAttribute('tabindex');
+        }
+    }, [rootOwnsMain]);
     const router = useRouter();
     const colors = useThemeColors();
     const isDarkTheme = useIsDarkTheme();
@@ -142,7 +157,7 @@ function AppStack() {
                 the page that is actually drawn. */}
             <StatusBar style={isDarkTheme ? 'light' : 'dark'} />
             {Platform.OS === 'web' ? <WebAppIntegrations /> : null}
-            <View style={{ flex: 1 }} nativeID="tus-app-main" {...(Platform.OS === 'web' && rootOwnsMain ? { role: 'main', tabIndex: -1 } as any : {})}>
+            <View ref={appMainRef} style={{ flex: 1 }} nativeID="tus-app-main">
             <Stack
                 screenOptions={{
                     headerShown: false,

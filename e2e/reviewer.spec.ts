@@ -69,3 +69,20 @@ test('card info: an answered card lists the answer in its history', async ({ pag
     await expect(visible(page.getByRole('heading', { name: 'Çalışma geçmişi (1)' }))).toBeVisible();
     await expect(visible(page.getByText('Kolay').first())).toBeVisible();
 });
+
+test('leaving for the editor and back keeps the shown answer and the undo steps', async ({ page }) => {
+    await startFresh(page);
+    await openDeck(page, 'Anatomi', 4);
+    await revealAndGrade(page, 'Kolay');
+    await expect(studyCounts(page, 3)).toBeVisible();
+    await visible(page.getByRole('button', { name: 'Cevabı göster' })).click();
+    await cardMenu(page, 'Notu düzenle');
+    await expect(visible(page.getByLabel('Değişiklikleri kaydet'))).toBeVisible();
+    // The menu has faded out: while it is up the study screen takes no keys, by design.
+    await expect(page.locator('[role="dialog"][aria-modal="true"]')).toHaveCount(0);
+    await page.goBack();
+    // The answer is still shown, and the card graded before can still be taken back.
+    await expect(visible(page.getByRole('button', { name: /^İyi,/ }))).toBeVisible();
+    await page.keyboard.press('ControlOrMeta+z');
+    await expect(studyCounts(page, 4)).toBeVisible();
+});
