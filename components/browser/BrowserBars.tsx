@@ -2,6 +2,7 @@ import type { Dispatch, ReactNode, SetStateAction } from 'react';
 import { View, ScrollView, TouchableOpacity } from 'react-native';
 import { Text } from '../AppText';
 import { useThemeColors, type ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { FLAG_COLORS, type CardFlag } from '../../lib/models';
 import type { BrowserTableMode } from '../../lib/studyRepository';
 import { cardFlagName, type SupportedLocale } from '../../lib/i18n';
@@ -176,6 +177,7 @@ export function SelectionBar({
     return (
         <BottomBar style={styles.selectionBarInset}>
             <TouchableOpacity
+                activeOpacity={PRESS_OPACITY.plain}
                 style={styles.selectionBarCount}
                 onPress={closeSelection}
                 accessibilityRole="button"

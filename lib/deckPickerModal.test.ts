@@ -1,3 +1,4 @@
+import { isPressableHost } from '../test/pressable';
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
@@ -75,8 +76,9 @@ const render = (selectedDeckName: string | null = 'Fizyoloji') => act(() => {
         onCreateDeck,
     }));
 });
+// The backdrop (`DismissLayer`) shares the close button's label; it alone sets importantForAccessibility.
 const byLabel = (label: string) => renderer!.root.findAll((node) => (
-    (node.type as unknown) === 'TouchableOpacity' && node.props.accessibilityLabel === label
+    isPressableHost(node) && node.props.accessibilityLabel === label && node.props.importantForAccessibility === undefined
 ));
 const press = (label: string, index = 0) => act(() => byLabel(label)[index].props.onPress());
 const field = (label: string) => renderer!.root.findAll((node) => (

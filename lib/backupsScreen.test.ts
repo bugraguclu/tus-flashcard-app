@@ -1,5 +1,6 @@
 // The Backups screen: confirmations and VoiceOver name a backup the way its row shows it, and
 // sizes are written in the learner's language.
+import { isPressableHost } from '../test/pressable';
 import React from 'react';
 import TestRenderer, { act, type ReactTestInstance } from 'react-test-renderer';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -18,7 +19,7 @@ vi.mock('react-native', async () => ({
     // The kit's buttons are built on Pressable (PressableScale), even where a test never presses one.
     Pressable: 'Pressable',
     Platform: { OS: 'ios', select: (spec: Record<string, unknown>) => spec.ios ?? spec.default },
-    StyleSheet: { create: (styles: unknown) => styles },
+    StyleSheet: { create: (styles: unknown) => styles, flatten: (style: unknown) => style },
     ActivityIndicator: 'ActivityIndicator', ScrollView: 'ScrollView', TouchableOpacity: 'TouchableOpacity', View: 'View', Text: 'Text',
 }));
 vi.mock('react-native-safe-area-context', () => ({ SafeAreaView: 'SafeAreaView' }));
@@ -102,7 +103,7 @@ function textOf(node: ReactTestInstance | string): string {
     return node.children.map(textOf).join('');
 }
 
-const pressables = () => renderer!.root.findAll((node) => (node.type as unknown) === 'TouchableOpacity');
+const pressables = () => renderer!.root.findAll((node) => isPressableHost(node));
 const texts = () => renderer!.root.findAll((node) => (node.type as unknown) === 'Text').map(textOf);
 /** The "date · size" line of each row, as the learner reads it. */
 const rowSubtitles = () => texts().filter((text) => / · /.test(text));

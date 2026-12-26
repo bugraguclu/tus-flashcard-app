@@ -7,6 +7,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { View, TouchableOpacity, PanResponder, Platform, StyleSheet, useWindowDimensions } from 'react-native';
 import { Text } from './AppText';
 import { useThemeColors, type ColorScheme, Spacing, FontSize } from '../constants/theme';
+import { PRESS_OPACITY } from '../constants/motion';
 import { localDayNumber, dayNumberToYmd } from '../lib/ankiState';
 import { getStudiedDaysBetween } from '../lib/reviewLogger';
 import { useI18n } from '../hooks/useI18n';
@@ -162,7 +163,7 @@ export default function WeekStreakStrip({
                             {onSelectDay ? (
                                 <TouchableOpacity
                                     onPress={() => onSelectDay(day.dayNumber)}
-                                    activeOpacity={0.7}
+                                    activeOpacity={PRESS_OPACITY.plain}
                                     // The box stays 32 points; the slop completes its 44-point height.
                                     hitSlop={{ top: 6, bottom: 6 }}
                                     accessibilityRole="button"

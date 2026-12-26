@@ -185,6 +185,16 @@ copy them; change them only on the owner's word.
   a scroll, a selection or a new period or deck: new values are drawn at once. Reduce Motion shows
   the finished chart. A chart in a scroll view other than Statistics' needs that view to call
   `useChartEntranceScope().check` on scroll, as the FSRS simulator does.
+- A press looks the same on every control (`PRESS_OPACITY` and `PRESS_SCALE` in `lib/motion.ts`). One
+  with a face of its own, filled or outlined, sinks to 97% and dims to 85% (`PressableScale`, which
+  `Button`, `Fab` and the grade buttons use); a plain one (a row, a text button, an icon) has no edge
+  to see sinking, so it only dims, to 60%. A stepper's − and +, an icon button and a card that opens
+  something count as plain too. Never write another number into `activeOpacity`:
+  `lib/designSystem.test.ts` rejects it. Reduce Motion keeps the dimming and drops the sinking.
+- The website (`website/`) follows the same rule from the same numbers: `Layout.astro` turns
+  `lib/motion.ts` into CSS variables and `website/src/styles/motion.css` holds the only press, menu
+  and link feedback. Its button set and `.segmented` are in `website/src/styles/global.css`; its main
+  action is the app's teal with the same 12-point corner. `website/scripts/designMotion.test.ts` rejects a second set.
 - Disabled controls fade with `DISABLED_OPACITY`. Every state a control has (disabled, checked,
   selected, expanded, busy) is passed both as `accessibilityState` and as the matching `aria-*`
   prop: react-native-web reads only the `aria-*` props, iOS reads both.
@@ -193,15 +203,6 @@ copy them; change them only on the owner's word.
   a name and its button) spreads `fieldRowProps` (`components/ui/fieldRow.ts`) on that box. In a
   browser the focus ring is then drawn around the box, as around a `TextField`, instead of as a
   second frame inside it; never style `outline*` by hand.
-- A control with a visible face smaller than its press area spreads `focusFaceProps`
-  (`components/ui/focusFace.ts`) on that face. Web hover tint and the keyboard ring then follow
-  its corners while the full press area stays available; `StudyDayBox`, a standalone `Checkbox`
-  and the floating buttons use this, as do SearchField's clear circle and the recorder's round
-  secondary action above its caption. PasswordField uses the shared round `IconButton` for its
-  show/hide action. Mark only an interactive face: a passive checkbox inside
-  `CheckRow` stays unmarked so feedback covers the whole row. Split chips round the body and
-  remove action at their outer corners; `AppSwitch` gives its web input a pill shape and leaves
-  focus styling to the shared hook. See [web feedback verification](WEB_CONTROL_FEEDBACK_VERIFICATION.md).
 - Do not show or hide content on a field's focus alone: in a browser the press that moves focus
   away then lands on whatever slid under the pointer. Follow the software keyboard instead
   (`useKeyboardVisible`), as the Kronometre's course picker does.

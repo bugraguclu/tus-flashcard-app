@@ -3,6 +3,7 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../AppText';
 import { useNavigation, useRouter } from 'expo-router';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useCrampedText } from '../../hooks/useCrampedText';
 import { dayNumberToYmd } from '../../lib/ankiState';
 import { openOrDismissTo } from '../../lib/backNavigation';
@@ -63,7 +64,7 @@ export default function TodaySection({ today, streak, rolloverHour, dataVersion,
                 <TouchableOpacity
                     style={[styles.streakPill, null]}
                     onPress={() => router.push('/stopwatch' as any)}
-                    activeOpacity={0.7}
+                    activeOpacity={PRESS_OPACITY.plain}
                     // The pill is drawn 24 points tall; the slop makes up a finger's 44.
                     hitSlop={{ top: 10, bottom: 10 }}
                     accessibilityRole="button"

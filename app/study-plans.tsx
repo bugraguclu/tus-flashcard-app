@@ -15,6 +15,7 @@ import { DeckGlyph } from '../components/UiGlyphs';
 import { ListRow } from '../components/ui/Rows';
 import { HIT_TARGET, Radius, Type, READABLE_WIDTH } from '../components/ui/tokens';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../constants/theme';
+import { PRESS_OPACITY } from '../constants/motion';
 import { useAppSettings } from '../contexts/AppContext';
 import { useI18n } from '../hooks/useI18n';
 import { goBackOr } from '../lib/backNavigation';
@@ -151,6 +152,7 @@ export default function StudyPlansScreen() {
             return (
                 <Card key={plan.id}>
                     <TouchableOpacity
+                        activeOpacity={PRESS_OPACITY.plain}
                         style={styles.cardBody}
                         onPress={() => setEditing({ plan, isNew: false })}
                         onLongPress={() => { longPressHaptic(); remove([plan.id], l('Bu çalışma planı silinsin mi?', 'Delete this study plan?')); }}
@@ -202,6 +204,7 @@ export default function StudyPlansScreen() {
                         <View style={styles.blocks}>
                             {blocks.map((block) => (
                                 <TouchableOpacity
+                                    activeOpacity={PRESS_OPACITY.plain}
                                     key={block.id}
                                     style={styles.block}
                                     onPress={() => setEditing({ plan: block, isNew: false })}

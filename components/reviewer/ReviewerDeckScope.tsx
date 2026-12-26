@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 
 type Props = {
     compact: boolean;
@@ -18,6 +19,7 @@ export default function ReviewerDeckScope({ compact, title, onPress, accessibili
     const styles = useMemo(() => createStyles(colors, compact), [colors, compact]);
     return (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={styles.scope}
             onPress={onPress}
             accessibilityRole="button"

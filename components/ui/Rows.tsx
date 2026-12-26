@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Platform, type StyleProp, StyleSheet, Switch, type TextStyle, TouchableOpacity, View, type ViewStyle } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useCrampedText } from '../../hooks/useCrampedText';
 import { SelectedMark } from './Choice';
 import { ChevronDownIcon, ChevronRightIcon, ChevronUpIcon } from './icons';
@@ -140,6 +141,7 @@ export function ListRow({
     if (!onPress) return <View style={[styles.row, style]}>{content}</View>;
     return (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={[styles.row, disabled && styles.disabled, style]}
             onPress={onPress}
             disabled={disabled}
@@ -176,7 +178,7 @@ export function SwitchRow({ title, summary, value, onValueChange, disabled = fal
             style={[styles.row, disabled && styles.disabled, style]}
             onPress={() => onValueChange(!value)}
             disabled={disabled}
-            activeOpacity={0.7}
+            activeOpacity={PRESS_OPACITY.plain}
             accessibilityRole="switch"
             accessibilityLabel={spokenLabel(title, undefined, summary)}
             accessibilityState={{ checked: value, disabled }}
@@ -248,6 +250,7 @@ export function SelectRow({ label, value, onPress, summary, disabled = false, ac
     const colors = useThemeColors();
     return (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={[styles.row, disabled && styles.disabled, style]}
             onPress={onPress}
             disabled={disabled}

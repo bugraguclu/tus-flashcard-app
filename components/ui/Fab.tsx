@@ -3,6 +3,7 @@ import { Animated, Platform, type StyleProp, StyleSheet, TouchableOpacity, useWi
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useI18n } from '../../hooks/useI18n';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { menuOpenHaptic } from '../../lib/haptics';
@@ -70,7 +71,7 @@ export function Fab({ accessibilityLabel, onPress, children, shape = 'rounded', 
         <PressableScale
             style={[styles.fab, shape === 'round' ? styles.round : styles.rounded, style, { backgroundColor: color ?? colors.accent }]}
             onPress={onPress}
-            activeOpacity={0.85}
+            activeOpacity={PRESS_OPACITY.face}
             accessibilityRole="button"
             accessibilityLabel={accessibilityLabel}
             accessibilityState={expanded === undefined ? undefined : { expanded }}
@@ -288,7 +289,7 @@ export function SpeedDialAction({ label, icon, onPress }: {
     const colors = useThemeColors();
     const row = React.useContext(SpeedDialLayout) === 'row';
     return (
-        <TouchableOpacity style={row ? styles.rowAction : styles.action} onPress={onPress} accessibilityRole="menuitem" accessibilityLabel={label}>
+        <TouchableOpacity activeOpacity={PRESS_OPACITY.plain} style={row ? styles.rowAction : styles.action} onPress={onPress} accessibilityRole="menuitem" accessibilityLabel={label}>
             <View style={row ? styles.rowActionLabel : styles.actionLabel}>
                 <Text
                     style={[styles.actionLabelText, row && styles.rowActionLabelText, { color: colors.onAccent }]}
@@ -314,10 +315,10 @@ export function SpeedDialCard({ title, subtitle, icon, onPress, color }: {
 }) {
     const colors = useThemeColors();
     return (
-        <TouchableOpacity
+        <PressableScale
             style={[styles.card, { backgroundColor: color ?? colors.accent }]}
             onPress={onPress}
-            activeOpacity={0.85}
+            activeOpacity={PRESS_OPACITY.face}
             accessibilityRole="button"
             accessibilityLabel={`${title}. ${subtitle}`}
         >
@@ -326,7 +327,7 @@ export function SpeedDialCard({ title, subtitle, icon, onPress, color }: {
                 <Text style={[styles.cardTitle, { color: colors.onAccent }]}>{title}</Text>
                 <Text style={[styles.cardSubtitle, { color: colors.onAccent }]}>{subtitle}</Text>
             </View>
-        </TouchableOpacity>
+        </PressableScale>
     );
 }
 

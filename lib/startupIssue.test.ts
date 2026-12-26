@@ -1,3 +1,4 @@
+import { isPressableHost } from '../test/pressable';
 import React from 'react';
 import TestRenderer, { act, type ReactTestInstance } from 'react-test-renderer';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -52,7 +53,7 @@ function mount(startupError: 'timeout' | 'failed' | 'damaged' | null, startupAct
 const texts = () => renderer!.root.findAll((node) => (node.type as string) === 'Text')
     .map((node) => node.children.join(''));
 const buttons = () => renderer!.root.findAll((node) => (
-    (node.type as string) === 'TouchableOpacity' && node.props.accessibilityRole === 'button'
+    isPressableHost(node) && node.props.accessibilityRole === 'button'
 ));
 const press = (button: ReactTestInstance) => act(() => { button.props.onPress(); });
 
@@ -83,7 +84,7 @@ describe('startup screen', () => {
     it('hands a damaged collection to the restore screen, with no retry of its own', () => {
         mount('damaged');
         expect(renderer!.root.findAllByType('CollectionRecovery' as never)).toHaveLength(1);
-        expect(renderer!.root.findAllByType('TouchableOpacity' as never)).toHaveLength(0);
+        expect(renderer!.root.findAll(isPressableHost)).toHaveLength(0);
     });
 
     it('holds the button while the attempt it started is being watched', () => {

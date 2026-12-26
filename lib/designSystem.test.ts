@@ -131,6 +131,24 @@ if (process.env.UPDATE_DESIGN_ALLOWLIST) fs.writeFileSync(ALLOWLIST_PATH, `${JSO
 const allowedControls: Record<string, RawCounts> = JSON.parse(fs.readFileSync(ALLOWLIST_PATH, 'utf8'));
 
 describe('screens draw from the design system', () => {
+    it('answers every press with the shared press opacities of lib/motion', () => {
+        const offenders: string[] = [];
+        for (const file of files) {
+            if (/\.test\.tsx?$/.test(file) || file === 'components/PressableScale.tsx') continue;
+            const source = withoutComments(fs.readFileSync(file, 'utf8'));
+            // TouchableOpacity left alone dims to 20%, far below every other control here.
+            for (const match of source.matchAll(/(?<![\w.])<TouchableOpacity\b/g)) {
+                if (!openingTag(source, match.index).includes('activeOpacity=')) {
+                    offenders.push(`${file}:${source.slice(0, match.index).split('\n').length}: no activeOpacity`);
+                }
+            }
+            for (const match of source.matchAll(/\bactiveOpacity=\{\s*[\d.]+\s*\}/g)) {
+                offenders.push(`${file}:${source.slice(0, match.index).split('\n').length}: ${match[0]}`);
+            }
+        }
+        expect(offenders).toEqual([]);
+    });
+
     it('takes every colour from the theme, outside the files that draw user ink or artwork', () => {
         const offenders: string[] = [];
         for (const file of files) {

@@ -1,8 +1,10 @@
 import { useMemo } from 'react';
-import { StyleSheet, TouchableOpacity, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { centeredInset } from '../../hooks/useCenteredInset';
 import { Text, useLayoutTextScale } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
+import PressableScale from '../PressableScale';
 import { Button } from '../ui/Button';
 import { ProgressBar } from '../ui/Feedback';
 import { Radius } from '../ui/tokens';
@@ -170,8 +172,9 @@ export default function StopwatchHero({
                             canDecrease={goalMinutes > MIN_GOAL_MINUTES}
                             canIncrease={goalMinutes < MAX_GOAL_MINUTES}
                         />
-                        <TouchableOpacity
+                        <PressableScale
                             style={styles.startButton}
+                            activeOpacity={PRESS_OPACITY.face}
                             onPress={onStart}
                             hitSlop={{ top: 4, bottom: 4 }}
                             accessibilityRole="button"
@@ -181,7 +184,7 @@ export default function StopwatchHero({
                                 <PlayIcon color={colors.accent} size={22} />
                             </View>
                             <Text style={styles.startText} numberOfLines={1}>{l('Başla', 'Start')}</Text>
-                        </TouchableOpacity>
+                        </PressableScale>
                     </View>
                 </View>
             </View>

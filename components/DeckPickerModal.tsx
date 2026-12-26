@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { Text } from './AppText';
 import { Spacing, type ColorScheme } from '../constants/theme';
+import { PRESS_OPACITY } from '../constants/motion';
 import { buildDeckTree } from '../lib/deckManager';
 import { getDeckDisplayName, type Deck } from '../lib/models';
 import { useI18n } from '../hooks/useI18n';
@@ -275,6 +276,7 @@ export default function DeckPickerModal({
                         ListHeaderComponent={!query.trim() && allDecksLabel !== null ? (
                             // The chosen row of this single-choice list ends in the kit's tick.
                             <TouchableOpacity
+                                activeOpacity={PRESS_OPACITY.plain}
                                 style={[styles.row, rows.length === 0 && styles.rowLast]}
                                 onPress={() => onSelect(null)}
                                 accessibilityRole="radio"
@@ -319,6 +321,7 @@ export default function DeckPickerModal({
                                         <View style={styles.disclosureSpacer} />
                                     )}
                                     <TouchableOpacity
+                                        activeOpacity={PRESS_OPACITY.plain}
                                         style={styles.rowMain}
                                         onPress={() => onSelect(node.deck.name)}
                                         accessibilityRole="radio"

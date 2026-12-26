@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, useThemeColors } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useRepeatPress } from '../../hooks/useRepeatPress';
 import { DISABLED_OPACITY, Radius } from '../ui/tokens';
 import { MinusIcon, PlusIcon } from './StopwatchIcons';
@@ -31,6 +32,7 @@ export function HeroStepper({ value, onStep, decreaseLabel, increaseLabel, canDe
         const handlers = direction > 0 ? increase : decrease;
         return (
             <TouchableOpacity
+                activeOpacity={PRESS_OPACITY.plain}
                 style={[styles.button, { backgroundColor: colors.accent }, !enabled && styles.disabled]}
                 onPress={handlers.onPress}
                 onPressIn={handlers.onPressIn}

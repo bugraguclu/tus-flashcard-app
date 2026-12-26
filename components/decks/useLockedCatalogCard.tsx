@@ -2,6 +2,7 @@ import type { ImperativeRouter } from 'expo-router';
 import { useCallback } from 'react';
 import { ActivityIndicator, TouchableOpacity, View } from 'react-native';
 import type { ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { BKA_CATALOG_DEFAULT_ROOT_DECK } from '../../lib/bkaCatalog';
 import { BKA_MANIFEST } from '../../lib/bkaManifest';
 import { formatCount } from '../../lib/i18n';
@@ -28,6 +29,7 @@ export function useLockedCatalogCard({ styles, router, l, catalogInstalling, col
      */
     const renderLockedCatalogCard = useCallback(() => (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={styles.lockedDeckCard}
             onPress={() => router.push('/catalog' as any)}
             accessibilityRole="button"

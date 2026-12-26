@@ -29,6 +29,7 @@ import {
     type View as CanvasView,
 } from './occlusionEditorModel';
 import { FontSize } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 
 const TAP_POINTS = 6;
 
@@ -368,6 +369,7 @@ export default function OcclusionCanvas(props: Props) {
 function ZoomButton({ label, accessibilityLabel, onPress }: { label: string; accessibilityLabel: string; onPress: () => void }) {
     return (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={styles.zoomButton}
             onPress={onPress}
             // 40-point discs, 8 points apart: the slop makes each a 44-point target of its own.

@@ -11,6 +11,7 @@ import { TextField } from '../ui/Fields';
 import type { BrowserStyles } from './browserStyles';
 import { buildSearchHelpGroups, type SearchHelpItem } from './searchHelpGroups';
 import type { BrowserI18n } from './types';
+import { PRESS_OPACITY } from '../../constants/motion';
 
 interface SearchHelpModalProps {
     l: BrowserI18n['l'];
@@ -80,6 +81,7 @@ export function SearchHelpModal({ l, onAdd, onClose, styles, visible }: SearchHe
                             <SectionLabel style={styles.searchHelpGroupTitle}>{group.title}</SectionLabel>
                             {group.items.map((entry) => (
                                 <TouchableOpacity
+                                    activeOpacity={PRESS_OPACITY.plain}
                                     key={entry.term}
                                     style={styles.searchHelpRow}
                                     onPress={() => entry.value ? setItem(entry) : onAdd(entry.term)}

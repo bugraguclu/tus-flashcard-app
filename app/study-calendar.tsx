@@ -38,6 +38,7 @@ import {
     useThemeColors,
     type ColorScheme,
 } from '../constants/theme';
+import { PRESS_OPACITY } from '../constants/motion';
 import { useAppSettings, useCollectionInvalidation } from '../contexts/AppContext';
 import { useDeferredScreenSnapshot } from '../hooks/useDeferredScreenSnapshot';
 import { centeredInset } from '../hooks/useCenteredInset';
@@ -522,6 +523,7 @@ export default function StudyCalendarScreen() {
             : '';
         return (
             <TouchableOpacity
+                activeOpacity={PRESS_OPACITY.plain}
                 key={cell.dayNumber}
                 style={strip ? styles.stripCell : styles.cell}
                 onPress={() => handleSelectDay(cell)}

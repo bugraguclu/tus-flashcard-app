@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PanResponder, Platform, Pressable, View, type StyleProp, type ViewStyle } from 'react-native';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { ROW_PRIMARY_DATA } from '../../lib/webHover';
 
 export interface DeckNameDragHandlers {
@@ -39,9 +40,6 @@ const SCROLL_SLOP = 10;
 const HIGHLIGHT_DELAY_MS = 90;
 /** How long a quick tap, released before the highlight showed, still flashes it. */
 const TAP_FLASH_MS = 120;
-
-/** The faded name a phone shows under the finger. */
-const PRESSED_OPACITY = 0.2;
 
 /** A mouse that can hover: the web build on a computer, not a phone or tablet. */
 export function usesRowHighlight(): boolean {
@@ -178,7 +176,7 @@ export default function DeckNameButton(props: DeckNameButtonProps) {
     } : {};
 
     if (!drag) return (
-        <Pressable style={[style, faded && { opacity: PRESSED_OPACITY }]} onPress={() => { if (!blockedHold.current) { flashIfUnseen(); onPress(); } }} accessibilityRole="button"
+        <Pressable style={[style, faded && { opacity: PRESS_OPACITY.plain }]} onPress={() => { if (!blockedHold.current) { flashIfUnseen(); onPress(); } }} accessibilityRole="button"
             onPressIn={() => { blockedHold.current = false; setPressed(true, HIGHLIGHT_DELAY_MS); }}
             delayLongPress={HOLD_DELAY_MS}
             onLongPress={props.onHold ? () => { blockedHold.current = true; release(); props.onHold?.(); } : undefined}
@@ -191,7 +189,7 @@ export default function DeckNameButton(props: DeckNameButtonProps) {
     );
 
     return (
-        <View {...responder.panHandlers} {...webProps} style={[style, faded && { opacity: PRESSED_OPACITY }]}
+        <View {...responder.panHandlers} {...webProps} style={[style, faded && { opacity: PRESS_OPACITY.plain }]}
             accessible accessibilityRole="button" accessibilityLabel={accessibilityLabel}
             accessibilityHint={accessibilityHint} {...spoken} onAccessibilityTap={onPress}>
             {children}

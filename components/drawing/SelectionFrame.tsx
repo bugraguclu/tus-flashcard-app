@@ -1,5 +1,6 @@
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useThemeColors } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { Shadow } from '../ui/tokens';
 import { useI18n } from '../../hooks/useI18n';
 import { calculatePhotoTextBounds, photoImageBounds, type PhotoImage, type PhotoText } from '../../lib/photoEditor';
@@ -38,6 +39,7 @@ export function SelectionFrame({ object, canvas, onDelete }: SelectionFrameProps
                 ]}
             />
             <TouchableOpacity
+                activeOpacity={PRESS_OPACITY.plain}
                 style={[styles.delete, { left, top, backgroundColor: colors.bgCard, borderColor: colors.border }]}
                 onPress={onDelete}
                 hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}

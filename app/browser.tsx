@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { PullToRefreshIndicator } from '../components/PullToRefresh';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useThemeColors } from '../constants/theme';
+import { PRESS_OPACITY } from '../constants/motion';
 import { useAppSettings, useCollectionInvalidation, useStudyScope } from '../contexts/AppContext';
 import type { StudyCard } from '../lib/types';
 import {
@@ -194,6 +195,7 @@ export default function BrowserScreen() {
             <View style={styles.scopeToolbar}>
                 <View style={styles.scopeBlock}>
                     <TouchableOpacity
+                        activeOpacity={PRESS_OPACITY.plain}
                         style={styles.scopeSelector}
                         onPress={() => setDeckScopePickerVisible(true)}
                         hitSlop={{ top: 7, bottom: 7 }}

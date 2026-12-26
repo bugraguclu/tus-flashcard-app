@@ -6,7 +6,7 @@ import { Text } from '../AppText';
 import PressableScale from '../PressableScale';
 import { DECORATIVE_SVG_PROPS } from '../decorativeSvgProps';
 import { Spacing, useThemeColors } from '../../constants/theme';
-import { exitDuration, MotionDuration, MotionEasing, NATIVE_DRIVER } from '../../constants/motion';
+import { exitDuration, MotionDuration, MotionEasing, NATIVE_DRIVER, PRESS_OPACITY } from '../../constants/motion';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { MotionCurve } from '../../lib/motion';
 import {
@@ -267,7 +267,7 @@ export function DockItem({ label, accessibilityLabel, icon, onPress }: DockItemP
         <PressableScale
             style={styles.item}
             onPress={onPress}
-            activeOpacity={0.6}
+            activeOpacity={PRESS_OPACITY.plain}
             {...FOCUS_INSET_PROPS}
             accessibilityRole="button"
             accessibilityLabel={accessibilityLabel ?? label}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Image, Platform, StyleSheet, TouchableOpacity, View, type LayoutChangeEvent } from 'react-native';
 import { Text } from '../AppText';
 import { Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useI18n } from '../../hooks/useI18n';
 import { alert, confirmAsync } from '../../lib/confirm';
 import { occlusionImageField, occlusionImageFilename, parseOcclusionField } from '../../lib/imageOcclusion';
@@ -117,6 +118,7 @@ export default function ImageOcclusionFieldPanel({ occlusion, image, editable, o
             ) : (
                 <>
                     <TouchableOpacity
+                        activeOpacity={PRESS_OPACITY.plain}
                         style={[styles.preview, preview && { width: preview.width, height: preview.height }]}
                         onPress={() => ready && setEditing(true)}
                         disabled={!ready || !editable}

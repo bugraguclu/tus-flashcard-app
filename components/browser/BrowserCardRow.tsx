@@ -4,6 +4,7 @@ import { webContextMenuProps } from '../../lib/webContextMenu';
 import { Text } from '../AppText';
 import { useRouter } from 'expo-router';
 import { FontSize, type ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import type { StudyCard, AppSettings, Subject } from '../../lib/types';
 import { FLAG_COLORS, type CardFlag, type Deck, type NoteType } from '../../lib/models';
 import type { BrowserTableMode } from '../../lib/studyRepository';
@@ -162,7 +163,7 @@ export function BrowserCardRow({
             ]}
             onPress={toggleRow}
             onLongPress={startSelection}
-            activeOpacity={0.7}
+            activeOpacity={PRESS_OPACITY.plain}
             // A right click starts selecting from this card, as a long press does on iPhone.
             {...webContextMenuProps(selectionMode ? null : startSelection)}
             accessibilityRole={selectionMode ? 'checkbox' : undefined}

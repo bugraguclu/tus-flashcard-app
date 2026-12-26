@@ -1,5 +1,6 @@
 // Backups › Check Media: what the learner is told after moving unused files to the trash, and
 // that the list is read again however the move ended.
+import { isPressableHost } from '../test/pressable';
 import React from 'react';
 import TestRenderer, { act, type ReactTestInstance } from 'react-test-renderer';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -20,7 +21,7 @@ vi.mock('react-native', async () => ({
     // The kit's buttons are built on Pressable (PressableScale), even where a test never presses one.
     Pressable: 'Pressable',
     Platform: { OS: 'ios' },
-    StyleSheet: { create: (styles: unknown) => styles },
+    StyleSheet: { create: (styles: unknown) => styles, flatten: (style: unknown) => style },
     ActivityIndicator: 'ActivityIndicator', TouchableOpacity: 'TouchableOpacity', View: 'View', Text: 'Text',
 }));
 vi.mock('../components/AppText', () => ({ Text: 'Text' }));
@@ -71,7 +72,7 @@ function textOf(node: ReactTestInstance | string): string {
 }
 
 const button = (text: string) => {
-    const found = renderer!.root.findAll((node) => (node.type as unknown) === 'TouchableOpacity' && textOf(node).includes(text));
+    const found = renderer!.root.findAll((node) => isPressableHost(node) && textOf(node).includes(text));
     return found[found.length - 1];
 };
 

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../AppText';
 import { Spacing, useThemeColors } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useI18n } from '../../hooks/useI18n';
 import { dayNumberToYmd, ymdToLocalDayNumber } from '../../lib/ankiState';
 import { buildMonthGrid } from '../../lib/studyCalendar';
@@ -117,6 +118,7 @@ export function DateRangeCalendar({ range, todayDayNumber, onApply, initialEndpo
                 </IconButton>
                 <View style={styles.heading}>
                     <TouchableOpacity
+                        activeOpacity={PRESS_OPACITY.plain}
                         style={styles.headingButton}
                         onPress={() => setView(view === 'months' ? 'days' : 'months')}
                         accessibilityRole="button" accessibilityLabel={l('Ay seç', 'Choose month')}
@@ -125,6 +127,7 @@ export function DateRangeCalendar({ range, todayDayNumber, onApply, initialEndpo
                         <Text style={[Type.bodyStrong, styles.centered, { color: view === 'months' ? colors.accent : colors.textPrimary }]} numberOfLines={1} maxFontSizeMultiplier={1.2}>{months[month]}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
+                        activeOpacity={PRESS_OPACITY.plain}
                         style={styles.headingButton}
                         onPress={() => setView(view === 'years' ? 'days' : 'years')}
                         accessibilityRole="button" accessibilityLabel={l('Yıl seç', 'Choose year')}
@@ -143,7 +146,7 @@ export function DateRangeCalendar({ range, todayDayNumber, onApply, initialEndpo
                     const selected = endpoint === key;
                     const dayNumber = key === 'start' ? start : end;
                     return (
-                        <TouchableOpacity key={key} style={styles.endpoint} onPress={() => chooseEndpoint(key)}
+                        <TouchableOpacity activeOpacity={PRESS_OPACITY.plain} key={key} style={styles.endpoint} onPress={() => chooseEndpoint(key)}
                             accessibilityRole="button" accessibilityLabel={key === 'start' ? l('Başlangıç tarihi seç', 'Choose start date') : l('Bitiş tarihi seç', 'Choose end date')}
                             accessibilityValue={{ text: dayNumber === null ? l('Tarih seç', 'Choose date') : dateLabel(dayNumber) }}
                             accessibilityState={{ selected }} aria-selected={selected} aria-pressed={selected}
@@ -169,7 +172,7 @@ export function DateRangeCalendar({ range, todayDayNumber, onApply, initialEndpo
                                 const edge = cell.dayNumber === start || cell.dayNumber === end;
                                 const today = cell.dayNumber === todayDayNumber;
                                 return (
-                                    <TouchableOpacity key={cell.dayNumber}
+                                    <TouchableOpacity activeOpacity={PRESS_OPACITY.plain} key={cell.dayNumber}
                                         style={[styles.day, rowStyle, selected && { backgroundColor: colors.accentLight },
                                             selected && index % 7 === 0 && styles.rangeLeft,
                                             selected && index % 7 === 6 && styles.rangeRight,
@@ -192,7 +195,7 @@ export function DateRangeCalendar({ range, todayDayNumber, onApply, initialEndpo
                             const selected = view === 'months' ? index === month : label === year;
                             return (
                                 <View key={label} style={styles.optionSlot}>
-                                    <TouchableOpacity style={[styles.option, { backgroundColor: selected ? colors.accent : colors.bgInput }]}
+                                    <TouchableOpacity activeOpacity={PRESS_OPACITY.plain} style={[styles.option, { backgroundColor: selected ? colors.accent : colors.bgInput }]}
                                         onPress={() => {
                                             if (view === 'months') {
                                                 // The parser preserves a calendar day independently of rollover/time zone.

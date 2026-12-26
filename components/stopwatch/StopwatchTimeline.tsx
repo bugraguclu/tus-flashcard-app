@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useI18n } from '../../hooks/useI18n';
 import { dayNumberToYmd } from '../../lib/ankiState';
 import { studySubjectKey } from '../../lib/stopwatch';
@@ -112,6 +113,7 @@ export default function StopwatchTimeline({
     // Hidden ("Gizle"), only the hourglass is left, and tapping it shows the days again.
     const examChip = (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={[styles.examChip, examHidden && styles.examChipHidden]}
             onPress={examHidden ? onShowExam : onOpenExamSettings}
             // The chip stays 29 points tall; the slop completes its 44-point target.

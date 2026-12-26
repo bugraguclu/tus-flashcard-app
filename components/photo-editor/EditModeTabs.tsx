@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useI18n } from '../../hooks/useI18n';
 import { PenGlyph } from '../drawing/drawingGlyphs';
 import { Radius } from '../ui/tokens';
@@ -43,6 +44,7 @@ export function EditModeTabs({ mode, onChange, bottomInset }: EditModeTabsProps)
                 const selected = mode === id;
                 return (
                     <TouchableOpacity
+                        activeOpacity={PRESS_OPACITY.plain}
                         key={id}
                         style={styles.tab}
                         onPress={() => onChange(id)}

@@ -2,6 +2,7 @@ import React from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useI18n } from '../../hooks/useI18n';
 import {
     PET_ACCESSORIES,
@@ -32,7 +33,7 @@ function Tile({ selected, onPress, label, children, disabled = false }: {
         <PressableScale
             onPress={onPress}
             disabled={disabled}
-            activeOpacity={0.8}
+            activeOpacity={PRESS_OPACITY.face}
             accessibilityRole="radio"
             accessibilityLabel={label}
             accessibilityState={{ checked: selected, disabled }}

@@ -2,6 +2,7 @@ import React, { forwardRef, useState } from 'react';
 import { Platform, type StyleProp, StyleSheet, type TextInputProps, TouchableOpacity, View, type ViewStyle } from 'react-native';
 import { Text, TextInput } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { IconButton } from './Button';
 import { fieldRowProps } from './fieldRow';
 import { focusFaceProps } from './focusFace';
@@ -151,6 +152,7 @@ export const SearchField = forwardRef<TextInput, SearchFieldProps>(function Sear
             />
             {ownClear ? (
                 <TouchableOpacity
+                    activeOpacity={PRESS_OPACITY.plain}
                     style={styles.clear}
                     onPress={() => onChangeText('')}
                     accessibilityRole="button"

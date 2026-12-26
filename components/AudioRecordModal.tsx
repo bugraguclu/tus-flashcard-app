@@ -14,6 +14,7 @@ import {
     type RecordingStatus,
 } from 'expo-audio';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../constants/theme';
+import { PRESS_OPACITY } from '../constants/motion';
 import { alert, confirmAsync } from '../lib/confirm';
 import { promptPermissionSettings } from '../lib/permissions';
 import { saveMediaBytes, saveMediaFromUri } from '../lib/mediaStore';
@@ -32,6 +33,7 @@ import {
 } from '../lib/audioRecording';
 import { useI18n } from '../hooks/useI18n';
 import { PauseIcon, PlayIcon, RetakeIcon } from './editor/AttachmentIcons';
+import PressableScale from './PressableScale';
 import { Button } from './ui/Button';
 import { ProgressBar } from './ui/Feedback';
 import { AppSheet } from './ui/Sheet';
@@ -453,6 +455,7 @@ function RecorderSheet({ visible, onClose, onSaved, onDismissed }: RecorderSheet
 
     const secondary = phase === 'recording' || phase === 'paused' || phase === 'recorded' ? (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={styles.secondaryButton}
             onPress={phase === 'recorded' ? startRecording : pauseOrResume}
             disabled={busy}
@@ -475,25 +478,27 @@ function RecorderSheet({ visible, onClose, onSaved, onDismissed }: RecorderSheet
     ) : null;
 
     const primary = phase === 'recorded' ? (
-        <TouchableOpacity
+        <PressableScale
             style={[styles.primaryButton, styles.playButton]}
+            activeOpacity={PRESS_OPACITY.face}
             onPress={togglePlayback}
             disabled={busy}
             accessibilityRole="button"
             accessibilityLabel={playback.playing ? l('Dinlemeyi durdur', 'Pause playback') : l('Kaydı dinle', 'Play the recording')}
         >
             {playback.playing ? <PauseIcon color={colors.onAccent} size={28} /> : <PlayIcon color={colors.onAccent} size={30} />}
-        </TouchableOpacity>
+        </PressableScale>
     ) : (
-        <TouchableOpacity
+        <PressableScale
             style={styles.primaryButton}
+            activeOpacity={PRESS_OPACITY.face}
             onPress={phase === 'idle' ? startRecording : stopRecording}
             disabled={busy}
             accessibilityRole="button"
             accessibilityLabel={phase === 'idle' ? l('Kaydı başlat', 'Start recording') : l('Kaydı bitir', 'Stop recording')}
         >
             <View style={phase === 'idle' ? styles.recordDot : styles.stopSquare} />
-        </TouchableOpacity>
+        </PressableScale>
     );
 
     // The Add button spins while a take is being finished or stored, and is faded only when there

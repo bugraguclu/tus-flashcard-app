@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import PressableScale from '../PressableScale';
 import { CloseIcon } from './icons';
 import { useInDialogActionRow } from './actionRow';
@@ -46,11 +47,6 @@ interface ButtonProps {
     accessibilityHint?: string;
     numberOfLines?: number;
     hitSlop?: Insets;
-    /**
-     * Sinks to 97% under the finger (PressableScale) instead of only dimming: for the few presses
-     * that must be felt at once, such as Study Now. Such a button takes no ref.
-     */
-    sink?: boolean;
 }
 
 /** The one button: every filled, outlined and text action in the app is drawn by it. */
@@ -70,7 +66,6 @@ export const Button = forwardRef<View, ButtonProps>(function Button({
     accessibilityHint,
     numberOfLines = 2,
     hitSlop,
-    sink = false,
 }, ref) {
     const colors = useThemeColors();
     const compact = size === 'compact';
@@ -90,11 +85,13 @@ export const Button = forwardRef<View, ButtonProps>(function Button({
     // A compact control is drawn shorter than a finger; its slop makes up the rest.
     const slop = hitSlop ?? (compact ? { top: 2, bottom: 2 } : undefined);
 
-    const Touchable = sink ? PressableScale : TouchableOpacity;
+    // A button with a face sinks under the finger; a text button has no edge to sink, so it only dims.
+    const plain = variant === 'plain';
+    const Touchable = plain ? TouchableOpacity : PressableScale;
     return (
         <Touchable
-            ref={sink ? undefined : ref}
-            activeOpacity={sink ? 0.85 : undefined}
+            ref={ref}
+            activeOpacity={plain ? PRESS_OPACITY.plain : PRESS_OPACITY.face}
             style={[
                 styles.base,
                 compact ? styles.compact : styles.regular,
@@ -175,6 +172,7 @@ export function IconButton({
 }: IconButtonProps) {
     return (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={[styles.icon, disabled && styles.disabled, style]}
             onPress={onPress}
             onLongPress={onLongPress}

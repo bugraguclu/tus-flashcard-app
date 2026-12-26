@@ -1,5 +1,6 @@
 import React from 'react';
 import { type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { Text } from '../AppText';
 import PressableScale from '../PressableScale';
 
@@ -25,7 +26,7 @@ export default function CardContextCrumb({ label, accessibilityLabel, onPress, t
             style={style}
             onPress={onPress}
             hitSlop={HIT_SLOP}
-            activeOpacity={0.6}
+            activeOpacity={PRESS_OPACITY.plain}
             accessibilityRole="button"
             accessibilityLabel={accessibilityLabel}
         >

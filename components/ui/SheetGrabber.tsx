@@ -1,6 +1,7 @@
 import React from 'react';
 import { type Insets, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useThemeColors } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useI18n } from '../../hooks/useI18n';
 import { Radius } from './tokens';
 
@@ -24,6 +25,7 @@ export function SheetGrabber({ onPress, accessibilityLabel, disabled = false, hi
     const { l } = useI18n();
     return (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={styles.target}
             onPress={onPress}
             disabled={disabled}

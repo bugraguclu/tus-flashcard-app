@@ -2,6 +2,7 @@ import React, { type Dispatch, type SetStateAction } from 'react';
 import { Platform, type StyleProp, StyleSheet, type TextStyle, TouchableOpacity, View, type ViewStyle } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, type ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import {
     calloutHtml,
     EDITOR_CALLOUTS,
@@ -271,6 +272,7 @@ export function ColorPickerModal({ visible, onCommand, onClose, colors, styles, 
                         { label: l('Varsayılan', 'Default'), color: colors.textPrimary },
                     ].map((item) => (
                         <TouchableOpacity
+                            activeOpacity={PRESS_OPACITY.plain}
                             key={item.color}
                             style={[local.swatch, { backgroundColor: colors.bgCard, borderWidth: 1.5, borderColor: item.color }]}
                             onPress={() => onCommand('foreColor', item.color)}
@@ -289,6 +291,7 @@ export function ColorPickerModal({ visible, onCommand, onClose, colors, styles, 
                         const none = item.color === EDITOR_NO_HIGHLIGHT;
                         return (
                             <TouchableOpacity
+                                activeOpacity={PRESS_OPACITY.plain}
                                 key={item.key}
                                 style={[local.swatch, none
                                     ? { borderWidth: 1.5, borderColor: colors.border }

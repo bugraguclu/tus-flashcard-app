@@ -15,7 +15,7 @@
     "touch": 2
   },
   "components/AudioRecordModal.tsx": {
-    "touch": 3
+    "touch": 1
   },
   "components/BottomSheetModal.tsx": {
     "modal": 1
@@ -98,9 +98,6 @@
   "components/reviewer/ReviewerDeckScope.tsx": {
     "touch": 1
   },
-  "components/reviewer/ReviewerRestState.tsx": {
-    "touch": 1
-  },
   "components/reviewer/renderAnswerBar.tsx": {
     "input": 1
   },
@@ -134,9 +131,6 @@
     "touch": 1
   },
   "components/stopwatch/PlannedStudyCard.tsx": {
-    "touch": 1
-  },
-  "components/stopwatch/StopwatchHero.tsx": {
     "touch": 1
   },
   "components/stopwatch/StopwatchTimeline.tsx": {

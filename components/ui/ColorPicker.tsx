@@ -3,6 +3,7 @@ import { PanResponder, StyleSheet, TouchableOpacity, View, type LayoutChangeEven
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { hexToHsv, hsvToHex, normalizeHex, type Hsv } from '../../lib/colorMath';
 import { TextField } from './Fields';
 import { useI18n } from '../../hooks/useI18n';
@@ -309,7 +310,7 @@ export function AccentSwatches({ swatches, value, onSelect, custom, customLabel,
                         key={swatch.value}
                         style={swatchStyles.target}
                         onPress={() => onSelect(swatch.value)}
-                        activeOpacity={0.7}
+                        activeOpacity={PRESS_OPACITY.plain}
                         accessibilityRole="radio"
                         accessibilityLabel={swatch.label}
                         accessibilityState={{ checked: selected }}
@@ -322,7 +323,7 @@ export function AccentSwatches({ swatches, value, onSelect, custom, customLabel,
             <TouchableOpacity
                 style={swatchStyles.target}
                 onPress={onPressCustom}
-                activeOpacity={0.7}
+                activeOpacity={PRESS_OPACITY.plain}
                 accessibilityRole="radio"
                 accessibilityLabel={customLabel}
                 accessibilityState={{ checked: custom?.selected ?? false }}

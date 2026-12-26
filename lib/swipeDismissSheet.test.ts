@@ -53,7 +53,7 @@ vi.mock('../constants/theme', () => ({
     Spacing: new Proxy({}, { get: () => 8 }),
     useThemeColors: () => ({ border: '#ccc', textPrimary: '#000', textMuted: '#666' }),
 }));
-vi.mock('../constants/motion', () => ({ MotionEasing: { out: (t: number) => t }, MotionSpring: { snap: {} } }));
+vi.mock('../constants/motion', () => ({ MotionEasing: { out: (t: number) => t }, MotionSpring: { snap: {} }, PRESS_OPACITY: { face: 0.85, plain: 0.6 } }));
 vi.mock('../components/ui/Button', () => ({ CloseButton: 'CloseButton' }));
 
 import SwipeDismissSheet, { listPullDismissesSheet, SheetScrollView } from '../components/SwipeDismissSheet';

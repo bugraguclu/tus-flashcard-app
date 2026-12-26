@@ -1,5 +1,6 @@
 import { View, type StyleProp, type TextStyle } from 'react-native';
 import type { EdgeInsets } from 'react-native-safe-area-context';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { type ColorScheme, Spacing } from '../../constants/theme';
 import type { useI18n } from '../../hooks/useI18n';
 import { longPressHaptic } from '../../lib/haptics';
@@ -117,7 +118,7 @@ export function renderAnswerBar({
                             onPress={showAnswerLongPressMs === 0 ? () => setShowingAnswer(true) : undefined}
                             onLongPress={showAnswerLongPressMs > 0 ? () => { longPressHaptic(); setShowingAnswer(true); } : undefined}
                             delayLongPress={showAnswerLongPressMs}
-                            activeOpacity={0.82}
+                            activeOpacity={PRESS_OPACITY.face}
                             accessibilityRole="button"
                             accessibilityLabel={t('anki.showAnswer')}
                         >

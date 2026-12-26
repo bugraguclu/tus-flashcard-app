@@ -1,6 +1,7 @@
 import { TouchableOpacity, View, type StyleProp, type TextStyle } from 'react-native';
 import type { EdgeInsets } from 'react-native-safe-area-context';
 import type { ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { FLAG_COLORS } from '../../lib/models';
 import type { ReviewerToolbarPosition } from '../../lib/reviewerPresentation';
 import { canUndoReview, reviewerDeckButtonLabel } from '../../lib/reviewerPresentation';
@@ -159,6 +160,7 @@ export function renderReviewerToolbars({
                 <BackIcon color={colors.textSecondary} size={22} />
             </IconButton>
             <TouchableOpacity
+                activeOpacity={PRESS_OPACITY.plain}
                 style={styles.classicTitleButton}
                 onPress={openDeckPicker}
                 accessibilityRole="button"

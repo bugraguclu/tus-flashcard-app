@@ -1,5 +1,6 @@
 import { TouchableOpacity, View } from 'react-native';
 import { type ColorScheme, FontSize } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import type { useI18n } from '../../hooks/useI18n';
 import { visibleReviewerGrades } from '../../lib/reviewerPresentation';
 import { canGradeRevealedCard } from '../../lib/reviewerTouchControls';
@@ -49,7 +50,7 @@ export function renderGradeButtons({
                 { backgroundColor: background, borderColor: background, minHeight: 56 * answerScale },
             ]}
             onPress={() => answerCard(grade)}
-            activeOpacity={0.78}
+            activeOpacity={PRESS_OPACITY.face}
             accessibilityRole="button"
             accessibilityLabel={l(`${label}, sonraki gösterim ${time}`, `${label}, next review ${time}`)}
         >
@@ -71,6 +72,7 @@ export function renderGradeButtons({
     // mode a cell of its own pushed Easy onto a third row.
     const toolsGradeButton = settings.showToolsOverlayButton ? (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={styles.reviewerToolsGradeBtn}
             onPress={openMoreMenu}
             accessibilityRole="button"
@@ -92,7 +94,7 @@ export function renderGradeButtons({
             key="continue"
             style={styles.showAnswerBtn}
             onPress={() => answerCard(multipleChoiceGrading.grade)}
-            activeOpacity={0.82}
+            activeOpacity={PRESS_OPACITY.face}
             accessibilityRole="button"
             accessibilityLabel={l(
                 `Devam, ${gradePresentation[multipleChoiceGrading.grade].label} olarak değerlendirilir`,

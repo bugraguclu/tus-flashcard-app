@@ -3,6 +3,7 @@ import { TouchableOpacity, View } from 'react-native';
 import { Text } from '../AppText';
 import { useKeyboardVisible } from '../../hooks/useKeyboardVisible';
 import type { ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { KeyboardDismissIcon } from './EditorIcons';
 import type { EditorStyles } from './editorStyles';
 import type { EditorI18n } from './types';
@@ -25,6 +26,7 @@ interface BarActionProps extends Pick<KeyboardDoneProps, 'onPress' | 'styles'> {
 function BarAction({ onPress, styles, label, accessibilityLabel, icon }: BarActionProps) {
     return (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={styles.keyboardDismissButton}
             onPress={onPress}
             accessibilityRole="button"

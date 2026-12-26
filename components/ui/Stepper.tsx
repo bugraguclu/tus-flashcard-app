@@ -2,6 +2,7 @@ import React from 'react';
 import { type StyleProp, StyleSheet, TouchableOpacity, View, type ViewStyle } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useRepeatPress } from '../../hooks/useRepeatPress';
 import { fieldRowProps } from './fieldRow';
 import { MinusIcon, PlusIcon } from './icons';
@@ -45,6 +46,7 @@ export function Stepper({
         const handlers = kind === 'increment' ? increment : decrement;
         return (
             <TouchableOpacity
+                activeOpacity={PRESS_OPACITY.plain}
                 style={[styles.button, { backgroundColor: colors.accent }, !enabled && styles.disabled]}
                 onPress={handlers.onPress}
                 onPressIn={handlers.onPressIn}

@@ -1,6 +1,7 @@
 import { useCallback, type Dispatch, type SetStateAction } from 'react';
 import { Pressable, TouchableOpacity, View } from 'react-native';
 import type { ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import {
     canGradeRevealedCard,
     DEFAULT_ANSWER_TAP_ACTIONS,
@@ -120,6 +121,7 @@ export function useControlsSettings({
                                     : settings.answerTapActions ?? DEFAULT_ANSWER_TAP_ACTIONS;
                                 return (
                                     <TouchableOpacity
+                                        activeOpacity={PRESS_OPACITY.plain}
                                         key={`${tapSide}-${zone}`}
                                         style={styles.tapGridCell}
                                         onPress={() => setGesturePickerTarget({ kind: 'tap', side: tapSide, zone })}

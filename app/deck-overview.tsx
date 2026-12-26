@@ -319,8 +319,6 @@ export default function DeckOverviewScreen() {
                     variant={totalReady > 0 ? 'primary' : 'secondary'}
                     onPress={handleStudyNow}
                     disabled={studyDisabled}
-                    // Study Now sinks under the finger, as the reviewer's grade buttons do.
-                    sink
                 />
 
                 {totalReady === 0 && (

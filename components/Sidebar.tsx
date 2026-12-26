@@ -10,6 +10,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from './AppText';
 import { useThemeColors, type ColorScheme, Spacing, FontSize } from '../constants/theme';
+import { PRESS_OPACITY } from '../constants/motion';
 import type { Subject } from '../lib/types';
 import type { DeckTreeNode } from '../lib/deckManager';
 import { getDeckDisplayName } from '../lib/models';
@@ -138,6 +139,7 @@ export function Sidebar(props: SidebarProps) {
                         </View>
                     )}
                     <TouchableOpacity
+                        activeOpacity={PRESS_OPACITY.plain}
                         style={styles.deckItem}
                         // A root deck's row spends a point of its 44 on each edge.
                         hitSlop={{ top: 1, bottom: 1 }}
@@ -185,6 +187,7 @@ export function Sidebar(props: SidebarProps) {
             aria-hidden={hidden}
         >
             <TouchableOpacity
+                activeOpacity={PRESS_OPACITY.plain}
                 style={styles.sidebarHeader}
                 onPress={() => navigate('/decks')}
                 accessibilityRole="button"
@@ -197,6 +200,7 @@ export function Sidebar(props: SidebarProps) {
 
             <ScrollView style={styles.subjectList} showsVerticalScrollIndicator={false}>
                 {deckTree.length > 0 ? renderDeckNodes(deckTree) : <><TouchableOpacity
+                    activeOpacity={PRESS_OPACITY.plain}
                     style={[styles.subjectItem, !selectedSubject && !selectedTopic && styles.subjectItemActive]}
                     onPress={onAllPress}
                 >
@@ -219,6 +223,7 @@ export function Sidebar(props: SidebarProps) {
                         <View key={subject.id}>
                             <View style={[styles.subjectRow, isSelected && styles.subjectItemActive]}>
                                 <TouchableOpacity
+                                    activeOpacity={PRESS_OPACITY.plain}
                                     style={styles.subjectItem}
                                     onPress={() => onSubjectPress(subject.id)}
                                     {...webTitle(`${subject.name} — ${t('common.study')}`)}
@@ -255,6 +260,7 @@ export function Sidebar(props: SidebarProps) {
                                 const isTopicSelected = selectedSubject === subject.id && selectedTopic === topic;
                                 return (
                                     <TouchableOpacity
+                                        activeOpacity={PRESS_OPACITY.plain}
                                         key={topic}
                                         style={[styles.topicItem, isTopicSelected && styles.topicItemActive]}
                                         onPress={() => onTopicPress(subject.id, topic)}
@@ -337,6 +343,7 @@ export function Sidebar(props: SidebarProps) {
                 />
 
                 <TouchableOpacity
+                    activeOpacity={PRESS_OPACITY.plain}
                     style={styles.creditContainer}
                     onPress={() => Linking.openURL('https://www.instagram.com/kursatguclu1/')}
                     hitSlop={{ top: 10, bottom: 10 }}

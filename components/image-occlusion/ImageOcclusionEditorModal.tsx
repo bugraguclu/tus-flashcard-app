@@ -4,6 +4,7 @@ import { Text } from '../AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Path } from 'react-native-svg';
 import { useThemeColors } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useI18n } from '../../hooks/useI18n';
 import { confirmAsync } from '../../lib/confirm';
 import {
@@ -268,6 +269,7 @@ export default function ImageOcclusionEditorModal({ visible, uri, natural, occlu
                     <View style={styles.modeSwitch} accessibilityRole="radiogroup">
                         {[true, false].map((option) => (
                             <TouchableOpacity
+                                activeOpacity={PRESS_OPACITY.plain}
                                 key={String(option)}
                                 style={[styles.modeOption, hideAll === option && styles.modeOptionActive]}
                                 onPress={() => changeMode(option)}
@@ -370,7 +372,7 @@ export default function ImageOcclusionEditorModal({ visible, uri, natural, occlu
                                     const shown = fill ?? (colouring === 'mask' ? OCCLUSION_DEFAULT_FILL : OCCLUSION_TEXT_DEFAULT_FILL);
                                     return (
                                         // The masks' own colours: data the note keeps, not chrome.
-                                        <TouchableOpacity key={fill ?? 'default'} onPress={() => colourSelection(fill)}
+                                        <TouchableOpacity activeOpacity={PRESS_OPACITY.plain} key={fill ?? 'default'} onPress={() => colourSelection(fill)}
                                             style={[styles.swatch, chosen && { borderColor: colors.accent }]}
                                             hitSlop={{ top: 4, right: 4, bottom: 4, left: 4 }}
                                             accessibilityRole="radio" accessibilityState={{ selected: chosen }}

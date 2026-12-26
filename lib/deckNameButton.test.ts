@@ -1,3 +1,4 @@
+import { PRESS_OPACITY } from './motion';
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Platform } from 'react-native';
@@ -141,7 +142,7 @@ describe('deck name tap and hold', () => {
         act(() => { renderer = TestRenderer.create(React.createElement(DeckNameButton, { ...props(), drag: undefined })); });
         const normalButton = renderer!.root.findByType('Pressable' as unknown as typeof DeckNameButton);
         act(() => normalButton.props.onPressIn());
-        expect(normalButton.props.style).toContainEqual({ opacity: 0.2 });
+        expect(normalButton.props.style).toContainEqual({ opacity: PRESS_OPACITY.plain });
         act(() => normalButton.props.onPressOut());
         act(() => normalButton.props.onPress());
         expect(onPress).toHaveBeenCalledOnce();
@@ -188,10 +189,10 @@ describe('deck name tap and hold', () => {
     it('keeps the phone feedback: the name fades under the finger and the row is left alone', () => {
         render();
         grant();
-        expect(button().props.style).toContainEqual({ opacity: 0.2 });
+        expect(button().props.style).toContainEqual({ opacity: PRESS_OPACITY.plain });
         act(() => button().props.onPanResponderRelease(event()));
         act(() => { vi.advanceTimersByTime(200); });
-        expect(button().props.style).not.toContainEqual({ opacity: 0.2 });
+        expect(button().props.style).not.toContainEqual({ opacity: PRESS_OPACITY.plain });
         expect(onPressedChange).not.toHaveBeenCalled();
     });
 

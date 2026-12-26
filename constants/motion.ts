@@ -6,6 +6,7 @@ export {
     KNOB_STRETCH,
     MotionDuration,
     POPOVER_START_SCALE,
+    PRESS_OPACITY,
     PRESS_SCALE,
     STAGGER_STEP_MS,
     SUCCESS_PULSE_SCALE,

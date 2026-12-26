@@ -1,6 +1,7 @@
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useI18n } from '../../hooks/useI18n';
 import type { StopwatchProgram } from '../../lib/stopwatchProgram';
 import StopwatchProgramEditor from './StopwatchProgramEditor';
@@ -136,6 +137,7 @@ export default function LiveSessionCard({ live, focusMinutes, breakMinutes, onEd
                     </View>
                     <View style={[local.rule, { backgroundColor: colors.borderLight }]} />
                     <TouchableOpacity
+                        activeOpacity={PRESS_OPACITY.plain}
                         style={local.messageRow}
                         onPress={onEditNote}
                         disabled={live.onBreak}

@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { Text } from '../AppText';
 import { Spacing, useThemeColors, FontSize } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { DISABLED_OPACITY, HIT_TARGET, Radius, Type } from './tokens';
 
 /**
@@ -53,6 +54,7 @@ export function BottomBarItem({ label, accessibilityLabel, icon, onPress, disabl
     const colors = useThemeColors();
     return (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={[styles.item, disabled && styles.disabled]}
             onPress={onPress}
             disabled={disabled}
@@ -115,6 +117,7 @@ export function ToolButton({
     const toggles = accessibilityRole === 'switch';
     return (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={[
                 styles.tool,
                 label ? styles.toolLabelled : null,

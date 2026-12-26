@@ -3,6 +3,7 @@ import { Animated, Modal, ScrollView, type StyleProp, StyleSheet, TouchableOpaci
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useI18n } from '../../hooks/useI18n';
 import { PopoverBackdrop, PopoverItem, PopoverModal, usePopoverItemStyle } from '../Popover';
 import { DismissLayer } from './DismissLayer';
@@ -120,6 +121,7 @@ export function MenuItem({
     const role = checked === undefined ? 'menuitem' : exclusive ? 'radio' : 'checkbox';
     return (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={[styles.item, disabled && styles.disabled]}
             onPress={onPress}
             disabled={disabled}

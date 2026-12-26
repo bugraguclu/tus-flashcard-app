@@ -2,6 +2,7 @@ import { Fragment, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { useCrampedText } from '../../hooks/useCrampedText';
 import { useChartEntrance } from '../../hooks/useChartEntrance';
 import type { StatsDeckProgress } from '../../lib/screenSnapshots';
@@ -104,7 +105,7 @@ function createStyles(colors: ColorScheme) {
             borderRadius: Radius.inset,
         },
         rowDivider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.borderLight },
-        pressed: { opacity: 0.7 },
+        pressed: { opacity: PRESS_OPACITY.plain },
         rowHeader: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
         name: { flex: 1, color: colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },
         pct: { color: colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },

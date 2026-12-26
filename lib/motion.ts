@@ -44,6 +44,12 @@ export const MotionDuration = {
 export const EXIT_RATIO = 0.8;
 /** The size a pressed button settles at. */
 export const PRESS_SCALE = 0.97;
+/**
+ * How far a control dims while it is held. A `face` (a filled or outlined button) sinks to
+ * `PRESS_SCALE` and dims a little; a `plain` one (a row, a text or icon button, a link) has no
+ * edge whose sinking could be seen, so it only dims, and further. The website reads both.
+ */
+export const PRESS_OPACITY = { face: 0.85, plain: 0.6 } as const;
 /** The size a popover or menu starts from when it opens and returns to when it closes. */
 export const POPOVER_START_SCALE = 0.95;
 /** A small badge has to grow further than a menu for its entrance to be seen at all. */

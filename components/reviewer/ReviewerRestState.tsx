@@ -1,5 +1,6 @@
 import type { ImperativeRouter } from 'expo-router';
-import { TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
+import { PRESS_OPACITY } from '../../constants/motion';
 import type { ColorScheme } from '../../constants/theme';
 import { BKA_CATALOG_PACK, getBkaCatalogTier } from '../../lib/bkaCatalog';
 import { BKA_MANIFEST } from '../../lib/bkaManifest';
@@ -12,6 +13,7 @@ import { findSubject } from '../../lib/subjects';
 import { Text } from '../AppText';
 import GearGlyph from '../GearGlyph';
 import Mascot from '../Mascot';
+import PressableScale from '../PressableScale';
 import { HourglassGlyph } from '../UiGlyphs';
 import { Button } from '../ui/Button';
 import { EmptyState } from '../ui/Feedback';
@@ -81,8 +83,9 @@ export function ReviewerRestState({
         </View>
     ) : null;
     const trialPurchaseAction = isTrialCatalogScope ? (
-        <TouchableOpacity
+        <PressableScale
             style={styles.catalogPurchaseBtn}
+            activeOpacity={PRESS_OPACITY.face}
             onPress={() => setCatalogUnlockVisible(true)}
             accessibilityRole="button"
             accessibilityLabel={l('TUS Kartları tam paketini ücretsiz aç', 'Unlock the full TUS Cards package for free')}
@@ -94,7 +97,7 @@ export function ReviewerRestState({
                     `Access all ${formatCount(BKA_MANIFEST.totals.cards, locale)} cards without payment`,
                 )}
             </Text>
-        </TouchableOpacity>
+        </PressableScale>
     ) : null;
 
     // Anki shows these around its congrats page (CongratsPage.svelte and the overview's bottom

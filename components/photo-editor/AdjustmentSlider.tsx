@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { StyleSheet, TouchableOpacity, View, type GestureResponderEvent } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { PRESS_OPACITY } from '../../constants/motion';
 import { Shadow } from '../ui/tokens';
 import { useI18n } from '../../hooks/useI18n';
 import { PHOTO_ADJUSTMENT_LIMIT, clampPhotoAdjustment } from '../../lib/photoAdjustments';
@@ -87,6 +88,7 @@ export function AdjustmentSlider({ label, value, onChange, onChangeEnd, disabled
                 </View>
             </View>
             <TouchableOpacity
+                activeOpacity={PRESS_OPACITY.plain}
                 style={styles.valueButton}
                 onPress={() => onChangeEnd(0)}
                 disabled={disabled || value === 0}

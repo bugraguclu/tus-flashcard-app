@@ -22,7 +22,7 @@ vi.mock('react-native', async () => {
         // The shared parts animate (menus grow, buttons sink); here every animation ends at once.
         ...(await import('../test/animatedMock')).animatedModules(),
         Platform: { OS: 'ios', select: (spec: Record<string, unknown>) => spec.ios ?? spec.native ?? spec.default },
-        StyleSheet: { create: (styles: unknown) => styles, absoluteFill: {}, hairlineWidth: 1 },
+        StyleSheet: { create: (styles: unknown) => styles, flatten: (style: unknown) => style, absoluteFill: {}, hairlineWidth: 1 },
         View: 'View', ScrollView: 'ScrollView', TouchableOpacity: 'TouchableOpacity', Pressable: 'Pressable',
         Modal: 'Modal', KeyboardAvoidingView: 'KeyboardAvoidingView', ActivityIndicator: 'ActivityIndicator',
         InteractionManager: { runAfterInteractions: (task: () => void) => { task(); return { cancel: () => {} }; } },

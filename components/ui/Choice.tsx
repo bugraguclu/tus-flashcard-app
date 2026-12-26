@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import { Text, useLayoutTextScale } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
-import { MotionDuration, MotionEasing, NATIVE_DRIVER } from '../../constants/motion';
+import { MotionDuration, MotionEasing, NATIVE_DRIVER, PRESS_OPACITY } from '../../constants/motion';
 import { useCrampedText } from '../../hooks/useCrampedText';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { fitCaptionFontSize } from '../../lib/captionFit';
@@ -70,6 +70,7 @@ export function Chip({ label, selected = false, onPress, onRemove, removeLabel, 
             ]}
         >
             <TouchableOpacity
+                activeOpacity={PRESS_OPACITY.plain}
                 style={[styles.chipBody, onRemove ? styles.chipBodySplit : styles.chipBodyWhole, even && styles.chipBodyEven]}
                 onPress={onPress}
                 disabled={disabled || !onPress}
@@ -86,6 +87,7 @@ export function Chip({ label, selected = false, onPress, onRemove, removeLabel, 
             </TouchableOpacity>
             {onRemove ? (
                 <TouchableOpacity
+                    activeOpacity={PRESS_OPACITY.plain}
                     style={styles.chipRemove}
                     onPress={onRemove}
                     hitSlop={{ top: 6, right: 6, bottom: 6, left: 2 }}
@@ -133,6 +135,7 @@ export function OptionTile({
     const colors = useThemeColors();
     return (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={[
                 styles.tile,
                 row && styles.tileRow,
@@ -349,6 +352,7 @@ export function Checkbox({ checked, mixed = false, onChange, accessibilityLabel,
     if (!onChange) return box;
     return (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={styles.boxTarget}
             onPress={() => onChange(!checked)}
             disabled={disabled}
@@ -388,6 +392,7 @@ export function CheckRow({
     const colors = useThemeColors();
     return (
         <TouchableOpacity
+            activeOpacity={PRESS_OPACITY.plain}
             style={[styles.checkRow, disabled && styles.disabled, style]}
             onPress={() => onChange(!checked)}
             onLongPress={onLongPress}
@@ -463,7 +468,7 @@ const styles = StyleSheet.create({
     // Drawn under the labels once the segments are measured.
     segmentPillSlot: { position: 'absolute', left: 0, top: 2, bottom: 2 },
     segmentPill: { flex: 1, borderRadius: Radius.inset - 2, ...Shadow.card },
-    segmentPressed: { opacity: 0.6 },
+    segmentPressed: { opacity: PRESS_OPACITY.plain },
     segmentText: { fontSize: FontSize.sm, fontWeight: '500' },
     segmentTextSelected: { fontWeight: '600' },
     segmentTextCentred: { textAlign: 'center' },

@@ -2,6 +2,7 @@
 // simulator sheet. Behaviour reference: https://docs.ankiweb.net/deck-options.html#fsrs and Anki
 // 26.09.3's ts/routes/deck-options (FsrsOptions.svelte, SimulatorModal.svelte; studied, not
 // copied). Both tools only read.
+import { isPressableHost } from '../test/pressable';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import React from 'react';
@@ -119,7 +120,7 @@ function textOf(node: ReactTestInstance | string): string {
     return typeof node === 'string' ? node : node.children.map(textOf).join('');
 }
 const root = () => renderer!.root;
-const button = (text: string) => root().find((node) => isHost(node, 'TouchableOpacity') && textOf(node) === text);
+const button = (text: string) => root().find((node) => isPressableHost(node) && textOf(node) === text);
 const texts = () => root().findAll((node) => isHost(node, 'Text')).map(textOf);
 const field = (label: string) => root().find((node) => isHost(node, 'TextInput') && node.props.accessibilityLabel === label);
 const snapshot = () => ['anki_cards', 'revlog', 'deck_configs', 'decks', 'settings']
@@ -184,7 +185,7 @@ describe('Deck Options › FSRS › Evaluate', () => {
     });
 });
 
-const control = (label: string) => root().find((node) => isHost(node, 'TouchableOpacity') && node.props.accessibilityLabel === label);
+const control = (label: string) => root().find((node) => isPressableHost(node) && node.props.accessibilityLabel === label);
 const press = (node: ReactTestInstance) => act(() => { node.props.onPress(); });
 async function settle(done: () => boolean) {
     for (let attempt = 0; attempt < 400 && !done(); attempt++) {

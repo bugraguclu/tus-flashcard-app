@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+import React, { forwardRef, useMemo, useRef } from 'react';
 import {
     Animated,
     Pressable,
@@ -6,6 +6,7 @@ import {
     type GestureResponderEvent,
     type PressableProps,
     type StyleProp,
+    type View,
     type ViewStyle,
 } from 'react-native';
 import { MotionDuration, MotionEasing, NATIVE_DRIVER, PRESS_SCALE } from '../constants/motion';
@@ -31,7 +32,7 @@ interface PressableScaleProps extends Omit<PressableProps, 'style' | 'children'>
  * is felt the moment it lands, before whatever it does has finished. Below an `activeOpacity` of
  * 1 it also dims, as TouchableOpacity does. Reduce Motion keeps only the dimming.
  */
-export default function PressableScale({
+const PressableScale = forwardRef<View, PressableScaleProps>(function PressableScale({
     style,
     children,
     activeOpacity = 1,
@@ -39,7 +40,7 @@ export default function PressableScale({
     onPressIn,
     onPressOut,
     ...props
-}: PressableScaleProps) {
+}, ref) {
     const reduceMotion = useReduceMotion();
     const pressed = useRef(new Animated.Value(0)).current;
     const ownOpacity = (StyleSheet.flatten(style as StyleProp<ViewStyle>) as ViewStyle | undefined)?.opacity;
@@ -65,6 +66,7 @@ export default function PressableScale({
     return (
         <AnimatedPressable
             {...props}
+            ref={ref}
             style={[style, motionStyle]}
             onPressIn={(event: GestureResponderEvent) => {
                 settle(1);
@@ -78,4 +80,6 @@ export default function PressableScale({
             {children}
         </AnimatedPressable>
     );
-}
+});
+
+export default PressableScale;

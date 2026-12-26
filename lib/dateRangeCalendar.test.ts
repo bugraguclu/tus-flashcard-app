@@ -1,3 +1,4 @@
+import { isPressableHost } from '../test/pressable';
 import React from 'react';
 import TestRenderer, { act, type ReactTestInstance } from 'react-test-renderer';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -37,7 +38,7 @@ function render(initialEndpoint?: 'start' | 'end') {
     act(() => { renderer = TestRenderer.create(React.createElement(DateRangeCalendar, { range, todayDayNumber, onApply, initialEndpoint })); });
 }
 function button(label: string): ReactTestInstance {
-    return renderer!.root.find((node) => node.type as unknown === 'TouchableOpacity' && node.props.accessibilityLabel === label);
+    return renderer!.root.find((node) => isPressableHost(node) && node.props.accessibilityLabel === label);
 }
 function press(label: string) { act(() => { button(label).props.onPress(); }); }
 function choose(ymd: string) {
@@ -123,7 +124,7 @@ describe('DateRangeCalendar', () => {
 
     it('spreads a shorter month\'s weeks over the six-week height, each day still a touch target', () => {
         render();
-        const days = () => renderer!.root.findAll((node) => node.type as unknown === 'TouchableOpacity' && /2026|2027/.test(String(node.props.accessibilityLabel ?? '')));
+        const days = () => renderer!.root.findAll((node) => isPressableHost(node) && /2026|2027/.test(String(node.props.accessibilityLabel ?? '')));
         // October 2026 spans five weeks: 264 points over five rows leaves 8.8 points between them.
         const style = flat(days()[0]!.props.style);
         expect(style.height).toBe(44);
@@ -166,7 +167,7 @@ describe('DateRangeCalendar', () => {
         render();
         expect(button('Apply').props.disabled).toBe(false);
         expect(button('Choose month').props['aria-expanded']).toBe(false);
-        const dates = renderer!.root.findAll((node) => node.type as unknown === 'TouchableOpacity' && node.props.accessibilityHint === 'Choose the start date');
+        const dates = renderer!.root.findAll((node) => isPressableHost(node) && node.props.accessibilityHint === 'Choose the start date');
         expect(dates).toHaveLength(31);
         expect(dates.filter((node) => node.props['aria-pressed'])).toHaveLength(7);
         dates.forEach((node) => {

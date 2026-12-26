@@ -14,6 +14,7 @@ import {
     MotionCurve,
     MotionDuration,
     POPOVER_START_SCALE,
+    PRESS_OPACITY,
     PRESS_SCALE,
     rubberBand,
     rubberBandClamp,
@@ -35,6 +36,9 @@ describe('motion tokens', () => {
     it('grows popovers from 95% and sinks pressed buttons to 97%, never from or to nothing', () => {
         expect(POPOVER_START_SCALE).toBe(0.95);
         expect(PRESS_SCALE).toBe(0.97);
+        // A face also sinks, so it dims less than a control that has only the dimming to show.
+        expect(PRESS_OPACITY.plain).toBeLessThan(PRESS_OPACITY.face);
+        expect(PRESS_OPACITY.plain).toBeGreaterThanOrEqual(0.5);
         expect(BADGE_START_SCALE).toBeGreaterThan(0.5);
         expect(BADGE_START_SCALE).toBeLessThan(POPOVER_START_SCALE);
     });
