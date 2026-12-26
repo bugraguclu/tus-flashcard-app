@@ -96,12 +96,17 @@ Alttaki araç çubuğunun üç sekmesi bulunmaktadır:
   tipi ve boyutu, renk, büyük/küçük harf, biçimlendirmeyi temizleme ve hizalama.
 - **Stiller:** Normal metin, üç başlık düzeyi, alıntı, kod bloğu, listeler, girinti ve satır
   aralığı.
-- **Ekle:** Tablo, bağlantı, bilgi kutusu, yatay çizgi, MathJax, **HTML kaynağı** ve kullanıcının
-  tanımladığı düğmeler. **＋** ile seçili metni istenen HTML ile saran bir düğme oluşturulmaktadır;
+- **Ekle:** [Görsel veya dosya](#images), tablo, bağlantı, bilgi kutusu, yatay çizgi, MathJax,
+  **HTML kaynağı** ve kullanıcının tanımladığı düğmeler. **＋** ile seçili metni istenen HTML ile saran bir düğme oluşturulmaktadır;
   hazır şablonlar ve **Yardım** bu penceredeki seçeneklerdir. Tanımlanan düğme basılı tutularak
   düzenlenmekte veya silinmektedir.
 
-Klavye açıkken sekmelerin sağında **Kapat** görünmektedir. Kartta yalnızca `https://` ile başlayan
+Metin seçiliyken bağlantı düğmesi seçili metni bağlantıya dönüştürmekte, bilgi kutusu ve tablo ise
+metni içine almaktadır. Vurgu ve bilgi kutusu renkleri açık ve koyu temada okunaklı kalmaktadır;
+vurgu, renk penceresindeki **Yok** ile kaldırılmaktadır.
+
+Klavye açıkken sekmelerin sağında **Kapat** görünmekte ve yazılan satır klavyenin üstünde
+kalmaktadır. Kartta yalnızca `https://` ile başlayan
 bağlantılar açılmaktadır. **HTML kaynağı** en son dokunulan alanın kaynağını açmakta ve yazılan
 kaynak olduğu gibi saklanmaktadır. Alanda görünen ◈ işareti, düzenleyicinin gösteremediği ama
 koruduğu bir öğeyi (örneğin içe aktarılmış bir betik veya SVG) belirtmektedir.
@@ -173,7 +178,8 @@ aynı biçimde açılmaktadır.
 <a id="images"></a>
 ## Resim, video ve dosya ekleme
 
-Alan adının yanındaki 📎 **Ek ekle** sayfasını açmaktadır. Ek o alanda imlecin bulunduğu yere
+Alan adının yanındaki 📎 **Ek ekle** sayfasını açmaktadır. Araç çubuğunun **Ekle** sekmesindeki
+**Görsel veya dosya ekle** düğmesi aynı sayfayı son dokunulan alan için açmaktadır. Ek o alanda imlecin bulunduğu yere
 girmekte, klavye açılmamaktadır; yazmaya devam etmek için alana dokunulmaktadır.
 
 - **Galeriden fotoğraf seç** / **Fotoğraf çek:** Galeri Fotoğraflar'ı izin istemeden açmaktadır.
@@ -192,10 +198,26 @@ girmekte, klavye açılmamaktadır; yazmaya devam etmek için alana dokunulmakta
   uygulamada açılabilmekte veya Dosyalar'a kaydedilebilmektedir.
 
 Uygulama izin isterse kamera veya mikrofon izni **Ayarları Aç** ile iPhone ayarlarından
-verilmektedir. Panodaki bir resim alana yapıştırılabilmekte ve koleksiyona JPEG olarak, **Ayarlar ›
-Genel › Düzenleme › Pano görsellerini PNG olarak yapıştır** açıksa PNG olarak kaydedilmektedir. Bir
-web sayfasından metinle birlikte kopyalanan resimler indirilmemekte ve boş görünmektedir; bu
-durumda resmin önce kaydedilip sonra eklenmesi gerekmektedir.
+verilmektedir.
+
+**Yapıştırma:** Panodaki bir resim alana yapıştırılabilmekte ve koleksiyona JPEG olarak, **Ayarlar ›
+Genel › Düzenleme › Pano görsellerini PNG olarak yapıştır** açıksa PNG olarak kaydedilmektedir. Resim
+yapıştırılıp hemen kaydedildiğinde kayıt, resmin alana girmesini beklemektedir. Word gibi bir
+uygulamadan kopyalanan yazı, resim olarak değil yazı olarak gelmektedir. Bilgisayarda tarayıcıyla
+çalışırken bir resim dosyası alana sürüklenip bırakılabilmektedir. Bir web sayfasından metinle
+birlikte kopyalanan resimler indirilmemekte ve boş görünmektedir; bu durumda resmin önce kaydedilip
+sonra eklenmesi gerekmektedir. Eklenemeyen bir resim için **Görsel eklenemedi** uyarısı gelmektedir.
+
+**Eklenen görseli değiştirme:** Alandaki bir görsele dokunulduğunda görsel çerçevelenmekte ve
+köşesinde **•••** düğmesi görünmektedir. Açılan **Görsel** sayfasında şunlar bulunmaktadır:
+
+- **Karttaki genişliği:** **Küçük**, **Orta** ve **Büyük** görseli kart genişliğinin yaklaşık üçte
+  biri, yarısı ve dörtte üçü kadar göstermekte, **Özgün** kendi boyutuna döndürmektedir.
+- **Kırp ve düzenle:** Görseli [Fotoğrafı düzenleme](#photo-editor) ekranında açmakta, sonucu aynı
+  yere koymaktadır. Hareketli GIF'lerde ve SVG çizimlerinde bu satır yer almamaktadır.
+- **Görseli kaldır:** Görseli alandan çıkarmaktadır.
+
+Bu değişikliklerin her biri **Geri al** ile tek adımda geri alınmaktadır.
 
 <a id="audio-recording"></a>
 ## Ses kaydı

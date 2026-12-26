@@ -1,4 +1,5 @@
 import { EDITOR_SOURCE_RESTORE_SCRIPT, type PreservedEditorSource } from './richTextEditorContent';
+import { FIELD_PICTURE_SCRIPT } from './fieldPictureScript';
 import { PASTED_HTML_FILTER_SCRIPT } from './pastedHtmlScript';
 import { richTextBridgeScript } from './richTextCommands';
 import { cspHashSource } from './sha256';
@@ -22,6 +23,8 @@ export interface RichTextEditorDocumentConfig {
     minHeight: number;
     editable: boolean;
     pasteImagesAsPng: boolean;
+    /** Spoken for the button a tapped picture gets. */
+    pictureOptionsLabel?: string;
     /** Web only: the app page's origin, the one target the iframe may post to. */
     hostOrigin?: string;
 }
@@ -40,6 +43,7 @@ export function richTextEditorConfigJson(config: RichTextEditorDocumentConfig): 
 
 export const RICH_TEXT_EDITOR_SCRIPT = `${richTextBridgeScript()}
 ${PASTED_HTML_FILTER_SCRIPT}
+${FIELD_PICTURE_SCRIPT}
 (function () {
   const configElement = document.getElementById('${RICH_TEXT_EDITOR_CONFIG_ID}');
   const config = JSON.parse((configElement && configElement.textContent) || '{}');
@@ -89,7 +93,8 @@ ${PASTED_HTML_FILTER_SCRIPT}
   function cleanForExport(html) {
     if (!html) return '';
     const temp = exportDocument.createElement('div');
-    temp.innerHTML = html;
+    // Marks a script puts on an element for a moment (an undo can bring one back) are never saved.
+    temp.innerHTML = html.replace(/ data-tus-(?:caret|picked)(?:="")?(?=[\\s>])/g, '');
     const wraps = temp.querySelectorAll('.tus-audio-wrap');
     for (let i = 0; i < wraps.length; i++) {
       const wrap = wraps[i];
@@ -193,6 +198,8 @@ ${PASTED_HTML_FILTER_SCRIPT}
         lastHeight = height;
         post({ type: 'height', height: height });
       }
+      pictures.refreshTools();
+      reportCaret(false);
     });
   }
 
@@ -202,11 +209,12 @@ ${PASTED_HTML_FILTER_SCRIPT}
     const selection = window.getSelection();
     if (!selection || !selection.rangeCount || !editor.contains(selection.focusNode)) return null;
     const range = document.createRange();
-    range.setStart(selection.focusNode, selection.focusOffset);
+    const node = selection.focusNode;
+    // WebKit can keep the old offset for a moment after the field's HTML was replaced under it.
+    range.setStart(node, Math.min(selection.focusOffset, (node.nodeType === 3 ? node.length : node.childNodes.length) || 0));
     range.collapse(true);
     const rects = range.getClientRects();
     if (rects.length) return rects[rects.length - 1];
-    const node = selection.focusNode;
     const at = node.nodeType === 1 ? (node.childNodes[selection.focusOffset] || node) : node.parentElement;
     if (!at || !at.getBoundingClientRect) return null;
     const box = at.getBoundingClientRect();
@@ -295,23 +303,20 @@ ${PASTED_HTML_FILTER_SCRIPT}
   // The web host reads the field straight from this document before it saves: the message for
   // the last keystroke can still be queued behind the click that saves.
   window.__tusEditorReadHtml = function () {
-    return { html: cleanForExport(editor.innerHTML), seq: changeSeq };
+    const reading = { html: cleanForExport(editor.innerHTML), seq: changeSeq };
+    // Something pasted is still on its way in: the host flushes and reads again.
+    if (pictures.isPending()) reading.pending = true;
+    return reading;
   };
 
   // The native host cannot read this document synchronously, so before it saves it sends a token
   // and waits for it to come back (lib/editorFlushBarrier.ts). Messages arrive in the order they
   // were posted, so every edit reported before this answer has reached the host by then.
-  // A paste is filtered and inserted a turn after its event (see the paste listener); until it
-  // has landed, the field has not said its last word, so the answer to a flush waits for it.
-  let pendingPastes = 0;
-  const heldFlushTokens = [];
-  window.__tusEditorFlush = function (token) {
-    if (pendingPastes > 0) {
-      heldFlushTokens.push(token);
-      return;
-    }
-    post({ type: 'flushed', token: token });
-  };
+  // A paste is filtered, and its pictures stored, after its event (lib/fieldPictureScript.ts);
+  // until that has landed the field has not said its last word, so the answer waits for it.
+  window.__tusEditorFlush = function (token) { pictures.answerFlush(token); };
+  window.__tusEditorPictureStored = function (id, filename) { pictures.stored(id, filename); };
+  window.__tusEditorPicture = function (request) { pictures.change(request || {}); };
 
   window.__tusEditorReplaceSelectionText = function (text) {
     bridge.replaceSelectionText(text);
@@ -330,10 +335,95 @@ ${PASTED_HTML_FILTER_SCRIPT}
   // gives this document opens the keyboard. When the field is not already being typed in, it is
   // focused only for the insertion, with inputmode none (no on-screen keyboard), and let go again;
   // the caret stays saved for the next insertion.
-  window.__tusEditorInsertHtml = function (html, options) {
-    const quiet = !!(options && options.focus === false) && document.activeElement !== editor;
+  function quietly(action) {
+    const quiet = document.activeElement !== editor;
     if (quiet) editor.setAttribute('inputmode', 'none');
     try {
+      action();
+    } finally {
+      if (quiet) {
+        editor.blur();
+        editor.removeAttribute('inputmode');
+      }
+    }
+  }
+
+  // Whether the caret's line already holds something before the caret. A block inserted there is
+  // merged into that line by the browser, which dropped a callout's box and kept only its tint.
+  function lineHasContentBefore(range) {
+    let node = range.startContainer;
+    if (node.nodeType === 3) {
+      if (String(node.nodeValue || '').slice(0, range.startOffset).trim()) return true;
+      node = node.previousSibling || node.parentNode;
+      if (node && node.nodeType !== 3 && node.contains(range.startContainer)) return climb(node);
+    } else {
+      const before = node.childNodes[range.startOffset - 1];
+      if (!before) return climb(node);
+      node = before;
+    }
+    return siblingsHaveContent(node);
+
+    function climb(element) {
+      while (element && element !== editor && !isBlock(element)) {
+        if (element.previousSibling) return siblingsHaveContent(element.previousSibling);
+        element = element.parentNode;
+      }
+      return false;
+    }
+    function siblingsHaveContent(from) {
+      for (let walk = from; walk; walk = walk.previousSibling) {
+        if (walk.nodeType === 3) {
+          if (String(walk.nodeValue || '').trim()) return true;
+        } else if (walk.nodeType === 1) {
+          if (walk.tagName === 'BR' || isBlock(walk)) return false;
+          if (walk.tagName === 'IMG' || String(walk.textContent || '').trim() || walk.querySelector('img, audio, video')) return true;
+        }
+      }
+      return from && from.parentNode ? climb(from.parentNode) : false;
+    }
+    function isBlock(element) {
+      return /^(?:P|DIV|UL|OL|LI|TABLE|THEAD|TBODY|TR|TD|TH|H[1-6]|BLOCKQUOTE|PRE|HR)$/.test(element.tagName);
+    }
+  }
+
+  // A box or a table goes on a line of its own. What was selected moves into it (its first cell)
+  // instead of being replaced by it, and the caret waits there for the rest.
+  function insertBlock(html) {
+    restoreSelection();
+    const selection = window.getSelection();
+    if (!selection || !selection.rangeCount) return;
+    const range = selection.getRangeAt(0);
+    const temp = exportDocument.createElement('div');
+    temp.innerHTML = html;
+    const block = temp.firstElementChild;
+    if (!block) return;
+    const target = block.querySelector('th, td') || block.querySelector('div') || block;
+    const holder = document.createElement('div');
+    if (!range.collapsed) holder.appendChild(range.cloneContents());
+    const selected = holder.innerHTML;
+    target.innerHTML = selected || '<br>';
+    target.setAttribute('data-tus-caret', '');
+    const blockHtml = (lineHasContentBefore(range) ? '<br>' : '') + temp.innerHTML;
+    bridge.editDocument(function () { return document.execCommand('insertHTML', false, blockHtml); });
+    const landed = editor.querySelector('[data-tus-caret]');
+    if (landed) {
+      landed.removeAttribute('data-tus-caret');
+      const caret = document.createRange();
+      caret.selectNodeContents(landed);
+      caret.collapse(!selected);
+      selection.removeAllRanges();
+      selection.addRange(caret);
+    }
+    initAudioControls();
+    emitChange();
+  }
+
+  window.__tusEditorInsertHtml = function (html, options) {
+    if (options && options.block) {
+      insertBlock(typeof html === 'string' ? html : html.html);
+      return;
+    }
+    const insert = function () {
       restoreSelection();
       let processedHtml = html;
       if (html && typeof html === 'object') {
@@ -349,13 +439,25 @@ ${PASTED_HTML_FILTER_SCRIPT}
       bridge.editDocument(function () { return document.execCommand('insertHTML', false, processedHtml); });
       initAudioControls();
       emitChange();
-    } finally {
-      if (quiet) {
-        editor.blur();
-        editor.removeAttribute('inputmode');
-      }
-    }
+    };
+    if (options && options.focus === false) quietly(insert);
+    else insert();
   };
+
+  const pictures = createTusFieldPictures({
+    editor: editor,
+    editable: editable,
+    asPng: !!config.pasteImagesAsPng,
+    optionsLabel: String(config.pictureOptionsLabel || ''),
+    post: post,
+    saveSelection: saveSelection,
+    // A picture can land after the learner has moved on; it must not pull the keyboard back up.
+    insert: function (html) { window.__tusEditorInsertHtml(html, { focus: false }); },
+    edit: function (action) { bridge.editDocument(action); },
+    showable: showableHtml,
+    changed: emitChange,
+    quietly: quietly
+  });
 
   window.__tusEditorWrapSelection = function (prefix, suffix) {
     restoreSelection();
@@ -421,6 +523,7 @@ ${PASTED_HTML_FILTER_SCRIPT}
       if (cleanForExport(editor.innerHTML) === html) return;
       editor.innerHTML = showableHtml(html);
     }
+    pictures.hideTools();
     initAudioControls();
     bridge.clearSavedRange();
     reportHeight();
@@ -432,6 +535,7 @@ ${PASTED_HTML_FILTER_SCRIPT}
       document.activeElement.blur();
     }
     editor.blur();
+    pictures.hideTools();
   };
   editor.addEventListener('input', function () { bridge.noteEdit('typing'); emitChange(); });
   // A hardware keyboard is the second way this editor is driven, so the shortcut table is the
@@ -483,77 +587,39 @@ ${PASTED_HTML_FILTER_SCRIPT}
       event.preventDefault();
       return;
     }
-    // Anki stores every pasted picture as media: as PNG with "Paste clipboard images as PNG",
+    // Every pasted picture is stored as media: as PNG with "Paste clipboard images as PNG",
     // otherwise as JPEG (EDT-7). Nothing is left for the sanitizer to turn into src="#".
-    const asPng = !!config.pasteImagesAsPng;
-    const items = Array.from((event.clipboardData && event.clipboardData.items) || [])
+    const files = Array.from((event.clipboardData && event.clipboardData.items) || [])
       .filter(function (item) { return item.kind === 'file' && /^image\\//i.test(item.type || ''); });
-    if (!items.length) {
-      // Text copied from a page arrives dressed in that page's fonts, sizes and colours, which
-      // the paste filter (lib/pastedHtmlScript.ts) takes off. It runs here, inside the field, so
-      // nothing has to travel to the app and back before the text is in. A paste that carries
-      // plain text only is left to the browser.
-      let pastedHtml = '';
-      let pastedText = '';
-      try {
-        pastedHtml = (event.clipboardData && event.clipboardData.getData('text/html')) || '';
-        pastedText = (event.clipboardData && event.clipboardData.getData('text/plain')) || '';
-      } catch (error) {
-        pastedHtml = '';
-      }
-      if (!pastedHtml || pastedHtml.length > 2000000) return;
-      const filtered = pasteFilter.fieldHtml(pastedHtml, pastedText);
-      if (!filtered) return;
+    // Text copied from a page arrives dressed in that page's fonts, sizes and colours, which the
+    // paste filter (lib/pastedHtmlScript.ts) takes off. It runs here, inside the field, so nothing
+    // has to travel to the app and back before the text is in. A paste that carries plain text
+    // only is left to the browser.
+    let pastedHtml = '';
+    let pastedText = '';
+    try {
+      pastedHtml = (event.clipboardData && event.clipboardData.getData('text/html')) || '';
+      pastedText = (event.clipboardData && event.clipboardData.getData('text/plain')) || '';
+    } catch (error) {
+      pastedHtml = '';
+    }
+    const embedded = pictures.extractEmbedded(pastedHtml);
+    if (embedded.html.length > 2000000) embedded.html = '';
+    // Word, Excel and PowerPoint put a picture of the copied text beside the text itself; the
+    // words are what was copied. Markup without words (a picture copied from a page) is a picture.
+    const words = files.length ? pasteFilter.sanitize(embedded.html).replace(/<[^>]+>|&nbsp;|\\s/g, '') : '';
+    if (files.length && !words) {
       event.preventDefault();
       saveSelection();
-      // The text goes in on the next turn of the document's own loop, outside the paste event,
-      // at the caret saved above: the way every other insertion reaches the field. A save's
-      // flush that arrives in between is answered only once the text is in, so pasting and
-      // pressing save at once still saves the pasted text (checked on the iPhone simulator,
-      // where the save had already taken the field's focus when the text went in).
-      pendingPastes += 1;
-      setTimeout(function () {
-        try {
-          window.__tusEditorInsertHtml(filtered);
-        } finally {
-          pendingPastes -= 1;
-          if (pendingPastes === 0) {
-            heldFlushTokens.splice(0).forEach(function (token) { post({ type: 'flushed', token: token }); });
-          }
-        }
-      }, 0);
+      pictures.addFiles(files.map(function (item) { return item.getAsFile(); }));
       return;
     }
+    if (!embedded.html) return;
+    const filtered = pasteFilter.fieldHtml(embedded.html, pastedText);
+    if (!filtered) return;
     event.preventDefault();
     saveSelection();
-    items.forEach(function (item) {
-      const file = item.getAsFile();
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function () {
-        const image = new Image();
-        image.onload = function () {
-          const canvas = document.createElement('canvas');
-          const sourceWidth = image.naturalWidth || image.width;
-          const sourceHeight = image.naturalHeight || image.height;
-          const maxDimension = 4096;
-          const scale = Math.min(1, maxDimension / Math.max(sourceWidth, sourceHeight));
-          canvas.width = Math.max(1, Math.round(sourceWidth * scale));
-          canvas.height = Math.max(1, Math.round(sourceHeight * scale));
-          const context = canvas.getContext('2d');
-          if (!context || !canvas.width || !canvas.height) return;
-          if (!asPng) {
-            // JPEG has no transparency; a transparent area would otherwise turn black.
-            context.fillStyle = '#ffffff';
-            context.fillRect(0, 0, canvas.width, canvas.height);
-          }
-          context.drawImage(image, 0, 0, canvas.width, canvas.height);
-          post({ type: 'pasteImage', dataUrl: asPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.9) });
-        };
-        image.src = String(reader.result || '');
-      };
-      reader.readAsDataURL(file);
-    });
+    pictures.insertPasted(filtered, embedded.pictures);
   });
   // The focused field owns the toolbar, so its state is always resent: the previous field's
   // reading is still what the toolbar shows, and a deduplicated report would leave it there.

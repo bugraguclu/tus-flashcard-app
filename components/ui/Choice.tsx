@@ -153,12 +153,17 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
     const pillX = useRef(new Animated.Value(0)).current;
     const pillWidth = useRef(new Animated.Value(0)).current;
     const placedFor = useRef<T | null>(null);
+    const sliding = useRef(false);
     const chosen = layouts[value];
     const hasChoice = options.some((option) => option.value === value);
 
     useEffect(() => {
         if (!chosen) return undefined;
-        const slide = placedFor.current !== null && placedFor.current !== value && !reduceMotion;
+        // The chosen label turns semibold, so its segment is measured again just after the slide
+        // began. That slide goes on to the corrected place: a value set right after a native
+        // animation is stopped is overwritten by where the animation was, and on iPhone the pill
+        // stayed under the previous choice.
+        const slide = placedFor.current !== null && !reduceMotion && (placedFor.current !== value || sliding.current);
         placedFor.current = value;
         if (!slide) {
             pillX.setValue(chosen.x);
@@ -173,7 +178,8 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
             Animated.timing(pillX, { ...timing, toValue: chosen.x, useNativeDriver: NATIVE_DRIVER }),
             Animated.timing(pillWidth, { ...timing, toValue: chosen.width, useNativeDriver: false }),
         ]);
-        animation.start();
+        sliding.current = true;
+        animation.start(({ finished }) => { if (finished) sliding.current = false; });
         return () => animation.stop();
     }, [chosen?.x, chosen?.width, value, reduceMotion, pillX, pillWidth]); // eslint-disable-line react-hooks/exhaustive-deps
 

@@ -28,6 +28,7 @@ export interface EditorToolActions {
     openFontFamilyPicker: () => void;
     openInlineFontSizePicker: () => void;
     openLineSpacingPicker: () => void;
+    openAttachMenu: () => void;
     openTablePicker: () => void;
     openLinkEditor: () => void;
     openCalloutPicker: () => void;
@@ -188,6 +189,11 @@ export function buildEditorTools(l: EditorI18n['l'], actions: EditorToolActions)
             icon: 'lineSpacing',
             label: l('Satır aralığı', 'Line spacing'),
             onPress: actions.openLineSpacingPicker,
+        },
+        attach: {
+            icon: 'attach',
+            label: l('Görsel veya dosya ekle', 'Add picture or file'),
+            onPress: actions.openAttachMenu,
         },
         table: {
             icon: 'table',

@@ -24,6 +24,7 @@ import {
     lineHeightStyleValue,
     linkHtml,
     nextCaseMode,
+    normalizeLinkUrl,
     stepFontSize,
     tableHtml,
     type EditorCaseMode,
@@ -56,7 +57,9 @@ import { getAllDecks, getDeck, getDeckByName, createOrSelectDeck } from '../lib/
 import { safeExternalCallbackUrl } from '../lib/externalLinking';
 import { goBackOr } from '../lib/backNavigation';
 import { BUILTIN_NOTE_TYPES, isLegacyTusNoteType, type AnkiCard, type Note, type NoteTypeField } from '../lib/models';
-import MediaAttachButton from '../components/MediaAttachButton';
+import MediaAttachButton, { type MediaAttachButtonHandle } from '../components/MediaAttachButton';
+import { afterDialogGone } from '../components/editor/afterDialogGone';
+import { FieldPictureSheet } from '../components/editor/FieldPictureSheet';
 import ImageOcclusionFieldPanel from '../components/image-occlusion/ImageOcclusionFieldPanel';
 import { imageOcclusionFields } from '../lib/imageOcclusionNoteType';
 import { isMultipleChoiceNoteType, MULTIPLE_CHOICE_ANSWER_FIELD, MULTIPLE_CHOICE_LETTERS, multipleChoiceProblem } from '../lib/multipleChoiceNoteType';
@@ -64,6 +67,7 @@ import { MultipleChoiceAnswerField } from '../components/editor/MultipleChoiceAn
 import { parseOcclusionField } from '../lib/imageOcclusion';
 import RichTextEditor, {
     type RichTextEditorHandle,
+    type FieldPicture,
     type RichTextCommand,
 } from '../components/RichTextEditor';
 import { isCatalogCard, isCatalogCopyRestricted, isCatalogDeck, isPaidCatalogUnlocked } from '../lib/catalogProtection';
@@ -387,6 +391,12 @@ function EditorScreen() {
 
     const [activeFieldIndex, setActiveFieldIndex] = useState<number>(0);
     const fieldEditorRefs = useRef<(RichTextEditorHandle | null)[]>([]);
+    // The line being typed stays above the keyboard, however low its field is.
+    const attachButtonRefs = useRef<(MediaAttachButtonHandle | null)[]>([]);
+    // The picture whose options are open, and the field it sits in; the field outlives the sheet,
+    // which applies its change once it has gone.
+    const [tappedPicture, setTappedPicture] = useState<FieldPicture | null>(null);
+    const tappedPictureFieldRef = useRef(0);
     const toolbarScrollRef = useRef<ScrollView>(null);
     const { scrollProps: caretScrollProps, handleCaretMove } = useCaretReveal();
 
@@ -750,8 +760,24 @@ function EditorScreen() {
         getActiveEditor()?.runCommand(command, value);
     };
 
-    const insertEditorHtml = (html: string) => {
-        getActiveEditor()?.insertHtml(html);
+    const insertEditorHtml = (html: string, options?: { block?: boolean }) => {
+        getActiveEditor()?.insertHtml(html, options);
+    };
+
+    const reportPictureFailure = (failed: number, total: number) => {
+        if (total === 0) {
+            alert(
+                l('Dosya eklenmedi', 'File not added'),
+                l('Alana yalnızca görsel bırakabilirsin. Diğer dosyaları ataş düğmesiyle ekle.', 'Only pictures can be dropped into a field. Add other files with the paper-clip button.'),
+            );
+            return;
+        }
+        alert(
+            l('Görsel eklenemedi', 'Picture not added'),
+            failed === total
+                ? l('Görsel kaydedilemedi. Ataş düğmesiyle eklemeyi dene.', 'The picture could not be stored. Try adding it with the paper-clip button.')
+                : l(`${failed} görsel kaydedilemedi; diğerleri eklendi.`, `${failed} of the pictures could not be stored; the others were added.`),
+        );
     };
 
     const applyFontSize = (size: EditorFontSize) => {
@@ -793,7 +819,8 @@ function EditorScreen() {
 
     const openLinkEditor = () => {
         Keyboard.dismiss();
-        setLinkDraft({ url: '', label: '' });
+        // The selected text is what the link will be put on, so it is already filled in.
+        setLinkDraft({ url: '', label: formatState.selectionText.replace(/\s+/g, ' ').trim() });
         setShowLinkEditor(true);
     };
 
@@ -806,7 +833,13 @@ function EditorScreen() {
             );
             return;
         }
-        runAfterFormattingDialogClose(() => setShowLinkEditor(false), () => insertEditorHtml(html));
+        const selected = formatState.selectionText.replace(/\s+/g, ' ').trim();
+        const url = normalizeLinkUrl(linkDraft.url);
+        runAfterFormattingDialogClose(() => setShowLinkEditor(false), () => {
+            // Text that was selected and left as it was keeps its own formatting inside the link.
+            if (url && selected && linkDraft.label.trim() === selected) runEditorCommand('createLink', url);
+            else insertEditorHtml(html);
+        });
     };
 
     const openCreateToolbarButton = () => {
@@ -948,9 +981,7 @@ function EditorScreen() {
 
     const runAfterFormattingDialogClose = (close: () => void, action: () => void) => {
         close();
-        // iOS keeps a transparent native modal layer alive during dismissal. Waiting for the
-        // transition preserves the WebView selection and makes menu-driven formatting reliable.
-        setTimeout(action, Platform.OS === 'ios' ? 180 : 0);
+        afterDialogGone(action);
     };
 
     const openCardTemplates = () => {
@@ -1285,16 +1316,18 @@ function EditorScreen() {
         openFontFamilyPicker: () => { Keyboard.dismiss(); setShowFontFamilyPicker(true); },
         openInlineFontSizePicker: () => setShowInlineFontSizePicker(true),
         openLineSpacingPicker: () => { Keyboard.dismiss(); setShowLineSpacingPicker(true); },
+        openAttachMenu: () => attachButtonRefs.current[fieldEditorRefs.current[activeFieldIndex] ? activeFieldIndex : 0]?.open(),
         openTablePicker: () => { Keyboard.dismiss(); setShowTablePicker(true); },
         openLinkEditor,
         openCalloutPicker: () => { Keyboard.dismiss(); setShowCalloutPicker(true); },
         openMathPicker: () => setShowMathPicker(true),
         openHtmlSource: () => {
             Keyboard.dismiss();
-            void flushFieldEdits();
-            const currentVal = fieldValuesRef.current[activeFieldIndex] ?? '';
-            setHtmlEditorValue(currentVal);
-            setShowHtmlEditor(true);
+            // Opened with the last keystroke still on its way, the source would overwrite it on save.
+            void flushFieldEdits().then(() => {
+                setHtmlEditorValue(fieldValuesRef.current[activeFieldIndex] ?? '');
+                setShowHtmlEditor(true);
+            });
         },
     });
 
@@ -1460,6 +1493,7 @@ function EditorScreen() {
                                             <PinIcon color={isPinned ? colors.accent : colors.textMuted} />
                                         </IconButton>
                                         <MediaAttachButton
+                                            ref={(el) => { attachButtonRefs.current[index] = el; }}
                                             onBeforeOpen={dismissEditorKeyboard}
                                             // The attachment goes in at the caret with the keyboard left down.
                                             onInsert={(snippet) => fieldEditorRefs.current[index]?.insertHtml(snippet, { focus: false })}
@@ -1504,6 +1538,13 @@ function EditorScreen() {
                                     else if (shortcut === 'changeCase') cycleTextCase();
                                     else if (shortcut === 'save') void handleSave();
                                 }}
+                                onPicturePress={(picture) => {
+                                    dismissEditorKeyboard();
+                                    tappedPictureFieldRef.current = index;
+                                    setTappedPicture(picture);
+                                }}
+                                pictureOptionsLabel={l('Görsel seçenekleri', 'Picture options')}
+                                onPictureFailed={reportPictureFailure}
                                 placeholder={placeholder}
                                 colors={colors}
                                 fontSize={fieldFontSize}
@@ -1572,10 +1613,11 @@ function EditorScreen() {
                         // As in Anki, the cloze goes into the field being edited and is numbered over
                         // every field of the note; a long press reuses the highest number (EDT-3).
                         if (!selectedNoteType) return;
-                        void flushFieldEdits();
                         const targetIndex = fieldEditorRefs.current[activeFieldIndex] ? activeFieldIndex : clozeFieldIndex(selectedNoteType);
                         const targetEditor = fieldEditorRefs.current[targetIndex] ?? getActiveEditor();
-                        targetEditor?.runCommand('cloze', String(nextClozeNumber(fieldValuesRef.current, same)));
+                        void flushFieldEdits().then(() => {
+                            targetEditor?.runCommand('cloze', String(nextClozeNumber(fieldValuesRef.current, same)));
+                        });
                     }}
                     customButtons={customToolbarButtons}
                     onCustomButtonPress={(button) => wrapEditorSelection(button.prefix, button.suffix)}
@@ -1601,6 +1643,12 @@ function EditorScreen() {
             )}
             </KeyboardAvoidingView>
             <View style={[{ height: insets.bottom, backgroundColor: colors.bgCard }, { pointerEvents: 'none' }]} />
+
+            <FieldPictureSheet
+                picture={tappedPicture}
+                onClose={() => setTappedPicture(null)}
+                onChange={(change) => fieldEditorRefs.current[tappedPictureFieldRef.current]?.changePicture(change)}
+            />
 
             <EditorOverflowMenu
                 visible={showOverflowMenu}
@@ -1633,7 +1681,7 @@ function EditorScreen() {
                 visible={showTablePicker}
                 onInsertTable={(rows, columns) => runAfterFormattingDialogClose(
                     () => setShowTablePicker(false),
-                    () => insertEditorHtml(tableHtml(rows, columns)),
+                    () => insertEditorHtml(tableHtml(rows, columns), { block: true }),
                 )}
                 onClose={() => setShowTablePicker(false)}
                 styles={styles}
@@ -1645,7 +1693,7 @@ function EditorScreen() {
                 visible={showCalloutPicker}
                 onInsertCallout={(tone) => runAfterFormattingDialogClose(
                     () => setShowCalloutPicker(false),
-                    () => insertEditorHtml(calloutHtml(tone)),
+                    () => insertEditorHtml(calloutHtml(tone), { block: true }),
                 )}
                 onClose={() => setShowCalloutPicker(false)}
                 styles={styles}

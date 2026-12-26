@@ -35,6 +35,20 @@ describe('EditorFlushBarrier', () => {
         expect(done).toBe(true);
     });
 
+    it('gives a field that is still storing a pasted picture more time, but not forever', async () => {
+        vi.useFakeTimers();
+        const barrier = new EditorFlushBarrier(400);
+        let token = 0;
+        let done = false;
+        void barrier.request((sent) => { token = sent; }).then(() => { done = true; });
+        barrier.extend(token, 15_000);
+        barrier.extend(token + 1, 15_000);
+        await vi.advanceTimersByTimeAsync(14_999);
+        expect(done).toBe(false);
+        await vi.advanceTimersByTimeAsync(1);
+        expect(done).toBe(true);
+    });
+
     it('does not wait on a field it could not reach, and releases every wait on unmount', async () => {
         const barrier = new EditorFlushBarrier();
         await barrier.request(() => { throw new Error('no WebView'); });
