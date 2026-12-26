@@ -487,8 +487,8 @@ Medya imzalı URL arayüzünün arkasında tutulur. Türkiye'de barındırılır
   - **Türkiye'de barındırmak bu yükü yalnızca koleksiyon verisi için kaldırır.** RevenueCat (ABD; satın alma için bugün zaten kullanılıyor) ve yurt dışındaki bir e-posta servisi yine aktarım sayılır ve standart sözleşme gerektirir.
   - Cloudflare R2 kullanılırsa medya da yurt dışına gider.
   - Bu konu hukukçuya sorulmalı.
-- **Metinler:** Aydınlatma metni ve `docs/privacy.html` güncellenmeli. Bugünkü "koleksiyon sunucuya gitmez" cümlesi değişecek.
-- **App Store gizlilik etiketi:** Ad, E-posta ve Kullanıcı Kimliği'ne Kullanıcı İçeriği (fotoğraf, ses, diğer) eklenir. Amaç uygulama işlevi, veri kullanıcıya bağlı, izleme yok.
+- **Metinler:** `docs/privacy.html` ve sitenin gizlilik sayfası eşitlemeyi, silme sonrasında kalanları ve yedek süresini anlatır (26 Aralık 2026).
+- **App Store gizlilik etiketi:** Ad, E-posta ve Kullanıcı Kimliği'ne Kullanıcı İçeriği (fotoğraf, ses, diğer), Ürün Etkileşimi (cevap kaydı, Kronometre) ve Cihaz Kimliği eklendi. Amaç uygulama işlevi, veri kullanıcıya bağlı, izleme yok. Hangi nesnenin hangi türe girdiği `scripts/privacyManifest.ts` içindedir; yeni bir nesne türü orada sınıflandırılmadan `npm run verify:ios` geçmez.
 - **Silme ve dışa aktarma:** Hesap silinince canlı veri hemen, yedeklerdeki kopya en geç 30 günde silinir. "Verilerimi indir" mevcut yedek biçimiyle verilir.
 
 ## 13. Yol haritası
@@ -571,6 +571,7 @@ Zamanlama, cevap kaydı, içe aktarma ve geri yükleme AGENTS'ta veri güvenliğ
 
 - Faz 4: BKA erişim hakkının sunucudan verilmesi; webde katalog kurulu değilse katalog ilerlemesi park edilip kurulunca uygulanır.
 - Aynı kart iki cihazda çevrimdışı cevaplanınca `reps`/`lapses`/FSRS belleğinin birleşmiş cevap kaydından yeniden hesaplanması (§6.4 son satırlar) yok; zamanlama son cevaplayan cihazdan gelir, cevap kaydında iki cevap da durur.
+- Silinen nesnenin içeriği §6.3'teki gibi 30 gün sonra temizlenmiyor: sunucu yalnızca `del` işaretini yazar, not metni hesap silinene kadar koleksiyon dosyasında kalır. Gizlilik metinleri bunu böyle söyler; temizlik eklenince güncellenmeli.
 - "Bu cihazdakini at, hesaptakini indir" seçeneği yok; ilk bağlanma her zaman birleştirir.
 - Senkronlanan `timeZone` ayarı (§7.7), HttpOnly çerezli web oturumu (§14.2) ve 180 günlük silme izi temizliği (§6.3) yok. Sunucu yedekleri 5 Aralık 2026'da eklendi (§8.5).
 - Sunucu yayında değil (Faz 0); gizlilik metni (`docs/privacy.html`) eşitlemeyi anlatacak şekilde güncellendi, ama barındırma yeri ve KVKK aktarım bildirimi (§12) hukukçuyla netleştirilmeli.

@@ -85,7 +85,7 @@ metni ve gerçek paket kurulumu görünmeli ve nihai set fiziksel iPhone’da ko
 
 - Medical or Treatment Information: `Frequent` (kartlarda tedavi/ilaç bilgisi bulunabilir)
 - Unrestricted Web Access: `No` (bağlantılar sistem tarayıcısında açılır; uygulama bir web tarayıcısı değildir)
-- User-Generated Content: `No` (kartlar cihazda özeldir, toplulukta yayımlanmaz)
+- User-Generated Content: `No` (kartlar kişiye özeldir; eşitleme açılırsa yalnızca kişinin kendi hesabında durur, toplulukta yayımlanmaz)
 - Diğer şiddet/cinsellik/kumar/sosyal özellikler: gerçek içerik taramasıyla yanıtlanmalı
 - Beklenen küresel derecelendirme: `16+`
 - Regulated Medical Device: `No`
