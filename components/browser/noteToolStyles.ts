@@ -33,6 +33,8 @@ export function createNoteToolStyles(colors: ColorScheme) {
             borderBottomWidth: StyleSheet.hairlineWidth,
             borderBottomColor: colors.borderLight,
         },
+        // How many notes share it: small, so the question keeps the room.
+        groupCount: { fontSize: FontSize.xs },
         // The shared value is a whole question: body text, so two lines hold more of it.
         groupValue: { fontWeight: '400', fontSize: FontSize.sm, lineHeight: 19 },
     });
