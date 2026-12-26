@@ -60,6 +60,14 @@ describe('what the Live Activity says', () => {
         expect(content(resumed, START + 35 * MIN).timerStartMs).toBe(START + 10 * MIN);
     });
 
+    it('names the end still ahead when a programme is studied straight through', () => {
+        const program = { mode: 'sessions' as const, studyMinutes: [50, 40], breakMinutes: [10] };
+        const planned = { ...studying(), program };
+        expect(content(planned, START).endMs).toBe(START + 50 * MIN);
+        expect(content(planned, START + 60 * MIN).endMs).toBe(START + 90 * MIN);
+        expect(content(planned, START + 100 * MIN).endMs).toBe(START + 90 * MIN);
+    });
+
     it('asks about a forgotten stopwatch when no block end is ahead', () => {
         expect(content(studying(), START, OFF)).toMatchObject({ endMs: null, staleMs: START + FORGOTTEN_PHASE_MS, staleLabel: 'Kronometre hâlâ açık' });
         // The block is over: the end keeps its words and the next redraw is the forgotten one.

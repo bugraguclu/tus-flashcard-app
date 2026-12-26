@@ -14,7 +14,7 @@ import {
     forgottenAtMs,
     formatStopwatchClock,
     looksForgotten,
-    nextStopwatchAlert,
+    stopwatchAlerts,
     type RunningStopwatch,
     type StopwatchPrefs,
 } from './stopwatch';
@@ -34,7 +34,9 @@ export function stopwatchActivityContent(
 ): StudyActivityContent {
     const l = (turkish: string, english: string) => (locale === 'tr' ? turkish : english);
     const onBreak = state.phase === 'break';
-    const endMs = nextStopwatchAlert(state, prefs)?.atMs ?? null;
+    // A programme studied straight through has one end after another: show the one still ahead.
+    const ends = stopwatchAlerts(state, prefs).filter((alert) => alert.kind !== 'breakOver').map((alert) => alert.atMs);
+    const endMs = ends.find((atMs) => atMs > nowMs) ?? ends[ends.length - 1] ?? null;
     const status = onBreak ? l('Mola', 'Break') : l('Çalışma', 'Study');
     return {
         onBreak,
