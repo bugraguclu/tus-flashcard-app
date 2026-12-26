@@ -272,8 +272,9 @@ Ekrandan çıkılsa, telefon kilitlense veya uygulama kapatılsa da kronometre �
 etmektedir. Süre başlangıç anından hesaplandığı için kayıp oluşmamakta, moladaysa mola süresi de
 işlemeye devam etmektedir.
 
-- Kronometre ekranı dışında kronometrenin çalıştığını gösteren bir yer bulunmamaktadır ve
-  kronometre kendiliğinden durmamakta veya molaya geçmemektedir. Bitirilmesi unutulan bir oturum
+- iPhone'da çalışan kronometre kilit ekranında, Dynamic Island bulunan modellerde ise ekranın
+  üstünde de görünmektedir (bkz. [Kilit ekranında kronometre](#lock-screen)). Kronometre
+  kendiliğinden durmamakta veya molaya geçmemektedir. Bitirilmesi unutulan bir oturum
   **Sonlandır** ile bitirilmektedir. Dört saat dokunulmayınca açık kalıp kalmadığı sorulmaktadır (bkz. [Bitirmek](#finish));
   daha kısa bir unutmada oturum bitirildikten sonra **•••** › **Düzenle** ile düzeltilmelidir.
 - Bir oturum başladığı çalışma gününe yazılmaktadır. Gün dönümünden önce başlayıp hâlâ çalışan
@@ -282,6 +283,23 @@ işlemeye devam etmektedir.
   azalmamaktadır.
 - Kaydedilmiş oturumlar ve Kronometre ayarları TusAnkim yedeklerine girmektedir; çalışmakta olan
   kronometre girmemektedir. Bkz. [Yedekler ve bakım](15-backups-and-maintenance.md).
+
+<a id="lock-screen"></a>
+### Kilit ekranında kronometre
+
+Kronometre çalışırken kilit ekranında dersin adı, işleyen süre ve bloğun bitiş saati
+gösterilmektedir. Molada süre moladan sayılmakta, o ana kadarki çalışma süresi yanında yer
+almaktadır. Blok veya mola bittiğinde bitiş saatinin yerinde **Çalışma süresi doldu** ya da **Mola
+süren bitti** yazmaktadır. Dokunulduğunda Kronometre açılır; oturum **Sonlandır** ile
+bitirildiğinde gösterim kalkmaktadır.
+
+- Gösterim kaydırılarak kaldırılırsa kronometre çalışmaya devam eder; gösterim bir sonraki molada
+  veya çalışma bloğunda yeniden çıkmaktadır.
+- iPhone bu gösterimi en geç sekiz saat sonra kendisi sonlandırmaktadır; kronometre bundan
+  etkilenmemektedir.
+- Gösterim, iPhone'un **Ayarlar** uygulamasında TusAnkim'in **Canlı Etkinlikler** anahtarıyla
+  kapatılabilmektedir. Kilit ekranında yalnızca dersin adı ve süreler yer almakta, çalışma notu
+  gösterilmemektedir.
 
 <a id="study-calendar"></a>
 ## Çalışma Takvimi

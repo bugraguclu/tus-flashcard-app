@@ -31,26 +31,34 @@ import {
     syncStopwatchAlert,
     type StopwatchAlertCopy,
 } from '../lib/stopwatchNotifications';
+import { syncStopwatchActivity } from '../lib/stopwatchActivitySync';
+import type { SupportedLocale } from '../lib/i18n';
 
 /**
  * The Kronometre's live state: preferences, the running stopwatch and a clock that ticks every
  * second while it runs. Every change is written through to storage at once, so leaving the
  * screen, locking the phone or closing the app never loses a running session, and the block
- * reminder is rescheduled with it.
+ * reminder and the lock screen's Live Activity follow it.
  */
-export function useStopwatch(buildAlertCopy: (state: RunningStopwatch, prefs: StopwatchPrefs) => StopwatchAlertCopy) {
+export function useStopwatch(
+    buildAlertCopy: (state: RunningStopwatch, prefs: StopwatchPrefs) => StopwatchAlertCopy,
+    locale: SupportedLocale,
+) {
     const [prefs, setPrefs] = useState<StopwatchPrefs>(() => loadStopwatchPrefs());
     const [running, setRunning] = useState<RunningStopwatch | null>(() => loadRunningStopwatch());
     const [nowMs, setNowMs] = useState(() => Date.now());
     const activeWrite = useRef(false);
     const copyRef = useRef(buildAlertCopy);
     copyRef.current = buildAlertCopy;
+    const localeRef = useRef(locale);
+    localeRef.current = locale;
 
     const syncAlert = useCallback((state: RunningStopwatch | null, nextPrefs: StopwatchPrefs) => {
         const task = state
             ? syncStopwatchAlert(state, nextPrefs, copyRef.current(state, nextPrefs))
             : cancelStopwatchAlert();
         void task.catch((error) => console.warn('[Stopwatch] reminder sync failed:', error));
+        void syncStopwatchActivity(state, nextPrefs, localeRef.current);
     }, []);
 
     // Storage is the source of truth: a restore, or the same collection open in another web tab,

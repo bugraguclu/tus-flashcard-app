@@ -4,7 +4,7 @@ import initSqlJs from 'sql.js';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createAppDb, type SyncDb } from '../test/sqljsHarness';
 
-const mocks = vi.hoisted(() => ({ db: null as any, active: null as null | ((state: string) => void), sync: vi.fn(), cancel: vi.fn(), flush: vi.fn(), readOnly: vi.fn() }));
+const mocks = vi.hoisted(() => ({ db: null as any, active: null as null | ((state: string) => void), sync: vi.fn(), cancel: vi.fn(), activity: vi.fn(), flush: vi.fn(), readOnly: vi.fn() }));
 vi.mock('./db', () => ({ getDB: () => mocks.db, flushDatabaseWrites: mocks.flush, readOnlyTabMessage: mocks.readOnly }));
 vi.mock('react-native', () => ({ AppState: { addEventListener: (_: string, listener: (state: string) => void) => {
     mocks.active = listener;
@@ -15,6 +15,7 @@ vi.mock('expo-router', async () => {
     return { useFocusEffect: (callback: () => void | (() => void)) => useEffect(callback, [callback]) };
 });
 vi.mock('./stopwatchNotifications', () => ({ syncStopwatchAlert: mocks.sync, cancelStopwatchAlert: mocks.cancel }));
+vi.mock('./stopwatchActivitySync', () => ({ syncStopwatchActivity: mocks.activity }));
 import { useStopwatch } from '../hooks/useStopwatch';
 import { loadRunningStopwatch, loadStopwatchPrefs, readStudySessionsForBackup, saveRunningStopwatch } from './stopwatchStore';
 import { startStopwatch, type StopwatchAlertCopy } from './stopwatch';
@@ -26,7 +27,7 @@ let SQL: Awaited<ReturnType<typeof initSqlJs>>;
 let db: SyncDb;
 let renderer: TestRenderer.ReactTestRenderer;
 let api: ReturnType<typeof useStopwatch>;
-function Harness() { api = useStopwatch(() => copy); return null; }
+function Harness() { api = useStopwatch(() => copy, 'tr'); return null; }
 
 beforeAll(async () => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -38,6 +39,7 @@ beforeEach(async () => {
     mocks.db = db = createAppDb(SQL);
     mocks.sync.mockReset().mockResolvedValue(undefined);
     mocks.cancel.mockReset().mockResolvedValue(undefined);
+    mocks.activity.mockReset().mockResolvedValue(undefined);
     mocks.flush.mockReset().mockResolvedValue(undefined);
     mocks.readOnly.mockReset().mockReturnValue(null);
     act(() => { renderer = TestRenderer.create(React.createElement(Harness)); });
@@ -49,6 +51,16 @@ afterEach(() => {
 });
 
 describe('live stopwatch actions', () => {
+    it('hands every change to the Live Activity, and its end when the session is finished', async () => {
+        await act(async () => { await api.start('Anatomi', 1, 'pass'); });
+        expect(mocks.activity.mock.lastCall).toMatchObject([{ subject: 'Anatomi', phase: 'study' }, {}, 'tr']);
+        vi.setSystemTime(T0 + 10 * MINUTE);
+        await act(async () => { await api.pause(); });
+        expect(mocks.activity.mock.lastCall?.[0]).toMatchObject({ phase: 'break' });
+        await act(async () => { await api.finish(); });
+        expect(mocks.activity.mock.lastCall?.[0]).toBeNull();
+    });
+
     it('uses the latest phase even when the same render starts, pauses, writes a note and resumes', async () => {
         const actions = api;
         await act(async () => { await actions.start('Anatomi', 2, 'video'); });
