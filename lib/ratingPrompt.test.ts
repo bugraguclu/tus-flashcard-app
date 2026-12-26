@@ -16,7 +16,7 @@ vi.mock('expo-constants', () => ({ default: { expoConfig: { version: '1.0.0' } }
 
 import { exportAllData, importAllData } from './backupData';
 import { isStudyHabit, parseRatingHistory, ratingRequestAllowed } from './ratingPrompt';
-import { appleReachable, RATING_HISTORY_KEY, readStudyHabit, requestRatingIfDue, startRatingHistory } from './ratingPromptStore';
+import { RATING_HISTORY_KEY, readStudyHabit, requestRatingIfDue, startRatingHistory } from './ratingPromptStore';
 import { reviewerRestKind } from './reviewerRest';
 import { SYNCED_SETTING_KEYS, SYNCED_SETTING_PREFIXES } from './sync/syncDb';
 
@@ -39,7 +39,7 @@ const stored = () => parseRatingHistory(h.db.getFirstSync('SELECT value FROM set
 function ask(options: Partial<Parameters<typeof requestRatingIfDue>[0]> = {}) {
     const requestReview = vi.fn(async () => {});
     const result = requestRatingIfDue({
-        rolloverHour: 4, stillCalm: () => true, version: '1.0.0', nowMs: START + 10 * DAY, reachable: async () => true,
+        rolloverHour: 4, stillCalm: () => true, version: '1.0.0', nowMs: START + 10 * DAY,
         loadStoreReview: async () => ({ isAvailableAsync: async () => true, requestReview }), ...options,
     });
     return result.then((asked) => ({ asked, calls: requestReview.mock.calls.length }));
@@ -111,21 +111,18 @@ describe('the request', () => {
         expect(await ask({ nowMs: START + 300 * DAY, version: '1.1.0' })).toEqual({ asked: true, calls: 1 });
     });
 
-    it('does not look for the network or the native module before the habit is there', async () => {
+    it('does not load the native module before the habit is there', async () => {
         startRatingHistory(START);
         study(2, 30);
-        const reachable = vi.fn(async () => true);
         const loadStoreReview = vi.fn();
-        expect((await ask({ reachable, loadStoreReview })).asked).toBe(false);
-        expect(reachable).not.toHaveBeenCalled();
+        expect((await ask({ loadStoreReview })).asked).toBe(false);
         expect(loadStoreReview).not.toHaveBeenCalled();
     });
 
-    it('leaves the version unspent when offline, in TestFlight, without the module or no longer calm', async () => {
+    it('leaves the version unspent in TestFlight, without the module or no longer calm', async () => {
         startRatingHistory(START);
         study(7, 30);
         const requestReview = vi.fn(async () => {});
-        expect((await ask({ reachable: async () => false })).asked).toBe(false);
         expect((await ask({ loadStoreReview: async () => ({ isAvailableAsync: async () => false, requestReview }) })).asked).toBe(false);
         expect((await ask({ loadStoreReview: async () => { throw new Error('Cannot find native module'); } })).asked).toBe(false);
         expect((await ask({ stillCalm: () => false })).asked).toBe(false);
@@ -144,14 +141,6 @@ describe('the request', () => {
         expect(await ask()).toEqual({ asked: false, calls: 0 });
         h.db = db;
         expect(stored()?.since).toBe(START);
-    });
-
-    it('takes a captive portal, an error page and no connection as unreachable', async () => {
-        const answer = (body: string, ok = true) => (async () => ({ ok, text: async () => body })) as unknown as typeof fetch;
-        expect(await appleReachable(answer('<BODY>Success</BODY>'))).toBe(true);
-        expect(await appleReachable(answer('Sign in to Wi-Fi'))).toBe(false);
-        expect(await appleReachable(answer('Success', false))).toBe(false);
-        expect(await appleReachable((async () => { throw new Error('offline'); }) as unknown as typeof fetch)).toBe(false);
     });
 });
 

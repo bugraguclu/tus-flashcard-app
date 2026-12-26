@@ -53,27 +53,6 @@ export function readStudyHabit(sinceMs: number, rolloverHour: number): StudyHabi
     return { days, answers };
 }
 
-const REACHABILITY_URL = 'https://www.apple.com/library/test/success.html';
-const REACHABILITY_TIMEOUT_MS = 3000;
-
-/**
- * Whether Apple can be reached. The prompt cannot send a rating offline, and iOS does not say so, so
- * a request made there would spend this version's only one. This is the page iOS itself checks a
- * Wi-Fi sign-in with; nothing about the learner is sent. It is read only when all else allows a request.
- */
-export async function appleReachable(fetchImpl: typeof fetch = fetch): Promise<boolean> {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), REACHABILITY_TIMEOUT_MS);
-    try {
-        const response = await fetchImpl(REACHABILITY_URL, { cache: 'no-store', credentials: 'omit', signal: controller.signal });
-        return response.ok && (await response.text()).includes('Success');
-    } catch {
-        return false;
-    } finally {
-        clearTimeout(timer);
-    }
-}
-
 interface StoreReviewApi {
     isAvailableAsync(): Promise<boolean>;
     requestReview(): Promise<void>;
@@ -86,26 +65,24 @@ interface RatingRequest {
     version?: string | null;
     nowMs?: number;
     loadStoreReview?: () => Promise<StoreReviewApi>;
-    reachable?: () => Promise<boolean>;
 }
 
 /**
  * Asks iOS for its rating prompt when the rules allow it, and says whether it asked. Anything that
- * fails (no native module in an older build, TestFlight, no connection, a database error) means no
- * request; study never notices.
+ * fails (no native module in an older build, TestFlight, a database error) means no request; study
+ * never notices. The app makes no network check of its own: offline, iOS may spend the request.
  */
 export async function requestRatingIfDue({
     rolloverHour, stillCalm, version = Constants.expoConfig?.version, nowMs = Date.now(),
     // Loaded late: the import throws in a build made before the module was added.
     loadStoreReview = () => import('expo-store-review'),
-    reachable = appleReachable,
 }: RatingRequest): Promise<boolean> {
     try {
         const history = readHistory();
         if (!history || !version || !ratingRequestAllowed(history, version, nowMs)) return false;
         if (!isStudyHabit(readStudyHabit(history.since, rolloverHour))) return false;
         const storeReview = await loadStoreReview();
-        if (!(await storeReview.isAvailableAsync()) || !(await reachable()) || !stillCalm()) return false;
+        if (!(await storeReview.isAvailableAsync()) || !stillCalm()) return false;
         // Recorded first: a request that cannot be remembered would be repeated after every session.
         writeHistory({ ...history, lastRequestedAt: nowMs, lastVersion: version });
         await storeReview.requestReview();
