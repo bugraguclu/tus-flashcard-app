@@ -24,10 +24,12 @@ import { useI18n } from '../hooks/useI18n';
 import { onStudyReminderOpened } from '../lib/studyNotifications';
 import { onStopwatchAlertOpened } from '../lib/stopwatchNotifications';
 import { useStopwatchReminderSync } from '../hooks/useStopwatchReminderSync';
+import { useStudyWidget } from '../hooks/useStudyWidget';
 import { externalActionRoute } from '../lib/externalActionRoute';
 import PageTitle, { PageTitleLocaleContext, usePageTitleLocale } from '../components/PageTitle';
 import { attachIncomingUrlHandler, incomingUrlNavigation, startIncomingUrls } from '../lib/incomingUrl';
 import { externalLinkRejectionText } from '../lib/externalLinkRejection';
+import { openWidgetLink, widgetLinkTarget } from '../lib/widgetLink';
 import { alert as showAlert } from '../lib/confirm';
 import WebAppIntegrations from '../components/WebAppIntegrations';
 import { returnToDeckList } from '../lib/backNavigation';
@@ -108,6 +110,11 @@ function AppStack() {
         if (Platform.OS === 'web' || !startupSucceeded) return undefined;
         return attachIncomingUrlHandler((url) => {
             const current = navigationRef.getCurrentRoute() as { name?: string } | undefined;
+            const widgetTarget = widgetLinkTarget(url);
+            if (widgetTarget) {
+                openWidgetLink(widgetTarget, current?.name, router);
+                return;
+            }
             const navigation = incomingUrlNavigation(url, current?.name, externalActionRoute);
             if (!navigation) return;
             if (navigation.method === 'reject') {
@@ -128,6 +135,7 @@ function AppStack() {
     }, [router]);
 
     useStopwatchReminderSync(startupSucceeded, locale);
+    useStudyWidget(startupSucceeded, locale);
 
     // A Kronometre block reminder brings the stopwatch to the front, unless it already is.
     useEffect(() => onStopwatchAlertOpened(() => {
