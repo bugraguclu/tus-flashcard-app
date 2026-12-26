@@ -108,9 +108,12 @@ uzantılı bir yönlendirme adresi verir; hesap o adresle açılır.
 - Parola kuralı: en az 8 karakter; yaygın parolalar ve ada/e-postaya dayalı parolalar reddedilir.
 - Kodlar: 15 dakika geçerli, tek kullanımlık, 5 hatalı denemede geri çekilir; aynı adrese dakikada
   bir, saatte beş, günde on kod. Kodlar sunucuda HMAC-SHA256 (`ACCOUNT_SECRET`) özetiyle saklanır.
-- Hız sınırları: kayıt (IP başına saatte 10), giriş (IP başına 15 dakikada 30, adres başına 10),
-  kod denemeleri (IP başına 15 dakikada 30), şifre işlemleri (hesap başına saatte 10).
-  Sınırlar bellekte tutulur; tek örnek (instance) varsayılır.
+- Hız sınırları: kayıt (IP başına saatte 60), kod isteme (IP başına saatte 30), giriş (IP başına
+  15 dakikada 30 **başarısız** deneme, adres başına 10), kod denemeleri (IP başına 15 dakikada 30
+  başarısız deneme), şifre işlemleri (hesap başına saatte 10). Başarılı girişler IP sayacından
+  düşülür ve kayıt sınırı geniştir: hastane, yurt ve mobil operatör ağlarında yüzlerce kişi aynı
+  IP'den gelir. Tek bir hesabı koruyan sınırlar adres ve hesap başına olanlardır. IPv6 adresleri
+  /64 ağına göre sayılır. Sınırlar bellekte tutulur; tek örnek (instance) varsayılır.
 - Yanıtlar `Cache-Control: no-store`, `nosniff`, kısıtlayıcı CSP taşır; gövde 16 KB ile sınırlıdır.
   CORS yalnızca `ACCOUNT_ALLOWED_ORIGINS` adreslerine açılır (iPhone uygulamasının Origin'i yoktur).
 
@@ -168,6 +171,22 @@ Hesap silinince o hesabın koleksiyon dosyası ve medya klasörü de silinir.
 bir bağlama noktası olduğundan dosyalar oraya kopyalanır: aynı miktar bir kez daha gerekir, yedek
 aracının deposu da buna eklenir. Kotayı büyütmeden önce `df -h` ile boş yere bakın.
 
+`push` ve `pull` yanıtları, istemci kabul ederse gzip ile gider (1 KB'tan büyükse).
+
+## Yük ve izleme
+
+Sunucu tek iş parçacığıdır; ölçülen kapasite ve sınırlar `docs/HESAP_SENKRON.md` §16'dadır. On
+dakikada bir günlüğe tek satır yazar (`stats.ts`): hesap sayısı, bağlı cihaz, açık koleksiyon, olay
+döngüsü gecikmesi, bellek, boş disk. Kimlik, adres ya da dosya yolu içermez. İki durumda satır uyarı
+(`warn`) olur: boş disk 5 GB'ın altına düşerse (`LOW DISK`), bir iş herkesi yarım saniyeden uzun
+bekletirse (`SLOW`).
+
+Gerçek sunucuya karşı yük denemesi (yalnızca boş, geçici bir klasörle):
+
+```bash
+node scripts/sync-verification/server-load.mjs "$(mktemp -d)" 1000 20 25
+```
+
 ## Yedekler
 
 | Değişken | Varsayılan | Ne yapar |
@@ -175,13 +194,19 @@ aracının deposu da buna eklenir. Kotayı büyütmeden önce `df -h` ile boş y
 | `ACCOUNT_BACKUP_DIR` | boş (kapalı; `compose.yaml` `/backup` verir) | Tutarlı kopyaların klasörü. Üretimde boşsa açılışta uyarı yazılır |
 | `ACCOUNT_BACKUP_MINUTES` | `60` | Kopyaların yenilenme aralığı (5–1440 dk) |
 
-Sunucu açılışta, her `ACCOUNT_BACKUP_MINUTES` dakikada bir ve kapanırken (`backup.ts`):
+Veritabanı kopyaları ayrı bir iş parçacığında (`backupWorker.ts`), fotoğraf ve sesler bekletmeyen
+dosya işlemleriyle (`mediaBackup.ts`) alınır; istekler bu sırada beklemez. Sunucu
+açılışta, her `ACCOUNT_BACKUP_MINUTES` dakikada bir ve kapanırken (`backup.ts`):
 
 - `accounts.sqlite` dosyasını `VACUUM INTO` ile `<klasör>/accounts.sqlite` olarak yazar,
 - dosyası ya da WAL'ı son kopyadan sonra değişen her koleksiyonu `<klasör>/collections/<hesap>.sqlite`
   olarak yazar,
 - yeni fotoğraf ve sesleri `<klasör>/media/<hesap>/` altına ekler, silinenleri kaldırır,
 - silinen hesapların kopyalarını kaldırır.
+
+Kapanışta dosyalara en çok 3, veritabanı kopyalarına en çok 5 saniye tanınır; yetişmeyenler açılıştaki
+turda alınır.
+Canlı dosyalar `/data` biriminde durduğu için bu arada veri kaybolmaz.
 
 Canlı dosya hiç kopyalanmaz; her kopya önce `.yeni` adıyla yazılıp yerine taşınır, klasörde hep
 açılabilir, bütün veritabanları durur. Klasör yalnızca **son durumu** tutar: sürümleri, şifrelemeyi ve

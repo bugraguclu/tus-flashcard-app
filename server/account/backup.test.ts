@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, describe, expect, it } from 'vitest';
 import { runBackup } from './backup.ts';
+import { BackupRunner } from './backupWorker.ts';
 import type { Logger } from './mailer.ts';
 import { AccountStore } from './store.ts';
 import { SyncCollections } from './syncStore.ts';
@@ -15,17 +16,17 @@ const stores: AccountStore[] = [];
 function setup() {
     const root = mkdtempSync(join(tmpdir(), 'tusankim-backup-'));
     roots.push(root);
-    const store = new AccountStore(join(root, 'data', 'accounts.sqlite'));
+    const accountsPath = join(root, 'data', 'accounts.sqlite');
+    const store = new AccountStore(accountsPath);
     stores.push(store);
     // Only these accounts exist; any other collection file is an orphan.
-    const known = new Set(['alice', 'bob']);
-    const accounts = {
-        snapshotInto: (path: string) => store.snapshotInto(path),
-        findUserById: (id: string) => (known.has(id) ? { id } : undefined),
-    } as unknown as AccountStore;
+    for (const id of ['alice', 'bob']) {
+        store.insertUser({ id, email: `${id}@example.com`, name: id, passwordHash: '', emailVerifiedAt: null, createdAt: 1, updatedAt: 1, googleSub: null, appleSub: null });
+    }
     const collections = new SyncCollections(join(root, 'data', 'collections'));
     const dir = join(root, 'backup');
-    return { root, accounts, collections, dir, run: () => runBackup({ dir, accounts, collections, log: SILENT }) };
+    const paths = { dir, accountsPath, collectionsDir: collections.dir };
+    return { root, store, collections, dir, paths, run: () => runBackup(paths, SILENT) };
 }
 
 function usnOf(path: string): number {
@@ -53,7 +54,7 @@ afterEach(() => {
 
 describe('server snapshots', () => {
     it('copies the account database and every collection as whole, openable files', () => {
-        const { accounts, collections, dir, run } = setup();
+        const { collections, dir, run } = setup();
         collections.get('alice').setUsn(7);
         collections.get('bob').setUsn(3);
 
@@ -70,7 +71,7 @@ describe('server snapshots', () => {
     });
 
     it('copies again only the collections that changed since their last copy', () => {
-        const { accounts, collections, dir, run } = setup();
+        const { collections, dir, run } = setup();
         collections.get('alice').setUsn(1);
         collections.get('bob').setUsn(1);
         run();
@@ -89,7 +90,7 @@ describe('server snapshots', () => {
     });
 
     it("removes a deleted account's copy and leftover temporary files", () => {
-        const { accounts, collections, dir, run } = setup();
+        const { collections, dir, run } = setup();
         collections.get('alice').setUsn(1);
         collections.get('bob').setUsn(1);
         run();
@@ -119,6 +120,74 @@ describe('server snapshots', () => {
         collections.get('ghost').setUsn(1);
         run();
         expect(readdirSync(join(dir, 'collections'))).toEqual(['alice.sqlite']);
+        collections.closeAll();
+    });
+
+    it('does not copy a collection again because somebody only opened it', () => {
+        const { collections, run } = setup();
+        collections.get('alice').setUsn(1);
+        collections.closeAll();
+        expect(run().collectionsCopied).toBe(1);
+        // Opening makes a new, empty write-ahead log; nothing was written.
+        expect(collections.get('alice').usn()).toBe(1);
+        expect(run().collectionsCopied).toBe(0);
+        collections.closeAll();
+    });
+
+    it('copies while the server holds the file open in the middle of a write', () => {
+        const { collections, dir, run } = setup();
+        const live = collections.get('alice');
+        live.setUsn(4);
+        live.begin();
+        live.setUsn(5);
+        expect(run()).toMatchObject({ collectionsCopied: 1, failures: 0 });
+        live.commit();
+        expect(usnOf(join(dir, 'collections', 'alice.sqlite'))).toBe(4);
+        expect(live.usn()).toBe(5);
+        collections.closeAll();
+    });
+});
+
+describe('the backup thread', () => {
+    const logger = () => {
+        const lines: string[] = [];
+        const add = (message: string) => { lines.push(message); };
+        return { lines, log: { info: add, warn: add, error: add } as Logger };
+    };
+
+    it('copies on its own thread and joins a run already in progress', async () => {
+        const { collections, dir, paths } = setup();
+        collections.get('alice').setUsn(9);
+        const { lines, log } = logger();
+        const runner = new BackupRunner(paths, log);
+        const first = runner.run();
+        expect(runner.run()).toBe(first);
+        await first;
+        expect(lines).toEqual([expect.stringMatching(/backup: 1 collections copied, 0 removed, 0 failures/)]);
+        expect(usnOf(join(dir, 'collections', 'alice.sqlite'))).toBe(9);
+        collections.closeAll();
+    });
+
+    it('includes, when stopping, what changed after the run in progress started', async () => {
+        const { collections, dir, paths } = setup();
+        collections.get('alice').setUsn(1);
+        const { log } = logger();
+        const runner = new BackupRunner(paths, log);
+        await runner.run();
+        const later = new Date(Date.now() + 5_000);
+        collections.get('alice').setUsn(2);
+        collections.closeAll();
+        utimesSync(join(collections.dir, 'alice.sqlite'), later, later);
+        await runner.finalRun(20_000);
+        expect(usnOf(join(dir, 'collections', 'alice.sqlite'))).toBe(2);
+    });
+
+    it('gives up on the last snapshot when its time is over', async () => {
+        const { collections, paths } = setup();
+        collections.get('alice').setUsn(1);
+        const { lines, log } = logger();
+        await new BackupRunner(paths, log).finalRun(0);
+        expect(lines.some((line) => /cut off by the shutdown/.test(line))).toBe(true);
         collections.closeAll();
     });
 });

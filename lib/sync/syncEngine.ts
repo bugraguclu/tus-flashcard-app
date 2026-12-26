@@ -9,6 +9,7 @@ import { forgetLocalMedia } from './mediaState';
 import { emptySummary, type ApplySummary } from './syncApply';
 import { createSyncTransport } from './syncApi';
 import { createEnv, markEverything, outboxCount, type SyncEnv } from './syncCapture';
+import { retryAfterOf, retryDelay } from './syncBackoff';
 import { SyncClock } from './syncClock';
 import {
     dropSyncState,
@@ -24,7 +25,7 @@ import {
     type SyncDb,
 } from './syncDb';
 import { heldObjects, type HeldObject } from './syncHeld';
-import { errorCode, runSyncRound, type SyncTransport } from './syncRun';
+import { SyncCancelledError, errorCode, runSyncRound, type SyncTransport } from './syncRun';
 
 /*
  * The app's sync loop (docs/HESAP_SENKRON.md §7.7–7.8). Study never waits for it: changes are
@@ -66,7 +67,6 @@ const IDLE_STATUS: SyncStatus = {
 };
 const WRITE_SETTLE_MS = 1_500;
 const POLL_MS = 1_000;
-const MAX_BACKOFF_MS = 60_000;
 const NOTES_SETTLED_MS = 60_000;
 const VERIFY_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
@@ -88,7 +88,7 @@ let mediaAbort: AbortController | null = null;
 let watchingFiles = false;
 /** When the last note round went through: right after it, what no note uses is really unused. */
 let notesSettledAt = 0;
-let backoffMs = 0;
+let failures = 0;
 let lastSeenSeq = 0;
 let appStateSubscription: { remove(): void } | null = null;
 let visibilityHandler: (() => void) | null = null;
@@ -183,15 +183,19 @@ async function runRound(): Promise<void> {
         setStatus({ phase: 'off' });
         return;
     }
-    const handle = env.db;
+    const current = env;
+    const handle = current.db;
+    // Signing out, turning sync off or another account ends this round at its next pause.
+    const cancelled = () => !running || env !== current;
     setStatus({ phase: 'syncing' });
     try {
         await media?.nameNewFiles();
-        const result = await runSyncRound(env, transport, { beforeLargeDeletion: backupBeforeDeletion });
+        if (cancelled()) return;
+        const result = await runSyncRound(current, transport, { beforeLargeDeletion: backupBeforeDeletion, cancelled });
         await flushDatabaseWrites();
         const now = Date.now();
         setMeta(handle, 'lastSync', String(now));
-        backoffMs = 0;
+        failures = 0;
         lastSeenSeq = maxDirtySeq(handle);
         setStatus({ phase: 'idle', lastSyncedAt: now, errorCode: null });
         notesSettledAt = now;
@@ -201,17 +205,18 @@ async function runRound(): Promise<void> {
         if (getNumberMeta(handle, 'lastVerify', 0) < now - VERIFY_INTERVAL_MS) {
             // The daily check: compare every row with what was last synced (§8.4).
             setMeta(handle, 'lastVerify', String(now));
-            markEverything(handle);
+            markEverything(handle, { verify: true });
             scheduleRound(10_000);
         }
         media?.afterNotes();
     } catch (error) {
+        if (error instanceof SyncCancelledError || cancelled()) return;
         notesSettledAt = 0;
         const code = errorCode(error);
         const offline = code === 'offline' || code === 'timeout' || code === 'rate_limited';
-        backoffMs = Math.min(MAX_BACKOFF_MS, backoffMs ? backoffMs * 2 : 5_000);
+        failures += 1;
         setStatus({ phase: offline ? 'offline' : 'error', errorCode: code ?? 'server_error' });
-        if (code !== 'unauthorized' && code !== 'format_too_old') scheduleRound(backoffMs);
+        if (code !== 'unauthorized' && code !== 'format_too_old') scheduleRound(retryDelay(failures, retryAfterOf(error)));
         if (!offline) console.warn('[Sync] round failed:', error);
     } finally {
         refreshPending();
@@ -268,6 +273,7 @@ async function waitLoop(): Promise<void> {
 }
 
 async function waitUntilStopped(): Promise<void> {
+    let missed = 0;
     while (running && env && transport && AppState.currentState !== 'background') {
         const controller = new AbortController();
         waitAbort = controller;
@@ -275,11 +281,14 @@ async function waitUntilStopped(): Promise<void> {
             const since = getNumberMeta(env.db, 'since', 0);
             const reply = await transport.wait(since, controller.signal);
             if (!running) return;
+            missed = 0;
             media?.remoteHead(reply.media);
             if (reply.changed) await syncNow();
-        } catch {
+        } catch (error) {
             if (!running) return;
-            await new Promise((resolve) => setTimeout(resolve, Math.max(5_000, backoffMs)));
+            missed += 1;
+            const delay = retryDelay(missed, retryAfterOf(error));
+            await new Promise((resolve) => setTimeout(resolve, delay));
         }
     }
 }

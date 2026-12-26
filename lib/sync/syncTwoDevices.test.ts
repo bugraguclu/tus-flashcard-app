@@ -90,6 +90,28 @@ describe('content created on one device', () => {
 });
 
 describe('concurrent changes to one card', () => {
+    it('keeps a change made here while the other device\'s older one is on its way', async () => {
+        const { cards } = phone.run(() => createNote(BASIC, ['Soru', 'Cevap'], 1));
+        const cardId = cards[0].id;
+        await linkBoth();
+        web.run(() => setCardFlag(cardId, 4));
+        await web.sync();
+        // The learner flags the same card on the phone after the request left and before its answer is read.
+        const pull = phone.transport.pull;
+        const slow = vi.spyOn(phone.transport, 'pull').mockImplementationOnce(async (since, cursor) => {
+            const page = await pull(since, cursor);
+            await new Promise((resolve) => setTimeout(resolve, 5));
+            phone.run(() => setCardFlag(cardId, 2));
+            return page;
+        });
+        await phone.sync();
+        slow.mockRestore();
+        await syncUntilQuiet([phone, web]);
+        expect(phone.run(() => getAnkiCard(cardId)!.flags)).toBe(2);
+        expect(web.run(() => getAnkiCard(cardId)!.flags)).toBe(2);
+        expectConverged();
+    });
+
     it('keeps an answer from the phone and a flag from the browser', async () => {
         const { cards } = phone.run(() => createNote(BASIC, ['Soru', 'Cevap'], 1));
         const cardId = cards[0].id;

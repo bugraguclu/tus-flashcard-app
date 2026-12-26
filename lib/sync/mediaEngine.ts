@@ -1,9 +1,9 @@
 import type { MediaFiles } from '../mediaFiles';
 import { runMediaRound, type MediaTransport } from './mediaRun';
 import { forgetLocalMedia, hasMediaDirty, isMediaUsed } from './mediaState';
-import type { SyncEnv } from './syncCapture';
+import { captureAll, type SyncEnv } from './syncCapture';
 import { getNumberMeta, syncTablesExist, type SyncDb } from './syncDb';
-import { captureAll, errorCode } from './syncRun';
+import { errorCode } from './syncRun';
 
 /*
  * When media rounds run (docs/HESAP_SENKRON.md §17.3). They have their own loop and their own
@@ -137,8 +137,9 @@ export class MediaEngine {
     async nameNewFiles(): Promise<void> {
         const { env, transport, flush, onNotesChanged } = this.deps;
         if (this.stopped || this.round || this.status.phase === 'offline') return;
-        captureAll(env);
-        if (!hasMediaDirty(env.db)) return;
+        await captureAll(env);
+        // A round may have started, or sync stopped, between two steps of the capture.
+        if (this.stopped || this.round || !hasMediaDirty(env.db)) return;
         const until = Date.now() + NAMES_BUDGET_MS;
         this.round = runMediaRound(env, transport, this.files, { transfer: false, flush, shouldStop: () => this.stopped || Date.now() > until })
             .then((result) => { if (result.renamed.size > 0) onNotesChanged(result.renamed); })
