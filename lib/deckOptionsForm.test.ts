@@ -6,6 +6,7 @@ import {
     parseBoundedIntegerDraft,
     sanitizeNumericDraft,
 } from './deckOptionsForm';
+import { cycleEasyDayFactor } from '../components/deck-options/deckOptionsDraft';
 
 describe('Anki deck-option learning steps', () => {
     it('accepts bare minutes and s/m/h/d suffixes', () => {
@@ -48,5 +49,19 @@ describe('deck-option numeric drafts', () => {
     it('filters impossible numeric characters without blocking decimal editing', () => {
         expect(sanitizeNumericDraft('12 kart')).toBe('12');
         expect(sanitizeNumericDraft('2,5.0', true)).toBe('2,50');
+    });
+});
+
+describe('easy days', () => {
+    it('cycles Normal, Reduced, None and back', () => {
+        const week = [1, 1, 1, 1, 1, 1, 1];
+        const reduced = cycleEasyDayFactor(week, 2);
+        const none = cycleEasyDayFactor(reduced, 2);
+        expect([reduced[2], none[2], cycleEasyDayFactor(none, 2)[2]]).toEqual([0.5, 0, 1]);
+        expect(week).toEqual([1, 1, 1, 1, 1, 1, 1]);
+    });
+
+    it('takes an imported factor such as 0.9 as reduced, as the scheduler does', () => {
+        expect(cycleEasyDayFactor([1, 1, 0.9, 1, 1, 1, 1], 2)[2]).toBe(0);
     });
 });

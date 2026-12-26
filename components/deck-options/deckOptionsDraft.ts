@@ -27,6 +27,7 @@ import {
     formatFsrsParameterText,
     parseFsrsParameterText,
 } from '../../lib/fsrs';
+import { parseEasyDays, type EasyDay } from '../../lib/loadBalancer';
 import { MULTIPLIER_BOUNDS, untouchedLegacyMultiplier } from './multiplierBounds';
 import type { Localize } from './types';
 
@@ -107,14 +108,16 @@ export type DeckOptionsForm = ReturnType<typeof deckOptionsFormFromConfig>;
 /** Change one field of the form. */
 export type SetDeckOption = <K extends keyof DeckOptionsForm>(key: K, value: DeckOptionsForm[K]) => void;
 
-/** An Easy Days factor: normal, reduced, none. */
-const DAY_FACTORS = [1, 0.5, 0] as const;
+/** The factor stored for each kind of easy day. */
+const NEXT_DAY_FACTOR: Record<EasyDay, number> = { normal: 0.5, reduced: 0, minimum: 1 };
 
-/** The Easy Days row with day `index` moved to its next factor: Normal → Reduced → None. */
+/**
+ * The Easy Days row with day `index` moved to its next factor: Normal → Reduced → None. An imported
+ * preset may hold any factor between 0 and 1; the scheduler treats all of them as reduced.
+ */
 export function cycleEasyDayFactor(easyDays: number[], index: number): number[] {
     const next = [...easyDays];
-    const current = DAY_FACTORS.indexOf(next[index] as typeof DAY_FACTORS[number]);
-    next[index] = DAY_FACTORS[(current + 1) % DAY_FACTORS.length];
+    next[index] = NEXT_DAY_FACTOR[parseEasyDays(easyDays)[index]];
     return next;
 }
 
