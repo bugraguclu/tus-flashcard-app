@@ -143,8 +143,8 @@ kapanır. Ağ hatası oturumu kapatmaz.
 
 - Sunucunun gerçek alan adında kurulması, SMTP ile gerçek gelen kutusuna (ve gereksiz klasörüne)
   kod teslimi.
-- `docs/privacy.html` hesap bölümünün hukuki gözden geçirmesi; App Store gizlilik yanıtlarında Ad,
-  E-posta ve Kullanıcı Kimliği (kullanıcıya bağlı, uygulama işlevi, izleme yok).
+- `docs/privacy.html` hesap bölümünün hukuki gözden geçirmesi; App Store gizlilik
+  yanıtları `docs/app-store/iap-and-review.md` içindeki tabloya göre girilir.
 - iPhone'da `docs/IOS_RELEASE_CHECKLIST.md` içindeki **Account sign-in** satırı.
 - Apple ve Google ile giriş gerçek kimliklerle denenmedi: Apple Developer'da Sign in with Apple
   yeteneği ve .p8 anahtarı, Google Cloud'da iOS ve web istemcileri gerekir. Yeni yerel modüller

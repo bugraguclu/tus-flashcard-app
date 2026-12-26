@@ -18,6 +18,7 @@ import {
     normalizeLinkUrl,
     tableHtml,
     EDITOR_FONT_SIZES,
+    EDITOR_HIGHLIGHTS,
     changeTextCase,
     fontFamilyStyleValue,
     isFontSizeAtLimit,
@@ -321,5 +322,34 @@ describe('changeTextCase', () => {
         expect(nextCaseMode('sentence')).toBe('lower');
         expect(nextCaseMode('lower')).toBe('upper');
         expect(nextCaseMode('upper')).toBe('sentence');
+    });
+});
+
+describe('tints on light and dark cards', () => {
+    // Text over a tint keeps the card's own colour, so each tint has to leave it readable on both.
+    const cards = [{ card: [255, 255, 255], text: [28, 37, 38] }, { card: [23, 28, 29], text: [236, 240, 240] }];
+    const luminance = (rgb: number[]) => {
+        const [r, g, b] = rgb.map((value) => {
+            const channel = value / 255;
+            return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    };
+    const contrastOver = (tint: string, card: number[], text: number[]) => {
+        const [r, g, b, alpha] = tint.match(/[\d.]+/g)!.map(Number) as [number, number, number, number];
+        const mixed = [r, g, b].map((value, index) => value * alpha + card[index]! * (1 - alpha));
+        const [low, high] = [luminance(mixed), luminance(text)].sort((a, b) => a - b) as [number, number];
+        return (high + 0.05) / (low + 0.05);
+    };
+
+    it('leaves highlighted and boxed text readable (WCAG AA, 4.5:1)', () => {
+        const tints = [...EDITOR_HIGHLIGHTS.map((entry) => entry.color), ...EDITOR_CALLOUTS.map((entry) => entry.background)];
+        for (const tint of tints) {
+            for (const { card, text } of cards) expect(contrastOver(tint, card, text), tint).toBeGreaterThan(4.5);
+        }
+    });
+
+    it('puts adding a picture first on the Insert tab', () => {
+        expect(editorToolKeysForTab('insert')[0]).toBe('attach');
     });
 });

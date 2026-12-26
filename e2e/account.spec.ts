@@ -1,4 +1,4 @@
-import { newAccount, register, signIn, syncNow, turnOnSync } from './accountHelpers';
+import { newAccount, register, signedIn, signIn, syncNow, turnOnSync } from './accountHelpers';
 import { deleteDeck, expect, openDeck, revealAndGrade, settle, startFresh, studyCounts, test, visible } from './helpers';
 
 test('account: a wrong password is refused, the right one signs in', async ({ page, browser }) => {
@@ -14,7 +14,7 @@ test('account: a wrong password is refused, the right one signs in', async ({ pa
     await signIn(other, { ...account, password: 'yanlis-sifre-1' });
     await expect(visible(other.getByText('E-posta veya şifre hatalı.'))).toBeVisible();
     await signIn(other, account);
-    await settle(other);
+    await signedIn(other);
     await other.goto('/account');
     await expect(visible(other.getByText(account.email))).toBeVisible();
     await context.close();
@@ -32,7 +32,7 @@ test('sync: an answer and a deleted deck on one device reach the other', async (
     await startFresh(other);
     await settle(other);
     await signIn(other, account);
-    await settle(other);
+    await signedIn(other);
     await turnOnSync(other);
     await syncNow(other);
 
@@ -42,6 +42,7 @@ test('sync: an answer and a deleted deck on one device reach the other', async (
     await expect(studyCounts(page, 3)).toBeVisible();
     await page.goto('/decks');
     await deleteDeck(page, 'FHE');
+    await settle(page);
     await syncNow(page);
 
     await syncNow(other);

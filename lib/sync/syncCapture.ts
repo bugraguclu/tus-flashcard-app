@@ -5,6 +5,7 @@ import { deckCodec, noteTypeCodec, presetCodec } from './syncCodecsDecks';
 import { INTERDAY_USAGE_PREFIX, revlogCodec, sessionCodec, settingCodec } from './syncCodecsOther';
 import type { Codec, Encoded, Groups, ShadowGroup, ShadowRow } from './syncCodecTypes';
 import { CATALOG_KINDS, CodecContext } from './syncContext';
+import { STEP_MS, pauseForApp, stepClock } from './syncPause';
 import { CAPTURED_TABLES, SYNCED_SETTING_KEYS, SYNCED_SETTING_PREFIXES, deleteMeta, getMeta, inTransaction, setMeta, type SyncDb } from './syncDb';
 import { indexCapturedMedia } from './mediaState';
 import { MAX_PUSH_OBJECT_BYTES, NOT_HELD } from './syncHeld';
@@ -264,12 +265,38 @@ export function captureChanges(env: SyncEnv, options: { limit?: number; mode?: S
     return { changed, more };
 }
 
+/** Captures everything marked, at once: for the few rows written since `captureAll`, right before code that relies on them. */
+export function captureNow(env: SyncEnv): void {
+    captureChanges(env, { limit: 1_000_000 });
+}
+
 /**
- * Marks every row (and every object this device has seen that is now gone), so the next captures
- * compare the whole collection with the shadow. Used on the first link and once a day, which also
- * catches a write an old cached web build made without the triggers (§8.4).
+ * Captures everything marked so far, in steps of about one frame with a pause between them. What
+ * the learner writes during a pause is marked as usual and taken by a later step.
  */
-export function markEverything(db: SyncDb, options: { link?: boolean } = {}): void {
+export async function captureAll(env: SyncEnv, afterPause: () => void = () => undefined): Promise<number> {
+    let total = 0;
+    let limit = 200;
+    for (;;) {
+        const started = stepClock();
+        const result = captureChanges(env, { limit });
+        total += result.changed;
+        if (!result.more) return total;
+        const took = Math.max(1, stepClock() - started);
+        limit = Math.min(5_000, Math.max(50, Math.round((limit * STEP_MS) / took)));
+        await pauseForApp();
+        afterPause();
+    }
+}
+
+/**
+ * Marks every row, and every object this device has seen whose row is now gone, so the next
+ * captures compare the whole collection with the shadow. Used on the first link, after a server
+ * rollback and, as `verify`, once a day, which also catches a write an old cached web build made
+ * without the triggers (§8.4). An answer never changes once written, so the daily check marks only
+ * the answers this device has no record of: years of reviews are most of a collection.
+ */
+export function markEverything(db: SyncDb, options: { link?: boolean; verify?: boolean } = {}): void {
     inTransaction(db, 'sync_mark_all', () => {
         if (options.link) setMeta(db, 'linkScan', '1');
         for (const [table, key] of CAPTURED_TABLES) {
@@ -278,6 +305,13 @@ export function markEverything(db: SyncDb, options: { link?: boolean } = {}): vo
                 const prefixes = SYNCED_SETTING_PREFIXES.map((prefix) => `substr(key, 1, ${prefix.length}) = '${prefix}'`).join(' OR ');
                 db.runSync(`INSERT INTO sync_dirty (tbl, rid) SELECT 'settings', key FROM settings WHERE key IN (${keys}) OR ${prefixes}`);
                 db.runSync(`INSERT INTO sync_dirty (tbl, rid) SELECT 'settings', value FROM (SELECT ${SYNCED_SETTING_KEYS.map((name) => `'${name}' AS value`).join(' UNION SELECT ')})`);
+            } else if (table === 'revlog' && options.verify) {
+                db.runSync(`
+                    INSERT INTO sync_dirty (tbl, rid) SELECT 'revlog', r.id FROM revlog r
+                    WHERE NOT EXISTS (
+                        SELECT 1 FROM sync_shadow s
+                        WHERE s.kind = 'rev' AND s.id = CAST(r.id AS TEXT) AND instr(s.f, '"del"') = 0
+                    )`);
             } else {
                 db.runSync(`INSERT INTO sync_dirty (tbl, rid) SELECT '${table}', ${key} FROM ${table}`);
             }
@@ -285,7 +319,10 @@ export function markEverything(db: SyncDb, options: { link?: boolean } = {}): vo
         for (const codec of CODECS) {
             if (codec.table === 'settings') continue;
             const kinds = codec.kinds.map((kind) => `'${kind}'`).join(', ');
-            db.runSync(`INSERT INTO sync_dirty (tbl, rid) SELECT '${codec.table}', lid FROM sync_shadow WHERE kind IN (${kinds}) AND lid IS NOT NULL`);
+            db.runSync(`
+                INSERT INTO sync_dirty (tbl, rid) SELECT '${codec.table}', s.lid FROM sync_shadow s
+                WHERE s.kind IN (${kinds}) AND s.lid IS NOT NULL
+                    AND NOT EXISTS (SELECT 1 FROM ${codec.table} t WHERE t.id = CAST(s.lid AS INTEGER))`);
         }
     });
 }
@@ -299,54 +336,69 @@ export interface OutboxEntry {
     hlc: number;
 }
 
-/** The waiting groups, without what is held back, gathered per object, in parts of about `partBytes` of JSON. */
-export function readOutbox(db: SyncDb, partBytes: number): { parts: PushObject[][]; entries: OutboxEntry[][] } {
-    const rows = db.getAllSync<{ kind: SyncKind; id: string; grp: string; v: string; hlc: number; bytes: number; ident: string | null }>(
-        `SELECT o.kind, o.id, o.grp, o.v, o.hlc, LENGTH(CAST(o.v AS BLOB)) AS bytes, s.ident FROM sync_out o
-         LEFT JOIN sync_shadow s ON s.kind = o.kind AND s.id = o.id
-         WHERE ${NOT_HELD}
-         ORDER BY o.kind, o.id`,
-    );
-    const parts: PushObject[][] = [];
-    const entries: OutboxEntry[][] = [];
-    let part: PushObject[] = [];
-    let partEntries: OutboxEntry[] = [];
+export interface OutboxPosition {
+    kind: SyncKind;
+    id: string;
+}
+
+export interface OutboxPart {
+    objs: PushObject[];
+    entries: OutboxEntry[];
+    /** Where the next part starts, or null when this is the last one. */
+    next: OutboxPosition | null;
+}
+
+const OUTBOX_PAGE_ROWS = 2_000;
+
+/**
+ * The next part of the outbox, without what is held back: whole objects after `after`, about
+ * `partBytes` of JSON. A part ends once it is full, and before an object it has no room for. One
+ * part is in memory at a time: a first link can have a million waiting groups.
+ */
+export function readOutboxPart(db: SyncDb, partBytes: number, after: OutboxPosition | null): OutboxPart {
+    const objs: PushObject[] = [];
+    const entries: OutboxEntry[] = [];
+    let last = after;
     let size = 0;
-    let current: PushObject | null = null;
-    let currentEntries: OutboxEntry[] = [];
-    let currentSize = 0;
-    const flush = () => {
-        if (part.length === 0) return;
-        parts.push(part);
-        entries.push(partEntries);
-        part = [];
-        partEntries = [];
-        size = 0;
-    };
-    // A part ends once it is full, and before an object it has no room for.
-    const place = () => {
-        if (!current) return;
-        if (size > partBytes || size + currentSize > MAX_PUSH_OBJECT_BYTES) flush();
-        part.push(current);
-        for (const entry of currentEntries) partEntries.push(entry);
-        size += currentSize;
-    };
-    for (const row of rows) {
-        if (!current || current.k !== row.kind || current.id !== row.id) {
-            place();
-            current = { k: row.kind, id: row.id, ident: row.ident ?? null, f: {} };
-            currentEntries = [];
-            currentSize = row.id.length + 40;
+    let pageRows = OUTBOX_PAGE_ROWS;
+    for (;;) {
+        const rows = db.getAllSync<{ kind: SyncKind; id: string; grp: string; v: string; hlc: number; bytes: number; ident: string | null }>(
+            `SELECT o.kind, o.id, o.grp, o.v, o.hlc, LENGTH(CAST(o.v AS BLOB)) AS bytes, s.ident FROM sync_out o
+             LEFT JOIN sync_shadow s ON s.kind = o.kind AND s.id = o.id
+             WHERE (o.kind, o.id) > (?, ?) AND ${NOT_HELD}
+             ORDER BY o.kind, o.id LIMIT ?`,
+            last?.kind ?? '', last?.id ?? '', pageRows,
+        );
+        const sameObject = (a: number, b: number) => rows[a].kind === rows[b].kind && rows[a].id === rows[b].id;
+        let end = rows.length;
+        if (rows.length === pageRows) {
+            // The page may stop inside its last object: leave that one to the next page.
+            while (end > 0 && sameObject(end - 1, rows.length - 1)) end -= 1;
+            if (end === 0) {
+                pageRows *= 2;
+                continue;
+            }
         }
-        let value: unknown = null;
-        try { value = JSON.parse(row.v); } catch { value = null; }
-        current.f[row.grp] = [value, Number(row.hlc)];
-        currentEntries.push({ kind: row.kind, id: row.id, grp: row.grp, hlc: Number(row.hlc) });
-        currentSize += Number(row.bytes) + row.grp.length + 24;
+        for (let from = 0; from < end;) {
+            let to = from;
+            let bytes = rows[from].id.length + 40;
+            for (; to < end && sameObject(to, from); to += 1) bytes += Number(rows[to].bytes) + rows[to].grp.length + 24;
+            if (objs.length > 0 && (size > partBytes || size + bytes > MAX_PUSH_OBJECT_BYTES)) return { objs, entries, next: last };
+            const { kind, id, ident } = rows[from];
+            const object: PushObject = { k: kind, id, ident: ident ?? null, f: {} };
+            for (const row of rows.slice(from, to)) {
+                let value: unknown = null;
+                try { value = JSON.parse(row.v); } catch { value = null; }
+                object.f[row.grp] = [value, Number(row.hlc)];
+                entries.push({ kind, id, grp: row.grp, hlc: Number(row.hlc) });
+            }
+            objs.push(object);
+            last = { kind, id };
+            size += bytes;
+            from = to;
+        }
+        if (rows.length < pageRows) return { objs, entries, next: null };
     }
-    place();
-    flush();
-    return { parts, entries };
 }
 
 /** Forgets the pushed versions; a group captured again while the push was in flight stays. */

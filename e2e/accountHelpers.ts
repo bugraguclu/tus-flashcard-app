@@ -28,6 +28,12 @@ export async function signIn(page: Page, account: TestAccount): Promise<void> {
     await visible(page.getByRole('button', { name: 'Giriş yap', exact: true })).click();
 }
 
+/** Leaving the sign-in screen is the answer; a page opened before it would cancel the request. */
+export async function signedIn(page: Page): Promise<void> {
+    await page.waitForURL((url) => !url.pathname.endsWith('/sign-in'));
+    await settle(page);
+}
+
 export async function turnOnSync(page: Page): Promise<void> {
     await page.goto('/account');
     await visible(page.getByRole('button', { name: /^Eşitlemeyi aç/ })).click();

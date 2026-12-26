@@ -38,6 +38,7 @@ export function createEditorStyles(colors: ColorScheme, inset = 0) {
         paddingHorizontal: Spacing.sm + inset,
         paddingTop: 4,
     },
+    keyboardActions: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
     keyboardDismissButton: {
         flexDirection: 'row',
         alignItems: 'center',

@@ -76,6 +76,7 @@ import { useCardSpeech } from '../../components/reviewer/useCardSpeech';
 import { useReviewerGestures } from '../../components/reviewer/useReviewerGestures';
 import { useCardLeaving } from '../../components/reviewer/useCardLeaving';
 import { useSideSounds } from '../../components/reviewer/useSideSounds';
+import { useRatingPrompt } from '../../components/reviewer/useRatingPrompt';
 import { useReviewerKeyboard } from '../../components/reviewer/useReviewerKeyboard';
 import { useAnswerScroll } from '../../components/reviewer/useAnswerScroll';
 import { ReviewerRestState } from '../../components/reviewer/ReviewerRestState';
@@ -229,6 +230,8 @@ export default function StudyScreen() {
     useCardLeaving({ session, speech, cardAudio, settings, navigation });
 
     useSideSounds({ cardAudio, session, timing, speech, settings });
+
+    useRatingPrompt(session, settings.dayRolloverHour);
 
     // Deck description (Anki shows it on the deck's study screen).
     const deckDescription = useMemo(() => {

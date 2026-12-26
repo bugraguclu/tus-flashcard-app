@@ -18,6 +18,7 @@ const SCREEN_TITLES: Record<string, readonly [string, string]> = {
     '/deck-options': ['Deste seçenekleri', 'Deck Options'],
     '/deck-overview': ['Deste', 'Deck'],
     '/empty-cards': ['Boş kartlar', 'Empty Cards'],
+    '/error-log': ['Hata kayıtları', 'Error Log'],
     '/export': ['Dışa aktar', 'Export'],
     '/import': ['İçe aktar', 'Import'],
     '/note-type': ['Not türünü düzenle', 'Edit Note Type'],

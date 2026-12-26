@@ -10,6 +10,7 @@ They are plain Node 24 scripts (no dependencies) and are not part of `npm run qu
 | `gen.mjs` | Builds light / typical / heavy user databases in that schema, prints their size, and sets up a load-test fleet (accounts + one typical collection per user). |
 | `server.mjs` | Prototype sync server: per-field merge with winners in the response, identity check, long-poll wake-up, paged pull. |
 | `load.mjs` | Load generator: every user has an iPhone and a web tab holding long-polls; answers arrive as Poisson pushes and the other device wakes and pulls. Prints server CPU, memory and latencies. |
+| `server-load.mjs` | Load test of the **real** server (`server/account/main.ts`): registers accounts, holds a long poll per device, sends answers at a steady rate, then links heavy collections at once. Prints start and stop time, latencies, how long other requests waited, CPU, memory and traffic. `NO_BACKUP=1` leaves the backup out. |
 | `upload-bench.mjs` | Cost of a first sync: ingests a whole collection in 1 MB gzip chunks. |
 
 ```bash
@@ -19,6 +20,7 @@ node scripts/sync-verification/gen.mjs /tmp/sync-fleet 300
 node scripts/sync-verification/server.mjs /tmp/sync-fleet 8787
 node scripts/sync-verification/load.mjs /tmp/sync-fleet 8787 150 10 60 3
 node scripts/sync-verification/upload-bench.mjs /tmp/sync-fleet
+node scripts/sync-verification/server-load.mjs /tmp/sync-real 1000 20 25 8799
 ```
 
 `gen.mjs` with 300 users writes about 1.5 GB. Stop the server when you are done.

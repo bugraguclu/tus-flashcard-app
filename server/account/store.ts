@@ -270,11 +270,6 @@ export class AccountStore {
         this.one<{ n: number }>('SELECT COUNT(*) AS n FROM sqlite_master');
     }
 
-    /** Writes a consistent copy of the account database to `path` (which must not exist yet). */
-    snapshotInto(path: string): void {
-        this.db.prepare('VACUUM INTO ?').run(path);
-    }
-
     close(): void {
         this.statements.clear();
         this.db.close();
@@ -346,6 +341,10 @@ export class AccountStore {
     /** Removes the account; its sessions, consents and events go with it. */
     deleteUser(userId: string): void {
         this.run('DELETE FROM users WHERE id = ?', userId);
+    }
+
+    userIds(): Set<string> {
+        return new Set(this.all<{ id: string }>('SELECT id FROM users').map((row) => row.id));
     }
 
     countUsers(): number {
@@ -475,8 +474,12 @@ export class AccountStore {
         });
     }
 
-    touchSyncDevice(userId: string, deviceId: string, now: number): void {
-        this.run('UPDATE sync_devices SET last_seen_at = ? WHERE user_id = ? AND device_id = ?', now, userId, deviceId);
+    touchSyncDevices(seen: ReadonlyArray<{ userId: string; deviceId: string; at: number }>): void {
+        this.transaction(() => {
+            for (const { userId, deviceId, at } of seen) {
+                this.run('UPDATE sync_devices SET last_seen_at = ? WHERE user_id = ? AND device_id = ?', at, userId, deviceId);
+            }
+        });
     }
 
     listSyncDevices(userId: string): SyncDeviceRow[] {

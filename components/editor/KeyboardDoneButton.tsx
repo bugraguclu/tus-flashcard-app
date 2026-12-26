@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { Text } from '../AppText';
 import { useKeyboardVisible } from '../../hooks/useKeyboardVisible';
@@ -8,24 +9,50 @@ import type { EditorI18n } from './types';
 
 interface KeyboardDoneProps {
     onPress: () => void;
+    /** Moves the caret to the next field; null on the last one. */
+    onNext: (() => void) | null;
     colors: ColorScheme;
     styles: EditorStyles;
     l: EditorI18n['l'];
 }
 
-function DoneButton({ onPress, colors, styles, l }: KeyboardDoneProps) {
+interface BarActionProps extends Pick<KeyboardDoneProps, 'onPress' | 'styles'> {
+    label: string;
+    accessibilityLabel: string;
+    icon?: ReactNode;
+}
+
+function BarAction({ onPress, styles, label, accessibilityLabel, icon }: BarActionProps) {
     return (
         <TouchableOpacity
             style={styles.keyboardDismissButton}
             onPress={onPress}
             accessibilityRole="button"
-            accessibilityLabel={l('Klavyeyi kapat', 'Dismiss keyboard')}
-            // The pill is drawn short to keep the toolbar compact; the slop makes it 44 points tall.
-            hitSlop={{ top: 9, bottom: 9, left: 8, right: 8 }}
+            accessibilityLabel={accessibilityLabel}
+            // Drawn short to keep the toolbar compact; the slop makes it 44 points tall. Sideways it
+            // stops where the action beside it begins.
+            hitSlop={{ top: 9, bottom: 9, left: 4, right: 4 }}
         >
-            <KeyboardDismissIcon color={colors.accent} size={20} />
-            <Text style={styles.keyboardDismissText}>{l('Kapat', 'Done')}</Text>
+            {icon}
+            <Text style={styles.keyboardDismissText}>{label}</Text>
         </TouchableOpacity>
+    );
+}
+
+function DoneButton({ onPress, onNext, colors, styles, l }: KeyboardDoneProps) {
+    return (
+        <View style={styles.keyboardActions}>
+            {onNext ? (
+                <BarAction onPress={onNext} styles={styles} label={l('Sonraki', 'Next')} accessibilityLabel={l('Sonraki alana geç', 'Go to the next field')} />
+            ) : null}
+            <BarAction
+                onPress={onPress}
+                styles={styles}
+                label={l('Kapat', 'Done')}
+                accessibilityLabel={l('Klavyeyi kapat', 'Dismiss keyboard')}
+                icon={<KeyboardDismissIcon color={colors.accent} size={20} />}
+            />
+        </View>
     );
 }
 

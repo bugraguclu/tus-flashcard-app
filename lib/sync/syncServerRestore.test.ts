@@ -60,7 +60,7 @@ afterEach(() => {
 });
 
 function backup(): void {
-    runBackup({ dir: join(root, 'backup'), accounts: world.accounts, collections: world.collections, log: SILENT });
+    runBackup({ dir: join(root, 'backup'), accountsPath: world.accountsPath, collectionsDir: world.collections.dir }, SILENT);
 }
 
 /** Stops the server's use of the live file and puts the backup copy in its place. */

@@ -41,6 +41,11 @@ To edit an existing note, tap the pencil on its row in the **Card Browser**, or 
 The screen opens full screen; leave it with the back arrow at the top left. If you have unsaved
 changes, you are asked **Discard Changes?**. An empty new note never asks.
 
+You can go to another app in the middle of a note. If the iPhone closes TusAnkim meanwhile, the
+unfinished note is kept, and it is back in its fields, with **Unfinished note restored**, the next
+time you open **Add note**. An unfinished edit comes back when you open the same card, unless the
+note has been changed elsewhere since; then the newer text stays.
+
 <a id="note-type-and-deck"></a>
 ## Note type and deck
 
@@ -79,9 +84,11 @@ depends on the type; for example, **Basic (optional reversed card)** only makes 
 you type something (such as `y`) in **Add Reverse**. Details:
 [Built-in note types](09-note-types.md#stock-types).
 
-> **Different from Anki:** TusAnkim saves the note even when the first field is empty, as long as
-> any template makes a card; for example, a reversed note with only **Back** filled in
-> makes just the reverse card.
+A new note needs text in its first field. When a note cannot be saved because a field is missing, the
+cursor goes to that field once you close the warning.
+
+While you type, **Next** above the keyboard moves the caret to the next field and **Done** closes
+the keyboard.
 
 <a id="formatting"></a>
 ## Formatting
@@ -91,11 +98,17 @@ The toolbar at the bottom has three tabs:
 - **Home:** **Undo** and **Redo**, bold, italic, underline, strikethrough, subscript and
   superscript, font and font size, colour, change case, clear formatting and alignment.
 - **Styles:** Normal text, three heading levels, quote, code block, lists, indent and line spacing.
-- **Insert:** Table, link, callout, horizontal line, MathJax, **HTML source** and your own buttons.
+- **Insert:** [Picture or file](#images), table, link, callout, horizontal line, MathJax,
+  **HTML source** and your own buttons.
   **＋** creates a button that wraps the selected text in HTML of your choice; ready-made presets and
   **Help** are in that window. Press and hold one of your buttons to edit or delete it.
 
-While the keyboard is up, **Done** appears to the right of the tabs. On a card, only links that start
+With text selected, the link button turns it into a link, and a callout or a table takes it in.
+Highlight and callout colours stay readable in the light and dark themes; **None** in the colour
+window removes a highlight.
+
+While the keyboard is up, **Done** appears to the right of the tabs, and the line you are typing stays
+above the keyboard. On a card, only links that start
 with `https://` open. **HTML source** opens the source of the field you last tapped; the source is
 stored exactly as you write it. A ◈ sign in a field marks something the editor cannot show but keeps
 (for example an imported script or SVG).
@@ -141,6 +154,11 @@ A multiple-choice note makes one card with a question stem and options A–E, th
 3. Pick the correct letter in the **Correct option** row.
 4. The optional **Explanation** appears under the correct option on the answer side.
 
+If you copied the question together with its options, paste it all into **Question**. When the option
+fields are empty and the text has at least three options written as A), B), C)…, a **Fill in the
+options** button appears above the toolbar. It puts each option in its own field, and the correct answer and
+the explanation too if the text gives them. **Undo** brings the text back until you change a field.
+
 If fewer than two options are written, no correct letter is chosen, or the letter chosen points to
 an empty option, the app shows a warning and does not save the note.
 
@@ -157,7 +175,8 @@ Anki template syntax, HTML and CSS, so exported decks show the same card in Anki
 <a id="images"></a>
 ## Images, video and files
 
-The 📎 next to a field name opens **Add Attachment**. The attachment goes where the cursor is in that
+The 📎 next to a field name opens **Add Attachment**. **Add picture or file** on the toolbar's
+**Insert** tab opens the same sheet for the field you last tapped. The attachment goes where the cursor is in that
 field; the keyboard stays down, so tap the field to carry on typing.
 
 - **Choose Photo** / **Take Photo:** Choose Photo opens Photos without asking for permission. Then
@@ -169,10 +188,24 @@ field; the keyboard stays down, so tap the field to carry on typing.
   card.
 
 If the app asks for permission, use **Open Settings** to allow camera or microphone access in iPhone
-Settings. You can paste an image from the clipboard into a field; it is saved as a
-JPEG, or as a PNG when **Settings › General › Editing › Paste clipboard images as PNG** is on. Images
-copied from a web page together with text are not downloaded and appear blank; save the image and
-attach it instead.
+Settings.
+
+**Pasting:** you can paste an image from the clipboard into a field; it is saved as a JPEG, or as a
+PNG when **Settings › General › Editing › Paste clipboard images as PNG** is on. If you save right
+after pasting, saving waits until the image is in the field. Text copied from an app such as Word
+arrives as text, not as a picture of it. In a browser on a computer you can also drop an image file on
+a field. Images copied from a web page together with text are not downloaded and appear blank; save the
+image and attach it instead. The app tells you when a picture could not be added.
+
+**Changing a picture:** tap a picture in a field to frame it, then tap **•••** in its corner:
+
+- **Width on the card:** **Small**, **Medium** and **Large** show it at about a third, a half and three
+  quarters of the card's width; **Original** goes back to its own size.
+- **Crop & edit:** opens it in the [photo editor](#photo-editor) and puts the result in the same place.
+  Animated GIFs and SVG drawings do not have this row.
+- **Remove picture:** takes it out of the field.
+
+**Undo** takes back each of these in one step.
 
 <a id="audio-recording"></a>
 ## Recording audio

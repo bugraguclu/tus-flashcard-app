@@ -5,7 +5,9 @@
 import initSqlJs from 'sql.js';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
-const holder = vi.hoisted(() => ({ db: null as any }));
+const holder = vi.hoisted(() => ({ db: null as any, pause: null as (() => void) | null }));
+// Between two steps of a round the app runs; here the learner may do something.
+vi.mock('./syncPause', () => ({ STEP_MS: 12, stepClock: () => performance.now(), pauseForApp: async () => { holder.pause?.(); } }));
 vi.mock('../db', () => ({
     getDB: () => holder.db,
     flushDatabaseWrites: async () => {},
@@ -28,9 +30,13 @@ import { restoreQueueFromType } from '../ankiState';
 import { settings as studySettings } from '../../test/studyQueueFixtures';
 import { SyncWorld, TestClient, syncUntilQuiet } from '../../test/syncHarness';
 import { collectionSnapshot } from '../../test/syncSnapshot';
+import { readShadow } from './syncCapture';
+import { hashValue } from './syncClock';
 
 const RUNS = Number(process.env.SYNC_FUZZ_RUNS ?? 25);
 const STEPS = Number(process.env.SYNC_FUZZ_STEPS ?? 70);
+/** Skips this many runs, so that parallel processes try different seeds. */
+const FIRST_RUN = Number(process.env.SYNC_FUZZ_FIRST ?? 0);
 const FIXED_SEED = process.env.SYNC_FUZZ_SEED ? Number(process.env.SYNC_FUZZ_SEED) : null;
 
 let SQL: Awaited<ReturnType<typeof initSqlJs>>;
@@ -97,6 +103,9 @@ async function runOnce(seed: number): Promise<void> {
     clients.push(...devices);
     // The browsers' clocks drift; the phone's is right.
     browser.skewMs = Math.round((random() - 0.5) * 2 * 90 * 60_000);
+    // Two of them take a page in small steps, so the learner works between any two of them.
+    phone.objectsPerStep = 3;
+    browser.objectsPerStep = 1;
     laptop.skewMs = Math.round((random() - 0.5) * 2 * 90 * 60_000);
     const faults = { dropRequest: 0.08, dropReply: 0.1, random };
     for (const device of devices) freshInstall(device);
@@ -111,125 +120,170 @@ async function runOnce(seed: number): Promise<void> {
     const cardIds = (device: TestClient) => device.db.getAllSync<{ id: number }>('SELECT id FROM anki_cards').map((row) => Number(row.id));
     const noteIds = (device: TestClient) => device.db.getAllSync<{ id: number }>('SELECT id FROM notes').map((row) => Number(row.id));
 
+    /** True while a change is made with an answer on its way. */
+    let busy = false;
+    const flaggedInFlight = new Map<number, number>();
+
+    /** One thing a learner (or the network) does; everything below 0.84 is a plain local write. */
+    const act = (device: TestClient, roll: number, step: number) => device.run(async () => {
+        const cards = cardIds(device);
+        const notes = noteIds(device);
+        if (roll < 0.14) {
+            const deckName = pick([...DECK_NAMES, 'Varsayılan']);
+            const deck = createDeck(deckName);
+            createNote(BASIC, [`soru ${seed}-${step}`, `cevap ${step}`], deck.id, random() < 0.5 ? [pick(TAGS)] : []);
+        } else if (roll < 0.3 && cards.length > 0) {
+            const cardId = pick(cards);
+            const before = getAnkiCard(cardId)!;
+            if (before.queue < 0) return;
+            const result = answerStudyCard(cardId, (1 + Math.floor(random() * 4)) as 1 | 2 | 3 | 4, studySettings, 3_000);
+            if (random() < 0.15) {
+                undoAnswer(result.previousAnkiCard, result.reviewLogId, result.sideEffects);
+            } else {
+                ledger.answers.set(result.reviewLogId, cardId);
+                ledger.madeBy.set(`rev:${result.reviewLogId}`, device);
+            }
+        } else if (roll < 0.38 && cards.length > 0) {
+            const cardId = pick(cards);
+            const flag = Math.floor(random() * 8) as CardFlag;
+            setCardFlag(cardId, flag);
+            if (busy) {
+                // Back to the value sync already knows is no change, and nothing to keep.
+                const known = readShadow(device.db, 'card', String(cardId))?.f.flag?.[0];
+                if (known === hashValue(flag)) flaggedInFlight.delete(cardId);
+                else flaggedInFlight.set(cardId, flag);
+            }
+        } else if (roll < 0.44 && cards.length > 0) {
+            const cardId = pick(cards);
+            const card = getAnkiCard(cardId)!;
+            if (card.queue === -1 || card.queue === -2 || card.queue === -3) {
+                saveAnkiCard({ ...card, queue: restoreQueueFromType(card), mod: Math.floor(Date.now() / 1000) });
+            } else if (random() < 0.5) suspendCard(cardId);
+            else buryCard(cardId);
+        } else if (roll < 0.52 && notes.length > 0) {
+            const note = getNote(pick(notes))!;
+            const tags = new Set(note.tags);
+            const tag = pick(TAGS);
+            if (tags.has(tag)) tags.delete(tag); else tags.add(tag);
+            setNoteTags(note.id, [...tags]);
+        } else if (roll < 0.6 && notes.length > 0) {
+            const note = getNote(pick(notes))!;
+            const index = random() < 0.5 ? 0 : 1;
+            const fields = [...note.fields];
+            fields[index] = `${fields[index]}·${device.name}`;
+            // As the editor saves it: the sort field and checksum follow the fields.
+            saveNote({ ...note, fields, sfld: sortFieldText(fields, 0), csum: checksumField(fields[0]), mod: Math.floor(Date.now() / 1000), usn: -1 });
+        } else if (roll < 0.63 && notes.length > 0) {
+            deleteNotes([pick(notes)]);
+        } else if (roll < 0.69) {
+            const decks = getAllDecks().filter((deck) => deck.id !== 1);
+            if (decks.length === 0) return;
+            const deck = pick(decks);
+            const target = `${pick(['Yeni', 'Eski', 'Ana'])} ${Math.floor(random() * 3)}`;
+            if (getAllDecks().some((other) => other.name === target || other.name.startsWith(`${deck.name}::`))) return;
+            try { renameDeck(deck.id, target); } catch { /* a name the app refuses */ }
+        } else if (roll < 0.73) {
+            const config = getDeckConfig(1);
+            saveDeckConfig({ ...config, newPerDay: 10 + Math.floor(random() * 50), mod: Math.floor(Date.now() / 1000) });
+        } else if (roll < 0.77) {
+            const raw = device.db.getFirstSync<{ value: string }>("SELECT value FROM settings WHERE key = 'tus_app_settings_meta_v1'")?.value;
+            const meta = raw ? JSON.parse(raw) : {};
+            meta[pick(['dayRolloverHour', 'learnAheadMinutes', 'timeboxMinutes'])] = Math.floor(random() * 12);
+            meta.themeMode = pick(['light', 'dark']);
+            device.db.runSync("INSERT OR REPLACE INTO settings (key, value) VALUES ('tus_app_settings_meta_v1', ?)", JSON.stringify(meta));
+        } else if (roll < 0.82) {
+            const start = Date.now() - Math.floor(random() * 10) * 3_600_000 - step * 60_000;
+            if (process.env.SYNC_FUZZ_DEBUG) console.log(step, device.name, 'insert session');
+            const session = insertStudySession({
+                subject: pick(['Anatomi', 'Fizyoloji']), kind: 'pass', pass: 1, startMs: start, endMs: start + 600_000,
+                studyMs: 600_000, breakMs: 0, breakCount: 0, note: '',
+            }, 'manual');
+            // Sessions are tracked by their start (unique per step): ids may move after a collision.
+            ledger.sessions.add(session.startMs);
+            if (process.env.SYNC_FUZZ_DEBUG) console.log('   ->', session.id, session.startMs);
+            ledger.madeBy.set(`sess:${session.id}:${session.startMs}`, device);
+        } else if (roll < 0.84) {
+            const sessions = device.db.getAllSync<{ id: number; startMs: number }>('SELECT id, startMs FROM study_sessions');
+            if (sessions.length === 0) return;
+            const session = pick(sessions);
+            if (process.env.SYNC_FUZZ_DEBUG) console.log(step, device.name, 'delete session', session.id, session.startMs);
+            deleteStudySession(Number(session.id));
+            ledger.sessions.delete(Number(session.startMs));
+            ledger.madeBy.set(`sessdel:${session.id}:${session.startMs}:${device.name}`, device);
+        } else if (roll < 0.9) {
+            device.online = !device.online;
+        } else if (roll < 0.905 && device === browser) {
+            // The browser's storage was cleared: it comes back empty and links again. What it
+            // had not sent yet is gone, as it would be in a real browser.
+            if (process.env.SYNC_FUZZ_DEBUG) console.log(step, 'browser cleared');
+            // Matched by content: another device's session may have used the same id.
+            const serverObjects = world.serverObjects();
+            const answersOnServer = new Set(serverObjects.filter((object) => object.k === 'rev').map((object) => object.id));
+            const startsOnServer = new Set(serverObjects
+                .filter((object) => object.k === 'sess' && object.f.r && object.f.del?.[0] !== true)
+                .map((object) => Number((object.f.r[0] as { startMs: number }).startMs)));
+            for (const [key, maker] of ledger.madeBy) {
+                if (maker !== browser) continue;
+                const [kind, id, start] = key.split(':');
+                if (kind === 'rev' && !answersOnServer.has(id)) ledger.answers.delete(Number(id));
+                if (kind === 'sess' && !startsOnServer.has(Number(start))) ledger.sessions.delete(Number(start));
+                // A deletion it never sent is undone: the session is still on the server.
+                // Unless another device deleted the same session, and has yet to say so.
+                if (kind === 'sessdel') {
+                    ledger.madeBy.delete(key);
+                    const alsoDeleted = [...ledger.madeBy.keys()].some((other) => other.startsWith(`sessdel:${id}:${start}:`));
+                    if (startsOnServer.has(Number(start)) && !alsoDeleted) ledger.sessions.add(Number(start));
+                }
+            }
+            const replacement = new TestClient(SQL, world, holder, `browser${step}`);
+            clients.push(replacement);
+            freshInstall(replacement);
+            replacement.skewMs = browser.skewMs;
+            replacement.objectsPerStep = browser.objectsPerStep;
+            await replacement.link();
+            replacement.faults = faults;
+            work(replacement);
+            devices[1] = replacement;
+        } else {
+            const sinceBefore = device.db.getFirstSync<{ v: string }>("SELECT v FROM sync_meta WHERE k = 'since'")?.v;
+            flaggedInFlight.clear();
+            holder.pause = device.inFlight;
+            const result = await device.sync();
+            holder.pause = null;
+            // A flag set while an answer was on its way is the newest one there is, so the round
+            // must not have put another device's older flag over it.
+            for (const [cardId, flag] of flaggedInFlight) {
+                const kept = getAnkiCard(cardId);
+                if (kept) expect(kept.flags, `seed ${seed}: step ${step}: ${device.name} lost a flag set during sync`).toBe(flag);
+            }
+            trace.push(`${step} ${device.name} sync ${result ? `ok pushed=${result.pushed} pulled=${result.pulled}` : 'failed'} since ${sinceBefore}->${device.db.getFirstSync<{ v: string }>("SELECT v FROM sync_meta WHERE k = 'since'")?.v} usn=${usnOf()}`);
+            if (process.env.SYNC_FUZZ_DEBUG) console.log(step, device.name, 'sync', result ? `pushed ${result.pushed} reid ${result.summary.reIdentified}` : 'failed', JSON.stringify(device.db.getAllSync('SELECT id, startMs FROM study_sessions')));
+        }
+    });
+
+    // Now and then the learner answers, flags or edits something while an answer is on its way.
+    const work = (device: TestClient) => {
+        device.inFlight = () => {
+            if (busy || random() >= 0.15) return;
+            busy = true;
+            // Half of them are flags, the change whose survival is checked after the round.
+            const roll = random() < 0.5 ? 0.35 : random() * 0.84;
+            void act(device, roll, STEPS + inFlightSteps++);
+            busy = false;
+        };
+    };
+    let inFlightSteps = 0;
+    for (const device of devices) work(device);
+
     for (let step = 0; step < STEPS; step += 1) {
         const device = pick(devices);
-        const roll = random();
-        await device.run(async () => {
-            const cards = cardIds(device);
-            const notes = noteIds(device);
-            if (roll < 0.14) {
-                const deckName = pick([...DECK_NAMES, 'Varsayılan']);
-                const deck = createDeck(deckName);
-                createNote(BASIC, [`soru ${seed}-${step}`, `cevap ${step}`], deck.id, random() < 0.5 ? [pick(TAGS)] : []);
-            } else if (roll < 0.3 && cards.length > 0) {
-                const cardId = pick(cards);
-                const before = getAnkiCard(cardId)!;
-                if (before.queue < 0) return;
-                const result = answerStudyCard(cardId, (1 + Math.floor(random() * 4)) as 1 | 2 | 3 | 4, studySettings, 3_000);
-                if (random() < 0.15) {
-                    undoAnswer(result.previousAnkiCard, result.reviewLogId, result.sideEffects);
-                } else {
-                    ledger.answers.set(result.reviewLogId, cardId);
-                    ledger.madeBy.set(`rev:${result.reviewLogId}`, device);
-                }
-            } else if (roll < 0.38 && cards.length > 0) {
-                setCardFlag(pick(cards), Math.floor(random() * 8) as CardFlag);
-            } else if (roll < 0.44 && cards.length > 0) {
-                const cardId = pick(cards);
-                const card = getAnkiCard(cardId)!;
-                if (card.queue === -1 || card.queue === -2 || card.queue === -3) {
-                    saveAnkiCard({ ...card, queue: restoreQueueFromType(card), mod: Math.floor(Date.now() / 1000) });
-                } else if (random() < 0.5) suspendCard(cardId);
-                else buryCard(cardId);
-            } else if (roll < 0.52 && notes.length > 0) {
-                const note = getNote(pick(notes))!;
-                const tags = new Set(note.tags);
-                const tag = pick(TAGS);
-                if (tags.has(tag)) tags.delete(tag); else tags.add(tag);
-                setNoteTags(note.id, [...tags]);
-            } else if (roll < 0.6 && notes.length > 0) {
-                const note = getNote(pick(notes))!;
-                const index = random() < 0.5 ? 0 : 1;
-                const fields = [...note.fields];
-                fields[index] = `${fields[index]}·${device.name}`;
-                // As the editor saves it: the sort field and checksum follow the fields.
-                saveNote({ ...note, fields, sfld: sortFieldText(fields, 0), csum: checksumField(fields[0]), mod: Math.floor(Date.now() / 1000), usn: -1 });
-            } else if (roll < 0.63 && notes.length > 0) {
-                deleteNotes([pick(notes)]);
-            } else if (roll < 0.69) {
-                const decks = getAllDecks().filter((deck) => deck.id !== 1);
-                if (decks.length === 0) return;
-                const deck = pick(decks);
-                const target = `${pick(['Yeni', 'Eski', 'Ana'])} ${Math.floor(random() * 3)}`;
-                if (getAllDecks().some((other) => other.name === target || other.name.startsWith(`${deck.name}::`))) return;
-                try { renameDeck(deck.id, target); } catch { /* a name the app refuses */ }
-            } else if (roll < 0.73) {
-                const config = getDeckConfig(1);
-                saveDeckConfig({ ...config, newPerDay: 10 + Math.floor(random() * 50), mod: Math.floor(Date.now() / 1000) });
-            } else if (roll < 0.77) {
-                const raw = device.db.getFirstSync<{ value: string }>("SELECT value FROM settings WHERE key = 'tus_app_settings_meta_v1'")?.value;
-                const meta = raw ? JSON.parse(raw) : {};
-                meta[pick(['dayRolloverHour', 'learnAheadMinutes', 'timeboxMinutes'])] = Math.floor(random() * 12);
-                meta.themeMode = pick(['light', 'dark']);
-                device.db.runSync("INSERT OR REPLACE INTO settings (key, value) VALUES ('tus_app_settings_meta_v1', ?)", JSON.stringify(meta));
-            } else if (roll < 0.82) {
-                const start = Date.now() - Math.floor(random() * 10) * 3_600_000 - step * 60_000;
-                if (process.env.SYNC_FUZZ_DEBUG) console.log(step, device.name, 'insert session');
-                const session = insertStudySession({
-                    subject: pick(['Anatomi', 'Fizyoloji']), kind: 'pass', pass: 1, startMs: start, endMs: start + 600_000,
-                    studyMs: 600_000, breakMs: 0, breakCount: 0, note: '',
-                }, 'manual');
-                // Sessions are tracked by their start (unique per step): ids may move after a collision.
-                ledger.sessions.add(session.startMs);
-                if (process.env.SYNC_FUZZ_DEBUG) console.log('   ->', session.id, session.startMs);
-                ledger.madeBy.set(`sess:${session.id}:${session.startMs}`, device);
-            } else if (roll < 0.84) {
-                const sessions = device.db.getAllSync<{ id: number; startMs: number }>('SELECT id, startMs FROM study_sessions');
-                if (sessions.length === 0) return;
-                const session = pick(sessions);
-                if (process.env.SYNC_FUZZ_DEBUG) console.log(step, device.name, 'delete session', session.id, session.startMs);
-                deleteStudySession(Number(session.id));
-                ledger.sessions.delete(Number(session.startMs));
-                ledger.madeBy.set(`sessdel:${session.id}:${session.startMs}`, device);
-            } else if (roll < 0.9) {
-                device.online = !device.online;
-            } else if (roll < 0.905 && device === browser) {
-                // The browser's storage was cleared: it comes back empty and links again. What it
-                // had not sent yet is gone, as it would be in a real browser.
-                if (process.env.SYNC_FUZZ_DEBUG) console.log(step, 'browser cleared');
-                // Matched by content: another device's session may have used the same id.
-                const serverObjects = world.serverObjects();
-                const answersOnServer = new Set(serverObjects.filter((object) => object.k === 'rev').map((object) => object.id));
-                const startsOnServer = new Set(serverObjects
-                    .filter((object) => object.k === 'sess' && object.f.r && object.f.del?.[0] !== true)
-                    .map((object) => Number((object.f.r[0] as { startMs: number }).startMs)));
-                for (const [key, maker] of ledger.madeBy) {
-                    if (maker !== browser) continue;
-                    const [kind, id, start] = key.split(':');
-                    if (kind === 'rev' && !answersOnServer.has(id)) ledger.answers.delete(Number(id));
-                    if (kind === 'sess' && !startsOnServer.has(Number(start))) ledger.sessions.delete(Number(start));
-                    // A deletion it never sent is undone: the session is still on the server.
-                    if (kind === 'sessdel' && startsOnServer.has(Number(start))) ledger.sessions.add(Number(start));
-                }
-                const replacement = new TestClient(SQL, world, holder, `browser${step}`);
-                clients.push(replacement);
-                freshInstall(replacement);
-                replacement.skewMs = browser.skewMs;
-                await replacement.link();
-                replacement.faults = faults;
-                devices[1] = replacement;
-            } else {
-                const sinceBefore = device.db.getFirstSync<{ v: string }>("SELECT v FROM sync_meta WHERE k = 'since'")?.v;
-                const result = await device.sync();
-                trace.push(`${step} ${device.name} sync ${result ? `ok pushed=${result.pushed} pulled=${result.pulled}` : 'failed'} since ${sinceBefore}->${device.db.getFirstSync<{ v: string }>("SELECT v FROM sync_meta WHERE k = 'since'")?.v} usn=${usnOf()}`);
-                if (process.env.SYNC_FUZZ_DEBUG) console.log(step, device.name, 'sync', result ? `pushed ${result.pushed} reid ${result.summary.reIdentified}` : 'failed', JSON.stringify(device.db.getAllSync('SELECT id, startMs FROM study_sessions')));
-            }
-        });
+        await act(device, random(), step);
     }
 
     for (const device of devices) {
         device.online = true;
         device.faults = null;
+        device.inFlight = null;
     }
     await syncUntilQuiet(devices, 12);
     if (process.env.SYNC_FUZZ_DEBUG) {
@@ -298,7 +352,7 @@ async function runOnce(seed: number): Promise<void> {
 
 describe('randomized sync between three devices', () => {
     it(`converges and keeps every answer and session (${FIXED_SEED ?? RUNS} runs)`, async () => {
-        const seeds = FIXED_SEED !== null ? [FIXED_SEED] : Array.from({ length: RUNS }, (_, index) => 1_000 + index * 7_919);
+        const seeds = FIXED_SEED !== null ? [FIXED_SEED] : Array.from({ length: RUNS }, (_, index) => 1_000 + (FIRST_RUN + index) * 7_919);
         for (const seed of seeds) {
             await runOnce(seed);
             for (const client of clients.splice(0)) client.close();

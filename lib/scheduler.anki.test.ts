@@ -1,6 +1,11 @@
-import { describe, it, expect } from 'vitest';
+import { afterAll, beforeAll, describe, it, expect, vi } from 'vitest';
 import { getScheduler, formatMinutes, formatDays, withClassicReviewContext, addDaysLocalYMD } from './scheduler';
 import type { AppSettings, CardState, Grade } from './types';
+
+// A learning step that crosses the 04:00 day change is counted in days, so these ran red for the
+// quarter of an hour before it.
+beforeAll(() => { vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 2, 11, 12) }); });
+afterAll(() => { vi.useRealTimers(); });
 
 const defaultSettings: AppSettings = {
     language: 'system',

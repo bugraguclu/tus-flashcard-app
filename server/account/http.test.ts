@@ -2,7 +2,7 @@ import { createServer, request as httpRequest } from 'node:http';
 import type { IncomingHttpHeaders, IncomingMessage, Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
-import { bearerToken, clientAddress, createAccountHandler, isAllowedOrigin, MAX_BODY_BYTES } from './http.ts';
+import { bearerToken, clientAddress, createAccountHandler, isAllowedOrigin, limitedAddress, MAX_BODY_BYTES } from './http.ts';
 import type { Logger } from './mailer.ts';
 import { hashToken } from './secrets.ts';
 import { createHarness, PASSWORD, registration } from './testing.ts';
@@ -299,5 +299,16 @@ describe('request details', () => {
         expect(clientAddress(request('1.1.1.1, 203.0.113.5'), false)).toBe('172.17.0.1');
         expect(clientAddress(request('1.1.1.1, 203.0.113.5'), true)).toBe('203.0.113.5');
         expect(clientAddress(request(), true)).toBe('172.17.0.1');
+    });
+
+    it('counts an IPv6 customer by its /64 network and an IPv4 one by its address', () => {
+        expect(limitedAddress('203.0.113.5')).toBe('203.0.113.5');
+        expect(limitedAddress('::ffff:203.0.113.5')).toBe('203.0.113.5');
+        const one = limitedAddress('2001:0DB8:85a3:0000:0000:8a2e:0370:7334');
+        expect(one).toBe('2001:db8:85a3:0::/64');
+        expect(limitedAddress('2001:db8:85a3::1')).toBe(one);
+        expect(limitedAddress('2001:db8:85a4::1')).not.toBe(one);
+        expect(limitedAddress('fe80::1%en0')).toBe('fe80:0:0:0::/64');
+        expect(limitedAddress('unknown')).toBe('unknown');
     });
 });

@@ -367,6 +367,8 @@ adlarını okur.
   bulduklarını gösterir, onaydan sonra yedek alır ve onarır. Bkz.
   [Veritabanını kontrol etme](15-backups-and-maintenance.md#check-database) ve
   [Onarma](15-backups-and-maintenance.md#repair).
+- **Hata kayıtları** uygulamada oluşan hataların cihazda tutulan listesini açar; kayıtlar yalnızca
+  **Paylaş** ile gönderilir. Bkz. [Hata kayıtları](15-backups-and-maintenance.md#error-log).
 - **Koleksiyonu sıfırla** kartları, desteleri ve çalışma geçmişinin tamamını siler; önce bir
   güvenlik yedeği alır. Bkz. [Koleksiyonu sıfırlama](15-backups-and-maintenance.md#reset-progress).
 

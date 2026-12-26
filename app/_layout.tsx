@@ -1,5 +1,7 @@
+// First, so an error in any module loaded after it reaches the error log.
+import '../lib/installErrorHandlers';
 import { useEffect, useState } from 'react';
-import { Stack, useNavigationContainerRef, usePathname, useRouter } from 'expo-router';
+import { Stack, useNavigationContainerRef, usePathname, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import {
@@ -27,6 +29,7 @@ import { useStopwatchActivitySync } from '../hooks/useStopwatchActivitySync';
 import { useStopwatchReminderSync } from '../hooks/useStopwatchReminderSync';
 import { useStudyWidget } from '../hooks/useStudyWidget';
 import { externalActionRoute } from '../lib/externalActionRoute';
+import { setErrorLogRoute } from '../lib/errorReporter';
 import PageTitle, { PageTitleLocaleContext, usePageTitleLocale } from '../components/PageTitle';
 import { attachIncomingUrlHandler, incomingUrlNavigation, startIncomingUrls } from '../lib/incomingUrl';
 import { externalLinkRejectionText } from '../lib/externalLinkRejection';
@@ -74,6 +77,9 @@ const dismissibleSheetPresentation = Platform.OS === 'ios'
 /** Renders the navigator + DialogHost; lives inside ThemeGate so it can read live theme colors. */
 function AppStack() {
     const pathname = usePathname();
+    // While drawing, not in an effect: a screen that fails to draw never gets as far as an effect,
+    // and the error log would name the screen before it.
+    setErrorLogRoute(useSegments());
     const rootOwnsMain = pathname !== '/' && pathname !== '/decks';
     const router = useRouter();
     const colors = useThemeColors();
@@ -314,6 +320,15 @@ function AppStack() {
                     options={{
                         // Empty Cards can delete persisted cards, so it is a distinct route with
                         // native back navigation rather than a modal embedded in Decks.
+                        presentation: 'card',
+                        gestureEnabled: true,
+                        gestureDirection: 'horizontal',
+                        headerShown: false,
+                    }}
+                />
+                <Stack.Screen
+                    name="error-log"
+                    options={{
                         presentation: 'card',
                         gestureEnabled: true,
                         gestureDirection: 'horizontal',

@@ -225,9 +225,10 @@ development build.
 
 ## Security and privacy
 
-Study data stays on the device. Optional accounts send account information to the configured
-account server; cards and study history are not synchronized. The iOS privacy manifest declares
-name, email address and user ID for app functionality, with tracking set to false; see the
+Study data stays on the device unless the learner turns on account sync. An optional account sends
+account information to the configured account server; with sync turned on, notes, cards, study
+history, study settings and the photos and audio in notes are stored there too. The iOS privacy
+manifest declares this data for app functionality, with tracking set to false; see the
 [privacy policy](docs/privacy.html) and [account boundaries](docs/HESAP_GIRIS.md). Please report
 vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 

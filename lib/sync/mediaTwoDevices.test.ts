@@ -198,8 +198,8 @@ describe('two different files with one name', () => {
         client.addFile('image.png', other);
         const id = addNote(client, 'laptop <img src="image.png">');
         await client.link();
-        const { captureAll } = await import('./syncRun');
-        client.run(() => captureAll(client.env));
+        const { captureAll } = await import('./syncCapture');
+        await client.run(() => captureAll(client.env));
         await client.syncMedia({ transfer: false });
         await client.sync();
         await phone.sync();

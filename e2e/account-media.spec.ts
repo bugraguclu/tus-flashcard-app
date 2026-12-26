@@ -4,7 +4,7 @@ import { deflateSync } from 'node:zlib';
 import JSZip from 'jszip';
 import type { Page } from '@playwright/test';
 import initSqlJs from 'sql.js';
-import { newAccount, register, signIn, syncNow, turnOnSync } from './accountHelpers';
+import { newAccount, register, signedIn, signIn, syncNow, turnOnSync } from './accountHelpers';
 import { expect, importPackage, searchCards, settle, startFresh, test, visible } from './helpers';
 
 // One card of this package shows kalp.png.
@@ -112,7 +112,7 @@ test('media: two pictures of one name reach both devices, each on its own note',
     await settle(other);
     await importPackage(other, await variant(testInfo.outputPath('ikinci.apkg'), second, 2_000, 'ikinci'));
     await signIn(other, account);
-    await settle(other);
+    await signedIn(other);
     // The first request for a file is lost; the round goes on by itself afterwards.
     let lost = 0;
     await other.route('**/v1/media/blob', (route) => {
@@ -154,7 +154,7 @@ test('sync: a note too large to send is named, and the notes around it still arr
     await startFresh(other);
     await settle(other);
     await signIn(other, account);
-    await settle(other);
+    await signedIn(other);
     await turnOnSync(other);
     await syncNow(other);
     await other.goto('/decks');

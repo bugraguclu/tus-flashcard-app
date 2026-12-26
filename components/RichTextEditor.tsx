@@ -6,22 +6,15 @@ import type { ColorScheme } from '../constants/theme';
 import { base64ToBytes } from '../lib/files';
 import { getMediaBaseUrl, saveMediaBytes } from '../lib/mediaStore';
 import { resolveWebFieldMedia } from '../lib/webFieldMedia';
-import { mediaReferenceSnippet } from '../lib/mediaAttachment';
-import { editorContentSecurityPolicy } from '../lib/cardContentSecurity';
 import { isLocalMediaDocumentUrl } from '../lib/localMediaDocument';
 import { useLocalMediaWebViewSource } from '../hooks/useLocalMediaWebViewSource';
 import { useWebContentRecovery } from '../hooks/useWebContentRecovery';
 import { sanitizeToolbarSnippet } from '../lib/customToolbar';
 import { stripPendingStyleMarkers } from '../lib/richTextCommands';
-import {
-    RICH_TEXT_EDITOR_CONFIG_ID,
-    RICH_TEXT_EDITOR_SCRIPT,
-    richTextEditorConfigJson,
-} from '../lib/richTextEditorScript';
 import { readEditorFormatState, type EditorFormatState } from '../lib/editorFormatState';
-import { editorFieldFontFamily } from '../lib/editorFieldStyle';
 import { isPlainFieldText, prepareEditorContent } from '../lib/richTextEditorContent';
 import { EditorFlushBarrier } from '../lib/editorFlushBarrier';
+import { createEditorNonce, editorDocument } from './editor/fieldDocument';
 import WebHtmlFrame from './WebHtmlFrame';
 import { fieldRowProps } from './ui/fieldRow';
 import {
@@ -46,6 +39,7 @@ export type RichTextCommand =
     | 'redo'
     | 'foreColor'
     | 'hiliteColor'
+    | 'createLink'
     | 'justifyLeft'
     | 'justifyCenter'
     | 'justifyRight'
@@ -61,9 +55,12 @@ export interface RichTextEditorHandle {
     runCommand: (command: RichTextCommand, value?: string) => void;
     /**
      * Insert HTML at the caret. `focus: false` keeps the keyboard down: a field that is not being
-     * typed in takes the insertion and stays unfocused, as for an attachment.
+     * typed in takes the insertion and stays unfocused, as for an attachment. `block: true` is for
+     * a box or a table: it goes on its own line, takes the selected text in, and gets the caret.
      */
-    insertHtml: (html: string, options?: { focus?: boolean }) => void;
+    insertHtml: (html: string, options?: { focus?: boolean; block?: boolean }) => void;
+    /** Change the picture last reported through `onPicturePress`, keeping the keyboard down. */
+    changePicture: (change: FieldPictureChange) => void;
     wrapSelection: (prefix: string, suffix: string) => void;
     /** Set a CSS property on every block the selection touches; an empty value removes it. */
     applyBlockStyle: (property: 'lineHeight', value: string) => void;
@@ -78,10 +75,23 @@ export interface RichTextEditorHandle {
      * field document directly, since the browser can deliver the message for the last keystroke
      * after a click made later, and is done before returning. A native WebView cannot be read
      * synchronously, so there the returned promise settles once the field has answered a flush
-     * request, by which time every edit it posted before has been delivered.
+     * request, by which time every edit it posted before has been delivered. On both, a picture
+     * still being stored after a paste or a drop is waited for.
      */
     flushChange: () => Promise<void>;
 }
+
+/** The picture tapped in a field: the file it names and the width the field gives it, if any. */
+export interface FieldPicture {
+    filename: string;
+    width: string;
+}
+
+export type FieldPictureChange =
+    /** A CSS width such as `50%`; empty shows the picture at its own size. */
+    | { action: 'width'; value: string }
+    | { action: 'replace'; value: string }
+    | { action: 'remove' };
 
 interface RichTextEditorProps {
     value: string;
@@ -90,6 +100,15 @@ interface RichTextEditorProps {
     onFormatStateChange?: (state: EditorFormatState) => void;
     /** A hardware-keyboard shortcut the toolbar owns rather than the document: grow/shrink/case. */
     onShortcut?: (shortcut: string) => void;
+    /** The options button of a tapped picture was pressed. */
+    onPicturePress?: (picture: FieldPicture) => void;
+    /** Spoken for that button. */
+    pictureOptionsLabel?: string;
+    /**
+     * Pictures pasted or dropped into the field that could not be stored: `failed` of `total`.
+     * `total` is 0 when the dropped files held no picture at all.
+     */
+    onPictureFailed?: (failed: number, total: number) => void;
     placeholder: string;
     colors: ColorScheme;
     minHeight?: number;
@@ -114,88 +133,13 @@ interface RichTextEditorProps {
     autoFocus?: boolean;
 }
 
-function safeJsValue(value: string): string {
-    return JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
-}
-
 /** A bounded field scrolls inside itself from two lines before its limit, so no line is typed out of sight. */
 const FIELD_SCROLL_LEAD = 48;
 
 const MAX_EDITOR_MESSAGE_CHARS = 36 * 1024 * 1024;
-
-function createEditorNonce(): string {
-    const bytes = new Uint8Array(16);
-    globalThis.crypto?.getRandomValues?.(bytes);
-    if (bytes.some(Boolean)) return Array.from(bytes, (value) => value.toString(16).padStart(2, '0')).join('');
-    return `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;
-}
-
-function editorDocument(
-    value: string,
-    placeholder: string,
-    colors: ColorScheme,
-    fontSize: number,
-    capitalizeSentences: boolean,
-    minHeight: number,
-    pasteClipboardImagesAsPng: boolean,
-    nonce: string,
-    scrollMode: EmbeddedWebViewScrollMode,
-    editable: boolean = true,
-    fontFamily?: string,
-    rtl: boolean = false,
-    /** Web only: the app page's origin, which the document's script answers to. */
-    hostOrigin?: string,
-): string {
-    const policy = editorContentSecurityPolicy(nonce);
-    const prepared = prepareEditorContent(value);
-    const fieldFontFamily = editorFieldFontFamily(fontFamily);
-    return `<!doctype html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-<meta http-equiv="Content-Security-Policy" content="${policy}" />
-<style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: ${colors.bgCard}; color: ${colors.textPrimary}; overflow: ${scrollMode === 'contained' ? 'auto' : 'hidden'}; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  #editor {
-    min-height: ${Math.max(48, minHeight - 2)}px;
-    padding: 8px 2px;
-    outline: none;
-    font-size: ${fontSize}px;
-    ${fieldFontFamily ? `font-family: ${fieldFontFamily};` : ''}
-    ${rtl ? 'text-align: right;' : ''}
-    line-height: 1.45;
-    overflow-wrap: anywhere;
-    -webkit-user-select: text;
-    user-select: text;
-    -webkit-touch-callout: default;
-  }
-  #editor:empty::before { content: attr(data-placeholder); color: ${colors.textMuted}; pointer-events: none; }
-  #editor img, #editor video { max-width: 100%; height: auto; }
-  #editor audio { max-width: 100%; vertical-align: middle; }
-  .tus-audio-wrap { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin: 4px 0; vertical-align: middle; }
-  .tus-audio-wrap audio { max-width: calc(100% - 68px); }
-  .tus-audio-speed-btn { display: inline-flex; align-items: center; justify-content: center; padding: 3px 8px; font-size: 12px; font-weight: 600; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: ${colors.accent}; background: rgba(0, 0, 0, 0.06); border: 1px solid ${colors.border}; border-radius: 12px; cursor: pointer; user-select: none; -webkit-user-select: none; white-space: nowrap; line-height: 1.3; }
-  .tus-audio-speed-btn:active { opacity: 0.7; }
-  #editor hr { border: 0; border-top: 1px solid ${colors.border}; margin: 10px 0; }
-  #editor ul, #editor ol { padding-left: 24px; }
-</style>
-</head>
-<body>
-  <div id="editor" dir="${rtl ? 'rtl' : 'auto'}" contenteditable="${editable ? 'true' : 'false'}" autocapitalize="${capitalizeSentences ? 'sentences' : 'none'}" spellcheck="true" data-placeholder=${safeJsValue(placeholder)}></div>
-  <script type="application/json" id="${RICH_TEXT_EDITOR_CONFIG_ID}">${richTextEditorConfigJson({
-    html: prepared.html,
-    preserved: prepared.preserved,
-    minHeight,
-    editable,
-    pasteImagesAsPng: pasteClipboardImagesAsPng,
-    hostOrigin,
-  })}</script>
-  <script nonce="${nonce}">${RICH_TEXT_EDITOR_SCRIPT}</script>
-</body>
-</html>`;
-}
+const MAX_PASTED_PICTURE_BYTES = 25 * 1024 * 1024;
+/** How long a save waits for a field that says it is still storing pasted pictures. */
+const PICTURE_FLUSH_TIMEOUT_MS = 15_000;
 
 /** The functions the field document installs on its window for the host to call. */
 type EditorFunction =
@@ -208,6 +152,8 @@ type EditorFunction =
     | '__tusEditorReplaceSelectionText'
     | '__tusEditorRequestState'
     | '__tusEditorSetHtml'
+    | '__tusEditorPictureStored'
+    | '__tusEditorPicture'
     | '__tusEditorFlush'
     | '__tusEditorFollowCaret';
 
@@ -234,6 +180,9 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
     onFormatStateChange,
     onShortcut,
     onCaretMove,
+    onPicturePress,
+    pictureOptionsLabel,
+    onPictureFailed,
     placeholder,
     colors,
     minHeight = 58,
@@ -341,11 +290,11 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
     const mediaBaseUrl = getMediaBaseUrl();
     const hostOrigin = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.origin : undefined;
     const documentHtml = useMemo(
-        () => editorDocument(value, placeholder, colors, fontSize, capitalizeSentences, minHeight, pasteClipboardImagesAsPng, editorNonceRef.current, scrollMode, editable, fontFamily, rtl, hostOrigin),
+        () => editorDocument(value, placeholder, colors, fontSize, capitalizeSentences, minHeight, pasteClipboardImagesAsPng, editorNonceRef.current, scrollMode, editable, fontFamily, rtl, hostOrigin, pictureOptionsLabel),
         // Recreate only when visual language/theme changes. Controlled value changes are injected
         // below so typing never reloads the WebView or loses its selection.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-        [colors, placeholder, fontSize, capitalizeSentences, minHeight, pasteClipboardImagesAsPng, scrollMode, editable, fontFamily, rtl, hostOrigin],
+        [colors, placeholder, fontSize, capitalizeSentences, minHeight, pasteClipboardImagesAsPng, scrollMode, editable, fontFamily, rtl, hostOrigin, pictureOptionsLabel],
     );
     const { source, documentUri } = useLocalMediaWebViewSource(documentHtml, mediaBaseUrl);
     const [webFallbackDue, setWebFallbackDue] = useState(false);
@@ -431,8 +380,13 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
         insertHtml: (html, options) => {
             if (!editable) return;
             const args: unknown[] = [prepareEditorContent(html)];
-            if (options?.focus === false) args.push({ focus: false });
+            if (options?.block) args.push({ block: true });
+            else if (options?.focus === false) args.push({ focus: false });
             runWhenReady({ fn: '__tusEditorInsertHtml', args });
+        },
+        changePicture: (change) => {
+            if (!editable) return;
+            runWhenReady({ fn: '__tusEditorPicture', args: [change] });
         },
         wrapSelection: (prefix, suffix) => {
             if (!editable) return;
@@ -461,13 +415,16 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
                 if (!webViewRef.current) return Promise.resolve();
                 return flushBarrier.request((token) => callEditor({ fn: '__tusEditorFlush', args: [token] }));
             }
-            const read = (iframeRef.current?.contentWindow as unknown as {
-                __tusEditorReadHtml?: () => { html?: unknown; seq?: unknown };
-            } | null | undefined)?.__tusEditorReadHtml;
-            if (typeof read !== 'function') return Promise.resolve();
-            const reading = read();
-            if (typeof reading?.html === 'string') acceptDocumentChange(reading.html, reading.seq);
-            return Promise.resolve();
+            const field = (iframeRef.current?.contentWindow as unknown as {
+                __tusEditorReadHtml?: () => { html?: unknown; seq?: unknown; pending?: unknown };
+            } | null | undefined);
+            const read = () => {
+                const reading = field?.__tusEditorReadHtml?.();
+                if (typeof reading?.html === 'string') acceptDocumentChange(reading.html, reading.seq);
+                return reading?.pending === true;
+            };
+            if (!read()) return Promise.resolve();
+            return flushBarrier.request((token) => callEditor({ fn: '__tusEditorFlush', args: [token] })).then(() => { read(); });
         },
     }));
 
@@ -508,6 +465,26 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
         callEditor({ fn: '__tusEditorSetHtml', args: [prepareEditorContent(value)] });
     }, [value]);
 
+    /** Stores one pasted picture; the name it can be referred to by, or null when it cannot. */
+    const storePastedPicture = async (dataUrl: unknown): Promise<string | null> => {
+        // PNG when "Paste clipboard images as PNG" is on, JPEG otherwise, as in Anki.
+        const match = typeof dataUrl === 'string'
+            ? dataUrl.match(/^data:image\/(png|jpeg);base64,([A-Za-z0-9+/=\s]+)$/)
+            : null;
+        if (!match || (match[1] === 'png') !== pasteClipboardImagesAsPng) return null;
+        try {
+            const bytes = base64ToBytes(match[2]);
+            if (bytes.length === 0 || bytes.length > MAX_PASTED_PICTURE_BYTES) return null;
+            const sequence = pastedImageSequenceRef.current++;
+            const filename = `pasted_${Date.now()}_${sequence}.${match[1] === 'png' ? 'png' : 'jpg'}`;
+            await saveMediaBytes(filename, bytes, `image/${match[1]}`);
+            return filename;
+        } catch (error) {
+            console.warn('[RichTextEditor] pasted picture could not be stored:', error);
+            return null;
+        }
+    };
+
     const handleMessage = async (data: string) => {
         try {
             if (data.length > MAX_EDITOR_MESSAGE_CHARS) return;
@@ -522,6 +499,11 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
                 token?: unknown;
                 top?: unknown;
                 bottom?: unknown;
+                id?: unknown;
+                filename?: unknown;
+                width?: unknown;
+                failed?: unknown;
+                total?: unknown;
             };
             if (message.type === 'change' && typeof message.html === 'string') {
                 acceptDocumentChange(message.html, message.seq);
@@ -550,6 +532,8 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
                 }
             } else if (message.type === 'flushed') {
                 flushBarrier.settle(message.token);
+            } else if (message.type === 'flushHeld') {
+                flushBarrier.extend(message.token, PICTURE_FLUSH_TIMEOUT_MS);
             } else if (message.type === 'focus') {
                 onFocus?.();
             } else if (message.type === 'caret' && typeof message.top === 'number' && typeof message.bottom === 'number') {
@@ -561,18 +545,14 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
                 onShortcut?.(message.shortcut);
             } else if (message.type === 'state') {
                 onFormatStateChange?.(readEditorFormatState(message.state));
-            } else if (message.type === 'pasteImage' && editable && typeof message.dataUrl === 'string') {
-                // PNG when "Paste clipboard images as PNG" is on, JPEG otherwise, as in Anki.
-                const match = message.dataUrl.match(/^data:image\/(png|jpeg);base64,([A-Za-z0-9+/=\s]+)$/);
-                if (!match || (match[1] === 'png') !== pasteClipboardImagesAsPng) return;
-                const bytes = base64ToBytes(match[2]);
-                if (bytes.length === 0 || bytes.length > 25 * 1024 * 1024) return;
-                const sequence = pastedImageSequenceRef.current++;
-                const extension = match[1] === 'png' ? 'png' : 'jpg';
-                const filename = `pasted_${Date.now()}_${sequence}.${extension}`;
-                await saveMediaBytes(filename, bytes, `image/${match[1]}`);
-                const snippet = mediaReferenceSnippet('image', filename);
-                runWhenReady({ fn: '__tusEditorInsertHtml', args: [snippet] });
+            } else if (message.type === 'pasteImage' && editable) {
+                // Always answered: the field holds a save back until it knows what became of it.
+                const filename = await storePastedPicture(message.dataUrl);
+                callEditor({ fn: '__tusEditorPictureStored', args: [message.id, filename] });
+            } else if (message.type === 'pictureFailed' && editable) {
+                onPictureFailed?.(Number(message.failed) || 0, Number(message.total) || 0);
+            } else if (message.type === 'picture' && editable && typeof message.filename === 'string') {
+                onPicturePress?.({ filename: message.filename, width: typeof message.width === 'string' ? message.width : '' });
             }
         } catch {
             // Ignore non-editor WebView messages.

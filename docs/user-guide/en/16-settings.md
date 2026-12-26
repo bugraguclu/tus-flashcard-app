@@ -343,6 +343,8 @@ The commands on this page run without waiting for **Save**.
   shows what it found and, once you agree, backs up and repairs. See
   [Checking the database](15-backups-and-maintenance.md#check-database) and
   [Repairing](15-backups-and-maintenance.md#repair).
+- **Error log** opens the list of errors kept on your device; they are sent only when you use
+  **Share**. See [Error log](15-backups-and-maintenance.md#error-log).
 - **Reset collection** deletes your cards, decks and your whole study history; it takes a safety
   backup first. See [Resetting the collection](15-backups-and-maintenance.md#reset-progress).
 

@@ -11,6 +11,7 @@ app_screens:
   - "Export Backup — app/export.tsx (?backup=…)"
   - "Settings › Data Management (Backup, Maintenance) — app/settings.tsx"
   - "Empty Cards — app/empty-cards.tsx"
+  - "Error Log — app/error-log.tsx"
 verified_against: claude/zen-tu-bbdc99 (2026-11-08)
 ---
 
@@ -221,6 +222,27 @@ reason.
 - Review history is kept. Before deleting, the app takes a restorable safety backup; if it cannot
   be taken, nothing is deleted. To undo the deletion, restore the backup the result message names
   from the **Backups** screen.
+
+<a id="error-log"></a>
+## Error log
+<!-- In the app: Settings › Data Management › Maintenance › Error log → app/error-log.tsx -->
+
+When something unexpected goes wrong, the app records on your device when it happened, the app and iOS
+versions, the name of the open screen and the technical detail. **Settings › Data Management ›
+Maintenance › Error log** lists up to the last 50 entries; tap a row to read its full text.
+
+- Nothing is sent anywhere by itself, and the entries are not part of sync or backups.
+- Card content, search text, e-mail addresses and file paths are not recorded. Words in an error
+  message that are not technical are shown as **…**.
+- **Share** hands the entries to the share sheet as a plain text file, which you can attach to a
+  support message.
+- **Clear** deletes every entry once you confirm. Your cards and study history are not affected.
+
+When iOS itself closes the app, for example because memory ran out, nothing can be recorded. iOS may
+also delete these entries when the device runs out of space.
+
+> **In the web version:** the entries are kept in the browser, and on a computer **Share** downloads
+> the file.
 
 <a id="reset-progress"></a>
 ## Reset collection: starting over

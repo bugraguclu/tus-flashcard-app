@@ -10,6 +10,7 @@ import {
     multipleChoiceAnswerValue,
     multipleChoiceAutoGrade,
     multipleChoiceProblem,
+    multipleChoiceProblemField,
     parseMultipleChoicePickMessage,
 } from './multipleChoiceNoteType';
 import { countCardsForNote, renderCardHtml } from './templates';
@@ -82,6 +83,12 @@ describe('multiple-choice note type', () => {
         expect(multipleChoiceProblem(['Q', 'Bir', 'İki', '', '', '', '', ''])).toBe('answer');
         expect(multipleChoiceProblem(['Q', 'Bir', 'İki', '', '', '', 'D', ''])).toBe('emptyAnswerOption');
         expect(multipleChoiceProblem(['Q', '<img src="a.png">', 'İki', '', '', '', 'a', ''])).toBeNull();
+    });
+
+    it('names the field a refused note is corrected in', () => {
+        expect(multipleChoiceProblemField(['Q', 'Bir', '<br>', '', '', '', 'A', ''], 'options')).toBe(2);
+        expect(multipleChoiceProblemField(['Q', 'Bir', 'İki', '', '', '', '', ''], 'answer')).toBe(6);
+        expect(multipleChoiceProblemField(['Q', 'Bir', 'İki', '', '', '', 'D', ''], 'emptyAnswerOption')).toBe(4);
     });
 });
 

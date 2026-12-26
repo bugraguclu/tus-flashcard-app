@@ -159,10 +159,11 @@ describe('registration', () => {
 
     it('limits sign-ups per address', async () => {
         const harness = createHarness();
-        for (let index = 0; index < 10; index += 1) {
+        // A lecture hall on one campus address can sign up together; a script cannot go on all day.
+        for (let index = 0; index < 60; index += 1) {
             await harness.service.register(registration({ email: `learner${index}@example.com` }), harness.context);
         }
-        const error = await failure(() => harness.service.register(registration({ email: 'eleventh@example.com' }), harness.context));
+        const error = await failure(() => harness.service.register(registration({ email: 'one-more@example.com' }), harness.context));
         expect(error.code).toBe('rate_limited');
         expect(error.details.retryAfter).toBeGreaterThan(0);
     });
@@ -214,6 +215,21 @@ describe('sign-in and sessions', () => {
             await failure(() => service.login({ email: `learner${index}@example.com`, password: PASSWORD }, context));
         }
         expect((await failure(() => service.login({ email: 'ayse@example.com', password: PASSWORD }, context))).code).toBe('rate_limited');
+    });
+
+    it('does not count sign-ins that succeed: a whole campus shares one address', async () => {
+        const { service, context } = await signedUp();
+        for (let index = 0; index < 40; index += 1) {
+            await service.register(registration({ email: `learner${index}@example.com` }), { ...context, ip: `192.0.2.${index}` });
+        }
+        for (let index = 0; index < 40; index += 1) {
+            await service.login({ email: `learner${index}@example.com`, password: PASSWORD }, context);
+        }
+        // Wrong guesses from that address still run out.
+        for (let index = 0; index < 30; index += 1) {
+            await failure(() => service.login({ email: `kimse${index}@example.com`, password: PASSWORD }, context));
+        }
+        expect((await failure(() => service.login({ email: 'learner1@example.com', password: PASSWORD }, context))).code).toBe('rate_limited');
     });
 
     it('refuses an unverified sign-in when verification is required, then lets the code sign in', async () => {

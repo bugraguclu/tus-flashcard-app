@@ -1,5 +1,5 @@
 import { useCallback, useRef } from 'react';
-import { Platform, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollView } from 'react-native';
+import { Platform, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollView, type View } from 'react-native';
 import type { RichTextEditorHandle } from '../RichTextEditor';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { caretRevealOffset } from '../../lib/caretReveal';
@@ -38,6 +38,19 @@ export function useCaretReveal() {
         reveal();
     }, [reveal]);
 
+    /** Brings a part of the form that takes no caret into view, such as the row of option letters. */
+    const revealView = useCallback((view: View | null) => {
+        const scroll = scrollRef.current;
+        view?.measureInWindow((_x, top, _width, height) => {
+            scroll?.getNativeScrollRef()?.measureInWindow((_viewX, viewTop, _viewWidth, viewHeight) => {
+                const y = caretRevealOffset({
+                    offset: offsetRef.current, viewTop, viewBottom: viewTop + viewHeight, caretTop: top, caretBottom: top + height,
+                });
+                if (y !== null) scroll.scrollTo({ y, animated: !reduceMotion });
+            });
+        });
+    }, [reduceMotion]);
+
     const scrollProps = {
         ref: scrollRef,
         scrollEventThrottle: 16,
@@ -50,5 +63,5 @@ export function useCaretReveal() {
             if (shrank) reveal();
         },
     };
-    return { scrollProps, handleCaretMove };
+    return { scrollProps, handleCaretMove, revealView };
 }

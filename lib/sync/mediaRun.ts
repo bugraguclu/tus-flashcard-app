@@ -24,9 +24,9 @@ import {
     wantedMedia,
     type MediaRow,
 } from './mediaState';
-import type { SyncEnv } from './syncCapture';
+import { captureAll, type SyncEnv } from './syncCapture';
 import { getMeta, getNumberMeta, inTransaction, setMeta } from './syncDb';
-import { captureAll, errorCode } from './syncRun';
+import { errorCode } from './syncRun';
 
 /*
  * One media round (docs/HESAP_SENKRON.md §17.3): learn what the account holds, give a name to
@@ -140,7 +140,7 @@ class MediaRound {
     async scan(): Promise<void> {
         startMediaScan(this.db);
         // What was written a moment ago is captured first: the shadow says whose words they are.
-        captureAll(this.env);
+        await captureAll(this.env);
         while (scanMediaReferences(this.db)) await this.pause();
         for (const id of repeatRenames(this.env)) this.result.renamed.add(id);
         while (scanMediaReferences(this.db)) { /* only what was just changed */ }
