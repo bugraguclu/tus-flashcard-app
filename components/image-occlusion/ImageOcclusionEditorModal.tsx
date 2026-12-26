@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Modal, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { Text } from '../AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Path } from 'react-native-svg';
@@ -33,6 +33,7 @@ import ScreenHeader from '../ScreenHeader';
 import { Button, IconButton, type ButtonVariant } from '../ui/Button';
 import { AppDialog } from '../ui/Dialog';
 import { TextField } from '../ui/Fields';
+import { FullScreenModal } from '../ui/ModalScreen';
 import { RedoIcon, UndoIcon } from '../ui/icons';
 import OcclusionCanvas from './OcclusionCanvas';
 import { createOcclusionEditorStyles } from './occlusionEditorStyles';
@@ -248,7 +249,7 @@ export default function ImageOcclusionEditorModal({ visible, uri, natural, occlu
                     'Tap a mask and drag it; resize it from the square at its corner, turn it with the handle above it.');
 
     return (
-        <Modal visible={visible} animationType="slide" presentationStyle="fullScreen" onRequestClose={cancel}>
+        <FullScreenModal visible={visible} onRequestClose={cancel}>
             <SafeAreaView style={styles.container}>
                 {/* × asks before changed masks are thrown away. */}
                 <ScreenHeader
@@ -437,7 +438,7 @@ export default function ImageOcclusionEditorModal({ visible, uri, natural, occlu
                     />
                 </AppDialog>
             </SafeAreaView>
-        </Modal>
+        </FullScreenModal>
     );
 }
 

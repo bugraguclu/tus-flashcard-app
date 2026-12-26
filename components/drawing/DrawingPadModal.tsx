@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
     Image as NativeImage,
-    Modal,
     PixelRatio,
     Platform,
     StyleSheet,
@@ -39,6 +38,7 @@ import {
 import PaperSwatch, { pageColorLabel, paperLabel } from '../PaperSwatch';
 import ScreenHeader from '../ScreenHeader';
 import { Button, IconButton } from '../ui/Button';
+import { FullScreenModal } from '../ui/ModalScreen';
 import { ChevronDownIcon, RedoIcon, TrashIcon, UndoIcon } from '../ui/icons';
 import { EXPORT_MAX_DIMENSION, makeId, type ExportSurface } from '../photo-editor/editorModel';
 import { AnnotationLayer, renderAnnotation } from '../photo-editor/annotationRendering';
@@ -493,7 +493,7 @@ export default function DrawingPadModal({ visible, onClose, onSaved }: DrawingPa
     );
 
     return (
-        <Modal visible={visible} animationType="slide" presentationStyle="fullScreen" onRequestClose={close}>
+        <FullScreenModal visible={visible} onRequestClose={close}>
             {/* A modal is a root of its own, so the page's gesture needs its own gesture root. */}
             <GestureHandlerRootView style={[styles.container, { paddingTop: insets.top }]}>
                 {/* × asks before a drawing is thrown away; `close` does nothing while a save runs. */}
@@ -638,7 +638,7 @@ export default function DrawingPadModal({ visible, onClose, onSaved }: DrawingPa
                     />
                 )}
             </GestureHandlerRootView>
-        </Modal>
+        </FullScreenModal>
     );
 }
 

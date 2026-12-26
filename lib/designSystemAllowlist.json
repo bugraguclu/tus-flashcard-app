@@ -15,10 +15,6 @@
     "touch": 3,
     "smallTouch": 1
   },
-  "components/AttachmentViewer.tsx": {
-    "touch": 1,
-    "smallTouch": 1
-  },
   "components/AudioRecordModal.tsx": {
     "touch": 3
   },
@@ -44,9 +40,6 @@
     "smallTouch": 2,
     "modal": 1
   },
-  "components/FilteredDeckOptionsModal.tsx": {
-    "modal": 1
-  },
   "components/ImportLogView.tsx": {
     "touch": 1
   },
@@ -64,10 +57,6 @@
     "touch": 1,
     "smallTouch": 1
   },
-  "components/SwipeDismissSheet.tsx": {
-    "touch": 1,
-    "smallTouch": 1
-  },
   "components/WeekStreakStrip.tsx": {
     "touch": 1
   },
@@ -78,9 +67,7 @@
     "touch": 1
   },
   "components/browser/BrowserDialogs.tsx": {
-    "touch": 2,
-    "smallTouch": 1,
-    "modal": 1
+    "touch": 1
   },
   "components/browser/FindDuplicatesDialog.tsx": {
     "touch": 1
@@ -94,9 +81,6 @@
   },
   "components/decks/useLockedCatalogCard.tsx": {
     "touch": 1
-  },
-  "components/drawing/DrawingPadModal.tsx": {
-    "modal": 1
   },
   "components/drawing/PageOptionsSheet.tsx": {
     "touch": 1,
@@ -115,8 +99,7 @@
     "touch": 1
   },
   "components/image-occlusion/ImageOcclusionEditorModal.tsx": {
-    "touch": 4,
-    "modal": 1
+    "touch": 4
   },
   "components/image-occlusion/ImageOcclusionFieldPanel.tsx": {
     "touch": 1
@@ -132,9 +115,6 @@
   },
   "components/photo-editor/EditModeTabs.tsx": {
     "touch": 1
-  },
-  "components/photo-editor/PhotoEditorModal.tsx": {
-    "modal": 1
   },
   "components/reviewer/ReviewerCardStage.tsx": {
     "touch": 3,

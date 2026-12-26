@@ -1,0 +1,72 @@
+import React from 'react';
+import { Modal, Platform, StyleSheet, View } from 'react-native';
+import { useThemeColors } from '../../constants/theme';
+import { useReduceMotion } from '../../hooks/useReduceMotion';
+import { SheetGrabber } from './SheetGrabber';
+
+/**
+ * Whole screens that open over the current one without a route: a work surface or a long form
+ * (`FullScreenModal`) and a preview (`PageSheet`). Their content draws its own header.
+ */
+
+interface FullScreenModalProps {
+    visible: boolean;
+    /** The system's request to close (Esc on the web, Android's back). */
+    onRequestClose: () => void;
+    /** Runs once the screen has gone, e.g. to open what waits behind it. */
+    onDismiss?: () => void;
+    children: React.ReactNode;
+}
+
+/** A full-screen form or work surface: it slides up, or cross-fades with Reduce Motion. */
+export function FullScreenModal({ visible, onRequestClose, onDismiss, children }: FullScreenModalProps) {
+    const reduceMotion = useReduceMotion();
+    return (
+        <Modal
+            visible={visible}
+            animationType={reduceMotion ? 'fade' : 'slide'}
+            presentationStyle="fullScreen"
+            onRequestClose={onRequestClose}
+            onDismiss={onDismiss}
+        >
+            {children}
+        </Modal>
+    );
+}
+
+/**
+ * UIKit pulls a page sheet down to dismiss it on iPhone, so there its grabber is all the chrome it
+ * needs; elsewhere the modal fills the screen and its header holds a close button.
+ */
+export const PAGE_SHEET_PULLS_DOWN = Platform.OS === 'ios';
+
+interface PageSheetProps {
+    visible: boolean;
+    onClose: () => void;
+    /** Spoken for the grabber, e.g. "Önizlemeyi kapat". */
+    closeLabel: string;
+    children: React.ReactNode;
+}
+
+/** The native page sheet that previews something: a card, an attached file. */
+export function PageSheet({ visible, onClose, closeLabel, children }: PageSheetProps) {
+    const colors = useThemeColors();
+    return (
+        <Modal
+            visible={visible}
+            animationType="slide"
+            presentationStyle="pageSheet"
+            allowSwipeDismissal
+            onRequestClose={onClose}
+        >
+            <View style={[styles.page, { backgroundColor: colors.bgCard }]}>
+                {PAGE_SHEET_PULLS_DOWN ? <SheetGrabber onPress={onClose} accessibilityLabel={closeLabel} /> : null}
+                {children}
+            </View>
+        </Modal>
+    );
+}
+
+const styles = StyleSheet.create({
+    page: { flex: 1 },
+});
