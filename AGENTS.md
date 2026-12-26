@@ -50,6 +50,12 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
   `lib/exportAnkiPackage.ts`, `lib/exportNotes.ts`.
 - Storage: `lib/db.ts` (SQLite, schema, migrations); `lib/storage.ts` re-exports `settingsStore`
   and `backupData`; backups `lib/backup*.ts`; database check `lib/maintenance*.ts`.
+- Error log (Settings › Data Management › Error log, route `error-log`): `lib/errorRedaction.ts` (what
+  an error may say: a fixed list of technical words, everything else becomes "…"), `lib/errorLog.ts`
+  (the bounded log and its text), `lib/errorLogStorage*.ts` (a cache file, `localStorage` on the web)
+  and `lib/errorReporter.ts` (the global handlers, installed by the root layout's first import).
+  Nothing is sent; it is outside the collection, so sync and backups do not carry it. Never write to
+  it without `describeError`.
 - Optional accounts (sign-in screen ported from Yemek Takibi, `docs/HESAP_GIRIS.md`):
   `lib/accountContract.ts` (rules, error codes and wire types shared with the server — keep it
   import-free), `lib/accountApi.ts`, `lib/accountVault*.ts` (Keychain), `contexts/AccountContext.tsx`,

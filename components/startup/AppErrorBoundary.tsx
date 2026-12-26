@@ -1,4 +1,3 @@
-import * as Clipboard from 'expo-clipboard';
 import { router as globalRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import React, { useMemo, useState } from 'react';
@@ -11,9 +10,9 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '../../components/AppText';
-import { CopyGlyph, ShieldAlertGlyph } from '../../components/UiGlyphs';
+import { ShieldAlertGlyph } from '../../components/UiGlyphs';
 import { Button } from '../../components/ui/Button';
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '../../components/ui/icons';
+import { ChevronDownIcon, ChevronUpIcon } from '../../components/ui/icons';
 import { Radius, Type } from '../../components/ui/tokens';
 import {
     type ColorScheme,
@@ -26,14 +25,17 @@ import {
     type ThemeMode,
 } from '../../constants/theme';
 import { useSystemI18n } from '../../hooks/useI18n';
+import { formatErrorReport } from '../../lib/errorLog';
+import { errorLog } from '../../lib/errorReporter';
 import { userFacingErrorMessage } from '../../lib/userFacingError';
+import CopyErrorReportButton from './CopyErrorReportButton';
 import { hideSplash } from './splashHandoff';
 
 export class AppErrorBoundary extends React.Component<
     { children: React.ReactNode },
-    { hasError: boolean; error: string; componentStack: string }
+    { hasError: boolean; error: string; report: string }
 > {
-    state = { hasError: false, error: '', componentStack: '' };
+    state = { hasError: false, error: '', report: '' };
 
     static getDerivedStateFromError(error: unknown) {
         const msg = error instanceof Error ? error.message : String(error);
@@ -44,9 +46,10 @@ export class AppErrorBoundary extends React.Component<
         console.error('[AppErrorBoundary]', error, errorInfo);
         // A crash during startup would otherwise sit behind the launch image forever.
         hideSplash();
-        if (errorInfo?.componentStack) {
-            this.setState({ componentStack: errorInfo.componentStack });
-        }
+        // The details shown and copied are the entry the error log keeps, so neither can hold the
+        // text of a card.
+        const entry = errorLog.record(error, { kind: 'render', componentStack: errorInfo?.componentStack });
+        this.setState({ report: formatErrorReport(entry ? [entry] : []) });
     }
 
     render() {
@@ -55,8 +58,8 @@ export class AppErrorBoundary extends React.Component<
                 <FallbackTheme>
                     <LocalizedErrorFallback
                         message={this.state.error}
-                        componentStack={this.state.componentStack}
-                        onRetry={() => this.setState({ hasError: false, error: '', componentStack: '' })}
+                        report={this.state.report}
+                        onRetry={() => this.setState({ hasError: false, error: '', report: '' })}
                     />
                 </FallbackTheme>
             );
@@ -67,18 +70,17 @@ export class AppErrorBoundary extends React.Component<
 
 function LocalizedErrorFallback({
     message,
-    componentStack,
+    report,
     onRetry,
 }: {
     message: string;
-    componentStack?: string;
+    report: string;
     onRetry: () => void;
 }) {
     const { t, l } = useSystemI18n();
     const insets = useSafeAreaInsets();
     const { colors, styles: errorStyles } = useFallbackErrorStyles();
     const [showDetails, setShowDetails] = useState(false);
-    const [copied, setCopied] = useState(false);
     const safeMessage = userFacingErrorMessage(message, t('root.errorDescription'));
 
     const handleReturnHome = () => {
@@ -108,17 +110,6 @@ function LocalizedErrorFallback({
             // The navigator never mounted; clearing the boundary is all that is left.
         }
         onRetry();
-    };
-
-    const handleCopyDetails = async () => {
-        try {
-            const report = `[TusAnkim Error Report]\nMessage: ${message}\nStack: ${componentStack || 'N/A'}`;
-            await Clipboard.setStringAsync(report);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2500);
-        } catch {
-            // Ignore clipboard errors
-        }
     };
 
     return (
@@ -154,22 +145,11 @@ function LocalizedErrorFallback({
                     <View style={errorStyles.detailsBox}>
                         <ScrollView style={errorStyles.detailsScroll} nestedScrollEnabled>
                             <Text style={errorStyles.detailsText} selectable>
-                                {message}
-                                {componentStack ? `\n\nComponent Stack:\n${componentStack}` : ''}
+                                {report}
                             </Text>
                         </ScrollView>
                         <View style={errorStyles.copyRow}>
-                            <Button
-                                label={copied ? t('root.errorCopied') : t('root.copyError')}
-                                icon={copied
-                                    ? <CheckIcon color={colors.accent} size={16} />
-                                    : <CopyGlyph color={colors.textSecondary} size={16} />}
-                                variant="plain"
-                                tone={copied ? 'accent' : 'muted'}
-                                size="compact"
-                                onPress={handleCopyDetails}
-                                accessibilityLabel={t('root.copyError')}
-                            />
+                            <CopyErrorReportButton report={() => report} />
                         </View>
                     </View>
                 )}

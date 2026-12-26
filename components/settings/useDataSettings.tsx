@@ -8,6 +8,7 @@ import { normalizeBackupPolicy } from '../../lib/backupPolicy';
 import { alert } from '../../lib/confirm';
 import { PRIVACY_URL, SUPPORT_URL } from '../../lib/legalLinks';
 import type { AppSettings } from '../../lib/types';
+import ErrorLogSettingsRow from '../error-log/ErrorLogSettingsRow';
 import GearGlyph from '../GearGlyph';
 import { Card } from '../ui/Card';
 import { ListRow, SwitchRow } from '../ui/Rows';
@@ -100,6 +101,7 @@ export function useDataSettings({
                     onPress={handleOptimizeDatabase}
                     disabled={maintenanceAction !== null}
                 />
+                <ErrorLogSettingsRow />
                 <ListRow
                     icon={<RestoreIcon color={colors.danger} styles={styles} />}
                     title={maintenanceAction === 'reset' ? l('Sıfırlanıyor…', 'Resetting…') : l('Koleksiyonu sıfırla', 'Reset collection')}
