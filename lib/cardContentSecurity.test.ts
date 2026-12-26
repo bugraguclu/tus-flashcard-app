@@ -1,8 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Linking } from 'react-native';
+import { webCardDocument } from './cardPageDefaults';
 import { createOnShouldStartLoadWithRequest } from 'react-native-webview/src/WebViewShared';
 import {
+    CARD_CONTENT_CSP_META,
     CARD_CONTENT_SECURITY_POLICY,
+    CARD_FRAME_SANDBOX,
     CARD_WEBVIEW_ORIGIN_WHITELIST,
     editorContentSecurityPolicy,
     safeExternalCardUrl,
@@ -16,6 +20,19 @@ describe('card content security boundary', () => {
         expect(CARD_CONTENT_SECURITY_POLICY).toContain("form-action 'none'");
         expect(CARD_CONTENT_SECURITY_POLICY).toContain("object-src 'none'");
         expect(CARD_CONTENT_SECURITY_POLICY).toContain("frame-src 'none'");
+    });
+
+    it('lets the page listen inside a card frame, with the policy ahead of everything the card carries', () => {
+        // Without allow-scripts Safari drops the page's own listeners, so no option could be tapped.
+        expect(CARD_FRAME_SANDBOX.split(' ').sort()).toEqual(['allow-same-origin', 'allow-scripts']);
+
+        const source = readFileSync(new URL('../components/CardWebView.tsx', import.meta.url), 'utf8');
+        expect(source).toContain('sandbox={CARD_FRAME_SANDBOX}');
+        // The head opens with the policy, so no later markup is parsed before it applies.
+        expect(source).toMatch(/webCardDocument\(\{\s*head: `\$\{CARD_CONTENT_CSP_META\}/);
+        const html = webCardDocument({ head: `${CARD_CONTENT_CSP_META}<style></style>`, content: '<script>x()</script>', nightMode: false });
+        expect(html.startsWith(`<!DOCTYPE html><html><head><meta charset="utf-8">${CARD_CONTENT_CSP_META}`)).toBe(true);
+        expect(html.indexOf(CARD_CONTENT_CSP_META)).toBeLessThan(html.indexOf('<script>'));
     });
 
     it('accepts only credential-free HTTPS links for an explicit external open', () => {

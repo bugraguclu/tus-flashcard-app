@@ -250,6 +250,28 @@ export function encodeLocalMediaUrls(html: string): string {
     return html.replace(STYLE_BLOCK_OR_TAG, (piece) => (/^<style\b/i.test(piece) ? piece : encodeTagMediaSources(piece)));
 }
 
+/** One tag without the attributes that start something as soon as the card is drawn. */
+function dropSelfStart(tag: string): string {
+    if (!/auto(?:play|focus)/i.test(tag)) return tag;
+    const head = tag.match(/^<\s*[a-zA-Z0-9:_-]+/);
+    const end = tag.match(/\/?\s*>$/);
+    if (!head || !end) return tag;
+    const region = tag.slice(head[0].length, tag.length - end[0].length);
+    const kept = region.replace(HTML_ATTRIBUTE, (attribute: string, name: string) => (
+        /^auto(?:play|focus)$/i.test(name) ? '' : attribute));
+    return kept === region ? tag : `${head[0]}${kept}${end[0]}`;
+}
+
+/**
+ * Display only, for a browser's card frame: no sound, video or field of a card starts by itself.
+ * The frame's sandbox used to see to that; now that it lets the page's listeners run
+ * (`CARD_FRAME_SANDBOX`), the attributes are left out instead. The reviewer plays a card's sounds
+ * itself, by the deck's own setting.
+ */
+export function withoutSelfStart(html: string): string {
+    return html.replace(STYLE_BLOCK_OR_TAG, (piece) => (/^<style\b/i.test(piece) ? piece : dropSelfStart(piece)));
+}
+
 /** Decode CSS escapes browsers resolve before deciding whether a value is a URL. */
 function decodeCssSecurityEscapes(css: string): string {
     return css.replace(/\\([0-9a-f]{1,6})(?:\r\n|[\t\n\f\r ])?/gi, (_match, hex: string) => {

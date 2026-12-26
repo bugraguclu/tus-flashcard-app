@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Platform, StyleSheet, useWindowDimensions } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { isLegacyTusNoteType, type NoteType, type Note, type AnkiCard, type Deck } from '../lib/models';
@@ -8,9 +8,10 @@ import { MEDIA_PLAYBACK_REPORTER, reportMediaPlayback } from '../lib/reviewerCar
 import { catalogCardCss, documentCss, legacyTusCardCss, reviewerCanvasCss } from '../lib/cardAppearance';
 import { getMediaBaseUrl, resolveWebMediaInHtml } from '../lib/mediaStore';
 import { useIsDarkTheme, useThemeColors } from '../constants/theme';
-import { CARD_CONTENT_CSP_META, CARD_WEBVIEW_ORIGIN_WHITELIST, safeExternalCardUrl } from '../lib/cardContentSecurity';
+import { CARD_CONTENT_CSP_META, CARD_FRAME_SANDBOX, CARD_WEBVIEW_ORIGIN_WHITELIST, safeExternalCardUrl } from '../lib/cardContentSecurity';
 import { isLocalMediaDocumentUrl, localMediaFileFromUrl } from '../lib/localMediaDocument';
 import { useLocalMediaWebViewSource } from '../hooks/useLocalMediaWebViewSource';
+import { useCardContentHeight } from '../hooks/useCardContentHeight';
 import { useMediaRevision } from '../hooks/useMediaRevision';
 import { useWebContentRecovery } from '../hooks/useWebContentRecovery';
 import { localMediaFilename } from '../lib/mediaAttachment';
@@ -30,7 +31,7 @@ import { defaultCardTextCss, nativeCardDocument, nightModeCardCss, webCardDocume
 import { encodeLocalMediaUrls } from '../lib/templateSecurity';
 import { hiddenAudioChromeCss } from '../lib/cardAudioChrome';
 import { containsMathDelimiters } from '../lib/mathjax';
-import { ANSWER_ANCHOR_REPORTER, HEIGHT_REPORTER, HINT_BINDER } from '../lib/cardDocumentScripts';
+import { ANSWER_ANCHOR_REPORTER, HEIGHT_REPORTER, HINT_BINDER, whenAnswerAnchorSettles } from '../lib/cardDocumentScripts';
 import { typesetCardDocument, useMathJaxRuntime } from '../lib/mathjaxRuntime';
 import WebHtmlFrame from './WebHtmlFrame';
 import { bindMultipleChoicePickReporter, MULTIPLE_CHOICE_PICK_REPORTER, parseMultipleChoicePickMessage } from '../lib/multipleChoiceNoteType';
@@ -153,7 +154,7 @@ export default function CardWebView({
     // Scroll ownership is a usage-context decision, never a consequence of an asynchronous
     // height report. Reviewer cards grow intrinsically inside the outer ScrollView; a bounded
     // preview gives the WebView a fixed viewport and enables its scrolling on the first frame.
-    const [contentHeight, setContentHeight] = useState<number | null>(null);
+    const [contentHeight, setContentHeight] = useCardContentHeight(`${card.id}:${card.ord}`);
     const layout = embeddedWebViewLayout({
         scrollMode,
         minHeight,
@@ -357,11 +358,6 @@ export default function CardWebView({
 
     const { attempt: webContentAttempt, recover: recoverWebContent } = useWebContentRecovery();
 
-    // In a browser a new card starts unmeasured. On iPhone one WebView shows card after card and
-    // every document it loads reports its own height, so the frame waits for that report: two cards
-    // with the same text are one document, which is not loaded, or measured, a second time.
-    useLayoutEffect(() => { if (Platform.OS === 'web') setContentHeight(null); }, [card.id, card.ord]);
-
     // Web media lives in IndexedDB, so bare filename refs must be swapped for object
     // URLs asynchronously; until that resolves the raw html renders (text is intact,
     // any media appears one tick later). Native resolves via the WebView baseUrl.
@@ -486,7 +482,7 @@ export default function CardWebView({
                 // What a screen reader names the card's frame before reading what is in it.
                 title={l('Kart', 'Card')}
                 html={fullHtml}
-                sandbox="allow-same-origin"
+                sandbox={CARD_FRAME_SANDBOX}
                 onLoad={() => {
                     const doc = iframeRef.current?.contentDocument;
                     if (!doc?.body) return;
@@ -519,8 +515,8 @@ export default function CardWebView({
                     doc.addEventListener('keyup', forwardKey);
                     reportMediaPlayback(doc, (playing) => mediaPlayingRef.current?.(playing));
                     if (side === 'question') bindMultipleChoicePickReporter(doc, (letter) => optionPickRef.current?.(letter));
-                    // The iframe is sandboxed without allow-scripts, so the hint reveal is bound
-                    // from here — the document is same-origin, which is all the binding needs.
+                    // Nothing inside the frame may run a script (its policy says script-src 'none'),
+                    // so the hint reveal is bound from here; the document is same-origin.
                     doc.querySelectorAll('a.hint[data-hint-target]').forEach((link) => {
                         link.addEventListener('click', (event) => {
                             event.preventDefault();
@@ -639,7 +635,11 @@ export default function CardWebView({
                     };
                     measure();
                     // The frame runs no script, so the page typesets its formulas, then it is measured again.
-                    if (mathJax.css) void typesetCardDocument(doc).then(measure);
+                    const typeset = mathJax.css ? typesetCardDocument(doc).then(measure) : Promise.resolve();
+                    // It cannot report where the answer starts either (ANSWER_ANCHOR_REPORTER on iPhone).
+                    if (side === 'answer' && scrollMode === 'intrinsic' && answerAnchorRef.current) {
+                        void typeset.then(() => whenAnswerAnchorSettles(doc, (offset) => answerAnchorRef.current?.(offset)));
+                    }
                 }}
                 style={{
                     border: 'none',

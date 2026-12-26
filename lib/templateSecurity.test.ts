@@ -10,7 +10,7 @@ import { nativeCardDocument, webCardDocument } from './cardPageDefaults';
 import { localMediaDocumentLocation, localMediaFileFromUrl } from './localMediaDocument';
 import { BUILTIN_NOTE_TYPES, type NoteType } from './models';
 import { EDITOR_SOURCE_RESTORE_SCRIPT, prepareEditorContent } from './richTextEditorContent';
-import { encodeLocalMediaUrls, sanitizeUntrustedHtml, scrubCss } from './templateSecurity';
+import { encodeLocalMediaUrls, sanitizeUntrustedHtml, scrubCss, withoutSelfStart } from './templateSecurity';
 import { renderCardHtml } from './templates';
 
 const MEDIA_BASE = 'file:///var/mobile/Containers/Data/Application/ABC/Documents/tus-media/';
@@ -237,5 +237,21 @@ describe('the card documents', () => {
         expect(page).toContain('<img src="Kalp grafiği.jpg">');
         expect(page).not.toContain('#3.png');
         expect(page).not.toContain('#2.mp3');
+    });
+});
+
+describe('withoutSelfStart', () => {
+    it('leaves out what would play or take the keyboard by itself, and nothing else', () => {
+        expect(withoutSelfStart('<audio controls autoplay src="a.mp3"></audio>')).not.toMatch(/autoplay/i);
+        expect(withoutSelfStart('<video AutoPlay="true" src="b.mp4"></video>')).not.toMatch(/autoplay/i);
+        expect(withoutSelfStart('<input autofocus type="text">')).not.toMatch(/autofocus/i);
+        expect(withoutSelfStart('<audio controls autoplay src="autoplay.mp3"></audio>')).toContain('controls');
+        expect(withoutSelfStart('<audio controls autoplay src="autoplay.mp3"></audio>')).toContain('src="autoplay.mp3"');
+    });
+
+    it('returns text, stylesheets and ordinary tags as they were', () => {
+        for (const html of ['autoplay kapalı <b>autofocus</b>', '<style>.autoplay{color:red}</style>', '<img src="x.png" alt="a > b">']) {
+            expect(withoutSelfStart(html)).toBe(html);
+        }
     });
 });

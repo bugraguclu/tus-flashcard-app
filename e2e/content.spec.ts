@@ -25,9 +25,37 @@ test('five options: a question is written, studied and graded by the tapped opti
     await settle(page);
     await page.goto('/decks');
     await openDeck(page, 'Varsayılan', 1);
-    await page.locator('iframe').locator('visible=true').first().contentFrame().getByText('Tiroid C hücresi').click();
+    const card = page.locator('iframe').locator('visible=true').first();
+    // The whole question is on the card: nothing under its first line is cut off (it was, in Safari).
+    await expect.poll(() => card.evaluate((frame: HTMLIFrameElement) => frame.contentDocument!.body.scrollHeight - frame.clientHeight)).toBeLessThanOrEqual(1);
+    await card.contentFrame().getByText('Tiroid C hücresi').click();
     await visible(page.getByRole('button', { name: 'Cevabı göster' })).click();
     await expect(visible(page.getByLabel(/^Doğru/))).toBeVisible();
+});
+
+test('a card takes taps but runs no script of its own', async ({ page }) => {
+    await startFresh(page);
+    await openDeck(page, 'Anatomi', 4);
+    // Whatever reached the card's document past the sanitizer: every way in is put there by hand.
+    const ran = await page.evaluate(async () => {
+        const marks: string[] = [];
+        (window as unknown as { cardRan: string[] }).cardRan = marks;
+        const doc = [...document.querySelectorAll('iframe')].find((frame) => frame.contentDocument?.body?.textContent?.trim())!.contentDocument!;
+        const script = doc.createElement('script');
+        script.textContent = "parent.cardRan.push('script')";
+        doc.body.append(script);
+        const box = doc.createElement('div');
+        box.innerHTML = `<img src="yok.png" onerror="parent.cardRan.push('onerror')">`
+            + `<svg onload="parent.cardRan.push('svg')"></svg><b id="handler" onclick="parent.cardRan.push('onclick')">b</b>`
+            + `<a id="address" href="javascript:parent.cardRan.push('address')">a</a>`
+            + `<iframe srcdoc="<script>top.cardRan.push('frame')</scr` + `ipt>"></iframe>`;
+        doc.body.append(box);
+        doc.getElementById('handler')!.click();
+        doc.getElementById('address')!.click();
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        return marks;
+    });
+    expect(ran).toEqual([]);
 });
 
 test('note types: a new type with an added field is kept', async ({ page }) => {

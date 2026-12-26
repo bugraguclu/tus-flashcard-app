@@ -14,8 +14,8 @@
  * The card boundary stays closed (lib/cardContentSecurity.ts). On iPhone the card document keeps
  * `script-src 'none'`, so nothing a card carries can run, and the app hands MathJax to the
  * WebView itself, the same way it hands over the card's height reporter
- * (`cardMathJaxScript`, lib/mathjaxRuntime.ts). On web the card frame keeps its script-free
- * sandbox and the app page typesets it from outside (lib/mathjaxRuntime.web.ts); the page's own
+ * (`cardMathJaxScript`, lib/mathjaxRuntime.ts). On web the card frame's policy runs no
+ * script either, so the app page typesets it from outside (lib/mathjaxRuntime.web.ts); the page's own
  * policy runs this one file by its hash (`MATHJAX_SCRIPT_HASH_SOURCE`).
  *
  * Only a side whose HTML holds a delimiter pair loads MathJax, which is Anki's rule too

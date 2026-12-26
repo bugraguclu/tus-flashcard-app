@@ -116,3 +116,19 @@ export const ANSWER_ANCHOR_REPORTER = `(window.${MATHJAX_TYPESET_PROMISE} || Pro
         image.addEventListener('error', settle);
     });
 });`;
+
+/** The same report for a browser, whose card frame runs no scripts: the page reads the document. */
+export function whenAnswerAnchorSettles(doc: Document, report: (offsetY: number) => void): void {
+    const post = () => {
+        const anchor = doc.getElementById('answer');
+        if (anchor) report(Math.max(0, Math.round(anchor.getBoundingClientRect().top + (doc.defaultView?.pageYOffset ?? 0))));
+    };
+    const pending = Array.from(doc.images).filter((image) => !image.complete);
+    let remaining = pending.length;
+    if (remaining === 0) { post(); return; }
+    const settle = () => { remaining -= 1; if (remaining === 0) post(); };
+    for (const image of pending) {
+        image.addEventListener('load', settle, { once: true });
+        image.addEventListener('error', settle, { once: true });
+    }
+}

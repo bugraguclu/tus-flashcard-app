@@ -1,8 +1,8 @@
 /**
  * MathJax for the web build's card frames (lib/mathjax.ts). A card frame is a same-origin iframe
- * sandboxed without scripts, so MathJax cannot run inside it. It runs once in the app page instead
+ * whose own policy runs no script, so MathJax cannot run inside it. It runs once in the app page instead
  * and typesets each frame's document from there, as CardWebView already binds the frame's links
- * and hints from outside, so the frame keeps its sandbox and its `script-src 'none'`.
+ * and hints from outside, so the frame keeps its `script-src 'none'`.
  *
  * The page fetches the vendored file — a content-hashed asset, which the service worker keeps for
  * offline use — and runs it as one inline script that the page's policy allows by its hash

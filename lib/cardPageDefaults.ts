@@ -1,4 +1,4 @@
-import { encodeLocalMediaUrls } from './templateSecurity';
+import { encodeLocalMediaUrls, withoutSelfStart } from './templateSecurity';
 
 /**
  * The card page's default text colour: the active theme's foreground, which a note type that
@@ -60,5 +60,5 @@ export function nativeCardDocument({ head, content, nightMode }: CardDocumentPar
 /** The web frame's card document, a whole page with the same body as on iPhone. */
 export function webCardDocument({ head, content, nightMode }: CardDocumentParts): string {
     return `<!DOCTYPE html><html><head><meta charset="utf-8">${head}</head>`
-        + `${cardPageBodyTag(nightMode)}${encodeLocalMediaUrls(content)}</body></html>`;
+        + `${cardPageBodyTag(nightMode)}${withoutSelfStart(encodeLocalMediaUrls(content))}</body></html>`;
 }

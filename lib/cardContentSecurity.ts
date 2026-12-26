@@ -23,6 +23,15 @@ export const CARD_CONTENT_SECURITY_POLICY = [
 
 export const CARD_CONTENT_CSP_META = `<meta http-equiv="Content-Security-Policy" content="${CARD_CONTENT_SECURITY_POLICY}">`;
 
+/**
+ * The sandbox of a card's frame on the web. `allow-scripts` lets nothing in a card run: the policy
+ * above, the first thing in the frame's head, refuses every script, inline handler and
+ * `javascript:` address. Safari needs it all the same, because without it WebKit also drops the
+ * listeners the app page puts on the frame's document, so tapping an option or the card did
+ * nothing. Links still open nowhere by themselves: no popups, forms or top navigation.
+ */
+export const CARD_FRAME_SANDBOX = 'allow-scripts allow-same-origin';
+
 /** The rich editor needs one trusted bridge script; imported/user HTML gets no script nonce. */
 export function editorContentSecurityPolicy(nonce: string): string {
     return [
