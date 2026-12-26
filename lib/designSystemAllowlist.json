@@ -153,11 +153,6 @@
   "components/stopwatch/PlannedStudyCard.tsx": {
     "touch": 1
   },
-  "components/stopwatch/SessionActionsMenu.tsx": {
-    "touch": 3,
-    "smallTouch": 3,
-    "modal": 1
-  },
   "components/stopwatch/StopwatchHero.tsx": {
     "touch": 1
   },
