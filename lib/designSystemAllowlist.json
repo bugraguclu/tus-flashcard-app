@@ -164,10 +164,6 @@
   "components/stopwatch/StopwatchTimeline.tsx": {
     "touch": 1
   },
-  "components/stopwatch/TimePickerPanel.tsx": {
-    "touch": 3,
-    "smallTouch": 1
-  },
   "components/welcome/ScreensGoal.tsx": {
     "input": 1
   },

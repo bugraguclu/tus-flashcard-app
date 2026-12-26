@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Text } from '../AppText';
-import { FontSize, Spacing, useIsDarkTheme, useThemeColors } from '../../constants/theme';
+import { Spacing, useIsDarkTheme, useThemeColors } from '../../constants/theme';
+import { Button } from '../ui/Button';
+import { DismissLayer } from '../ui/DismissLayer';
 import { Shadow, Radius } from '../ui/tokens';
 import { useI18n } from '../../hooks/useI18n';
 
@@ -35,33 +36,19 @@ export default function TimePickerPanel({ value, label, minimumMs, onCancel, onC
 
     return (
         <>
-            <Pressable
-                style={StyleSheet.absoluteFill}
-                onPress={onCancel}
-                accessibilityRole="button"
-                accessibilityLabel={l('Saat seçimini kapat', 'Close the time picker')}
-            />
+            <DismissLayer onPress={onCancel} accessibilityLabel={l('Saat seçimini kapat', 'Close the time picker')} />
             <View
                 style={[styles.panel, { backgroundColor: colors.bgCard, paddingBottom: Math.max(insets.bottom, Spacing.md) }]}
                 accessibilityLabel={label}
             >
                 <View style={[styles.header, { borderBottomColor: colors.borderLight }]}>
-                    <TouchableOpacity
-                        onPress={onCancel}
-                        hitSlop={{ top: 10, right: 10, bottom: 10, left: 10 }}
-                        accessibilityRole="button"
-                        accessibilityLabel={l('İptal', 'Cancel')}
-                    >
-                        <Text style={[styles.cancel, { color: colors.textSecondary }]}>{l('İptal', 'Cancel')}</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
+                    <Button variant="plain" tone="muted" label={l('İptal', 'Cancel')} onPress={onCancel} />
+                    <Button
+                        variant="plain"
+                        label={l('Tamam', 'Done')}
                         onPress={() => onConfirm(draft)}
-                        hitSlop={{ top: 10, right: 10, bottom: 10, left: 10 }}
-                        accessibilityRole="button"
                         accessibilityLabel={l(`${label} için seçilen saati kaydet`, `Use the chosen time for ${label}`)}
-                    >
-                        <Text style={[styles.done, { color: colors.accent }]}>{l('Tamam', 'Done')}</Text>
-                    </TouchableOpacity>
+                    />
                 </View>
                 <View style={styles.wheels}>
                     <DateTimePicker
@@ -93,11 +80,9 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        paddingHorizontal: Spacing.lg,
-        paddingVertical: Spacing.sm,
+        // A text button brings 12 points of its own, so its label starts 16 points in.
+        paddingHorizontal: Spacing.xs,
         borderBottomWidth: StyleSheet.hairlineWidth,
     },
-    cancel: { fontSize: FontSize.lg, fontWeight: '600' },
-    done: { fontSize: FontSize.lg, fontWeight: '600' },
     wheels: { alignItems: 'center', paddingVertical: Spacing.sm },
 });
