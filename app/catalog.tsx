@@ -201,7 +201,7 @@ export default function CatalogScreen() {
 
     return (
         <View style={styles.screen}>
-            <View style={[styles.headerWrap, { paddingTop: insets.top }]}>
+            <View style={{ paddingTop: insets.top }}>
                 <ScreenHeader
                     title={BKA_CATALOG_DEFAULT_ROOT_DECK}
                     backAccessibilityLabel={l('Geri dön', 'Go back')}
@@ -457,8 +457,6 @@ function createStyles(colors: ColorScheme, footerInset: number) {
     return StyleSheet.create({
         screen: { flex: 1, backgroundColor: colors.bgPrimary },
 
-        // The safe area above the header takes the header's colour.
-        headerWrap: { backgroundColor: colors.bgCard },
         statusBadge: { paddingRight: Spacing.sm },
 
         scroll: { flex: 1 },

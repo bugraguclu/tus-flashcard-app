@@ -11,10 +11,8 @@ export type FilteredDeckOptionsStyles = ReturnType<typeof createFilteredDeckOpti
  */
 export function createFilteredDeckOptionsStyles(colors: ColorScheme) {
     return StyleSheet.create({
-        // The safe area above the header takes the header's colour, and the strip under the footer
-        // the footer's; the form scrolls on the page colour between them.
-        screen: { flex: 1, backgroundColor: colors.bgCard },
-        scroll: { flex: 1, backgroundColor: colors.bgPrimary },
+        screen: { flex: 1, backgroundColor: colors.bgPrimary },
+        scroll: { flex: 1 },
         content: {
             width: '100%',
             maxWidth: 640,

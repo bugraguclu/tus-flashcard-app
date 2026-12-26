@@ -132,12 +132,12 @@ export default function StudyPlanWizardScreen({ step }: { step: number }) {
 
 function createStyles(colors: ColorScheme, inset: number) {
     return StyleSheet.create({
-        container: { flex: 1, backgroundColor: colors.bgCard },
+        container: { flex: 1, backgroundColor: colors.bgPrimary },
         progressRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, paddingHorizontal: Spacing.lg + inset, paddingVertical: Spacing.sm },
         progressTrack: { flex: 1 },
         examChips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
         progressText: { fontSize: FontSize.sm, fontWeight: '600', color: colors.textSecondary },
-        scroll: { flex: 1, backgroundColor: colors.bgPrimary },
+        scroll: { flex: 1 },
         content: { width: '100%', maxWidth: READABLE_WIDTH, alignSelf: 'center', padding: Spacing.lg, gap: Spacing.lg },
         inputRow: { padding: Spacing.lg, gap: Spacing.md },
         footer: {

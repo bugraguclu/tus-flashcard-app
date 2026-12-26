@@ -197,7 +197,7 @@ export function createBrowserStyles(colors: ColorScheme, inset = 0) {
     // The card preview is a native page sheet: grabber, a header with × and the side switch, the
     // card, and Previous / Next along the bottom.
     previewContainer: { flex: 1, backgroundColor: colors.bgPrimary },
-    previewHeader: { minHeight: 58, flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border, backgroundColor: colors.bgCard },
+    previewHeader: { minHeight: 58, flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.sm },
     // Holds the close button's place on iPhone, where the page sheet is pulled down instead.
     previewHeaderSide: { width: 44, height: 44 },
     previewTitle: { flex: 1, textAlign: 'center', ...Type.title, color: colors.textPrimary },

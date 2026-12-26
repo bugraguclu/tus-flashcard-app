@@ -3,7 +3,8 @@ import { Animated, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-
 import { Text } from '../components/AppText';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
-import ScreenHeader from '../components/ScreenHeader';
+import ScreenHeader, { LargeTitle } from '../components/ScreenHeader';
+import { useCollapsingTitle } from '../hooks/useCollapsingTitle';
 import { PullToRefreshIndicator, usePullToRefresh } from '../components/PullToRefresh';
 import StudyPlanEditorSheet, { weekdayShortName } from '../components/stopwatch/StudyPlanEditorSheet';
 import { studyTypeLabel } from '../components/stopwatch/StudyTypeChips';
@@ -79,6 +80,7 @@ export default function StudyPlansScreen() {
         },
         onRefresh: reload,
     });
+    const collapsing = useCollapsingTitle(pull.scrollY);
 
     const entries = useMemo<PlanEntry[]>(() => {
         const groups = new Map<string, StudyPlanBlock[]>();
@@ -231,6 +233,7 @@ export default function StudyPlansScreen() {
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
             <ScreenHeader
+                collapse={collapsing.header}
                 title={l('Çalışma Planlama', 'Study Planning')}
                 backAccessibilityLabel={l('Geri dön', 'Go back')}
                 onBack={() => goBackOr(router)}
@@ -242,6 +245,7 @@ export default function StudyPlansScreen() {
                 contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.xxl }]}
                 {...pull.scrollProps}
             >
+                <LargeTitle title={l('Çalışma Planlama', 'Study Planning')} onLayout={collapsing.onLargeTitleLayout} />
                 <Section
                     footnote={l(
                         'Ders, çalışma türü, tarih aralığı, haftanın günleri ve süreyi belirle. Planların Kronometre’de ve çalışma takviminde görünür.',
@@ -321,8 +325,8 @@ export default function StudyPlansScreen() {
 
 function createStyles(colors: ColorScheme) {
     return StyleSheet.create({
-        container: { flex: 1, backgroundColor: colors.bgCard },
-        scroll: { flex: 1, backgroundColor: colors.bgPrimary },
+        container: { flex: 1, backgroundColor: colors.bgPrimary },
+        scroll: { flex: 1 },
         content: { width: '100%', maxWidth: READABLE_WIDTH, alignSelf: 'center', padding: Spacing.lg, gap: Spacing.lg },
         list: { gap: Spacing.md },
         cardBody: { minHeight: HIT_TARGET, padding: Spacing.lg, gap: Spacing.sm },

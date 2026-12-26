@@ -192,6 +192,17 @@ describe('screens draw from the design system', () => {
         expect(offenders).toEqual([]);
     });
 
+    it('leaves no white band above a grey page: a screen and what scrolls in it share a colour', () => {
+        const offenders = files.filter((file) => {
+            const source = withoutComments(fs.readFileSync(file, 'utf8'));
+            const white = /\b(?:container|screen|page|headerWrap|header|headerUnderGrabber|previewHeader): \{[^{}]*backgroundColor: colors\.(?:bgCard|bgSecondary)\b/.test(source);
+            const grey = /\b(?:container|screen|scroll|timeline|previewContainer): \{[^{}]*backgroundColor: colors\.bgPrimary\b/.test(source);
+            return white && grey;
+        });
+        // Give the container `bgPrimary` and leave the scroll view and the header without a colour.
+        expect(offenders).toEqual([]);
+    });
+
     it('leaves the browser focus ring of a field to the field-row rule', () => {
         const offenders: string[] = [];
         for (const file of files) {

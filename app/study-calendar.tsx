@@ -769,7 +769,7 @@ const STOPWATCH_BUTTON_CLEARANCE = 2 * FAB_SIZE + Spacing.md + 2 * Spacing.lg;
 
 function createStyles(colors: ColorScheme, stackedToolbar: boolean, inset: number) {
     return StyleSheet.create({
-        container: { flex: 1, backgroundColor: colors.bgSecondary },
+        container: { flex: 1, backgroundColor: colors.bgPrimary },
 
         monthBar: {
             flexDirection: stackedToolbar ? 'column' : 'row',
@@ -809,7 +809,7 @@ function createStyles(colors: ColorScheme, stackedToolbar: boolean, inset: numbe
         dayTotal: { marginTop: Spacing.xxs, fontSize: FontSize.xs, fontWeight: '500', color: colors.textSecondary, minHeight: 13 },
 
         timelineFrame: { flex: 1, marginTop: Spacing.sm },
-        timeline: { flex: 1, backgroundColor: colors.bgPrimary },
+        timeline: { flex: 1 },
         timelineContent: { paddingHorizontal: inset },
 
         stopwatchButton: { position: 'absolute', right: Spacing.lg + inset },

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Text } from '../components/AppText';
-import ScreenHeader from '../components/ScreenHeader';
+import ScreenHeader, { LargeTitle } from '../components/ScreenHeader';
+import { useCollapsingTitle } from '../hooks/useCollapsingTitle';
 import { FontSize, Spacing, useThemeColors } from '../constants/theme';
 import { useAccount } from '../contexts/AccountContext';
 import { useI18n } from '../hooks/useI18n';
@@ -30,6 +31,7 @@ export default function AccountScreen() {
     const router = useRouter();
     const { l } = useI18n();
     const colors = useThemeColors();
+    const collapsing = useCollapsingTitle();
     const account = useAccount();
     const sync = useSync();
     const [panel, setPanel] = useState<OpenPanel>(null);
@@ -52,8 +54,10 @@ export default function AccountScreen() {
         { confirmLabel: l('Oturumu kapat', 'Sign out') },
     );
 
+    // Signed out there is no large title to scroll away, so the header keeps its own.
+    const signedIn = Boolean(user) && account.status === 'signedIn';
     const header = (
-        <ScreenHeader title={l('Hesap', 'Account')} onBack={goBack} backAccessibilityLabel={l('Ayarlara dön', 'Back to settings')} />
+        <ScreenHeader collapse={signedIn ? collapsing.header : undefined} title={l('Hesap', 'Account')} onBack={goBack} backAccessibilityLabel={l('Ayarlara dön', 'Back to settings')} />
     );
 
     if (!user || account.status !== 'signedIn') {
@@ -74,12 +78,13 @@ export default function AccountScreen() {
     return (
         <SafeAreaView style={[styles.container, { backgroundColor: colors.bgPrimary }]} edges={['top', 'left', 'right']}>
             {header}
-            <ScrollView
+            <Animated.ScrollView {...collapsing.scrollProps}
                 contentContainerStyle={styles.content}
                 keyboardShouldPersistTaps="handled"
                 keyboardDismissMode={KEYBOARD_DISMISS_MODE}
                 automaticallyAdjustKeyboardInsets
             >
+                <LargeTitle title={l('Hesap', 'Account')} onLayout={collapsing.onLargeTitleLayout} />
                 <View style={styles.profile}>
                     <AccountAvatar user={user} size={72} />
                     <Text style={[styles.name, { color: colors.textPrimary }]} accessibilityRole="header">{user.name}</Text>
@@ -142,7 +147,7 @@ export default function AccountScreen() {
                 ) : (
                     <Button variant="plain" tone="danger" label={l('Hesabı sil', 'Delete account')} onPress={() => toggle('delete')} />
                 )}
-            </ScrollView>
+            </Animated.ScrollView>
         </SafeAreaView>
     );
 }

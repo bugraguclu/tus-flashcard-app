@@ -79,7 +79,7 @@ export default function CardInfoScreen() {
     // pulled down to close and the title sits clear of its grabber; elsewhere (an iPad, the web) it
     // closes with ×.
     const header = (
-        <View style={hasGrabber && [styles.headerUnderGrabber, { backgroundColor: colors.bgCard }]}>
+        <View style={hasGrabber && styles.headerUnderGrabber}>
             <ScreenHeader
                 leading={hasGrabber ? 'none' : 'close'}
                 title={t('root.cardInfo')}

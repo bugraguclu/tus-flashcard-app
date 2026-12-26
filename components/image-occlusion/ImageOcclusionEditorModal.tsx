@@ -254,7 +254,7 @@ export default function ImageOcclusionEditorModal({ visible, uri, natural, occlu
     return (
         <FullScreenModal visible={visible} onRequestClose={cancel}>
             {/* A SafeAreaView finds no provider inside a Modal's own window and leaves no room. */}
-            <View style={[styles.container, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+            <View style={[styles.container, { paddingTop: insets.top }]}>
                 {/* × asks before changed masks are thrown away. */}
                 <ScreenHeader
                     leading="close"
@@ -391,7 +391,7 @@ export default function ImageOcclusionEditorModal({ visible, uri, natural, occlu
                     <Text style={styles.hint}>{hint}</Text>
                 )}
 
-                <View style={styles.tools} accessibilityRole="tablist">
+                <View style={[styles.tools, { paddingBottom: insets.bottom }]} accessibilityRole="tablist">
                     {TOOLS.map((entry) => (
                         <ToolButton
                             key={entry}

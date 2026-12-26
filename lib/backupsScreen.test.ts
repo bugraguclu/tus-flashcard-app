@@ -25,7 +25,7 @@ vi.mock('react-native', async () => ({
 vi.mock('react-native-safe-area-context', () => ({ SafeAreaView: 'SafeAreaView' }));
 vi.mock('expo-router', () => ({ useRouter: () => ({ back: () => {}, replace: () => {}, push: () => {}, canGoBack: () => true }) }));
 vi.mock('../components/AppText', () => ({ Text: 'Text', TextInput: 'TextInput' }));
-vi.mock('../components/ScreenHeader', () => ({ default: () => null }));
+vi.mock('../components/ScreenHeader', () => ({ default: () => null, LargeTitle: () => null }));
 vi.mock('../components/backups/MediaCheckSection', () => ({ default: () => null }));
 // Pull-to-refresh has its own tests (lib/pullToRefresh.test.ts); its haptics need a native module.
 vi.mock('../components/PullToRefresh', () => ({

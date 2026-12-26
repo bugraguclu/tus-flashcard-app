@@ -45,6 +45,8 @@ export const DISABLED_OPACITY = 0.45;
 export const Type = {
     /** Screen, sheet and dialog titles. */
     title: { fontSize: FontSize.xl, fontWeight: '600' },
+    /** A routed screen's title written large at the top of its content, before it collapses into the header. */
+    largeTitle: { fontSize: FontSize.xxxl + 4, fontWeight: '700', lineHeight: 40 },
     /** A card's heading. */
     sectionTitle: { fontSize: FontSize.lg, fontWeight: '600' },
     /** The title of a list row or setting. */

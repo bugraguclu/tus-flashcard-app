@@ -38,6 +38,7 @@ import CustomStudyModal from '../components/CustomStudyModal';
 import FilteredDeckOptionsModal from '../components/FilteredDeckOptionsModal';
 import DeckOverflowGlyph from '../components/DeckOverflowGlyph';
 import ScreenHeader from '../components/ScreenHeader';
+import { useCollapsingTitle } from '../hooks/useCollapsingTitle';
 import { PullToRefreshIndicator, usePullToRefresh } from '../components/PullToRefresh';
 import { Button, IconButton } from '../components/ui/Button';
 import { Card, Section } from '../components/ui/Card';
@@ -107,6 +108,8 @@ export default function DeckOverviewScreen() {
             setRefreshToken((value) => value + 1);
         },
     });
+    // The hero writes the deck name large; the header shows it only once the hero has scrolled under it.
+    const collapsing = useCollapsingTitle(pull.scrollY);
 
     if (!deck) {
         return (
@@ -214,6 +217,7 @@ export default function DeckOverviewScreen() {
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
             <ScreenHeader
+                collapse={collapsing.header}
                 title={getDeckDisplayName(deck.name)}
                 backAccessibilityLabel={t('tabs.backToDecks')}
                 onBack={() => goBackOr(router)}
@@ -229,7 +233,7 @@ export default function DeckOverviewScreen() {
 
             <View style={styles.scrollFrame}>
             <Animated.ScrollView ref={scrollRef} style={styles.scroll} contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.xxxl }]} {...pull.scrollProps}>
-                <View style={styles.hero}>
+                <View style={styles.hero} onLayout={collapsing.onLargeTitleLayout}>
                     <View style={styles.deckIcon}>
                         <DeckOverflowGlyph
                             kind={deck.isFiltered ? 'filteredDeck' : 'deck'}
@@ -426,9 +430,8 @@ export default function DeckOverviewScreen() {
 
 function createStyles(colors: ColorScheme) {
     return StyleSheet.create({
-        // The safe area above the header takes the header's colour; the page scrolls below it.
-        container: { flex: 1, backgroundColor: colors.bgCard },
-        scroll: { flex: 1, backgroundColor: colors.bgPrimary },
+        container: { flex: 1, backgroundColor: colors.bgPrimary },
+        scroll: { flex: 1 },
         scrollFrame: { flex: 1 },
         content: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: Spacing.xl, gap: Spacing.md, alignItems: 'stretch' },
         hero: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, paddingVertical: Spacing.sm },

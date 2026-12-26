@@ -1,9 +1,10 @@
 import { useCallback, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
 import { Text } from '../components/AppText';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
-import ScreenHeader from '../components/ScreenHeader';
+import ScreenHeader, { LargeTitle } from '../components/ScreenHeader';
+import { useCollapsingTitle } from '../hooks/useCollapsingTitle';
 import { useStudyDateRangeFields } from '../components/stopwatch/StudyToolControls';
 import { Button } from '../components/ui/Button';
 import { Section } from '../components/ui/Card';
@@ -36,6 +37,7 @@ export default function StudyClearScreen() {
     const styles = useMemo(() => createStyles(colors), [colors]);
     const router = useRouter();
     const insets = useSafeAreaInsets();
+    const collapsing = useCollapsingTitle();
     const { settings } = useAppSettings();
     const rolloverHour = settings.dayRolloverHour;
     const { collectionVersion, invalidateCollection } = useCollectionInvalidation();
@@ -120,11 +122,13 @@ export default function StudyClearScreen() {
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
             <ScreenHeader
+                collapse={collapsing.header}
                 title={l('Çalışmaları Temizle', 'Clear Sessions')}
                 backAccessibilityLabel={l('Geri dön', 'Go back')}
                 onBack={() => goBackOr(router)}
             />
-            <ScrollView style={styles.scroll} contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.xxl }]}>
+            <Animated.ScrollView {...collapsing.scrollProps} style={styles.scroll} contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.xxl }]}>
+                <LargeTitle title={l('Çalışmaları Temizle', 'Clear Sessions')} onLayout={collapsing.onLargeTitleLayout} />
                 <Section label={l('Tarih Aralığı', 'Date Range')}>
                     {dates.startField}
                     {dates.endField}
@@ -191,7 +195,7 @@ export default function StudyClearScreen() {
                         ) : null}
                     </Section>
                 ) : null}
-            </ScrollView>
+            </Animated.ScrollView>
             {dates.picker}
         </SafeAreaView>
     );
@@ -199,8 +203,8 @@ export default function StudyClearScreen() {
 
 function createStyles(colors: ColorScheme) {
     return StyleSheet.create({
-        container: { flex: 1, backgroundColor: colors.bgCard },
-        scroll: { flex: 1, backgroundColor: colors.bgPrimary },
+        container: { flex: 1, backgroundColor: colors.bgPrimary },
+        scroll: { flex: 1 },
         content: { width: '100%', maxWidth: READABLE_WIDTH, alignSelf: 'center', padding: Spacing.lg, gap: Spacing.lg },
         buttonRow: { padding: Spacing.lg },
         previewRow: { paddingHorizontal: Spacing.lg, paddingVertical: Spacing.sm + 2, gap: Spacing.xxs },

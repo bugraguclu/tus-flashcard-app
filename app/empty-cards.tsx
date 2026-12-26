@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { Animated, StyleSheet } from 'react-native';
 import { Text } from '../components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -11,7 +11,8 @@ import { BackupNotRestorableError, displayBackupName } from '../lib/backup';
 import { deleteEmptyCardsWithBackup, EmptyCardsWorkflowError, type EmptyCardsDeletionOutcome } from '../lib/emptyCardsWorkflow';
 import { humanizeCardText } from '../lib/displayText';
 import { useI18n } from '../hooks/useI18n';
-import ScreenHeader from '../components/ScreenHeader';
+import ScreenHeader, { LargeTitle } from '../components/ScreenHeader';
+import { useCollapsingTitle } from '../hooks/useCollapsingTitle';
 import { Button, IconButton } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { EmptyState, LoadingState } from '../components/ui/Feedback';
@@ -33,6 +34,7 @@ export default function EmptyCardsScreen() {
     const router = useRouter();
     const { collectionVersion: dataVersion, invalidateCollection: bumpDataVersion } = useCollectionInvalidation();
     const colors = useThemeColors();
+    const collapsing = useCollapsingTitle();
     const styles = useMemo(() => createStyles(colors), [colors]);
 
     const [entries, setEntries] = useState<EmptyCardEntry[] | null>(null);
@@ -166,11 +168,13 @@ export default function EmptyCardsScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <ScreenHeader
+                collapse={collapsing.header}
                 title={l('Boş kartlar', 'Empty Cards')}
                 onBack={() => router.canGoBack() ? router.back() : router.replace('/decks' as any)}
                 backAccessibilityLabel={l('Destelere dön', 'Back to decks')}
             />
-            <ScrollView contentContainerStyle={styles.content}>
+            <Animated.ScrollView {...collapsing.scrollProps} contentContainerStyle={styles.content}>
+                <LargeTitle title={l('Boş kartlar', 'Empty Cards')} onLayout={collapsing.onLargeTitleLayout} />
                 <Text style={styles.help}>
                     {l(
                         'Ön yüzü artık üretilemeyen kartlar burada görünür. Silmek kartı kaldırır; notu ve diğer kartları korur. “Notları koru” kapalıyken, bütün kartları boş olan not da silinir.',
@@ -247,7 +251,7 @@ export default function EmptyCardsScreen() {
                     </>
                 )}
 
-            </ScrollView>
+            </Animated.ScrollView>
         </SafeAreaView>
     );
 }

@@ -322,6 +322,7 @@ export function CardPreviewModal({
             visible={previewIndex !== null}
             onClose={() => setPreviewIndex(null)}
             closeLabel={l('Önizlemeyi kapat', 'Close preview')}
+            surface="page"
         >
             <SafeAreaView style={styles.previewContainer}>
                 <View style={styles.previewHeader}>
