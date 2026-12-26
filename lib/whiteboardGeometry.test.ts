@@ -4,6 +4,7 @@ import {
     strokeHitByEraser,
     toSmoothWhiteboardPath,
     whiteboardHistoryReducer,
+    whiteboardInkShift,
     type WhiteboardStroke,
 } from './whiteboardGeometry';
 
@@ -74,3 +75,30 @@ describe('whiteboard history', () => {
     });
 });
 
+describe('ink when the window changes width', () => {
+    it('keeps the distance to the middle of the canvas, where the card is', () => {
+        expect(whiteboardInkShift(1024, 1366)).toBe(171);
+        expect(whiteboardInkShift(1366, 1024)).toBe(-171);
+    });
+
+    it('stays put before the first layout and at an unchanged width', () => {
+        expect(whiteboardInkShift(0, 1024)).toBe(0);
+        expect(whiteboardInkShift(undefined, 1024)).toBe(0);
+        expect(whiteboardInkShift(390, 390)).toBe(0);
+    });
+
+    it('moves the undo and redo steps with the drawing, and turning back restores it', () => {
+        const first = stroke([[10, 10]]);
+        const second = stroke([[20, 5]]);
+        const drawn = [first, second].reduce(
+            (state, ink) => whiteboardHistoryReducer(state, { type: 'commit', strokes: [...state.strokes, ink] }),
+            EMPTY_WHITEBOARD_HISTORY,
+        );
+        const undone = whiteboardHistoryReducer(drawn, { type: 'undo' });
+        const turned = whiteboardHistoryReducer(undone, { type: 'shift', dx: 171 });
+        expect(turned.strokes[0].points).toEqual([{ x: 181, y: 10 }]);
+        expect(whiteboardHistoryReducer(turned, { type: 'redo' }).strokes[1].points).toEqual([{ x: 191, y: 5 }]);
+        expect(whiteboardHistoryReducer(turned, { type: 'shift', dx: -171 })).toEqual(undone);
+        expect(whiteboardHistoryReducer(drawn, { type: 'shift', dx: 0 })).toBe(drawn);
+    });
+});

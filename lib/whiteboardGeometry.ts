@@ -17,10 +17,25 @@ export type WhiteboardHistoryAction =
     | { type: 'undo' }
     | { type: 'redo' }
     | { type: 'restore'; snapshot: WhiteboardHistory }
+    | { type: 'shift'; dx: number }
     | { type: 'reset' };
 
 export const EMPTY_WHITEBOARD_HISTORY: WhiteboardHistory = { strokes: [], past: [], future: [] };
 const WHITEBOARD_HISTORY_LIMIT = 60;
+
+/**
+ * How far ink moves sideways when its canvas goes from one width to another (an iPad turned on
+ * its side, a resized window). The card is a column in the middle of the canvas, so ink keeps its
+ * distance to the middle; a card at its full width in both keeps the ink exactly on its words.
+ */
+export function whiteboardInkShift(fromWidth: number | undefined, toWidth: number): number {
+    if (!fromWidth || fromWidth <= 0 || toWidth <= 0) return 0;
+    return (toWidth - fromWidth) / 2;
+}
+
+function shiftStrokes(strokes: WhiteboardStroke[], dx: number): WhiteboardStroke[] {
+    return strokes.map((stroke) => ({ ...stroke, points: stroke.points.map(({ x, y }) => ({ x: x + dx, y })) }));
+}
 
 export function whiteboardHistoryReducer(
     state: WhiteboardHistory,
@@ -33,6 +48,11 @@ export function whiteboardHistoryReducer(
             past: action.snapshot?.past ? [...action.snapshot.past] : [],
             future: action.snapshot?.future ? [...action.snapshot.future] : [],
         };
+    }
+    if (action.type === 'shift') {
+        if (action.dx === 0) return state;
+        const shift = (strokes: WhiteboardStroke[]) => shiftStrokes(strokes, action.dx);
+        return { strokes: shift(state.strokes), past: state.past.map(shift), future: state.future.map(shift) };
     }
     if (action.type === 'undo') {
         const previous = state.past.at(-1);

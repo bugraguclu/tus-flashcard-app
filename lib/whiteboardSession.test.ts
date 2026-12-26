@@ -114,6 +114,17 @@ describe('card whiteboard snapshot persistence', () => {
         expect(restored[101]).toEqual(snapshot);
     });
 
+    it('keeps the canvas width a drawing was made at, and reads older drawings without one', () => {
+        const strokes = [{ points: [{ x: 1, y: 2 }], color: '#e0393e', width: 4 }];
+        const stored = serializeWhiteboardCardStore({
+            1: { strokes, past: [], future: [], canvasWidth: 744 },
+            2: { strokes, past: [], future: [] },
+        });
+        const restored = parseWhiteboardCardStore(stored);
+        expect(restored[1].canvasWidth).toBe(744);
+        expect('canvasWidth' in restored[2]).toBe(false);
+    });
+
     it('falls back safely for corrupted or empty store strings', () => {
         expect(parseWhiteboardCardStore(undefined)).toEqual({});
         expect(parseWhiteboardCardStore('')).toEqual({});
