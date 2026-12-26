@@ -266,6 +266,7 @@ describe('sign-in and sessions', () => {
             operatorName: 'TusAnkim Test',
             contactEmail: 'help@example.com',
             sync: false,
+            syncMedia: false,
         });
     });
 

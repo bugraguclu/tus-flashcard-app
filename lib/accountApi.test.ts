@@ -13,6 +13,7 @@ const config = {
     operatorName: 'TusAnkim',
     contactEmail: 'destek@example.com',
     sync: true,
+    syncMedia: true,
 };
 
 function reply(status: number, body: unknown, headers: Record<string, string> = {}) {
@@ -55,6 +56,9 @@ describe('account client requests', () => {
     it('reads a signed-out session and a signed-in one', async () => {
         const signedOut = await client(vi.fn(async () => reply(200, { config, user: null }))).session(null);
         expect(signedOut).toEqual({ config, user: null });
+        // A server from before picture sync does not name it: the app then keeps files on the device.
+        const { syncMedia: _unknown, ...older } = config;
+        expect((await client(vi.fn(async () => reply(200, { config: older, user: null }))).session(null)).config.syncMedia).toBe(false);
         const fetchImpl = vi.fn(async () => reply(200, { config, user }));
         expect((await client(fetchImpl).session('tok')).user).toEqual(user);
         const [, init] = fetchImpl.mock.calls[0] as unknown as [string, { headers: Record<string, string>; body?: string }];

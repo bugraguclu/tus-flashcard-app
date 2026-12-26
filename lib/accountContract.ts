@@ -71,6 +71,10 @@ export type AccountErrorCode =
     | 'quota_exceeded'
     /** Sync: the parts of a large push did not all arrive; the device sends them again. */
     | 'batch_expired'
+    /** Media sync: a file did not arrive as it was announced; the device sends it again. */
+    | 'media_corrupt'
+    /** Media sync: the server's disk has no room for files right now. */
+    | 'storage_full'
     /** Gold invitations (lib/trialContract.ts): no account holds this code. */
     | 'invite_invalid'
     /** An account cannot redeem its own code. */
@@ -109,6 +113,8 @@ export interface AccountServiceConfig {
     contactEmail: string;
     /** The server keeps the collection in two-way sync between the learner's devices. */
     sync: boolean;
+    /** It keeps the notes' pictures and sounds too (lib/mediaContract.ts). Absent from older servers. */
+    syncMedia?: boolean;
 }
 
 /** What Apple's sign-in sheet hands back, for the account server to check. */

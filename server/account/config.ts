@@ -59,6 +59,16 @@ export interface ServerConfig {
     syncDirectory: string;
     /** ACCOUNT_SYNC_QUOTA_MB: the largest synced collection one account may keep. */
     syncQuotaBytes: number;
+    /** ACCOUNT_MEDIA (default on, with sync): keep the notes' pictures and sounds too. */
+    syncMedia: boolean;
+    /** Where the files live, one folder per account. */
+    mediaDirectory: string;
+    /** ACCOUNT_MEDIA_QUOTA_MB: the most disk space one account's files may take. */
+    mediaQuotaBytes: number;
+    /** ACCOUNT_MEDIA_FILE_MB: the largest single file. */
+    mediaFileBytes: number;
+    /** ACCOUNT_MEDIA_MIN_FREE_MB: uploads stop while the disk has less than this free. */
+    mediaMinFreeBytes: number;
     /** ACCOUNT_BACKUP_DIR: where consistent snapshots of every database are kept; empty turns them off. */
     backupDirectory: string;
     /** ACCOUNT_BACKUP_MINUTES: how often the snapshots are refreshed. */
@@ -245,6 +255,15 @@ export function loadConfig(env: Environment = process.env): ServerConfig {
             ? resolve(text(env, 'ACCOUNT_SYNC_DIR'))
             : databasePath === ':memory:' ? ':memory:' : resolve(dirname(databasePath), 'collections'),
         syncQuotaBytes: integer(env, 'ACCOUNT_SYNC_QUOTA_MB', 512, 16, 64 * 1024) * 1024 * 1024,
+        // With an in-memory database (tests) there is nowhere to keep files.
+        syncMedia: flag(env, 'ACCOUNT_MEDIA', true) && flag(env, 'ACCOUNT_SYNC', true)
+            && (databasePath !== ':memory:' || Boolean(text(env, 'ACCOUNT_MEDIA_DIR'))),
+        mediaDirectory: text(env, 'ACCOUNT_MEDIA_DIR')
+            ? resolve(text(env, 'ACCOUNT_MEDIA_DIR'))
+            : databasePath === ':memory:' ? '' : resolve(dirname(databasePath), 'media'),
+        mediaQuotaBytes: integer(env, 'ACCOUNT_MEDIA_QUOTA_MB', 250, 1, 1024 * 1024) * 1024 * 1024,
+        mediaFileBytes: integer(env, 'ACCOUNT_MEDIA_FILE_MB', 25, 1, 1024) * 1024 * 1024,
+        mediaMinFreeBytes: integer(env, 'ACCOUNT_MEDIA_MIN_FREE_MB', 2048, 0, 1024 * 1024) * 1024 * 1024,
         backupDirectory: backupSetting ? resolve(backupSetting) : '',
         backupIntervalMs: integer(env, 'ACCOUNT_BACKUP_MINUTES', 60, 5, 24 * 60) * 60 * 1000,
         warnings,

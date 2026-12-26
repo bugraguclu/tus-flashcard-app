@@ -16,7 +16,8 @@ silme, hesap etkinliği, hız sınırları, koşul kabulü kaydı) TusAnkim'e uy
 açarsa gelir** (`docs/HESAP_SENKRON.md`). Eşitleme kapalıyken sunucunun bildiği tek şey ad,
 e-posta, parola özeti, koşul kabulü sürümü ve hesap olaylarıdır (yöntem ve saat; içerik yok).
 Eşitleme açıkken her hesabın verisi ayrı bir SQLite dosyasında (`collections/<hesapKimliği>.sqlite`)
-alan grupları olarak tutulur; sunucu değerlerin içini okumaz. Katalog içeriği hiç gelmez.
+alan grupları olarak tutulur; sunucu değerlerin içini okumaz. Notlardaki fotoğraf ve sesler
+`media/<hesapKimliği>/` klasöründe durur. Katalog içeriği ve görselleri hiç gelmez.
 
 ## Çalıştırma (geliştirme)
 
@@ -57,6 +58,10 @@ yayın derlemesinde hesap özellikleri tamamen gizlenir ve uygulama bugünkü gi
 | GET | `/v1/sync/pull?since=&cursor=` | `usn > since` olan nesneler, 2.000'lik sayfalar |
 | GET | `/v1/sync/wait?since=` | Uzun yoklama: başka cihaz değiştirince hemen, yoksa 20 sn sonra döner |
 | GET / DELETE | `/v1/sync/devices` | Cihazlarım; bir cihazı unutma |
+| POST | `/v1/media/claim` | Dosya adlarını SHA-256 özetlerine bağlar; her ad için sunucudaki bayt sayısı ya da çakışma |
+| GET | `/v1/media/list?since=&cursor=` | Değişen dosya adları |
+| PUT / GET | `/v1/media/blob` | `X-Media: <sha256>:<konum>` ile 1 MB'lık parça gönderir / indirir |
+| POST | `/v1/media/release` | Kullanılmayan adları bırakır; dosya 30 gün sonra silinir |
 | POST | `/v1/gold/status` | Gold haftaları ve davet bilgisi; ilk çağrı hoş geldin haftasını başlatır; `purchased: true` satın almayı kalıcı kaydeder (`docs/DENEME_VE_DAVET.md`) |
 | POST | `/v1/gold/start` | Davetle kazanılmış bir haftayı başlatır; Gold sürüyorsa hafta onun sonuna eklenir |
 | POST | `/v1/gold/cards` | Haftanın 6 saatlik kart penceresini açar; çevrimdışı açılış `openedAt` ile bildirilir |
@@ -151,7 +156,17 @@ testleri de çalıştırır.
 | `ACCOUNT_SYNC_DIR` | veritabanının yanında `collections/` | Hesap başına koleksiyon dosyalarının klasörü |
 | `ACCOUNT_SYNC_QUOTA_MB` | `512` | Bir hesabın eşitlenen koleksiyonu için üst sınır (`quota_exceeded`) |
 
-Hesap silinince o hesabın koleksiyon dosyası da silinir.
+| `ACCOUNT_MEDIA` | `1` | `0` fotoğraf ve ses eşitlemesini kapatır; notlar eşitlenmeye devam eder |
+| `ACCOUNT_MEDIA_DIR` | veritabanının yanında `media/` | Dosyaların klasörü |
+| `ACCOUNT_MEDIA_QUOTA_MB` | `250` | Bir hesabın fotoğraf ve sesleri için üst sınır |
+| `ACCOUNT_MEDIA_FILE_MB` | `25` | Tek dosyanın üst sınırı |
+| `ACCOUNT_MEDIA_MIN_FREE_MB` | `2048` | Diskte bundan az yer kalınca yükleme durur (`storage_full`) |
+
+Hesap silinince o hesabın koleksiyon dosyası ve medya klasörü de silinir.
+
+**Disk hesabı.** En kötü durumda canlı medya `kota × hesap sayısı` kadar yer kaplar. `/backup` ayrı
+bir bağlama noktası olduğundan dosyalar oraya kopyalanır: aynı miktar bir kez daha gerekir, yedek
+aracının deposu da buna eklenir. Kotayı büyütmeden önce `df -h` ile boş yere bakın.
 
 ## Yedekler
 
@@ -165,6 +180,7 @@ Sunucu açılışta, her `ACCOUNT_BACKUP_MINUTES` dakikada bir ve kapanırken (`
 - `accounts.sqlite` dosyasını `VACUUM INTO` ile `<klasör>/accounts.sqlite` olarak yazar,
 - dosyası ya da WAL'ı son kopyadan sonra değişen her koleksiyonu `<klasör>/collections/<hesap>.sqlite`
   olarak yazar,
+- yeni fotoğraf ve sesleri `<klasör>/media/<hesap>/` altına ekler, silinenleri kaldırır,
 - silinen hesapların kopyalarını kaldırır.
 
 Canlı dosya hiç kopyalanmaz; her kopya önce `.yeni` adıyla yazılıp yerine taşınır, klasörde hep
@@ -173,6 +189,6 @@ saklama süresini sunucunun yedek aracı üstlenir. abra'da bu `tusankim-hesap-y
 bir klasörü şifreli restic deposuna koyar (48 saatlik, 7 günlük, 4 haftalık kopya), böylece silinen
 bir hesabın verisi en geç ~5 haftada yedeklerden de düşer.
 
-**Geri yükleme.** Sunucuyu durdurun, kopyaları `/data` birimine (`accounts.sqlite` ve
-`collections/`) koyun, yeniden başlatın. Geri yüklenen bir koleksiyonun `usn`'si cihazların son
+**Geri yükleme.** Sunucuyu durdurun, kopyaları `/data` birimine (`accounts.sqlite`,
+`collections/` ve `media/`) koyun, yeniden başlatın. Geri yüklenen bir koleksiyonun `usn`'si cihazların son
 gördüğünden geride kalabilir; bu durumda ne olduğunu `docs/HESAP_SENKRON.md` §8.5 anlatır.

@@ -71,6 +71,8 @@ export interface AccountServiceDeps {
     > & {
         /** The sync endpoints are served (ACCOUNT_SYNC). */
         syncEnabled?: boolean;
+        /** Offer to sync the notes' pictures and sounds too. */
+        syncMedia?: boolean;
         /** OAuth client IDs whose Google ID tokens are accepted; none turns Google sign-in off. */
         googleClientIds?: readonly string[];
         /** The app's bundle ID and web Services ID, whose Apple identity tokens are accepted; none turns Apple off. */
@@ -166,8 +168,9 @@ export class AccountService {
      * one open device long-polls about 180 times an hour, so waits allow a dozen; a large first
      * link sends a few hundred push parts.
      */
-    limitSync(userId: string, kind: 'push' | 'pull' | 'wait'): void {
-        const budget = kind === 'push' ? 1_200 : kind === 'pull' ? 1_200 : 2_400;
+    limitSync(userId: string, kind: 'push' | 'pull' | 'wait' | 'media' | 'blob'): void {
+        // A first link sends or fetches every picture, one request for each small one.
+        const budget = kind === 'blob' ? 10_000 : kind === 'wait' ? 2_400 : 1_200;
         this.limit(`sync:${kind}:${userId}`, budget, HOUR);
     }
 
@@ -196,6 +199,7 @@ export class AccountService {
             operatorName: this.config.operatorName,
             contactEmail: this.config.contactEmail,
             sync: this.config.syncEnabled === true,
+            syncMedia: this.config.syncEnabled === true && this.config.syncMedia === true,
         };
     }
 

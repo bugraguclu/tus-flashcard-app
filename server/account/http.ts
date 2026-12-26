@@ -5,6 +5,8 @@ import type { Logger } from './mailer.ts';
 import { AccountError } from './service.ts';
 import type { AccountService, RequestBody, RequestContext } from './service.ts';
 import { SYNC_DEVICE_HEADER, SYNC_MAX_BODY_BYTES } from '../../lib/syncContract.ts';
+import { MEDIA_CHUNK_BYTES, MEDIA_HEADER } from '../../lib/mediaContract.ts';
+import type { MediaService } from './media.ts';
 import type { SyncService } from './sync.ts';
 import type { TrialService } from './trial.ts';
 
@@ -15,14 +17,20 @@ import type { TrialService } from './trial.ts';
 
 export const MAX_BODY_BYTES = 16 * 1024;
 const CLIENT_LABEL_LIMIT = 60;
-const ALLOWED_HEADERS = `authorization, content-type, x-client, ${SYNC_DEVICE_HEADER}`;
+const ALLOWED_HEADERS = `authorization, content-type, x-client, ${SYNC_DEVICE_HEADER}, ${MEDIA_HEADER}`;
 /** Paths whose bodies may be as large as a sync part; the account endpoints keep 16 KB. */
-const LARGE_BODY_PATHS = new Set(['/v1/sync/push']);
+const LARGE_BODY_PATHS = new Set(['/v1/sync/push', '/v1/media/claim', '/v1/media/release']);
+/** The one path that takes bytes instead of JSON: a chunk of a file. */
+const MEDIA_CHUNK_PATH = '/v1/media/blob';
 
-type Method = 'GET' | 'POST' | 'PATCH' | 'DELETE';
+type Method = 'GET' | 'POST' | 'PATCH' | 'DELETE' | 'PUT';
 
 interface Call {
     body: RequestBody;
+    /** The body of a chunk request; empty everywhere else. */
+    bytes: Uint8Array;
+    /** Which chunk is meant (MEDIA_HEADER), when sent. */
+    chunk: string | null;
     token: string | null;
     context: RequestContext;
     query: URLSearchParams;
@@ -34,14 +42,16 @@ interface Call {
 
 interface Outcome {
     status?: number;
-    body: unknown;
+    body?: unknown;
+    /** Sent as it is, instead of `body` as JSON. */
+    bytes?: Uint8Array;
 }
 
 type Handler = (call: Call) => Outcome | Promise<Outcome>;
 
 type HttpSettings = Pick<ServerConfig, 'allowedOrigins' | 'allowLocalOrigins' | 'trustProxy'>;
 
-function syncRoutes(service: AccountService, sync: SyncService): Array<[string, Partial<Record<Method, Handler>>]> {
+function syncRoutes(service: AccountService, sync: SyncService, media: MediaService | null): Array<[string, Partial<Record<Method, Handler>>]> {
     const user = (token: string | null, kind: 'push' | 'pull' | 'wait') => {
         const id = service.authenticatedUserId(token);
         service.limitSync(id, kind);
@@ -58,11 +68,33 @@ function syncRoutes(service: AccountService, sync: SyncService): Array<[string, 
             GET: ({ token, device, query }) => ({ body: sync.pull(user(token, 'pull'), device, query.get('since'), query.get('cursor')) }),
         }],
         ['/v1/sync/wait', {
-            GET: async ({ token, device, query, signal }) => ({ body: await sync.wait(user(token, 'wait'), device, query.get('since'), signal) }),
+            GET: async ({ token, device, query, signal }) => {
+                const id = user(token, 'wait');
+                const reply = await sync.wait(id, device, query.get('since'), signal);
+                return { body: media ? { ...reply, media: media.head(id) } : reply };
+            },
         }],
         ['/v1/sync/devices', {
             GET: ({ token, device }) => ({ body: sync.devices(service.authenticatedUserId(token), device) }),
             DELETE: ({ token, body }) => ({ body: sync.removeDevice(service.authenticatedUserId(token), Number(body.dev)) }),
+        }],
+    ];
+}
+
+/** Pictures and sounds (server/account/media.ts): who has which file, and its bytes in chunks. */
+function mediaRoutes(service: AccountService, media: MediaService): Array<[string, Partial<Record<Method, Handler>>]> {
+    const user = (token: string | null, kind: 'media' | 'blob') => {
+        const id = service.authenticatedUserId(token);
+        service.limitSync(id, kind);
+        return id;
+    };
+    return [
+        ['/v1/media/claim', { POST: ({ token, device, body }) => ({ body: media.claim(user(token, 'media'), device, body.files) }) }],
+        ['/v1/media/list', { GET: ({ token, query }) => ({ body: media.list(user(token, 'media'), query.get('since'), query.get('cursor')) }) }],
+        ['/v1/media/release', { POST: ({ token, device, body }) => ({ body: media.release(user(token, 'media'), device, body.names) }) }],
+        [MEDIA_CHUNK_PATH, {
+            GET: ({ token, chunk }) => ({ bytes: media.get(user(token, 'blob'), chunk) }),
+            PUT: ({ token, device, chunk, bytes }) => ({ body: media.put(user(token, 'blob'), device, chunk, bytes) }),
         }],
     ];
 }
@@ -78,9 +110,10 @@ function trialRoutes(service: AccountService, trial: TrialService): Array<[strin
     ];
 }
 
-function routesFor(service: AccountService, sync: SyncService | null, trial: TrialService | null): Map<string, Partial<Record<Method, Handler>>> {
+function routesFor(service: AccountService, sync: SyncService | null, trial: TrialService | null, media: MediaService | null): Map<string, Partial<Record<Method, Handler>>> {
     return new Map<string, Partial<Record<Method, Handler>>>([
-        ...(sync ? syncRoutes(service, sync) : []),
+        ...(sync ? syncRoutes(service, sync, media) : []),
+        ...(sync && media ? mediaRoutes(service, media) : []),
         ...(trial ? trialRoutes(service, trial) : []),
         // Reads the account database, so a stuck or unreadable disk turns the container unhealthy.
         ['/v1/health', { GET: () => ({ body: { ok: service.healthy() } }) }],
@@ -146,7 +179,7 @@ function clientLabel(header: string | string[] | undefined): string | null {
     return clean || null;
 }
 
-function readBody(request: IncomingMessage, maxBytes: number = MAX_BODY_BYTES): Promise<RequestBody> {
+function readBytes(request: IncomingMessage, maxBytes: number): Promise<Buffer> {
     return new Promise((resolve, reject) => {
         const declared = Number(request.headers['content-length']);
         if (Number.isFinite(declared) && declared > maxBytes) {
@@ -174,30 +207,35 @@ function readBody(request: IncomingMessage, maxBytes: number = MAX_BODY_BYTES): 
         request.on('end', () => {
             if (settled) return;
             settled = true;
-            const raw = Buffer.concat(chunks).toString('utf8');
-            if (!raw.trim()) {
-                resolve({});
-                return;
-            }
-            const type = String(request.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase();
-            if (type !== 'application/json') {
-                reject(new AccountError('invalid_input', 415, 'İstek gövdesi JSON olmalı.'));
-                return;
-            }
-            let parsed: unknown;
-            try {
-                parsed = JSON.parse(raw);
-            } catch {
-                reject(new AccountError('invalid_input', 400, 'İstek gövdesi okunamadı.'));
-                return;
-            }
-            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-                reject(new AccountError('invalid_input', 400, 'İstek gövdesi bir JSON nesnesi olmalı.'));
-                return;
-            }
-            resolve(parsed as RequestBody);
+            resolve(Buffer.concat(chunks));
         });
     });
+}
+
+async function readBody(request: IncomingMessage, maxBytes: number = MAX_BODY_BYTES): Promise<RequestBody> {
+    const raw = (await readBytes(request, maxBytes)).toString('utf8');
+    if (!raw.trim()) return {};
+    const type = String(request.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase();
+    if (type !== 'application/json') throw new AccountError('invalid_input', 415, 'İstek gövdesi JSON olmalı.');
+    let parsed: unknown;
+    try {
+        parsed = JSON.parse(raw);
+    } catch {
+        throw new AccountError('invalid_input', 400, 'İstek gövdesi okunamadı.');
+    }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new AccountError('invalid_input', 400, 'İstek gövdesi bir JSON nesnesi olmalı.');
+    }
+    return parsed as RequestBody;
+}
+
+function sendBytes(response: ServerResponse, bytes: Uint8Array): void {
+    response.statusCode = 200;
+    // Never shown by a browser as a page, whatever the file holds.
+    response.setHeader('Content-Type', 'application/octet-stream');
+    response.setHeader('Content-Disposition', 'attachment');
+    response.setHeader('Content-Length', bytes.length);
+    response.end(bytes);
 }
 
 function sendJson(response: ServerResponse, status: number, body: unknown): void {
@@ -238,8 +276,9 @@ export function createAccountHandler(
     log: Logger,
     sync: SyncService | null = null,
     trial: TrialService | null = null,
+    media: MediaService | null = null,
 ): (request: IncomingMessage, response: ServerResponse) => void {
-    const routes = routesFor(service, sync, trial);
+    const routes = routesFor(service, sync, trial, media);
 
     async function handle(request: IncomingMessage, response: ServerResponse): Promise<void> {
         setCommonHeaders(response);
@@ -272,12 +311,17 @@ export function createAccountHandler(
             throw new AccountError('not_found', 405, 'Bu adres bu yöntemi desteklemiyor.');
         }
 
-        const body = method === 'GET' ? {} : await readBody(request, LARGE_BODY_PATHS.has(path) ? SYNC_MAX_BODY_BYTES : MAX_BODY_BYTES);
+        const chunked = path === MEDIA_CHUNK_PATH;
+        const bytes = chunked && method === 'PUT' ? await readBytes(request, MEDIA_CHUNK_BYTES) : new Uint8Array(0);
+        const body = method === 'GET' || chunked ? {} : await readBody(request, LARGE_BODY_PATHS.has(path) ? SYNC_MAX_BODY_BYTES : MAX_BODY_BYTES);
         const gone = new AbortController();
         response.on('close', () => gone.abort());
         const deviceHeader = request.headers[SYNC_DEVICE_HEADER];
+        const chunkHeader = request.headers[MEDIA_HEADER];
         const outcome = await handler({
             body,
+            bytes,
+            chunk: (Array.isArray(chunkHeader) ? chunkHeader[0] : chunkHeader) ?? null,
             token: bearerToken(request.headers.authorization),
             context: {
                 ip: clientAddress(request, settings.trustProxy),
@@ -288,6 +332,10 @@ export function createAccountHandler(
             signal: gone.signal,
         });
         if (response.destroyed) return;
+        if (outcome.bytes) {
+            sendBytes(response, outcome.bytes);
+            return;
+        }
         sendJson(response, outcome.status ?? 200, outcome.body);
     }
 

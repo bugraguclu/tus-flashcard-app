@@ -347,6 +347,16 @@ export class SyncService {
         }
     }
 
+    /**
+     * Ends the account's long polls, except those of the device that made the change: something
+     * beside the collection changed (its media), and the HTTP layer's answer says what.
+     */
+    nudge(userId: string, deviceId: string | null): void {
+        for (const waiter of [...this.waiters.get(userId) ?? []]) {
+            if (waiter.deviceId !== deviceId) waiter.resolve({ usn: waiter.since, now: this.now(), changed: false });
+        }
+    }
+
     devices(userId: string, deviceIdHeader: string | null): { devices: SyncDeviceInfo[] } {
         const current = deviceIdHeader ?? '';
         return {

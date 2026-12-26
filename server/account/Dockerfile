@@ -9,7 +9,7 @@ ENV NODE_ENV=production \
 
 WORKDIR /app
 # Sunucu, ortak sözleşmeleri ../../lib yolundan okur; aynı düzen korunur (nodeStrip.test.ts denetler).
-COPY lib/accountContract.ts lib/syncContract.ts lib/trialContract.ts lib/
+COPY lib/accountContract.ts lib/mediaContract.ts lib/syncContract.ts lib/trialContract.ts lib/
 COPY server/account/*.ts server/account/
 RUN rm -f server/account/*.test.ts server/account/testing.ts \
     && mkdir -p /data \

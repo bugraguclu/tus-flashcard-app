@@ -138,6 +138,8 @@ export interface WaitReply {
     usn: number;
     now: number;
     changed: boolean;
+    /** The account's media change counter (lib/mediaContract.ts), from a server that keeps media. */
+    media?: number;
     /** The collection copy's identity (changes when the server's collection is replaced or restored); absent from older servers. */
     epoch?: number;
 }

@@ -91,6 +91,16 @@ export function accountErrorMessage(code: AccountErrorCode, l: Localize, retryAf
                 'Hesabındaki eşitleme alanı doldu. Çalışman bu cihazda kayıtlı kalır.',
                 'Your account’s sync space is full. Your study stays saved on this device.',
             );
+        case 'storage_full':
+            return l(
+                'Sunucuda dosyalar için geçici olarak yer yok. Fotoğraf ve seslerin bu cihazda duruyor; daha sonra kendiliğinden gönderilecek.',
+                'The server has no room for files right now. Your photos and audio stay on this device and will be sent later on their own.',
+            );
+        case 'media_corrupt':
+            return l(
+                'Bir dosya aktarılırken bozuldu; yeniden denenecek. Notların etkilenmedi.',
+                'A file was damaged on its way; it will be tried again. Your notes are not affected.',
+            );
         case 'clock_ahead':
             return l(
                 'Cihazın saati yanlış görünüyor. Tarih ve saat ayarını kontrol et.',

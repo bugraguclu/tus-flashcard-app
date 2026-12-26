@@ -6,6 +6,9 @@ import type { ServerConfig } from './config.ts';
 import { createAccountHandler } from './http.ts';
 import { createMailer } from './mailer.ts';
 import type { Logger } from './mailer.ts';
+import { MediaService } from './media.ts';
+import { runMediaBackup } from './mediaBackup.ts';
+import { MediaFolders } from './mediaStore.ts';
 import { PasswordHasher } from './passwords.ts';
 import { RateLimiter } from './rateLimit.ts';
 import { AccountService } from './service.ts';
@@ -56,6 +59,17 @@ function main(): void {
     const sync = collections
         ? new SyncService({ accounts: store, collections, log, quotaBytes: config.syncQuotaBytes })
         : null;
+    const folders = sync && config.syncMedia ? new MediaFolders(config.mediaDirectory) : null;
+    const media = folders
+        ? new MediaService({
+            folders,
+            log,
+            quotaBytes: config.mediaQuotaBytes,
+            maxFileBytes: config.mediaFileBytes,
+            minFreeBytes: config.mediaMinFreeBytes,
+            changed: (userId, deviceId) => sync?.nudge(userId, deviceId),
+        })
+        : null;
     const service = new AccountService({
         store,
         config,
@@ -63,17 +77,21 @@ function main(): void {
         limiter,
         hasher: new PasswordHasher(),
         log,
-        onAccountDeleted: sync ? (userId) => sync.deleteUser(userId) : undefined,
+        onAccountDeleted: (userId) => {
+            sync?.deleteUser(userId);
+            media?.deleteUser(userId);
+        },
     });
 
     const trial = new TrialService({ store, limiter, secret: config.secret });
-    const server = createServer(createAccountHandler(service, config, log, sync, trial));
+    const server = createServer(createAccountHandler(service, config, log, sync, trial, media));
     // A 2 MB push part on a weak mobile uplink can take a while; the long poll answers in 20 s.
     server.requestTimeout = 120_000;
     // Longer than the proxy keeps an idle upstream connection, so Node never closes one it reuses.
     server.keepAliveTimeout = 75_000;
     server.headersTimeout = 80_000;
 
+    const accountExists = (userId: string) => Boolean(store.findUserById(userId));
     const sweepOrphans = () => {
         // A collection whose account is gone (the process stopped between deleting the account
         // and its file) holds personal data nobody can reach: remove it.
@@ -90,6 +108,8 @@ function main(): void {
             limiter.sweep();
             store.purgeExpired(Date.now());
             sweepOrphans();
+            media?.sweepOrphans(accountExists);
+            media?.sweep();
         } catch (error) {
             log.error('[account] maintenance failed', error);
         }
@@ -105,16 +125,30 @@ function main(): void {
             log.error('[account] backup failed', error);
         }
     };
+    // One run at a time: a first copy of many files can outlast the interval.
+    let mediaBackup: Promise<void> | null = null;
+    const backupMedia = (): Promise<void> => {
+        if (!config.backupDirectory || !folders) return Promise.resolve();
+        mediaBackup ??= runMediaBackup({ dir: config.backupDirectory, mediaDir: folders.dir, exists: accountExists }, log)
+            .then((result) => log.info(`[media] backup: ${result.copied} files copied, ${result.removed} removed, ${result.failures} failures, ${result.ms} ms`))
+            .catch((error: unknown) => log.error('[media] backup failed', error))
+            .finally(() => { mediaBackup = null; });
+        return mediaBackup;
+    };
+    const mediaBackups = config.backupDirectory && folders ? setInterval(() => void backupMedia(), config.backupIntervalMs) : null;
+    if (mediaBackups) unref(mediaBackups);
     const backups = config.backupDirectory ? setInterval(backup, config.backupIntervalMs) : null;
     if (backups) unref(backups);
     sweepOrphans();
+    media?.sweepOrphans(accountExists);
     backup();
+    void backupMedia();
 
     server.listen(config.port, config.host, () => {
         const address = server.address();
         const port = typeof address === 'object' && address ? address.port : config.port;
         const mode = config.production ? 'production' : config.dev ? 'development' : 'local';
-        log.info(`[account] listening on http://${config.host}:${port} · ${mode} · mail: ${mailer.mode} · sync: ${sync ? 'on' : 'off'}`);
+        log.info(`[account] listening on http://${config.host}:${port} · ${mode} · mail: ${mailer.mode} · sync: ${sync ? 'on' : 'off'} · media: ${media ? 'on' : 'off'}`);
     });
 
     let stopping = false;
@@ -124,21 +158,28 @@ function main(): void {
         log.info(`[account] ${signal} received, stopping`);
         clearInterval(maintenance);
         if (backups) clearInterval(backups);
-        const finish = () => {
-            // A last snapshot, so a planned restart or update loses nothing.
+        if (mediaBackups) clearInterval(mediaBackups);
+        let finishing = false;
+        const finish = async () => {
+            if (finishing) return;
+            finishing = true;
+            // A last snapshot, so a planned restart or update loses nothing. Many new files may not
+            // fit in the time Docker gives; the next run after the start copies the rest.
             backup();
+            await Promise.race([backupMedia(), new Promise((resolve) => { setTimeout(resolve, 3_000); })]);
+            folders?.closeAll();
             collections?.closeAll();
             store.close();
             process.exit(0);
         };
-        server.close(finish);
+        server.close(() => void finish());
         // Long polls would hold the close for 20 s: answer them now; the devices poll again.
         sync?.releaseWaiters();
         server.closeIdleConnections();
         // Requests still running after this are cut off; the snapshot is still taken.
         unref(setTimeout(() => {
             server.closeAllConnections();
-            finish();
+            void finish();
         }, 5_000));
     };
     process.on('uncaughtException', (error) => {

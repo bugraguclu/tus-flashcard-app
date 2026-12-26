@@ -9,7 +9,7 @@ const ERROR_CODES: AccountErrorCode[] = [
     'invalid_input', 'invalid_credentials', 'email_taken', 'registration_closed', 'unverified',
     'email_unavailable', 'code_invalid', 'code_expired', 'wrong_password', 'unauthorized',
     'rate_limited', 'not_found', 'payload_too_large', 'server_error', 'offline', 'timeout',
-    'not_configured', 'google_failed',
+    'not_configured', 'google_failed', 'storage_full', 'media_corrupt',
 ];
 const FIELD_ISSUES: AccountFieldIssue[] = [
     'required', 'too_long', 'email_invalid', 'password_too_short', 'password_too_long',
