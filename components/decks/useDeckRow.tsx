@@ -135,6 +135,10 @@ export function useDeckRow({
                         cancel: () => dragHandlersRef.current?.cancel(),
                     } : undefined}
                     accessibilityLabel={l(`${displayName} destesini çalış`, `Study ${displayName} deck`)}
+                    spokenValue={l(
+                        `${node.newCount} yeni, ${node.learnCount} öğrenme, ${node.reviewCount} tekrar`,
+                        `${node.newCount} new, ${node.learnCount} learning, ${node.reviewCount} review`,
+                    )}
                     accessibilityHint={dragResponder ? l('Taşımak için basılı tutup sürükle', 'Touch and hold, then drag to move') : undefined}
                     {...webTitle(l(`${displayName}: çalış`, `${displayName}: study`))}
                 >

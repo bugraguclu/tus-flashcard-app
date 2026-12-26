@@ -286,6 +286,11 @@ export function setActiveLocale(locale: SupportedLocale): void {
     activeLocale = locale;
 }
 
+/** Capitals in the app's language: Turkish "i" is "İ", which iOS's own uppercase transform draws as "I". */
+export function upperCaseActive(text: string): string {
+    return text.toLocaleUpperCase(localeTag(activeLocale));
+}
+
 export function translateActive(key: TranslationKey, params?: TranslationParams): string {
     return translate(activeLocale, key, params);
 }
