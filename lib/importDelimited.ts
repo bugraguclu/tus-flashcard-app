@@ -31,6 +31,11 @@ export interface ParsedDelimited {
     delimiter: string;
     metadata: DelimitedMetadata;
     commentLines: number;
+    /**
+     * The line (from 1) of a quote that opens a field and is never closed, when it took later lines
+     * with it. Everything after it is one field, so the notes on those lines are not read as notes.
+     */
+    unclosedQuoteLine?: number;
 }
 
 const NAMED_SEPARATORS: Record<string, string> = {
@@ -148,11 +153,14 @@ function parseMetaLine(line: string, metadata: DelimitedMetadata): string | unde
     }
 }
 
-function csvParse(text: string, delimiter: string, onComment: () => void): string[][] {
+function csvParse(
+    text: string, delimiter: string, onComment: () => void, onUnclosedQuote: (index: number) => void,
+): string[][] {
     const rows: string[][] = [];
     let field = '';
     let row: string[] = [];
     let inQuotes = false;
+    let quoteStart = 0;
     let fieldStart = true;
     let recordStart = true;
     const n = text.length;
@@ -205,6 +213,7 @@ function csvParse(text: string, delimiter: string, onComment: () => void): strin
 
         if (fieldStart && c === '"') {
             inQuotes = true;
+            quoteStart = i;
             fieldStart = false;
             i++;
             continue;
@@ -231,6 +240,8 @@ function csvParse(text: string, delimiter: string, onComment: () => void): strin
         i++;
     }
 
+    // A last line break belongs to the file, not to the field.
+    if (inQuotes && /[\r\n]/.test(field.trimEnd())) onUnclosedQuote(quoteStart);
     if (inQuotes || field !== '' || row.length > 0) endRow();
     return rows;
 }
@@ -266,13 +277,16 @@ export function parseDelimited(text: string, options: { delimiter?: string } = {
     const dataText = src.slice(pos);
     const delimiter = options.delimiter ?? metadata.separator ?? detectDelimiter(dataText);
 
+    let unclosedQuoteLine: number | undefined;
     const rows = csvParse(dataText, delimiter, () => {
         commentLines++;
+    }, (index) => {
+        unclosedQuoteLine = src.slice(0, pos + index).split(/\r\n|\r|\n/).length;
     });
 
     if (columnsRaw !== undefined) metadata.columns = columnsRaw.split(delimiter);
 
-    return { rows, delimiter, metadata, commentLines };
+    return { rows, delimiter, metadata, commentLines, ...(unclosedQuoteLine === undefined ? {} : { unclosedQuoteLine }) };
 }
 
 /** Anki preselects Allow HTML when a preview field contains a tag. Explicit choices win. */

@@ -179,7 +179,8 @@ The 📎 next to a field name opens **Add Attachment**. **Add picture or file** 
 **Insert** tab opens the same sheet for the field you last tapped. The attachment goes where the cursor is in that
 field; the keyboard stays down, so tap the field to carry on typing.
 
-- **Choose Photo** / **Take Photo:** Choose Photo opens Photos without asking for permission. Then
+- **Choose Photo** / **Take Photo:** Choose Photo opens Photos without asking for permission
+  and takes up to 10 photos at once, added in the order you tapped them. Then
   choose **Insert as is** (full resolution) or **Crop & edit** ([Editing a photo](#photo-editor)).
 - **Draw on Blank Canvas:** opens a [drawing page](#drawing-page).
 - **Record Audio** and **Attach Audio Clip:** see [Recording audio](#audio-recording).

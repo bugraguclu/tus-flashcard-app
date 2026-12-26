@@ -196,6 +196,7 @@ Alan adının yanındaki 📎 **Ek ekle** sayfasını açmaktadır. Araç çubu�
 girmekte, klavye açılmamaktadır; yazmaya devam etmek için alana dokunulmaktadır.
 
 - **Galeriden fotoğraf seç** / **Fotoğraf çek:** Galeri Fotoğraflar'ı izin istemeden açmaktadır.
+  Galeriden tek seferde en çok 10 fotoğraf seçilebilmekte, fotoğraflar seçim sırasıyla eklenmektedir.
   Ardından **Olduğu gibi ekle** (tam çözünürlük) veya **Kırp ve düzenle**
   ([Fotoğrafı düzenleme](#photo-editor)) seçilmektedir.
 - **Boş tuvale çiz:** [Çizim sayfası](#drawing-page) açılmaktadır.

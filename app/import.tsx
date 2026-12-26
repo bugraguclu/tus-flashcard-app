@@ -66,6 +66,7 @@ import TextImportOptions from '../components/import/TextImportOptions';
 import FieldMappingSection from '../components/import/FieldMappingSection';
 import { Button } from '../components/ui/Button';
 import { Section } from '../components/ui/Card';
+import { Notice } from '../components/ui/Feedback';
 import { ValueRow } from '../components/ui/Rows';
 
 const MAX_TEXT_CHARS = 50_000_000;
@@ -511,6 +512,15 @@ export default function ImportScreen() {
                     </Section>
                 ) : null}
 
+                {parsed?.unclosedQuoteLine && !outcome ? (
+                    <Notice tone="warning" title={l(`${parsed.unclosedQuoteLine}. satırdaki tırnak kapanmıyor`, `The quote on line ${parsed.unclosedQuoteLine} is never closed`)}>
+                        {l(
+                            'Bu satırdan sonrası tek bir alan olarak okundu. Dosyada tırnağı kapat ya da sil, sonra dosyayı yeniden seç.',
+                            'Everything after it was read as one field. Close or remove the quote in the file, then choose the file again.',
+                        )}
+                    </Notice>
+                ) : null}
+
                 {file && !packageImport && !outcome ? (
                     <>
                         <TextImportOptions
@@ -593,7 +603,13 @@ export default function ImportScreen() {
                         <Button label={t('common.completed')} onPress={handleBack} />
                     </>
                 ) : file ? (
-                    <Button label={t('root.import')} onPress={handleImport} busy={importing} />
+                    <Button
+                        label={t('root.import')}
+                        onPress={handleImport}
+                        busy={importing}
+                        // The mapping section says that no row could be read.
+                        disabled={parsed?.rows.length === 0}
+                    />
                 ) : null}
             </ScrollView>
 

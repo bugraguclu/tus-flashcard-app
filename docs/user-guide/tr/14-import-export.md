@@ -163,6 +163,9 @@ Atropinin etki mekanizması?	Muskarinik reseptör antagonisti	farmakoloji
   görünmektedir. Önizlemede
   sütunlar yanlış bölünmüşse buradan **Virgül**, **Noktalı virgül**, **Sekme** gibi doğru ayırıcı
   seçilmelidir. Metinde iki nokta (`:`) veya noktalı virgül bulunması tahmini yanıltabilmektedir.
+- **Kapanmayan tırnak:** Bir alan `"` ile başlayıp tırnak kapanmazsa sonraki satırların tümü o
+  alanın içinde kalmaktadır. Uygulama bu durumda tırnağın bulunduğu satırı bildirmektedir; tırnak
+  dosyada kapatılmalı veya silinmeli, ardından dosya yeniden seçilmelidir.
 - **Alanlarda HTML'e izin ver:** Kapalıyken metin yazıldığı gibi görünmekte ve satır sonları
   korunmaktadır.
   Açıkken `<b>` gibi etiketler biçimlendirme olarak okunmaktadır. Dosyada HTML varsa seçenek

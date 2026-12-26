@@ -81,6 +81,14 @@ type PickedFile = {
  */
 const MENU_GONE_FALLBACK_MS = 700;
 
+/** More than any one question needs, and few enough to be sized up without a long wait. */
+const MAX_PICKED_PHOTOS = 10;
+
+/** The sizes together, or null when one of them could not be read. */
+function sumBytes(sizes: (number | null)[]): number | null {
+    return sizes.reduce<number | null>((total, size) => (total === null || size === null ? null : total + size), 0);
+}
+
 const MediaAttachButton = forwardRef<MediaAttachButtonHandle, MediaAttachButtonProps>(function MediaAttachButton({ onInsert, onBeforeOpen, onBusyChange }, ref) {
     const { t, l, locale } = useI18n();
     const colors = useThemeColors();
@@ -95,12 +103,12 @@ const MediaAttachButton = forwardRef<MediaAttachButtonHandle, MediaAttachButtonP
     }, [busy]);
     const [showRecorder, setShowRecorder] = useState(false);
     const [photoToEdit, setPhotoToEdit] = useState<EditablePhoto | null>(null);
-    // A picked photo waits here until the user says whether to insert it untouched or edit it.
-    const [pickedPhoto, setPickedPhoto] = useState<PickedPhoto | null>(null);
-    // The photo sheet keeps showing the photo it was opened for while it slides away.
-    const shownPhotoRef = useRef<PickedPhoto | null>(null);
-    if (pickedPhoto) shownPhotoRef.current = pickedPhoto;
-    const shownPhoto = pickedPhoto ?? shownPhotoRef.current;
+    // Picked photos wait here until the user says whether to insert them untouched or edit them.
+    const [pickedPhotos, setPickedPhotos] = useState<PickedPhoto[]>([]);
+    // The photo sheet keeps showing the photos it was opened for while it slides away.
+    const shownPhotosRef = useRef<PickedPhoto[]>([]);
+    if (pickedPhotos.length > 0) shownPhotosRef.current = pickedPhotos;
+    const shownPhotos = shownPhotosRef.current;
     // The blank drawing page opens straight away, on the paper the last drawing used.
     const [drawing, setDrawing] = useState(false);
 
@@ -109,7 +117,7 @@ const MediaAttachButton = forwardRef<MediaAttachButtonHandle, MediaAttachButtonP
     // A chosen action takes its sheet down at once, so the picker, recorder or editor it opens is
     // not held back until the sheet has slid away (useModalHandoff).
     const menuHandoff = useModalHandoff(menuVisible);
-    const pickedPhotoHandoff = useModalHandoff(pickedPhoto !== null);
+    const pickedPhotoHandoff = useModalHandoff(pickedPhotos.length > 0);
 
     /** Both sheets' onDismiss: whatever was chosen in the sheet that has just gone. */
     const runPendingAction = () => {
@@ -146,22 +154,6 @@ const MediaAttachButton = forwardRef<MediaAttachButtonHandle, MediaAttachButtonP
 
     useImperativeHandle(ref, () => ({ open: openMenu }));
 
-    const saveAndInsert = async (uri: string, name: string, kind: MediaReferenceKind) => {
-        setBusy(true);
-        try {
-            // Brackets come out before the file is stored, not just before it is referenced, so a
-            // `[sound:…]` marker and the file on disk cannot end up disagreeing.
-            const filename = soundSafeMediaFilename(attachmentMediaFilename(`${Date.now()}_${name}`));
-            await saveMediaFromUri(filename, uri);
-            onInsert(mediaReferenceSnippet(kind, filename, name));
-        } catch (e) {
-            console.warn('[MediaAttach] save failed:', e);
-            alert(t('common.error'), l('Dosya eklenemedi.', 'Could not attach the file.'));
-        } finally {
-            setBusy(false);
-        }
-    };
-
     const pickFromGallery = async () => {
         try {
             // The system photo picker runs outside the app and hands over only what is chosen, so
@@ -171,16 +163,20 @@ const MediaAttachButton = forwardRef<MediaAttachButtonHandle, MediaAttachButtonP
                 mediaTypes: ['images'],
                 allowsEditing: false,
                 quality: 1,
-                selectionLimit: 1,
+                // The parts of one question (a slide, its close-up, a graph) come in together, in the
+                // order they were tapped.
+                allowsMultipleSelection: true,
+                orderedSelection: true,
+                selectionLimit: MAX_PICKED_PHOTOS,
             });
             if (result.canceled || !result.assets?.length) return;
-            const asset = result.assets[0];
-            await offerPickedPhoto({
+            // A browser's file window has no limit of its own.
+            await offerPickedPhotos(result.assets.slice(0, MAX_PICKED_PHOTOS).map((asset) => ({
                 uri: asset.uri,
                 name: mediaFilenameForPickedAsset({ uri: asset.uri, name: asset.fileName || 'gorsel', fallbackExtension: 'jpg' }),
                 width: asset.width,
                 height: asset.height,
-            });
+            })));
         } catch (e) {
             console.warn('[MediaAttach] gallery pick failed:', e);
             alert(t('common.error'), l('Görsel seçilemedi.', 'Could not select the image.'));
@@ -209,72 +205,71 @@ const MediaAttachButton = forwardRef<MediaAttachButtonHandle, MediaAttachButtonP
             });
             if (result.canceled || !result.assets?.length) return;
             const asset = result.assets[0];
-            await offerPickedPhoto({
+            await offerPickedPhotos([{
                 uri: asset.uri,
                 name: mediaFilenameForPickedAsset({ uri: asset.uri, name: asset.fileName || 'kamera', fallbackExtension: 'jpg' }),
                 width: asset.width,
                 height: asset.height,
-            });
+            }]);
         } catch (e) {
             console.warn('[MediaAttach] camera capture failed:', e);
             alert(t('common.error'), l('Fotoğraf çekilemedi.', 'Could not take the photo.'));
         }
     };
 
-    const offerPickedPhoto = async (photo: EditablePhoto) => {
-        // Sizing up a large photo takes a moment after the picker closes; the button shows it.
+    const offerPickedPhotos = async (photos: EditablePhoto[]) => {
+        // Sizing up large photos takes a moment after the picker closes; the button shows it.
         setBusy(true);
         try {
-            const byteLength = await readUriByteLength(photo.uri);
-            const plan = await planPhotoCompressionForUri(photo, byteLength);
-            setPickedPhoto({ ...photo, byteLength, plan });
+            const sized: PickedPhoto[] = [];
+            for (const photo of photos) {
+                const byteLength = await readUriByteLength(photo.uri);
+                sized.push({ ...photo, byteLength, plan: await planPhotoCompressionForUri(photo, byteLength) });
+            }
+            setPickedPhotos(sized);
         } finally {
             setBusy(false);
         }
     };
 
     /**
-     * Insert a smaller copy of the picked photo. `compressPhotoForAttachment` hands back the
-     * original when the result is not meaningfully smaller, may carry transparency, or fails.
+     * Insert the picked photos byte for byte, or as smaller copies. `compressPhotoForAttachment`
+     * hands back the original when the result is not meaningfully smaller, may carry transparency,
+     * or fails. One at a time, so several large photos are never held in memory together.
      */
-    const insertPickedPhotoOptimised = async () => {
-        const photo = pickedPhoto;
-        if (!photo) return;
-        setPickedPhoto(null);
+    const insertPickedPhotos = async (optimise: boolean) => {
+        const photos = pickedPhotos;
+        if (photos.length === 0) return;
+        setPickedPhotos([]);
         setBusy(true);
-        let source = photo.uri;
-        let name = photo.name;
-        try {
-            const result = await compressPhotoForAttachment(photo);
-            source = result.uri;
-            if (result.extension) name = withPhotoExtension(photo.name, result.extension);
-        } catch (e) {
-            console.warn('[MediaAttach] optimise failed, storing the original:', e);
-        } finally {
-            setBusy(false);
+        const files: PickedFile[] = [];
+        for (const photo of photos) {
+            let { uri, name } = photo;
+            if (optimise) {
+                try {
+                    const result = await compressPhotoForAttachment(photo);
+                    uri = result.uri;
+                    if (result.extension) name = withPhotoExtension(photo.name, result.extension);
+                } catch (e) {
+                    console.warn('[MediaAttach] optimise failed, storing the original:', e);
+                }
+            }
+            files.push({ uri, name, kind: 'image' });
         }
-        await saveAndInsert(source, name, 'image');
-    };
-
-    /** Insert the picked photo byte-for-byte, at its full original resolution. */
-    const insertPickedPhotoUnchanged = async () => {
-        const photo = pickedPhoto;
-        if (!photo) return;
-        setPickedPhoto(null);
-        await saveAndInsert(photo.uri, photo.name, 'image');
+        await attachFiles(files);
     };
 
     const editPickedPhoto = () => {
-        const photo = pickedPhoto;
+        const [photo] = pickedPhotos;
         if (!photo) return;
         // The editor is a modal of its own: on iOS it opens once the photo sheet has gone, which
         // the hand-off makes the next frame.
         if (Platform.OS === 'ios') {
             pendingActionRef.current = () => setPhotoToEdit(photo);
-            pickedPhotoHandoff.handOff(() => setPickedPhoto(null));
+            pickedPhotoHandoff.handOff(() => setPickedPhotos([]));
             return;
         }
-        setPickedPhoto(null);
+        setPickedPhotos([]);
         setPhotoToEdit(photo);
     };
 
@@ -380,7 +375,15 @@ const MediaAttachButton = forwardRef<MediaAttachButtonHandle, MediaAttachButtonP
 
     // A menu item's icon is drawn in the muted text colour, as in every action sheet.
     const icon = colors.textMuted;
-    const originalSize = formatByteSize(shownPhoto?.byteLength, locale);
+    const several = shownPhotos.length > 1;
+    const totalBytes = sumBytes(shownPhotos.map((photo) => photo.byteLength));
+    const originalSize = formatByteSize(totalBytes, locale);
+    const shrinks = shownPhotos.some((photo) => photo.plan.action === 'recompress');
+    const shrunkSize = formatByteSize(sumBytes(shownPhotos.map((photo) => (
+        photo.plan.action === 'recompress' ? photo.plan.estimatedBytes : photo.byteLength
+    ))), locale);
+    const firstPlan = shownPhotos[0]?.plan;
+    const shrunkPixels = !several && firstPlan?.action === 'recompress' ? ` · ${firstPlan.width}×${firstPlan.height}` : '';
     const options: { icon: ReactNode; label: string; onPress: () => void }[] = [
         { icon: <PhotoIcon color={icon} size={22} />, label: l('Galeriden fotoğraf seç', 'Choose Photo'), onPress: () => runAfterMenuClose(pickFromGallery) },
         { icon: <CameraIcon color={icon} size={22} />, label: l('Fotoğraf çek', 'Take Photo'), onPress: () => runAfterMenuClose(captureFromCamera) },
@@ -416,9 +419,11 @@ const MediaAttachButton = forwardRef<MediaAttachButtonHandle, MediaAttachButtonP
             </AppSheet>
 
             <AppSheet
-                visible={pickedPhoto !== null}
-                onClose={() => setPickedPhoto(null)}
-                title={l('Fotoğrafı nasıl ekleyelim?', 'How should the photo be added?')}
+                visible={pickedPhotos.length > 0}
+                onClose={() => setPickedPhotos([])}
+                title={several
+                    ? l(`${shownPhotos.length} fotoğrafı nasıl ekleyelim?`, `How should the ${shownPhotos.length} photos be added?`)
+                    : l('Fotoğrafı nasıl ekleyelim?', 'How should the photo be added?')}
                 backdropLabel={l('Fotoğraf seçimini kapat', 'Close photo options')}
                 onDismiss={runPendingAction}
                 closeAtOnce={pickedPhotoHandoff.closeAtOnce}
@@ -428,37 +433,44 @@ const MediaAttachButton = forwardRef<MediaAttachButtonHandle, MediaAttachButtonP
                         label={l('Olduğu gibi ekle', 'Insert as is')}
                         hint={`${l('Kırpılmadan, tam çözünürlükte eklenir.', 'Added uncropped, at full resolution.')}${originalSize ? ` (${originalSize})` : ''}`}
                         icon={<PhotoIcon color={icon} size={22} />}
-                        onPress={insertPickedPhotoUnchanged}
-                        accessibilityLabel={l('Fotoğrafı olduğu gibi ekle', 'Insert the photo unchanged')}
+                        onPress={() => void insertPickedPhotos(false)}
+                        accessibilityLabel={several
+                            ? l('Fotoğrafları olduğu gibi ekle', 'Insert the photos unchanged')
+                            : l('Fotoğrafı olduğu gibi ekle', 'Insert the photo unchanged')}
                     />
                     {/* Offered only when shrinking gains something; an efficient or transparent photo plans to keep. */}
-                    {shownPhoto?.plan.action === 'recompress' ? (
+                    {shrinks ? (
                         <MenuItem
                             label={l('Küçültüp ekle', 'Add optimised')}
                             hint={[
-                                `${formatByteSize(shownPhoto.byteLength, locale)} → ~${formatByteSize(shownPhoto.plan.estimatedBytes, locale)} · ${shownPhoto.plan.width}×${shownPhoto.plan.height}`,
+                                `${originalSize} → ~${shrunkSize}${shrunkPixels}`,
                                 l(
                                     'Ekranda görülebilir bir kalite kaybı olmadan. Sonuç küçülmezse orijinali eklenir.',
                                     'No difference you can see on screen. The original is kept if it does not get smaller.',
                                 ),
                             ].join('\n')}
                             icon={<ShrinkIcon color={icon} size={22} />}
-                            onPress={insertPickedPhotoOptimised}
-                            accessibilityLabel={l('Fotoğrafı küçülterek ekle', 'Add a smaller copy of the photo')}
+                            onPress={() => void insertPickedPhotos(true)}
+                            accessibilityLabel={several
+                                ? l('Fotoğrafları küçülterek ekle', 'Add smaller copies of the photos')
+                                : l('Fotoğrafı küçülterek ekle', 'Add a smaller copy of the photo')}
                         />
                     ) : null}
-                    <MenuItem
-                        label={l('Kırp ve düzenle', 'Crop & edit')}
-                        hint={l(
-                            'Kırpma, döndürme, ışık ve renk ayarı; kalem, metin, ok ve örtme.',
-                            'Crop, rotate, light and colour; pen, text, arrows and cover-ups.',
-                        )}
-                        icon={<CropIcon color={icon} size={22} />}
-                        onPress={editPickedPhoto}
-                        accessibilityLabel={l('Fotoğrafı kırp ve düzenle', 'Crop and edit the photo')}
-                    />
+                    {/* The editor opens one photo; a picture already in the field is edited by tapping it. */}
+                    {several ? null : (
+                        <MenuItem
+                            label={l('Kırp ve düzenle', 'Crop & edit')}
+                            hint={l(
+                                'Kırpma, döndürme, ışık ve renk ayarı; kalem, metin, ok ve örtme.',
+                                'Crop, rotate, light and colour; pen, text, arrows and cover-ups.',
+                            )}
+                            icon={<CropIcon color={icon} size={22} />}
+                            onPress={editPickedPhoto}
+                            accessibilityLabel={l('Fotoğrafı kırp ve düzenle', 'Crop and edit the photo')}
+                        />
+                    )}
                 </Card>
-                <Button label={t('common.cancel')} variant="plain" onPress={() => setPickedPhoto(null)} style={styles.cancel} />
+                <Button label={t('common.cancel')} variant="plain" onPress={() => setPickedPhotos([])} style={styles.cancel} />
             </AppSheet>
 
             <AudioRecordModal
