@@ -133,6 +133,7 @@ export function createNote(
     deckId: number,
     tags: string[] = [],
     guid?: string,
+    freshPosition: () => number = nextNewCardPosition,
 ): { note: Note; cards: AnkiCard[] } {
     const db = getDB();
     let now = uniqueId();
@@ -160,7 +161,7 @@ export function createNote(
     db.execSync('SAVEPOINT create_note');
     try {
         writeNote(note, true);
-        const cards = generateCardsForNote(note, noteType, deckId);
+        const cards = generateCardsForNote(note, noteType, deckId, new Set(), freshPosition);
         db.execSync('RELEASE create_note');
         return { note, cards };
     } catch (error) {
@@ -170,10 +171,18 @@ export function createNote(
 }
 
 /** Generate cards for a note based on its note type */
-export function generateCardsForNote(note: Note, noteType: NoteType, deckId: number, existingOrds: ReadonlySet<number> = new Set()): AnkiCard[] {
+export function generateCardsForNote(
+    note: Note,
+    noteType: NoteType,
+    deckId: number,
+    existingOrds: ReadonlySet<number> = new Set(),
+    freshPosition: () => number = nextNewCardPosition,
+): AnkiCard[] {
     const cards: AnkiCard[] = [];
-    // Anki gives every card of a newly added note the same new-card position.
-    const position = nextNewCardPosition();
+    // Anki gives every card of a newly added note the same new-card position. It is taken with the
+    // first card, so a note that needs none leaves no gap in a caller's own counter.
+    let taken: number | undefined;
+    const position = () => (taken ??= freshPosition());
 
     if (noteType.kind === 'cloze') {
         // One card per cloze number, over the field the template actually clozes.
@@ -182,14 +191,14 @@ export function generateCardsForNote(note: Note, noteType: NoteType, deckId: num
 
         for (const clozeNum of clozeNumbers) {
             if (existingOrds.has(clozeNum - 1)) continue;
-            const card = createCardForNote(note, deckId, clozeNum - 1, position);
+            const card = createCardForNote(note, deckId, clozeNum - 1, position());
             cards.push(card);
         }
     } else {
         // Standard: one card per template
         for (let i = 0; i < noteType.templates.length; i++) {
             if (!existingOrds.has(i) && shouldGenerateCard(noteType, note, i)) {
-                const card = createCardForNote(note, deckId, i, position);
+                const card = createCardForNote(note, deckId, i, position());
                 cards.push(card);
             }
         }
@@ -199,11 +208,11 @@ export function generateCardsForNote(note: Note, noteType: NoteType, deckId: num
 }
 
 /** Text-import updates add missing cards; they never remove or reschedule existing siblings. */
-export function generateMissingCardsForNote(note: Note, noteType: NoteType, deckId: number): AnkiCard[] {
+export function generateMissingCardsForNote(note: Note, noteType: NoteType, deckId: number, freshPosition: () => number = nextNewCardPosition): AnkiCard[] {
     assertCatalogNoteMutable(note);
     const siblings = getCardsForNote(note.id);
     const targetDeck = isCatalogNote(note) ? (siblings[0]?.odid || siblings[0]?.deckId || deckId) : deckId;
-    return generateCardsForNote(note, noteType, targetDeck, new Set(siblings.map(card => card.ord)));
+    return generateCardsForNote(note, noteType, targetDeck, new Set(siblings.map(card => card.ord)), freshPosition);
 }
 
 const MAX_CARD_ID_ATTEMPTS = 512;
@@ -236,6 +245,16 @@ export function nextNewCardPosition(): number {
         'SELECT MAX(due) AS maxDue FROM anki_cards WHERE type = 0',
     );
     return (row?.maxDue ?? 0) + 1;
+}
+
+/**
+ * New-card positions for a run that adds many notes: the table is read once and counted on from
+ * there. `nextNewCardPosition` reads every new card, so asking it per note made a text import's
+ * time grow with the square of its rows. Valid only while the run owns the write transaction.
+ */
+export function newCardPositionCounter(): () => number {
+    let last: number | undefined;
+    return () => (last = last === undefined ? nextNewCardPosition() : last + 1);
 }
 
 /**

@@ -52,6 +52,33 @@ async function packageCol(bytes: Uint8Array) {
     return { conf: JSON.parse(col.conf), tags: JSON.parse(col.tags), decks: Object.values(JSON.parse(col.decks)) as any[], revlog };
 }
 
+describe('a long text import', () => {
+    it('reads the new-card positions once and still numbers the notes in file order', () => {
+        const type = structuredClone(BUILTIN_NOTE_TYPES[0]);
+        h.db.runSync('INSERT INTO note_types (id, name, data) VALUES (?, ?, ?)', type.id, type.name, JSON.stringify(type));
+        saveDeck(deck(1, 'Varsayılan'));
+        const first = importDelimitedNotes('eski\tcevap', { noteType: type, deckId: 1, delimiter: '\t' } as any);
+        expect(first.added).toBe(1);
+
+        const read = h.db.getFirstSync;
+        let positionReads = 0;
+        h.db.getFirstSync = (sql: string, ...params: any[]) => {
+            if (sql.includes('MAX(due)')) positionReads += 1;
+            return read(sql, ...params);
+        };
+        // A note already there, an empty row and 200 new ones.
+        const rows = ['eski\tyeni cevap', '\tboş', ...Array.from({ length: 200 }, (_, i) => `Soru ${i}\tCevap ${i}`)];
+        const result = importDelimitedNotes(rows.join('\n'), { noteType: type, deckId: 1, delimiter: '\t' } as any);
+        expect(result).toMatchObject({ added: 200, updated: 1 });
+        expect(positionReads).toBe(1);
+
+        const noteFront = new Map(getAllNotes().map((note) => [note.id, note.fields[0]]));
+        const order = getAllAnkiCards().sort((a, b) => a.due - b.due);
+        expect(order.map((card) => card.due)).toEqual(Array.from({ length: 201 }, (_, i) => i + 1));
+        expect(order.map((card) => noteFront.get(card.noteId))).toEqual(['eski', ...Array.from({ length: 200 }, (_, i) => `Soru ${i}`)]);
+    });
+});
+
 describe('CSV defaults (AKT-7, AKT-8)', () => {
     it('guesses the delimiter in Anki order, so a semicolon wins over commas inside fields', () => {
         expect(parseDelimited('Kalbin, akciğerin…?;Pompa, solunum').delimiter).toBe(';');

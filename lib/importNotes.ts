@@ -8,7 +8,7 @@
 import { getDB } from './db';
 import { checksumField, type Note, type NoteType } from './models';
 import { checksumFieldText, firstFieldChecksums } from './noteChecksum';
-import { createNote, generateMissingCardsForNote, getAllNoteTypes, getAllNotes, getCardsForNote, saveNote, searchIndexCardFromNote, type SearchIndexCard } from './noteManager';
+import { createNote, generateMissingCardsForNote, getAllNoteTypes, getAllNotes, getCardsForNote, newCardPositionCounter, saveNote, searchIndexCardFromNote, type SearchIndexCard } from './noteManager';
 import { defaultDelimitedMapping, delimitedContainsHtml, parseDelimited } from './importDelimited';
 import { createDeck, getAllDecks } from './deckManager';
 import { assertNoProtectedCatalogGuids } from './catalogProtection';
@@ -219,6 +219,7 @@ function writeRows(rows: string[][], options: RowImportOptions): RowImportCounts
     // idempotent and two distinct notes that share a first field are not wrongly merged.
     const existingGuids = rowGuids ? new Map(getAllNotes().map((note) => [note.guid, note])) : null;
     const seenGuids = new Set<string>();
+    const freshPosition = newCardPositionCounter();
 
     for (let r = 0; r < rows.length; r++) {
         const row = rows[r];
@@ -302,7 +303,7 @@ function writeRows(rows: string[][], options: RowImportOptions): RowImportCounts
                     saveNote(updatedNote);
                     changed ??= updatedNote;
                 }
-                generateMissingCardsForNote(updatedNote, activeNoteType, activeDeckId);
+                generateMissingCardsForNote(updatedNote, activeNoteType, activeDeckId, freshPosition);
                 for (const card of getCardsForNote(updatedNote.id)) {
                     counts.indexed.push(searchIndexCardFromNote(updatedNote, card.id));
                 }
@@ -318,7 +319,7 @@ function writeRows(rows: string[][], options: RowImportOptions): RowImportCounts
             continue;
         }
 
-        const { note, cards } = createNote(activeNoteType, fields, activeDeckId, finalTags, guid);
+        const { note, cards } = createNote(activeNoteType, fields, activeDeckId, finalTags, guid, freshPosition);
         for (const card of cards) counts.indexed.push(searchIndexCardFromNote(note, card.id));
         counts.addedNotes.push({ guid: note.guid, noteId: note.id });
         counts.added++;

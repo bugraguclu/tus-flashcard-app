@@ -10,6 +10,7 @@ export {
     deleteNotes,
     createNote,
     generateMissingCardsForNote,
+    newCardPositionCounter,
     getAllAnkiCards,
     getAnkiCard,
     getCardsForNote,
