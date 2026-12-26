@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Modal, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 import { Text } from './AppText';
 import { WebView } from 'react-native-webview';
 import * as Sharing from 'expo-sharing';
@@ -13,7 +13,8 @@ import { getMediaBaseUrl, guessMimeFromFilename, readMediaBytes } from '../lib/m
 import { DocumentIcon, ShareIcon } from './editor/AttachmentIcons';
 import { Button, IconButton } from './ui/Button';
 import { EmptyState } from './ui/Feedback';
-import { Radius, Type } from './ui/tokens';
+import { PageSheet } from './ui/ModalScreen';
+import { Type } from './ui/tokens';
 
 /** Where a stored attachment is read from on native, as a URL a WebView can load. */
 function attachmentFileUri(filename: string): string {
@@ -141,43 +142,22 @@ function AttachmentViewer({ filename, onClose }: AttachmentViewerProps) {
     }
 
     return (
-        <Modal
-            visible={filename !== null}
-            animationType="slide"
-            presentationStyle="pageSheet"
-            allowSwipeDismissal
-            onRequestClose={onClose}
-        >
-            <View style={styles.container}>
-                {/* On iPhone the page sheet is pulled down from anywhere, so the grabber is all the
-                    chrome it needs; elsewhere (an iPad's card, a full screen) it keeps a close button. */}
-                {hasGrabber ? (
-                    <TouchableOpacity
-                        style={styles.grabberArea}
-                        onPress={onClose}
-                        accessibilityRole="button"
-                        accessibilityLabel={l('Kapat', 'Close')}
-                        accessibilityHint={l('Dokun veya aşağı sürükle', 'Tap or swipe down')}
-                    >
-                        <View style={styles.grabber} />
-                    </TouchableOpacity>
-                ) : null}
-                <View style={styles.header}>
-                    <View style={styles.headerSide}>
-                        {hasGrabber ? null : <Button label={l('Kapat', 'Close')} variant="plain" onPress={onClose} />}
-                    </View>
-                    <Text style={styles.title} numberOfLines={1} accessibilityRole="header">{name}</Text>
-                    <View style={[styles.headerSide, styles.headerSideEnd]}>
-                        <IconButton accessibilityLabel={l('Paylaş', 'Share')} onPress={share} disabled={missing || sharing}>
-                            {sharing
-                                ? <ActivityIndicator size="small" color={colors.accent} />
-                                : <ShareIcon color={colors.accent} />}
-                        </IconButton>
-                    </View>
+        <PageSheet visible={filename !== null} onClose={onClose} closeLabel={l('Kapat', 'Close')}>
+            <View style={styles.header}>
+                <View style={styles.headerSide}>
+                    {hasGrabber ? null : <Button label={l('Kapat', 'Close')} variant="plain" onPress={onClose} />}
                 </View>
-                {body}
+                <Text style={styles.title} numberOfLines={1} accessibilityRole="header">{name}</Text>
+                <View style={[styles.headerSide, styles.headerSideEnd]}>
+                    <IconButton accessibilityLabel={l('Paylaş', 'Share')} onPress={share} disabled={missing || sharing}>
+                        {sharing
+                            ? <ActivityIndicator size="small" color={colors.accent} />
+                            : <ShareIcon color={colors.accent} />}
+                    </IconButton>
+                </View>
             </View>
-        </Modal>
+            {body}
+        </PageSheet>
     );
 }
 
@@ -206,9 +186,6 @@ export function useAttachmentViewer(): { open: (filename: string) => void; viewe
 
 function createStyles(colors: ColorScheme) {
     return StyleSheet.create({
-        container: { flex: 1, backgroundColor: colors.bgCard },
-        grabberArea: { height: 22, alignItems: 'center', paddingTop: 8 },
-        grabber: { width: 36, height: 5, borderRadius: Radius.pill, backgroundColor: colors.border },
         header: {
             flexDirection: 'row',
             alignItems: 'center',

@@ -1,6 +1,6 @@
 import { StyleSheet, Platform } from 'react-native';
 import { Spacing, FontSize, type ColorScheme } from '../../constants/theme';
-import { Radius, Type } from '../ui/tokens';
+import { HIT_TARGET, Radius, Type } from '../ui/tokens';
 
 /**
  * Styles for the card browser, its rows, bars, menus and dialogs. `inset` is the extra side
@@ -53,6 +53,7 @@ export function createBrowserStyles(colors: ColorScheme, inset = 0) {
     emptyState: { flex: 1 },
 
     cardItem: {
+        minHeight: HIT_TARGET,
         backgroundColor: colors.bgCard,
         borderWidth: 1,
         borderColor: colors.border,
@@ -185,14 +186,11 @@ export function createBrowserStyles(colors: ColorScheme, inset = 0) {
     optionGroup: { gap: Spacing.sm },
     optionTitle: { ...Type.rowTitle, color: colors.textPrimary },
     optionCaption: { ...Type.caption, color: colors.textMuted },
-    gradeRow: { minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: Spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.borderLight },
+    gradeRow: { paddingHorizontal: 0, gap: Spacing.s6 },
     gradeDot: { width: 12, height: 12, borderRadius: 6 },
-    gradeText: { color: colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },
     // The card preview is a native page sheet: grabber, a header with × and the side switch, the
     // card, and Previous / Next along the bottom.
     previewContainer: { flex: 1, backgroundColor: colors.bgPrimary },
-    previewGrabberArea: { height: 22, alignItems: 'center', paddingTop: 8, backgroundColor: colors.bgCard },
-    previewGrabber: { width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border },
     previewHeader: { minHeight: 58, flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border, backgroundColor: colors.bgCard },
     // Holds the close button's place on iPhone, where the page sheet is pulled down instead.
     previewHeaderSide: { width: 44, height: 44 },

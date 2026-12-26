@@ -22,7 +22,7 @@ import GearGlyph from './GearGlyph';
 import CalendarGlyph from './CalendarGlyph';
 import DisclosureChevron from './DisclosureChevron';
 import { StopwatchIcon } from './stopwatch/StopwatchIcons';
-import { Button } from './ui/Button';
+import { Button, IconButton } from './ui/Button';
 import { HIT_TARGET, Radius } from './ui/tokens';
 import { BookGlyph, DeckGlyph, FolderGlyph } from './UiGlyphs';
 
@@ -118,22 +118,20 @@ export function Sidebar(props: SidebarProps) {
                     ]}
                 >
                     {hasChildren ? (
-                        <TouchableOpacity
+                        <IconButton
                             style={styles.deckExpandBtn}
                             onPress={() => onToggleDeckExpand?.(deck.name)}
                             // The row is 44 tall; the slop makes up the 32-wide column to a full target.
                             hitSlop={{ left: 6, right: 6, top: 1, bottom: 1 }}
-                            accessibilityRole="button"
                             accessibilityLabel={isExpanded ? t('sidebar.hideSubdecks') : t('sidebar.showSubdecks')}
-                            accessibilityState={{ expanded: isExpanded }}
-                            aria-expanded={isExpanded}
+                            expanded={isExpanded}
                         >
                             <DisclosureChevron
                                 color={isExpanded || isSelected ? colors.accent : colors.textMuted}
                                 expanded={isExpanded}
                                 size={16}
                             />
-                        </TouchableOpacity>
+                        </IconButton>
                     ) : (
                         <View style={styles.deckLeafMarker}>
                             <View style={[styles.deckLeafDot, isSelected && styles.deckLeafDotActive]} />
@@ -141,6 +139,8 @@ export function Sidebar(props: SidebarProps) {
                     )}
                     <TouchableOpacity
                         style={styles.deckItem}
+                        // A root deck's row spends a point of its 44 on each edge.
+                        hitSlop={{ top: 1, bottom: 1 }}
                         onPress={() => onDeckPress?.(deck.name)}
                         accessibilityRole="button"
                         accessibilityLabel={deck.name.replaceAll('::', ' › ')}
@@ -237,21 +237,18 @@ export function Sidebar(props: SidebarProps) {
                                         </Text>
                                     </View>
                                 </TouchableOpacity>
-                                <TouchableOpacity
-                                    style={styles.expandBtn}
+                                <IconButton
                                     onPress={() => onToggleExpand(subject.id)}
-                                    accessibilityRole="button"
                                     accessibilityLabel={isExpanded ? t('sidebar.hideTopics') : t('sidebar.showTopics')}
-                                    accessibilityState={{ expanded: isExpanded }}
-                                    aria-expanded={isExpanded}
-                                    {...webTitle(isExpanded ? t('sidebar.hideTopics') : t('sidebar.showTopics'))}
+                                    expanded={isExpanded}
+                                    tooltip={isExpanded ? t('sidebar.hideTopics') : t('sidebar.showTopics')}
                                 >
                                     <DisclosureChevron
                                         color={isExpanded ? colors.accent : colors.textMuted}
                                         expanded={isExpanded}
                                         size={16}
                                     />
-                                </TouchableOpacity>
+                                </IconButton>
                             </View>
 
                             {isExpanded && getTopicsForSubject(subject.id).map((topic) => {
@@ -284,14 +281,23 @@ export function Sidebar(props: SidebarProps) {
             <View style={styles.sidebarActions}>
                 <Button label={l('Yardım Merkezi', 'Help Center')} variant="secondary" size="compact" icon={<InfoCircleGlyph color={colors.textSecondary} size={20} />} onPress={() => navigate('/help')} style={styles.settingsBtn} />
                 <View style={styles.actionRow}>
-                    <TouchableOpacity style={styles.actionBtn} onPress={() => navigate('/browser')} {...webTitle(t('sidebar.myCards'))} accessibilityRole="button" accessibilityLabel={t('sidebar.myCards')}>
-                        <CardsGlyph color={colors.textSecondary} size={20} />
-                        <Text style={styles.actionText}>{t('sidebar.myCards')}</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity style={styles.actionBtn} onPress={() => navigate(statsPath)} {...webTitle(t('common.statistics'))} accessibilityRole="button" accessibilityLabel={t('common.statistics')}>
-                        <StatsGlyph color={colors.textSecondary} size={20} />
-                        <Text style={styles.actionText}>{t('tabs.statistics')}</Text>
-                    </TouchableOpacity>
+                    <Button
+                        label={t('sidebar.myCards')}
+                        variant="secondary"
+                        size="compact"
+                        icon={<CardsGlyph color={colors.textSecondary} size={16} />}
+                        onPress={() => navigate('/browser')}
+                        style={styles.actionBtn}
+                    />
+                    <Button
+                        label={t('tabs.statistics')}
+                        variant="secondary"
+                        size="compact"
+                        icon={<StatsGlyph color={colors.textSecondary} size={16} />}
+                        onPress={() => navigate(statsPath)}
+                        accessibilityLabel={t('common.statistics')}
+                        style={styles.actionBtn}
+                    />
                 </View>
 
                 <Button
@@ -364,6 +370,7 @@ function createStyles(colors: ColorScheme) {
             : { transform: [{ translateX: -SIDEBAR_WIDTH }] }),
     },
     sidebarHeader: {
+        minHeight: HIT_TARGET,
         paddingHorizontal: Spacing.lg,
         paddingVertical: 18,
         borderBottomWidth: 1,
@@ -391,6 +398,7 @@ function createStyles(colors: ColorScheme) {
         flex: 1,
         flexDirection: 'row',
         alignItems: 'center',
+        alignSelf: 'stretch',
         minWidth: 0,
         minHeight: 42,
         paddingVertical: Spacing.s6,
@@ -412,12 +420,7 @@ function createStyles(colors: ColorScheme) {
         borderColor: colors.borderLight,
     },
     deckRowActive: { backgroundColor: colors.accentLight },
-    deckExpandBtn: {
-        width: 32,
-        minHeight: 42,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
+    deckExpandBtn: { width: 32, height: 42 },
     deckLeafMarker: { width: 32, minHeight: 42, alignItems: 'center', justifyContent: 'center' },
     deckLeafDot: { width: 5, height: 5, borderRadius: 3, backgroundColor: colors.border },
     deckLeafDotActive: { backgroundColor: colors.accent },
@@ -448,12 +451,6 @@ function createStyles(colors: ColorScheme) {
     deckCountText: { fontSize: FontSize.xs, color: colors.textMuted, fontWeight: '500', fontVariant: ['tabular-nums'] },
     deckCountTextActive: { color: colors.accent, fontWeight: '600' },
     subjectItemActive: { backgroundColor: colors.accentLight },
-    expandBtn: {
-        minWidth: HIT_TARGET,
-        minHeight: HIT_TARGET,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
     subjectIconSlot: { width: 26, alignItems: 'flex-start', justifyContent: 'center' },
     subjectName: { flex: 1, fontSize: FontSize.md, color: colors.textSecondary, fontWeight: '500' },
     subjectNameActive: { color: colors.accent, fontWeight: '600' },
@@ -492,17 +489,7 @@ function createStyles(colors: ColorScheme) {
         borderTopColor: colors.border,
     },
     actionRow: { flexDirection: 'row', gap: Spacing.s6, marginBottom: Spacing.sm },
-    actionBtn: {
-        flex: 1,
-        alignItems: 'center',
-        paddingVertical: 8,
-        backgroundColor: colors.bgCard,
-        borderWidth: 1,
-        borderColor: colors.border,
-        borderRadius: Radius.control,
-        gap: Spacing.xxs,
-    },
-    actionText: { fontSize: FontSize.xs, fontWeight: '500', color: colors.textSecondary },
+    actionBtn: { flex: 1 },
     settingsBtn: { marginBottom: Spacing.sm },
     creditContainer: { alignItems: 'center', paddingVertical: Spacing.s6 },
     creditText: { fontSize: FontSize.xs, color: colors.textMuted },

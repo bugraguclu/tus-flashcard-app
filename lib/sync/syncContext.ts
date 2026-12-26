@@ -56,6 +56,13 @@ export class CodecContext {
         this.rollover = null;
     }
 
+    /** Forgets only what a write to this table can change: a pull writes thousands of cards. */
+    wrote(table: string): void {
+        if (table === 'decks' || table === 'deck_configs' || table === 'note_types') this.catalog.delete(table);
+        else if (table === 'notes') this.catalogNotes.clear();
+        else if (table === 'settings') this.rollover = null;
+    }
+
     parse(raw: unknown): Record<string, unknown> | null {
         return parseJson(raw);
     }

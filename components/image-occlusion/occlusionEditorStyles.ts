@@ -70,10 +70,8 @@ export function createOcclusionEditorStyles(colors: ColorScheme) {
             borderTopWidth: StyleSheet.hairlineWidth,
             borderTopColor: colors.border,
         },
-        tool: { flex: 1, minHeight: 52, alignItems: 'center', justifyContent: 'center', borderRadius: Radius.inset, gap: Spacing.xxs },
-        toolActive: { backgroundColor: colors.bgInput },
-        toolText: { color: colors.textMuted, fontSize: FontSize.xs, fontWeight: '600' },
-        toolTextActive: { color: colors.textPrimary },
+        // The width follows the label: with "Çoklu" there are six, and equal shares would cut "Dikdörtgen".
+        tool: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', paddingHorizontal: 0 },
         hint: { ...Type.caption, color: colors.textMuted, textAlign: 'center', paddingHorizontal: Spacing.md, paddingBottom: Spacing.xs },
         promptInput: { minHeight: 80 },
     });

@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, View, type AccessibilityActionEvent, type LayoutChangeEvent } from 'react-native';
 import { Text } from '../AppText';
-import Svg, { G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
+import Svg, { G, Line, Path, Rect } from 'react-native-svg';
+import ChartText from './ChartText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
 import {
     axisTicks,
@@ -13,7 +14,9 @@ import {
     stackSegments,
 } from '../../lib/chartAxis';
 import type { ChartPoint } from '../../lib/statsSeries';
+import { useChartEntrance } from '../../hooks/useChartEntrance';
 import SideDragArea from '../SideDragArea';
+import { ChartBars } from './ChartEntrance';
 import { useChartScrub } from './useChartScrub';
 
 export interface StatsChartSeries {
@@ -87,6 +90,9 @@ const LABEL_CHAR_WIDTH = 5.6;
  * across the plot, or by swiping up and down with VoiceOver — rewrites the caption above the
  * plot and the legend below it with that bucket's figures, so nothing floats over the bars. A
  * chart given `onPressBar` opens a bar on tap rather than selecting it.
+ *
+ * The axis, grid and labels stand from the first frame; the bars grow from the baseline once, the
+ * first time the chart is in view (`useChartEntrance`). Figures are never on their way to a value.
  */
 export default function StatsBarChart({
     points,
@@ -166,6 +172,7 @@ export default function StatsBarChart({
             : undefined,
     });
 
+    const entrance = useChartEntrance(width > 0 && hasData);
     const onLayout = (event: LayoutChangeEvent) => setWidth(Math.round(event.nativeEvent.layout.width));
 
     const caption: StatsChartReadout = selected === null
@@ -227,7 +234,7 @@ export default function StatsBarChart({
                 onAccessibilityAction={onAccessibilityAction}
             >
                 {width > 0 && hasData ? (
-                    <View style={{ pointerEvents: 'none' }}>
+                    <View ref={entrance.targetRef} style={{ pointerEvents: 'none' }}>
                         <Svg width={width} height={svgHeight}>
                             {axis.ticks.map((tick) => {
                                 const y = plotBottom - (tick / axis.top) * plotHeight;
@@ -241,7 +248,7 @@ export default function StatsBarChart({
                                             stroke={tick === 0 ? colors.border : colors.borderLight}
                                             strokeWidth={tick === 0 ? 1 : 0.75}
                                         />
-                                        <SvgText
+                                        <ChartText
                                             x={plotLeft - 6}
                                             y={y + 3.5}
                                             fill={colors.textSecondary}
@@ -249,7 +256,7 @@ export default function StatsBarChart({
                                             textAnchor="end"
                                         >
                                             {formatAxisValue(tick)}
-                                        </SvgText>
+                                        </ChartText>
                                     </G>
                                 );
                             })}
@@ -276,7 +283,7 @@ export default function StatsBarChart({
                                         strokeWidth={1}
                                         strokeDasharray="3 3"
                                     />
-                                    <SvgText
+                                    <ChartText
                                         x={plotLeft + marker.index * geometry.step + 4}
                                         y={PLOT_TOP + 9}
                                         fill={colors.textSecondary}
@@ -284,12 +291,42 @@ export default function StatsBarChart({
                                         fontWeight="600"
                                     >
                                         {marker.label}
-                                    </SvgText>
+                                    </ChartText>
                                 </G>
                             )}
 
-                            {points.map((point, pointIndex) => {
-                                const segments = stackSegments(point.values, axis.top, plotBottom, plotHeight, 2);
+                            {ticks.map((index) => {
+                                const label = points[index]?.label ?? '';
+                                // Centred under its bar, and nudged inwards only as far as it takes
+                                // to keep an end label from running off the plot.
+                                const halfWidth = label.length * LABEL_CHAR_WIDTH / 2;
+                                const x = Math.min(
+                                    Math.max(geometry.centreForIndex(index), plotLeft + halfWidth),
+                                    Math.max(plotLeft + halfWidth, width - halfWidth),
+                                );
+                                return (
+                                    <ChartText
+                                        key={`tick-${index}`}
+                                        x={x}
+                                        y={plotBottom + 14}
+                                        fill={selected === index ? colors.textPrimary : colors.textSecondary}
+                                        fontSize={FontSize.xs}
+                                        fontWeight={selected === index ? '700' : '400'}
+                                        textAnchor="middle"
+                                    >
+                                        {label}
+                                    </ChartText>
+                                );
+                            })}
+                        </Svg>
+                        <ChartBars
+                            entrance={entrance}
+                            count={points.length}
+                            plotLeft={plotLeft}
+                            step={geometry.step}
+                            baseline={plotBottom}
+                            renderBar={(pointIndex) => {
+                                const segments = stackSegments(points[pointIndex].values, axis.top, plotBottom, plotHeight, 2);
                                 if (segments.length === 0) return null;
                                 const x = geometry.xForIndex(pointIndex);
                                 const dimmed = selected !== null && selected !== pointIndex;
@@ -316,32 +353,8 @@ export default function StatsBarChart({
                                         })}
                                     </G>
                                 );
-                            })}
-
-                            {ticks.map((index) => {
-                                const label = points[index]?.label ?? '';
-                                // Centred under its bar, and nudged inwards only as far as it takes
-                                // to keep an end label from running off the plot.
-                                const halfWidth = label.length * LABEL_CHAR_WIDTH / 2;
-                                const x = Math.min(
-                                    Math.max(geometry.centreForIndex(index), plotLeft + halfWidth),
-                                    Math.max(plotLeft + halfWidth, width - halfWidth),
-                                );
-                                return (
-                                    <SvgText
-                                        key={`tick-${index}`}
-                                        x={x}
-                                        y={plotBottom + 14}
-                                        fill={selected === index ? colors.textPrimary : colors.textSecondary}
-                                        fontSize={FontSize.xs}
-                                        fontWeight={selected === index ? '700' : '400'}
-                                        textAnchor="middle"
-                                    >
-                                        {label}
-                                    </SvgText>
-                                );
-                            })}
-                        </Svg>
+                            }}
+                        />
                     </View>
                 ) : !hasData ? (
                     <View style={styles.empty}>

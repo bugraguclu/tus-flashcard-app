@@ -98,6 +98,17 @@ const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 /** A session's expiry moves forward at most once an hour, so checking a session stays cheap. */
 const SESSION_TOUCH_INTERVAL = HOUR;
+/*
+ * Budgets per network address. A campus Wi-Fi or a mobile operator puts hundreds of learners behind
+ * one address, so a sign-in that succeeds gives its use back: these count failures, and a sign-up
+ * wave after a lecture still fits. What one account or e-mail address may do is limited separately.
+ */
+const REGISTER_PER_IP_HOUR = 60;
+const FAILED_SIGN_IN_PER_IP = 30;
+const FAILED_CODE_PER_IP = 30;
+const CODE_REQUEST_PER_IP_HOUR = 30;
+/** Google or Apple sign-ins of one account in 15 minutes (each opens a session). */
+const PROVIDER_SIGN_IN_PER_USER = 20;
 const ACTIVITY_LIMIT = 20;
 const POLICY_VERSION_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -211,7 +222,7 @@ export class AccountService {
     }
 
     async register(body: RequestBody, context: RequestContext): Promise<AccountRegisterResult> {
-        this.limit(`register:${context.ip}`, 10, HOUR);
+        this.limit(`register:${context.ip}`, REGISTER_PER_IP_HOUR, HOUR);
         if (!this.publicConfig().registrationOpen) throw new AccountError('registration_closed', 403);
 
         const input = {
@@ -290,7 +301,7 @@ export class AccountService {
     }
 
     async login(body: RequestBody, context: RequestContext): Promise<AccountSessionGrant> {
-        this.limit(`login:${context.ip}`, 30, 15 * MINUTE);
+        this.limit(`login:${context.ip}`, FAILED_SIGN_IN_PER_IP, 15 * MINUTE);
         const input = { email: field(body, 'email'), password: field(body, 'password') };
         const issues = validateSignIn(input);
         if (hasIssues(issues)) throw invalidInput(issues);
@@ -303,6 +314,7 @@ export class AccountService {
             ? await this.hasher.verify(input.password, user.passwordHash)
             : await this.hasher.verifyAgainstNothing(input.password);
         if (!user || !valid) throw new AccountError('invalid_credentials', 401);
+        this.refund([`login:${context.ip}`]);
 
         if (this.hasher.needsRehash(user.passwordHash)) {
             this.store.setPassword(user.id, await this.hasher.hash(input.password), this.now());
@@ -328,7 +340,7 @@ export class AccountService {
 
     /** Sign in with Google: see `providerSignIn`. */
     async googleSignIn(body: RequestBody, context: RequestContext): Promise<AccountSessionGrant & { created: boolean }> {
-        this.limit(`google:${context.ip}`, 30, 15 * MINUTE);
+        this.limit(`google:${context.ip}`, FAILED_SIGN_IN_PER_IP, 15 * MINUTE);
         const identity = await this.providerIdentity('google', field(body, 'idToken'));
         return this.providerSignIn('google', identity, body, context);
     }
@@ -340,7 +352,7 @@ export class AccountService {
      * lets it revoke the app's access when the account is deleted, as Apple requires.
      */
     async appleSignIn(body: RequestBody, context: RequestContext): Promise<AccountSessionGrant & { created: boolean }> {
-        this.limit(`apple:${context.ip}`, 30, 15 * MINUTE);
+        this.limit(`apple:${context.ip}`, FAILED_SIGN_IN_PER_IP, 15 * MINUTE);
         const identity = await this.providerIdentity('apple', field(body, 'identityToken'));
         const grant = await this.providerSignIn('apple', { ...identity, name: field(body, 'name') }, body, context);
         const code = field(body, 'authorizationCode');
@@ -372,6 +384,8 @@ export class AccountService {
 
         const known = this.findBySub(provider, identity.subject) ?? this.store.findUserByEmail(email);
         if (known) {
+            this.limit(`provider:${known.id}`, PROVIDER_SIGN_IN_PER_USER, 15 * MINUTE);
+            this.refund([`${provider}:${context.ip}`]);
             const linked = (provider === 'google' ? known.googleSub : known.appleSub) !== null;
             if (!linked || known.emailVerifiedAt === null) {
                 this.store.transaction(() => {
@@ -436,7 +450,7 @@ export class AccountService {
 
     async requestVerification(body: RequestBody, token: string | null, context: RequestContext): Promise<AccountCodeSent> {
         const signedIn = token === null ? null : this.authenticate(token);
-        this.limit(`email:${context.ip}`, 10, HOUR);
+        this.limit(`email:${context.ip}`, CODE_REQUEST_PER_IP_HOUR, HOUR);
 
         let user: UserRow | undefined;
         let email: string;
@@ -472,7 +486,7 @@ export class AccountService {
         context: RequestContext,
     ): Promise<{ user: AccountUser } | AccountSessionGrant> {
         const signedIn = token === null ? null : this.authenticate(token);
-        this.limit(`code:${context.ip}`, 30, 15 * MINUTE);
+        this.limit(`code:${context.ip}`, FAILED_CODE_PER_IP, 15 * MINUTE);
 
         const rawEmail = signedIn ? signedIn.email : field(body, 'email');
         const rawCode = field(body, 'code');
@@ -484,6 +498,7 @@ export class AccountService {
 
         const email = normalizeEmail(rawEmail);
         this.consumeCode(email, 'verify', normalizeCode(rawCode));
+        this.refund([`code:${context.ip}`]);
         const user = this.store.findUserByEmail(email);
         // The account was deleted after the code went out.
         if (!user) throw new AccountError('code_expired', 400);
@@ -499,7 +514,7 @@ export class AccountService {
     }
 
     async requestPasswordReset(body: RequestBody, context: RequestContext): Promise<AccountCodeSent> {
-        this.limit(`email:${context.ip}`, 10, HOUR);
+        this.limit(`email:${context.ip}`, CODE_REQUEST_PER_IP_HOUR, HOUR);
         const raw = field(body, 'email');
         const issues = validateEmailOnly({ email: raw });
         if (hasIssues(issues)) throw invalidInput(issues);
@@ -521,7 +536,7 @@ export class AccountService {
     }
 
     async confirmPasswordReset(body: RequestBody, context: RequestContext): Promise<AccountSessionGrant> {
-        this.limit(`code:${context.ip}`, 30, 15 * MINUTE);
+        this.limit(`code:${context.ip}`, FAILED_CODE_PER_IP, 15 * MINUTE);
         const input = { email: field(body, 'email'), code: field(body, 'code'), password: field(body, 'password') };
         // Only the address is used as context: judging the password against the account's name
         // before the code is checked would tell a stranger what that name is.
@@ -530,6 +545,7 @@ export class AccountService {
 
         const email = normalizeEmail(input.email);
         this.consumeCode(email, 'reset', normalizeCode(input.code));
+        this.refund([`code:${context.ip}`]);
         const user = this.store.findUserByEmail(email);
         if (!user) throw new AccountError('code_expired', 400);
 

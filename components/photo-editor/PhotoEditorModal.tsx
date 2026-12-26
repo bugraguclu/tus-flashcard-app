@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-    Modal,
     PanResponder,
     PixelRatio,
     Platform,
@@ -61,6 +60,7 @@ import { SelectionFrame } from '../drawing/SelectionFrame';
 import { TextEntrySheet } from '../drawing/TextEntrySheet';
 import { Button, IconButton } from '../ui/Button';
 import { LoadingState } from '../ui/Feedback';
+import { FullScreenModal } from '../ui/ModalScreen';
 import { RedoIcon, UndoIcon } from '../ui/icons';
 import { EXPORT_MAX_DIMENSION, type ExportSurface } from './editorModel';
 import { AnnotationLayer, renderAnnotation } from './annotationRendering';
@@ -572,7 +572,7 @@ export default function PhotoEditorModal({ visible, photo, onClose, onSaved }: P
     );
 
     return (
-        <Modal visible={visible} animationType="slide" presentationStyle="fullScreen" onRequestClose={close}>
+        <FullScreenModal visible={visible} onRequestClose={close}>
             {/* A modal is a root of its own, so the drawing gesture needs its own gesture root. */}
             <GestureHandlerRootView style={[styles.container, { paddingTop: insets.top }]}>
                 {/* × asks before edits are thrown away; `close` does nothing while a save runs.
@@ -674,7 +674,7 @@ export default function PhotoEditorModal({ visible, photo, onClose, onSaved }: P
                     />
                 )}
             </GestureHandlerRootView>
-        </Modal>
+        </FullScreenModal>
     );
 }
 

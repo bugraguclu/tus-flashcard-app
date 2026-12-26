@@ -2,11 +2,16 @@ import { Fragment, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { useChartEntrance } from '../../hooks/useChartEntrance';
 import type { StatsDeckProgress } from '../../lib/screenSnapshots';
 import { Card } from '../ui/Card';
 import { ChevronRightIcon } from '../ui/icons';
+import { GrowIn } from './ChartEntrance';
 import { useStatsFormat } from './useStatsFormat';
 import { Radius } from '../ui/tokens';
+
+/** Rows below these are off the screen when the list comes into view: they just stand there. */
+const GROWING_ROWS = 12;
 
 interface DeckProgressSectionProps {
     title: string;
@@ -24,11 +29,12 @@ export default function DeckProgressSection({ title, decks, onSelectDeck }: Deck
     const styles = useMemo(() => createStyles(colors), [colors]);
     const f = useStatsFormat();
     const { l } = f;
+    const entrance = useChartEntrance(decks.length > 0);
     if (decks.length === 0) return null;
 
     return (
         <Card padded title={title}>
-            <View>
+            <View ref={entrance.targetRef}>
             {decks.map((deck, index) => {
                 const parts = [
                     { key: 'mature', count: deck.matureCount, color: colors.chartMature },
@@ -54,9 +60,17 @@ export default function DeckProgressSection({ title, decks, onSelectDeck }: Deck
                                 <ChevronRightIcon color={colors.textMuted} size={16} />
                             </View>
                             <View style={styles.bar}>
-                                {parts.length > 0 ? parts.map((part) => (
-                                    <View key={part.key} style={[styles.segment, { flexGrow: part.count, backgroundColor: part.color }]} />
-                                )) : <View style={[styles.segment, { flexGrow: 1, backgroundColor: colors.borderLight }]} />}
+                                <GrowIn
+                                    entrance={index < GROWING_ROWS ? entrance : { ...entrance, settled: true }}
+                                    index={index}
+                                    count={Math.min(decks.length, GROWING_ROWS)}
+                                    direction="right"
+                                    style={styles.segments}
+                                >
+                                    {parts.length > 0 ? parts.map((part) => (
+                                        <View key={part.key} style={[styles.segment, { flexGrow: part.count, backgroundColor: part.color }]} />
+                                    )) : <View style={[styles.segment, { flexGrow: 1, backgroundColor: colors.borderLight }]} />}
+                                </GrowIn>
                             </View>
                             <Text style={styles.detail} numberOfLines={1}>
                                 {deck.total === 0
@@ -92,7 +106,8 @@ function createStyles(colors: ColorScheme) {
         rowHeader: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
         name: { flex: 1, color: colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },
         pct: { color: colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },
-        bar: { flexDirection: 'row', height: 8, gap: Spacing.xxs, borderRadius: Radius.pill, overflow: 'hidden' },
+        bar: { height: 8, borderRadius: Radius.pill, overflow: 'hidden' },
+        segments: { flex: 1, flexDirection: 'row', gap: Spacing.xxs },
         segment: { flexBasis: 0, minWidth: 2, height: '100%' },
         detail: { color: colors.textSecondary, fontSize: FontSize.sm },
     });

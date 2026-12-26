@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     View,
-    TouchableOpacity,
     StyleSheet,
     Keyboard,
-    Pressable,
     BackHandler,
     PanResponder,
     Platform,
@@ -28,6 +26,8 @@ import {
     useStudyScope,
 } from '../../contexts/AppContext';
 import { Sidebar, SIDEBAR_WIDTH } from '../../components/Sidebar';
+import { IconButton } from '../../components/ui/Button';
+import { DismissLayer } from '../../components/ui/DismissLayer';
 import { MenuGlyph } from '../../components/UiGlyphs';
 import StartupIssueScreen from '../../components/StartupIssueScreen';
 import { useI18n } from '../../hooks/useI18n';
@@ -349,7 +349,7 @@ export default function TabLayout() {
         <View style={styles.container} {...fullScreenDrawerPanResponder.panHandlers}>
             {!isWide && !isDeckScreen && !isStudyScreen && (
                 <View style={[styles.mobileHeader, { paddingTop: insets.top + Spacing.sm }]}>
-                    <TouchableOpacity
+                    <IconButton
                         style={styles.hamburger}
                         onPress={() => {
                             if (!sidebarOpen) Keyboard.dismiss();
@@ -357,12 +357,11 @@ export default function TabLayout() {
                             setSidebarOpen((prev) => !prev);
                         }}
                         hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
-                        accessibilityRole="button"
                         accessibilityLabel={sidebarOpen ? t('tabs.closeMenu') : t('tabs.openMenu')}
-                        accessibilityState={{ expanded: sidebarOpen }}
+                        expanded={sidebarOpen}
                     >
                         <MenuGlyph color={colors.textPrimary} size={24} />
-                    </TouchableOpacity>
+                    </IconButton>
                     <View style={{ flex: 1 }} />
                     <View style={{ width: 48 }} />
                 </View>
@@ -397,7 +396,7 @@ export default function TabLayout() {
                 )}
 
                 {!isWide && sidebarOpen && !isDeckScreen ? (
-                    <Pressable style={styles.overlay} onPress={() => setSidebarOpen(false)} />
+                    <DismissLayer style={styles.overlay} onPress={() => setSidebarOpen(false)} accessibilityLabel={t('tabs.closeMenu')} />
                 ) : null}
 
                 <View nativeID="tus-main-content" {...(Platform.OS === 'web' ? { role: 'main', tabIndex: -1 } as any : {})} style={[styles.mainContent, isWide && !isDeckScreen && styles.mainContentWithSidebar]}>
@@ -445,16 +444,8 @@ function createStyles(colors: ColorScheme) {
         borderBottomWidth: 1,
         borderBottomColor: colors.border,
     },
-    hamburger: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
-    overlay: {
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        backgroundColor: colors.scrimLight,
-        zIndex: 99,
-    },
+    hamburger: { width: 48, height: 48, zIndex: 1 },
+    overlay: { backgroundColor: colors.scrimLight, zIndex: 99 },
 
     mainContent: { flex: 1 },
     mainContentWithSidebar: { marginLeft: SIDEBAR_WIDTH },

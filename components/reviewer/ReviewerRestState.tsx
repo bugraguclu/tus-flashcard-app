@@ -7,6 +7,7 @@ import { isCatalogPurchaseSimulationEnabled } from '../../lib/catalogPurchases';
 import { getDeckByName } from '../../lib/deckManager';
 import { formatCount, type SupportedLocale } from '../../lib/i18n';
 import { getDeckDisplayName } from '../../lib/models';
+import { reviewerRestKind } from '../../lib/reviewerRest';
 import { findSubject } from '../../lib/subjects';
 import { Text } from '../AppText';
 import GearGlyph from '../GearGlyph';
@@ -147,8 +148,10 @@ export function ReviewerRestState({
         </>
     ) : null;
 
+    const restKind = reviewerRestKind({ nextLearningDue, deck: emptyStateDeck, totalDeckCards });
+
     return (
-        nextLearningDue ? (
+        restKind === 'waiting' ? (
         <View style={styles.emptyState}>
             <View style={styles.emptyIcon}>
                 <HourglassGlyph color={colors.accent} size={28} />
@@ -185,7 +188,7 @@ export function ReviewerRestState({
                 {l('Bugün tüm destelerde', 'You gave')} <Text style={{ fontWeight: '600' }}>{sessionStats.reviewed}</Text> {l('cevap verdin.', sessionStats.reviewed === 1 ? 'answer today across all decks.' : 'answers today across all decks.')}
             </Text>
         </View>
-                    ) : emptyStateDeck?.isFiltered && emptyStateDeck.filteredDeckEmpty ? (
+                    ) : restKind === 'filteredEmpty' ? (
         <EmptyState
             title={l('Filtreli deste boş', 'This Filtered Deck Is Empty')}
             body={l(
@@ -210,7 +213,7 @@ export function ReviewerRestState({
                 </View>
             )}
         />
-                    ) : totalDeckCards === 0 && !emptyStateDeck?.isFiltered ? (
+                    ) : restKind === 'emptyDeck' ? (
         <EmptyState
             title={l('Bu Deste Henüz Boş', 'This Deck is Empty')}
             body={selectedDeckName

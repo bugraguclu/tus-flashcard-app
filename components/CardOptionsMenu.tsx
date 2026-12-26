@@ -5,7 +5,6 @@ import {
     KeyboardAvoidingView,
     Modal,
     Platform,
-    Pressable,
     ScrollView,
     StyleSheet,
     View,
@@ -37,6 +36,7 @@ import {
     TagGlyph,
 } from './UiGlyphs';
 import { Button, IconButton } from './ui/Button';
+import { DismissLayer } from './ui/DismissLayer';
 import { TextField } from './ui/Fields';
 import { BackIcon, RedoIcon, TrashIcon, UndoIcon } from './ui/icons';
 import { MenuItem } from './ui/Menu';
@@ -243,10 +243,9 @@ export function CardOptionsMenu(props: CardOptionsMenuProps) {
                 style={[styles.overlay, { paddingTop: insets.top + 8, paddingBottom: Math.max(insets.bottom, 8) }]}
                 behavior={Platform.OS === 'ios' && (view === 'tags' || view === 'dueDate') ? 'padding' : undefined}
             >
-                <Pressable
+                <DismissLayer
                     style={styles.scrim}
                     onPress={close}
-                    accessibilityRole="button"
                     accessibilityLabel={l('Kart seçeneklerini kapat', 'Close card options')}
                 />
                 <Animated.View
@@ -591,10 +590,7 @@ function createStyles(colors: ColorScheme) {
             flex: 1,
             alignItems: 'flex-end',
         },
-        scrim: {
-            ...StyleSheet.absoluteFill,
-            backgroundColor: colors.scrimLight,
-        },
+        scrim: { backgroundColor: colors.scrimLight },
         sheet: {
             maxHeight: '100%',
             backgroundColor: colors.bgCard,

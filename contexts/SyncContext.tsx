@@ -6,6 +6,7 @@ import { dbUpsertFtsCard } from '../lib/db';
 import { getCardsForNote, getNote, searchIndexCardFromNote } from '../lib/noteStore';
 import { invalidateSubjectsCache } from '../lib/subjects';
 import type { SyncDeviceInfo } from '../lib/syncContract';
+import { syncIsAvailable } from '../lib/sync/syncAvailability';
 import {
     acknowledgeDeletionBackup,
     configureSync,
@@ -18,6 +19,7 @@ import {
     subscribeSyncApplied,
     subscribeSyncStatus,
     syncEverything,
+    syncedAccountId,
     type SyncAccount,
     type SyncStatus,
 } from '../lib/sync/syncEngine';
@@ -30,7 +32,7 @@ import {
  */
 
 interface SyncContextValue {
-    /** The server offers sync and someone is signed in. */
+    /** Someone is signed in and the server offers sync (`syncIsAvailable`). */
     available: boolean;
     /** The server also keeps the files the notes use. */
     syncsMedia: boolean;
@@ -66,7 +68,13 @@ export function SyncProvider({ children }: { children: React.ReactNode }) {
     const [status, setStatus] = useState<SyncStatus>(getSyncStatus());
 
     const userId = account.status === 'signedIn' ? account.user?.id ?? null : null;
-    const available = Boolean(userId && account.baseUrl && account.config?.sync && !isLoading && !startupError);
+    const collectionReady = !isLoading && !startupError;
+    const available = Boolean(account.baseUrl) && collectionReady && syncIsAvailable({
+        userId,
+        config: account.config,
+        // Read only while the server's settings are unknown: this runs in every render.
+        syncedWith: userId && !account.config ? syncedAccountId() : null,
+    });
     const syncAccount = useMemo<SyncAccount | null>(() => (available && userId && account.baseUrl
         ? {
             baseUrl: account.baseUrl,

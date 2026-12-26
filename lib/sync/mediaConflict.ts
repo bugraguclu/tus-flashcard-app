@@ -2,9 +2,8 @@ import { rewriteMediaReferences } from '../mediaAttachment';
 import { MEDIA_NAME_LIMIT } from '../mediaContract';
 import { checksumField } from '../models';
 import { sortFieldText } from '../noteChecksum';
-import type { SyncEnv } from './syncCapture';
+import { captureNow, type SyncEnv } from './syncCapture';
 import { inTransaction } from './syncDb';
-import { captureAll } from './syncRun';
 
 /*
  * Two different files with one name (docs/HESAP_SENKRON.md §17.5). The name keeps the file that
@@ -90,7 +89,7 @@ export function renameOwnReferences(env: SyncEnv, name: string, renamed: string,
         }
     });
     // The new references are read, as this device's own, before anything else looks at them.
-    captureAll(env);
+    captureNow(env);
     return changed;
 }
 
@@ -108,6 +107,6 @@ export function repeatRenames(env: SyncEnv): Set<number> {
     inTransaction(db, 'sync_media_rename', () => {
         for (const ref of undone) rewrite(env, ref, ref.name, ref.renamed, changed);
     });
-    captureAll(env);
+    captureNow(env);
     return changed;
 }

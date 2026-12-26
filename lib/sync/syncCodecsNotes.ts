@@ -5,6 +5,7 @@ import { sortFieldText } from '../noteChecksum';
 import { fitFieldsToNoteType } from '../catalogFieldFit';
 import type { SyncKind } from '../syncContract';
 import { hashValue } from './syncClock';
+import { mergedInto } from './syncCodecsDecks';
 import type { CodecContext } from './syncContext';
 import { applyRest, modToMs, restOf, type Codec, type Encoded, type Groups, type WriteOutcome } from './syncCodecTypes';
 
@@ -221,8 +222,9 @@ export function resolveDeck(ctx: CodecContext, ref: unknown): number | 'park' {
     const local = ctx.local('decks', ref);
     if (local !== null && local !== 0) return local;
     if (typeof ref === 'number' && ref > 0) {
-        const merged = ctx.db.getFirstSync<{ winner: number }>('SELECT winner FROM sync_merged WHERE loser = ?', ref)?.winner;
-        if (merged !== undefined && ctx.db.getFirstSync('SELECT 1 AS x FROM decks WHERE id = ?', merged)) return merged;
+        const merged = mergedInto(ctx.db, ref);
+        if (merged === 'waiting') return 'park';
+        if (merged !== null) return merged;
         const shadow = ctx.db.getFirstSync<{ f: string }>("SELECT f FROM sync_shadow WHERE kind = 'deck' AND id = ?", String(ref));
         if (shadow && shadow.f.includes('"del"') && isDeleted(shadow.f)) return 1;
         return 'park';

@@ -1,6 +1,7 @@
 // Two (or more) devices against one in-process sync server, each with its own real SQLite
 // collection, running the app's own lib/ code (docs/HESAP_SENKRON.md §9.1: "the real bar is the
 // same invariants on two sql.js clients with the real lib/ code").
+import { join } from 'node:path';
 import { SYNC_MAX_BODY_BYTES } from '../lib/syncContract';
 import type { SqlJsStatic } from 'sql.js';
 import { AccountStore } from '../server/account/store.ts';
@@ -36,7 +37,8 @@ export interface Faults {
 const SILENT = { info: () => undefined, warn: () => undefined, error: () => undefined };
 
 export class SyncWorld {
-    readonly accounts = new AccountStore(':memory:');
+    readonly accountsPath: string;
+    readonly accounts: AccountStore;
     readonly collections: SyncCollections;
     readonly service: SyncService;
     readonly userId = 'user0000000001';
@@ -44,6 +46,8 @@ export class SyncWorld {
 
     /** `dir`: keep the server's collections as files there (to back them up and restore them). */
     constructor(dir = ':memory:') {
+        this.accountsPath = dir === ':memory:' ? dir : join(dir, '..', 'accounts.sqlite');
+        this.accounts = new AccountStore(this.accountsPath);
         this.collections = new SyncCollections(dir);
         this.service = new SyncService({ accounts: this.accounts, collections: this.collections, log: SILENT, now: () => this.serverNow() });
         const now = Date.now();
@@ -75,6 +79,10 @@ export class TestClient {
     readonly deviceId: string;
     online = true;
     faults: Faults | null = null;
+    /** Runs after the server answered and before the device reads it: the learner keeps working. */
+    inFlight: (() => void) | null = null;
+    /** How many incoming objects one step applies; the app's own pace when not set. */
+    objectsPerStep: number | undefined = undefined;
     /** Local clock skew in ms (the device's wall clock minus the true time). */
     skewMs = 0;
     private readonly world: SyncWorld;
@@ -129,6 +137,7 @@ export class TestClient {
             if (!code) throw error;
             throw new TransportError(code);
         }
+        this.inFlight?.();
         if (this.faults && this.faults.random() < this.faults.dropReply) throw new TransportError('timeout');
         return result;
     }
@@ -148,7 +157,7 @@ export class TestClient {
     async sync(): Promise<RoundResult | null> {
         this.holder.db = this.db;
         try {
-            return await runSyncRound(this.env, this.transport, { now: this.now });
+            return await runSyncRound(this.env, this.transport, { now: this.now, objectsPerStep: this.objectsPerStep });
         } catch (error) {
             if (error instanceof TransportError) return null;
             throw error;

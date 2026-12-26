@@ -191,7 +191,7 @@
       "priority": 1,
       "platform": "cross-platform note/card semantics",
       "url": "https://docs.ankiweb.net/manual/editing",
-      "useFor": ["adding notes", "generated cards", "note fields", "editing notes", "field formatting and media attachments", "paper-clip attachment of audio, images and video, and recording from the microphone (Editing Features); lib/attachmentKind.test.ts", "shared note fields versus independent sibling card deck placement", "the Add screen clears every field but the sticky ones after a note is added and stays open for the next (Adding Cards, sticky fields); lib/editorDraft.test.ts"]
+      "useFor": ["adding notes", "generated cards", "note fields", "editing notes", "field formatting and media attachments", "a pasted picture is stored as media (Editing Features); lib/fieldPictureScript.test.ts", "paper-clip attachment of audio, images and video, and recording from the microphone (Editing Features); lib/attachmentKind.test.ts", "shared note fields versus independent sibling card deck placement", "the Add screen clears every field but the sticky ones after a note is added and stays open for the next (Adding Cards, sticky fields); lib/editorDraft.test.ts"]
     },
     {
       "id": "anki-manual-collection-packages",

@@ -2,8 +2,10 @@ import React, { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { useChartEntrance } from '../../hooks/useChartEntrance';
 import type { CardCountStats } from '../../lib/ankiStats';
 import { Card } from '../ui/Card';
+import { GrowIn } from './ChartEntrance';
 import StatsTiles from './StatsTiles';
 import { useStatsFormat } from './useStatsFormat';
 import { Radius } from '../ui/tokens';
@@ -14,6 +16,7 @@ export default function CardCountsSection({ counts }: { counts: CardCountStats }
     const styles = useMemo(() => createStyles(colors), [colors]);
     const f = useStatsFormat();
     const { l } = f;
+    const entrance = useChartEntrance(true);
 
     const parts = [
         { key: 'mature', label: l('Olgun', 'Mature'), count: counts.mature, color: colors.chartMature },
@@ -25,15 +28,18 @@ export default function CardCountsSection({ counts }: { counts: CardCountStats }
     return (
         <Card padded title={l('Kart durumu', 'Card Counts')}>
             <View
+                ref={entrance.targetRef}
                 style={styles.bar}
                 accessible
                 accessibilityLabel={parts.map((part) => `${part.label}: ${f.count(part.count)}`).join(', ')}
             >
-                {counts.totalCards > 0
-                    ? parts.map((part) => part.count > 0 && (
-                        <View key={part.key} style={[styles.segment, { flexGrow: part.count, backgroundColor: part.color }]} />
-                    ))
-                    : <View style={[styles.segment, { flexGrow: 1, backgroundColor: colors.bgInput }]} />}
+                <GrowIn entrance={entrance} index={0} count={1} direction="right" style={styles.segments}>
+                    {counts.totalCards > 0
+                        ? parts.map((part) => part.count > 0 && (
+                            <View key={part.key} style={[styles.segment, { flexGrow: part.count, backgroundColor: part.color }]} />
+                        ))
+                        : <View style={[styles.segment, { flexGrow: 1, backgroundColor: colors.bgInput }]} />}
+                </GrowIn>
             </View>
             <View style={styles.legend}>
                 {parts.map((part) => (
@@ -62,7 +68,8 @@ export default function CardCountsSection({ counts }: { counts: CardCountStats }
 
 function createStyles(colors: ColorScheme) {
     return StyleSheet.create({
-        bar: { flexDirection: 'row', height: 12, gap: Spacing.xxs, borderRadius: Radius.pill, overflow: 'hidden' },
+        bar: { height: 12, borderRadius: Radius.pill, overflow: 'hidden' },
+        segments: { flex: 1, flexDirection: 'row', gap: Spacing.xxs },
         segment: { flexBasis: 0, minWidth: 3, height: '100%' },
         legend: { gap: Spacing.s6 },
         legendRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },

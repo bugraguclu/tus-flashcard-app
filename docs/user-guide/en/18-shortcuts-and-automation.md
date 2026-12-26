@@ -195,7 +195,8 @@ it, Esc goes back to the previous screen, as the header's back button does. Back
 focus is on the button you left it from; on a newly opened screen the first Tab goes to that
 screen's first control, and Up, Down, Page Up/Down, Space, Home and End scroll it.
 
-When you are not typing in a field, these keys work on every screen:
+When you are not typing in a field, these keys work on every screen except **Add note**, where only
+the Settings shortcut does:
 
 | Key | Opens |
 |---|---|

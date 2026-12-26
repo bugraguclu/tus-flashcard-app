@@ -1,3 +1,4 @@
+import type { RefObject } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
@@ -9,6 +10,8 @@ interface Props {
     /** The stored Answer field; a letter, or anything else when it was typed elsewhere. */
     value: string;
     editable: boolean;
+    /** The whole row, for a form that scrolls to it. */
+    rowRef?: RefObject<View | null>;
     onChange: (letter: MultipleChoiceLetter) => void;
     l: EditorI18n['l'];
 }
@@ -18,11 +21,11 @@ interface Props {
  * the card always names a letter its options have. The field still stores the bare letter, which
  * is what Anki shows for it after an export.
  */
-export function MultipleChoiceAnswerField({ value, editable, onChange, l }: Props) {
+export function MultipleChoiceAnswerField({ value, editable, rowRef, onChange, l }: Props) {
     const colors = useThemeColors();
     const letter = multipleChoiceAnswerLetter(value);
     return (
-        <View style={styles.field}>
+        <View ref={rowRef} style={styles.field}>
             <Text style={[styles.label, { color: colors.textPrimary }]}>{l('Doğru şık', 'Correct option')}</Text>
             <View style={editable ? undefined : styles.readOnly}>
                 <SegmentedControl<MultipleChoiceLetter | ''>

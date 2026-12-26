@@ -27,7 +27,7 @@ import { saveDeckConfig } from '../deckPresets';
 import { saveNoteType } from '../noteTypeStore';
 import { RELEASE_GRACE_MS } from '../../server/account/media.ts';
 import { MediaClient, MediaWorld, shaOf, syncAllUntilQuiet } from '../../test/mediaHarness';
-import { captureAll } from './syncRun';
+import { captureAll } from './syncCapture';
 
 const RUNS = Number(process.env.MEDIA_FUZZ_RUNS ?? 40);
 const STEPS = Number(process.env.MEDIA_FUZZ_STEPS ?? 60);
@@ -79,6 +79,8 @@ async function runOnce(seed: number): Promise<{ collisions: number }> {
         });
         await client.link();
         client.faults = faults;
+        // Notes arrive in small steps, so a media round really runs in the middle of a page.
+        client.objectsPerStep = pick([1, 3, undefined]);
         return client;
     };
     const devices = [await device('phone'), await device('browser'), await device('laptop')];
@@ -135,11 +137,14 @@ async function runOnce(seed: number): Promise<{ collisions: number }> {
         } else if (roll < 0.58) {
             world.restart();
         } else if (roll < 0.72) {
-            client.run(() => captureAll(client.env));
+            await client.run(() => captureAll(client.env));
             await client.syncMedia({ transfer: false });
             await client.sync();
-        } else if (roll < 0.8) {
+        } else if (roll < 0.76) {
             await client.sync();
+        } else if (roll < 0.82) {
+            // As in the app: the file round of a moment ago is still going when notes sync again.
+            await Promise.all([client.syncMedia({ release: () => false }), client.sync()]);
         } else {
             await client.syncAll();
         }

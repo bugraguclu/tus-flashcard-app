@@ -77,17 +77,22 @@ the photo editor's crop frame, which is drawn over the photo itself.
 | Rows | `ListRow` (opens something; `selected` makes it an option of a single-choice list, `expanded` a disclosure), `SwitchRow`, `ValueRow` (label and value or control), `SelectRow` (label and chosen option) | `components/ui/Rows.tsx` |
 | Switch | `AppSwitch` | `components/ui/Rows.tsx` |
 | Chips, badges, segmented control, checkboxes, chosen-row tick | `Chip` (`role` button, radio or checkbox), `Badge` (coloured text, no pill; `keycap` boxes a keyboard key), `SegmentedControl`, `Checkbox` / `CheckRow` (`mixed` for a partly ticked group), `SelectedMark` | `components/ui/Choice.tsx` |
+| One option of a set whose choices are pictures (a page's paper, a label's style, a course) | `OptionTile` (`row` sets the picture beside the label, `onSurface="card"` for a tile inside a white card) | `components/ui/Choice.tsx` |
 | Text entry | `TextField` (`label` for a caption above it, `error` / `hint` for a line under it, `accessory` for a control inside its right edge, `monospace` for code), `PasswordField` (show/hide button, iOS Password AutoFill; `isNew` for a password being chosen), `SearchField` | `components/ui/Fields.tsx` |
 | Empty, loading, notices, progress | `EmptyState`, `LoadingState` (`delayed` stays blank for 300 ms, then fades in), `Notice` (`info`, `warning`, `danger`, `success`), `ProgressBar` | `components/ui/Feedback.tsx` |
 | Bottom sheet | `AppSheet` (title and subtitle centred under the grabber, keyboard lift, overlay picker with `onCloseOverlay` so Esc closes the picker first, `cancelLabel` for a Cancel; a centred dialog on a wide window), `SheetScrollView` for its scrolling body, `SheetNoDrag` around a multi-line field | `components/ui/Sheet.tsx` |
 | Centred form, picker or explanation | `AppDialog` | `components/ui/Dialog.tsx` |
+| A full-screen form or work surface without a route (drawing pad, photo and mask editors) | `FullScreenModal` | `components/ui/ModalScreen.tsx` |
+| A preview on the iPhone's native page sheet (a card, an attachment) | `PageSheet`; `useSystemSheetHasGrabber` says whether its header needs a close button (an iPad, the web) | `components/ui/ModalScreen.tsx` |
+| The bar that closes a pulled-down sheet | `SheetGrabber` (`AppSheet` and `PageSheet` draw it) | `components/ui/SheetGrabber.tsx` |
+| The area behind an open surface that closes it | `DismissLayer` (the kit's dialogs, menus and sheets draw it; a picker laid over a sheet uses it itself) | `components/ui/DismissLayer.tsx` |
 | ••• menu | `PopoverMenu` + `MenuItem` (`chevron` for a row that opens a submenu) | `components/ui/Menu.tsx` |
-| A long action menu centred over the screen (the deck row's •••) | `MenuDialog` + `MenuItem` | `components/ui/Menu.tsx` |
+| A long action menu centred over the screen (the deck row's •••, a study session's •••) | `MenuDialog` + `MenuItem` | `components/ui/Menu.tsx` |
 | Floating button | `Fab` (`rounded`: the ＋ shape; `round`: the Kronometre's tools and the calendar's stopwatch, in the accent); `FabFace` is its face alone, for a button that also holds a caption (the dock's raised ＋) | `components/ui/Fab.tsx` |
 | Floating button that opens actions above itself | `SpeedDial` + `SpeedDialAction` (a label and a small button) or `SpeedDialCard` (a filled card with a title and what it does); `placement="center"` + `withButton={false}` turns the dock's raised ＋ into × and slides the actions up side by side over it, together like a drawer (names under their buttons) | `components/ui/Fab.tsx` |
 | A screen's shortcuts floating over its bottom edge, with its main action raised in the middle | `Dock` + `DockItem` (24 pt icon over a caption) and its `action` (the deck list's ＋); `useDockClearance` for the list under it, `useDockScroll` for when it gets out of the way | `components/ui/Dock.tsx` |
 | Bar of bulk actions along the bottom edge | `BottomBar` + `BottomBarItem` (icon over a caption) | `components/ui/Bars.tsx` |
-| One tool of a formatting or drawing toolbar | `ToolButton` (44 pt square, `selected` tint, optional `label` under the icon) | `components/ui/Bars.tsx` |
+| One tool of a formatting or drawing toolbar | `ToolButton` (44 pt square, `selected` tint, optional `label` under the icon; role `tab` in a tablist, `switch` for a mode beside it) | `components/ui/Bars.tsx` |
 | Confirmation | `lib/confirm` (system alert on iPhone, `DialogHost` on web) | `lib/confirm.ts` |
 
 Import each part from its own file (`components/ui/Button`), not through a barrel: screen tests mock
@@ -128,6 +133,8 @@ copy them; change them only on the owner's word.
 | Deck list | The large "Desteler" title and the TUS Kartları strip. |
 | Deck picker (`components/DeckPickerModal.tsx`) | Its own window and 54 pt rows; the chosen deck ends in the kit's tick. Every screen that picks a deck opens this one picker. |
 | Browse | The card row (`BrowserCardRow`: its own boxed row with two detail lines), the deck scope selector under the header, and the search-help example rows. |
+| Drawing, photo and mask editors | What sits on the picture or steers it: the selection frame's handles, the zoom discs, the mask-colour swatches, the "Hepsini gizle" / "Birini gizle" mode switch (long labels that wrap) and the photo editor's tab bar and slider reset. |
+| Side menu (`components/Sidebar.tsx`) | The deck and subject tree's rows: indented, with their own count columns. Its buttons are kit parts. |
 | Kronometre | The hero (on the page background: the ring, the running clock and the goal bar), its daily-goal stepper (`HeroStepper`) and "Başla", which the owner kept on 3 December 2026, "Sınav tarihi ekle", the session card's ••• and the sleeping-panda empty state. Its other controls are kit parts: while running, "Mola ver" / "Devam et" is a `primary` and "Sonlandır" a `secondary` compact `Button`, the goal bar is `ProgressBar`; "Çalışma ekle", the plan card's "Oluştur" and "Başlat" are `plain` `Button`s, and the timeline cards take `Card`'s edge and shadow. Its sheets, selectors, steppers and fields are kit parts. |
 
 ## Rules
@@ -163,6 +170,12 @@ copy them; change them only on the owner's word.
   and comes back on any small move up, at the top and the end of the list and on every return to
   the screen, never on a timer (`lib/dockScroll.ts`). It stays put for a screen reader and in a
   wide window; with Reduce Motion it fades instead of sliding.
+- A statistics chart enters once, the first time the learner reaches it (`useChartEntrance`): axis,
+  grid, labels and figures stand from the first frame and only the bars grow from their baseline
+  (`ChartBars`, `GrowIn`; a line is uncovered with `WipeIn`), 440 ms in all. It never plays again on
+  a scroll, a selection or a new period or deck: new values are drawn at once. Reduce Motion shows
+  the finished chart. A chart in a scroll view other than Statistics' needs that view to call
+  `useChartEntranceScope().check` on scroll, as the FSRS simulator does.
 - Disabled controls fade with `DISABLED_OPACITY`. Every state a control has (disabled, checked,
   selected, expanded, busy) is passed both as `accessibilityState` and as the matching `aria-*`
   prop: react-native-web reads only the `aria-*` props, iOS reads both.

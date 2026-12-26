@@ -19,9 +19,10 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
 - A screen's pieces (hooks, dialogs, rows, toolbars, styles) live in `components/<feature>/`:
   `reviewer`, `decks`, `settings`, `startup` (the splash hand-over, gates and error screen of the root
   layout), `editor`, `deck-options`, `browser`, `photo-editor`, `import`, `stats`, `stopwatch`. Shared
-  components sit in `components/`. The reviewer, deck list, Kartlarım and Settings screens are a list
+  components sit in `components/`. The reviewer, deck list, Kartlarım, note editor and Settings screens are a list
   of hooks called in a fixed order: each returns one object (`session`, `studyQueue`, `answering`, ...)
   that later ones take whole, so add state to the hook it belongs to, not to the route.
+  In the editor that order is also the order its effects need: a recovered draft goes over the loaded card.
 - Study data: `lib/studyRepository.ts` re-exports `studyQueue` (today's queue), `studyAnswer`
   (answer, undo, suspend, bury), `resetCards` (Reset Card), `filteredDeckQueue`, `browserRepository` (browser queries),
   `studyCardRows` and `studySearchSql` (search to SQL). Queue ordering is `lib/queueBuild.ts`,
@@ -50,6 +51,12 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
   `lib/exportAnkiPackage.ts`, `lib/exportNotes.ts`.
 - Storage: `lib/db.ts` (SQLite, schema, migrations); `lib/storage.ts` re-exports `settingsStore`
   and `backupData`; backups `lib/backup*.ts`; database check `lib/maintenance*.ts`.
+- Error log (Settings › Data Management › Error log, route `error-log`): `lib/errorRedaction.ts` (what
+  an error may say: a fixed list of technical words, everything else becomes "…"), `lib/errorLog.ts`
+  (the bounded log and its text), `lib/errorLogStorage*.ts` (a cache file, `localStorage` on the web)
+  and `lib/errorReporter.ts` (the global handlers, installed by the root layout's first import).
+  Nothing is sent; it is outside the collection, so sync and backups do not carry it. Never write to
+  it without `describeError`.
 - Optional accounts (sign-in screen ported from Yemek Takibi, `docs/HESAP_GIRIS.md`):
   `lib/accountContract.ts` (rules, error codes and wire types shared with the server — keep it
   import-free), `lib/accountApi.ts`, `lib/accountVault*.ts` (Keychain), `contexts/AccountContext.tsx`,
@@ -68,8 +75,14 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
   Copy: `lib/i18n.ts` keys and inline `l('Türkçe', 'English')`. Web-only code is in `*.web.ts`.
 - Motion: the rules and numbers in `lib/motion.ts`, as easings and springs in
   `constants/motion.ts`; `hooks/useReduceMotion.ts`, `hooks/usePresence.ts` (keep a surface
-  mounted while it leaves), `components/Popover.tsx` (menus that grow from their button) and
-  `components/PressableScale.tsx` (buttons that sink under the finger).
+  mounted while it leaves), `components/Popover.tsx` (menus that grow from their button),
+  `components/PressableScale.tsx` (buttons that sink under the finger) and
+  `hooks/useChartEntrance.ts` with `components/stats/ChartEntrance.tsx` (a statistics chart growing
+  the first time it is in view; timing in `lib/chartEntrance.ts`).
+- App Store rating: `lib/ratingPrompt.ts` (when Apple's prompt may be asked for),
+  `lib/ratingPromptStore.ts` (its memory and the request), `components/reviewer/useRatingPrompt.ts`
+  (after a finished study only) and `lib/interruptions.ts` (dialogs, sheets and notices call
+  `noteInterruption`, which keeps the prompt away). `lib/appStoreLink.ts` opens the review page.
 - Design system: `components/ui/` holds one part per UI job (buttons, icon buttons, rows, cards,
   sections, chips, segmented controls, fields, steppers, notices, sheets, dialogs, menus, control
   icons) on the tokens in `constants/theme.ts`; `components/ScreenHeader.tsx` is every routed

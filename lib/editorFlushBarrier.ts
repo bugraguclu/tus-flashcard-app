@@ -6,7 +6,8 @@
  * the previous text. The host sends the field a token and saves once the token comes back:
  * messages arrive in the order the field posted them, so every edit made before the request has
  * been handed over by then. A field that never answers (unloading, stuck) releases the wait after
- * `timeoutMs` rather than holding the save forever.
+ * `timeoutMs` rather than holding the save forever; one that answers that it is still taking in a
+ * pasted picture gets the longer wait of `extend`.
  */
 export class EditorFlushBarrier {
     private nextToken = 1;
@@ -26,6 +27,15 @@ export class EditorFlushBarrier {
                 this.settle(token);
             }
         });
+    }
+
+    /** The field is alive but busy: gives this wait `timeoutMs` more from now. */
+    extend(token: unknown, timeoutMs: number): void {
+        if (typeof token !== 'number') return;
+        const entry = this.pending.get(token);
+        if (!entry) return;
+        clearTimeout(entry.timer);
+        entry.timer = setTimeout(() => this.settle(token), timeoutMs);
     }
 
     /** The field's answer. Unknown or repeated tokens are ignored. */

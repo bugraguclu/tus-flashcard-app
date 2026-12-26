@@ -8,7 +8,9 @@ import {
     EDITOR_FONT_FAMILIES,
     EDITOR_FONT_SIZE_LABELS,
     EDITOR_FONT_SIZES,
+    EDITOR_HIGHLIGHTS,
     EDITOR_LINE_SPACINGS,
+    EDITOR_NO_HIGHLIGHT,
     type EditorFontFamilyKey,
     type EditorFontSize,
     type EditorLineSpacing,
@@ -254,7 +256,7 @@ export function ColorPickerModal({ visible, onCommand, onClose, colors, styles, 
     colors: ColorScheme;
 }) {
     // The swatches are the ink and highlight colours written into the note, so they keep their
-    // own values in both themes; only "Default" follows the theme's text colour.
+    // own values in both themes; "Default" and the text on a highlight follow the theme.
     return (
         <AppDialog visible={visible} onClose={onClose} title={l('Metin & Vurgu Rengi', 'Text & Highlight Color')} actions={cancelAction(t, onClose)}>
             <View style={local.swatchGroup}>
@@ -283,24 +285,24 @@ export function ColorPickerModal({ visible, onCommand, onClose, colors, styles, 
             <View style={local.swatchGroup}>
                 <Text style={styles.fieldName}>{l('Vurgu rengi', 'Highlight color')}</Text>
                 <View style={local.swatches}>
-                    {[
-                        { label: l('Sarı', 'Yellow'), bg: '#fef08a' },
-                        { label: l('Yeşil', 'Green'), bg: '#bbf7d0' },
-                        { label: l('Mavi', 'Blue'), bg: '#bfdbfe' },
-                        { label: l('Pembe', 'Pink'), bg: '#fbcfe8' },
-                        { label: l('Turuncu', 'Orange'), bg: '#fed7aa' },
-                    ].map((item) => (
-                        <TouchableOpacity
-                            key={item.bg}
-                            style={[local.swatch, { backgroundColor: item.bg }]}
-                            onPress={() => onCommand('hiliteColor', item.bg)}
-                            hitSlop={SWATCH_SLOP}
-                            accessibilityRole="button"
-                        >
-                            {/* Dark ink on the light highlight, as the highlighted text itself reads. */}
-                            <Text style={[local.swatchText, { color: '#1f2937' }]}>{item.label}</Text>
-                        </TouchableOpacity>
-                    ))}
+                    {[...EDITOR_HIGHLIGHTS, { key: 'none', tr: 'Yok', en: 'None', color: EDITOR_NO_HIGHLIGHT }].map((item) => {
+                        const none = item.color === EDITOR_NO_HIGHLIGHT;
+                        return (
+                            <TouchableOpacity
+                                key={item.key}
+                                style={[local.swatch, none
+                                    ? { borderWidth: 1.5, borderColor: colors.border }
+                                    : { backgroundColor: item.color }]}
+                                onPress={() => onCommand('hiliteColor', item.color)}
+                                hitSlop={SWATCH_SLOP}
+                                accessibilityRole="button"
+                                accessibilityLabel={none ? l('Vurguyu kaldır', 'Remove highlight') : undefined}
+                            >
+                                {/* The theme's own ink over the tint, as the highlighted text itself reads. */}
+                                <Text style={[local.swatchText, { color: colors.textPrimary }]}>{l(item.tr, item.en)}</Text>
+                            </TouchableOpacity>
+                        );
+                    })}
                 </View>
             </View>
             <PickerOptions>

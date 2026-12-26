@@ -1,10 +1,5 @@
 {
-  "app/(tabs)/_layout.tsx": {
-    "touch": 2,
-    "smallTouch": 1
-  },
   "app/(tabs)/index.tsx": {
-    "touch": 1,
     "input": 1
   },
   "app/browser.tsx": {
@@ -14,24 +9,15 @@
     "touch": 1
   },
   "app/study-calendar.tsx": {
-    "touch": 1,
-    "smallTouch": 1
+    "touch": 1
   },
   "app/study-plans.tsx": {
-    "touch": 3,
-    "smallTouch": 3
-  },
-  "components/AttachmentViewer.tsx": {
-    "touch": 1,
-    "smallTouch": 1
+    "touch": 2
   },
   "components/AudioRecordModal.tsx": {
-    "touch": 3,
-    "smallTouch": 1
+    "touch": 3
   },
   "components/BottomSheetModal.tsx": {
-    "touch": 1,
-    "smallTouch": 1,
     "modal": 1
   },
   "components/BoundedIntegerInput.tsx": {
@@ -39,28 +25,19 @@
     "input": 1
   },
   "components/CardOptionsMenu.tsx": {
-    "touch": 1,
-    "smallTouch": 1,
     "modal": 1
   },
   "components/CustomStudyModal.tsx": {
     "input": 1
   },
   "components/DeckPickerModal.tsx": {
-    "touch": 4,
-    "smallTouch": 1,
+    "touch": 2,
     "modal": 1
   },
   "components/DialogHost.tsx": {
     "touch": 2,
     "smallTouch": 2,
     "modal": 1
-  },
-  "components/FilteredDeckOptionsModal.tsx": {
-    "modal": 1
-  },
-  "components/ImportLogView.tsx": {
-    "touch": 1
   },
   "components/Popover.tsx": {
     "modal": 1
@@ -69,16 +46,7 @@
     "input": 1
   },
   "components/Sidebar.tsx": {
-    "touch": 10,
-    "smallTouch": 4
-  },
-  "components/StartupIssueScreen.tsx": {
-    "touch": 1,
-    "smallTouch": 1
-  },
-  "components/SwipeDismissSheet.tsx": {
-    "touch": 1,
-    "smallTouch": 1
+    "touch": 6
   },
   "components/WeekStreakStrip.tsx": {
     "touch": 1
@@ -87,15 +55,6 @@
     "touch": 1
   },
   "components/browser/BrowserCardRow.tsx": {
-    "touch": 1,
-    "smallTouch": 1
-  },
-  "components/browser/BrowserDialogs.tsx": {
-    "touch": 2,
-    "smallTouch": 1,
-    "modal": 1
-  },
-  "components/browser/FindDuplicatesDialog.tsx": {
     "touch": 1
   },
   "components/browser/SearchHelpModal.tsx": {
@@ -108,17 +67,7 @@
   "components/decks/useLockedCatalogCard.tsx": {
     "touch": 1
   },
-  "components/drawing/DrawingPadModal.tsx": {
-    "modal": 1
-  },
-  "components/drawing/PageOptionsSheet.tsx": {
-    "touch": 1,
-    "smallTouch": 1
-  },
   "components/drawing/SelectionFrame.tsx": {
-    "touch": 1
-  },
-  "components/drawing/TextEntrySheet.tsx": {
     "touch": 1
   },
   "components/editor/FormatPickerModals.tsx": {
@@ -128,17 +77,12 @@
     "touch": 1
   },
   "components/image-occlusion/ImageOcclusionEditorModal.tsx": {
-    "touch": 4,
-    "modal": 1
+    "touch": 2
   },
   "components/image-occlusion/ImageOcclusionFieldPanel.tsx": {
     "touch": 1
   },
   "components/image-occlusion/OcclusionCanvas.tsx": {
-    "touch": 1,
-    "smallTouch": 1
-  },
-  "components/import/ImportControls.tsx": {
     "touch": 1
   },
   "components/photo-editor/AdjustmentSlider.tsx": {
@@ -146,9 +90,6 @@
   },
   "components/photo-editor/EditModeTabs.tsx": {
     "touch": 1
-  },
-  "components/photo-editor/PhotoEditorModal.tsx": {
-    "modal": 1
   },
   "components/reviewer/ReviewerCardStage.tsx": {
     "touch": 3,
@@ -158,16 +99,13 @@
     "touch": 1
   },
   "components/reviewer/ReviewerRestState.tsx": {
-    "touch": 1,
-    "smallTouch": 1
+    "touch": 1
   },
   "components/reviewer/renderAnswerBar.tsx": {
-    "touch": 1,
     "input": 1
   },
   "components/reviewer/renderGradeButtons.tsx": {
-    "touch": 1,
-    "smallTouch": 1
+    "touch": 1
   },
   "components/reviewer/renderReviewerToolbars.tsx": {
     "touch": 1
@@ -193,35 +131,16 @@
     "touch": 1
   },
   "components/stopwatch/LiveSessionCard.tsx": {
-    "touch": 1,
-    "smallTouch": 1
+    "touch": 1
   },
   "components/stopwatch/PlannedStudyCard.tsx": {
-    "touch": 2,
-    "smallTouch": 1
-  },
-  "components/stopwatch/SessionActionsMenu.tsx": {
-    "touch": 3,
-    "smallTouch": 3,
-    "modal": 1
+    "touch": 1
   },
   "components/stopwatch/StopwatchHero.tsx": {
     "touch": 1
   },
   "components/stopwatch/StopwatchTimeline.tsx": {
     "touch": 1
-  },
-  "components/stopwatch/StudyPickers.tsx": {
-    "touch": 7,
-    "smallTouch": 5,
-    "input": 2
-  },
-  "components/stopwatch/StudySessionCard.tsx": {
-    "touch": 1
-  },
-  "components/stopwatch/TimePickerPanel.tsx": {
-    "touch": 3,
-    "smallTouch": 1
   },
   "components/welcome/ScreensGoal.tsx": {
     "input": 1

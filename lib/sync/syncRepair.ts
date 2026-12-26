@@ -1,7 +1,7 @@
 import { getDeckDisplayName } from '../models';
 import type { ApplySummary } from './syncApply';
 import type { SyncEnv } from './syncCapture';
-import { DUPLICATE_MARK, renameSubdecks } from './syncCodecsDecks';
+import { DUPLICATE_MARK, mergedInto, renameSubdecks } from './syncCodecsDecks';
 
 /*
  * Repairs every device makes the same way after taking in other devices' changes
@@ -108,15 +108,10 @@ function repairOrphanedSubdecks(env: SyncEnv): void {
         const children = childIds
             .map((childId) => env.db.getFirstSync<{ id: number; name: string }>('SELECT id, name FROM decks WHERE id = ?', childId))
             .filter((row): row is { id: number; name: string } => Boolean(row) && row!.name.startsWith(`${name}::`));
-        let winner: { id: number; name: string } | null = null;
-        let hop = id;
-        for (let depth = 0; depth < 20 && !winner; depth += 1) {
-            const next = env.db.getFirstSync<{ winner: number }>('SELECT winner FROM sync_merged WHERE loser = ?', hop)?.winner;
-            if (next === undefined) break;
-            const row = env.db.getFirstSync<{ id: number; name: string }>('SELECT id, name FROM decks WHERE id = ?', next);
-            if (row) winner = { id: Number(row.id), name: row.name };
-            hop = Number(next);
-        }
+        const target = mergedInto(env.db, id);
+        const winner = typeof target === 'number'
+            ? env.db.getFirstSync<{ name: string }>('SELECT name FROM decks WHERE id = ?', target)
+            : null;
         for (const child of children) {
             const leaf = getDeckDisplayName(child.name);
             const wanted = winner ? `${winner.name}::${leaf}` : leaf;
@@ -137,17 +132,10 @@ function repairCardsInMissingDecks(env: SyncEnv): void {
         "SELECT DISTINCT CAST(json_extract(data, '$.odid') AS INTEGER) AS odid FROM anki_cards WHERE COALESCE(json_extract(data, '$.odid'), 0) != 0 AND CAST(json_extract(data, '$.odid') AS INTEGER) NOT IN (SELECT id FROM decks)",
     ).map((row) => Number(row.odid));
     for (const missing of new Set([...stray, ...strayOriginal])) {
-        let target = 1;
-        let hop = missing;
-        for (let depth = 0; depth < 20; depth += 1) {
-            const next = db.getFirstSync<{ winner: number }>('SELECT winner FROM sync_merged WHERE loser = ?', hop)?.winner;
-            if (next === undefined) break;
-            if (db.getFirstSync('SELECT 1 AS x FROM decks WHERE id = ?', next)) {
-                target = Number(next);
-                break;
-            }
-            hop = Number(next);
-        }
+        const merged = mergedInto(db, missing);
+        // The deck it went into comes later in this pull; the repair after that moves the cards.
+        if (merged === 'waiting') continue;
+        const target = merged ?? 1;
         if (!db.getFirstSync('SELECT 1 AS x FROM decks WHERE id = ?', target)) continue;
         moveCards(env, missing, target);
     }

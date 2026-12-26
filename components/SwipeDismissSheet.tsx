@@ -11,7 +11,6 @@ import {
     ScrollView,
     StyleProp,
     StyleSheet,
-    TouchableOpacity,
     useWindowDimensions,
     View,
     ViewStyle,
@@ -25,6 +24,7 @@ import { MotionEasing, MotionSpring } from '../constants/motion';
 import { Spacing, useThemeColors } from '../constants/theme';
 import type { SheetPresentation } from '../lib/sheetPresentation';
 import { CloseButton } from './ui/Button';
+import { SheetGrabber } from './ui/SheetGrabber';
 import { Type } from './ui/tokens';
 
 interface SwipeDismissSheetProps {
@@ -300,18 +300,8 @@ export default function SwipeDismissSheet({
                 onLayout={onLayout}
                 {...panResponder.panHandlers}
             >
-                <TouchableOpacity
-                    style={styles.grabberButton}
-                    onPress={dismiss}
-                    disabled={!enabled}
-                    accessibilityElementsHidden={!enabled}
-                    importantForAccessibility={enabled ? 'auto' : 'no-hide-descendants'}
-                    accessibilityRole="button"
-                    accessibilityLabel={l('Paneli kapat', 'Close sheet')}
-                    accessibilityHint={l('Dokun veya aşağı sürükle', 'Tap or swipe down')}
-                >
-                    <View style={[styles.grabber, { backgroundColor: colors.textMuted }, !enabled && styles.grabberLocked]} />
-                </TouchableOpacity>
+                {/* A finger's 44 points: the grabber's place and the title under it, which takes no tap. */}
+                <SheetGrabber onPress={dismiss} disabled={!enabled} hitSlop={title ? { bottom: 22 } : undefined} />
                 {hasHeader ? (
                     <View style={[styles.header, hasSides && styles.headerWithSides]}>
                         {hasSides ? <View style={[styles.side, styles.sideStart]}>{headerLeft}</View> : null}
@@ -479,23 +469,8 @@ export function SheetNoDrag({ onStartShouldSetResponderCapture, ...props }: View
 }
 
 const styles = StyleSheet.create({
-    // The system sheet's grabber (iOS 26, measured on the routed form sheets): 36 × 5 points, 5
-    // points under the top edge, a mid grey at half strength. The title stays where it was, 38
-    // points under the top edge, as the system sheet's title is.
-    grabberButton: {
-        alignSelf: 'center',
-        width: 88,
-        height: 22,
-        alignItems: 'center',
-        paddingTop: 5,
-    },
-    grabber: {
-        width: 36,
-        height: 5,
-        borderRadius: 2.5,
-        opacity: 0.5,
-    },
-    grabberLocked: { opacity: 0 },
+    // Under the grabber's 22 points the title sits 38 points under the top edge, as the system
+    // sheet's title does.
     header: {
         alignSelf: 'stretch',
         flexDirection: 'row',

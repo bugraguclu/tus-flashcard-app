@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import type { SQLInputValue, StatementSync } from 'node:sqlite';
@@ -50,6 +50,13 @@ export function setEpoch(db: DatabaseSync, epoch: number): void {
     db.prepare("INSERT INTO meta (k, v) VALUES ('epoch', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").run(epoch);
 }
 
+/** The accounts that have a collection file in `dir`. */
+export function collectionIds(dir: string): string[] {
+    return readdirSync(dir)
+        .filter((name) => /^[A-Za-z0-9_-]{1,100}\.sqlite$/.test(name))
+        .map((name) => name.slice(0, -'.sqlite'.length));
+}
+
 export class CollectionDb {
     private readonly db: DatabaseSync;
     private readonly statements = new Map<string, StatementSync>();
@@ -88,14 +95,31 @@ export class CollectionDb {
         return this.statement(sql).all(...params) as T[];
     }
 
-    transaction<T>(work: () => T): T {
+    get isOpen(): boolean {
+        return this.db.isOpen;
+    }
+
+    begin(): void {
         this.db.exec('BEGIN IMMEDIATE');
+    }
+
+    commit(): void {
+        this.db.exec('COMMIT');
+    }
+
+    /** Safe on a file that was closed meanwhile (the account was deleted): closing rolled it back. */
+    rollback(): void {
+        if (this.db.isOpen && this.db.isTransaction) this.db.exec('ROLLBACK');
+    }
+
+    transaction<T>(work: () => T): T {
+        this.begin();
         try {
             const result = work();
-            this.db.exec('COMMIT');
+            this.commit();
             return result;
         } catch (error) {
-            this.db.exec('ROLLBACK');
+            this.rollback();
             throw error;
         }
     }
@@ -167,8 +191,15 @@ export class CollectionDb {
         return Number(this.one<{ n: number | null }>('SELECT SUM(length(body)) AS n FROM staged WHERE batch = ?', batch)?.n ?? 0);
     }
 
-    stagedParts(batch: string): Array<{ part: number; body: string }> {
-        return this.all<{ part: number; body: string }>('SELECT part, body FROM staged WHERE batch = ? ORDER BY part', batch);
+    /** The numbers of the parts that have arrived, in order. */
+    stagedParts(batch: string): number[] {
+        return this.all<{ part: number }>('SELECT part FROM staged WHERE batch = ? ORDER BY part', batch).map((row) => row.part);
+    }
+
+    stagedBody(batch: string, part: number): string {
+        const row = this.one<{ body: string }>('SELECT body FROM staged WHERE batch = ? AND part = ?', batch, part);
+        if (!row) throw new Error('a staged part disappeared');
+        return row.body;
     }
 
     dropBatch(batch: string): void {
@@ -177,11 +208,6 @@ export class CollectionDb {
 
     purgeStaged(before: number): void {
         this.run('DELETE FROM staged WHERE created_at < ?', before);
-    }
-
-    /** Writes a consistent copy of this collection to `path` (which must not exist yet). */
-    snapshotInto(path: string): void {
-        this.db.prepare('VACUUM INTO ?').run(path);
     }
 
     close(): void {
@@ -193,10 +219,19 @@ export class CollectionDb {
 /** At most this many account files stay open; the least recently used is closed first. */
 const MAX_OPEN = 300;
 
+/** A collection's committed change counter and epoch: all a long poll needs to know. */
+export interface CollectionHead {
+    usn: number;
+    epoch: number;
+}
+
 export class SyncCollections {
     /** `:memory:` keeps every collection in memory (tests). */
     readonly dir: string;
     private readonly open = new Map<string, CollectionDb>();
+    private readonly heads = new Map<string, CollectionHead>();
+    /** Files a sliced merge holds a transaction on: never closed to make room for another. */
+    private readonly pinned = new Set<string>();
 
     constructor(dir: string) {
         this.dir = dir;
@@ -219,11 +254,42 @@ export class SyncCollections {
         const db = new CollectionDb(this.dir === ':memory:' ? ':memory:' : this.pathFor(userId));
         this.open.set(userId, db);
         if (this.dir !== ':memory:' && this.open.size > MAX_OPEN) {
-            const [oldestId, oldest] = this.open.entries().next().value as [string, CollectionDb];
-            this.open.delete(oldestId);
-            oldest.close();
+            for (const [oldestId, oldest] of this.open) {
+                if (oldestId === userId || this.pinned.has(oldestId)) continue;
+                this.open.delete(oldestId);
+                oldest.close();
+                break;
+            }
         }
         return db;
+    }
+
+    pin(userId: string): void {
+        this.pinned.add(userId);
+    }
+
+    unpin(userId: string): void {
+        this.pinned.delete(userId);
+    }
+
+    /**
+     * The collection's committed state, from memory once it has been read. Every open app asks for
+     * it three times a minute; answering without the file keeps thousands of idle devices from
+     * opening and closing thousands of files. This process is the only writer, and it reports each
+     * commit with `setHead`.
+     */
+    head(userId: string): CollectionHead {
+        let head = this.heads.get(userId);
+        if (!head) {
+            const db = this.get(userId);
+            head = { usn: db.usn(), epoch: db.epoch() };
+            this.heads.set(userId, head);
+        }
+        return head;
+    }
+
+    setHead(userId: string, head: CollectionHead): void {
+        this.heads.set(userId, head);
     }
 
     /**
@@ -238,24 +304,15 @@ export class SyncCollections {
 
     /** Accounts that have a collection file on disk (none in memory). */
     userIds(): string[] {
-        if (this.dir === ':memory:') return [];
-        return readdirSync(this.dir)
-            .filter((name) => /^[A-Za-z0-9_-]{1,100}\.sqlite$/.test(name))
-            .map((name) => name.slice(0, -'.sqlite'.length));
+        return this.dir === ':memory:' ? [] : collectionIds(this.dir);
     }
 
-    /** Last write to an account's collection file or its WAL, in ms (0 when there is none). */
-    modifiedAt(userId: string): number {
-        if (this.dir === ':memory:') return 0;
-        let latest = 0;
-        for (const suffix of ['', '-wal']) {
-            const path = `${this.pathFor(userId)}${suffix}`;
-            if (existsSync(path)) latest = Math.max(latest, statSync(path).mtimeMs);
-        }
-        return latest;
+    get openCount(): number {
+        return this.open.size;
     }
 
     delete(userId: string): void {
+        this.heads.delete(userId);
         const cached = this.open.get(userId);
         if (cached) {
             cached.close();
@@ -269,5 +326,6 @@ export class SyncCollections {
     closeAll(): void {
         for (const db of this.open.values()) db.close();
         this.open.clear();
+        this.heads.clear();
     }
 }

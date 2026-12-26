@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
 import { Text } from '../AppText';
 import { useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
@@ -9,6 +9,7 @@ import {
     type StudySession,
 } from '../../lib/studyCalendar';
 import { CheckIcon } from './StopwatchIcons';
+import { IconButton } from '../ui/Button';
 import { MoreIcon } from '../ui/icons';
 import { SubjectTile } from './SubjectArt';
 import { studyTypeLabel } from './StudyTypeChips';
@@ -42,18 +43,17 @@ function StudySessionCard({ session, onOpenMenu }: StudySessionCardProps) {
             <View style={styles.gutter}>
                 <View style={styles.line} />
                 <View style={styles.sideButtonSlot}>
-                    <TouchableOpacity
+                    <IconButton
                         style={styles.sideButton}
                         onPress={() => onOpenMenu(session)}
                         hitSlop={{ top: 10, right: 9, bottom: 10, left: 9 }}
-                        accessibilityRole="button"
                         accessibilityLabel={l(
                             `${session.subject} oturumu için seçenekler`,
                             `Options for the ${session.subject} session`,
                         )}
                     >
                         <MoreIcon color={colors.textSecondary} size={20} />
-                    </TouchableOpacity>
+                    </IconButton>
                 </View>
                 <View style={[styles.nodeSlot, { pointerEvents: 'none' }]}>
                     <View style={styles.node}>

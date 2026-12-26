@@ -8,6 +8,7 @@ import {
     type NativeScrollEvent,
     type NativeSyntheticEvent,
 } from 'react-native';
+import { ChartEntranceProvider, useChartEntranceScope, type ChartEntranceScope } from '../../hooks/useChartEntrance';
 import { Card } from '../ui/Card';
 import { BorderRadius, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
 import {
@@ -19,6 +20,8 @@ import {
 interface StatsSectionPriorityContextValue {
     isMounted: (id: StatsSectionId) => boolean;
     registerSectionY: (id: StatsSectionId, relativeY: number) => void;
+    /** Lets a chart play its entrance when it comes into view rather than when it mounts. */
+    chartEntrances: ChartEntranceScope;
 }
 
 const StatsSectionPriorityContext = createContext<StatsSectionPriorityContextValue | null>(null);
@@ -67,7 +70,9 @@ export function useStatsSectionPriority(
         });
     }, [eagerSectionIds]);
 
+    const chartEntrances = useChartEntranceScope();
     const flushVisible = useCallback(() => {
+        chartEntrances.check();
         // Previously mounted hidden sections must not count as newly visible sections.
         if (allSectionIds.every((id) => mountedRef.current.has(id))) return;
         const newlyVisible = collectNewlyVisibleSections(
@@ -94,7 +99,7 @@ export function useStatsSectionPriority(
             }
             return changed ? next : prev;
         });
-    }, [allSectionIds, eagerSectionIds, rootMargin]);
+    }, [allSectionIds, chartEntrances, eagerSectionIds, rootMargin]);
 
     useEffect(() => {
         if (Platform.OS === 'web') return undefined;
@@ -157,8 +162,8 @@ export function useStatsSectionPriority(
     );
 
     const contextValue = useMemo<StatsSectionPriorityContextValue>(
-        () => ({ isMounted, registerSectionY }),
-        [isMounted, registerSectionY],
+        () => ({ isMounted, registerSectionY, chartEntrances }),
+        [isMounted, registerSectionY, chartEntrances],
     );
 
     return { contextValue, onScrollViewLayout, onScroll, onBodyLayout, mountedIds };
@@ -173,7 +178,7 @@ export function StatsSectionPriorityProvider({
 }) {
     return (
         <StatsSectionPriorityContext.Provider value={value}>
-            {children}
+            <ChartEntranceProvider value={value.chartEntrances}>{children}</ChartEntranceProvider>
         </StatsSectionPriorityContext.Provider>
     );
 }

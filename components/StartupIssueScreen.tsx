@@ -1,17 +1,21 @@
 import { useMemo } from 'react';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Text } from './AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../constants/theme';
 import { useStartupStatus } from '../contexts/AppContext';
 import { useI18n } from '../hooks/useI18n';
+import { startupErrorReport } from '../lib/errorReporter';
 import { startupIssueView } from '../lib/startupIssue';
+import CopyErrorReportButton from './startup/CopyErrorReportButton';
+import { Button } from './ui/Button';
 import { HourglassGlyph, WarningGlyph } from './UiGlyphs';
 
 /**
  * Shown in place of the deck list (and of an x-callback request on the web) while startup has an
  * issue: it is still running after its budget, or it failed. Each state has its own text and one
  * button (lib/startupIssue.ts). Waiting again never starts a second migration; retrying runs only
- * after a failure. While the attempt that button started is watched, the button stays disabled;
+ * after a failure, which also offers its technical details to copy: Settings, where the error log
+ * is, cannot be reached from here. While the attempt that button started is watched, the button stays disabled;
  * once startup succeeds the app shell replaces this screen.
  */
 export default function StartupIssueScreen() {
@@ -33,16 +37,12 @@ export default function StartupIssueScreen() {
             </View>
             <Text style={styles.title} accessibilityRole="header">{view.title}</Text>
             <Text style={styles.message}>{view.message}</Text>
-            <TouchableOpacity
-                style={[styles.button, startupActionPending && styles.buttonBusy]}
-                onPress={runAction}
-                disabled={startupActionPending}
-                accessibilityRole="button"
-                accessibilityLabel={view.actionLabel}
-                accessibilityState={{ disabled: startupActionPending, busy: startupActionPending }}
-            >
-                <Text style={styles.buttonText}>{view.actionLabel}</Text>
-            </TouchableOpacity>
+            <Button label={view.actionLabel} onPress={runAction} busy={startupActionPending} style={styles.button} />
+            {startupError === 'failed' ? (
+                <View style={styles.copy}>
+                    <CopyErrorReportButton report={startupErrorReport} />
+                </View>
+            ) : null}
         </View>
     );
 }
@@ -75,19 +75,8 @@ function createStyles(colors: ColorScheme) {
             textAlign: 'center',
             maxWidth: 420,
         },
-        button: {
-            marginTop: Spacing.lg,
-            paddingHorizontal: Spacing.xl,
-            paddingVertical: Spacing.md,
-            borderRadius: 12,
-            backgroundColor: colors.accent,
-        },
-        buttonBusy: { opacity: 0.6 },
-        buttonText: {
-            fontSize: FontSize.md,
-            fontWeight: '600',
-            color: colors.white,
-            textAlign: 'center',
-        },
+        // Wide enough that the spinner does not shrink it while the attempt runs.
+        button: { marginTop: Spacing.lg, minWidth: 160 },
+        copy: { marginTop: Spacing.sm },
     });
 }

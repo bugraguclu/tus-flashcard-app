@@ -21,7 +21,7 @@ services:
       - ${ACCOUNT_BACKUP_HOST_DIR:-/var/backups/tusankim-hesap}:/backup
     restart: unless-stopped
     mem_limit: 1g
-    # Kapanırken son yedek alınır (main.ts); bekleyen istekler için süre tanınır.
+    # Kapanırken bekleyen istekler biter, sonra son yedeğe en çok 5 sn tanınır (main.ts).
     stop_grace_period: 30s
     read_only: true
     tmpfs:

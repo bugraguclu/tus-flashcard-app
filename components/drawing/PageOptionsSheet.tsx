@@ -1,7 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
-import { Text } from '../AppText';
-import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
+import { StyleSheet, View } from 'react-native';
+import { Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
 import {
     BLANK_CANVAS_BACKGROUNDS,
@@ -12,8 +11,8 @@ import {
 import type { BlankCanvasSetup } from '../../lib/blankCanvasSetup';
 import PaperSwatch, { pageColorLabel, paperLabel } from '../PaperSwatch';
 import { SectionLabel } from '../ui/Card';
+import { OptionTile } from '../ui/Choice';
 import { AppSheet } from '../ui/Sheet';
-import { Radius } from '../ui/tokens';
 
 type Localize = (turkish: string, english: string) => string;
 
@@ -40,17 +39,9 @@ export function PageOptionsSheet({ visible, setup, onChange, onClose }: PageOpti
     const styles = useMemo(() => createStyles(colors), [colors]);
 
     const tile = (key: string, label: string, selected: boolean, onPress: () => void, preview: ReactNode) => (
-        <TouchableOpacity
-            key={key}
-            style={[styles.tile, selected && styles.tileActive]}
-            onPress={onPress}
-            accessibilityRole="button"
-            accessibilityLabel={label}
-            accessibilityState={{ selected }}
-        >
+        <OptionTile key={key} role="button" label={label} selected={selected} onPress={onPress} style={styles.tile}>
             {preview}
-            <Text style={[styles.tileText, selected && styles.tileTextActive]}>{label}</Text>
-        </TouchableOpacity>
+        </OptionTile>
     );
 
     return (
@@ -123,25 +114,10 @@ function createStyles(colors: ColorScheme) {
         groups: { gap: Spacing.lg },
         group: { gap: Spacing.sm },
         tileRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
-        tile: {
-            minWidth: 72,
-            flexGrow: 1,
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: Spacing.s6,
-            paddingVertical: Spacing.sm,
-            paddingHorizontal: Spacing.sm,
-            borderRadius: Radius.inset,
-            borderWidth: 2,
-            borderColor: colors.border,
-            backgroundColor: colors.bgCard,
-        },
-        tileActive: { borderColor: colors.accent, backgroundColor: colors.accentLight },
+        tile: { minWidth: 72, flexGrow: 1 },
         // The previews are small pictures of a page, so their corners are the page's, not a control's.
         swatch: { borderRadius: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
         colorSwatch: { width: 40, height: 30 },
-        tileText: { fontSize: FontSize.sm, color: colors.textSecondary, fontWeight: '500' },
-        tileTextActive: { color: colors.textPrimary },
         shapeBox: { width: 40, height: 30, alignItems: 'center', justifyContent: 'center' },
         shapeGlyph: { borderRadius: 3, borderWidth: 2, borderColor: colors.textMuted },
     });

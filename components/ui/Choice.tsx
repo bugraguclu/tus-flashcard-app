@@ -7,6 +7,7 @@ import {
     Pressable,
     type StyleProp,
     StyleSheet,
+    type TextStyle,
     TouchableOpacity,
     View,
     type ViewStyle,
@@ -94,6 +95,64 @@ export function Chip({ label, selected = false, onPress, onRemove, removeLabel, 
     );
 }
 
+interface OptionTileProps {
+    label: string;
+    selected: boolean;
+    onPress: () => void;
+    /** What the option gives, drawn over the label (or before it with `row`): a sample, a picture. */
+    children: React.ReactNode;
+    /** Sets the picture beside the label instead of over it. */
+    row?: boolean;
+    /** `radio` in a radio group; `button` for a tile that is selected. */
+    role?: 'radio' | 'button';
+    /** The tile's fill while it is not chosen: the card tone, or the input tone inside a card. */
+    onSurface?: 'page' | 'card';
+    /** Two lines keep a long name whole. */
+    labelLines?: number;
+    /** A size fitted to the tile, for names that must not break inside a word. */
+    labelStyle?: StyleProp<TextStyle>;
+    accessibilityLabel?: string;
+    accessibilityHint?: string;
+    /** Layout only (width, flex, a minimum height). */
+    style?: StyleProp<ViewStyle>;
+}
+
+/**
+ * One option of a set whose choices are pictures: a page's paper, a label's style, a course. The
+ * chosen tile takes the accent's edge and tint. Options that words alone name are a
+ * `SegmentedControl`, chips or a list of `ListRow`s.
+ */
+export function OptionTile({
+    label, selected, onPress, children, row = false, role = 'radio', onSurface = 'page', labelLines,
+    labelStyle, accessibilityLabel, accessibilityHint, style,
+}: OptionTileProps) {
+    const colors = useThemeColors();
+    return (
+        <TouchableOpacity
+            style={[
+                styles.tile,
+                row && styles.tileRow,
+                selected
+                    ? { backgroundColor: colors.accentLight, borderColor: colors.accent }
+                    : { backgroundColor: onSurface === 'card' ? colors.bgInput : colors.bgCard, borderColor: colors.border },
+                style,
+            ]}
+            onPress={onPress}
+            accessibilityRole={role}
+            accessibilityLabel={accessibilityLabel ?? label}
+            accessibilityHint={accessibilityHint}
+            accessibilityState={role === 'radio' ? { checked: selected } : { selected }}
+            aria-checked={role === 'radio' ? selected : undefined}
+            aria-selected={role === 'button' ? selected : undefined}
+        >
+            {children}
+            <Text style={[styles.tileLabel, { color: selected ? colors.textPrimary : colors.textSecondary }, labelStyle]} numberOfLines={labelLines}>
+                {label}
+            </Text>
+        </TouchableOpacity>
+    );
+}
+
 export type BadgeTone = 'accent' | 'neutral' | 'info' | 'warning' | 'danger' | 'success';
 
 /** A small read-only capsule: a status, a count, a label on a row. */
@@ -153,12 +212,17 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
     const pillX = useRef(new Animated.Value(0)).current;
     const pillWidth = useRef(new Animated.Value(0)).current;
     const placedFor = useRef<T | null>(null);
+    const sliding = useRef(false);
     const chosen = layouts[value];
     const hasChoice = options.some((option) => option.value === value);
 
     useEffect(() => {
         if (!chosen) return undefined;
-        const slide = placedFor.current !== null && placedFor.current !== value && !reduceMotion;
+        // The chosen label turns semibold, so its segment is measured again just after the slide
+        // began. That slide goes on to the corrected place: a value set right after a native
+        // animation is stopped is overwritten by where the animation was, and on iPhone the pill
+        // stayed under the previous choice.
+        const slide = placedFor.current !== null && !reduceMotion && (placedFor.current !== value || sliding.current);
         placedFor.current = value;
         if (!slide) {
             pillX.setValue(chosen.x);
@@ -173,7 +237,8 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
             Animated.timing(pillX, { ...timing, toValue: chosen.x, useNativeDriver: NATIVE_DRIVER }),
             Animated.timing(pillWidth, { ...timing, toValue: chosen.width, useNativeDriver: false }),
         ]);
-        animation.start();
+        sliding.current = true;
+        animation.start(({ finished }) => { if (finished) sliding.current = false; });
         return () => animation.stop();
     }, [chosen?.x, chosen?.width, value, reduceMotion, pillX, pillWidth]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -347,6 +412,18 @@ const styles = StyleSheet.create({
     chipBody: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, paddingHorizontal: Spacing.md, minHeight: 32, flexShrink: 1 },
     chipBodyWhole: { borderRadius: Radius.pill },
     chipBodySplit: { borderTopLeftRadius: Radius.pill, borderBottomLeftRadius: Radius.pill },
+    tile: {
+        minWidth: HIT_TARGET,
+        minHeight: HIT_TARGET,
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: Spacing.s6,
+        padding: Spacing.sm,
+        borderRadius: Radius.inset,
+        borderWidth: 1,
+    },
+    tileRow: { flexDirection: 'row', gap: Spacing.xs, padding: Spacing.xs },
+    tileLabel: { ...Type.label, textAlign: 'center' },
     chipText: { fontSize: FontSize.sm, fontWeight: '500' },
     chipTextSelected: { fontWeight: '600' },
     chipRemove: { minHeight: 32, paddingRight: Spacing.sm + 2, paddingLeft: 0, justifyContent: 'center', borderTopRightRadius: Radius.pill, borderBottomRightRadius: Radius.pill },

@@ -12,6 +12,7 @@ import { initDB, dbIndexAllCards, getDB } from '../lib/db';
 import { createDeck, getDeckByName } from '../lib/deckManager';
 import { runDailyMaintenance } from '../lib/maintenance';
 import { pruneQueueBookkeeping } from '../lib/queueBookkeeping';
+import { errorLog } from '../lib/errorReporter';
 import { createBackupNow, runAutoBackupIfDue, type AutoBackupOptions } from '../lib/backup';
 import {
     canRunAutoBackup,
@@ -234,6 +235,7 @@ export function useAppStartup(refreshData: () => void, bumpDataVersion: () => vo
 
     const finishFailure = useCallback((error: unknown, token: number) => {
         console.warn('[App] Startup error:', error);
+        errorLog.record(error, { kind: 'startup', fatal: true });
         if (!mountedRef.current || observationTokenRef.current !== token) return;
         setStartupError('failed');
         setStartupActionPending(false);
@@ -256,6 +258,7 @@ export function useAppStartup(refreshData: () => void, bumpDataVersion: () => vo
                 return;
             }
 
+            errorLog.record('Startup is still running after its time limit', { kind: 'startup' });
             setStartupError('timeout');
             setStartupActionPending(false);
             setIsLoading(false);

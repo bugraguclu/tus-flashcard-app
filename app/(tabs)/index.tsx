@@ -3,7 +3,6 @@ import {
     View,
     ActivityIndicator,
     ScrollView,
-    TouchableOpacity,
     Platform,
     useWindowDimensions,
 } from 'react-native';
@@ -26,6 +25,7 @@ import {
 } from '../../lib/deckManager';
 import CardWebView from '../../components/CardWebView';
 import AnswerFeedbackBadge from '../../components/reviewer/AnswerFeedbackBadge';
+import { IconButton } from '../../components/ui/Button';
 import { CloseIcon } from '../../components/ui/icons';
 import { reviewerCardViewId } from '../../lib/reviewerCardView';
 import { useCarriedCardSound } from '../../components/reviewer/useCarriedCardSound';
@@ -76,6 +76,7 @@ import { useCardSpeech } from '../../components/reviewer/useCardSpeech';
 import { useReviewerGestures } from '../../components/reviewer/useReviewerGestures';
 import { useCardLeaving } from '../../components/reviewer/useCardLeaving';
 import { useSideSounds } from '../../components/reviewer/useSideSounds';
+import { useRatingPrompt } from '../../components/reviewer/useRatingPrompt';
 import { useReviewerKeyboard } from '../../components/reviewer/useReviewerKeyboard';
 import { useAnswerScroll } from '../../components/reviewer/useAnswerScroll';
 import { ReviewerRestState } from '../../components/reviewer/ReviewerRestState';
@@ -229,6 +230,8 @@ export default function StudyScreen() {
     useCardLeaving({ session, speech, cardAudio, settings, navigation });
 
     useSideSounds({ cardAudio, session, timing, speech, settings });
+
+    useRatingPrompt(session, settings.dayRolloverHour);
 
     // Deck description (Anki shows it on the deck's study screen).
     const deckDescription = useMemo(() => {
@@ -524,18 +527,17 @@ export default function StudyScreen() {
             )}
 
             {currentCard && settings.showToolsOverlayButton && !hasFixedReviewControls && !toolsMenuVisible && !flagMenuVisible && !deckPickerVisible && !catalogUnlockVisible ? (
-                <TouchableOpacity
+                <IconButton
                     style={[
                         styles.toolsOverlayButton,
                         settings.toolsOverlayPosition === 'left' ? styles.toolsOverlayLeft : styles.toolsOverlayRight,
                         { bottom: (answerBar ? answerBarHeight : Math.max(insets.bottom, 12)) + 12 },
                     ]}
                     onPress={openMoreMenu}
-                    accessibilityRole="button"
                     accessibilityLabel={l('Araçlar', 'Tools')}
                 >
                     <GearGlyph color={colors.accent} size={22} />
-                </TouchableOpacity>
+                </IconButton>
             ) : null}
 
             </View>

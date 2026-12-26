@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, InteractionManager, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, FlatList, InteractionManager, View } from 'react-native';
 import { Text } from '../AppText';
 import { AppDialog } from '../ui/Dialog';
 import { Button } from '../ui/Button';
 import { TextField } from '../ui/Fields';
-import { ChevronRightIcon } from '../ui/icons';
+import { ListRow } from '../ui/Rows';
 import type { ColorScheme } from '../../constants/theme';
 import type { NoteType } from '../../lib/models';
 import type { CollectionChange } from '../../lib/deferredInvalidation';
@@ -247,17 +247,15 @@ export function FindDuplicatesDialog({
                     renderItem={({ item: group }) => {
                         const shown = group.value.trim() ? group.value : l('(yalnızca boşluk)', '(spaces only)');
                         return (
-                            <TouchableOpacity
+                            <ListRow
                                 style={toolStyles.groupRow}
+                                title={shown}
+                                titleStyle={toolStyles.groupValue}
+                                value={noteCount(group.noteIds.length, l)}
                                 onPress={() => showGroup(group)}
-                                accessibilityRole="button"
                                 accessibilityLabel={`${noteCount(group.noteIds.length, l)}: ${shown}`}
                                 accessibilityHint={l('Bu notları listede gösterir', 'Shows these notes in the list')}
-                            >
-                                <Text style={toolStyles.groupValue} numberOfLines={2}>{shown}</Text>
-                                <Text style={toolStyles.groupCount}>{noteCount(group.noteIds.length, l)}</Text>
-                                <ChevronRightIcon color={colors.textMuted} />
-                            </TouchableOpacity>
+                            />
                         );
                     }}
                 />

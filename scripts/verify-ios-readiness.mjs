@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hasLegalIdentityPlaceholders } from './legal-identity.mjs';
+import { missingFromNativeManifest, privacyManifestProblems } from './privacyManifest.ts';
 import { validateSourceRegistry } from './referenceAudit.ts';
 
 const app = JSON.parse(fs.readFileSync(new URL('../app.json', import.meta.url), 'utf8')).expo;
@@ -12,6 +13,7 @@ const warnings = [];
 const requireValue = (condition, message) => { if (!condition) failures.push(message); };
 const projectRoot = fileURLToPath(new URL('..', import.meta.url));
 const appStoreReleaseCheck = process.argv.includes('--app-store');
+const privacyBuild = { paymentRequired: eas.build?.production?.env?.EXPO_PUBLIC_BKA_CATALOG_PAYMENT_REQUIRED === 'true' };
 
 function readProjectFile(relativePath) {
     return fs.readFileSync(path.join(projectRoot, relativePath), 'utf8');
@@ -70,6 +72,19 @@ function verifyGeneratedNativeIos() {
     }
     requireValue(!orientations('UISupportedInterfaceOrientations').includes('Landscape'), 'iPhone must stay portrait in the generated iOS Info.plist');
 
+    // An ios/ folder generated before a declaration changed is stale, not wrong in the repository:
+    // it only stops an App Store check.
+    const nativePrivacyManifest = path.join(nativeAppDirectory, 'PrivacyInfo.xcprivacy');
+    const undeclared = missingFromNativeManifest(
+        fs.existsSync(nativePrivacyManifest) ? fs.readFileSync(nativePrivacyManifest, 'utf8') : '',
+        privacyBuild,
+    );
+    if (undeclared.length > 0) {
+        const message = `Generated PrivacyInfo.xcprivacy does not declare ${undeclared.join(', ')}; it was generated before app.json changed`;
+        if (appStoreReleaseCheck) failures.push(message);
+        else warnings.push(message);
+    }
+
     const entitlementFile = fs.readdirSync(nativeAppDirectory)
         .find((fileName) => fileName.endsWith('.entitlements'));
     requireValue(Boolean(entitlementFile), 'Generated iOS project is missing application entitlements');
@@ -89,7 +104,8 @@ requireValue(app.ios?.supportsTablet === true, 'iPad is a release target, so ios
 requireValue(!app.ios?.requireFullScreen, 'iPad windows must stay resizable: remove ios.requireFullScreen');
 requireValue(app.orientation === 'portrait', 'iPhone must stay portrait');
 requireValue(app.ios?.config?.usesNonExemptEncryption === false, 'Encryption export declaration must be explicit');
-requireValue(app.ios?.privacyManifests?.NSPrivacyTracking === false, 'Privacy tracking declaration must be explicit');
+// Everything the account and its sync send must be declared; scripts/privacyManifest.ts says what that is.
+failures.push(...privacyManifestProblems(app.ios?.privacyManifests, privacyBuild));
 requireValue(Array.isArray(app.platforms) && app.platforms.includes('ios') && !app.platforms.includes('android'), 'Only iOS may be a release platform');
 requireValue(app.ios?.entitlements?.['com.apple.developer.default-data-protection'] === 'NSFileProtectionComplete', 'Complete iOS file protection is required');
 requireValue(app.ios?.infoPlist?.NSAppTransportSecurity?.NSAllowsArbitraryLoads === false, 'Arbitrary network loads must stay disabled');

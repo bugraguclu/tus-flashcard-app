@@ -23,6 +23,7 @@ vi.mock('react-native', () => {
         _value: number;
         constructor(initial: number) { this._value = initial; }
         setValue = vi.fn();
+        stopAnimation = vi.fn();
         interpolate = () => ({});
     }
     return {
@@ -46,6 +47,7 @@ vi.mock('react-native', () => {
             addEventListener: () => ({ remove: () => {} }),
         },
         useColorScheme: () => 'light',
+        useWindowDimensions: () => ({ width: 390, height: 844, scale: 3, fontScale: 1 }),
     };
 });
 vi.mock('react-native-svg', () => ({
