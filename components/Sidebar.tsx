@@ -278,14 +278,23 @@ export function Sidebar(props: SidebarProps) {
             <View style={styles.sidebarActions}>
                 <Button label={l('Yardım Merkezi', 'Help Center')} variant="secondary" size="compact" icon={<InfoCircleGlyph color={colors.textSecondary} size={20} />} onPress={() => navigate('/help')} style={styles.settingsBtn} />
                 <View style={styles.actionRow}>
-                    <TouchableOpacity style={styles.actionBtn} onPress={() => navigate('/browser')} {...webTitle(t('sidebar.myCards'))} accessibilityRole="button" accessibilityLabel={t('sidebar.myCards')}>
-                        <CardsGlyph color={colors.textSecondary} size={20} />
-                        <Text style={styles.actionText}>{t('sidebar.myCards')}</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity style={styles.actionBtn} onPress={() => navigate(statsPath)} {...webTitle(t('common.statistics'))} accessibilityRole="button" accessibilityLabel={t('common.statistics')}>
-                        <StatsGlyph color={colors.textSecondary} size={20} />
-                        <Text style={styles.actionText}>{t('tabs.statistics')}</Text>
-                    </TouchableOpacity>
+                    <Button
+                        label={t('sidebar.myCards')}
+                        variant="secondary"
+                        size="compact"
+                        icon={<CardsGlyph color={colors.textSecondary} size={16} />}
+                        onPress={() => navigate('/browser')}
+                        style={styles.actionBtn}
+                    />
+                    <Button
+                        label={t('tabs.statistics')}
+                        variant="secondary"
+                        size="compact"
+                        icon={<StatsGlyph color={colors.textSecondary} size={16} />}
+                        onPress={() => navigate(statsPath)}
+                        accessibilityLabel={t('common.statistics')}
+                        style={styles.actionBtn}
+                    />
                 </View>
 
                 <Button
@@ -477,17 +486,7 @@ function createStyles(colors: ColorScheme) {
         borderTopColor: colors.border,
     },
     actionRow: { flexDirection: 'row', gap: Spacing.s6, marginBottom: Spacing.sm },
-    actionBtn: {
-        flex: 1,
-        alignItems: 'center',
-        paddingVertical: 8,
-        backgroundColor: colors.bgCard,
-        borderWidth: 1,
-        borderColor: colors.border,
-        borderRadius: Radius.control,
-        gap: Spacing.xxs,
-    },
-    actionText: { fontSize: FontSize.xs, fontWeight: '500', color: colors.textSecondary },
+    actionBtn: { flex: 1 },
     settingsBtn: { marginBottom: Spacing.sm },
     creditContainer: { alignItems: 'center', paddingVertical: Spacing.s6 },
     creditText: { fontSize: FontSize.xs, color: colors.textMuted },

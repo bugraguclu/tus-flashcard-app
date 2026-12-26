@@ -50,8 +50,7 @@
     "input": 1
   },
   "components/Sidebar.tsx": {
-    "touch": 8,
-    "smallTouch": 2
+    "touch": 6
   },
   "components/StartupIssueScreen.tsx": {
     "touch": 1,
