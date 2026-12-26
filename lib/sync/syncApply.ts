@@ -86,6 +86,7 @@ function applyObject(env: SyncEnv, incoming: WireObject, summary: ApplySummary):
     if (shadow && shadow.ident && incomingIdent && shadow.ident !== incomingIdent) {
         // Another object already holds this id here: move ours aside, then take theirs (§6.5).
         if (shadow.lid !== null) reidLocalObject(env, incoming.k, shadow.lid);
+        ctx.reset();
         dropShadow(db, incoming.k, incoming.id);
         summary.reIdentified += 1;
         shadow = null;
@@ -120,6 +121,7 @@ function applyObject(env: SyncEnv, incoming: WireObject, summary: ApplySummary):
         // A row this device has not captured yet (one just moved to a new id) is a different
         // object under the same id: it moves again rather than being overwritten.
         reidLocalObject(env, incoming.k, lid!);
+        ctx.reset();
         summary.reIdentified += 1;
         lid = null;
         current = null;
@@ -143,7 +145,9 @@ function applyObject(env: SyncEnv, incoming: WireObject, summary: ApplySummary):
 
     if (merged.del === true) {
         if (incoming.k === 'deck' && merged.mi !== undefined && merged.mi !== null) {
-            const winner = ctx.local('decks', merged.mi);
+            // A learner's deck has the same id everywhere, so the merge is recorded even when the
+            // deck it went into is still on its way.
+            const winner = typeof merged.mi === 'number' ? merged.mi : ctx.local('decks', merged.mi);
             if (winner !== null && winner !== 0) db.runSync('INSERT OR REPLACE INTO sync_merged (loser, winner) VALUES (?, ?)', Number(incoming.id), winner);
         }
         if (lid !== null && current && !CATALOG_KINDS.has(incoming.k)) {
@@ -168,7 +172,7 @@ function applyObject(env: SyncEnv, incoming: WireObject, summary: ApplySummary):
         summary.parked += 1;
         return 'parked';
     }
-    ctx.reset();
+    ctx.wrote(codec.table);
     // The shadow keeps the incoming stamps with the hash of what was actually written, so the
     // next capture does not mistake a normalized value for a local edit.
     // Encoded against the versions just taken in, so a value the row cannot show (a bury under a
@@ -188,7 +192,7 @@ function applyObject(env: SyncEnv, incoming: WireObject, summary: ApplySummary):
     return 'applied';
 }
 
-function sortByKind(objects: readonly WireObject[]): WireObject[] {
+export function sortByKind(objects: readonly WireObject[]): WireObject[] {
     const rank = new Map(KIND_ORDER.map((kind, index) => [kind, index]));
     return [...objects].sort((a, b) => (rank.get(a.k) ?? 99) - (rank.get(b.k) ?? 99));
 }
@@ -210,8 +214,9 @@ export function applyRemote(env: SyncEnv, objects: readonly WireObject[], summar
                 let progress = false;
                 for (const object of pending) {
                     const result = applyObject(env, object, summary);
-                    if (result === 'parked') parkedNow.push(object);
-                    else progress = true;
+                    if (result !== 'parked') progress = true;
+                    // Nothing in a page brings the catalog itself.
+                    else if (!CATALOG_KINDS.has(object.k)) parkedNow.push(object);
                 }
                 if (!progress || parkedNow.length === 0) break;
                 summary.parked -= parkedNow.length;
@@ -228,9 +233,17 @@ export function applyRemote(env: SyncEnv, objects: readonly WireObject[], summar
     return summary;
 }
 
-/** Tries the parked objects again; one whose piece arrived is written now. */
+/**
+ * Tries the parked objects again; one whose piece arrived is written now. What waits for the
+ * catalog is only tried once its row is here: a device without the catalog can hold the state of
+ * thousands of catalog cards, and this runs in every round.
+ */
 export function retryParked(env: SyncEnv, summary: ApplySummary): void {
-    const rows = env.db.getAllSync<{ kind: SyncKind; id: string; ident: string | null }>('SELECT kind, id, ident FROM sync_parked');
+    const rows = env.db.getAllSync<{ kind: SyncKind; id: string; ident: string | null }>(`
+        SELECT kind, id, ident FROM sync_parked
+        WHERE (kind <> 'ccard' OR EXISTS (SELECT 1 FROM anki_cards WHERE id = CAST(sync_parked.id AS INTEGER)))
+            AND (kind <> 'cnote' OR EXISTS (SELECT 1 FROM notes WHERE id = CAST(sync_parked.id AS INTEGER)))`)
+        .filter((row) => (row.kind !== 'cdeck' && row.kind !== 'cpreset') || codecForKind(row.kind).localKey(env.ctx, row.kind, row.id) !== null);
     if (rows.length === 0) return;
     const rank = new Map(KIND_ORDER.map((kind, index) => [kind, index]));
     rows.sort((a, b) => (rank.get(a.kind) ?? 99) - (rank.get(b.kind) ?? 99));

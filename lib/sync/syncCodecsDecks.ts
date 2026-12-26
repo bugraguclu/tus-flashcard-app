@@ -2,6 +2,7 @@ import { BUILTIN_NOTE_TYPES, DEFAULT_DECK_CONFIG, DEFAULT_DECKS, getDeckDisplayN
 import type { SyncKind } from '../syncContract';
 import { hashValue } from './syncClock';
 import type { CodecContext } from './syncContext';
+import type { SyncDb } from './syncDb';
 import { applyRest, modToMs, restOf, type Codec, type Encoded, type Groups } from './syncCodecTypes';
 
 /*
@@ -264,14 +265,25 @@ export function liveParent(ctx: CodecContext, ref: unknown): number | 'park' {
     let deleted = false;
     try { deleted = Boolean(shadow) && (JSON.parse(shadow!.f) as Record<string, [string]>).del?.[0] === hashValue(true); } catch { deleted = false; }
     if (!deleted) return 'park';
-    let hop = ref;
+    const target = mergedInto(ctx.db, ref);
+    return target === 'waiting' ? 'park' : target ?? 0;
+}
+
+/**
+ * The deck a deleted deck was merged into, through any merges after that; null when there is none
+ * left, 'waiting' when it was merged into a deck this device has not received yet.
+ */
+export function mergedInto(db: SyncDb, loser: number): number | 'waiting' | null {
+    let hop = loser;
     for (let depth = 0; depth < 20; depth += 1) {
-        const winner = ctx.db.getFirstSync<{ winner: number }>('SELECT winner FROM sync_merged WHERE loser = ?', hop)?.winner;
+        const winner = db.getFirstSync<{ winner: number }>('SELECT winner FROM sync_merged WHERE loser = ?', hop)?.winner;
         if (winner === undefined) break;
-        if (ctx.db.getFirstSync('SELECT 1 AS x FROM decks WHERE id = ?', winner)) return Number(winner);
         hop = Number(winner);
+        if (db.getFirstSync('SELECT 1 AS x FROM decks WHERE id = ?', hop)) return hop;
     }
-    return 0;
+    if (hop === loser) return null;
+    const seen = db.getFirstSync("SELECT 1 AS x FROM sync_shadow WHERE kind IN ('deck', 'cdeck') AND (id = ? OR lid = ?)", String(hop), String(hop));
+    return seen ? null : 'waiting';
 }
 
 /** Marks a deck name taken by another deck; the repair pass merges the two (§6.4). */

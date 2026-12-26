@@ -194,7 +194,8 @@ node scripts/sync-verification/server-load.mjs "$(mktemp -d)" 1000 20 25
 | `ACCOUNT_BACKUP_DIR` | boş (kapalı; `compose.yaml` `/backup` verir) | Tutarlı kopyaların klasörü. Üretimde boşsa açılışta uyarı yazılır |
 | `ACCOUNT_BACKUP_MINUTES` | `60` | Kopyaların yenilenme aralığı (5–1440 dk) |
 
-Kopyalar ayrı bir iş parçacığında alınır (`backupWorker.ts`), istekler bu sırada beklemez. Sunucu
+Veritabanı kopyaları ayrı bir iş parçacığında (`backupWorker.ts`), fotoğraf ve sesler bekletmeyen
+dosya işlemleriyle (`mediaBackup.ts`) alınır; istekler bu sırada beklemez. Sunucu
 açılışta, her `ACCOUNT_BACKUP_MINUTES` dakikada bir ve kapanırken (`backup.ts`):
 
 - `accounts.sqlite` dosyasını `VACUUM INTO` ile `<klasör>/accounts.sqlite` olarak yazar,
@@ -203,7 +204,8 @@ açılışta, her `ACCOUNT_BACKUP_MINUTES` dakikada bir ve kapanırken (`backup.
 - yeni fotoğraf ve sesleri `<klasör>/media/<hesap>/` altına ekler, silinenleri kaldırır,
 - silinen hesapların kopyalarını kaldırır.
 
-Kapanıştaki kopyaya en çok 5 saniye tanınır; yetişmeyen koleksiyonlar açılıştaki turda alınır.
+Kapanışta dosyalara en çok 3, veritabanı kopyalarına en çok 5 saniye tanınır; yetişmeyenler açılıştaki
+turda alınır.
 Canlı dosyalar `/data` biriminde durduğu için bu arada veri kaybolmaz.
 
 Canlı dosya hiç kopyalanmaz; her kopya önce `.yeni` adıyla yazılıp yerine taşınır, klasörde hep

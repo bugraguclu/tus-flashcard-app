@@ -178,7 +178,7 @@ Bazı durumları her cihaz kendisi aynı biçimde düzeltir. Böyle bir **türet
 | Durum | Onarım |
 |---|---|
 | Senkrondan sonra aynı adlı iki canlı deste (iki cihazda çevrimdışı açılmış "Anatomi") | En küçük kimlikli deste kalır. Diğerine `mergedInto` ve `del` yazılır, kartları kalan desteye geçer. Ad yolları ayrı ayrı birleştiği için alt desteler de doğru birleşir. |
-| Kart silinmiş bir desteyi gösteriyor | `mergedInto` zinciri izlenir, o da yoksa kart Varsayılan desteye (kimlik 1) geçer. |
+| Kart silinmiş bir desteyi gösteriyor | `mergedInto` zinciri izlenir. Zincirin sonundaki deste henüz gelmediyse kart onu bekler; zincir yoksa kart Varsayılan desteye (kimlik 1) geçer. |
 | Notun alan sayısı not tipiyle uyuşmuyor | Okurken eksik alan boş sayılır, fazlası korunur; türetilmiş yazma notu hizalar. |
 | Çekilen bir öğrenci satırı, yerelde bir katalog satırının kimliğine düşüyor | Yerel katalog satırı `catalogIds.ts`'in bugünkü kuralıyla yeni kimliğe taşınır, ardından öğrenci satırı yazılır. |
 | Gün dönümünde gömülü kartlar açılıyor | Türetilmiş yazma: aynı gün başka cihazda verilen cevabı ezmez. |
@@ -338,7 +338,7 @@ Sonuç uyuşmazsa 256 kovaya inilir ve yalnızca farklı kovaların satırları 
 - Son bir saatte `usn`'si değişen kullanıcılar saatlik, herkes gecelik yedeklenir. Yedekler şifrelenip tekilleştirilerek nesne deposuna yazılır. Saklama: 7 günlük, 4 haftalık ve 6 aylık kopya. Sunucu kaybında en fazla bir saatlik veri kaybolur; iPhone'lardaki tam kopya bunu da geri getirir.
 - Silinen hesaplar yedeklerden en geç 30 günde silinir.
 
-**Uygulanan (5 Aralık 2026):** Sunucu `ACCOUNT_BACKUP_DIR` klasörüne açılışta, saatte bir ve kapanırken `VACUUM INTO` ile tutarlı kopyalar yazar (`server/account/backup.ts`): değişen koleksiyonlar, sonra hesap veritabanı. Sürümleri, şifrelemeyi ve saklamayı sunucunun yedek aracı tutar (abra: saatlik restic, 48 saatlik + 7 günlük + 4 haftalık kopya). Sahipsiz koleksiyonlar hem canlıdan hem yedekten silinir.
+**Uygulanan (5 Aralık 2026; 26 Aralık'tan beri ayrı iş parçacığında, §16):** Sunucu `ACCOUNT_BACKUP_DIR` klasörüne açılışta, saatte bir ve kapanırken `VACUUM INTO` ile tutarlı kopyalar yazar (`server/account/backup.ts`): değişen koleksiyonlar, sonra hesap veritabanı. Sürümleri, şifrelemeyi ve saklamayı sunucunun yedek aracı tutar (abra: saatlik restic, 48 saatlik + 7 günlük + 4 haftalık kopya). Sahipsiz koleksiyonlar hem canlıdan hem yedekten silinir.
 
 **Geri dönüş ve dönem (epoch).** Her koleksiyon dosyasının `meta` tablosunda rastgele bir `epoch` vardır; her yanıt onu taşır. Yedek kopyasına her seferinde **yeni** bir dönem yazılır. Yedekten geri dönülünce cihaz ya dönemin değiştiğini ya da sunucu `usn`'sinin kendi gördüğünün altına düştüğünü görür (`serverWentBack`, `lib/sync/syncRun.ts`). O zaman `since`'i sıfırlayıp kopyanın tamamını çeker, ardından gölgesiyle eşleşen her grubu **kendi eski damgasıyla** yeniden gönderir (`resend` kipi). Hiçbir yerel değer silinmez ya da yeniymiş gibi damgalanmaz; sunucu kopyanın kaybettiklerini geri alır, cihazlar yeniden aynı veride buluşur (`lib/sync/syncServerRestore.test.ts`). Uzun yoklama da `usn < since` gördüğünde hemen döner.
 
@@ -544,7 +544,8 @@ Zamanlama, cevap kaydı, içe aktarma ve geri yükleme AGENTS'ta veri güvenliğ
 | `lib/sync/syncApply.ts` | Gelen nesneler: grup bazında son yazan kazanır, eksik parçası olan nesne park edilir, silinmiş nesne `del` kazanmadıkça geri gelmez. |
 | `lib/sync/syncRepair.ts`, `syncReid.ts` | Türetilmiş onarımlar (§6.4) ve kimlik çakışmasında yeniden numaralama (§6.5). |
 | `lib/sync/syncRun.ts` | Bir tur: yakala → gönder (parçalı) → çek (imleçle) → uygula → onarımları gönder. Ağdan bağımsız. |
-| `lib/sync/syncEngine.ts`, `syncApi.ts` | Uygulamadaki döngü: yazmadan 2 sn sonra, uzun yoklama uyandırınca, öne ve arkaya geçerken tur; geri çekilmeli yeniden deneme; günlük tam karşılaştırma. |
+| `lib/sync/syncEngine.ts`, `syncApi.ts` | Uygulamadaki döngü: yazmadan 2 sn sonra, uzun yoklama uyandırınca, öne ve arkaya geçerken tur; geri çekilmeli yeniden deneme (`syncBackoff.ts`); günlük tam karşılaştırma. |
+| `lib/sync/syncPause.ts` | Büyük işleri bir karelik adımlara bölen duraklama (§16). |
 | `contexts/SyncContext.tsx`, `components/account/AccountSyncSection.tsx` | Hesabı izler; gelen değişiklikte ekranları ve iOS arama dizinini yeniler. Hesap ekranında durum satırı, Şimdi eşitle, Cihazlarım, aç/kapat. |
 | `server/account/sync.ts`, `syncStore.ts` | `GET /v1/sync/state`, `POST /v1/sync/push`, `GET /v1/sync/pull`, `GET /v1/sync/wait`, `GET`/`DELETE /v1/sync/devices`. Kişi başı SQLite dosyası, `sync_devices` tablosu, kota, saat sınırı, parçalı gönderim, hesap silinince dosya da silinir. |
 
@@ -575,6 +576,57 @@ Zamanlama, cevap kaydı, içe aktarma ve geri yükleme AGENTS'ta veri güvenliğ
 - Senkronlanan `timeZone` ayarı (§7.7), HttpOnly çerezli web oturumu (§14.2) ve 180 günlük silme izi temizliği (§6.3) yok. Sunucu yedekleri 5 Aralık 2026'da eklendi (§8.5).
 - Sunucu yayında değil (Faz 0); gizlilik metni (`docs/privacy.html`) eşitlemeyi anlatacak şekilde güncellendi, ama barındırma yeri ve KVKK aktarım bildirimi (§12) hukukçuyla netleştirilmeli.
 - iPhone'da ilk canlı deneme 26 Aralık 2026'da simülatörde yapıldı (§17.7); gerçek iPhone'da ve hücresel bağlantıda denenmedi. Web'de iki ayrı koleksiyonla (aynı uygulama `localhost` ve `127.0.0.1` kökenlerinden, yani iki ayrı IndexedDB) yerel hesap sunucusuna karşı denendi: eşitlemeyi açma, düzenleyiciden eklenen notun diğer cihaza gelmesi, diğer cihazda düzenlenen alanın sayfa yenilenmeden dönmesi; bir cihazdaki yazmadan diğerinde görünmesine 2,4 sn. Bu deneme bir açık buldu ve kapattı: sql.js her IndexedDB kaydında bağlantıyı kapatıp açıyor ve TEMP tetikleyicileri siliyordu (`lib/webDb.ts` artık her dışa aktarmadan hemen sonra yeniden kurar).
+
+## 16. Ölçeklendirme (26 Aralık 2026)
+
+### 16.1 Sunucu
+
+Ölçüm: gerçek sunucu (`server/account/main.ts`), hesap başına iki cihaz ve açık uzun yoklama, saniyede 20 cevap, ardından aynı anda ilk kez bağlanan 5 yoğun kullanıcı (`scripts/sync-verification/server-load.mjs`, Apple M5, tek çekirdek).
+
+| 1.000 hesap, 2.000 cihaz | Önce | Sonra |
+|---|---|---|
+| Açılışta ilk yanıta kadar | 85 sn | 0,1 sn |
+| Cevap gönderimi, p99 | 1.903 ms | 12 ms |
+| İlk bağlanma sürerken başkalarının en uzun bekleyişi | 1.897 ms | 142 ms |
+| Giden veri | 97 MB | 9,7 MB |
+
+4.000 hesap ve 8.000 bağlı cihazla (yedek kapalı) hata olmadı: gönderim p99 18 ms, bir çekirdeğin %17'si, 405 MB bellek. Tek uzun bekleme (1,9 sn), 8.000 cihaz aynı anda kaydolurken görüldü. abra daha yavaş bir işlemci ve 1 GB sınırla çalışır; bu sayılar orada ayrıca ölçülmedi.
+
+- **Yedek ayrı iş parçacığında** (`backupWorker.ts`). Eskiden açılıştaki ve saatlik yedek bütün istekleri bekletiyordu.
+- **Birleştirme dilimler hâlinde.** Büyük bir gönderim ~10 ms'lik dilimlere bölünür, aralarda başka istekler yanıtlanır; hepsi yine tek işlemde yazılır. Aynı hesabın istekleri sıraya girer (en çok 8, sonrası 429).
+- **Uzun yoklama dosya açmaz:** her hesabın `usn` ve dönemi bellekte tutulur.
+- **gzip**, cihazın son görülme zamanlarının toplu yazılması, 10 dakikada bir durum satırı (`stats.ts`).
+
+### 16.2 Cihaz
+
+Ölçüm: 9.575 kart ve 37.500 cevap, M5'te işlemci süresi. iPhone daha yavaştır; orada ölçülmedi.
+
+| Ekranı kesintisiz meşgul eden en uzun iş | Önce | Sonra |
+|---|---|---|
+| Günlük sağlama turu | ~2.500 ms | 59 ms |
+| İlk bağlanmada yakalama | ~1.500 ms | 16 ms |
+| Katalog yüklüyken gelen 2.000 kartlık sayfa | 1.109 ms | 41 ms |
+
+- Yakalama, onaylama ve uygulama yaklaşık bir karelik adımlarla yürür, aralarda uygulama çalışır (`syncPause.ts`). Her adım kendi içinde tamamlanmış bir işlemdir; yarıda kalan tur bir sonraki turda sürer.
+- Not tipi, ayar grubu ve desteler tek adımda uygulanır, onarımlar onları birlikte görür.
+- Sağlama turu yalnızca gölgede kaydı olmayan cevapları kodlar; bir cevap yazıldıktan sonra değişmez.
+- Gönderim kutusu parça parça okunur; bellekte tek parça durur. 2 MB'ı aşan nesnelerin aranması (§8.6) tek adımdır ve yalnızca kutu doluyken sürer: 50.000 nesnelik ilk bağlanmada bir kez ~110 ms.
+- Katalog kurulu değilken bekleyen katalog kayıtları her turda yeniden denenmez.
+- Başarısız turlar 5 sn'den 60 sn'ye uzayan, rastgele yayılmış aralıklarla yinelenir ve `Retry-After`'a uyar; sunucu geri gelince bütün cihazlar aynı anda yüklenmez.
+
+### 16.3 Bu sırada kapatılan üç hata
+
+- **Yanıt yoldayken yapılan değişiklik kayboluyordu.** Öğrenci tam senkron sürerken bir kartı işaretlerse, başka cihazın daha eski değeri onu ezebiliyordu. Artık gelen her adımdan hemen önce yerel değişiklikler yakalanır.
+- **Birleştirilen destenin kartı Varsayılan desteye düşebiliyordu.** Silinen deste, birleştiği desteden önce gelirse `mergedInto` kaydı tutulmuyordu; cihazlar farklı sonuçta kalıyordu.
+
+- **Sunucuya ulaşılamadan açılan uygulama eşitlemeye başlamıyordu.** Sunucu ayarları okunamayınca eşitleme "yok" sayılıyor, tetikleyiciler kurulmuyor, o oturumdaki cevaplar ancak günlük turda bulunuyordu. Artık zaten eşitlenen bir koleksiyon eşitlemeyi sürdürür (`lib/sync/syncAvailability.ts`); değişiklikler ilk andan kaydedilir ve sunucu gelince gider.
+
+`syncFuzz.test.ts` artık yanıt yoldayken ve iki adım arasında da değişiklik yapar, sayfaları 1 ve 3 nesnelik adımlarla uygular ve yolda konan bayrağın yerinde kaldığını denetler. Birinci hata düzeltmesi kapatılınca test düşer. Üçüncüsü, yerel sunucuya karşı iki tarayıcıyla ve ortada sunucu yeniden başlatılarak yapılan canlı denemede bulundu.
+
+### 16.4 Bilinen sınırlar
+
+- Tek sunucu, tek iş parçacığı, bellekte hız sınırları. İkinci bir örnek çalıştırılamaz; hesap başına ayrı dosya olduğu için büyüme yolu hesapları sunuculara bölmektir.
+- Web, her kayıtta bütün koleksiyonu IndexedDB'ye yeniden yazar (94 MB'lık koleksiyonda her cevapta 94 MB). Kaydı seyrekleştirmek son cevabı kaybetme riski getirir; kalıcı çözüm OPFS'tir (§7.7).
 
 ## 17. Fotoğraf ve sesler (26 Aralık 2026)
 

@@ -5,13 +5,27 @@ import {
     type PullReply,
     type PushReply,
     type PushRequest,
+    type SyncKind,
     type SyncStateReply,
     type WaitReply,
+    type WireObject,
 } from '../syncContract';
-import { applyRemote, countDeletions, emptySummary, type ApplySummary } from './syncApply';
-import { acknowledge, captureChanges, dropShadow, markEverything, readOutbox, readShadow, type SyncEnv } from './syncCapture';
+import { applyRemote, countDeletions, emptySummary, sortByKind, type ApplySummary } from './syncApply';
+import {
+    acknowledge,
+    captureAll,
+    captureNow,
+    dropShadow,
+    markEverything,
+    readOutboxPart,
+    readShadow,
+    type OutboxEntry,
+    type OutboxPosition,
+    type SyncEnv,
+} from './syncCapture';
 import { getMeta, getNumberMeta, inTransaction, setDeviceNumber, setMeta, withGuard } from './syncDb';
 import { holdOversized, pushAround } from './syncHeld';
+import { STEP_MS, pauseForApp, stepClock } from './syncPause';
 import { reidLocalObject } from './syncReid';
 
 /*
@@ -30,7 +44,14 @@ export interface RoundHooks {
     /** Called once before applying a page with a large wave of deletions (a restore elsewhere). */
     beforeLargeDeletion?: (counts: { objects: number; answers: number }) => Promise<void>;
     now?: () => number;
+    /** Tests: applies at most this many incoming objects per step. */
+    objectsPerStep?: number;
+    /** True once this round belongs to the past: signed out, sync turned off, another account. */
+    cancelled?: () => boolean;
 }
+
+/** The round was cancelled (`RoundHooks.cancelled`); like a lost connection, nothing is half-done. */
+export class SyncCancelledError extends Error {}
 
 export interface RoundResult {
     summary: ApplySummary;
@@ -97,17 +118,6 @@ function startPendingResend(env: SyncEnv): void {
     markEverything(db);
 }
 
-/** Captures everything marked so far. */
-export function captureAll(env: SyncEnv): number {
-    let total = 0;
-    for (let round = 0; round < 1_000; round += 1) {
-        const result = captureChanges(env);
-        total += result.changed;
-        if (!result.more) break;
-    }
-    return total;
-}
-
 /** Re-stamps every waiting group after the server said this device's clock ran ahead (§6.1). */
 function restampOutbox(env: SyncEnv, serverNow: number): void {
     const { db } = env;
@@ -127,9 +137,61 @@ function restampOutbox(env: SyncEnv, serverNow: number): void {
     });
 }
 
+/** Everything a step of a round needs. */
+interface Round {
+    env: SyncEnv;
+    transport: SyncTransport;
+    summary: ApplySummary;
+    hooks: RoundHooks;
+    now: () => number;
+    /** Throws once the round is cancelled; called after everything that waits. */
+    check: () => void;
+}
+
+/**
+ * Captures what the learner wrote while the answer was on its way, right before that answer is
+ * applied: compared with an older shadow, their change would lose to one made before it.
+ */
+async function captureBeforeApply(round: Round): Promise<void> {
+    await captureAll(round.env, round.check);
+    // Nothing can run between this and the caller's next line.
+    captureNow(round.env);
+}
+
+/** What cards and notes refer to. These are few, and the repairs judge them together. */
+const STRUCTURE: ReadonlySet<SyncKind> = new Set<SyncKind>(['ntype', 'preset', 'cpreset', 'deck', 'cdeck']);
+
+/**
+ * Applies incoming objects in steps of a few frames with a pause between them, as if the server
+ * had sent them in smaller pages. Each step is one finished transaction with its repairs, and a
+ * round that stops halfway gets the same page again. Note types, presets and decks go in one step,
+ * so a deck deleted and another made under its name are never seen apart.
+ */
+async function applyInSteps(round: Round, objects: readonly WireObject[]): Promise<void> {
+    const sorted = sortByKind(objects);
+    const structure = sorted.findIndex((object) => !STRUCTURE.has(object.k));
+    let size = round.hooks.objectsPerStep ?? 100;
+    for (let from = 0; from < sorted.length;) {
+        const to = Math.max(from + size, from === 0 ? (structure < 0 ? sorted.length : structure) : 0);
+        await captureBeforeApply(round);
+        const started = stepClock();
+        applyRemote(round.env, sorted.slice(from, to), round.summary);
+        const took = Math.max(1, stepClock() - started);
+        size = round.hooks.objectsPerStep ?? Math.min(1_000, Math.max(50, Math.round(((to - from) * 2 * STEP_MS) / took)));
+        from = to;
+        if (from < sorted.length) {
+            await pauseForApp();
+            round.check();
+        }
+    }
+}
+
 /** Takes in the server's answer to one merged batch: objects that lost, and id conflicts. */
-function applyPushAnswer(env: SyncEnv, reply: PushReply, summary: ApplySummary): void {
+async function applyPushAnswer(round: Round, reply: PushReply): Promise<void> {
+    if (reply.conflicts.length === 0 && reply.win.length === 0) return;
+    const { env, summary } = round;
     const { db } = env;
+    await captureBeforeApply(round);
     // Objects the server holds under the same id are someone else's: move ours, take theirs.
     if (reply.conflicts.length > 0) {
         withGuard(db, () => inTransaction(db, 'sync_conflicts', () => {
@@ -142,83 +204,114 @@ function applyPushAnswer(env: SyncEnv, reply: PushReply, summary: ApplySummary):
         }));
         applyRemote(env, reply.conflicts.map((conflict) => ({ k: conflict.k, id: conflict.id, ident: conflict.ident, f: conflict.f })), summary);
     }
-    if (reply.win.length > 0) applyRemote(env, reply.win, summary);
+    if (reply.win.length > 0) await applyInSteps(round, reply.win);
 }
 
-async function pushOutbox(env: SyncEnv, transport: SyncTransport, summary: ApplySummary, now: () => number): Promise<number> {
+const ACK_ROWS = 1_000;
+
+/** Forgets a merged batch. Interrupted half-way, the rest is sent again and changes nothing. */
+async function acknowledgeBatch({ env, check }: Round, sent: readonly OutboxEntry[][]): Promise<void> {
+    for (const entries of sent) {
+        for (let start = 0; start < entries.length; start += ACK_ROWS) {
+            if (start > 0) {
+                await pauseForApp();
+                check();
+            }
+            const chunk = entries.slice(start, start + ACK_ROWS);
+            acknowledge(env.db, chunk);
+            for (const entry of chunk) env.clock.accepted(entry.hlc);
+        }
+    }
+    env.clock.save();
+}
+
+async function pushOutbox(round: Round): Promise<number> {
+    const { env, transport, now, check } = round;
     const { db } = env;
     holdOversized(db);
-    const { parts, entries } = readOutbox(db, SYNC_PART_BYTES);
-    if (parts.length === 0) return 0;
     // A very large outbox (a first link of years of reviews) goes as several batches, each merged
     // at once, acknowledged and answered on its own, within the server's limit on what one batch
     // may stage.
+    let position: OutboxPosition | null = null;
     let reply: PushReply | null = null;
-    for (let start = 0; start < parts.length; start += SYNC_BATCH_PARTS) {
-        const batchParts = parts.slice(start, start + SYNC_BATCH_PARTS);
-        const batchId = batchParts.length > 1 ? randomId() : null;
-        for (let index = 0; index < batchParts.length; index += 1) {
+    let batches = 0;
+    let pushed = 0;
+    do {
+        let part = readOutboxPart(db, SYNC_PART_BYTES, position);
+        if (part.objs.length === 0) break;
+        const batchId = part.next ? randomId() : null;
+        const sent: OutboxEntry[][] = [];
+        for (let index = 0; ; index += 1) {
+            const final = part.next === null || index === SYNC_BATCH_PARTS - 1;
             const sentAt = now();
             reply = await transport.push({
                 format: SYNC_FORMAT,
-                objs: batchParts[index],
-                ...(batchId ? { batch: { id: batchId, part: index, final: index === batchParts.length - 1 } } : {}),
+                objs: part.objs,
+                ...(batchId ? { batch: { id: batchId, part: index, final } } : {}),
             });
+            check();
             env.clock.calibrate(reply.now, sentAt, now());
+            sent.push(part.entries);
+            pushed += part.entries.length;
+            position = part.next;
+            if (final) break;
+            part = readOutboxPart(db, SYNC_PART_BYTES, position);
         }
-        const sent = entries.slice(start, start + SYNC_BATCH_PARTS).flat();
-        acknowledge(db, sent);
-        for (const entry of sent) env.clock.accepted(entry.hlc);
-        env.clock.save();
-        if (reply) applyPushAnswer(env, reply, summary);
-    }
+        batches += 1;
+        await acknowledgeBatch(round, sent);
+        await applyPushAnswer(round, reply);
+    } while (position);
     if (!reply) return 0;
 
     // Nobody else wrote in between: this device has everything up to its own push. (Not after
     // several batches, nor when the server is another copy now: the pull that follows notices.)
     const since = getNumberMeta(db, 'since', 0);
     const sameCopy = reply.epoch === undefined || getMeta(db, 'epoch') === String(reply.epoch);
-    const oneBatch = parts.length <= SYNC_BATCH_PARTS;
-    if (oneBatch && sameCopy && reply.ownUsn !== null && reply.ownUsn !== undefined && reply.ownUsn === since + 1 && !getMeta(db, 'cursor')) {
+    if (batches === 1 && sameCopy && reply.ownUsn !== null && reply.ownUsn !== undefined && reply.ownUsn === since + 1 && !getMeta(db, 'cursor')) {
         setMeta(db, 'since', String(reply.ownUsn));
-    }
-    return entries.reduce((total, part) => total + part.length, 0);
-}
-
-/** After the server refused a push as too large: each part on its own, around the object at fault. */
-async function pushAroundOversized(env: SyncEnv, transport: SyncTransport, summary: ApplySummary, now: () => number): Promise<number> {
-    const { parts, entries } = readOutbox(env.db, SYNC_PART_BYTES);
-    let pushed = 0;
-    for (let index = 0; index < parts.length; index += 1) {
-        pushed += await pushAround(env.db, parts[index], entries[index], async (objs, sent) => {
-            const sentAt = now();
-            const reply = await transport.push({ format: SYNC_FORMAT, objs });
-            env.clock.calibrate(reply.now, sentAt, now());
-            acknowledge(env.db, sent);
-            for (const entry of sent) env.clock.accepted(entry.hlc);
-            env.clock.save();
-            applyPushAnswer(env, reply, summary);
-        }, (error) => errorCode(error) === 'payload_too_large');
     }
     return pushed;
 }
 
-async function pushWithRecovery(env: SyncEnv, transport: SyncTransport, summary: ApplySummary, now: () => number): Promise<number> {
+/** After the server refused a push as too large: each part on its own, around the object at fault. */
+async function pushAroundOversized(round: Round): Promise<number> {
+    const { env, transport, now, check } = round;
+    let position: OutboxPosition | null = null;
+    let pushed = 0;
+    do {
+        const part = readOutboxPart(env.db, SYNC_PART_BYTES, position);
+        pushed += await pushAround(env.db, part.objs, part.entries, async (objs, sent) => {
+            const sentAt = now();
+            const reply = await transport.push({ format: SYNC_FORMAT, objs });
+            check();
+            env.clock.calibrate(reply.now, sentAt, now());
+            await acknowledgeBatch(round, [sent]);
+            await applyPushAnswer(round, reply);
+        }, (error) => errorCode(error) === 'payload_too_large');
+        position = part.next;
+    } while (position);
+    return pushed;
+}
+
+async function pushWithRecovery(round: Round): Promise<number> {
+    const { env, transport, check } = round;
     for (let attempt = 0; ; attempt += 1) {
         try {
-            return await pushOutbox(env, transport, summary, now);
+            return await pushOutbox(round);
         } catch (error) {
             const code = errorCode(error);
             if (attempt >= 2) throw error;
             if (code === 'clock_ahead') {
                 const state = await transport.state();
+                check();
                 restampOutbox(env, state.now);
                 continue;
             }
             if (code === 'batch_expired') continue;
-            if (code === 'payload_too_large') return await pushAroundOversized(env, transport, summary, now);
+            if (code === 'payload_too_large') return await pushAroundOversized(round);
             if (code === 'device_unknown') {
                 const state = await transport.state();
+                check();
                 env.dev = state.dev;
                 setDeviceNumber(env.db, state.dev);
                 continue;
@@ -228,7 +321,8 @@ async function pushWithRecovery(env: SyncEnv, transport: SyncTransport, summary:
     }
 }
 
-async function pullAll(env: SyncEnv, transport: SyncTransport, summary: ApplySummary, hooks: RoundHooks): Promise<{ pulled: number; usn: number }> {
+async function pullAll(round: Round): Promise<{ pulled: number; usn: number }> {
+    const { env, transport, summary, hooks, check } = round;
     const { db } = env;
     let since = getNumberMeta(db, 'since', 0);
     let cursor = getMeta(db, 'cursor');
@@ -237,6 +331,7 @@ async function pullAll(env: SyncEnv, transport: SyncTransport, summary: ApplySum
     let restarted = false;
     for (let page = 0; page < 100_000; page += 1) {
         const reply = await transport.pull(since, cursor);
+        check();
         if (!restarted && serverWentBack(env, reply.epoch, reply.usn)) {
             restarted = true;
             resyncAfterServerRollback(env, reply.epoch);
@@ -250,9 +345,12 @@ async function pullAll(env: SyncEnv, transport: SyncTransport, summary: ApplySum
             if (counts.objects >= LARGE_DELETION.objects || counts.answers >= LARGE_DELETION.answers) {
                 warned = true;
                 await hooks.beforeLargeDeletion(counts);
+                check();
             }
         }
-        if (reply.objs.length > 0) applyRemote(env, reply.objs, summary);
+        if (reply.objs.length > 0) {
+            await applyInSteps(round, reply.objs);
+        }
         pulled += reply.objs.length;
         if (reply.next) {
             cursor = reply.next;
@@ -273,18 +371,24 @@ async function pullAll(env: SyncEnv, transport: SyncTransport, summary: ApplySum
  * round.
  */
 export async function runSyncRound(env: SyncEnv, transport: SyncTransport, hooks: RoundHooks = {}): Promise<RoundResult> {
-    const now = hooks.now ?? Date.now;
     const summary = emptySummary();
-    captureAll(env);
-    let pushed = await pushWithRecovery(env, transport, summary, now);
-    const { pulled, usn } = await pullAll(env, transport, summary, hooks);
+    const check = () => {
+        if (hooks.cancelled?.()) throw new SyncCancelledError('The sync round was cancelled');
+    };
+    const round: Round = { env, transport, summary, hooks, now: hooks.now ?? Date.now, check };
+    await captureAll(env, check);
+    let pushed = await pushWithRecovery(round);
+    const { pulled, usn } = await pullAll(round);
     startPendingResend(env);
     // What waited for something local (the catalog installed since, a note written here) is tried
     // again even when nothing new came in.
-    if (env.db.getFirstSync('SELECT 1 AS x FROM sync_parked LIMIT 1')) applyRemote(env, [], summary);
+    if (env.db.getFirstSync('SELECT 1 AS x FROM sync_parked LIMIT 1')) {
+        await captureBeforeApply(round);
+        applyRemote(env, [], summary);
+    }
     for (let again = 0; again < 3; again += 1) {
-        captureAll(env);
-        const more = await pushWithRecovery(env, transport, summary, now);
+        await captureAll(env, check);
+        const more = await pushWithRecovery(round);
         if (more === 0) break;
         pushed += more;
     }
