@@ -13,4 +13,7 @@ Pod::Spec.new do |s|
 
   s.dependency 'ExpoModulesCore'
   s.source_files = '**/*.swift'
+  # The Turkish words VoiceOver says for a radio button or a checkbox. React Native reads them from
+  # a bundle of this name and ships it empty; see lib/nativeAccessibilityStrings.test.ts.
+  s.resource_bundles = { 'RCTI18nStrings' => ['strings/*.lproj'] }
 end
