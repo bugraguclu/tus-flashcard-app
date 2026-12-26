@@ -33,12 +33,12 @@ function withoutComments(source: string): string {
 const COLOUR_LITERALS_ALLOWED: Record<string, string> = {
     'app/+html.tsx': 'the browser theme-color meta tags, read before the app runs',
     'components/CardWebView.tsx': 'CSS inside the card document',
-    'components/RichTextEditor.tsx': 'CSS inside the field document',
     'components/WhiteboardOverlay.tsx': 'the ink colours a learner picks',
     'components/whiteboardSave.tsx': 'the saved page is paper, whatever the theme',
     'components/drawing/drawingTools.ts': 'the ink colours a learner picks',
     'components/drawing/DrawingPadModal.tsx': 'the eraser ring is drawn on the page, whatever colour the page is',
     'components/drawing/TextEntrySheet.tsx': 'the halo drawn around white ink',
+    'components/editor/fieldDocument.ts': 'CSS inside the field document',
     'components/editor/FormatPickerModals.tsx': 'the text and highlight colours a learner picks',
     'components/image-occlusion/occlusionEditorModel.ts': 'mask colours stored with the note',
     'components/image-occlusion/OcclusionShapesSvg.tsx': 'mask colours stored with the note',

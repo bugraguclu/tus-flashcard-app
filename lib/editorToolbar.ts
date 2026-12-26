@@ -33,7 +33,7 @@ export const EDITOR_TOOLBAR_TABS: EditorToolbarTab[] = [
  * Which tool sits on which tab, in the order it is drawn.
  *
  * The layout is data so the toolbar's shape is testable and so no tool can be defined and then
- * silently left off every tab: `app/editor.tsx` builds a `Record<EditorToolKey, …>`, which the
+ * silently left off every tab: `editorTools.ts` builds a `Record<EditorToolKey, …>`, which the
  * compiler only accepts when every key here has a handler and every handler has a key.
  *
  * Home is the everyday set — history, the inline formats, colour, size and alignment. The

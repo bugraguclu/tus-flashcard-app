@@ -19,9 +19,10 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
 - A screen's pieces (hooks, dialogs, rows, toolbars, styles) live in `components/<feature>/`:
   `reviewer`, `decks`, `settings`, `startup` (the splash hand-over, gates and error screen of the root
   layout), `editor`, `deck-options`, `browser`, `photo-editor`, `import`, `stats`, `stopwatch`. Shared
-  components sit in `components/`. The reviewer, deck list, Kartlarım and Settings screens are a list
+  components sit in `components/`. The reviewer, deck list, Kartlarım, note editor and Settings screens are a list
   of hooks called in a fixed order: each returns one object (`session`, `studyQueue`, `answering`, ...)
   that later ones take whole, so add state to the hook it belongs to, not to the route.
+  In the editor that order is also the order its effects need: a recovered draft goes over the loaded card.
 - Study data: `lib/studyRepository.ts` re-exports `studyQueue` (today's queue), `studyAnswer`
   (answer, undo, suspend, bury), `resetCards` (Reset Card), `filteredDeckQueue`, `browserRepository` (browser queries),
   `studyCardRows` and `studySearchSql` (search to SQL). Queue ordering is `lib/queueBuild.ts`,
