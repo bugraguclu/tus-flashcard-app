@@ -19,6 +19,7 @@ vi.mock('react-native', async () => ({
     Pressable: 'Pressable',
     Platform: { OS: 'ios' }, StyleSheet: { create: (s: unknown) => s },
     View: 'View', Text: 'Text', ScrollView: 'ScrollView', TouchableOpacity: 'TouchableOpacity',
+    useWindowDimensions: () => ({ width: 390, height: 844 }),
 }));
 vi.mock('react-native-safe-area-context', () => ({ SafeAreaView: 'SafeAreaView' }));
 vi.mock('expo-router', () => ({ useRouter: () => ({}), useLocalSearchParams: () => ({ cardId: String(runtime.cardId) }) }));
