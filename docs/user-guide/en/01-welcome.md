@@ -51,7 +51,8 @@ free.
   send name, email and account information to that server. Cards and study history reach the
   server, and sync between iPhone and web, only after you choose **Turn on sync** on the
   **Account** screen (the first row of **Settings**). The photos and audio in your notes sync too;
-  the content and pictures of the ready-made TUS pack are never sent to your account.
+  the content and pictures of the ready-made TUS pack are not sent, only your progress on its cards
+  and the text of the ones you edit.
 - Local study with installed cards works **offline**. Web first load/caching and downloading the
   ready-made pack may need internet; account operations and sync also use the network.
 - **Delete App on iPhone** removes the app's local collection; **Offload App** is a different

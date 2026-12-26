@@ -52,7 +52,8 @@ paketi ücretsiz kurulabilmektedir.
   e-posta ve hesap bilgileri sunucuya gönderilmektedir. Kartlar ve çalışma geçmişi yalnızca **Ayarlar** ekranının ilk satırından açılan
   **Hesap** ekranında **Eşitlemeyi aç** seçildiğinde sunucuya gönderilmekte ve iPhone ile web
   arasında eşitlenmektedir. Notlardaki fotoğraf ve sesler de eşitlenmektedir; hazır TUS paketinin
-  içeriği ve görselleri hesaba gönderilmemektedir.
+  içeriği ve görselleri gönderilmemekte, bu kartlardaki ilerleme ve düzenlenen kartların metni
+  eşitlenmektedir.
 - Kurulu kartlarla yerel çalışma **çevrimdışı** yapılabilmektedir. Web sürümünün ilk yüklenmesi
   ve önbelleğe alınması, hazır paketin indirilmesi, hesap işlemleri ve eşitleme internet
   bağlantısı gerektirmektedir.
