@@ -1,5 +1,5 @@
 import { Fragment, type Dispatch, type SetStateAction } from 'react';
-import { Modal, Platform, View, ScrollView, TouchableOpacity } from 'react-native';
+import { Modal, View, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from '../AppText';
 import { useThemeColors, type ColorScheme } from '../../constants/theme';
@@ -24,11 +24,9 @@ import { CheckRow } from '../ui/Choice';
 import { TextField } from '../ui/Fields';
 import { ListRow } from '../ui/Rows';
 import { BackIcon, ForwardIcon } from '../ui/icons';
+import { useSystemSheetHasGrabber } from '../../hooks/useSheetPresentation';
 import type { BrowserI18n } from './types';
 import type { BrowserStyles } from './browserStyles';
-
-/** UIKit pulls a page sheet down to dismiss it on iPhone; other platforms show it full screen. */
-const PAGE_SHEET_PULLS_DOWN = Platform.OS === 'ios';
 
 interface ChangeNoteTypeModalProps {
     l: BrowserI18n['l'];
@@ -305,6 +303,7 @@ export function CardPreviewModal({
     windowHeight,
 }: CardPreviewModalProps) {
     const colors = useThemeColors();
+    const hasGrabber = useSystemSheetHasGrabber();
     const index = previewIndex ?? 0;
     const step = (delta: number) => {
         setPreviewAnswerVisible(false);
@@ -321,8 +320,8 @@ export function CardPreviewModal({
         >
             <SafeAreaView style={styles.previewContainer}>
                 {/* On iPhone the page sheet is pulled down from anywhere, so the grabber is all the
-                    chrome it needs; elsewhere the modal fills the screen and keeps a close button. */}
-                {PAGE_SHEET_PULLS_DOWN ? (
+                    chrome it needs; elsewhere (an iPad's card, a full screen) it keeps a close button. */}
+                {hasGrabber ? (
                     <TouchableOpacity
                         style={styles.previewGrabberArea}
                         onPress={() => setPreviewIndex(null)}
@@ -334,7 +333,7 @@ export function CardPreviewModal({
                     </TouchableOpacity>
                 ) : null}
                 <View style={styles.previewHeader}>
-                    {PAGE_SHEET_PULLS_DOWN
+                    {hasGrabber
                         ? <View style={styles.previewHeaderSide} />
                         : <CloseButton accessibilityLabel={l('Önizlemeyi kapat', 'Close preview')} onPress={() => setPreviewIndex(null)} />}
                     <Text style={styles.previewTitle} accessibilityRole="header">{l('Önizleme', 'Preview')} · {index + 1}/{selectedCards.length}</Text>

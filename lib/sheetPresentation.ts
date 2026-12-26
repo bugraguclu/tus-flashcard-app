@@ -26,6 +26,16 @@ export function sheetPresentationFor(windowWidth: number): SheetPresentation {
     return windowWidth >= SHEET_DIALOG_MIN_WINDOW_WIDTH ? 'dialog' : 'sheet';
 }
 
+/**
+ * Whether a system sheet (a `formSheet` route, a `pageSheet` Modal) shows a grabber as its only way
+ * out. UIKit presents both as an iPhone sheet on a narrow window; on a wide one (an iPad) they are
+ * cards in the middle of the window without a grabber, which need the close button other platforms
+ * show. Both still leave with a pull-down there.
+ */
+export function systemSheetHasGrabber(os: string, windowWidth: number): boolean {
+    return os === 'ios' && sheetPresentationFor(windowWidth) === 'sheet';
+}
+
 /** A sheet's height limit when it is shown as a dialog: its own limit, never taller than a dialog. */
 export function sheetDialogMaxHeight(sheetMaxHeight: `${number}%`): `${number}%` {
     const percent = Number.parseFloat(sheetMaxHeight);

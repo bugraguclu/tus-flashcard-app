@@ -5,6 +5,7 @@ import { WebView } from 'react-native-webview';
 import * as Sharing from 'expo-sharing';
 import { Spacing, useThemeColors, type ColorScheme } from '../constants/theme';
 import { useI18n } from '../hooks/useI18n';
+import { useSystemSheetHasGrabber } from '../hooks/useSheetPresentation';
 import { alert } from '../lib/confirm';
 import { attachmentDisplayName, canPreviewAttachment } from '../lib/attachmentKind';
 import { getLegacyFileSystem, shareOrDownloadFileWeb } from '../lib/files';
@@ -13,9 +14,6 @@ import { DocumentIcon, ShareIcon } from './editor/AttachmentIcons';
 import { Button, IconButton } from './ui/Button';
 import { EmptyState } from './ui/Feedback';
 import { Radius, Type } from './ui/tokens';
-
-/** UIKit pulls a page sheet down to dismiss it on iPhone; other platforms show it full screen. */
-const PAGE_SHEET_PULLS_DOWN = Platform.OS === 'ios';
 
 /** Where a stored attachment is read from on native, as a URL a WebView can load. */
 function attachmentFileUri(filename: string): string {
@@ -69,6 +67,7 @@ interface AttachmentViewerProps {
  * it (PDF, Office and iWork documents, pictures, text), with Share for everything else.
  */
 function AttachmentViewer({ filename, onClose }: AttachmentViewerProps) {
+    const hasGrabber = useSystemSheetHasGrabber();
     const { l } = useI18n();
     const colors = useThemeColors();
     const styles = useMemo(() => createStyles(colors), [colors]);
@@ -151,8 +150,8 @@ function AttachmentViewer({ filename, onClose }: AttachmentViewerProps) {
         >
             <View style={styles.container}>
                 {/* On iPhone the page sheet is pulled down from anywhere, so the grabber is all the
-                    chrome it needs; elsewhere the modal fills the screen and keeps a close button. */}
-                {PAGE_SHEET_PULLS_DOWN ? (
+                    chrome it needs; elsewhere (an iPad's card, a full screen) it keeps a close button. */}
+                {hasGrabber ? (
                     <TouchableOpacity
                         style={styles.grabberArea}
                         onPress={onClose}
@@ -165,7 +164,7 @@ function AttachmentViewer({ filename, onClose }: AttachmentViewerProps) {
                 ) : null}
                 <View style={styles.header}>
                     <View style={styles.headerSide}>
-                        {PAGE_SHEET_PULLS_DOWN ? null : <Button label={l('Kapat', 'Close')} variant="plain" onPress={onClose} />}
+                        {hasGrabber ? null : <Button label={l('Kapat', 'Close')} variant="plain" onPress={onClose} />}
                     </View>
                     <Text style={styles.title} numberOfLines={1} accessibilityRole="header">{name}</Text>
                     <View style={[styles.headerSide, styles.headerSideEnd]}>
