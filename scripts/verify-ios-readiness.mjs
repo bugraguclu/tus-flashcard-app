@@ -61,6 +61,18 @@ function verifyGeneratedNativeIos() {
         );
     }
 
+    // An iPad window can be resized and turned any way; App Store Connect rejects a multitasking
+    // iPad app (ITMS-90474) without all four orientations. The iPhone list must stay upright.
+    requireValue(plistHasBoolean(infoPlist, 'UIRequiresFullScreen', false), 'Generated iOS Info.plist must allow resizable iPad windows');
+    const orientations = (key) => infoPlist.match(new RegExp(`<key>\\s*${key}\\s*</key>\\s*<array>([\\s\\S]*?)</array>`))?.[1] ?? '';
+    for (const orientation of ['Portrait', 'PortraitUpsideDown', 'LandscapeLeft', 'LandscapeRight']) {
+        requireValue(
+            orientations('UISupportedInterfaceOrientations~ipad').includes(`<string>UIInterfaceOrientation${orientation}</string>`),
+            `Generated iOS Info.plist is missing the iPad orientation ${orientation}; regenerate it with npx expo prebuild --platform ios`,
+        );
+    }
+    requireValue(!orientations('UISupportedInterfaceOrientations').includes('Landscape'), 'iPhone must stay portrait in the generated iOS Info.plist');
+
     requireValue(plistHasBoolean(infoPlist, 'NSSupportsLiveActivities', true), 'Generated iOS Info.plist must support Live Activities (the Kronometre on the lock screen)');
     requireValue(infoPlist.includes(`<string>${WIDGET.appGroup}</string>`), 'Generated iOS Info.plist does not name the widget app group; regenerate it with npx expo prebuild --platform ios');
     // An ios/ folder generated before a declaration changed is stale, not wrong in the repository:
@@ -118,6 +130,9 @@ function verifyWidgetExtension() {
 
 requireValue(typeof app.ios?.bundleIdentifier === 'string' && app.ios.bundleIdentifier.length > 0, 'Missing iOS bundle identifier');
 requireValue(typeof app.ios?.buildNumber === 'string' && app.ios.buildNumber.length > 0, 'Missing iOS build number');
+requireValue(app.ios?.supportsTablet === true, 'iPad is a release target, so ios.supportsTablet must be true');
+requireValue(!app.ios?.requireFullScreen, 'iPad windows must stay resizable: remove ios.requireFullScreen');
+requireValue(app.orientation === 'portrait', 'iPhone must stay portrait');
 requireValue(app.ios?.config?.usesNonExemptEncryption === false, 'Encryption export declaration must be explicit');
 // Everything the account and its sync send must be declared; scripts/privacyManifest.ts says what that is.
 failures.push(...privacyManifestProblems(app.ios?.privacyManifests, privacyBuild));

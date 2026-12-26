@@ -292,8 +292,8 @@ course. Studied time includes that course's card study, as **Left** on the Krono
 cards answered while the stopwatch runs are not counted twice. Days without a plan show no plan box; progress refreshes while the screen is focused.
 
 Edit moves sections up/down or hides them. Save keeps the layout on this device; Cancel keeps
-the previous layout. At least one section remains visible. Wide web windows can use two
-columns; iPhone uses one column.
+the previous layout. At least one section remains visible. A wide window (an iPad on its
+side, the web) can use two columns; iPhone uses one column.
 
 Comparison shows the last 7/30/90 study days against the previous equal period, or two decks
 over the same period. Time comes from card review records. Accuracy shows passed answers /

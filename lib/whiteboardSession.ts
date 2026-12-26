@@ -128,7 +128,10 @@ export function saveWhiteboardDeckState(deckId: number, state: WhiteboardDeckSta
 
 import type { WhiteboardHistory, WhiteboardPoint, WhiteboardStroke } from './whiteboardGeometry';
 
-export type WhiteboardCardSnapshot = WhiteboardHistory;
+export type WhiteboardCardSnapshot = WhiteboardHistory & {
+    /** The canvas width the ink was drawn at, so it can follow the card in a window of another width. */
+    canvasWidth?: number;
+};
 
 export function cardWhiteboardStorageKey(deckId: number): string {
     return `tus_whiteboard_cards_v1:${deckId}`;
@@ -178,7 +181,8 @@ export function parseWhiteboardCardStore(raw: unknown): Record<number, Whiteboar
         if (strokes.length === 0) continue;
         const past = Array.isArray(v.past) ? (v.past as unknown[]).map(sanitizeStrokesArray) : [];
         const future = Array.isArray(v.future) ? (v.future as unknown[]).map(sanitizeStrokesArray) : [];
-        store[cardId] = { strokes, past, future };
+        const canvasWidth = typeof v.canvasWidth === 'number' && v.canvasWidth > 0 ? v.canvasWidth : undefined;
+        store[cardId] = { strokes, past, future, ...(canvasWidth ? { canvasWidth } : {}) };
     }
     return store;
 }

@@ -22,9 +22,10 @@ import { Button, CloseButton } from '../ui/Button';
 import { Divider, SectionLabel } from '../ui/Card';
 import { CheckRow } from '../ui/Choice';
 import { TextField } from '../ui/Fields';
-import { PAGE_SHEET_PULLS_DOWN, PageSheet } from '../ui/ModalScreen';
+import { PageSheet } from '../ui/ModalScreen';
 import { ListRow } from '../ui/Rows';
 import { BackIcon, ForwardIcon } from '../ui/icons';
+import { useSystemSheetHasGrabber } from '../../hooks/useSheetPresentation';
 import type { BrowserI18n } from './types';
 import type { BrowserStyles } from './browserStyles';
 
@@ -304,6 +305,7 @@ export function CardPreviewModal({
     windowHeight,
 }: CardPreviewModalProps) {
     const colors = useThemeColors();
+    const hasGrabber = useSystemSheetHasGrabber();
     const index = previewIndex ?? 0;
     const step = (delta: number) => {
         setPreviewAnswerVisible(false);
@@ -318,7 +320,7 @@ export function CardPreviewModal({
         >
             <SafeAreaView style={styles.previewContainer}>
                 <View style={styles.previewHeader}>
-                    {PAGE_SHEET_PULLS_DOWN
+                    {hasGrabber
                         ? <View style={styles.previewHeaderSide} />
                         : <CloseButton accessibilityLabel={l('Önizlemeyi kapat', 'Close preview')} onPress={() => setPreviewIndex(null)} />}
                     <Text style={styles.previewTitle} accessibilityRole="header">{l('Önizleme', 'Preview')} · {index + 1}/{selectedCards.length}</Text>

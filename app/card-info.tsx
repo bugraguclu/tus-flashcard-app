@@ -1,6 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
 import {
-    Platform,
     View,
     ScrollView,
     StyleSheet,
@@ -19,6 +18,7 @@ import { getDeck } from '../lib/deckManager';
 import { getReviewsForCard } from '../lib/reviewLogger';
 import { goBackOr } from '../lib/backNavigation';
 import { useI18n } from '../hooks/useI18n';
+import { useSystemSheetHasGrabber } from '../hooks/useSheetPresentation';
 import { fsrsRetrievabilityAfterSeconds } from '../lib/fsrs';
 import { fsrsLastReviewTimeMs, withFsrsInputs } from '../lib/fsrsCardInputs';
 import { recordedDecayFor } from '../lib/fsrsScheduler';
@@ -30,9 +30,6 @@ import { useAppSettings } from '../contexts/AppContext';
 import LeechExplainer from '../components/LeechExplainer';
 import { answeredEntries, cardCreatedAt, lastAnsweredAt, revlogFactorText, revlogKind, scheduleShownFor } from '../lib/cardInfo';
 
-/** On iPhone this screen is a sheet pulled down to close, so it needs no back control there. */
-const SHEET_PULLS_DOWN = Platform.OS === 'ios';
-
 function parseCardId(raw: string | string[] | undefined): number {
     const value = Array.isArray(raw) ? raw[0] : raw;
     const parsed = Number(value || 0);
@@ -42,6 +39,8 @@ function parseCardId(raw: string | string[] | undefined): number {
 export default function CardInfoScreen() {
     const { t, l, locale, localeTag } = useI18n();
     const router = useRouter();
+    // On iPhone this screen is a sheet pulled down to close, so it needs no back control there.
+    const hasGrabber = useSystemSheetHasGrabber();
     const { settings } = useAppSettings();
     const params = useLocalSearchParams();
     const colors = useThemeColors();
@@ -75,11 +74,12 @@ export default function CardInfoScreen() {
     }, [cardId]);
 
     // Card Info is presented as a sheet over the reviewer or the browser. On iPhone that sheet is
-    // pulled down to close and the title sits clear of its grabber; elsewhere it closes (×).
+    // pulled down to close and the title sits clear of its grabber; elsewhere (an iPad, the web) it
+    // closes with ×.
     const header = (
-        <View style={SHEET_PULLS_DOWN && [styles.headerUnderGrabber, { backgroundColor: colors.bgCard }]}>
+        <View style={hasGrabber && [styles.headerUnderGrabber, { backgroundColor: colors.bgCard }]}>
             <ScreenHeader
-                leading={SHEET_PULLS_DOWN ? 'none' : 'close'}
+                leading={hasGrabber ? 'none' : 'close'}
                 title={t('root.cardInfo')}
                 backAccessibilityLabel={t('common.close')}
                 onBack={() => goBackOr(router)}

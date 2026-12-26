@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, Platform, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { OnboardingLayout, useOnboardingPalette } from '../../constants/onboardingTheme';
 import { useAppSettings } from '../../contexts/AppContext';
@@ -87,11 +87,12 @@ export function LookScreen({ answers, set, next, back, progress, onTheme }: Scre
     const { l } = useI18n();
     const [last, setLast] = useState<'theme' | 'pet' | null>(null);
     const petName = petAnimalName(answers.pet.animal, l);
+    const onPad = Platform.OS === 'ios' && Platform.isPad;
 
     const themes: { mode: OnboardingThemeMode; name: string; say: [string, string] }[] = [
         { mode: 'light', name: l('Açık', 'Light'), say: [l('Açık görünüm.', 'Light appearance.'), l('Gündüz ve aydınlık ortam için.', 'For daytime and bright rooms.')] },
         { mode: 'dark', name: l('Koyu', 'Dark'), say: [l('Koyu görünüm.', 'Dark appearance.'), l('Gece çalışırken gözü yormaz.', 'Easy on the eyes at night.')] },
-        { mode: 'system', name: l('Sistem', 'System'), say: [l('iPhone’un ayarını izlerim.', 'I follow your iPhone’s setting.'), l('Gündüz açık, gece koyu.', 'Light by day, dark by night.')] },
+        { mode: 'system', name: l('Sistem', 'System'), say: [onPad ? l('iPad’in ayarını izlerim.', 'I follow your iPad’s setting.') : l('iPhone’un ayarını izlerim.', 'I follow your iPhone’s setting.'), l('Gündüz açık, gece koyu.', 'Light by day, dark by night.')] },
     ];
     let pose: BearPose = 'stand';
     let title = l('Nasıl görünsün, yanında kim dursun?', 'How should it look, and who stands by you?');

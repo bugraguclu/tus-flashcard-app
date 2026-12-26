@@ -83,7 +83,7 @@ the photo editor's crop frame, which is drawn over the photo itself.
 | Bottom sheet | `AppSheet` (title and subtitle centred under the grabber, keyboard lift, overlay picker with `onCloseOverlay` so Esc closes the picker first, `cancelLabel` for a Cancel; a centred dialog on a wide window), `SheetScrollView` for its scrolling body, `SheetNoDrag` around a multi-line field | `components/ui/Sheet.tsx` |
 | Centred form, picker or explanation | `AppDialog` | `components/ui/Dialog.tsx` |
 | A full-screen form or work surface without a route (drawing pad, photo and mask editors) | `FullScreenModal` | `components/ui/ModalScreen.tsx` |
-| A preview on the iPhone's native page sheet (a card, an attachment) | `PageSheet`; `PAGE_SHEET_PULLS_DOWN` says whether its header needs a close button | `components/ui/ModalScreen.tsx` |
+| A preview on the iPhone's native page sheet (a card, an attachment) | `PageSheet`; `useSystemSheetHasGrabber` says whether its header needs a close button (an iPad, the web) | `components/ui/ModalScreen.tsx` |
 | The bar that closes a pulled-down sheet | `SheetGrabber` (`AppSheet` and `PageSheet` draw it) | `components/ui/SheetGrabber.tsx` |
 | The area behind an open surface that closes it | `DismissLayer` (the kit's dialogs, menus and sheets draw it; a picker laid over a sheet uses it itself) | `components/ui/DismissLayer.tsx` |
 | ••• menu | `PopoverMenu` + `MenuItem` (`chevron` for a row that opens a submenu) | `components/ui/Menu.tsx` |

@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
-import { Animated, Platform, View, ScrollView, useWindowDimensions } from 'react-native';
+import { Animated, View, ScrollView, useWindowDimensions } from 'react-native';
 import { studyDataSettingsKey } from '../lib/studyDataSettings';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter, useLocalSearchParams } from 'expo-router';
@@ -85,7 +85,9 @@ export default function StatsScreen() {
     const visibleSections = useMemo(() => getVisibleStatsSections(layout), [layout]);
     const eagerSections = useMemo(() => new Set<StatsSectionId>(editingLayout ? DEFAULT_STATS_SECTION_ORDER : [...visibleSections.slice(0, 3), ...EAGER_STATS_SECTIONS]), [editingLayout, visibleSections]);
     const priority = useStatsSectionPriority(DEFAULT_STATS_SECTION_ORDER, eagerSections);
-    const useTwoColumns = Platform.OS === 'web' && width >= 960 && layout.columns === 2 && !editingLayout;
+    // A computer or an iPad on its side; an iPhone never gets this wide.
+    const wideEnoughForColumns = width >= 960;
+    const useTwoColumns = wideEnoughForColumns && layout.columns === 2 && !editingLayout;
     const liveTodayPlan = useLiveTodayPlan(settings.dayRolloverHour);
     const saveLayout = async () => {
         if (layoutSaveRef.current) return;
@@ -328,7 +330,7 @@ export default function StatsScreen() {
                 {error ? <ReadErrorBanner title={l('İstatistikler okunamadı.', 'Statistics could not be read.')} detail={snapshot ? l(`Son geçerli veriler: ${displayedScopeLabel}`, `Last valid data: ${displayedScopeLabel}`) : undefined} retryLabel={l('Tekrar dene', 'Try again')} onRetry={retry} /> : null}
                 {isStaleScope ? <ReadErrorBanner tone="info" title={l(`Gösterilen: ${displayedScopeLabel}`, `Showing: ${displayedScopeLabel}`)} /> : null}
                 {failedSections.length ? <ReadErrorBanner title={l('Bazı bölümler okunamadı.', 'Some sections could not be read.')} detail={describeMissingStatsSections(failedSections, locale).join(', ')} retryLabel={l('Tekrar dene', 'Try again')} onRetry={retry} /> : null}
-                {editingLayout ? <StatsLayoutToolbar canChooseColumns={Platform.OS === 'web' && width >= 960} columns={draftLayout.columns} onChangeColumns={(columns) => { if (!layoutSaveRef.current) setDraftLayout((v) => setStatsLayoutColumns(v, columns)); }} canReset={!isStatsLayoutDefault(draftLayout)} onReset={() => { if (!layoutSaveRef.current) setDraftLayout(defaultStatsLayout()); }} onCancel={() => { if (!layoutSaveRef.current) setEditingLayout(false); }} onSave={saveLayout} announcement={layoutAnnouncement} saving={layoutSaving} /> : null}
+                {editingLayout ? <StatsLayoutToolbar canChooseColumns={wideEnoughForColumns} columns={draftLayout.columns} onChangeColumns={(columns) => { if (!layoutSaveRef.current) setDraftLayout((v) => setStatsLayoutColumns(v, columns)); }} canReset={!isStatsLayoutDefault(draftLayout)} onReset={() => { if (!layoutSaveRef.current) setDraftLayout(defaultStatsLayout()); }} onCancel={() => { if (!layoutSaveRef.current) setEditingLayout(false); }} onSave={saveLayout} announcement={layoutAnnouncement} saving={layoutSaving} /> : null}
                 {!snapshot ? (!error ? <LoadingState delayed style={styles.loadState} label={t('common.loading')} /> : null) : <Animated.View onLayout={priority.onBodyLayout} style={[styles.body, { opacity }, useTwoColumns && { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' }]} accessibilityState={{ busy: loading }}>
                     {(editingLayout ? layout.order : visibleSections).map((id, index) => <View key={id} style={useTwoColumns ? { width: '48.8%' } : undefined} onLayout={(event) => priority.contextValue.registerSectionY(id, event.nativeEvent.layout.y)}>
                         {editingLayout ? <StatsEditableCard title={sectionTitle(id)} index={index} total={layout.order.length} hidden={layout.hidden.includes(id)} canHide={visibleSections.length > 1} onMoveUp={() => { if (!layoutSaveRef.current) setDraftLayout((v) => moveStatsSection(v, id, -1)); }} onMoveDown={() => { if (!layoutSaveRef.current) setDraftLayout((v) => moveStatsSection(v, id, 1)); }} onToggleVisible={() => { if (!layoutSaveRef.current) setDraftLayout((v) => toggleStatsSectionVisibility(v, id)); }}>{renderSection(id)}</StatsEditableCard> : renderSection(id)}

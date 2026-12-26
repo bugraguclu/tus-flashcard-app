@@ -289,8 +289,8 @@ almamaktadır.
 ## Plan, düzen ve karşılaştırma {#local-layout-and-comparison}
 
 **Düzenle** ile bölümler yukarı veya aşağı taşınabilmekte ya da gizlenebilmektedir. **Kaydet** düzeni
-bu cihazda saklamakta, **İptal** önceki düzeni korumaktadır. En az bir bölüm açık kalmalıdır. Geniş web
-penceresinde iki sütun seçilebilmekte, iPhone ise tek sütun kullanmaktadır.
+bu cihazda saklamakta, **İptal** önceki düzeni korumaktadır. En az bir bölüm açık kalmalıdır. Geniş bir
+pencerede (yatay iPad, web) iki sütun seçilebilmekte, iPhone ise tek sütun kullanmaktadır.
 
 **Karşılaştırma**, son 7, 30 veya 90 çalışma gününü önceki eşit dönemle ya da iki desteyi aynı
 dönemde karşılaştırmaktadır. Süre kart tekrar kayıtlarından alınmaktadır. Doğruluk, geçen

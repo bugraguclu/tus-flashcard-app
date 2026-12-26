@@ -196,8 +196,8 @@ biçimi** uyarısı çıkar. Bkz. [İçe ve dışa aktarma](14-import-export.md)
 <a id="web-panels"></a>
 ### Geniş pencerede paneller
 
-iPhone'da alttan açılan ve aşağı çekilerek kapanan paneller, tarayıcı penceresi genişken
-(bilgisayarda veya tablette) ekranın ortasında bir pencere olarak açılmaktadır. Pencere sağ
+iPhone'da alttan açılan ve aşağı çekilerek kapanan paneller, pencere genişken (iPad'de ve
+bilgisayarın tarayıcısında) ekranın ortasında bir pencere olarak açılmaktadır. Pencere sağ
 üstteki **×** ile, Esc tuşuyla veya pencerenin dışına tıklanarak kapatılır. Panelin içinde bir
 liste ya da saat seçici açıksa Esc önce onu kapatır ve panel açık kalır. Dar bir pencerede (ör.
 telefonun tarayıcısında) paneller iPhone'daki gibi alttan açılır.

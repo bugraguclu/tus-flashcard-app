@@ -56,6 +56,15 @@ export function usePhotoEditHistory() {
     const undo = () => step(undoRef, redoRef, setUndoStack, setRedoStack);
     const redo = () => step(redoRef, undoRef, setRedoStack, setUndoStack);
 
+    /** Every state redrawn for a stage of a new size; not a step of its own. */
+    const restage = (redraw: (edit: PhotoEdit) => PhotoEdit) => {
+        undoRef.current = undoRef.current.map(redraw);
+        redoRef.current = redoRef.current.map(redraw);
+        setUndoStack(undoRef.current);
+        setRedoStack(redoRef.current);
+        apply(redraw(editRef.current));
+    };
+
     /** A fresh photo: nothing on it, nothing to undo or redo. */
     const reset = () => {
         undoRef.current = [];
@@ -73,6 +82,7 @@ export function usePhotoEditHistory() {
         commit,
         undo,
         redo,
+        restage,
         reset,
         canUndo: undoStack.length > 0,
         canRedo: redoStack.length > 0,

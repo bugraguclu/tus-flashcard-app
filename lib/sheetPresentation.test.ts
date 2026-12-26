@@ -54,6 +54,7 @@ import {
     SHEET_DIALOG_MIN_WINDOW_WIDTH,
     sheetDialogMaxHeight,
     sheetPresentationFor,
+    systemSheetHasGrabber,
 } from './sheetPresentation';
 import { AppSheet } from '../components/ui/Sheet';
 
@@ -88,6 +89,12 @@ describe('sheet presentation by window width', () => {
 
     it('shows a tablet or a desktop window a dialog', () => {
         for (const width of [SHEET_DIALOG_MIN_WINDOW_WIDTH, 744, 820, 1024, 1280, 1440]) expect(sheetPresentationFor(width)).toBe('dialog');
+    });
+
+    it('leaves a system sheet to its grabber on an iPhone and asks for a close button on an iPad', () => {
+        for (const width of [320, 390, 440, 507]) expect(systemSheetHasGrabber('ios', width)).toBe(true);
+        for (const width of [744, 1024, 1366]) expect(systemSheetHasGrabber('ios', width)).toBe(false);
+        expect(systemSheetHasGrabber('web', 390)).toBe(false);
     });
 
     it('never lets a dialog grow taller than AppDialog', () => {

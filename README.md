@@ -6,8 +6,8 @@
 
 **Local-first spaced repetition for TUS and medical exam preparation.**
 
-An independent flashcard app for iPhone that works with Anki decks and comes with a study stopwatch
-and planner. The same app runs in the browser.
+An independent flashcard app for iPhone and iPad that works with Anki decks and comes with a study
+stopwatch and planner. The same app runs in the browser.
 
 [**Open the live preview →**][preview]
 
@@ -53,7 +53,7 @@ and [Turkish](docs/user-guide/tr/01-welcome.md).
 ## Live preview
 
 The [TusAnkim website][website] opens at the Vercel domain. [Try it free][preview] opens the
-browser app. The repository’s Vercel build configuration assembles both into one deployment. The iPhone app is the release target, and the browser version is a preview of the same code.
+browser app. The repository’s Vercel build configuration assembles both into one deployment. The iPhone and iPad app is the release target, and the browser version is a preview of the same code.
 It opens with an empty collection: install the free TUS card pack from the deck list, or drop your
 own deck onto the window.
 

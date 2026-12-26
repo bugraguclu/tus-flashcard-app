@@ -6,7 +6,7 @@
 // works out how many canvas points a photo pixel was worth before and after, and scales the marks
 // by the difference: a line keeps its thickness on the photo whatever the crop or the turn.
 
-import { fitDrawingPage, keepDrawingObjectOnPage } from './drawingPad';
+import { fitDrawingPage, keepDrawingObjectOnPage, rescaleDrawingAnnotations } from './drawingPad';
 import { calculatePhotoTextBounds, type PhotoAnnotation, type PhotoCropRect, type PhotoText } from './photoEditor';
 import {
     FULL_PHOTO_CROP,
@@ -91,6 +91,13 @@ export function photoCropScreenCanvas(photo: PhotoSize, geometry: PhotoGeometry,
 /** Canvas points per photo pixel while `geometry` is on show. */
 function viewScale(photo: PhotoSize, geometry: PhotoGeometry, stage: PhotoSize): number {
     return photoCanvasScale(photoEditCanvas(photo, geometry, stage).width, photoCropSize(photo, geometry).width);
+}
+
+/** The same edit after its stage changed size (an iPad turned or its window resized): the marks grow or shrink with the photo. */
+export function restagePhotoEdit(edit: PhotoEdit, photo: PhotoSize, from: PhotoSize, to: PhotoSize): PhotoEdit {
+    if (!edit.annotations.length) return edit;
+    const factor = photoEditCanvas(photo, edit.geometry, to).width / photoEditCanvas(photo, edit.geometry, from).width;
+    return { ...edit, annotations: rescaleDrawingAnnotations(edit.annotations, factor) };
 }
 
 /** The photo cropped to `crop`, the markup kept on the parts of the photo it was drawn on. */

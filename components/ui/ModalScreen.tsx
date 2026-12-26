@@ -1,7 +1,8 @@
 import React from 'react';
-import { Modal, Platform, StyleSheet, View } from 'react-native';
+import { Modal, StyleSheet, View } from 'react-native';
 import { useThemeColors } from '../../constants/theme';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
+import { useSystemSheetHasGrabber } from '../../hooks/useSheetPresentation';
 import { SheetGrabber } from './SheetGrabber';
 
 /**
@@ -34,12 +35,6 @@ export function FullScreenModal({ visible, onRequestClose, onDismiss, children }
     );
 }
 
-/**
- * UIKit pulls a page sheet down to dismiss it on iPhone, so there its grabber is all the chrome it
- * needs; elsewhere the modal fills the screen and its header holds a close button.
- */
-export const PAGE_SHEET_PULLS_DOWN = Platform.OS === 'ios';
-
 interface PageSheetProps {
     visible: boolean;
     onClose: () => void;
@@ -48,9 +43,14 @@ interface PageSheetProps {
     children: React.ReactNode;
 }
 
-/** The native page sheet that previews something: a card, an attached file. */
+/**
+ * The native page sheet that previews something: a card, an attached file. UIKit pulls it down to
+ * dismiss it on iPhone, so there its grabber is all the chrome it needs. Elsewhere (an iPad's card,
+ * the web's full screen) its header holds a close button: ask `useSystemSheetHasGrabber`.
+ */
 export function PageSheet({ visible, onClose, closeLabel, children }: PageSheetProps) {
     const colors = useThemeColors();
+    const hasGrabber = useSystemSheetHasGrabber();
     return (
         <Modal
             visible={visible}
@@ -60,7 +60,7 @@ export function PageSheet({ visible, onClose, closeLabel, children }: PageSheetP
             onRequestClose={onClose}
         >
             <View style={[styles.page, { backgroundColor: colors.bgCard }]}>
-                {PAGE_SHEET_PULLS_DOWN ? <SheetGrabber onPress={onClose} accessibilityLabel={closeLabel} /> : null}
+                {hasGrabber ? <SheetGrabber onPress={onClose} accessibilityLabel={closeLabel} /> : null}
                 {children}
             </View>
         </Modal>

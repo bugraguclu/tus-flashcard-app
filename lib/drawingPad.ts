@@ -12,6 +12,7 @@ import {
     photoImageBounds,
     isPointInPhotoText,
     photoImagePlacement,
+    scalePhotoAnnotation,
     type PhotoAnnotation,
     type PhotoImage,
     type PhotoPoint,
@@ -203,6 +204,14 @@ export function fitDrawingPage(
         return { width: Math.max(1, Math.round(availableHeight * ratio)), height: Math.max(1, Math.round(availableHeight)) };
     }
     return { width: Math.max(1, Math.round(availableWidth)), height: Math.max(1, Math.round(availableWidth / ratio)) };
+}
+
+/**
+ * A drawing whose page is now shown `factor` times the size, as when an iPad is turned. Positions
+ * are normalised to the page, but line widths, lettering and picture boxes are in screen points.
+ */
+export function rescaleDrawingAnnotations<T extends PhotoAnnotation>(annotations: T[], factor: number): T[] {
+    return factor === 1 ? annotations : annotations.map((annotation) => scalePhotoAnnotation(annotation, factor));
 }
 
 /**

@@ -33,6 +33,7 @@ import {
     EMPTY_WHITEBOARD_HISTORY,
     strokeHitByEraser,
     whiteboardHistoryReducer,
+    whiteboardInkShift,
     type WhiteboardHistory,
     type WhiteboardPoint,
     type WhiteboardStroke,
@@ -137,7 +138,7 @@ interface WhiteboardContextValue {
     active: boolean;
     canDraw: boolean;
     size: { width: number; height: number };
-    setSize: React.Dispatch<React.SetStateAction<{ width: number; height: number }>>;
+    setSize: (size: { width: number; height: number }) => void;
     canvasRef: React.RefObject<View | null>;
     panResponder: PanResponderInstance;
     undo: () => void;
@@ -183,7 +184,16 @@ export const WhiteboardProvider = forwardRef<WhiteboardHandle, WhiteboardProvide
         const [strokeWidth, setStrokeWidth] = useState(STROKE_WIDTHS[1]);
         const [paletteOpen, setPaletteOpen] = useState(false);
         const [saving, setSaving] = useState(false);
-        const [size, setSize] = useState({ width: 0, height: 0 });
+        const [size, setSizeState] = useState({ width: 0, height: 0 });
+        // The canvas width the ink on the board belongs to; 0 before the first layout.
+        const inkWidthRef = useRef(0);
+        const setSize = useCallback((next: { width: number; height: number }) => {
+            setSizeState(next);
+            if (next.width <= 0) return;
+            const dx = whiteboardInkShift(inkWidthRef.current, next.width);
+            if (dx !== 0) dispatch({ type: 'shift', dx });
+            inkWidthRef.current = next.width;
+        }, []);
 
         const boardRef = useRef(board);
         boardRef.current = board;
@@ -343,11 +353,19 @@ export const WhiteboardProvider = forwardRef<WhiteboardHandle, WhiteboardProvide
                 strokes: [...boardRef.current.strokes],
                 past: [...boardRef.current.past],
                 future: [...boardRef.current.future],
+                ...(inkWidthRef.current > 0 ? { canvasWidth: inkWidthRef.current } : {}),
             };
         }, []);
 
         const restoreSnapshot = useCallback((snapshot: WhiteboardCardSnapshot) => {
             dispatch({ type: 'restore', snapshot });
+            if (inkWidthRef.current > 0) {
+                const dx = whiteboardInkShift(snapshot.canvasWidth, inkWidthRef.current);
+                if (dx !== 0) dispatch({ type: 'shift', dx });
+            } else {
+                // Restored before the first layout, which then moves the ink into place.
+                inkWidthRef.current = snapshot.canvasWidth ?? 0;
+            }
             pointsRef.current = [];
             livePathRef.current = '';
             setLivePath('');

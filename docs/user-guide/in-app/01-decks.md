@@ -15,11 +15,10 @@ Durum: **Yeni** · **Mevcut — koru** · **Mevcut — genişlet** · **Mevcut �
 ## 0. Yardım merkezine iPhone girişi
 
 Kenar çubuğu iPhone'da hiç görünmez: yalnızca pencere en az 768 pt genişken ve çalışma ekranı
-açıkken çizilir (`app/(tabs)/_layout.tsx:66, 371-396`). Uygulama yalnızca dikey ve yalnızca iPhone
-(`app.json:10, 14` — `supportsTablet: false`) olduğundan bu genişliğe hiç ulaşılmaz. Hamburger
-başlığı da yalnızca deste listesi ve çalışma ekranı dışında çizilir (`_layout.tsx:349`) ve bu
-yığında hiç görünmez. `in-app/00-help-center.md` içindeki kenar çubuğu girişi bu yüzden yalnızca
-geniş web penceresinde işe yarar. iPhone için ana giriş aşağıdaki satırdır; Ayarlar › Hakkında
+açıkken çizilir (`app/(tabs)/_layout.tsx`). iPhone yalnızca dikey çalıştığından bu genişliğe hiç
+ulaşmaz; geniş bir iPad penceresinde ve geniş web penceresinde görünür. Hamburger başlığı da yalnızca
+deste listesi ve çalışma ekranı dışında çizilir ve bu yığında hiç görünmez. iPhone için ana giriş
+aşağıdaki satırdır; Ayarlar › Hakkında
 girişi ikinci yol olarak kalır.
 
 ### help.decks.more.help — Desteler ⋮ menüsünde "Yardım" satırı (yeni)
