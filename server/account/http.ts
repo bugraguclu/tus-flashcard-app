@@ -1,4 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { isIPv6 } from 'node:net';
+import { gzip } from 'node:zlib';
 import type { AccountErrorBody } from '../../lib/accountContract.ts';
 import type { ServerConfig } from './config.ts';
 import type { Logger } from './mailer.ts';
@@ -22,6 +24,12 @@ const ALLOWED_HEADERS = `authorization, content-type, x-client, ${SYNC_DEVICE_HE
 const LARGE_BODY_PATHS = new Set(['/v1/sync/push', '/v1/media/claim', '/v1/media/release']);
 /** The one path that takes bytes instead of JSON: a chunk of a file. */
 const MEDIA_CHUNK_PATH = '/v1/media/blob';
+/**
+ * Replies worth compressing: a second device's first download is about 20 MB of JSON and 2 MB
+ * compressed. Only the collection's own pages; the account endpoints carry tokens and are small.
+ */
+const COMPRESSED_PATHS = new Set(['/v1/sync/push', '/v1/sync/pull']);
+const COMPRESS_FROM_BYTES = 1024;
 
 type Method = 'GET' | 'POST' | 'PATCH' | 'DELETE' | 'PUT';
 
@@ -63,9 +71,11 @@ function syncRoutes(service: AccountService, sync: SyncService, media: MediaServ
                 body: sync.state(user(token, 'pull'), device, context.client, Number(query.get('format') ?? 0)),
             }),
         }],
-        ['/v1/sync/push', { POST: ({ token, device, body }) => ({ body: sync.push(user(token, 'push'), device, body) }) }],
+        ['/v1/sync/push', { POST: async ({ token, device, body }) => ({ body: await sync.pushInSlices(user(token, 'push'), device, body) }) }],
         ['/v1/sync/pull', {
-            GET: ({ token, device, query }) => ({ body: sync.pull(user(token, 'pull'), device, query.get('since'), query.get('cursor')) }),
+            GET: async ({ token, device, query }) => ({
+                body: await sync.pullWhenFree(user(token, 'pull'), device, query.get('since'), query.get('cursor')),
+            }),
         }],
         ['/v1/sync/wait', {
             GET: async ({ token, device, query, signal }) => {
@@ -161,6 +171,21 @@ export function bearerToken(header: string | undefined): string | null {
     return match ? match[1] : '';
 }
 
+/**
+ * The address the rate limits count by. An IPv6 customer holds a whole /64 network and can pick a
+ * new address for every request, so the network is what counts; IPv4 is taken as it is.
+ */
+export function limitedAddress(address: string): string {
+    const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(address);
+    if (mapped) return mapped[1];
+    if (!isIPv6(address)) return address;
+    const [head, tail] = address.split('%')[0].toLowerCase().split('::');
+    const left = head ? head.split(':') : [];
+    const right = tail ? tail.split(':') : [];
+    const groups = tail === undefined ? left : [...left, ...Array<string>(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right];
+    return `${groups.slice(0, 4).map((group) => group.replace(/^0+(?=.)/, '')).join(':')}::/64`;
+}
+
 export function clientAddress(request: IncomingMessage, trustProxy: boolean): string {
     if (trustProxy) {
         const header = request.headers['x-forwarded-for'];
@@ -246,6 +271,25 @@ function sendJson(response: ServerResponse, status: number, body: unknown): void
     response.end(payload);
 }
 
+/** Like `sendJson`, gzipped when it is worth it (off the main thread) and the client reads gzip. */
+async function sendCompressed(request: IncomingMessage, response: ServerResponse, status: number, body: unknown): Promise<void> {
+    response.setHeader('Vary', 'Origin, Accept-Encoding');
+    const payload = Buffer.from(JSON.stringify(body));
+    const accepts = /\bgzip\b(?!\s*;\s*q=0(?:\.0+)?\s*(?:,|$))/i.test(String(request.headers['accept-encoding'] ?? ''));
+    let sent = payload;
+    if (accepts && payload.length >= COMPRESS_FROM_BYTES) {
+        sent = await new Promise<Buffer<ArrayBuffer>>((resolve, reject) => {
+            gzip(payload, { level: 4 }, (error, result) => (error ? reject(error) : resolve(result as Buffer<ArrayBuffer>)));
+        });
+        if (response.destroyed) return;
+        response.setHeader('Content-Encoding', 'gzip');
+    }
+    response.statusCode = status;
+    response.setHeader('Content-Type', 'application/json; charset=utf-8');
+    response.setHeader('Content-Length', sent.length);
+    response.end(sent);
+}
+
 function sendError(response: ServerResponse, error: AccountError): void {
     const { fields, retryAfter, email } = error.details;
     const body: AccountErrorBody = {
@@ -324,7 +368,7 @@ export function createAccountHandler(
             chunk: (Array.isArray(chunkHeader) ? chunkHeader[0] : chunkHeader) ?? null,
             token: bearerToken(request.headers.authorization),
             context: {
-                ip: clientAddress(request, settings.trustProxy),
+                ip: limitedAddress(clientAddress(request, settings.trustProxy)),
                 client: clientLabel(request.headers['x-client']),
             },
             query: url.searchParams,
@@ -332,11 +376,9 @@ export function createAccountHandler(
             signal: gone.signal,
         });
         if (response.destroyed) return;
-        if (outcome.bytes) {
-            sendBytes(response, outcome.bytes);
-            return;
-        }
-        sendJson(response, outcome.status ?? 200, outcome.body);
+        if (outcome.bytes) sendBytes(response, outcome.bytes);
+        else if (COMPRESSED_PATHS.has(path)) await sendCompressed(request, response, outcome.status ?? 200, outcome.body);
+        else sendJson(response, outcome.status ?? 200, outcome.body);
     }
 
     return (request, response) => {

@@ -22,6 +22,7 @@ import type {
     WireGroup,
     WireObject,
 } from '../../lib/syncContract.ts';
+import { setImmediate } from 'node:timers';
 import { AccountError } from './errors.ts';
 import type { Logger } from './mailer.ts';
 import type { AccountStore } from './store.ts';
@@ -48,7 +49,11 @@ export const MAX_OBJECT_BYTES = 2 * 1024 * 1024;
 /** A pull page ends after this many bytes of objects, even below SYNC_PULL_PAGE objects. */
 export const PULL_PAGE_BYTES = 4 * 1024 * 1024;
 const DEVICE_NAME_LIMIT = 60;
-const TOUCH_INTERVAL_MS = 60_000;
+/** How long a merge may hold the thread before other requests get a turn. */
+const SLICE_MS = 10;
+const OBJECTS_PER_STEP = 32;
+/** An app sends one request at a time; past this many waiting, an account is told to slow down. */
+const MAX_QUEUED_PER_ACCOUNT = 8;
 
 export interface SyncServiceDeps {
     accounts: AccountStore;
@@ -133,7 +138,10 @@ export class SyncService {
     private readonly log: Logger;
     private readonly quotaBytes: number;
     private readonly waiters = new Map<string, Set<Waiter>>();
-    private readonly touchedAt = new Map<string, number>();
+    /** Devices heard from since the last `flushSeen`, with when. */
+    private readonly seen = new Map<string, { userId: string; deviceId: string; at: number }>();
+    /** The last collection job of each account that has one running (`exclusive`). */
+    private readonly queues = new Map<string, { last: Promise<unknown>; length: number }>();
 
     constructor(deps: SyncServiceDeps) {
         this.accounts = deps.accounts;
@@ -149,24 +157,84 @@ export class SyncService {
         const deviceId = cleanDeviceId(deviceIdHeader);
         const name = (clientLabel ?? '').slice(0, DEVICE_NAME_LIMIT) || 'Cihaz';
         const device = this.accounts.registerSyncDevice(userId, deviceId, name, this.now());
-        const db = this.collections.get(userId);
-        return { usn: db.usn(), dev: device.dev, now: this.now(), format: SYNC_FORMAT, epoch: db.epoch() };
+        return { ...this.collections.head(userId), dev: device.dev, now: this.now(), format: SYNC_FORMAT };
     }
 
     private deviceNumber(userId: string, deviceIdHeader: string | null): { deviceId: string; dev: number } {
         const deviceId = cleanDeviceId(deviceIdHeader);
         const device = this.accounts.findSyncDevice(userId, deviceId);
         if (!device) throw new AccountError('device_unknown', 409);
-        const now = this.now();
-        const key = `${userId}:${deviceId}`;
-        if (now - (this.touchedAt.get(key) ?? 0) >= TOUCH_INTERVAL_MS) {
-            this.touchedAt.set(key, now);
-            this.accounts.touchSyncDevice(userId, deviceId, now);
-        }
+        this.seen.set(`${userId}:${deviceId}`, { userId, deviceId, at: this.now() });
         return { deviceId, dev: device.dev };
     }
 
+    /**
+     * Writes when each device was last heard from, all in one transaction: one disk flush a minute
+     * for everybody instead of one per device.
+     */
+    flushSeen(): void {
+        if (this.seen.size === 0) return;
+        const seen = [...this.seen.values()];
+        this.seen.clear();
+        this.accounts.touchSyncDevices(seen);
+    }
+
+    /** Merges a push in one go. The HTTP layer uses `pushInSlices`. */
     push(userId: string, deviceIdHeader: string | null, body: Record<string, unknown>): PushReply {
+        const steps = this.pushSteps(userId, deviceIdHeader, body);
+        for (;;) {
+            const step = steps.next();
+            if (step.done) return step.value;
+        }
+    }
+
+    /**
+     * The same merge, letting other learners' requests run every few milliseconds: a first link of
+     * years of reviews is seconds of work on this one thread. The merge is still one transaction,
+     * and this account's other pushes and pulls wait for it (`exclusive`).
+     */
+    pushInSlices(userId: string, deviceIdHeader: string | null, body: Record<string, unknown>): Promise<PushReply> {
+        return this.exclusive(userId, async () => {
+            const steps = this.pushSteps(userId, deviceIdHeader, body);
+            this.collections.pin(userId);
+            try {
+                let sliceEnds = performance.now() + SLICE_MS;
+                for (;;) {
+                    const step = steps.next();
+                    if (step.done) return step.value;
+                    if (performance.now() < sliceEnds) continue;
+                    await new Promise<void>((resolve) => setImmediate(resolve));
+                    sliceEnds = performance.now() + SLICE_MS;
+                }
+            } finally {
+                this.collections.unpin(userId);
+            }
+        });
+    }
+
+    /** A pull that waits for this account's sliced merge, so it never reads half of one. */
+    pullWhenFree(userId: string, deviceIdHeader: string | null, sinceParam: string | null, cursorParam: string | null): Promise<PullReply> {
+        return this.exclusive(userId, async () => this.pull(userId, deviceIdHeader, sinceParam, cursorParam));
+    }
+
+    /** Runs one account's collection work strictly one after another; accounts do not wait for each other. */
+    private async exclusive<T>(userId: string, work: () => Promise<T>): Promise<T> {
+        const queue = this.queues.get(userId) ?? { last: Promise.resolve(), length: 0 };
+        if (queue.length >= MAX_QUEUED_PER_ACCOUNT) throw new AccountError('rate_limited', 429, undefined, { retryAfter: 5 });
+        const run = queue.length > 0 ? queue.last.then(work, work) : work();
+        queue.last = run;
+        queue.length += 1;
+        this.queues.set(userId, queue);
+        try {
+            return await run;
+        } finally {
+            queue.length -= 1;
+            if (queue.length === 0) this.queues.delete(userId);
+        }
+    }
+
+    /** One push as resumable steps: each `yield` is a point where other requests may run. */
+    private *pushSteps(userId: string, deviceIdHeader: string | null, body: Record<string, unknown>): Generator<void, PushReply> {
         const format = typeof body.format === 'number' ? body.format : 0;
         if (format < SYNC_FORMAT) throw new AccountError('format_too_old', 426);
         const { deviceId, dev } = this.deviceNumber(userId, deviceIdHeader);
@@ -182,53 +250,70 @@ export class SyncService {
         db.purgeStaged(now - STAGED_TTL_MS);
 
         const batch = asObject(body.batch);
-        let all = objs;
+        let batchId: string | null = null;
+        let parts: number[] = [];
         if (batch) {
-            const id = typeof batch.id === 'string' && /^[A-Za-z0-9_-]{8,80}$/.test(batch.id) ? batch.id : null;
+            batchId = typeof batch.id === 'string' && /^[A-Za-z0-9_-]{8,80}$/.test(batch.id) ? batch.id : null;
             const part = typeof batch.part === 'number' && Number.isInteger(batch.part) && batch.part >= 0 && batch.part < MAX_PARTS
                 ? batch.part
                 : null;
-            if (id === null || part === null) throw invalid('Parça bilgisi geçersiz.');
+            if (batchId === null || part === null) throw invalid('Parça bilgisi geçersiz.');
             if (batch.final !== true) {
                 this.assertQuota(userId);
                 const body = JSON.stringify(objs);
-                if (db.stagedBytes(id) + body.length > MAX_BATCH_BYTES) {
-                    db.dropBatch(id);
+                if (db.stagedBytes(batchId) + body.length > MAX_BATCH_BYTES) {
+                    db.dropBatch(batchId);
                     throw new AccountError('payload_too_large', 413);
                 }
-                db.stagePart(id, part, body, now);
+                db.stagePart(batchId, part, body, now);
                 return { usn: db.usn(), now, staged: true, ownUsn: null, win: [], conflicts: [], epoch: db.epoch() };
             }
-            const parts = db.stagedParts(id);
+            parts = db.stagedParts(batchId);
             // Every part before the final one must have arrived, or the batch is sent again.
-            if (parts.length !== part || parts.some((stored, index) => stored.part !== index)) {
-                db.dropBatch(id);
+            if (parts.length !== part || parts.some((stored, index) => stored !== index)) {
+                db.dropBatch(batchId);
                 throw new AccountError('batch_expired', 409);
             }
-            all = [...parts.flatMap((stored) => validatePushObjects(JSON.parse(stored.body))), ...objs];
-            db.dropBatch(id);
         }
         this.assertQuota(userId);
-        const reply = db.transaction(() => this.merge(db, all, dev, now));
-        // A large batch leaves a large write-ahead log behind; fold it back in at once.
-        if (all !== objs) db.checkpoint();
+
+        const reply: PushReply = { usn: db.usn(), now, ownUsn: null, win: [], conflicts: [] };
+        db.begin();
+        try {
+            // One part at a time in memory, however large the batch is.
+            for (const part of parts) {
+                yield* this.mergeSteps(db, validatePushObjects(JSON.parse(db.stagedBody(batchId as string, part))), dev, reply);
+            }
+            yield* this.mergeSteps(db, objs, dev, reply);
+            if (reply.ownUsn !== null) db.setUsn(reply.usn);
+            if (batchId) db.dropBatch(batchId);
+            db.commit();
+        } catch (error) {
+            db.rollback();
+            if (!db.isOpen) throw new AccountError('unauthorized', 401);
+            if (batchId) db.dropBatch(batchId);
+            throw error;
+        }
+        const epoch = db.epoch();
+        this.collections.setHead(userId, { usn: reply.usn, epoch });
         if (reply.ownUsn !== null) this.wake(userId, reply.usn, deviceId);
-        return { ...reply, epoch: db.epoch() };
+        // A large batch leaves a large write-ahead log behind; fold it back in at once.
+        if (batchId) db.checkpoint();
+        return { ...reply, epoch };
     }
 
     private assertQuota(userId: string): void {
         if (this.collections.bytes(userId) > this.quotaBytes) throw new AccountError('quota_exceeded', 507);
     }
 
-    private merge(db: CollectionDb, objs: PushObject[], dev: number, now: number): PushReply {
-        let usn = db.usn();
-        let newUsn: number | null = null;
-        const win: WireObject[] = [];
-        const conflicts: SyncConflict[] = [];
-        for (const obj of objs) {
+    /** Merges `objs` into the open transaction, adding what lost and what clashed to `reply`. */
+    private *mergeSteps(db: CollectionDb, objs: PushObject[], dev: number, reply: PushReply): Generator<void, void> {
+        for (let index = 0; index < objs.length; index += 1) {
+            if (index % OBJECTS_PER_STEP === 0) yield;
+            const obj = objs[index];
             const stored = db.get(obj.k, obj.id);
             if (stored && stored.ident !== null && obj.ident !== null && stored.ident !== obj.ident) {
-                conflicts.push({ k: obj.k, id: obj.id, ident: stored.ident, f: parseFields(stored.fields) });
+                reply.conflicts.push({ k: obj.k, id: obj.id, ident: stored.ident, f: parseFields(stored.fields) });
                 continue;
             }
             const fields = stored ? parseFields(stored.fields) : {};
@@ -253,16 +338,14 @@ export class SyncService {
                 if (json.length > MAX_OBJECT_BYTES || Object.keys(fields).length > MAX_GROUPS_PER_OBJECT) {
                     throw new AccountError('payload_too_large', 413);
                 }
-                if (newUsn === null) newUsn = usn + 1;
-                db.put(obj.k, obj.id, ident, newUsn, json);
+                if (reply.ownUsn === null || reply.ownUsn === undefined) {
+                    reply.usn += 1;
+                    reply.ownUsn = reply.usn;
+                }
+                db.put(obj.k, obj.id, ident, reply.ownUsn, json);
             }
-            if (Object.keys(lost).length > 0) win.push({ k: obj.k, id: obj.id, ident, f: lost });
+            if (Object.keys(lost).length > 0) reply.win.push({ k: obj.k, id: obj.id, ident, f: lost });
         }
-        if (newUsn !== null) {
-            usn = newUsn;
-            db.setUsn(usn);
-        }
-        return { usn, now, ownUsn: newUsn, win, conflicts };
     }
 
     pull(userId: string, deviceIdHeader: string | null, sinceParam: string | null, cursorParam: string | null): PullReply {
@@ -298,9 +381,7 @@ export class SyncService {
     wait(userId: string, deviceIdHeader: string | null, sinceParam: string | null, signal?: AbortSignal): Promise<WaitReply> {
         const { deviceId } = this.deviceNumber(userId, deviceIdHeader);
         const since = parseSince(sinceParam);
-        const db = this.collections.get(userId);
-        const usn = db.usn();
-        const epoch = db.epoch();
+        const { usn, epoch } = this.collections.head(userId);
         // `usn < since` means the collection was rolled back (a restore): the device must look now.
         if (usn !== since) return Promise.resolve({ usn, now: this.now(), changed: true, epoch });
         return new Promise((resolve) => {
@@ -323,7 +404,7 @@ export class SyncService {
             // answer this poll, not take the process down.
             const settle = () => {
                 try {
-                    finish({ usn: this.collections.get(userId).usn(), now: this.now(), changed: false, epoch });
+                    finish({ usn: this.collections.head(userId).usn, now: this.now(), changed: false, epoch });
                 } catch (error) {
                     this.log.error('[sync] a long poll could not read its collection', error);
                     finish({ usn: since, now: this.now(), changed: false, epoch });
@@ -343,7 +424,7 @@ export class SyncService {
         if (!set) return;
         for (const waiter of [...set]) {
             if (waiter.deviceId === pushingDeviceId) continue;
-            if (usn > waiter.since) waiter.resolve({ usn, now: this.now(), changed: true, epoch: this.collections.get(userId).epoch() });
+            if (usn > waiter.since) waiter.resolve({ usn, now: this.now(), changed: true, epoch: this.collections.head(userId).epoch });
         }
     }
 
@@ -359,6 +440,7 @@ export class SyncService {
 
     devices(userId: string, deviceIdHeader: string | null): { devices: SyncDeviceInfo[] } {
         const current = deviceIdHeader ?? '';
+        this.flushSeen();
         return {
             devices: this.accounts.listSyncDevices(userId).map((device) => ({
                 dev: device.dev,

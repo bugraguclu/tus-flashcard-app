@@ -383,7 +383,10 @@ describe('over HTTP', () => {
         expect(down.raw.equals(bytes.subarray(MEDIA_CHUNK_BYTES))).toBe(true);
         expect((await call('GET', '/v1/media/list?since=0')).body.files).toEqual([{ name: 'kalp.png', sha, size: bytes.length, ready: true, del: false }]);
         expect((await call('POST', '/v1/media/release', {}, { names: ['kalp.png'] })).body.released).toEqual([]);
-        expect((await call('PUT', '/v1/media/blob', { 'x-media': `${sha}:0` }, randomBytes(MEDIA_CHUNK_BYTES + 1))).status).toBe(413);
+        // Refused by its declared size. Nothing that large is really sent: the server closes the
+        // connection, and a test still writing would sometimes fail on the closed pipe instead.
+        const tooLarge = { 'x-media': `${sha}:0`, 'content-length': String(MEDIA_CHUNK_BYTES + 1) };
+        expect((await call('PUT', '/v1/media/blob', tooLarge, randomBytes(10))).status).toBe(413);
     });
 
     it('lets the web app send chunks across origins and wakes the other device', async () => {
