@@ -16,7 +16,7 @@ npm run test:e2e
 
 `e2e/server.mjs` serves `dist/` (or `E2E_DIST`) on port 4391 (`E2E_PORT`) the way the hosting
 does. The first run on a machine needs the browser once: `npx playwright install --only-shell chromium`.
-CI runs them after the web build (`.github/workflows/ci.yml`); the 56 take about 45 s, the
+CI runs them after the web build (`.github/workflows/ci.yml`); the 60 take about 45 s, the
 browser install about 30 s. Failure screenshots and traces land in `outputs/e2e-results/`
 (gitignored): `npx playwright show-trace <trace.zip>`.
 
@@ -72,10 +72,11 @@ with `E2E_ACCOUNT_PORT=4592` (the account server takes the port below it) and `E
 
 ## Writing a question (`e2e/editor.spec.ts`)
 
-Ten tests for what only a real browser does: a picture pasted right before saving, Word's text with a
+Fourteen tests for what only a real browser does: a picture pasted right before saving, Word's text with a
 picture of itself, pictures written into pasted HTML, a dropped file, resizing and removing a tapped
-picture with undo, a callout, a table and a link around selected text, and the Insert tab's
-attachment button.
+picture with undo, a callout, a table and a link around selected text, the Insert tab's
+attachment button, a whole question spread over its fields, the caret after a refused save, a note
+that survives a reload, and stray letters that must not leave the screen.
 
 Every test also fails on any uncaught error in the page (`e2e/helpers.ts`).
 

@@ -33,6 +33,8 @@ interface EditorFormattingToolbarProps {
     onCustomButtonLongPress: (button: CustomToolbarButton) => void;
     onCreateCustomButton: () => void;
     onDismissKeyboard: () => void;
+    /** Null when the last field has the caret. */
+    onNextField: (() => void) | null;
     scrollable: boolean;
     scrollRef: RefObject<ScrollView | null>;
     screenWidth: number;
@@ -54,6 +56,7 @@ export function EditorFormattingToolbar({
     onCustomButtonLongPress,
     onCreateCustomButton,
     onDismissKeyboard,
+    onNextField,
     scrollable,
     scrollRef,
     screenWidth,
@@ -166,6 +169,7 @@ export function EditorFormattingToolbar({
                 />
                 <ToolbarKeyboardDoneButton
                     onPress={onDismissKeyboard}
+                    onNext={onNextField}
                     colors={colors}
                     styles={styles}
                     l={l}

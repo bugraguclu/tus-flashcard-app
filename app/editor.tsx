@@ -62,7 +62,7 @@ import { afterDialogGone } from '../components/editor/afterDialogGone';
 import { FieldPictureSheet } from '../components/editor/FieldPictureSheet';
 import ImageOcclusionFieldPanel from '../components/image-occlusion/ImageOcclusionFieldPanel';
 import { imageOcclusionFields } from '../lib/imageOcclusionNoteType';
-import { isMultipleChoiceNoteType, MULTIPLE_CHOICE_ANSWER_FIELD, MULTIPLE_CHOICE_LETTERS, multipleChoiceProblem } from '../lib/multipleChoiceNoteType';
+import { isMultipleChoiceNoteType, MULTIPLE_CHOICE_ANSWER_FIELD, MULTIPLE_CHOICE_LETTERS, multipleChoiceProblem, multipleChoiceProblemField } from '../lib/multipleChoiceNoteType';
 import { MultipleChoiceAnswerField } from '../components/editor/MultipleChoiceAnswerField';
 import { parseOcclusionField } from '../lib/imageOcclusion';
 import RichTextEditor, {
@@ -85,6 +85,7 @@ import { clozeFieldIndex, countCardsForNote, nextClozeNumber } from '../lib/temp
 import { loadSettings, saveSettings } from '../lib/storage';
 import { rememberedCurrentDeck } from '../lib/currentDeck';
 import { recomputeMemoryAfterDeckMove } from '../lib/fsrsMaintenance';
+import { cardSlot, fitDraftFields, NEW_NOTE_SLOT } from '../lib/editorDraftRecovery';
 import { editorDraftKey, hasEditorDraftChanged, isAddScreenFinished, isFirstFieldEmpty, type EditorDraftState } from '../lib/editorDraft';
 import TransientNotice, { type TransientNoticeMessage } from '../components/TransientNotice';
 import { editorFieldKeys, remapFieldPositions, remapFieldValues, sameFieldLayout } from '../lib/editorFieldLayout';
@@ -112,6 +113,8 @@ import { buildEditorTools } from '../components/editor/editorTools';
 import { EditorFormattingToolbar } from '../components/editor/EditorFormattingToolbar';
 import { EditorSummaryRows, EditorTargetRows } from '../components/editor/EditorRows';
 import { useCaretReveal } from '../components/editor/useCaretReveal';
+import { useDraftRecovery } from '../components/editor/useDraftRecovery';
+import { PastedQuestionBar } from '../components/editor/PastedQuestionBar';
 import { StandaloneKeyboardDoneBar } from '../components/editor/KeyboardDoneButton';
 import { EditorOverflowMenu } from '../components/editor/EditorOverflowMenu';
 import { EditorPreviewModal } from '../components/editor/EditorPreviewModal';
@@ -391,14 +394,14 @@ function EditorScreen() {
 
     const [activeFieldIndex, setActiveFieldIndex] = useState<number>(0);
     const fieldEditorRefs = useRef<(RichTextEditorHandle | null)[]>([]);
-    // The line being typed stays above the keyboard, however low its field is.
     const attachButtonRefs = useRef<(MediaAttachButtonHandle | null)[]>([]);
     // The picture whose options are open, and the field it sits in; the field outlives the sheet,
     // which applies its change once it has gone.
     const [tappedPicture, setTappedPicture] = useState<FieldPicture | null>(null);
     const tappedPictureFieldRef = useRef(0);
     const toolbarScrollRef = useRef<ScrollView>(null);
-    const { scrollProps: caretScrollProps, handleCaretMove } = useCaretReveal();
+    const { scrollProps: caretScrollProps, handleCaretMove, revealView } = useCaretReveal();
+    const answerRowRef = useRef<View>(null);
 
     useEffect(() => {
         toolbarScrollRef.current?.scrollTo({ x: 0, animated: false });
@@ -514,6 +517,7 @@ function EditorScreen() {
         });
     }, [routeCardId]);
 
+    const takeoverRestoredRef = useRef(false);
     // Web: a read-only tab reloads to become the writer once the other tab closes. A draft typed
     // here before that reload comes back (lib/webTakeoverDraft.ts). Declared after the load above,
     // so for an edited note it lands over the stored fields and still counts as unsaved.
@@ -521,6 +525,7 @@ function EditorScreen() {
         if (Platform.OS !== 'web') return;
         const draft = takeTakeoverDraft();
         if (!draft) return;
+        takeoverRestoredRef.current = true;
         // Fields follow their note type's layout; a draft typed for another type keeps tags and deck.
         if (draft.cardTypeId === cardTypeId) setFieldValues(draft.fields);
         setNoteTags(draft.tags);
@@ -626,6 +631,31 @@ function EditorScreen() {
         message: isEditing
             ? l('Kaydetmeden kart düzenleme ekranından çıkılsın mı?', 'Leave the card editor without saving?')
             : l('Kaydetmeden not ekleme ekranından çıkılsın mı?', 'Leave the add note screen without saving?'),
+    });
+    // The draft also outlives an app iOS ends in the background. A form opened with its text filled
+    // in (a share, a shortcut) starts from that text, and catalog cards are never copied out.
+    const opensPrefilled = routeFieldValues.length > 0 || Boolean(params.question) || Boolean(params.answer);
+    useDraftRecovery({
+        slot: isCatalog || (!routeCardId && opensPrefilled) ? null : routeCardId ? cardSlot(routeCardId) : NEW_NOTE_SLOT,
+        draftKey: isDirty ? currentDraft : null,
+        read: () => {
+            const draft = draftFromFields(fieldValuesRef.current);
+            return hasEditorDraftChanged(initialDraftKeyRef.current, draft, isEditing)
+                ? { fields: fieldValuesRef.current, tags: noteTags, deckId: targetDeckId, cardTypeId, baseline: initialDraftKeyRef.current ?? '' }
+                : null;
+        },
+        flush: () => flushFieldEdits(),
+        baseline: () => initialDraftKeyRef.current ?? '',
+        onRecover: (draft) => {
+            if (takeoverRestoredRef.current) return;
+            const type = getNoteType(draft.cardTypeId) ?? BUILTIN_NOTE_TYPES.find((entry) => entry.id === draft.cardTypeId);
+            if (type && !routeCardId) setCardTypeId(type.id);
+            setFieldValues(fitDraftFields(draft.fields, (routeCardId ? fieldValuesRef.current.length : type?.fields.length) ?? fieldsToRender.length));
+            setNoteTags(draft.tags);
+            const deck = draft.deckId === null ? null : getDeck(draft.deckId);
+            if (deck && !isCatalogDeck(deck) && (routeCardId || !deck.isFiltered)) setTargetDeckId(deck.id);
+            setAddedNotice({ id: -1, text: l('Yarım kalan not geri getirildi', 'Unfinished note restored') });
+        },
     });
     // A save that ends the visit leaves only once the saved draft has become the baseline. Leaving
     // in the same tick would meet the guard above while it still sees the old, unsaved draft.
@@ -751,6 +781,17 @@ function EditorScreen() {
         Keyboard.dismiss();
         fieldEditorRefs.current.forEach((ref) => ref?.blur());
     }, []);
+
+    /** What a refused save asks for: the caret in that field, or the option letters in view. */
+    const goToField = (index: number) => afterDialogGone(() => {
+        const field = fieldEditorRefs.current[index];
+        if (field) field.focus();
+        else revealView(answerRowRef.current);
+    });
+
+    // The fields below the one being written that take a caret; the option letters do not.
+    const nextFieldIndex = fieldEditorRefs.current.findIndex((field, index) => index > activeFieldIndex && field !== null);
+    const goToNextField = nextFieldIndex < 0 ? null : () => fieldEditorRefs.current[nextFieldIndex]?.focus();
 
     const wrapEditorSelection = (prefix: string, suffix: string) => {
         getActiveEditor()?.wrapSelection(prefix, suffix);
@@ -942,9 +983,10 @@ function EditorScreen() {
     const openPreview = () => {
         Keyboard.dismiss();
         setPreviewSide('question');
-        requestAnimationFrame(() => {
+        // The last words typed are still on their way from the field.
+        void flushFieldEdits().then(() => requestAnimationFrame(() => {
             setShowPreview(true);
-        });
+        }));
     };
 
     // Cmd/Ctrl+Enter saves from anywhere on the web page; inside a field's frame the field's own
@@ -1119,6 +1161,7 @@ function EditorScreen() {
                 t('common.error'),
                 l(`“${firstFieldName}” alanı boş. Not eklemek için bu alanı doldur.`,
                     `The “${firstFieldName}” field is empty. Fill it in to add the note.`),
+                () => goToField(0),
             );
             return;
         }
@@ -1131,6 +1174,7 @@ function EditorScreen() {
                     : choiceProblem === 'answer'
                     ? l('Doğru şıkkı A–E arasından seç.', 'Choose the correct option from A–E.')
                     : l('Doğru olarak seçtiğin şık boş. Şıkkı yaz ya da başka bir harf seç.', 'The option you marked as correct is empty. Write it or choose another letter.'),
+                () => goToField(multipleChoiceProblemField(currentFields, choiceProblem)),
             );
             return;
         }
@@ -1450,6 +1494,7 @@ function EditorScreen() {
                         return (
                             <MultipleChoiceAnswerField
                                 key={`${selectedNoteType?.id ?? cardTypeId}-answer`}
+                                rowRef={answerRowRef}
                                 value={fieldValues[index] || ''}
                                 editable={!isContentReadOnly}
                                 onChange={(letter) => handleFieldChange(index, letter)}
@@ -1601,6 +1646,10 @@ function EditorScreen() {
                 />
             </ScrollView>
 
+            {isMultipleChoice && !isContentReadOnly && (
+                <PastedQuestionBar fields={fieldValues} onChange={setFieldValues} l={l} />
+            )}
+
             {!isContentReadOnly && editorPreferences.toolbarVisible && (
                 <EditorFormattingToolbar
                     toolbarTab={toolbarTab}
@@ -1624,6 +1673,7 @@ function EditorScreen() {
                     onCustomButtonLongPress={openEditToolbarButton}
                     onCreateCustomButton={openCreateToolbarButton}
                     onDismissKeyboard={dismissEditorKeyboard}
+                    onNextField={goToNextField}
                     scrollable={editorPreferences.toolbarScrollable}
                     scrollRef={toolbarScrollRef}
                     screenWidth={screenWidth}
@@ -1636,6 +1686,7 @@ function EditorScreen() {
             {!isContentReadOnly && !editorPreferences.toolbarVisible && (
                 <StandaloneKeyboardDoneBar
                     onPress={dismissEditorKeyboard}
+                    onNext={goToNextField}
                     colors={colors}
                     styles={styles}
                     l={l}

@@ -8,7 +8,7 @@ import { useI18n } from '../hooks/useI18n';
 import { useWebKeyboardNavigation, visibleMain } from '../hooks/useWebKeyboardNavigation';
 import KeyboardShortcutsDialog from './KeyboardShortcutsDialog';
 import { onKeyboardShortcutsRequested } from '../lib/keyboardShortcutsHelp';
-import { isShowingRoute, type AppShortcut } from '../lib/webKeyboardNavigation';
+import { isShortcutHeldBack, isShowingRoute, type AppShortcut } from '../lib/webKeyboardNavigation';
 import { returnToDeckList } from '../lib/backNavigation';
 import { alert } from '../lib/confirm';
 import { inferImportFileType } from '../lib/importFile';
@@ -43,6 +43,7 @@ export default function WebAppIntegrations() {
     const pathname = usePathname();
 
     const runShortcut = useCallback((shortcut: AppShortcut) => {
+        if (isShortcutHeldBack(pathname, shortcut)) return;
         if (shortcut.kind === 'help') {
             setShortcutsVisible(true);
             return;

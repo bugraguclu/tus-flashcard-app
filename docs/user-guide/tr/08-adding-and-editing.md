@@ -42,6 +42,11 @@ düzenle** ile düzenlenmektedir.
 Ekran tam ekran açılmakta, sol üstteki geri okuyla kapatılmaktadır. Kaydedilmemiş bir değişiklik
 varsa **Değişiklikler atılsın mı?** sorusu gelmektedir; boş bir yeni notta bu soru sorulmamaktadır.
 
+Not yazılırken başka bir uygulamaya geçilebilmektedir. iPhone bu sırada TusAnkim'i kapatsa da yarım
+kalan not saklanmakta ve **Not ekle** yeniden açıldığında **Yarım kalan not geri getirildi**
+bildirimiyle alanlara dönmektedir. Düzenlenen bir notun yarım kalan hali de aynı kart açıldığında
+geri gelmektedir; not bu arada başka bir yerde değiştiyse yeni hali korunmaktadır.
+
 <a id="note-type-and-deck"></a>
 ## Not türü ve deste
 
@@ -83,9 +88,11 @@ Kayıt için en az bir kart üretecek kadar alanın doldurulması gerekmektedir.
 Ekle** alanına bir değer yazıldığında (örneğin `e`) oluşmaktadır. Ayrıntı:
 [Hazır not türleri](09-note-types.md#stock-types).
 
-> **Anki'den farkı:** TusAnkim, ilk alan boş olsa da şablonlardan herhangi biri kart üretiyorsa
-> notu kaydetmektedir; örneğin ters kartlı bir notta yalnızca **Arka**
-> doluysa yalnızca ters kart oluşmaktadır.
+Yeni bir notun ilk alanı boş bırakılamamaktadır. Kayıt eksik bir alan yüzünden yapılamadığında uyarı
+kapandıktan sonra imleç o alana gitmektedir.
+
+Yazarken klavyenin üstündeki **Sonraki** düğmesi imleci bir sonraki alana geçirmekte, **Kapat**
+klavyeyi kapatmaktadır.
 
 <a id="formatting"></a>
 ## Biçimlendirme
@@ -160,6 +167,12 @@ verilirse not tek kartla kaydedilmektedir.
    gerekmektedir; boş bırakılan şıklar kartta gösterilmemektedir.
 3. **Doğru şık** satırında doğru cevabın harfi seçilir.
 4. İsteğe bağlı **Açıklama** alanı cevap yüzünde doğru şıkkın altında gösterilmektedir.
+
+Soru, şıklarıyla birlikte tek parça kopyalandıysa **Soru** alanına yapıştırılması yeterlidir. Şık
+alanları boşken metinde A), B), C)… biçiminde en az üç şık bulunursa araç çubuğunun üstünde
+**Şıklara dağıt** düğmesi görünmekte; dokunulduğunda her şık kendi alanına, metinde yazıyorsa doğru cevap ve açıklama
+da yerlerine geçmektedir. **Geri al**, alanlarda başka bir şey değişmeden önce metni eski haline
+getirmektedir.
 
 En az iki şık yazılmadan, doğru şık seçilmeden veya boş bir şık doğru olarak işaretlenerek
 kaydedilmek istendiğinde uygulama bir uyarı göstermekte ve notu kaydetmemektedir.

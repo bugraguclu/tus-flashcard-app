@@ -92,6 +92,15 @@ export function isShowingRoute(pathname: string, route: string): boolean {
     return pathname === route || pathname.startsWith(`${route}/`);
 }
 
+/**
+ * Whether a shortcut has to wait on this screen. A note is being written on the editor: when focus
+ * slips out of a field for a moment (a dialog closing), the letters typed next are text that went
+ * astray, not a request to leave for Statistics. Settings has a modifier and stays.
+ */
+export function isShortcutHeldBack(pathname: string, shortcut: AppShortcut): boolean {
+    return isShowingRoute(pathname, '/editor') && !(shortcut.kind === 'route' && shortcut.route === '/settings');
+}
+
 /** Keys that move focus around the page: after one, the focused control shows its ring. */
 export function isFocusNavigationKey(key: string): boolean {
     return key === 'Tab'

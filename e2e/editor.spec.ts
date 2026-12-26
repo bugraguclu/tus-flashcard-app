@@ -202,3 +202,81 @@ test('the Insert tab opens the attachment menu of the field being written', asyn
     await tool(page, 'Görsel veya dosya ekle').click();
     await expect(visible(page.getByText('Galeriden fotoğraf seç', { exact: true }))).toBeVisible();
 });
+
+const QUESTION = 'Hangisi bir beta-laktamdır?\nA) Gentamisin\nB) Sefazolin\nC) Klindamisin\nD) Vankomisin\nE) Linezolid\nCevap: B\nAçıklama: Sefalosporinler beta-laktamdır.';
+
+test('a whole question pasted at once is put into its fields, and back', async ({ page }) => {
+    await openAdd(page);
+    await visible(page.getByRole('tab', { name: 'Çoktan seçmeli' })).click();
+    const field = (index: number) => page.locator('iframe').locator('visible=true').nth(index).contentFrame().locator('#editor');
+    await expect(page.locator('iframe').locator('visible=true')).toHaveCount(7);
+    await field(0).click();
+    // A real paste: plain text is laid out by the browser itself, which a made-up event is not.
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.evaluate((text) => navigator.clipboard.writeText(text), QUESTION);
+    await page.keyboard.press('ControlOrMeta+v');
+    await visible(page.getByRole('button', { name: 'Şıklara dağıt' })).click();
+    await expect(field(0)).toHaveText('Hangisi bir beta-laktamdır?');
+    await expect(field(2)).toHaveText('Sefazolin');
+    await expect(field(5)).toHaveText('Linezolid');
+    await expect(field(6)).toHaveText('Sefalosporinler beta-laktamdır.');
+
+    await visible(page.getByRole('button', { name: 'Şıkları geri birleştir' })).click();
+    await expect(field(0)).toContainText('E) Linezolid');
+    await expect(field(2)).toHaveText('');
+    await visible(page.getByRole('button', { name: 'Şıklara dağıt' })).click();
+    await visible(page.getByLabel('Notu kaydet')).click();
+    await expect(visible(page.getByText('Not eklendi · 1 kart'))).toBeVisible();
+});
+
+test('a refused save puts the caret where the note is unfinished', async ({ page }) => {
+    await openAdd(page);
+    await visible(page.getByRole('tab', { name: 'Çoktan seçmeli' })).click();
+    const field = (index: number) => page.locator('iframe').locator('visible=true').nth(index).contentFrame().locator('#editor');
+    await expect(page.locator('iframe').locator('visible=true')).toHaveCount(7);
+    const refuse = async (reason: string) => {
+        await visible(page.getByLabel('Notu kaydet')).click();
+        await expect(visible(page.getByText(reason))).toBeVisible();
+        await visible(page.getByRole('button', { name: 'Tamam' })).click();
+        await expect(page.locator('[aria-modal="true"]')).toHaveCount(0);
+        await page.waitForTimeout(200);
+    };
+    await refuse('alanı boş');
+    await page.keyboard.type('Soru?');
+    await expect(field(0)).toHaveText('Soru?');
+    await refuse('En az iki şık yaz.');
+    await page.keyboard.type('bir');
+    await expect(field(1)).toHaveText('bir');
+    await refuse('En az iki şık yaz.');
+    await page.keyboard.type('iki');
+    await expect(field(2)).toHaveText('iki');
+    await refuse('Doğru şıkkı A–E arasından seç.');
+    await expect(visible(page.getByLabel('A şıkkı', { exact: true }))).toBeInViewport();
+});
+
+test('a note left unfinished by a reload comes back; a discarded one does not', async ({ page }) => {
+    const { front } = await openAdd(page);
+    await page.keyboard.type('yarım kalan soru');
+    await page.waitForTimeout(1_200);
+    page.on('dialog', (dialog) => { void dialog.accept(); });
+    await page.reload();
+    await expect(front).toHaveText('yarım kalan soru');
+    await expect(visible(page.getByText('Yarım kalan not geri getirildi'))).toBeVisible();
+
+    await visible(page.getByLabel('Geri dön')).click();
+    await visible(page.getByRole('alert').or(page.getByRole('dialog')).getByRole('button').last()).click();
+    await visible(page.getByLabel('Ekle', { exact: true })).click();
+    await visible(page.getByText('Kart ekle', { exact: true })).click();
+    await front.click();
+    await expect(front).toHaveText('');
+});
+
+test('letters typed while no field has the caret do not leave the note', async ({ page }) => {
+    const { front } = await openAdd(page);
+    await page.keyboard.type('yazı');
+    await tool(page, 'Notu kaydet').focus();
+    await page.keyboard.type('datkb?');
+    await page.waitForTimeout(300);
+    expect(new URL(page.url()).pathname).toBe('/editor');
+    await expect(front).toHaveText('yazı');
+});

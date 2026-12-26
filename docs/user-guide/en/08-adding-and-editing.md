@@ -41,6 +41,11 @@ To edit an existing note, tap the pencil on its row in the **Card Browser**, or 
 The screen opens full screen; leave it with the back arrow at the top left. If you have unsaved
 changes, you are asked **Discard Changes?**. An empty new note never asks.
 
+You can go to another app in the middle of a note. If the iPhone closes TusAnkim meanwhile, the
+unfinished note is kept, and it is back in its fields, with **Unfinished note restored**, the next
+time you open **Add note**. An unfinished edit comes back when you open the same card, unless the
+note has been changed elsewhere since; then the newer text stays.
+
 <a id="note-type-and-deck"></a>
 ## Note type and deck
 
@@ -79,9 +84,11 @@ depends on the type; for example, **Basic (optional reversed card)** only makes 
 you type something (such as `y`) in **Add Reverse**. Details:
 [Built-in note types](09-note-types.md#stock-types).
 
-> **Different from Anki:** TusAnkim saves the note even when the first field is empty, as long as
-> any template makes a card; for example, a reversed note with only **Back** filled in
-> makes just the reverse card.
+A new note needs text in its first field. When a note cannot be saved because a field is missing, the
+cursor goes to that field once you close the warning.
+
+While you type, **Next** above the keyboard moves the caret to the next field and **Done** closes
+the keyboard.
 
 <a id="formatting"></a>
 ## Formatting
@@ -146,6 +153,11 @@ A multiple-choice note makes one card with a question stem and options A–E, th
    empty options are left off the card.
 3. Pick the correct letter in the **Correct option** row.
 4. The optional **Explanation** appears under the correct option on the answer side.
+
+If you copied the question together with its options, paste it all into **Question**. When the option
+fields are empty and the text has at least three options written as A), B), C)…, a **Fill in the
+options** button appears above the toolbar. It puts each option in its own field, and the correct answer and
+the explanation too if the text gives them. **Undo** brings the text back until you change a field.
 
 If fewer than two options are written, no correct letter is chosen, or the letter chosen points to
 an empty option, the app shows a warning and does not save the note.
