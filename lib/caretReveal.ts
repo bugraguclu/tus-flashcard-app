@@ -19,5 +19,7 @@ export function caretRevealOffset({ offset, viewTop, viewBottom, caretTop, caret
     if (below > 0) return Math.round(offset + below);
     const above = viewTop + CARET_MARGIN - caretTop;
     if (above <= 0 || offset <= 0) return null;
+    // A line too tall for the area (a large picture) keeps showing its end, where the caret is.
+    if (caretBottom - caretTop + 2 * CARET_MARGIN > viewBottom - viewTop) return null;
     return Math.max(0, Math.round(offset - above));
 }

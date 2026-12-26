@@ -20,6 +20,13 @@ describe('keeping the typed line above the keyboard', () => {
         expect(caretRevealOffset({ ...view, offset: 0, caretTop: 105, caretBottom: 127 })).toBeNull();
     });
 
+    it('shows the end of a line taller than the area, and does not swing back', () => {
+        const once = caretRevealOffset({ ...view, offset: 40, caretTop: 200, caretBottom: 900 })!;
+        const moved = once - 40;
+        expect(moved).toBe(900 + CARET_MARGIN - 455);
+        expect(caretRevealOffset({ ...view, offset: once, caretTop: 200 - moved, caretBottom: 900 - moved })).toBeNull();
+    });
+
     it('does nothing before the form has a size', () => {
         expect(caretRevealOffset({ offset: 0, viewTop: 0, viewBottom: 0, caretTop: 10, caretBottom: 30 })).toBeNull();
     });

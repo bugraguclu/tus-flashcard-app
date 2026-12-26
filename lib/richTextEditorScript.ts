@@ -242,7 +242,9 @@ ${FIELD_PICTURE_SCRIPT}
       let box = caretBox();
       if (!box) return;
       if (followCaret && window.innerHeight) {
-        const hidden = box.bottom + 8 > window.innerHeight ? box.bottom + 8 - window.innerHeight : Math.min(0, box.top - 8);
+        // A line taller than the frame (a large picture) shows its end and is not scrolled back up.
+        const fits = box.bottom - box.top + 16 <= window.innerHeight;
+        const hidden = box.bottom + 8 > window.innerHeight ? box.bottom + 8 - window.innerHeight : (fits ? Math.min(0, box.top - 8) : 0);
         if (hidden) {
           window.scrollBy(0, hidden);
           box = caretBox() || box;
