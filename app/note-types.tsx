@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Spacing, FontSize, useThemeColors, type ColorScheme } from '../constants/theme';
+import ScreenHeader from '../components/ScreenHeader';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { ListRow } from '../components/ui/Rows';
@@ -14,10 +15,14 @@ import { isLegacyTusNoteType, type NoteType } from '../lib/models';
 import { noteCountsByType } from '../lib/noteTypeManage';
 import { useI18n } from '../hooks/useI18n';
 import { localizeNoteTypeName } from '../lib/i18n';
+import { goBackOr } from '../lib/backNavigation';
 import AddNoteTypeSheet from '../components/note-types/AddNoteTypeSheet';
 
+/** The native iPhone sheet: its grabber and a pull-down close it, so it has no close button. */
+const SHEET_PULLS_DOWN = Platform.OS === 'ios';
+
 export default function NoteTypesScreen() {
-    const { l, locale } = useI18n();
+    const { l, t, locale } = useI18n();
     const router = useRouter();
     const { collectionVersion: dataVersion, invalidateCollection: bumpDataVersion } = useCollectionInvalidation();
     const colors = useThemeColors();
@@ -36,6 +41,14 @@ export default function NoteTypesScreen() {
 
     return (
         <SafeAreaView style={styles.container}>
+            <View style={SHEET_PULLS_DOWN && styles.headerUnderGrabber}>
+                <ScreenHeader
+                    leading={SHEET_PULLS_DOWN ? 'none' : 'close'}
+                    title={t('root.noteTypes')}
+                    backAccessibilityLabel={t('common.close')}
+                    onBack={() => goBackOr(router)}
+                />
+            </View>
             <ScrollView contentContainerStyle={styles.content}>
                 <Text style={styles.help}>{l('Not türlerini, alanlarını ve kart şablonlarını düzenle. Yeni not türü hazır bir türle başlar ya da kendi türlerinden birinin kopyasıdır.', 'Edit note types, their fields and card templates. A new note type starts from a stock type or as a copy of one of yours.')}</Text>
 
@@ -77,6 +90,8 @@ export default function NoteTypesScreen() {
 function createStyles(colors: ColorScheme) {
     return StyleSheet.create({
     container: { flex: 1, backgroundColor: colors.bgPrimary },
+    // Clear of the native sheet's grabber.
+    headerUnderGrabber: { paddingTop: Spacing.md, backgroundColor: colors.bgCard },
     content: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: Spacing.lg, gap: Spacing.sm },
     help: { fontSize: FontSize.sm, color: colors.textSecondary, marginBottom: Spacing.sm },
     addButton: { marginTop: Spacing.sm, alignSelf: 'flex-start' },

@@ -31,6 +31,7 @@ import { externalLinkRejectionText } from '../lib/externalLinkRejection';
 import { alert as showAlert } from '../lib/confirm';
 import WebAppIntegrations from '../components/WebAppIntegrations';
 import { returnToDeckList } from '../lib/backNavigation';
+import { useLaunchRedirectDone } from '../components/startup/useLaunchRedirectDone';
 import { AppErrorBoundary } from '../components/startup/AppErrorBoundary';
 import { StartupGate, ThemeGate, WebDbGate } from '../components/startup/StartupGates';
 // Imported here, ahead of the router, so its `popstate` listener is added before the router's.
@@ -97,6 +98,7 @@ function AppStack() {
     // This stack also mounts when startup fails or times out, to show the startup screen; until
     // the collection is open nothing may be opened over that screen (or write beside a migration).
     const startupSucceeded = !isLoading && !startupError;
+    const launchRedirectDone = useLaunchRedirectDone();
 
     // The page's own chrome — scroll bars, native date and time inputs, the mobile address bar and
     // an installed app's title bar — follows the app's Light/Dark/System choice, as UIKit does on
@@ -120,7 +122,7 @@ function AppStack() {
     // Expo Router from also reading these URLs as screen addresses. The queue catches a failing
     // collection lookup, so a bad request cannot take the app down.
     useEffect(() => {
-        if (Platform.OS === 'web' || !startupSucceeded) return undefined;
+        if (Platform.OS === 'web' || !startupSucceeded || !launchRedirectDone) return undefined;
         return attachIncomingUrlHandler((url) => {
             const current = navigationRef.getCurrentRoute() as { name?: string } | undefined;
             const navigation = incomingUrlNavigation(url, current?.name, externalActionRoute);
@@ -134,7 +136,7 @@ function AppStack() {
             if (navigation.method === 'replace') router.replace(navigation.href as any);
             else router.push(navigation.href as any);
         });
-    }, [navigationRef, router, startupSucceeded, locale]);
+    }, [navigationRef, router, startupSucceeded, launchRedirectDone, locale]);
 
     // The web build takes reminder clicks in WebAppIntegrations, which is mounted below.
     useEffect(() => {
@@ -145,10 +147,13 @@ function AppStack() {
     useStopwatchReminderSync(startupSucceeded, locale);
 
     // A Kronometre block reminder brings the stopwatch to the front, unless it already is.
-    useEffect(() => onStopwatchAlertOpened(() => {
-        const current = navigationRef.getCurrentRoute() as { name?: string } | undefined;
-        if (current?.name !== 'stopwatch') router.push('/stopwatch' as any);
-    }), [router, navigationRef]);
+    useEffect(() => {
+        if (!launchRedirectDone) return undefined;
+        return onStopwatchAlertOpened(() => {
+            const current = navigationRef.getCurrentRoute() as { name?: string } | undefined;
+            if (current?.name !== 'stopwatch') router.push('/stopwatch' as any);
+        });
+    }, [launchRedirectDone, router, navigationRef]);
 
     return (
         <>
@@ -167,6 +172,9 @@ function AppStack() {
                     // at instead of on every editor, browser and stats screen still mounted.
                     freezeOnBlur: true,
                 }}
+                // No screen names `presentation: 'card'`: it is the default, and naming it makes iOS
+                // push the screen underneath an open sheet or full-screen form. A file opened from
+                // Files, or a Kronometre reminder, over the note editor would then open unseen.
             >
                 <Stack.Screen name="(tabs)" />
                 <Stack.Screen
@@ -175,16 +183,13 @@ function AppStack() {
                         // A screen to browse, opened from Decks: pushed like Statistics or the
                         // browser, so the back swipe works from anywhere on it. As a full-screen
                         // modal it had no gesture at all, only its close button.
-                        presentation: 'card',
                         gestureEnabled: true,
-                        gestureDirection: 'horizontal',
                         headerShown: false,
                     }}
                 />
                 <Stack.Screen
                     name="browser"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
                         headerShown: false,
                     }}
@@ -192,7 +197,6 @@ function AppStack() {
                 <Stack.Screen
                     name="settings"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
                         headerShown: false,
                     }}
@@ -200,7 +204,6 @@ function AppStack() {
                 <Stack.Screen
                     name="stats"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
                         headerShown: false,
                     }}
@@ -208,7 +211,6 @@ function AppStack() {
                 <Stack.Screen
                     name="study-calendar"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
                         headerShown: false,
                     }}
@@ -216,7 +218,6 @@ function AppStack() {
                 <Stack.Screen
                     name="stopwatch"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
                         headerShown: false,
                     }}
@@ -224,7 +225,6 @@ function AppStack() {
                 <Stack.Screen
                     name="study-analysis"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
                         headerShown: false,
                     }}
@@ -232,7 +232,6 @@ function AppStack() {
                 <Stack.Screen
                     name="study-plans"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
                         headerShown: false,
                     }}
@@ -240,7 +239,6 @@ function AppStack() {
                 <Stack.Screen
                     name="study-plan-wizard"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
                         headerShown: false,
                     }}
@@ -248,7 +246,6 @@ function AppStack() {
                 <Stack.Screen
                     name="card-plan"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
                         headerShown: false,
                     }}
@@ -256,7 +253,6 @@ function AppStack() {
                 <Stack.Screen
                     name="study-clear"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
                         headerShown: false,
                     }}
@@ -287,18 +283,14 @@ function AppStack() {
                 <Stack.Screen
                     name="import"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
-                        gestureDirection: 'horizontal',
                         headerShown: false,
                     }}
                 />
                 <Stack.Screen
                     name="export"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
-                        gestureDirection: 'horizontal',
                         headerShown: false,
                     }}
                 />
@@ -308,9 +300,7 @@ function AppStack() {
                         // Backup management is a canonical full-screen workflow. Keep it out of
                         // a nested sheet so iOS owns the horizontal back gesture and the screen's
                         // own header provides the visible back affordance.
-                        presentation: 'card',
                         gestureEnabled: true,
-                        gestureDirection: 'horizontal',
                         headerShown: false,
                     }}
                 />
@@ -319,9 +309,7 @@ function AppStack() {
                     options={{
                         // Empty Cards can delete persisted cards, so it is a distinct route with
                         // native back navigation rather than a modal embedded in Decks.
-                        presentation: 'card',
                         gestureEnabled: true,
-                        gestureDirection: 'horizontal',
                         headerShown: false,
                     }}
                 />
@@ -338,18 +326,14 @@ function AppStack() {
                 <Stack.Screen
                     name="account"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
-                        gestureDirection: 'horizontal',
                         headerShown: false,
                     }}
                 />
                 <Stack.Screen
                     name="invite"
                     options={{
-                        presentation: 'card',
                         gestureEnabled: true,
-                        gestureDirection: 'horizontal',
                         headerShown: false,
                     }}
                 />
@@ -360,12 +344,9 @@ function AppStack() {
                         ...dismissibleSheetPresentation,
                         gestureEnabled: true,
                         gestureDirection: 'vertical',
-                        headerShown: true,
-                        title: t('root.noteTypes'),
-                        headerStyle: { backgroundColor: colors.bgSecondary },
-                        headerTintColor: colors.accent,
-                        // A sheet's title is ink, as on every other sheet and screen; the tint is for controls.
-                        headerTitleStyle: { color: colors.textPrimary },
+                        // Like Card Info, it draws its own title: iOS 26 lays a sheet's native header
+                        // over the content, which hid the first lines of the list.
+                        headerShown: false,
                     }}
                 />
                 <Stack.Screen
