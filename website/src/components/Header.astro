@@ -70,7 +70,7 @@ const nextExam = exams.find((exam) => exam.days >= 0);
               {group.label}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </button>
-            <div id={`nav-panel-${group.id}`} class="nav-panel" hidden>
+            <div id={`nav-panel-${group.id}`} class="nav-panel" data-menu-motion hidden>
               <ul role="list">
                 {group.items.map((item) => (
                   <li>
@@ -181,10 +181,6 @@ const nextExam = exams.find((exam) => exam.days >= 0);
     .brand img { transition: opacity var(--motion-press) ease; }
     .brand:hover img { opacity: .82; }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .brand { transition: scale var(--motion-press) var(--motion-ease-out); }
-    .brand:active { scale: var(--motion-press-scale); opacity: 1; }
-  }
   /* Once the page moves, a soft shadow separates the sticky header from the text under it. */
   .site-header { transition: box-shadow 200ms ease-out; }
   .site-header[data-scrolled] { box-shadow: 0 1px 0 #e9ecee, 0 .5rem 1.5rem -1rem #16332e40; }
@@ -196,7 +192,7 @@ const nextExam = exams.find((exam) => exam.days >= 0);
     display: inline-flex; align-items: center; gap: .3rem; width: auto; height: auto; min-height: 2.75rem;
     padding-inline: .625rem; border-radius: .5rem; font-size: .875rem; color: #596166; white-space: nowrap;
   }
-  .nav-trigger svg { transition: rotate 150ms cubic-bezier(.23, 1, .32, 1); }
+  .nav-trigger svg { transition: rotate var(--motion-popover) var(--motion-ease-out); }
   .nav-trigger[aria-expanded="true"] svg { rotate: 180deg; }
   .nav-trigger[aria-expanded="true"], .nav-trigger[data-active], .nav-trigger[aria-current="page"] { color: #0e7469; }
   .nav-trigger[data-active], .nav-trigger[aria-current="page"] { font-weight: 600; }
@@ -218,15 +214,9 @@ const nextExam = exams.find((exam) => exam.days >= 0);
     .nav-panel a:hover { background: #f3f8f7; }
     .nav-panel a:hover strong { color: #0e7469; }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .nav-panel:not([hidden]) { animation: nav-panel-enter 180ms cubic-bezier(.23, 1, .32, 1); }
-  }
   @media (prefers-reduced-motion: reduce) {
     .nav-trigger svg { transition: none; }
-    .nav-panel:not([hidden]) { animation: nav-panel-fade 150ms ease-out; }
   }
-  @keyframes nav-panel-enter { from { opacity: 0; scale: .95; } }
-  @keyframes nav-panel-fade { from { opacity: 0; } }
   .header-actions { display: flex; align-items: center; gap: .5rem; }
   .header-actions .button-primary { white-space: nowrap; }
   .header-actions button, .drawer-heading button { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border-radius: .5rem; }
@@ -244,12 +234,6 @@ const nextExam = exams.find((exam) => exam.days >= 0);
     outline-offset: 2px;
     box-shadow: 0 0 0 4px #fff;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    #mobile-nav-open, #mobile-nav-close, #site-search-open {
-      transition: scale var(--motion-press) var(--motion-ease-out);
-    }
-    #mobile-nav-open:active, #mobile-nav-close:active, #site-search-open:active { scale: var(--motion-press-scale); }
-  }
   .drawer-heading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid #dde1e4; }
   .drawer-heading h2 { font-weight: 600; font-size: 1.125rem; letter-spacing: -.03em; }
   .mobile-drawer nav { padding-block: .5rem 2rem; }
@@ -259,6 +243,7 @@ const nextExam = exams.find((exam) => exam.days >= 0);
   .drawer-group summary::after {
     content: ""; width: .5rem; height: .5rem; margin-right: .375rem;
     border-right: 2px solid #596166; border-bottom: 2px solid #596166; rotate: 45deg; translate: 0 -.125rem;
+    transition: rotate var(--motion-popover) var(--motion-ease-out), translate var(--motion-popover) var(--motion-ease-out);
   }
   .drawer-group[open] summary::after { rotate: 225deg; translate: 0 .125rem; }
   .drawer-group ul { padding-block: .25rem .5rem; border-bottom: 1px solid #e9ecee; }
@@ -302,6 +287,10 @@ const nextExam = exams.find((exam) => exam.days >= 0);
 <script>
   import { dialogMotion } from '../lib/dialogMotion';
   import '../scripts/examCountdown';
+
+  // iPhone Safari applies :active, the press feedback of motion.css, only on a page that listens
+  // for touches.
+  document.addEventListener('touchstart', () => {}, { passive: true });
 
   // Desktop menu groups: a click opens one panel, Escape, a click elsewhere or
   // moving focus out of the group closes it. From the keyboard, Down or Up on a

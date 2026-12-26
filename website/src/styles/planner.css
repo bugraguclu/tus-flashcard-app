@@ -87,7 +87,7 @@
 /* Stage preset cards */
 .preset-card {
   position: relative;
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transition: border-color var(--motion-press) ease, background-color var(--motion-press) ease;
 }
 .preset-card:has([data-preset-btn][aria-pressed="true"]) {
   border-color: #0e7469;
@@ -99,29 +99,13 @@
     border-color: #14998a;
   }
 }
-.preset-apply-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: 2.75rem;
-  padding: 0.5rem 0.875rem;
-  border-radius: 0.5rem;
-  border: 1px solid #0e7469;
-  background: #ffffff;
-  color: #0e7469;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease;
-}
 .preset-apply-btn[aria-pressed="true"] {
-  background: #24292c;
-  border-color: #24292c;
+  background: var(--action);
+  border-color: var(--action);
   color: #ffffff;
 }
 @media (hover: hover) and (pointer: fine) {
-  .preset-apply-btn:hover { border-color: #7d878d; }
-  .preset-apply-btn[aria-pressed="true"]:hover { background: #344344; }
+  .preset-apply-btn[aria-pressed="true"]:not(:disabled):hover { background: var(--action-hover); border-color: var(--action-hover); }
 }
 .seg-radio-sub {
   font-size: 0.875rem;
@@ -167,7 +151,6 @@ button[data-exam-quick][aria-pressed="true"] {
   text-align: center;
   cursor: pointer;
   user-select: none;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .seg-radio-label:hover {
@@ -199,7 +182,6 @@ input[type="radio"]:focus-visible + .seg-radio-label {
   color: #24292c;
   font-size: 0.875rem;
   cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease;
 }
 .course-check-label:has(input:checked) {
   border-color: #0e7469;
@@ -211,7 +193,7 @@ input[type="radio"]:focus-visible + .seg-radio-label {
   display: none;
 }
 .details-chevron {
-  transition: transform 180ms ease;
+  transition: transform var(--motion-popover-exit) var(--motion-ease-in-out);
 }
 .planner-details[open] .details-chevron {
   transform: rotate(180deg);
@@ -362,7 +344,6 @@ input[type="radio"]:focus-visible + .seg-radio-label {
 /* Plan actions: the app first, then the ways to take the plan along */
 .plan-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .plan-restored:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.25rem; }
-.plan-reset { min-block-size: 2.75rem; padding-inline: 0.25rem; font-weight: 600; color: #0e7469; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
 /* Phones: the running result under the settings */
 .plan-peek { display: none; }
@@ -436,7 +417,7 @@ input[type="radio"]:focus-visible + .seg-radio-label {
   overflow-wrap: anywhere;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 160ms ease, translate 160ms ease;
+  transition: opacity var(--motion-popover) var(--motion-ease-out), translate var(--motion-popover) var(--motion-ease-out);
 }
 .copy-btn[data-copied] + .copy-tip,
 .copy-btn[data-failed] + .copy-tip {

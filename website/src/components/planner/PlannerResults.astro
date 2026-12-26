@@ -191,16 +191,16 @@ const defaultInspectStyle = `--attr-min:1;--attr-max:${initial.input.days};--con
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
-        <div class="inline-flex rounded-lg border border-line bg-surfaceSoft p-0.5" role="group" aria-label="Grafik birimi">
+        <div class="segmented" role="group" aria-label="Grafik birimi">
           <div>
             <input type="radio" id="unit-cards" name="plan-unit" value="cards" class="visually-hidden" checked />
-            <label for="unit-cards" class="seg-radio-label border-0 min-h-[2.75rem] px-3 py-1 text-sm rounded-lg">
+            <label for="unit-cards">
               Kart
             </label>
           </div>
           <div>
             <input type="radio" id="unit-minutes" name="plan-unit" value="minutes" class="visually-hidden" />
-            <label for="unit-minutes" class="seg-radio-label border-0 min-h-[2.75rem] px-3 py-1 text-sm rounded-lg">
+            <label for="unit-minutes">
               Dakika
             </label>
           </div>

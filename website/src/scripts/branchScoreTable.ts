@@ -273,10 +273,12 @@ export function initBranchScoreTable(root: HTMLElement) {
     openDrop = d;
     d.menu.hidden = false;
     d.btn.setAttribute('aria-expanded', 'true');
+    // Its full width: the box itself is still at 95%, growing in from the corner it hangs from.
     const rect = d.menu.getBoundingClientRect();
+    const width = d.menu.offsetWidth;
     if (d.menu.classList.contains('st-menu-end')) {
-      if (rect.left < 8) d.menu.classList.add('st-menu-start');
-    } else if (rect.right > window.innerWidth - 8) d.menu.classList.add('st-menu-flip');
+      if (rect.right - width < 8) d.menu.classList.add('st-menu-start');
+    } else if (rect.left + width > window.innerWidth - 8) d.menu.classList.add('st-menu-flip');
     (d.menu.querySelector<HTMLInputElement>('input:checked') ?? d.menu.querySelector<HTMLInputElement>('input'))?.focus();
   }
   for (const d of drops) {

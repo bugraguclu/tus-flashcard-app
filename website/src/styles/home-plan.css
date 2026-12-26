@@ -21,12 +21,14 @@
 .pa .pa-alt { margin-top: 10px; max-width: 560px; font: 500 16.5px/1.45 var(--yazi); color: var(--ikincil); }
 .pa .aktar-not { margin-top: 12px; padding-top: 12px; border-top: var(--c) solid var(--ayrac); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; font: 500 13px/1.38 var(--yazi); color: var(--ikincil); }
 .pa .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 22px; border-radius: var(--r); background: var(--yesil); color: #fff; border: var(--c) solid var(--yesil-k); box-shadow: 0 2px 0 var(--yesil-k); font: 700 16.5px/1 var(--yazi); letter-spacing: -.1px; white-space: nowrap; transition: transform .08s, box-shadow .08s, background .2s, color .2s; }
+/* These sink onto their edge, so they keep their full colour under the finger (motion.css). */
+.pa :is(.btn, .ikincil, .cip, .sec, .dilim):not(:disabled):not([aria-disabled="true"]):active { opacity: 1; }
 .pa .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 var(--yesil-k); }
 .pa .btn:disabled { background: var(--zemin-k); color: #8e949a; border-color: #cfcabd; box-shadow: 0 2px 0 #cfcabd; cursor: default; }
 .pa .ikincil { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--beyaz); color: var(--murekkep); border: var(--c) solid var(--murekkep); box-shadow: 0 2px 0 var(--murekkep); font: 700 14.5px/1.15 var(--yazi); text-align: left; transition: transform .08s, box-shadow .08s; }
 .pa .ikincil:active { transform: translateY(2px); box-shadow: 0 0 0 var(--murekkep); }
 .pa .duz { background: none; border: 0; padding: 0; font: 600 14px/1 var(--yazi); color: var(--ikincil); text-decoration: underline; text-decoration-color: var(--ayrac); text-underline-offset: 4px; }
-.pa .duz:hover { color: var(--murekkep); }
+@media (hover: hover) and (pointer: fine) { .pa .duz:hover { color: var(--murekkep); } }
 .pa .duzen { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 44px; align-items: start; margin-top: 36px; }
 .pa .yoldas { position: sticky; top: calc(var(--site-header-height, 0px) + 24px); display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .pa .balon { position: relative; width: 100%; background: var(--beyaz); border: var(--c) solid var(--murekkep); border-radius: 16px; padding: 16px 20px 17px; display: flex; flex-direction: column; gap: 6px; text-align: center; min-height: 112px; justify-content: center; }
@@ -109,7 +111,7 @@
 .pa .ders.secili b { color: var(--murekkep); font-weight: 700; }
 .pa .ders.secili em { color: var(--ikincil); }
 .pa .ders.secili .kutu { background: var(--yesil); border-color: var(--yesil-k); color: #fff; }
-.pa .ders:hover b { color: var(--murekkep); }
+@media (hover: hover) and (pointer: fine) { .pa .ders:hover b { color: var(--murekkep); } }
 .pa .ayar-kutu { margin-top: 16px; padding: 16px 18px 10px; border: var(--c) solid var(--ayrac); border-radius: var(--r); }
 .pa .ayar-bas { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .pa .rakam.buyuk { font: 700 44px/1 var(--yazi); letter-spacing: -1.5px; white-space: nowrap; }
@@ -189,8 +191,8 @@
 .pa .araclar ul { display: flex; flex-wrap: wrap; gap: 10px 26px; flex: 1; }
 .pa .araclar a { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; font: 600 14.5px/1.2 var(--yazi); color: var(--murekkep); text-decoration: underline; text-decoration-color: var(--ayrac); text-underline-offset: 5px; }
 .pa .araclar a .ikon { width: 15px; height: 15px; color: var(--yesil); transition: transform .18s var(--cik); }
-.pa .araclar a:hover { text-decoration-color: var(--murekkep); }
-.pa .araclar a:hover .ikon { transform: translateX(3px); }
+@media (hover: hover) and (pointer: fine) { .pa .araclar a:hover { text-decoration-color: var(--murekkep); } }
+@media (hover: hover) and (pointer: fine) { .pa .araclar a:hover .ikon { transform: translateX(3px); } }
 @media (max-width: 1099px) {
   .pa .duzen { grid-template-columns: 240px minmax(0, 1fr); gap: 28px; }
   .pa .ayi { width: 200px; height: 200px; }

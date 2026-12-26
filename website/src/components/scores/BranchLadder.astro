@@ -18,7 +18,7 @@ const at = rows.length - reached;
         <strong class="text-ink">{formatNumber(score, 1)} puan</strong>, 2026/2’deki {rows.length} dalın {reached} tanesinde en küçük yerleştirme puanının üstündedir.
       </p>
     </div>
-    <div class="ladder-seg" role="group" aria-label="Karşılaştırılacak puan">
+    <div class="segmented flex-none" role="group" aria-label="Karşılaştırılacak puan">
       <button type="button" data-ladder-type="k" aria-pressed="true">Klinik puanı</button>
       <button type="button" data-ladder-type="t" aria-pressed="false">Temel puanı</button>
     </div>
@@ -61,9 +61,6 @@ const at = rows.length - reached;
 </section>
 
 <style>
-  .ladder-seg { display: inline-flex; flex: none; border: 1px solid #c5cbcf; border-radius: var(--action-radius); padding: 2px; }
-  .ladder-seg button { min-height: 2.75rem; padding-inline: 1rem; border-radius: .375rem; font-size: .875rem; font-weight: 600; color: #596166; cursor: pointer; }
-  .ladder-seg button[aria-pressed="true"] { background: #0e7469; color: #fff; }
   .ladder { width: 100%; border-collapse: collapse; border-block: 1px solid #dde1e4; font-size: .875rem; font-variant-numeric: tabular-nums; }
   .ladder th, .ladder td { padding: .625rem .75rem; text-align: right; border-bottom: 1px solid #e9ecee; }
   .ladder th:first-child { text-align: left; padding-inline-start: 0; }

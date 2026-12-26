@@ -75,7 +75,7 @@ const presetCards = PLANNER_PRESETS.map((preset) => {
                 type="button"
                 data-preset-btn={preset.id}
                 aria-pressed={isDefault ? 'true' : 'false'}
-                class="preset-apply-btn button-secondary w-full"
+                class="preset-apply-btn button-secondary button-compact w-full"
               >
                 {isDefault ? 'Seçili' : 'Profili uygula'}
               </button>
@@ -91,7 +91,7 @@ const presetCards = PLANNER_PRESETS.map((preset) => {
       <p class="mt-2 text-inkMuted leading-relaxed">Bir ayar değiştirildiğinde plan hemen yeniden hesaplanmaktadır.</p>
       <p class="plan-restored mt-3 text-sm text-ink" data-plan-restored hidden>
         Bu tarayıcıda en son kurulan plan açılmıştır.
-        <button type="button" class="plan-reset" data-plan-reset>Baştan başla</button>
+        <button type="button" class="text-link px-1" data-plan-reset>Baştan başla</button>
       </p>
 
       <div class="mt-6 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 lg:gap-8 items-start">

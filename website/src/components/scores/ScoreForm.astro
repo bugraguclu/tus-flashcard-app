@@ -9,7 +9,7 @@ const tests = [
 ];
 const net = (d: number, y: number) => (d - y / 4).toFixed(2).replace('.', ',');
 ---
-<div class="score-seg" role="group" aria-label="Giriş şekli">
+<div class="segmented" role="group" aria-label="Giriş şekli">
   <button type="button" data-calc-mode="genel" aria-pressed="true">Toplam gir</button>
   <button type="button" data-calc-mode="ders" aria-pressed="false">Ders ders gir</button>
 </div>
@@ -69,10 +69,6 @@ const net = (d: number, y: number) => (d - y / 4).toFixed(2).replace('.', ',');
 <p data-score-example class="mt-3 text-xs text-inkMuted">Kutulardaki sayılar örnektir.</p>
 
 <style>
-  .score-seg { display: inline-flex; border: 1px solid #c5cbcf; border-radius: var(--action-radius); padding: 2px; }
-  .score-seg button { min-height: 2.75rem; padding-inline: 1rem; border-radius: .375rem; font-size: .875rem; font-weight: 600; color: #596166; cursor: pointer; }
-  .score-seg button[aria-pressed="true"] { background: #0e7469; color: #fff; }
-  @media (hover: hover) and (pointer: fine) { .score-seg button[aria-pressed="false"]:hover { color: #24292c; } }
   .score-input {
     width: 100%; min-height: 2.75rem; padding-inline: .75rem; border: 1px solid #c5cbcf; border-radius: var(--action-radius);
     background: #fff; font-size: 1rem; font-weight: 600; color: #24292c; font-variant-numeric: tabular-nums;

@@ -6,9 +6,9 @@ html {
   --site-topbar-height: 2.25rem;
   --site-nav-height: 4.5rem;
   --site-header-height: calc(var(--site-topbar-height) + var(--site-nav-height));
-  --action: #24292c;
-  --action-hover: #111719;
-  --action-radius: .5rem;
+  --action: #0e7469;
+  --action-hover: #0b5e55;
+  --action-radius: .75rem;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -22,7 +22,8 @@ body {
   color: #24292c;
   background: #ffffff;
   overflow-wrap: anywhere;
-  -webkit-tap-highlight-color: rgba(14, 116, 105, 0.14);
+  /* Every control dims or sinks under the finger (motion.css); a grey flash over it adds nothing. */
+  -webkit-tap-highlight-color: transparent;
   line-height: 1.6;
 }
 
@@ -57,7 +58,7 @@ table { overflow-wrap: normal; }
 :where(h1, h2, h3, h4) { text-wrap: balance; }
 :where(main p, main li, main dd, figcaption) { text-wrap: pretty; }
 .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; font-weight: 500; color: #0e7469; text-decoration: underline; text-underline-offset: 4px; }
-.text-link:hover { color: #0b5e55; }
+@media (hover: hover) and (pointer: fine) { .text-link:hover { color: #0b5e55; } }
 /* Inside a sentence a link follows the line: a 44px box there would push the lines apart. */
 p .text-link { display: inline; min-height: 0; font-size: inherit; font-weight: inherit; }
 select {
@@ -85,8 +86,13 @@ select {
 
 /* Shared surfaces stay quiet; content and controls carry the hierarchy. */
 .hero-bg { background: #fff; }
-.lift { transition: border-color 160ms ease; }
-.button-primary, .button-secondary {
+.lift { transition: border-color var(--motion-press) ease; }
+/* The site's one set of buttons, in the app's teal and with its 12 px corner
+   (components/ui/Button.tsx). `button-primary` is a section's main action and
+   `button-secondary` its companion; `button-on-dark` and `button-on-dark-outline` are the same
+   pair on a teal or photo ground; `button-compact` is the size inside a card or a toolbar. How
+   they answer a press is in motion.css. */
+.button-primary, .button-secondary, .button-on-dark, .button-on-dark-outline {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   min-height: 3rem; max-width: 100%; padding: .75rem 1.25rem;
   border: 1px solid transparent; border-radius: var(--action-radius);
@@ -95,14 +101,49 @@ select {
 }
 .button-primary { background: var(--action); color: #fff; }
 .button-secondary { background: #fff; color: #24292c; border-color: #c5cbcf; }
-.button-primary:active { background: var(--action-hover); }
-.button-secondary:active { background: #f3f5f6; }
-.button-primary:disabled, .button-secondary:disabled { opacity: .5; cursor: default; }
+.button-on-dark { background: #fff; color: #0b5e55; }
+.button-on-dark-outline { border-color: rgb(255 255 255 / .6); color: #fff; }
+.button-compact { min-height: 2.75rem; padding: .5rem 1rem; font-size: .875rem; }
+.button-primary:disabled, .button-secondary:disabled { opacity: .45; cursor: default; }
 button { touch-action: manipulation; }
 button:disabled { cursor: default; }
 @media (hover: hover) and (pointer: fine) {
   .button-primary:not(:disabled):hover { background: var(--action-hover); }
   .button-secondary:not(:disabled):hover { border-color: #596166; background: #f8f9fa; }
+  .button-on-dark:hover { background: #e4f4f1; }
+  .button-on-dark-outline:hover { background: rgb(255 255 255 / .12); }
+}
+
+/* Two or three views of the same content, as the app's SegmentedControl: a grey track with the
+   chosen segment raised in white, which slides to a new choice. The direct children are the
+   segments: buttons with aria-pressed, or a box holding a visually hidden radio and its label. */
+.segmented {
+  --count: 2; --chosen: 0;
+  position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  inline-size: fit-content; max-width: 100%; padding: 2px; border-radius: .5rem; background: #f1f3f4;
+}
+.segmented:has(> :nth-child(3)) { --count: 3; }
+.segmented:has(> :nth-child(2):is([aria-pressed="true"], :has(:checked))) { --chosen: 1; }
+.segmented:has(> :nth-child(3):is([aria-pressed="true"], :has(:checked))) { --chosen: 2; }
+.segmented::before {
+  content: ""; position: absolute; inset-block: 2px; inset-inline-start: 2px;
+  inline-size: calc((100% - 4px) / var(--count)); border-radius: .375rem;
+  background: #fff; box-shadow: 0 1px 3px rgb(36 41 44 / .18);
+  translate: calc(100% * var(--chosen)) 0;
+  transition: translate var(--motion-move) var(--motion-ease-in-out);
+}
+.segmented > button, .segmented label {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  inline-size: 100%; min-height: 2.75rem; padding: .25rem 1rem; border-radius: .375rem;
+  font-size: .875rem; font-weight: 500; line-height: 1.25; text-align: center; color: #596166; cursor: pointer;
+}
+.segmented > [aria-pressed="true"], .segmented :checked + label { color: #24292c; font-weight: 600; }
+.segmented :focus-visible + label { outline: 3px solid #0e7469; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .segmented > button:hover, .segmented label:hover { color: #24292c; }
+}
+@media (forced-colors: active) {
+  .segmented > [aria-pressed="true"], .segmented :checked + label { outline: 2px solid; outline-offset: -4px; }
 }
 
 .nav-link { position: relative; }
@@ -162,7 +203,7 @@ button:disabled { cursor: default; }
 
 @media (prefers-reduced-motion: no-preference) {
   .faq summary::before {
-    transition: rotate 0.2s ease;
+    transition: rotate var(--motion-popover-exit) var(--motion-ease-in-out);
   }
 }
 
@@ -185,7 +226,7 @@ dialog::backdrop {
 }
 
 /* ── Search field shared styles ────────────────────────────────────────────── */
-.search-field { transition: border-color 180ms ease; }
+.search-field { transition: border-color var(--motion-press) ease; }
 .search-field:focus-within {
   border-color: #0e7469;
   outline: 2px solid #0e7469;
@@ -285,8 +326,10 @@ dialog::backdrop {
 input:is([type="date"], [type="time"], [type="datetime-local"]):focus-within {
   outline: 3px solid #0e7469;
   outline-offset: 2px;
-  border-radius: 4px;
 }
+/* The ring follows a control's own corners; only a bare link in a text gets rounded ones here.
+   Setting them on every focused control redrew a button's corners as the keyboard reached it. */
+:where(a:focus-visible) { border-radius: 4px; }
 
 /* Coarse pointer touch target floor */
 @media (pointer: coarse) {
@@ -317,7 +360,7 @@ input:is([type="date"], [type="time"], [type="datetime-local"]):focus-within {
    buttons and toggles are controls: a double-click or a long press must not paint them blue,
    and dragging one must not lift a ghost image off the page. */
 ::selection { background: #c9e8e2; color: #0b2e2a; }
-:where(button, .button-primary, .button-secondary, summary, [role="tab"], label:has(> input[type="radio"], > input[type="checkbox"]), .brand, .footer-brand, .nav-trigger, .nav-panel a, .drawer-link, .drawer-group summary) {
+:where(button, .button-primary, .button-secondary, .button-on-dark, .button-on-dark-outline, summary, [role="tab"], label:has(> input[type="radio"], > input[type="checkbox"]), .brand, .footer-brand, .nav-trigger, .nav-panel a, .drawer-link, .drawer-group summary) {
   -webkit-user-select: none;
   user-select: none;
 }
@@ -325,15 +368,10 @@ input:is([type="date"], [type="time"], [type="datetime-local"]):focus-within {
 :where(img, svg):not([data-allow-media-copy], [data-allow-media-copy] *) { -webkit-user-drag: none; }
 :where(.brand, .footer-brand) img { pointer-events: none; }
 
-/* A link answers a press the way a button does: it dims at once and comes back when the
-   finger lifts. Buttons keep their own fill and scale (motion.css). */
-:where(a:not(.button-primary, .button-secondary)) { transition: opacity var(--motion-press) ease, color var(--motion-press) ease; }
-:where(a:not(.button-primary, .button-secondary)):active { opacity: .64; transition-duration: 0s; }
-
 /* Pages hand over with a short cross-fade instead of a white flash; the header stays put. */
 @view-transition { navigation: auto; }
 .site-header { view-transition-name: site-header; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; animation-timing-function: ease-out; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--motion-popover-exit); animation-timing-function: var(--motion-ease-out); }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
@@ -344,7 +382,7 @@ input:is([type="date"], [type="time"], [type="datetime-local"]):focus-within {
   html { scroll-padding-top: 0; }
   body { background: #fff; color: #000; font-size: 11pt; line-height: 1.5; }
   .site-header, .site-footer, .skip-link, dialog, .guide-toc-bar, [data-print="hide"],
-  .button-primary, .button-secondary, #site-search { display: none !important; }
+  .button-primary, .button-secondary, .button-on-dark, .button-on-dark-outline, #site-search { display: none !important; }
   main { padding: 0 !important; }
   section { padding-block: 10pt !important; border: 0 !important; background: #fff !important; }
   h1, h2, h3 { break-after: avoid; color: #000 !important; }

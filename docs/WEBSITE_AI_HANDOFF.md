@@ -4,6 +4,22 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **İçerik & kanıt sözleşmesi:** `docs/WEBSITE_CONTENT_RULES.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 26 Aralık 2026 — Uygulamayla ortak düğme ve hareket dili
+
+- Basma hareketi tek yerdedir: `src/styles/motion.css`. Yüzü olan düğme (dolgulu ya da çerçeveli) %97'ye iner ve
+  %85'e solar; yüzü olmayan (satır, metin, simge, bağlantı) yalnızca %60'a solar. Sayılar uygulamanın
+  `lib/motion.ts` dosyasından `Layout.astro` ile gelir. Yeni bir yüz, dosyadaki iki listeye birlikte eklenir;
+  bileşen kendi `:active` kuralını yazmaz.
+- Düğmeler: `button-primary`, `button-secondary`, koyu zeminde `button-on-dark` ve `button-on-dark-outline`, küçük boy
+  için `button-compact`. Birkaç görünümden biri seçiliyorsa `.segmented` (uygulamadaki `SegmentedControl`).
+- Ana düğme uygulamanın yeşili (`#0e7469`) ve 12 px köşesidir (`--action`, `--action-hover`, `--action-radius`); açılış ve
+  fiyat düğmeleri de aynı köşeyi kullanır. 23 Kasım'daki koyu düğme ve 8 px köşe kararı kalktı (ürün sahibi, 26 Aralık 2026).
+- Düğmesinden açılan menü `data-menu-motion` alır: %95'ten 200 ms'de büyür, 160 ms'de kapanır. Yalnızca `hidden`
+  özniteliğiyle açılıp kapanır.
+- `:hover` kuralları yalnızca `@media (hover: hover) and (pointer: fine)` içindedir; dokunmatik ekranda takılı kalmaz.
+- Ana sayfadaki plan asistanı (`.pa`) uygulamanın karşılama akışını yansıttığı için kendi 2 piksellik basışını korur.
+- Koruma testi: `website/scripts/designMotion.test.ts` (`npm run verify` içinde).
+
 ## 26 Aralık 2026 — Uygulamaya bağlanan plan ve dal karşılaştırma
 
 - `/calisma-plani/`: görünen ayarlar üçe indi (süre, kartlar, günlük çalışma); kalanlar "Diğer ayarlar" altında,

@@ -106,10 +106,6 @@ const legalLinks = FOOTER_LEGAL_IDS.map(page).filter((p) => p.published);
     .footer-brand img { transition: opacity var(--motion-press) ease; }
     .footer-brand:hover img { opacity: .8; }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .footer-brand { transition: scale var(--motion-press) var(--motion-ease-out); }
-    .footer-brand:active { scale: var(--motion-press-scale); opacity: 1; }
-  }
   .footer-about p { margin-top: .5rem; font-size: .9375rem; line-height: 1.5; }
   .footer-social { display: flex; gap: .25rem; }
   .footer-social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: #fff; }
@@ -158,7 +154,7 @@ const legalLinks = FOOTER_LEGAL_IDS.map(page).filter((p) => p.published);
     .footer-disclaimer::before { content: none; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .footer-col h2 i { transition: rotate 150ms cubic-bezier(.23, 1, .32, 1); }
+    .footer-col h2 i { transition: rotate var(--motion-popover) var(--motion-ease-out); }
   }
 </style>
 <script>

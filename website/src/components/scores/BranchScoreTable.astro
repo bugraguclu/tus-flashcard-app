@@ -79,7 +79,7 @@ const CHECK_SVG =
           <span data-st-drop-label>Dönem</span>
           <Fragment set:html={CHEV_SVG} />
         </button>
-        <div id="st-menu-period" class="st-menu" data-st-menu hidden>
+        <div id="st-menu-period" class="st-menu" data-st-menu data-menu-motion hidden>
           <fieldset>
             <legend class="sr-only">Dönem</legend>
             <label class="st-opt"><input class="st-radio" type="radio" name="st-period" value="all" checked /><Fragment set:html={CHECK_SVG} />Tümü<span class="st-opt-n" data-st-n>{total}</span></label>
@@ -96,7 +96,7 @@ const CHECK_SVG =
             <span data-st-drop-label>{m.label}</span>
             <Fragment set:html={CHEV_SVG} />
           </button>
-          <div id={`st-menu-${m.key}`} class="st-menu" data-st-menu hidden>
+          <div id={`st-menu-${m.key}`} class="st-menu" data-st-menu data-menu-motion hidden>
             <fieldset>
               <legend class="sr-only">{m.label}</legend>
               <label class="st-opt"><input class="st-radio" type="radio" name={`st-${m.key}`} value="" checked /><Fragment set:html={CHECK_SVG} />Tümü<span class="st-opt-n" data-st-n></span></label>
@@ -122,7 +122,7 @@ const CHECK_SVG =
           <span data-st-drop-label>Sırala</span>
           <Fragment set:html={CHEV_SVG} />
         </button>
-        <div id="st-menu-sort" class="st-menu st-menu-end" data-st-menu hidden>
+        <div id="st-menu-sort" class="st-menu st-menu-end" data-st-menu data-menu-motion hidden>
           <fieldset>
             <legend class="sr-only">Sırala</legend>
             {SORT_OPTIONS.map(([v, l]) => (
@@ -253,7 +253,6 @@ const CHECK_SVG =
     cursor: pointer;
     white-space: nowrap;
   }
-  .st-drop-btn:hover,
   .st-drop-btn[aria-expanded='true'] {
     box-shadow: inset 0 0 0 1px theme('colors.tealGraphic');
   }
@@ -263,10 +262,10 @@ const CHECK_SVG =
     box-shadow: inset 0 0 0 1px theme('colors.tealGraphic');
   }
   :global(.st-chev) {
-    transition: transform var(--motion-popover, 200ms) var(--motion-ease-out, ease-out);
+    transition: rotate var(--motion-popover) var(--motion-ease-out);
   }
   .st-drop-btn[aria-expanded='true'] :global(.st-chev) {
-    transform: rotate(180deg);
+    rotate: 180deg;
   }
   .st-menu {
     position: absolute;
@@ -294,17 +293,6 @@ const CHECK_SVG =
     right: auto;
     transform-origin: top left;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .st-menu:not([hidden]) {
-      animation: st-menu-in var(--motion-popover, 200ms) var(--motion-ease-out, ease-out);
-    }
-  }
-  @keyframes st-menu-in {
-    from {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-  }
   .st-opt {
     position: relative;
     display: flex;
@@ -319,9 +307,6 @@ const CHECK_SVG =
     cursor: pointer;
     white-space: nowrap;
     user-select: none;
-  }
-  .st-opt:hover {
-    background: theme('colors.surfaceSoft');
   }
   /* The radio stays in the page for keyboards and screen readers; the row and the check mark show it. */
   .st-radio {
@@ -412,9 +397,6 @@ const CHECK_SVG =
     z-index: 1;
     box-shadow: inset -1px 0 0 theme('colors.lineLight');
   }
-  tbody tr:hover > * {
-    background: theme('colors.surfaceSoft');
-  }
   .st-sort {
     display: flex;
     width: 100%;
@@ -426,9 +408,6 @@ const CHECK_SVG =
     color: inherit;
     text-align: inherit;
     cursor: pointer;
-  }
-  .st-sort:hover {
-    color: theme('colors.ink');
   }
   .st-sort:focus-visible {
     outline: 2px solid theme('colors.teal');
@@ -460,17 +439,30 @@ const CHECK_SVG =
     color: theme('colors.inkMuted');
     cursor: pointer;
   }
-  .st-link:hover {
-    color: theme('colors.tealDark');
-  }
   .st-link:focus-visible {
     outline: 2px solid theme('colors.teal');
     outline-offset: -4px;
     border-radius: 0.375rem;
   }
   .st-link:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
     cursor: default;
+  }
+  /* Only under a mouse: a finger's hover would stay on after the tap. */
+  @media (hover: hover) and (pointer: fine) {
+    .st-drop-btn:hover {
+      box-shadow: inset 0 0 0 1px theme('colors.tealGraphic');
+    }
+    .st-opt:hover,
+    tbody tr:hover > * {
+      background: theme('colors.surfaceSoft');
+    }
+    .st-sort:hover {
+      color: theme('colors.ink');
+    }
+    .st-link:hover {
+      color: theme('colors.tealDark');
+    }
   }
   @media (max-width: 639px) {
     .st-sticky {

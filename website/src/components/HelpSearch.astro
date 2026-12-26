@@ -24,7 +24,7 @@ const inputId = id === 'faq' ? 'faq-q' : 'help-filter';
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
     </button>
   </div>
-  <div data-search-drop class="help-search-drop" hidden>
+  <div data-search-drop class="help-search-drop" data-menu-motion hidden>
     <div id={`${id}-results`} role="listbox" aria-label="Eşleşen sonuçlar" data-search-results></div>
     <div data-search-empty class="help-search-empty" hidden>
       <p>Sonuç bulunamadı</p>
@@ -60,7 +60,7 @@ const inputId = id === 'faq' ? 'faq-q' : 'help-filter';
   .help-search-field input::placeholder { color: #596166; }
   .help-search-field input::-webkit-search-cancel-button { -webkit-appearance: none; }
   [data-search-clear] { display: grid; place-items: center; flex: 0 0 2.75rem; min-height: 2.75rem; margin-inline-end: -.625rem; border-radius: .5rem; color: #596166; }
-  .help-search-drop { position: absolute; z-index: 20; inset-inline: 0; top: calc(100% + .5rem); border: 1px solid #dde1e4; border-radius: 1rem; background: #fff; box-shadow: 0 8px 24px rgb(36 41 44 / .12); overflow: hidden; }
+  .help-search-drop { transform-origin: top center; position: absolute; z-index: 20; inset-inline: 0; top: calc(100% + .5rem); border: 1px solid #dde1e4; border-radius: 1rem; background: #fff; box-shadow: 0 8px 24px rgb(36 41 44 / .12); overflow: hidden; }
   [data-search-results] { max-height: 55vh; max-height: 55dvh; overflow: auto; overscroll-behavior: contain; padding: .5rem; }
   [data-search-results] :global([role="option"]) { display: grid; align-content: center; width: 100%; min-height: 2.75rem; padding: .625rem; border-radius: .75rem; text-align: left; color: #24292c; }
   [data-search-results] :global([role="option"][aria-selected="true"]) { background: #e4f4f1; }

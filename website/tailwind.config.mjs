@@ -57,6 +57,9 @@ export default {
         section: [fluid(26, 36), { lineHeight: fluid(32, 42) }],
         subsection: [fluid(22, 28), { lineHeight: fluid(28, 34) }],
       },
+      // `transition` utilities run on the app's press clock (lib/motion.ts, Layout.astro).
+      transitionDuration: { DEFAULT: 'var(--motion-press)' },
+      transitionTimingFunction: { DEFAULT: 'var(--motion-ease-out)' },
       letterSpacing: { tightest: '-0.02em' },
       maxWidth: { content: '1168px' },
     },

@@ -15,7 +15,7 @@ import '../styles/motion.css';
 import '../styles/dialog-motion.css';
 import '../styles/disclosure-motion.css';
 
-import { MotionCurve, MotionDuration, PRESS_SCALE, POPOVER_START_SCALE, exitDuration } from '../../../lib/motion';
+import { MotionCurve, MotionDuration, PRESS_OPACITY, PRESS_SCALE, POPOVER_START_SCALE, exitDuration } from '../../../lib/motion';
 
 // Share the iPhone app's motion vocabulary; no second set of timings to maintain.
 const motionVariables = `:root, dialog::backdrop {
@@ -23,6 +23,8 @@ const motionVariables = `:root, dialog::backdrop {
   --motion-ease-in-out: cubic-bezier(${MotionCurve.easeInOut.join(',')});
   --motion-press: ${MotionDuration.press}ms;
   --motion-press-scale: ${PRESS_SCALE};
+  --motion-press-face: ${PRESS_OPACITY.face};
+  --motion-press-plain: ${PRESS_OPACITY.plain};
   --motion-popover: ${MotionDuration.popover}ms;
   --motion-popover-exit: ${exitDuration(MotionDuration.popover)}ms;
   --motion-popover-scale: ${POPOVER_START_SCALE};

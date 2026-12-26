@@ -42,7 +42,7 @@ html:has(.guide-toc-bar) {
   font-weight: 500;
   color: #596166;
   white-space: nowrap;
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  transition: color var(--motion-press) ease, background-color var(--motion-press) ease, border-color var(--motion-press) ease, opacity var(--motion-press) var(--motion-ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -343,24 +343,7 @@ html:has(.guide-toc-bar) {
   }
 }
 
-/* ── Modern Accordion progressive disclosure (MWG accordion guide) ───────── */
-.guide-faq details::details-content {
-  interpolate-size: allow-keywords;
-  overflow: clip;
-  contain: layout;
-}
-.guide-faq details:not([open])::details-content {
-  block-size: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .guide-faq details::details-content {
-    transition: block-size, content-visibility, display;
-    transition-duration: 0.25s;
-    transition-timing-function: ease-in-out;
-    transition-behavior: allow-discrete;
-  }
-}
-
+/* The FAQ's opening and closing motion is disclosure-motion.css, as on every page. */
 [data-faq-toggle-all][aria-expanded="true"] .label-expand,
 [data-faq-toggle-all][aria-expanded="false"] .label-collapse {
   display: none;

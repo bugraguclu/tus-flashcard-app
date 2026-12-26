@@ -1,27 +1,27 @@
 /* Native details keep their keyboard, Find-in-Page and anchor behaviour.
  * Browsers without intrinsic-size transitions retain their instant disclosure. */
 @supports (interpolate-size: allow-keywords) and selector(details::details-content) and (transition-behavior: allow-discrete) {
-  main details:not(.help-section-picker)::details-content {
+  :is(main, .mobile-drawer) details:not(.help-section-picker)::details-content {
     interpolate-size: allow-keywords;
     block-size: 0;
     opacity: 0;
     overflow: clip;
   }
 
-  main details:not(.help-section-picker)[open]::details-content {
+  :is(main, .mobile-drawer) details:not(.help-section-picker)[open]::details-content {
     block-size: auto;
     opacity: 1;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    main details:not(.help-section-picker)::details-content {
+    :is(main, .mobile-drawer) details:not(.help-section-picker)::details-content {
       transition:
         block-size var(--motion-popover-exit) var(--motion-ease-in-out),
         opacity var(--motion-popover-exit) var(--motion-ease-out),
         content-visibility var(--motion-popover-exit) allow-discrete;
     }
 
-    main details:not(.help-section-picker)[open]::details-content {
+    :is(main, .mobile-drawer) details:not(.help-section-picker)[open]::details-content {
       transition-duration: var(--motion-popover);
       transition-timing-function: var(--motion-ease-out);
     }
@@ -48,7 +48,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    main details:not(.help-section-picker)::details-content {
+    :is(main, .mobile-drawer) details:not(.help-section-picker)::details-content {
       transition: none;
     }
   }

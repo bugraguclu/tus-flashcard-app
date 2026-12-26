@@ -1,11 +1,36 @@
 /* Interaction feedback shares build-time tokens with the iPhone app (lib/motion.ts).
- * Keep content, counters and study answers immediate; motion belongs to the controls. */
-:where(button, .button-primary, .button-secondary, .seg-radio-label, .course-check-label):not(:disabled):not([aria-disabled="true"]) {
+ * Keep content, counters and study answers immediate; motion belongs to the controls.
+ *
+ * A press looks the same everywhere. A control with a face of its own (a filled or outlined
+ * button) sinks to 97% and dims a little; a plain one (text, icon, menu row, link) has no edge
+ * whose sinking could be seen, so it only dims, and further. A new face joins the two
+ * lists below and never gets a press of its own.
+ * The home page's plan assistant (.pa) keeps the first-run flow's press: a face that sinks 2 px
+ * onto its edge, as components/welcome/Sink.tsx does in the app. */
+:where(button:not(.pa *), summary, .button-primary, .button-secondary, .button-on-dark, .button-on-dark-outline, .hero-btn, .seg-radio-label, .course-check-label):not(:disabled):not([aria-disabled="true"]) {
   transition:
     scale var(--motion-press) var(--motion-ease-out),
+    opacity var(--motion-press) var(--motion-ease-out),
     background-color var(--motion-press) ease,
     border-color var(--motion-press) ease,
     color var(--motion-press) ease;
+}
+
+/* Links and plain buttons: dim only. */
+:where(a) { transition: opacity var(--motion-press) var(--motion-ease-out), color var(--motion-press) ease, background-color var(--motion-press) ease, border-color var(--motion-press) ease; }
+:where(a, button, summary, .segmented label):not(:disabled):not([aria-disabled="true"]):active { opacity: var(--motion-press-plain); }
+
+/* Faces: dim a little, and sink unless the visitor asked for less motion. */
+:is(.button-primary, .button-secondary, .button-on-dark, .button-on-dark-outline, .hero-btn, .hero-arrow, .tier-cta, .tier-arrow, .anki-viewer-nav, .st-drop-btn, .demo-tool-button, .demo-sidebar-action, [data-demo-reveal], [data-demo-grade], [data-demo-complete-stage] button):not(:disabled):not([aria-disabled="true"]):active,
+input:not(:disabled) + .seg-radio-label:active,
+.course-check-label:not(:has(input:disabled)):active { opacity: var(--motion-press-face); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.button-primary, .button-secondary, .button-on-dark, .button-on-dark-outline, .hero-btn, .hero-arrow, .tier-cta, .tier-arrow, .anki-viewer-nav, .st-drop-btn, .demo-tool-button, .demo-sidebar-action, [data-demo-reveal], [data-demo-grade], [data-demo-complete-stage] button):not(:disabled):not([aria-disabled="true"]):active,
+  input:not(:disabled) + .seg-radio-label:active,
+  .course-check-label:not(:has(input:disabled)):active {
+    scale: var(--motion-press-scale);
+  }
 }
 
 /* Native selects keep their accessible platform picker; only the field responds here. */
@@ -23,14 +48,30 @@ select, input:not([type="range"]):not([type="radio"]):not([type="checkbox"]) {
   .nav-link:hover::after { transform: scaleX(1); }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :where(button, .button-primary, .button-secondary):not(:disabled):not([aria-disabled="true"]):active,
-  input:not(:disabled) + .seg-radio-label:active,
-  .course-check-label:not(:has(input:disabled)):active {
-    scale: var(--motion-press-scale);
-  }
+/* A menu that drops from its button: it grows in from 95% at that button and shrinks back toward
+ * it in 80% of the time, as components/Popover.tsx does. The element is shown and hidden with the
+ * `hidden` attribute alone and sets its own transform-origin; a browser that cannot animate
+ * `display` hides it at once. */
+[data-menu-motion] {
+  transition:
+    opacity var(--motion-popover) var(--motion-ease-out),
+    scale var(--motion-popover) var(--motion-ease-out),
+    display var(--motion-popover) allow-discrete;
+}
+[data-menu-motion][hidden] {
+  opacity: 0;
+  scale: var(--motion-popover-scale);
+  pointer-events: none;
+  transition-duration: var(--motion-popover-exit);
+}
+@starting-style {
+  [data-menu-motion]:not([hidden]) { opacity: 0; scale: var(--motion-popover-scale); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .nav-link::after { transform: none; }
+  [data-menu-motion][hidden] { scale: none; }
+  @starting-style {
+    [data-menu-motion]:not([hidden]) { scale: none; }
+  }
 }

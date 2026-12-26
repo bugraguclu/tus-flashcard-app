@@ -110,12 +110,11 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
             Boşluk önce akıldan yanıtlanmalı, ardından “Cevabı Göster” ile kontrol edilmelidir.
           </p>
         </div>
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Temel veya Klinik kartları filtrele">
+        <div class="segmented flex-none" role="group" aria-label="Temel veya Klinik kartları filtrele">
           <button
             type="button"
             data-spot-filter="all"
             aria-pressed="true"
-            class="min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-teal text-white transition cursor-pointer"
           >
             Tümü ({demoCards.length})
           </button>
@@ -123,7 +122,6 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
             type="button"
             data-spot-filter="Temel"
             aria-pressed="false"
-            class="min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-surfaceSoft border border-line text-ink hover:border-tealGraphic transition cursor-pointer"
           >
             Temel ({temelCount})
           </button>
@@ -131,7 +129,6 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
             type="button"
             data-spot-filter="Klinik"
             aria-pressed="false"
-            class="min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-surfaceSoft border border-line text-ink hover:border-tealGraphic transition cursor-pointer"
           >
             Klinik ({klinikCount})
           </button>
@@ -191,7 +188,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
                   data-spot-label={`${idx + 1}. ${card.ders}`}
                   aria-expanded="false"
                   aria-label={`${idx + 1}. ${card.ders} spot kartı cevabını göster`}
-                  class="min-h-[2.75rem] px-4 rounded-lg bg-teal text-white text-xs font-semibold hover:bg-tealDark transition cursor-pointer"
+                  class="button-secondary button-compact"
                 >
                   Cevabı göster
                 </button>
@@ -270,13 +267,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const selected = btn.dataset.spotFilter || 'all';
-        filterBtns.forEach((b) => {
-          const active = b === btn;
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.className = active
-            ? 'min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-teal text-white transition cursor-pointer'
-            : 'min-h-[2.75rem] px-4 rounded-xl text-xs sm:text-sm font-semibold bg-surfaceSoft border border-line text-ink hover:border-tealGraphic transition cursor-pointer';
-        });
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         let shown = 0;
         cards.forEach((card) => {
           const match = selected === 'all' || card.dataset.spotGroup === selected;

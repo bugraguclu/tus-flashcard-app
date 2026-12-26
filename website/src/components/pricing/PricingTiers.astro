@@ -55,7 +55,7 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
           href={SITE.webAppUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="tier-cta mt-6 inline-flex items-center justify-center w-full min-h-[3rem] rounded-full text-sm font-semibold"
+          class="tier-cta mt-6 inline-flex items-center justify-center w-full min-h-[3rem] rounded-xl text-sm font-semibold"
         >
           {tier.ctaLabel}<span class="sr-only"> ({tier.name}, yeni sekmede açılır)</span>
         </a>
@@ -96,7 +96,6 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
   /* The chosen card steps forward: it grows, lifts and takes the teal frame and the filled
      button, while the other two step back. Hover, keyboard focus or a tap chooses a card. */
   .tier {
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
     position: relative;
     background: #fff;
     border: 1px solid #dde1e4;
@@ -203,7 +202,7 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
       color: #fff;
       cursor: pointer;
       box-shadow: 0 6px 18px -6px rgba(36, 41, 44, 0.45);
-      transition: opacity 0.2s ease, background-color 0.2s ease;
+      transition: opacity var(--motion-popover) ease, background-color var(--motion-press) ease, scale var(--motion-press) var(--motion-ease-out);
     }
     .tier-arrow:hover { background: rgba(14, 116, 105, 0.85); }
     .tier-arrow:focus-visible { outline: 3px solid #0e7469; outline-offset: 2px; }
@@ -220,7 +219,7 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
   }
   .tier-dots i[data-on] { inline-size: 2.25rem; background: #0e7469; }
   @media (prefers-reduced-motion: no-preference) {
-    .tier-dots i { transition: inline-size 0.25s ease, background-color 0.25s ease; }
+    .tier-dots i { transition: inline-size var(--motion-move) var(--motion-ease-in-out), background-color var(--motion-move) ease; }
   }
 
   .tier-price { color: #24292c; }
@@ -236,7 +235,9 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
     background: #0e7469;
     color: #fff;
   }
-  .tier[data-selected] .tier-cta:hover { background: #0b5e55; border-color: #0b5e55; }
+  @media (hover: hover) and (pointer: fine) {
+    .tier[data-selected] .tier-cta:hover { background: #0b5e55; border-color: #0b5e55; }
+  }
 
   @media (min-width: 1024px) {
     /* Room above the row, so the grown, lifted card keeps clear of the heading over it. */
@@ -248,17 +249,17 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
   @media (prefers-reduced-motion: no-preference) {
     .tier {
       transition:
-        scale 0.45s var(--ease),
-        translate 0.45s var(--ease),
-        box-shadow 0.45s var(--ease),
-        border-color 0.25s ease;
-      animation: tier-in 0.6s var(--ease) calc(var(--n) * 80ms) backwards;
+        scale 0.45s var(--motion-ease-out),
+        translate 0.45s var(--motion-ease-out),
+        box-shadow 0.45s var(--motion-ease-out),
+        border-color var(--motion-move) ease;
+      animation: tier-in 0.6s var(--motion-ease-out) calc(var(--n) * 80ms) backwards;
     }
-    .tier-price { transition: color 0.25s ease; }
-    .tier-cta { transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease; }
+    .tier-price { transition: color var(--motion-move) ease; }
+    .tier-cta { transition: background-color var(--motion-move) ease, border-color var(--motion-move) ease, color var(--motion-move) ease, scale var(--motion-press) var(--motion-ease-out), opacity var(--motion-press) var(--motion-ease-out); }
     .tier[data-selected] .tier-check path {
       stroke-dasharray: 1;
-      animation: tier-check 0.4s ease-out calc(120ms + var(--i) * 55ms) backwards;
+      animation: tier-check 0.4s var(--motion-ease-out) calc(120ms + var(--i) * 55ms) backwards;
     }
   }
   @keyframes tier-in {
