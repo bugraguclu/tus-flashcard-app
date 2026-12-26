@@ -6,7 +6,7 @@
  */
 
 /** The terms and privacy text a new account accepts; the server records it with the account. */
-export const ACCOUNT_POLICY_VERSION = '2026-11-08';
+export const ACCOUNT_POLICY_VERSION = '2026-12-26';
 
 export const NAME_MAX_LENGTH = 80;
 export const EMAIL_MAX_LENGTH = 254;
