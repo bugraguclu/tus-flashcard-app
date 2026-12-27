@@ -4,14 +4,13 @@ import { Text } from './AppText';
 import { CheckIcon } from './ui/icons';
 import { FontSize, Spacing, dropShadow, useThemeColors, type ColorScheme } from '../constants/theme';
 import { Radius } from './ui/tokens';
+import { noticeDuration } from '../lib/responseTime';
 
 export interface TransientNoticeMessage {
     /** A new id shows the notice again, even with the same text. */
     id: number;
     text: string;
 }
-
-const VISIBLE_MS = 2200;
 
 /**
  * A short confirmation ("Note added") that appears under the header and goes away by itself, the
@@ -36,7 +35,7 @@ export default function TransientNotice({ message }: { message: TransientNoticeM
         });
         opacity.setValue(0);
         timing(1, 150).start();
-        const timer = setTimeout(() => timing(0, 220).start(), VISIBLE_MS);
+        const timer = setTimeout(() => timing(0, 220).start(), noticeDuration(message.text));
         return () => clearTimeout(timer);
     }, [message, opacity]);
 

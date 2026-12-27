@@ -8,6 +8,12 @@ import { useI18n } from '../../hooks/useI18n';
 /** The answer that made a card a leech; `nonce` tells two such answers apart. */
 export type ReviewerLeechNoticeState = { nonce: number; suspended: boolean };
 
+export function leechNoticeText(suspended: boolean, l: (turkish: string, english: string) => string): string {
+    return suspended
+        ? l('Kart “Sürekli Unutulan Kart” olarak işaretlendi ve askıya alındı.', 'Card was a leech. It has been suspended.')
+        : l('Kart “Sürekli Unutulan Kart” olarak işaretlendi.', 'Card was a leech.');
+}
+
 type Props = {
     notice: ReviewerLeechNoticeState | null;
     /** Distance from the bottom edge, clear of the answer bar. */
@@ -23,9 +29,7 @@ export default function ReviewerLeechNotice({ notice, bottom }: Props) {
     const colors = useThemeColors();
     const { l } = useI18n();
     const styles = useMemo(() => createStyles(colors), [colors]);
-    const message = notice?.suspended
-        ? l('Kart “Sürekli Unutulan Kart” olarak işaretlendi ve askıya alındı.', 'Card was a leech. It has been suspended.')
-        : l('Kart “Sürekli Unutulan Kart” olarak işaretlendi.', 'Card was a leech.');
+    const message = leechNoticeText(notice?.suspended ?? false, l);
     const nonce = notice?.nonce ?? null;
 
     // VoiceOver does not read a live region; the notice is announced instead.

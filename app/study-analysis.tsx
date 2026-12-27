@@ -315,7 +315,7 @@ export default function StudyAnalysisScreen() {
                 {error ? <ReadErrorBanner title={l('Çalışma kayıtları okunamadı.', 'Study sessions could not be read.')} detail={snapshot ? l('Son geçerli kayıtlar aşağıda korunuyor.', 'Last valid records remain below.') : undefined} retryLabel={l('Tekrar dene', 'Try again')} onRetry={retry} /> : null}
                 {stale ? <ReadErrorBanner tone="info" title={l(`Gösterilen: ${displayedView === 'repetitions' ? 'Tekrarlar' : displayedAnchor} · ${displayedSubject ?? 'Tüm Dersler'}`, `Showing: ${displayedView === 'repetitions' ? 'Passes' : displayedAnchor} · ${displayedSubject ?? 'All Courses'}`)} /> : null}
                 {plansFailed ? <ReadErrorBanner title={l('Planlanan süre okunamadı.', 'Planned time could not be read.')} retryLabel={l('Tekrar dene', 'Try again')} onRetry={retry} /> : null}
-                {!snapshot ? loading ? <LoadingState delayed label={l('Analiz yükleniyor…', 'Loading analysis…')} /> : null : displayedView === 'repetitions' ? renderRepetitions() : renderPeriod(displayedView)}
+                {!snapshot ? loading ? <LoadingState label={l('Analiz yükleniyor…', 'Loading analysis…')} /> : null : displayedView === 'repetitions' ? renderRepetitions() : renderPeriod(displayedView)}
             </ScrollView>
         </SafeAreaView>
     );

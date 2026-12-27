@@ -3,6 +3,7 @@ import { FlatList, InteractionManager, Keyboard } from 'react-native';
 import { type CardFlag, isLegacyTusNoteType, type Note } from '../../lib/models';
 import { SearchSyntaxError } from '../../lib/searchQuery';
 import { isValidSearchQuery } from '../../lib/searchValidation';
+import { SEARCH_PAUSE_MS } from '../../lib/responseTime';
 import { getBrowserCards } from '../../lib/studyRepository';
 import type { AppSettings, StudyCard } from '../../lib/types';
 import { userFacingErrorMessage } from '../../lib/userFacingError';
@@ -166,7 +167,7 @@ export function useBrowserCards({ scope, view, l, getSchedulingRevision, setting
             const valid = isValidSearchQuery(text);
             setSearchDraftInvalid(!valid);
             if (valid) setSearchQuery(text);
-        }, 200);
+        }, SEARCH_PAUSE_MS);
     }, []);
 
     /** Append a term tapped in the help sheet to whatever is already in the search box. */

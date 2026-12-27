@@ -32,6 +32,7 @@ vi.mock('../hooks/useI18n', async () => {
 // The kit's real button draws the action; only what it never shows here is left out.
 vi.mock('../components/PressableScale', () => ({ default: 'PressableScale' }));
 vi.mock('../components/ui/icons', () => ({ CloseIcon: 'CloseIcon' }));
+vi.mock('../components/ui/WaitFade', () => ({ default: 'WaitFade', WaitFade: 'WaitFade' }));
 vi.mock('../components/startup/CollectionRecovery', () => ({ default: 'CollectionRecovery' }));
 vi.mock('../components/UiGlyphs', () => ({ HourglassGlyph: 'HourglassGlyph', WarningGlyph: 'WarningGlyph' }));
 

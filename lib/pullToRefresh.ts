@@ -5,13 +5,14 @@
  * finally "<subject> güncel" before it folds away. This module holds the UI-free part: the
  * thresholds, the phase a pull is in and the refresh run with its timings.
  */
+import { WAIT_INDICATOR_MIN_MS } from './responseTime';
 
 /** Height of the indicator row; the list stays pulled down this far while it refreshes. */
 export const PULL_INDICATOR_HEIGHT = 56;
 /** How far the list must be pulled, in points, for a release to refresh. */
 export const PULL_TRIGGER_DISTANCE = 72;
 /** The spinner shows at least this long, so a fast local read still reads as a refresh. */
-export const MIN_REFRESH_MS = 650;
+export const MIN_REFRESH_MS = WAIT_INDICATOR_MIN_MS;
 /** How long "… güncel" stays before the indicator folds away. */
 export const DONE_HOLD_MS = 1100;
 /** Time the list takes to scroll back over the indicator before the gap is removed. */

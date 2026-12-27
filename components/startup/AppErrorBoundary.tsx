@@ -29,6 +29,7 @@ import { useSystemI18n } from '../../hooks/useI18n';
 import { formatErrorReport } from '../../lib/errorLog';
 import { errorLog } from '../../lib/errorReporter';
 import { isDamagedDatabaseError } from '../../lib/db';
+import { CONFIRMATION_MS } from '../../lib/responseTime';
 import { userFacingErrorMessage } from '../../lib/userFacingError';
 import CollectionRecovery from './CollectionRecovery';
 import { hideSplash } from './splashHandoff';
@@ -122,7 +123,7 @@ function LocalizedErrorFallback({
         try {
             await Clipboard.setStringAsync(report);
             setCopied(true);
-            setTimeout(() => setCopied(false), 2500);
+            setTimeout(() => setCopied(false), CONFIRMATION_MS);
         } catch {
             // Ignore clipboard errors
         }

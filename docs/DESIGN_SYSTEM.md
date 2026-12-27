@@ -88,7 +88,7 @@ the photo editor's crop frame, which is drawn over the photo itself.
 | Chips, badges, segmented control, checkboxes, chosen-row tick | `Chip` (`role` button, radio or checkbox), `Badge` (coloured text, no pill; `keycap` boxes a keyboard key), `SegmentedControl`, `Checkbox` / `CheckRow` (`mixed` for a partly ticked group), `SelectedMark` | `components/ui/Choice.tsx` |
 | One option of a set whose choices are pictures (a page's paper, a label's style, a course) | `OptionTile` (`row` sets the picture beside the label, `onSurface="card"` for a tile inside a white card) | `components/ui/Choice.tsx` |
 | Text entry | `TextField` (`label` for a caption above it, `error` / `hint` for a line under it, `accessory` for a control inside its right edge, `monospace` for code), `PasswordField` (show/hide button, iOS Password AutoFill; `isNew` for a password being chosen), `SearchField` | `components/ui/Fields.tsx` |
-| Empty, loading, notices, progress | `EmptyState`, `LoadingState` (`delayed` stays blank for 300 ms, then fades in), `Notice` (`info`, `warning`, `danger`, `success`), `ProgressBar` | `components/ui/Feedback.tsx` |
+| Empty, loading, notices, progress | `EmptyState`, `LoadingState` (blank for 300 ms, then fades in), `WaitFade` for another indicator that should wait the same, `Notice` (`info`, `warning`, `danger`, `success`), `ProgressBar` | `components/ui/Feedback.tsx` |
 | Bottom sheet | `AppSheet` (title and subtitle centred under the grabber, keyboard lift, overlay picker with `onCloseOverlay` so Esc closes the picker first, `cancelLabel` for a Cancel; a centred dialog on a wide window), `SheetScrollView` for its scrolling body, `SheetNoDrag` around a multi-line field | `components/ui/Sheet.tsx` |
 | Centred form, picker or explanation | `AppDialog` | `components/ui/Dialog.tsx` |
 | A full-screen form or work surface without a route (drawing pad, photo and mask editors) | `FullScreenModal` | `components/ui/ModalScreen.tsx` |
@@ -175,6 +175,9 @@ copy them; change them only on the owner's word.
 - Left raw on purpose: the number inside a stepper, a time box and the keyboard-shortcut field
   (`TextInput`), and the system `ActivityIndicator` inside an icon button or beside a label. A
   whole-screen wait is `LoadingState`.
+- Response times, indicator delays and how long a message stays come from `lib/responseTime.ts`
+  (`docs/YANIT_SURELERI.md` has the table and the research). A finished result is never held back; a
+  message that leaves by itself stays for `noticeDuration(text)`, a one-word state for `CONFIRMATION_MS`.
 - A dock is on screen by default. It leaves only while the learner moves down a long list on purpose
   and comes back on any small move up, at the top and the end of the list and on every return to
   the screen, never on a timer (`lib/dockScroll.ts`). It stays put for a screen reader and in a

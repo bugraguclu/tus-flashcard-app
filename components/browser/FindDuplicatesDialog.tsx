@@ -5,6 +5,7 @@ import { AppDialog } from '../ui/Dialog';
 import { Button } from '../ui/Button';
 import { TextField } from '../ui/Fields';
 import { ListRow } from '../ui/Rows';
+import { WaitFade } from '../ui/WaitFade';
 import type { ColorScheme } from '../../constants/theme';
 import type { NoteType } from '../../lib/models';
 import type { CollectionChange } from '../../lib/deferredInvalidation';
@@ -220,12 +221,12 @@ export function FindDuplicatesDialog({
                 </Text>
             )}
             {busy && (
-                <View style={toolStyles.busyRow} accessibilityLiveRegion="polite">
+                <WaitFade style={toolStyles.busyRow} accessibilityLiveRegion="polite">
                     <ActivityIndicator color={colors.accent} />
                     <Text style={toolStyles.busyText}>
                         {busy === 'searching' ? l('Notlar karşılaştırılıyor…', 'Comparing notes…') : l('Notlar etiketleniyor…', 'Tagging notes…')}
                     </Text>
-                </View>
+                </WaitFade>
             )}
             {results && busy !== 'searching' && (
                 <Text style={toolStyles.resultSummary} accessibilityLiveRegion="polite">

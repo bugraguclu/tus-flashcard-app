@@ -83,6 +83,9 @@ behaviour, scheduling, storage, import/export, or iOS configuration; of
   `lib/trialContract.ts` (import-free, shared with `server/account/trial.ts`), `lib/goldTrial.ts`,
   `contexts/GoldTrialContext.tsx`, `components/gold/`, `lib/cardCopyGuard.ts`. App-wide state: `contexts/AppContext.tsx`. Theme: `constants/theme.ts`.
   Copy: `lib/i18n.ts` keys and inline `l('Türkçe', 'English')`. Web-only code is in `*.web.ts`.
+- Response times: how fast each kind of operation must be, when a loading indicator appears and how
+  long a notice stays are in `lib/responseTime.ts`; `docs/YANIT_SURELERI.md` has the table, the
+  research and the measuring script.
 - Motion: the rules and numbers in `lib/motion.ts`, as easings and springs in
   `constants/motion.ts`; `hooks/useReduceMotion.ts`, `hooks/usePresence.ts` (keep a surface
   mounted while it leaves), `components/Popover.tsx` (menus that grow from their button),

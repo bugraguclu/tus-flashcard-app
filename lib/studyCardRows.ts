@@ -3,8 +3,8 @@ import { getSubjectIdSet, resolveSubjectDeckId } from './subjects';
 import type { CardState, AppSettings, StudyCard } from './types';
 import type { AnkiCard, Note, NoteType } from './models';
 import { ankiCardToCardState, legacyCardIdFromAnkiCardId } from './ankiState';
-import { withFsrsInputs } from './fsrsCardInputs';
-import { getAnkiCard, MARKED_TAG } from './noteManager';
+import { readReviewLogs, withFsrsInputs, type ReviewLogs } from './fsrsCardInputs';
+import { MARKED_TAG } from './noteManager';
 import { isStatusTag } from './noteTags';
 import { getDeck, getDeckByName, getDeckConfigForDeck } from './deckManager';
 import { resolveSettingsFromConfig } from './settingsResolver';
@@ -309,15 +309,23 @@ export function loadReviewCandidates(
          ${catalogAllowed ? '' : "AND COALESCE(json_extract(n.data, '$.catalogPack'), '') != ?"}`,
         today, ...scope.params, ...(catalogAllowed ? [] : [CATALOG_PACK_ID]),
     );
-    return rows.flatMap((row): StudyCard[] => {
+    const candidates = rows.flatMap((row) => {
         try {
             const card = JSON.parse(row.data) as AnkiCard;
-            const settings = resolveSettingsForDeck(card.odid || card.deckId, baseSettings, settingsCache);
+            return [{ card, settings: resolveSettingsForDeck(card.odid || card.deckId, baseSettings, settingsCache) }];
+        } catch (error) {
+            console.warn('[StudyRepo] Skipping corrupt review candidate:', error);
+            return [];
+        }
+    });
+    const reviewLogs = readReviewLogs(candidates);
+    return candidates.flatMap(({ card, settings }): StudyCard[] => {
+        try {
             return [{
                 cardId: card.id, legacyCardId: legacyCardIdFromAnkiCardId(card.id),
                 noteId: card.noteId, deckId: card.deckId, templateOrd: card.ord,
                 subject: '', topic: '', question: '', answer: '', noteMarked: false,
-                state: withFsrsInputs(ankiCardToCardState(card, settings, nowMs), card, settings, nowMs),
+                state: withFsrsInputs(ankiCardToCardState(card, settings, nowMs), card, settings, nowMs, reviewLogs(card.id)),
             }];
         } catch (error) {
             console.warn('[StudyRepo] Skipping corrupt review candidate:', error);
@@ -461,6 +469,7 @@ export function makeStudyCard(
     includeRawCard: boolean,
     stateOverride?: CardState,
     includeRawNote: boolean = false,
+    reviewLogs?: ReviewLogs,
 ): StudyCard {
     const payload = parseNotePayload(note, noteType);
 
@@ -477,7 +486,7 @@ export function makeStudyCard(
         noteMarked: note.tags.some((tag) => tag.toLowerCase() === MARKED_TAG),
         templateOrd: card.ord,
         // TODO(boundary): remove CardState materialization from queue path once scheduler works directly on AnkiCard.
-        state: stateOverride ?? withFsrsInputs(ankiCardToCardState(card, settings, nowMs), card, settings, nowMs),
+        state: stateOverride ?? withFsrsInputs(ankiCardToCardState(card, settings, nowMs), card, settings, nowMs, reviewLogs?.(card.id)),
         rawCard: includeRawCard ? card : undefined,
         rawNote: includeRawNote ? note : undefined,
     };
@@ -494,7 +503,19 @@ export function toStudyCards(
     const noteCache = new Map<number, Note>();
     const noteTypeCache = new Map<number, NoteType | null>();
 
-    return rows.reduce<StudyCard[]>((acc, row) => {
+    const settingsForRow = (row: QueueCardRow) => resolveSettingsForDeck(row.deckId, baseSettings, settingsCache);
+    // Parse the full card blob for learning queues (left/decode needed), under FSRS (the
+    // memory state and last review time live in it, and the answer buttons read them), or
+    // when the caller explicitly needs a full raw card object.
+    const needsFullCard = (row: QueueCardRow) => Boolean(row.cardData) || options.includeRawCard
+        || settingsForRow(row).fsrsEnabled === true
+        || row.queue === 1
+        || row.queue === 3
+        || row.type === 1
+        || row.type === 3;
+    const cardData = readCardData(rows.filter((row) => !row.cardData && needsFullCard(row)).map((row) => row.cardId));
+
+    const loaded = rows.flatMap((row) => {
         try {
             let note = noteCache.get(row.noteId);
             if (!note) {
@@ -503,7 +524,7 @@ export function toStudyCards(
             }
             // Fail closed for stale/deep-linked rows while entitlement reconciliation removes
             // the physical catalog. No reviewer/browser path may materialize the paid fields.
-            if (!catalogUnlocked && isCatalogNote(note)) return acc;
+            if (!catalogUnlocked && isCatalogNote(note)) return [];
             let noteType = noteTypeCache.get(note.noteTypeId);
             if (noteType === undefined) {
                 const rawType = row.noteTypeData ?? getDB().getFirstSync<{ data: string }>('SELECT data FROM note_types WHERE id = ?', note.noteTypeId)?.data;
@@ -511,43 +532,43 @@ export function toStudyCards(
                 noteTypeCache.set(note.noteTypeId, noteType);
             }
 
-            let cardSettings = resolveSettingsForDeck(row.deckId, baseSettings, settingsCache);
-            // Parse the full card blob for learning queues (left/decode needed), under FSRS (the
-            // memory state and last review time live in it, and the answer buttons read them), or
-            // when the caller explicitly needs a full raw card object.
-            const needsFullCard = Boolean(row.cardData) || options.includeRawCard
-                || cardSettings.fsrsEnabled === true
-                || row.queue === 1
-                || row.queue === 3
-                || row.type === 1
-                || row.type === 3;
-
-            let card: AnkiCard;
-            if (needsFullCard) {
-                if (row.cardData) {
-                    card = JSON.parse(row.cardData) as AnkiCard;
-                } else {
-                    card = getAnkiCard(row.cardId) ?? makeShallowCardFromRow(row, nowMs);
-                }
-            } else {
-                card = makeShallowCardFromRow(row, nowMs);
-            }
-
-            if (card.odid) cardSettings = resolveSettingsForDeck(card.odid, baseSettings, settingsCache);
-
-            acc.push(makeStudyCard(
-                card,
-                note,
-                noteType,
-                cardSettings,
-                nowMs,
-                Boolean(options.includeRawCard),
-                undefined,
-                Boolean(options.includeRawNote),
-            ));
+            const stored = row.cardData ?? cardData.get(row.cardId);
+            const card = stored && needsFullCard(row) ? JSON.parse(stored) as AnkiCard : makeShallowCardFromRow(row, nowMs);
+            const settings = card.odid ? resolveSettingsForDeck(card.odid, baseSettings, settingsCache) : settingsForRow(row);
+            return [{ card, note, noteType, settings }];
         } catch (e) {
             console.warn('[StudyRepo] Skipping corrupt row:', row.cardId, e);
+            return [];
         }
-        return acc;
-    }, []);
+    });
+
+    const reviewLogs = readReviewLogs(loaded);
+    return loaded.flatMap(({ card, note, noteType, settings }) => {
+        try {
+            return [makeStudyCard(
+                card, note, noteType, settings, nowMs,
+                Boolean(options.includeRawCard), undefined, Boolean(options.includeRawNote), reviewLogs,
+            )];
+        } catch (e) {
+            console.warn('[StudyRepo] Skipping corrupt row:', card.id, e);
+            return [];
+        }
+    });
+}
+
+/** Cards read in one query, well under SQLite's limit on bound values. */
+const CARD_BATCH = 500;
+
+/** The stored JSON of many cards at once; a queue used to ask for each of its cards separately. */
+function readCardData(cardIds: number[]): Map<number, string> {
+    const data = new Map<number, string>();
+    for (let start = 0; start < cardIds.length; start += CARD_BATCH) {
+        const batch = cardIds.slice(start, start + CARD_BATCH);
+        const rows = getDB().getAllSync<{ id: number; data: string }>(
+            `SELECT id, data FROM anki_cards WHERE id IN (${batch.map(() => '?').join(', ')})`,
+            ...batch,
+        );
+        for (const row of rows) data.set(row.id, row.data);
+    }
+    return data;
 }

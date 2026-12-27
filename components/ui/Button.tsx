@@ -13,10 +13,12 @@ import {
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { PRESS_OPACITY } from '../../constants/motion';
+import { useHeldWait } from '../../hooks/useHeldWait';
 import PressableScale from '../PressableScale';
 import { CloseIcon } from './icons';
 import { useInDialogActionRow } from './actionRow';
 import { DISABLED_OPACITY, HIT_TARGET, Radius, Type } from './tokens';
+import { WaitFade } from './WaitFade';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'destructive' | 'plain';
 
@@ -35,7 +37,7 @@ interface ButtonProps {
     /** A plain button's colour: the accent by default, red for a destructive text action. */
     tone?: 'accent' | 'danger' | 'muted';
     disabled?: boolean;
-    /** Shows a spinner in place of the label and blocks presses until the work finishes. */
+    /** Blocks presses until the work finishes; a spinner takes the label's place when it takes a while. */
     busy?: boolean;
     /** Drawn before the label, e.g. an icon from `components/ui/icons`. */
     icon?: React.ReactNode;
@@ -82,12 +84,30 @@ export const Button = forwardRef<View, ButtonProps>(function Button({
         ? colors.onAccent
         : variant === 'secondary' ? colors.textPrimary : plainColor;
     const inactive = disabled || busy;
+    const waiting = useHeldWait(busy);
     // A compact control is drawn shorter than a finger; its slop makes up the rest.
     const slop = hitSlop ?? (compact ? { top: 2, bottom: 2 } : undefined);
 
     // A button with a face sinks under the finger; a text button has no edge to sink, so it only dims.
     const plain = variant === 'plain';
     const Touchable = plain ? TouchableOpacity : PressableScale;
+    const content = (
+        <>
+            {icon}
+            <Text
+                style={[
+                    variant === 'plain' ? Type.textButton : Type.button,
+                    compact && styles.compactLabel,
+                    styles.label,
+                    { color: labelColor },
+                ]}
+                numberOfLines={numberOfLines}
+            >
+                {label}
+            </Text>
+            {trailingIcon}
+        </>
+    );
     return (
         <Touchable
             ref={ref}
@@ -112,24 +132,15 @@ export const Button = forwardRef<View, ButtonProps>(function Button({
             aria-disabled={inactive}
             aria-busy={busy}
         >
-            {busy ? (
-                <ActivityIndicator size="small" color={labelColor} />
+            {waiting ? (
+                <>
+                    <WaitFade direction="out" style={styles.content}>{content}</WaitFade>
+                    <WaitFade style={styles.spinner}>
+                        <ActivityIndicator size="small" color={labelColor} />
+                    </WaitFade>
+                </>
             ) : (
-                <View style={styles.content}>
-                    {icon}
-                    <Text
-                        style={[
-                            variant === 'plain' ? Type.textButton : Type.button,
-                            compact && styles.compactLabel,
-                            styles.label,
-                            { color: labelColor },
-                        ]}
-                        numberOfLines={numberOfLines}
-                    >
-                        {label}
-                    </Text>
-                    {trailingIcon}
-                </View>
+                <View style={styles.content}>{content}</View>
             )}
         </Touchable>
     );
@@ -245,6 +256,8 @@ const styles = StyleSheet.create({
     // adding to it (`components/ui/actionRow.ts`).
     plainInDialogActions: { marginVertical: -Spacing.md },
     content: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.sm, maxWidth: '100%' },
+    // Over the label, which keeps the button's size while it is faded out.
+    spinner: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
     label: { textAlign: 'center', flexShrink: 1 },
     compactLabel: { fontSize: FontSize.sm },
     disabled: { opacity: DISABLED_OPACITY },

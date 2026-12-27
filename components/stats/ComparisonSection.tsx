@@ -82,7 +82,7 @@ export default function ComparisonSection({ deckScope, statsRange, rangeTitle, d
             <SelectRow label={l('Birinci deste', 'First deck')} value={deckLabel(primaryDeck)} onPress={() => onRequestPickDeck('primary', primaryDeck)} />
             <SelectRow label={l('İkinci deste', 'Second deck')} value={deckLabel(baselineDeck)} onPress={() => onRequestPickDeck('baseline', baselineDeck)} />
         </View>}
-        {error ? <ReadErrorBanner title={l('Karşılaştırma okunamadı.', 'Comparison could not be read.')} retryLabel={l('Tekrar dene', 'Try again')} onRetry={retry} /> : !current || loading ? <LoadingState delayed label={l('Karşılaştırma yükleniyor…', 'Loading comparison…')} /> : <>
+        {error ? <ReadErrorBanner title={l('Karşılaştırma okunamadı.', 'Comparison could not be read.')} retryLabel={l('Tekrar dene', 'Try again')} onRetry={retry} /> : !current || loading ? <LoadingState label={l('Karşılaştırma yükleniyor…', 'Loading comparison…')} /> : <>
             <View style={styles.series}>
                 <Text style={[Type.caption, styles.half, { color: colors.accent }]}>{`${current.primaryLabel}\n${current.primaryPeriod}`}</Text>
                 <Text style={[Type.caption, styles.half, { color: colors.streak }]}>{`${current.baselineLabel}\n${current.baselinePeriod}`}</Text>

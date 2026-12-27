@@ -8,9 +8,10 @@ import { useI18n } from '../../hooks/useI18n';
 import { usePathname } from 'expo-router';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { noteInterruption } from '../../lib/interruptions';
+import { noticeDuration } from '../../lib/responseTime';
 import {
     isAccountScreenPath, rememberSignedOutNotice, signedOutNoticeSeenThisSession, signedOutNoticeText,
-    SIGNED_OUT_NOTICE_DELAY_MS, SIGNED_OUT_NOTICE_VISIBLE_MS,
+    SIGNED_OUT_NOTICE_DELAY_MS,
 } from '../../lib/signedOutNotice';
 import { Radius, Shadow, Type } from '../ui/tokens';
 
@@ -18,6 +19,8 @@ import { Radius, Shadow, Type } from '../ui/tokens';
 let shownThisLaunch = false;
 
 const TRAVEL = 12;
+/** Both languages take about as long to read; a change of language must not restart the timer. */
+const NOTICE_VISIBLE_MS = noticeDuration(signedOutNoticeText(Platform.OS, (turkish) => turkish));
 
 /**
  * Tells a learner who uses the app without an account what that means for their progress. It
@@ -56,7 +59,7 @@ export default function SignedOutNotice() {
                 Animated.timing(progress, {
                     toValue: 0, duration: exitDuration(MotionDuration.fade), easing: MotionEasing.out, useNativeDriver: NATIVE_DRIVER,
                 }).start(() => setMounted(false));
-            }, SIGNED_OUT_NOTICE_VISIBLE_MS);
+            }, NOTICE_VISIBLE_MS);
         }, SIGNED_OUT_NOTICE_DELAY_MS);
         return () => {
             clearTimeout(enter);

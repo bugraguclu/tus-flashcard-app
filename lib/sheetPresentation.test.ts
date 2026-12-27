@@ -164,7 +164,7 @@ describe('AppSheet on a phone and on a wide window', () => {
 
     it('on a phone: slides up as an iPhone sheet does', () => {
         show(390);
-        expect(motion.timings[motion.timings.length - 1]).toEqual({ toValue: 0, duration: 440 });
+        expect(motion.timings[motion.timings.length - 1]).toEqual({ toValue: 0, duration: 400 });
         expect(flatStyle(surface().style).transform).toBeUndefined();
     });
 });

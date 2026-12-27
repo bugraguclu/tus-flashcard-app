@@ -7,6 +7,8 @@ import { rebuildLoadBalancer } from '../../lib/loadBalancerSession';
 import { getAnkiCard } from '../../lib/noteManager';
 import { type ReviewerOpChange, reviewerOpChangesScheduling } from '../../lib/reviewerUndo';
 import { answerUndoCheck, checkReviewerOpStep, commitReviewerOpStep, replayAnswerOptions } from '../../lib/reviewerUndoSteps';
+import { noticeDuration } from '../../lib/responseTime';
+import { leechNoticeText } from './ReviewerLeechNotice';
 import { answerStudyCard, undoAnswer } from '../../lib/studyRepository';
 import type { AppSettings } from '../../lib/types';
 import { userFacingErrorMessage } from '../../lib/userFacingError';
@@ -43,9 +45,9 @@ export function useAnswerUndo({
 
     useEffect(() => {
         if (!leechNotice) return;
-        const timer = setTimeout(() => setLeechNotice(null), 3500);
+        const timer = setTimeout(() => setLeechNotice(null), noticeDuration(leechNoticeText(leechNotice.suspended, l)));
         return () => clearTimeout(timer);
-    }, [leechNotice]);
+    }, [leechNotice, l]);
 
     /**
      * Step across a non-answer operation in either direction.

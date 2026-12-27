@@ -1,7 +1,7 @@
 // The shared motion components: a popover modal stays up while its menu leaves and then goes,
 // press-scale buttons sink and come back, a "Saved" label pulses once, the study screen's answer
 // badge fits its entrance, hold and exit into its lifetime, a segmented control's pill slides and a
-// delayed loading state waits before it fades in.
+// loading state and a busy button wait before their spinner fades in.
 import React from 'react';
 import TestRenderer, { act, type ReactTestInstance } from 'react-test-renderer';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -109,6 +109,7 @@ vi.mock('../constants/theme', () => ({
 
 import { PopoverBackdrop, PopoverItem, PopoverModal } from '../components/Popover';
 import { SegmentedControl } from '../components/ui/Choice';
+import { Button } from '../components/ui/Button';
 import { LoadingState } from '../components/ui/Feedback';
 import PressableScale from '../components/PressableScale';
 import AnswerFeedbackBadge from '../components/reviewer/AnswerFeedbackBadge';
@@ -416,15 +417,8 @@ describe('SegmentedControl', () => {
 });
 
 describe('LoadingState', () => {
-    it('shows at once unless it is delayed', () => {
-        act(() => { renderer = TestRenderer.create(React.createElement(LoadingState, { label: 'Yükleniyor…' })); });
-        expect(find('AnimatedView')).toHaveLength(0);
-        expect(find('ActivityIndicator')).toHaveLength(1);
-        expect(motion.timings).toHaveLength(0);
-    });
-
     it('stays blank for 300 ms, then fades in, all on one native clock', () => {
-        act(() => { renderer = TestRenderer.create(React.createElement(LoadingState, { label: 'Yükleniyor…', delayed: true })); });
+        act(() => { renderer = TestRenderer.create(React.createElement(LoadingState, { label: 'Yükleniyor…' })); });
         // A synchronous read keeps JavaScript busy while the spinner is needed: a JS timer would
         // fire only after it, so the wait is part of the native animation.
         expect(motion.timings).toHaveLength(1);
@@ -436,5 +430,52 @@ describe('LoadingState', () => {
         expect(opacity.inputRange.at(-1)).toBe(1);
         expect(opacity.outputRange.at(-1)).toBe(1);
         expect(find('ActivityIndicator')).toHaveLength(1);
+    });
+});
+
+describe('a busy Button', () => {
+    const show = (busy: boolean) => act(() => {
+        const button = React.createElement(Button, { label: 'Kaydet', onPress: () => {}, busy });
+        if (renderer) renderer.update(button);
+        else renderer = TestRenderer.create(button);
+    });
+    const pressable = () => find('AnimatedPressable')[0].props;
+
+    beforeEach(() => { vi.useFakeTimers(); });
+
+    it('refuses presses at once but keeps its label until the wait is long enough to notice', () => {
+        show(true);
+        expect(pressable().disabled).toBe(true);
+        expect(find('Text')).toHaveLength(1);
+        const [label, spinner] = find('AnimatedView').map((node) => flat(node).opacity as { inputRange: number[]; outputRange: number[] });
+        expect(label.inputRange[0]).toBeCloseTo(300 / 520);
+        expect([label.outputRange[0], label.outputRange.at(-1)]).toEqual([1, 0]);
+        expect([spinner.outputRange[0], spinner.outputRange.at(-1)]).toEqual([0, 1]);
+    });
+
+    it('never shows the spinner for quick work', () => {
+        show(true);
+        act(() => { vi.advanceTimersByTime(250); });
+        show(false);
+        expect(find('ActivityIndicator')).toHaveLength(0);
+    });
+
+    it('keeps a spinner that did appear for half a second, while presses work again', () => {
+        show(true);
+        act(() => { vi.advanceTimersByTime(400); });
+        show(false);
+        expect(pressable().disabled).toBe(false);
+        expect(find('ActivityIndicator')).toHaveLength(1);
+        act(() => { vi.advanceTimersByTime(399); });
+        expect(find('ActivityIndicator')).toHaveLength(1);
+        act(() => { vi.advanceTimersByTime(1); });
+        expect(find('ActivityIndicator')).toHaveLength(0);
+    });
+
+    it('drops the spinner with the work once it has been seen long enough', () => {
+        show(true);
+        act(() => { vi.advanceTimersByTime(3000); });
+        show(false);
+        expect(find('ActivityIndicator')).toHaveLength(0);
     });
 });

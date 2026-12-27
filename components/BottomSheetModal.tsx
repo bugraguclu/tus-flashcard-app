@@ -24,7 +24,7 @@ import { DismissLayer } from './ui/DismissLayer';
 const NATIVE_DRIVER = Platform.OS !== 'web';
 // iOS sheets leave quickly and ease into place; this curve gives the same settle.
 const SHEET_EASING = Easing.bezier(0.32, 0.72, 0, 1);
-const ENTER_MS = 440;
+const ENTER_MS = MotionDuration.sheet;
 const EXIT_MS = 300;
 // A dialog grows in place from 95% as a popover does, and leaves a fifth faster.
 const DIALOG_ENTER_MS = MotionDuration.popover;

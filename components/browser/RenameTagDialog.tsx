@@ -4,6 +4,7 @@ import { Text } from '../AppText';
 import { AppDialog } from '../ui/Dialog';
 import { Button } from '../ui/Button';
 import { TextField } from '../ui/Fields';
+import { WaitFade } from '../ui/WaitFade';
 import type { ColorScheme } from '../../constants/theme';
 import { alert, confirm } from '../../lib/confirm';
 import { parseTagName, previewTagRename, renameTagWithBackup, TagNameError, type TagNameErrorCode, type TagRenamePreview } from '../../lib/tagRename';
@@ -168,14 +169,14 @@ export function RenameTagDialog({ colors, l, onClose, onRenamed, styles, t, tag,
                 </Text>
             )}
             {busy && (
-                <View style={toolStyles.busyRow} accessibilityLiveRegion="polite">
+                <WaitFade style={toolStyles.busyRow} accessibilityLiveRegion="polite">
                     <ActivityIndicator color={colors.accent} />
                     <Text style={toolStyles.busyText}>
                         {busy === 'counting'
                             ? l('Etiketi taşıyan notlar sayılıyor…', 'Counting the notes with this tag…')
                             : l('Yedek alınıyor ve etiket yeniden adlandırılıyor…', 'Backing up and renaming the tag…')}
                     </Text>
-                </View>
+                </WaitFade>
             )}
         </AppDialog>
     );

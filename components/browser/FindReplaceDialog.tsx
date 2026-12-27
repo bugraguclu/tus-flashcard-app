@@ -4,6 +4,7 @@ import { Text } from '../AppText';
 import { AppDialog } from '../ui/Dialog';
 import { Button } from '../ui/Button';
 import { TextField } from '../ui/Fields';
+import { WaitFade } from '../ui/WaitFade';
 import type { ColorScheme } from '../../constants/theme';
 import type { NoteType } from '../../lib/models';
 import type { CollectionChange } from '../../lib/deferredInvalidation';
@@ -295,14 +296,14 @@ export function FindReplaceDialog({
                     </Text>
                 )}
                 {busy && (
-                    <View style={toolStyles.busyRow} accessibilityLiveRegion="polite">
+                    <WaitFade style={toolStyles.busyRow} accessibilityLiveRegion="polite">
                         <ActivityIndicator color={colors.accent} />
                         <Text style={toolStyles.busyText}>
                             {busy === 'counting'
                                 ? l('Eşleşen notlar sayılıyor…', 'Counting matching notes…')
                                 : l('Yedek alınıyor ve notlar güncelleniyor…', 'Backing up and updating notes…')}
                         </Text>
-                    </View>
+                    </WaitFade>
                 )}
             </ScrollView>
         </AppDialog>

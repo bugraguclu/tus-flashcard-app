@@ -36,6 +36,8 @@ export const MotionDuration = {
     fade: 220,
     /** The deck list's dock sliding back over the bottom of the screen; it leaves in 80% of this. */
     dock: 280,
+    /** A sheet rising from the bottom edge, the longest way anything travels; nothing the learner waits for is slower. */
+    sheet: 400,
     /** One bar of a statistics chart growing to its value; see `CHART_STAGGER_MAX_MS`. */
     chartBar: 320,
 } as const;

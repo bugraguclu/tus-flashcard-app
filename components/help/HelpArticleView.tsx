@@ -13,6 +13,7 @@ import { Text } from '../AppText';
 import { useI18n } from '../../hooks/useI18n';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import type { HelpArticle, HelpBlock, HelpCalloutTone, HelpInline } from '../../lib/helpTypes';
+import { CONFIRMATION_MS } from '../../lib/responseTime';
 import type { HelpStyles } from './helpStyles';
 
 interface HelpArticleViewProps {
@@ -52,7 +53,7 @@ export default function HelpArticleView({
             scrollRef.current?.scrollTo({ y: Math.max(0, y - 12), animated: !reduceMotion });
             setHighlightedSection(sectionId);
             if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
-            highlightTimerRef.current = setTimeout(() => setHighlightedSection(null), 2200);
+            highlightTimerRef.current = setTimeout(() => setHighlightedSection(null), CONFIRMATION_MS);
             return true;
         }
         return false;
@@ -95,7 +96,7 @@ export default function HelpArticleView({
         void Clipboard.setStringAsync(value).then(() => {
             setCopiedValue(value);
             if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
-            copiedTimerRef.current = setTimeout(() => setCopiedValue(null), 1800);
+            copiedTimerRef.current = setTimeout(() => setCopiedValue(null), CONFIRMATION_MS);
         }).catch(() => undefined);
     }, []);
 

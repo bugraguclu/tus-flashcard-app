@@ -85,6 +85,7 @@ import { ReviewerDialogs } from '../../components/reviewer/ReviewerDialogs';
 import { renderGradeButtons } from '../../components/reviewer/renderGradeButtons';
 import { renderReviewerToolbars } from '../../components/reviewer/renderReviewerToolbars';
 import { renderAnswerBar } from '../../components/reviewer/renderAnswerBar';
+import { WaitFade } from '../../components/ui/WaitFade';
 
 /** Mounted only while the corresponding preference is enabled. */
 function KeepAwakeGuard() {
@@ -309,10 +310,10 @@ export default function StudyScreen() {
     if (loading) {
         return (
             <View style={styles.container}>
-                <View style={styles.loadingContainer}>
+                <WaitFade style={styles.loadingContainer} accessibilityRole="progressbar" accessibilityLabel={t('common.loading')}>
                     <ActivityIndicator size="large" color={colors.accent} />
                     <Text style={styles.loadingText}>{t('common.loading')}</Text>
-                </View>
+                </WaitFade>
             </View>
         );
     }

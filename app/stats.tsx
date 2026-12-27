@@ -366,7 +366,7 @@ export default function StatsScreen() {
                 {error ? <ReadErrorBanner title={l('İstatistikler okunamadı.', 'Statistics could not be read.')} detail={snapshot ? l(`Son geçerli veriler: ${displayedScopeLabel}`, `Last valid data: ${displayedScopeLabel}`) : undefined} retryLabel={l('Tekrar dene', 'Try again')} onRetry={retry} /> : null}
                 {isStaleScope ? <ReadErrorBanner tone="info" title={l(`Gösterilen: ${displayedScopeLabel}`, `Showing: ${displayedScopeLabel}`)} /> : null}
                 {failedSections.length ? <ReadErrorBanner title={l('Bazı bölümler okunamadı.', 'Some sections could not be read.')} detail={describeMissingStatsSections(failedSections, locale).join(', ')} retryLabel={l('Tekrar dene', 'Try again')} onRetry={retry} /> : null}
-                {!snapshot ? (!error ? <LoadingState delayed style={styles.loadState} label={t('common.loading')} /> : null) : <Animated.View onLayout={priority.onBodyLayout} style={[styles.body, { opacity }, useTwoColumns && { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' }]} accessibilityState={{ busy: loading }}>
+                {!snapshot ? (!error ? <LoadingState style={styles.loadState} label={t('common.loading')} /> : null) : <Animated.View onLayout={priority.onBodyLayout} style={[styles.body, { opacity }, useTwoColumns && { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' }]} accessibilityState={{ busy: loading }}>
                     {visibleSections.map((id) => <View key={id} style={useTwoColumns ? { width: '48.8%' } : undefined} onLayout={(event) => priority.contextValue.registerSectionY(id, event.nativeEvent.layout.y)}>
                         {renderSection(id)}
                     </View>)}

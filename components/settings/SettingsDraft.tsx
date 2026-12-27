@@ -7,6 +7,7 @@ import { useUnsavedChangesGuard } from '../../hooks/useUnsavedChangesGuard';
 import { alert, confirmAsync } from '../../lib/confirm';
 import { hasSnapshotChanged, stableSnapshot } from '../../lib/dirtyState';
 import { canGradeRevealedCard } from '../../lib/reviewerTouchControls';
+import { CONFIRMATION_MS } from '../../lib/responseTime';
 import { rebaseSettingsDraft } from '../../lib/settingsDraft';
 import { DEFAULT_SETTINGS, loadSettings, saveSettingsDurably } from '../../lib/storage';
 import type { AppSettings } from '../../lib/types';
@@ -118,7 +119,7 @@ export function SettingsDraftProvider({ children }: { children: React.ReactNode 
     const showSavedState = useCallback(() => {
         setSaved(true);
         if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
-        savedTimerRef.current = setTimeout(() => setSaved(false), 1400);
+        savedTimerRef.current = setTimeout(() => setSaved(false), CONFIRMATION_MS);
     }, []);
 
     const updateSettings = useCallback((patch: Partial<AppSettings>) => {

@@ -1,6 +1,5 @@
-/** How long after the app settles the signed-out notice drops in, and how long it stays. */
+/** How long after the app settles the signed-out notice drops in. */
 export const SIGNED_OUT_NOTICE_DELAY_MS = 900;
-export const SIGNED_OUT_NOTICE_VISIBLE_MS = 4000;
 
 type Localize = (turkish: string, english: string) => string;
 
