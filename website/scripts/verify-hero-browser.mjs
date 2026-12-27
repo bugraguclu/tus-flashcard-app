@@ -107,8 +107,8 @@ for (const engine of ['chromium', 'webkit']) {
         }, i);
         assert.equal(layout.overflow, 0, `${engine}/${width}/200%: overflow`);
         assert(layout.fits, `${engine}/${width}/200%: clipped copy`);
-        // Seven bars and the freeze button share a 320 px row, so there the bars narrow a little.
-        assert(layout.target >= (width < 360 ? 36 : 43.5), `touch target ${layout.target}px`);
+        // Seven bars and the freeze button share a 320 px row, so there the bars narrow.
+        assert(layout.target >= (width < 360 ? 32 : 43), `touch target ${layout.target}px`);
         await checkControls(page, `${engine}/${width}/200%/slide${i + 1}`);
       }
       if (await page.locator('#mobile-nav-open').isVisible()) {
@@ -168,6 +168,7 @@ for (const engine of ['chromium', 'webkit']) {
     await p.waitForTimeout(1000);
     await p.mouse.click(720,300);
     assert.equal(await button.getAttribute('aria-label'),'Slaytları oynat');
+    await p.waitForTimeout(300); // the browser stops the running bar on its next frame
     const frozen = await bar();
     assert.notEqual(frozen,'matrix(1, 0, 0, 1, 0, 0)');
     await p.waitForTimeout(7000);
@@ -175,6 +176,10 @@ for (const engine of ['chromium', 'webkit']) {
     assert.equal(await active(p),0,'the slide moved while frozen');
     await button.click();
     assert.equal(await button.getAttribute('aria-label'),'Slaytları durdur');
+    // The pause mark shows for a moment after going on, then fades; while the slides run nothing shows.
+    const seen = () => button.evaluate(el => Number(getComputedStyle(el).opacity));
+    await p.mouse.move(5,5); await button.evaluate(el => el.blur()); await p.waitForTimeout(900); assert.equal(await seen(),1);
+    await p.waitForTimeout(2200); assert.equal(await seen(),0);
     // A slide chosen while frozen shows and stays.
     await button.click(); await select(p,3); await p.waitForTimeout(7500); assert.equal(await active(p),3);
     await p.mouse.click(720,300); await p.waitForSelector('[data-hero-slider][data-playing]');

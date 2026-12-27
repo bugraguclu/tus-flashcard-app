@@ -6,13 +6,16 @@
 // is needed: nothing is laid out or painted again while the slides travel.
 //
 // The timer runs on while the mouse rests on the banner (the owner's choice). A click on the banner
-// or the small button beside the bars freezes it, and the current bar with it, until the next one.
+// freezes it, and the current bar with it, until the next one. While it is frozen a small play mark
+// stands beside the bars.
 // It also stops for keyboard focus, an off-screen or hidden page and Reduce Motion.
 
 const root = document.querySelector<HTMLElement>('[data-hero-slider]');
 const track = root?.querySelector<HTMLElement>('[data-track]');
 if (root && track) {
   const PLAY_MS = 7000;
+  /** How long the pause mark stays after the slides go on. */
+  const MARK_MS = 2000;
   const MOVE_MS = 900;
   const slides = [...track.querySelectorAll<HTMLElement>('[data-slide]')];
   const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
@@ -62,6 +65,7 @@ if (root && track) {
   let keyboard = false;
   let visible = false;
   let paused = false;
+  let resumed = 0;
   /** How much of the current slide's time is left, counted from `since`. */
   let left = PLAY_MS;
   let since = 0;
@@ -86,6 +90,10 @@ if (root && track) {
     paused = next;
     root.toggleAttribute('data-paused', paused);
     pause.setAttribute('aria-label', paused ? 'Slaytları oynat' : 'Slaytları durdur');
+    // Going on, the play mark turns into a pause mark, which then fades on its own.
+    window.clearTimeout(resumed);
+    root.toggleAttribute('data-resumed', !paused);
+    if (!paused) resumed = window.setTimeout(() => root.removeAttribute('data-resumed'), MARK_MS);
     if (paused) {
       window.clearTimeout(timer);
       left = Math.max(0, left - (performance.now() - since));

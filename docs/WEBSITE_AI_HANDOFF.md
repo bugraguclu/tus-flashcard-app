@@ -6,18 +6,18 @@
 
 ## 27 Aralık 2026 — Ürün sahibinin ekran kaydındaki revizeler
 
-- Üst menü imleçle açılır. Site başlığı sayfayla birlikte aynı hızda kayıp gider, yukarı kaydırılınca geri gelir;
-  bölüm menüsü ise iki yönde de hep görünür, başlık yokken pencerenin üst kenarında durur (`scripts/siteChrome.ts`). Uzun sayfaların tek bölüm menüsü `SectionNav.astro`'dur; sayfa kendi bağlantı
+- Üst menü imleçle açılır. Site başlığı hep durur. Yalnızca bölüm menüsü olan sayfalarda, menü başlığa değdiği anda onu
+  yukarı iter; yukarı kaydırılınca başlık 320 ms'de yumuşakça geri gelir, yarım kalmaz (`scripts/siteChrome.ts`). Uzun sayfaların tek bölüm menüsü `SectionNav.astro`'dur; sayfa kendi bağlantı
   listesini çizmez. Ekmek kırıntıları görünür sayfadan kalktı, yalnızca `BreadcrumbList` şeması kaldı.
 - Ana sayfa: plan asistanı `/calisma-plani/` sayfasına taşındı (`planner/PlanAssistant.astro`, `scripts/planAssistant.ts`,
   `styles/plan-assistant.css`). Geri sayım, rehberle ortak `ExamCountdown.astro` bileşenidir: ana sayfada koyu, başka her
-  yerde `plain` (beyaz zemin); ana sayfada altında bağlantı satırı yoktur. Slayt geçişi imleçle durmaz; slayta ya da
-  çubukların sağındaki küçük işarete tıklanınca donar, yeniden tıklanınca sürer. Üst şerit slaytın rengine 500 ms'de geçer;
+  yerde `plain` (beyaz zemin); ana sayfada altında bağlantı satırı yoktur. Slayt geçişi imleçle durmaz; slayta
+  tıklanınca donar ve çubukların sağında küçük bir oynat işareti belirir; sürünce işaret duraklata döner, 2 sn sonra solar. Üst şerit slaytın rengine 500 ms'de geçer;
   kart denemesinde 5 şıklı sorular ve uygulamanın bitiş ekranı vardır.
 - Fotoğraflar: slaytlar 960/1920/2880 px, fiyat kartları 800/1600 px. Ekranlar boş sahnelere 3.840 px'te yerleştirilir;
   yeni bir ekran görüntüsü dizüstü için dar pencereyle (800–1000 px) alınır ki yazısı okunsun. Bütün fiyat fotoğrafları
   sayfayla yüklenir.
-- `/puan-hesapla/`: deneme kaydı ve `/tus-takvimi.ics` kaldırıldı. Girilen puan, dal listesinde dolu bir satırdır; liste
+- `/puan-hesapla/`: deneme kaydı ve `/tus-takvimi.ics` kaldırıldı. Girilen puan, dal listesinde açık yeşil bir satırdır; liste
   yukarı ve aşağı yerinde açılır. Listede pointer ile seçim yapılınca odak halkası kalkar (`siteChrome.ts`).
 - `/tus-taban-puanlari-ve-kontenjan/`: tablo sonuna gelindiğinde kaydırma sayfada sürer; dışa aktarma süzgeçlerin yanındadır;
   dal karşılaştırmasında sayı sınırı yoktur; tercih robotu notu kalktı.

@@ -183,7 +183,8 @@ const nextExam = exams.find((exam) => exam.days >= 0);
   }
   /* Once the page moves, a soft shadow separates the sticky header from the text under it. */
   .site-header { transition: box-shadow 200ms ease-out; }
-  .site-header[data-scrolled] { box-shadow: 0 1px 0 #e9ecee, 0 .5rem 1.5rem -1rem #16332e40; }
+  .site-header[data-scrolled] { box-shadow: 0 .5rem 1.5rem -1rem #16332e40; }
+  .site-header[data-docked] { box-shadow: none; }
   :global(html[data-hero-header]) .site-header:not([data-solid]) { box-shadow: none; }
   .desktop-nav { margin-left: auto; }
   .nav-list { display: flex; align-items: center; gap: clamp(.25rem, 1vw, .75rem); }

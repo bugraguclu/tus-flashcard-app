@@ -1,6 +1,6 @@
 ---
 // Every 2026/2 branch in order of its lowest score, with the visitor's own score standing in between
-// as a filled row, so it reads as the number above and not as another branch. All rows are in the
+// as a lightly tinted row, so it reads as the number above and not as another branch. All rows are in the
 // page; scripts/branchLadder.ts moves the mark and folds the far ones away behind a button at each end.
 import { OSYM_BRANCH_PLACEMENTS } from '../../data/osymPlacement';
 import { formatNumber, formatSigned } from '../../lib/branchTable';
@@ -63,12 +63,10 @@ const at = rows.length - reached;
   .ladder tbody td { color: #596166; white-space: nowrap; }
   .ladder [data-ladder-gap] { font-weight: 600; }
   .ladder [data-ladder-gap][data-reach="true"] { color: #0e7469; }
-  .ladder .ladder-me :is(th, td) { padding-block: .875rem; background: #0e7469; color: #fff; font-weight: 700; }
-  /* Column edges fall between pixels at some zoom levels; the shadow keeps the row one solid bar. */
-  .ladder .ladder-me :not(:last-child) { box-shadow: 1px 0 #0e7469; }
-  .ladder .ladder-me :first-child { border-start-start-radius: .5rem; border-end-start-radius: .5rem; }
-  .ladder .ladder-me :last-child { border-start-end-radius: .5rem; border-end-end-radius: .5rem; }
-  .ladder .ladder-me [data-ladder-me-score] { font-size: 1.125rem; }
+  .ladder .ladder-me { background: #eef7f5; clip-path: inset(0 round .5rem); }
+  /* Column edges fall between pixels at some zoom levels; the shadow keeps the row in one piece. */
+  .ladder .ladder-me :not(:last-child) { box-shadow: 1px 0 #eef7f5; }
+  .ladder .ladder-me :is(th, td) { color: #0e7469; font-weight: 600; }
   .ladder .ladder-me, .ladder .ladder-me + tr { border-block-start-color: transparent; }
   .ladder-more {
     display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; min-height: 3rem; margin-block-start: 1rem;

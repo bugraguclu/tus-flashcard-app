@@ -1,7 +1,7 @@
 ---
 // The menu of a long page: one row under the site header that names the page's sections, marks the
-// one being read and stays in view the whole way down, also while the header is away
-// (scripts/siteChrome.ts). Every page that offers jumps to its own sections uses this row; none draws a link list of its own.
+// one being read and stays in view the whole way down. Where it reaches the header it pushes the
+// header out (scripts/siteChrome.ts). Every page that offers jumps to its own sections uses this row; none draws a link list of its own.
 interface Props {
   /** What the row lists, for screen readers. */
   label: string;
@@ -9,6 +9,7 @@ interface Props {
 }
 const { label, items } = Astro.props;
 ---
+<div data-section-nav-start></div>
 <div class="section-nav" data-section-nav>
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
     <nav aria-label={label} class="section-nav-list" data-section-nav-list>
@@ -19,15 +20,18 @@ const { label, items } = Astro.props;
 
 <style is:global>
   /* Jumps and keyboard focus stay clear of the header and this row (WCAG 2.4.11). */
-  html:has(.section-nav) { scroll-padding-top: calc(var(--site-header-height) + 4rem + 1px); }
+  /* A pixel short of both rows, so a section's own top line hides under the menu's. */
+  html:has(.section-nav) { scroll-padding-top: calc(var(--site-header-height) + 3.8125rem); }
 
   .section-nav {
     position: sticky;
     top: var(--site-header-height);
     z-index: 30;
     background: #fff;
-    border-bottom: 1px solid #dde1e4;
+    border-bottom: 1px solid #e9ecee;
+    transition: box-shadow 200ms ease-out;
   }
+  .section-nav[data-docked] { box-shadow: 0 .5rem 1.5rem -1rem #16332e40; }
   .section-nav-list {
     position: relative;
     display: flex;

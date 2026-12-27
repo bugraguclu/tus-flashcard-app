@@ -1,66 +1,125 @@
-// The site header leaves with the page: it moves up by exactly the distance scrolled down and comes
-// back by the distance scrolled up. The header is `position: sticky`, so near the top of a page it
-// simply scrolls away with the text. A page's section menu never leaves: it hangs under the header
-// and rests at the window's top edge while the header is away.
+// The site header, and the section menu of a long page under it.
 //
-// The header stays put while the keyboard is inside it, while a menu or a dialog is open, and while a
-// jump to a section runs (its target is placed below both by `scroll-padding-top`).
+// The header is sticky and stays. Only where a page has a section menu does it make room: once that
+// menu reaches the header it pushes it up and out, and rests at the window's top edge itself.
+// Scrolling up slides the header back in over the menu, scrolling down slides it out again. It never
+// rests half open: when the scrolling stops, it settles on the nearer side.
+//
+// The header stays while the keyboard is inside either row, while a menu or a dialog is open, and
+// while a jump to a section runs (its target is placed below both by `scroll-padding-top`).
 
 const root = document.documentElement;
 const header = document.querySelector<HTMLElement>('.site-header');
 const bar = document.querySelector<HTMLElement>('[data-section-nav]');
+const start = document.querySelector<HTMLElement>('[data-section-nav-start]');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 /** The page opens on a photo: over it the header is see-through (Header.astro, data-solid). */
 const hero = 'heroHeader' in root.dataset;
 
-let shift = 0;
-let last = 0;
+const SLIDE = { duration: 320, easing: 'ease-in-out' };
+/** How far to scroll one way before the header answers, so a trembling finger does nothing. */
+const DOWN = 6;
+const UP = 12;
+
 let headerHeight = 0;
+/** The menu has the top edge; the header is on its way out or gone. */
+let away = false;
+/** The header is fully out. Until then the menu is still pushing it. */
+let parked = false;
+let last = 0;
+let travel = 0;
 let jumping = 0;
+let settling = 0;
+const slides = new Map<HTMLElement, Animation>();
 
 const top = () => Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight));
+const locked = () => document.body.style.position === 'fixed';
+/** Where the menu lies in the page itself, measured from the window's top. */
+const menuTop = () => start?.getBoundingClientRect().top ?? Infinity;
 
 const held = () => {
-  if (jumping || document.body.style.position === 'fixed' || document.querySelector('dialog[open]')) return true;
+  if (jumping || document.querySelector('dialog[open]')) return true;
   if (header?.querySelector('.nav-panel:not([hidden])') || bar?.querySelector('details[open]')) return true;
   const focus = document.activeElement;
   return Boolean(focus?.matches(':focus-visible') && (header?.contains(focus) || bar?.contains(focus)));
 };
 
-const paint = () => {
-  if (header) {
-    header.style.translate = shift > 0 ? `0 ${-shift}px` : '';
-    // Until it is drawn over other content, the header still lies where the page put it.
-    const lifted = last - shift > 8;
-    header.toggleAttribute('data-scrolled', lifted);
-    if (hero) header.toggleAttribute('data-solid', lifted);
-  }
-  if (bar) bar.style.top = `${headerHeight - shift}px`;
+const offset = () => {
+  if (!away) return 0;
+  return parked ? -headerHeight : -Math.max(0, Math.min(headerHeight, headerHeight - menuTop()));
 };
 
-const measure = () => {
-  // On a very short window the header is not sticky at all (Header.astro).
-  headerHeight = header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
-  shift = Math.min(shift, headerHeight);
+const paint = () => {
+  if (!header) return;
+  const y = offset();
+  header.style.translate = y ? `0 ${y}px` : '';
+  header.toggleAttribute('data-scrolled', last > 8);
+  // Under the header the menu carries the shadow, so none falls between the two.
+  const docked = menuTop() <= headerHeight + 1;
+  header.toggleAttribute('data-docked', docked);
+  bar?.toggleAttribute('data-docked', docked);
+  if (hero) header.toggleAttribute('data-solid', last > 8);
+  if (bar) bar.style.top = `${away ? 0 : headerHeight}px`;
+};
+
+/** Changes the state and lets both rows slide from where they are seen to where they now belong. */
+const slide = (change: () => void) => {
+  const rows = [header, bar].filter((row) => row !== null);
+  const from = rows.map((row) => row.getBoundingClientRect().top);
+  rows.forEach((row) => slides.get(row)?.cancel());
+  slides.clear();
+  change();
+  travel = 0;
   paint();
+  if (calm.matches) return;
+  rows.forEach((row, i) => {
+    const by = from[i] - row.getBoundingClientRect().top;
+    if (Math.abs(by) < 1) return;
+    // Added to the row's own place, which may go on moving with the page meanwhile.
+    slides.set(row, row.animate({ translate: [`0 ${by}px`, '0 0'] }, { ...SLIDE, composite: 'add' }));
+  });
+};
+
+const show = () => { if (away) slide(() => { away = false; parked = false; }); };
+const hide = (out: boolean) => slide(() => { away = true; parked = out; });
+
+const settle = () => {
+  if (!away || parked || locked()) return;
+  const out = -offset();
+  if (out >= headerHeight / 4) hide(true);
+  else if (out > 0) show();
 };
 
 const onScroll = () => {
+  if (locked()) return;
   const now = top();
   const moved = now - last;
   last = now;
-  if (moved !== 0 && !held()) shift += moved;
-  shift = Math.max(0, Math.min(shift, headerHeight, now));
-  paint();
-};
-
-const show = () => {
-  if (shift === 0) return;
-  shift = 0;
+  if (bar && headerHeight && moved !== 0) {
+    travel = Math.sign(moved) === Math.sign(travel) ? travel + moved : moved;
+    const at = menuTop();
+    if (at >= headerHeight) {
+      if (parked) show();
+      away = false;
+    } else if (!away && travel > 0 && !held()) {
+      // The menu has only just arrived: it pushes the header from here on.
+      if (at + moved >= headerHeight) { away = true; parked = false; }
+      else if (travel >= DOWN) hide(at <= 0);
+    } else if (parked && travel <= -UP) show();
+    if (away && at <= 0) parked = true;
+    clearTimeout(settling);
+    settling = window.setTimeout(settle, 150);
+  }
   paint();
 };
 
 if (header) {
+  const measure = () => {
+    // On a very short window the header is not sticky at all (Header.astro).
+    headerHeight = getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+    paint();
+  };
   last = top();
   measure();
   addEventListener('scroll', onScroll, { passive: true });
@@ -72,8 +131,8 @@ if (header) {
   header.addEventListener('focusin', reveal);
   bar?.addEventListener('focusin', reveal);
 
-  // A jump inside the page: bring the header and the menu back and keep them until it lands, which
-  // is when no scrolling has been seen for a moment.
+  // A jump inside the page: bring the header back and keep it until the jump lands, which is when
+  // no scrolling has been seen for a moment.
   const hold = (ms: number) => { clearTimeout(jumping); jumping = window.setTimeout(() => { jumping = 0; }, ms); };
   addEventListener('scroll', () => { if (jumping) hold(180); }, { passive: true });
   document.addEventListener('click', (event) => {

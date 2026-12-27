@@ -2,7 +2,7 @@
 // The home page opens on a photo slider: seven full-width slides, each with one message and one
 // button. The first slide carries the page's h1. Real app screenshots sit on the photos' screens
 // (website/design-sources/). Slides advance on their own every 7 s unless Reduce Motion is on;
-// a click on the banner or the small button beside the bars freezes them (scripts/heroCarousel.ts).
+// a click on the banner freezes them and brings up a play mark (scripts/heroCarousel.ts).
 import catalog from '../../data/generated/catalog.json';
 import { SITE } from '../../config';
 import { num } from '../../lib/format';
@@ -342,16 +342,17 @@ const slides: Slide[] = [
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-inline: 0.25rem;
   }
-  .hero-dots { display: flex; min-inline-size: 0; }
-  .hero-dot { display: grid; place-items: center; flex: 0 1 auto; inline-size: 44px; min-inline-size: 0; block-size: 44px; }
-  .hero-pause { display: grid; place-items: center; flex: none; inline-size: 44px; block-size: 44px; color: #fff; }
-  .hero-pause svg { filter: drop-shadow(0 0 2px rgba(8, 12, 16, 0.4)); }
-  .hero-pause-play, .hero-slider[data-paused] .hero-pause-bars { display: none; }
-  .hero-slider[data-paused] .hero-pause-play { display: inline; }
   /* The bars stay in the banner's centre, whatever stands beside them. */
-  @container (min-width: 26rem) { .hero-dots { margin-inline-start: 44px; } }
+  .hero-dots { display: flex; min-inline-size: 0; margin-inline-start: 44px; }
+  .hero-dot { display: grid; place-items: center; flex: 0 1 auto; inline-size: 44px; min-inline-size: 0; block-size: 44px; }
+  /* Unseen while the slides run; the keyboard still finds it. */
+  .hero-pause { display: grid; place-items: center; flex: none; inline-size: 44px; block-size: 44px; color: #fff; opacity: 0; transition: opacity 500ms ease-in-out; }
+  .hero-slider:is([data-paused], [data-resumed]) .hero-pause, .hero-pause:focus-visible { opacity: 1; transition-duration: 200ms; }
+  .hero-pause path { transform-origin: 50% 50%; transition: opacity 200ms ease-out, transform 200ms ease-out; }
+  .hero-pause svg { filter: drop-shadow(0 0 2px rgba(8, 12, 16, 0.4)); }
+  .hero-pause-play, .hero-slider[data-paused] .hero-pause-bars { opacity: 0; transform: scale(0.6); }
+  .hero-slider[data-paused] .hero-pause-play { opacity: 1; transform: none; }
   .hero-dot span {
     position: relative;
     overflow: hidden;
