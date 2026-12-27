@@ -153,13 +153,22 @@ describe('SMTP delivery', () => {
     });
 
     it('does not send the mail after it has said that time ran out', async () => {
-        const relay = await startRelay();
+        // Greets only once the time is up, so how fast this machine talks does not matter.
+        const received: string[] = [];
+        const server = createServer((socket) => {
+            socket.on('error', () => undefined);
+            socket.on('data', (chunk) => received.push(chunk.toString('utf8')));
+            setTimeout(() => { if (socket.writable) socket.write('220 relay.test ESMTP ready\r\n'); }, 100);
+        });
+        servers.push(server);
+        await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+        const { port } = server.address() as { port: number };
         await expect(sendSmtp(
-            { host: '127.0.0.1', port: relay.port, startTls: false, implicitTls: false, clientName: 'x', timeoutMs: 0 },
+            { host: '127.0.0.1', port, startTls: false, implicitTls: false, clientName: 'x', timeoutMs: 0 },
             { from: 'a@example.com', to: 'b@example.com', subject: 'x', text: 'x', html: 'x' },
         )).rejects.toThrow(/did not finish/);
-        await new Promise((resolve) => { setTimeout(resolve, 200); });
-        expect(relay.commands).toEqual([]);
+        await new Promise((resolve) => { setTimeout(resolve, 250); });
+        expect(received).toEqual([]);
     });
 
     it('refuses header injection through the subject', async () => {
