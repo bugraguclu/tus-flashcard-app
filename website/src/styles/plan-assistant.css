@@ -1,4 +1,4 @@
-/* Ana sayfa · "Çalışmanı şimdi planla": ayıyla üç soru, tek plan kartı (W3).
+/* /calisma-plani/ · "Çalışmanı şimdi planla": ayıyla üç soru, tek plan kartı (W3).
    Onboarding'deki A5 dilinin web bölümü: yalnızca basılabilen öğelerin 2px alt kenarı vardır,
    veri kartları düz durur. Bütün kurallar .pa altındadır; sitenin geri kalanına dokunmaz.
    Üretildiği prototip: onboarding-prototip/plan/w3-asistan/style.css. */
@@ -17,7 +17,6 @@
 .pa .ikon { width: 1.15em; height: 1.15em; flex: none; display: inline-block; }
 .pa .vt { display: block; font: 600 12.5px/1.2 var(--yazi); color: var(--ikincil); letter-spacing: .1px; }
 .pa .pa-bas h2 { font-size: clamp(1.875rem, 4vw, 2.625rem); line-height: 1.08; letter-spacing: -.03em; word-spacing: .04em; font-weight: 700; }
-.pa .pa-lead { display: block; margin-bottom: .5rem; font: 700 12.5px/1.2 var(--yazi); color: var(--yesil); letter-spacing: 0; word-spacing: 0; }
 .pa .pa-alt { margin-top: 10px; max-width: 560px; font: 500 16.5px/1.45 var(--yazi); color: var(--ikincil); }
 .pa .aktar-not { margin-top: 12px; padding-top: 12px; border-top: var(--c) solid var(--ayrac); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; font: 500 13px/1.38 var(--yazi); color: var(--ikincil); }
 .pa .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 22px; border-radius: var(--r); background: var(--yesil); color: #fff; border: var(--c) solid var(--yesil-k); box-shadow: 0 2px 0 var(--yesil-k); font: 700 16.5px/1 var(--yazi); letter-spacing: -.1px; white-space: nowrap; transition: transform .08s, box-shadow .08s, background .2s, color .2s; }
@@ -186,13 +185,6 @@
 .pa .baglanti span { color: inherit; font: inherit; }
 .pa .durust { display: flex; gap: 9px; margin-top: 14px; font: 500 13px/1.45 var(--yazi); color: var(--murekkep); }
 .pa .durust .ikon { width: 18px; height: 18px; color: var(--ikincil); margin-top: 1px; }
-.pa .araclar { display: flex; align-items: baseline; gap: 12px 28px; flex-wrap: wrap; margin-top: 40px; }
-.pa .araclar .vt { flex: none; font-weight: 700; font-size: 12px; }
-.pa .araclar ul { display: flex; flex-wrap: wrap; gap: 10px 26px; flex: 1; }
-.pa .araclar a { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; font: 600 14.5px/1.2 var(--yazi); color: var(--murekkep); text-decoration: underline; text-decoration-color: var(--ayrac); text-underline-offset: 5px; }
-.pa .araclar a .ikon { width: 15px; height: 15px; color: var(--yesil); transition: transform .18s var(--cik); }
-@media (hover: hover) and (pointer: fine) { .pa .araclar a:hover { text-decoration-color: var(--murekkep); } }
-@media (hover: hover) and (pointer: fine) { .pa .araclar a:hover .ikon { transform: translateX(3px); } }
 @media (max-width: 1099px) {
   .pa .duzen { grid-template-columns: 240px minmax(0, 1fr); gap: 28px; }
   .pa .ayi { width: 200px; height: 200px; }
@@ -221,10 +213,10 @@
   .pa .sec em b { font-size: 22px; }
   .pa .dilimler { margin-top: 16px; }
   .pa .dilimler.iki { grid-template-columns: 1fr; }
-  .pa .dersler { grid-template-columns: 1fr 1fr; gap: 0 14px; }
-  .pa .ders { gap: 8px; }
-  .pa .ders b { font-size: 14px; }
-  .pa .ders em { font-size: 12.5px; }
+  .pa .dersler { grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .pa .ders { gap: 6px; padding: 0; }
+  .pa .ders b { font-size: 13.5px; }
+  .pa .ders em { font-size: 12px; }
   .pa .canli { grid-template-columns: 1fr; }
   .pa .canli > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; }
   .pa .canli > div + div { border-left: 0; border-top: var(--c) solid var(--ayrac); }
@@ -240,10 +232,6 @@
   .pa .rakam.buyuk { font-size: 38px; }
   .pa .hedef-kart h3 { font-size: 24px; }
   .pa .uygula { padding: 18px 16px 16px; border-radius: 16px; }
-  .pa .araclar { flex-direction: column; gap: 8px; margin-top: 36px; }
-  .pa .araclar ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; }
-  .pa .araclar a { min-height: 40px; }
-  .pa .araclar a .ikon { display: none; }
 }
 @media (max-width: 400px) {
   .pa .cip { height: 38px; padding: 0 9px 0 11px; gap: 6px; }
@@ -254,5 +242,4 @@
 }
 /* Touch targets: every control in the section is at least 44px tall. */
 .pa button, .pa .btn { min-height: 44px !important; }
-.pa .araclar a { min-height: 44px; display: inline-flex; align-items: center; }
 .pa input[type="range"] { min-height: 44px; }

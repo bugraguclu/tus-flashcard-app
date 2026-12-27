@@ -2,7 +2,6 @@
 import Layout from '../../layouts/Layout.astro';
 import {
   REHBER_ARTICLES,
-  estimateReadingMinutes,
   type RehberArticle,
 } from '../../data/rehber/index';
 import { inlineHtml } from '../../lib/richtext';
@@ -65,7 +64,6 @@ if (article.faq?.length) {
   );
 }
 
-const related = article.relatedLinks;
 ---
 <Layout
   title={article.seoTitle}
@@ -76,24 +74,6 @@ const related = article.relatedLinks;
 >
   <section class="bg-surface border-b border-line py-8 sm:py-12">
     <div class="max-w-3xl mx-auto px-5 sm:px-6 lg:px-6">
-      <nav aria-label="Sayfa konumu" class="mb-3">
-        <ol class="flex flex-wrap items-center gap-y-1 text-xs text-inkMuted">
-          <li class="inline-flex items-center">
-            <a href="/" class="inline-flex items-center min-h-[2.75rem] py-2 hover:text-teal transition">Ana Sayfa</a>
-          </li>
-          <li class="inline-flex items-center">
-            <span aria-hidden="true" class="mx-2">/</span>
-            <a href="/rehber/" class="inline-flex items-center min-h-[2.75rem] py-2 hover:text-teal transition">TUS Yazıları</a>
-          </li>
-          <li class="inline-flex items-center">
-            <span aria-hidden="true" class="mx-2">/</span>
-            <span aria-current="page" class="inline-flex items-center min-h-[2.75rem] py-2 text-ink font-semibold">
-              {article.category}
-            </span>
-          </li>
-        </ol>
-      </nav>
-
       <h1 class="display text-page-title tracking-tightest text-ink">
         {article.questionH1}
       </h1>

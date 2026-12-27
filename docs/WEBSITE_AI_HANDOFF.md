@@ -4,6 +4,30 @@
 >
 > **Kısa sözleşme:** `website/AGENTS.md` · **İçerik & kanıt sözleşmesi:** `docs/WEBSITE_CONTENT_RULES.md` · **Kök uygulama sözleşmesi:** `AGENTS.md`
 
+## 27 Aralık 2026 — Ürün sahibinin ekran kaydındaki revizeler
+
+- Üst menü imleçle açılır. Site başlığı sayfayla birlikte aynı hızda kayıp gider, yukarı kaydırılınca geri gelir;
+  bölüm menüsü ise iki yönde de hep görünür, başlık yokken pencerenin üst kenarında durur (`scripts/siteChrome.ts`). Uzun sayfaların tek bölüm menüsü `SectionNav.astro`'dur; sayfa kendi bağlantı
+  listesini çizmez. Ekmek kırıntıları görünür sayfadan kalktı, yalnızca `BreadcrumbList` şeması kaldı.
+- Ana sayfa: plan asistanı `/calisma-plani/` sayfasına taşındı (`planner/PlanAssistant.astro`, `scripts/planAssistant.ts`,
+  `styles/plan-assistant.css`). Geri sayım, rehberle ortak `ExamCountdown.astro` bileşenidir: ana sayfada koyu, başka her
+  yerde `plain` (beyaz zemin); ana sayfada altında bağlantı satırı yoktur. Slayt geçişi imleçle durmaz; slayta ya da
+  çubukların sağındaki küçük işarete tıklanınca donar, yeniden tıklanınca sürer. Üst şerit slaytın rengine 500 ms'de geçer;
+  kart denemesinde 5 şıklı sorular ve uygulamanın bitiş ekranı vardır.
+- Fotoğraflar: slaytlar 960/1920/2880 px, fiyat kartları 800/1600 px. Ekranlar boş sahnelere 3.840 px'te yerleştirilir;
+  yeni bir ekran görüntüsü dizüstü için dar pencereyle (800–1000 px) alınır ki yazısı okunsun. Bütün fiyat fotoğrafları
+  sayfayla yüklenir.
+- `/puan-hesapla/`: deneme kaydı ve `/tus-takvimi.ics` kaldırıldı. Girilen puan, dal listesinde dolu bir satırdır; liste
+  yukarı ve aşağı yerinde açılır. Listede pointer ile seçim yapılınca odak halkası kalkar (`siteChrome.ts`).
+- `/tus-taban-puanlari-ve-kontenjan/`: tablo sonuna gelindiğinde kaydırma sayfada sürer; dışa aktarma süzgeçlerin yanındadır;
+  dal karşılaştırmasında sayı sınırı yoktur; tercih robotu notu kalktı.
+- `/tus-calisma-rehberi/`: 11 dersin soru sayısı tablosu ve altındaki açıklamalar kalır (sahip kaldırılmasını geri aldı).
+- Anki'den aktarma penceresi görseli olmayan adımları da gösterir (`AnkiImportSteps.astro`).
+- `/yardim/`, `/sss/`, `/rehber/`: tek arama kutusu (`HelpSearch.astro`) ve bölüm menüsü. TUS Yazıları, Destek menüsünde de
+  yer alır (`repeated`, `data/pages.ts`).
+- "Bağımsız bir projedir" cümlesi yalnızca alt bilgidedir. Kartların telif hakkı alt bilgide ve `/kullanim-kosullari/#kart-telif`
+  bölümünde açıkça yazılıdır. Analizin kart paketi tarihi `/tus-cikmis-sorular-ve-analiz/` tablosunun altındadır.
+
 ## 26 Aralık 2026 — Uygulamayla ortak düğme ve hareket dili
 
 - Basma hareketi tek yerdedir: `src/styles/motion.css`. Yüzü olan düğme (dolgulu ya da çerçeveli) %97'ye iner ve
@@ -27,7 +51,7 @@
   ana sayfa asistanıyla ortak `lib/plannerLinks.ts` kurar. Son plan `localStorage`'da kalır (`tusankim:calisma-plani`,
   sınav tarih olarak saklanır; adresteki plan her zaman öndedir). Ders takvimi tarih aralığı gösterir. 27.341 kartlık
   desteyle kıyas kapalı başlar. Telefonda sonuç, `.plan-peek` satırıyla ayarların altında görünür.
-- `/tus-taban-puanlari-ve-kontenjan/#dal-karsilastirma`: en çok dört dal, üç dönem, tek ölçek (45–85). Satırlar tablonun
+- `/tus-taban-puanlari-ve-kontenjan/#dal-karsilastirma`: seçilen dallar, üç dönem, tek ölçek (45–85). Satırlar tablonun
   `data-*` değerlerinden okunur, ikinci kez gönderilmez; puan alanı tablonunkiyle ortaktır (`puanim`), seçim `dallar`
   parametresindedir (`lib/branchCompare.ts`, `scripts/branchCompare.ts`).
 - `/tus-spot-bilgiler/`: giriş kısaldı, ders tablosu telefonda yana kaymaz. Kartların başa alınması ve
@@ -37,16 +61,13 @@
 
 ## 22 Aralık 2026 — Puan araçları, takvim dosyası ve sadeleşen sayfalar
 
-- `/puan-hesapla/` yeniden kuruldu: `components/scores/` (form, branş merdiveni, deneme kaydı) ve
-  `scripts/scoreCalculator.ts`, `branchLadder.ts`, `scoreLogView.ts`; hesaplar `lib/tusScore.ts`,
-  kayıt `lib/scoreLog.ts`. Girişler ve denemeler yalnızca `localStorage`'dadır
-  (`tusankim:puan-girisi`, `tusankim:deneme-kaydi`); gizlilik sayfası bunu söyler. Hangi branşın T, hangisinin
+- `/puan-hesapla/` yeniden kuruldu: `components/scores/` (form, branş merdiveni; deneme kaydı 27 Aralık'ta kaldırıldı) ve
+  `scripts/scoreCalculator.ts`, `branchLadder.ts`; hesaplar `lib/tusScore.ts`. Girişler yalnızca `localStorage`'dadır
+  (`tusankim:puan-girisi`); gizlilik sayfası bunu söyler. Hangi branşın T, hangisinin
   K puanıyla aldığı doğrulanamadığı için sayfa bunu iddia etmez, seçimi okuyucuya bırakır.
-- `/tus-takvimi.ics`: başvuru, sınav ve sonuç tarihleri (`lib/examCalendarIcs.ts`); planlayıcıyla ortak
-  biçimlendirme `lib/ics.ts`.
 - `/tus-cikmis-sorular-ve-analiz/`: iki tablo yerine tek ders × sınav tablosu. `brans-<slug>` satır kimlikleri
   arama dizininden ve yazılardan bağlantı aldığı için korunur.
-- `/rehber/` kutusuz liste oldu; rehberdeki ders tablosu telefonda kısaldı (`guide-table-courses`);
+- `/rehber/` kutusuz liste oldu;
   yardım kategorilerinin adından "&" kalktı (çapa kimlikleri de değişti); cümle içindeki `.text-link` artık satır
   aralığını bozmaz.
 
@@ -118,7 +139,7 @@
 - `/ozellikler/`: Fotoğraflı numaralı vitrin (`FeatureScene`, `ozellikler-masa-*.webp`), aynı bilgiyi
   üçüncü kez veren kutu ızgarası ve slogan kapanış kaldırıldı. Sayfa artık iş başına bir bölüm
   (`FeatureSections.astro`): `#kartlar` (ders ders kart sayısı, çözüm desteği ve onay sınırı),
-  `#fsrs`, `#kronometre`, `#anki`, `#araclar`; ardından `#kisaca` “Başlamadan önce bilmen
+  `#fsrs`, `#kronometre`, `#anki`; ardından `#kisaca` “Başlamadan önce bilmen
   gerekenler” (ücret `offer.json`’dan, tarayıcı verisi silinirse koleksiyonun silindiği) ve tek CTA.
 - `/tus-calisma-rehberi/`: Sıra adayın sorusuna göre: Kısa cevap → 2027 takvimi → Günlük tempo →
   Dersler → Puan → Günlük düzen → Kartları dene → Takıldığında → SSS → Kaynaklar. Profil kartlarını
@@ -914,11 +935,11 @@ komutu yerel dağıtım çıktısını da üretir.
 - Son kök `npm run quality`: TypeScript temiz; 3.836 test geçti, 5 test atlandı; iOS
   yapılandırması ve kaynak kayıt doğrulaması geçti.
 
-## 7. Ana sayfa çalışma planı asistanı (2026-12-04)
+## 7. Çalışma planı asistanı (2026-12-04; 27 Aralık 2026'dan beri `/calisma-plani/` sayfasında)
 
-- Ana sayfadaki `#calisma-plani` bölümünde araç kutuları yerine üç soruluk plan asistanı vardır:
-  `src/components/home/HomePlan.astro` (işaretleme), `src/scripts/homePlanAssistant.ts` (mantık),
-  `src/styles/home-plan.css` (bütün kurallar `.pa` altında), `public/icons/plan.svg` (simgeler),
+- Üç soruluk plan asistanı:
+  `src/components/planner/PlanAssistant.astro` (işaretleme), `src/scripts/planAssistant.ts` (mantık),
+  `src/styles/plan-assistant.css` (bütün kurallar `.pa` altında), `public/icons/plan.svg` (simgeler),
   `public/images/maskot/*.webp` (ayı pozları, 496 px).
 - Bütün sayılar `/calisma-plani/` ile aynı `runPlanner` çekirdeğinden gelir; betik kendi hesabını yapmaz.
 - “Web uygulamasında aç” bağlantısı planı `…/uygulama/card-plan?gun=&hiz=&hafta=&hedef=&kapsam=[&dersler=]`

@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { SITE } from '../config';
 import BranchCompare from '../components/scores/BranchCompare.astro';
 import BranchScoreTable from '../components/scores/BranchScoreTable.astro';
 import {
@@ -53,20 +52,6 @@ const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
 >
   <section class="bg-white border-b border-line py-10 sm:py-14">
     <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <nav aria-label="Sayfa konumu" class="mb-3">
-        <ol class="flex flex-wrap items-center gap-y-1 text-xs text-inkMuted">
-          <li class="inline-flex items-center">
-            <a href="/" class="inline-flex items-center min-h-[2.75rem] py-2 hover:text-teal transition">Ana Sayfa</a>
-          </li>
-          <li class="inline-flex items-center">
-            <span aria-hidden="true" class="mx-2">/</span>
-            <span aria-current="page" class="inline-flex items-center min-h-[2.75rem] py-2 text-ink font-semibold">
-              TUS Taban Puanları ve Kontenjan
-            </span>
-          </li>
-        </ol>
-      </nav>
-
       <h1 class="display text-page-title tracking-tightest text-ink max-w-3xl">
         2025–2026 TUS taban puanları ve kontenjanlar
       </h1>
@@ -76,35 +61,28 @@ const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
         2026/1: {OSYM_PERIOD_COUNTS['2026/1']} dal, 2025/2: {OSYM_PERIOD_COUNTS['2025/2']} dal).
         Toplam kontenjanlar ve resmî başvuru sayıları da eklenmiştir.
       </p>
-    </div>
-  </section>
-
-  <!-- 1 · Key Macro Indicators -->
-  <section class="bg-white border-b border-line py-8 sm:py-10" aria-labelledby="macro-stats-heading">
-    <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <h2 id="macro-stats-heading" class="sr-only">TUS 2025–2026 özet sayıları</h2>
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
+      <dl class="exam-stats">
         <div>
-          <div class="text-xs font-semibold text-inkMuted">KTBT başvurusu (1,5 yılda)</div>
-          <div class="display text-2xl sm:text-3xl text-teal mt-1 tabular-nums">+%19,9</div>
-          <p class="text-xs text-inkMuted mt-1 tabular-nums">30.945 (2025/1) → 37.109 (2026/2)</p>
+          <dt>KTBT başvurusu (1,5 yılda)</dt>
+          <dd class="display text-teal">+%19,9</dd>
+          <dd>30.945 (2025/1) → 37.109 (2026/2)</dd>
         </div>
         <div>
-          <div class="text-xs font-semibold text-inkMuted">İlk yerleştirme kontenjanı</div>
-          <div class="display text-2xl sm:text-3xl text-ink mt-1 tabular-nums">-%17,3</div>
-          <p class="text-xs text-inkMuted mt-1 tabular-nums">10.439 (2025/2) → 8.637 (2026/2)</p>
+          <dt>İlk yerleştirme kontenjanı</dt>
+          <dd class="display text-ink">-%17,3</dd>
+          <dd>10.439 (2025/2) → 8.637 (2026/2)</dd>
         </div>
         <div>
-          <div class="text-xs font-semibold text-inkMuted">2026/2 ilk yerleştirme doluluğu</div>
-          <div class="display text-2xl sm:text-3xl text-teal mt-1 tabular-nums">%88,3</div>
-          <p class="text-xs text-inkMuted mt-1 tabular-nums">7.625 yerleşen / 8.637 kontenjan</p>
+          <dt>2026/2 ilk yerleştirme doluluğu</dt>
+          <dd class="display text-teal">%88,3</dd>
+          <dd>7.625 yerleşen / 8.637 kontenjan</dd>
         </div>
         <div>
-          <div class="text-xs font-semibold text-inkMuted">2026/2 ek yerleştirme kontenjanı</div>
-          <div class="display text-2xl sm:text-3xl text-ink mt-1 tabular-nums">1.442</div>
-          <p class="text-xs text-inkMuted mt-1 tabular-nums">788 program (1.287 Genel · 155 YU)</p>
+          <dt>2026/2 ek yerleştirme kontenjanı</dt>
+          <dd class="display text-ink">1.442</dd>
+          <dd>788 program (1.287 Genel, 155 YU)</dd>
         </div>
-      </div>
+      </dl>
     </div>
   </section>
 
@@ -129,31 +107,20 @@ const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
 
       <BranchScoreTable />
 
-      <!-- Methodology & Honest Boundaries Footnote -->
-      <div class="space-y-2.5 text-xs sm:text-sm text-inkMuted leading-relaxed">
-        <h3 class="display text-base text-ink">Tablo okunurken dikkat edilecek noktalar</h3>
-        <p>
-          <strong class="text-ink">Puan aralığı.</strong> En küçük ve en büyük puan, o daldaki bütün
-          <em>Genel Kontenjan</em> programlarının en düşük ve en yüksek yerleştirme puanıdır.
-          Program bazındaki taban puanlar bu aralığın içinde değişmektedir. Yabancı Uyruklu (YU) kadrolar ayrı değerlendirilmektedir.
-        </p>
-        <p>
-          <strong class="text-ink">“Puan farkı” ve “Değişim” sütunları.</strong> Girilen puan dalın en büyük puanına ulaşıyorsa
-          “Hepsine yeterli”, en küçük ve en büyük puan arasındaysa “Bazılarına yeterli” yazılmaktadır. Bu karşılaştırma geçmiş
-          dönemin sonucuna dayanmaktadır ve yeni dönemde taban puanlar değişebilmektedir. Değişim, en küçük puanın aynı daldaki
-          önceki döneme göre farkıdır; 2025/2’nin önceki dönemi tabloda bulunmadığı için bu dönemde sütun boş bırakılmıştır.
-        </p>
-        <p>
-          <strong class="text-ink">%100’ü aşan doluluk.</strong> Başvuru kılavuzuna göre puanı ve tercih sırası aynı olan adaylar birlikte yerleştirilmektedir.
-          2026/1’de (Göz %100,3, Plastik Cerrahi %100,5, Tıbbi Mikrobiyoloji %101,3) ve 2025/2’de (Göz %100,3, Plastik Cerrahi %100,6)
-          doluluğun %100’ü geçmesinin nedeni bu kuraldır.
-        </p>
-        <p>
-          <strong class="text-ink">Tercih robotu.</strong> TusAnkim’de <strong>TUS tercih robotu ya da kurum bazlı tercih simülasyonu bulunmamaktadır</strong>;
-          TUS Tercih Simülasyonu geliştirilmektedir. Kesin tercih listesi için ilgili dönemin resmî kılavuzu ve
-          kurum bazlı PDF tabloları esas alınmalıdır.
-        </p>
-      </div>
+      <dl class="table-notes" aria-label="Tablo hakkında">
+        <div>
+          <dt>En küçük ve en büyük puan</dt>
+          <dd>Daldaki Genel Kontenjan programlarına yerleşen en düşük ve en yüksek puandır. En küçük puan, dalın taban puanıdır.</dd>
+        </div>
+        <div>
+          <dt>Değişim</dt>
+          <dd>Taban puanın bir önceki döneme göre farkıdır.</dd>
+        </div>
+        <div>
+          <dt>%100’ü aşan doluluk</dt>
+          <dd>Puanı ve tercih sırası eşit olan adaylar birlikte yerleştirildiği için doluluk %100’ü geçebilmektedir.</dd>
+        </div>
+      </dl>
     </div>
 
     <BranchCompare />
@@ -169,7 +136,7 @@ const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
       </p>
 
       <div
-        class="overflow-x-auto border-t border-line"
+        class="overflow-x-auto"
         tabindex="0"
         role="region"
         aria-labelledby="osym-macro-caption"
@@ -219,7 +186,7 @@ const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
       </p>
 
       <div
-        class="overflow-x-auto border-t border-line"
+        class="overflow-x-auto"
         tabindex="0"
         role="region"
         aria-labelledby="osym-applicants-caption"
@@ -295,9 +262,13 @@ const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
           </a>
         </li>
       </ul>
-      <p class="text-xs text-inkMuted pt-2">
-        {SITE.disclaimer} TusAnkim’in ÖSYM ile resmî bir bağı bulunmamaktadır.
-      </p>
     </div>
   </section>
 </Layout>
+
+<style>
+  .table-notes { display: grid; gap: 1rem 2.5rem; padding-block-start: .75rem; }
+  .table-notes dt { font-size: .9375rem; font-weight: 600; color: #24292c; }
+  .table-notes dd { margin-block-start: .125rem; font-size: .9375rem; line-height: 1.6; color: #596166; }
+  @media (min-width: 768px) { .table-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

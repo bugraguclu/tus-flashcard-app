@@ -112,7 +112,7 @@ export const REHBER_PART_3: RehberArticle[] = [
       'Fiyatlar değişebildiği için satın almadan önce güncel planlar [Fiyatlar](/fiyatlar/) sayfasından kontrol edilmelidir.',
     ],
     boundaryNote:
-      'TusAnkim bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir. Tanıtım sitesinde takip çerezi veya analitik betiği çalışmamaktadır.',
+      'Tanıtım sitesinde takip çerezi veya analitik betiği çalışmamaktadır.',
     sources: [
       {
         label: 'TusAnkim — İçe ve dışa aktarma kılavuzu (.apkg / .colpkg)',

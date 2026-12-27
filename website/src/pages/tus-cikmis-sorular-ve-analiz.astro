@@ -44,11 +44,6 @@ const widest = rows.filter((r) => r.spread === maxSpread).map((r) => r.name);
 const steady = rows.filter((r) => r.spread <= 1).length;
 const listTr = new Intl.ListFormat('tr-TR', { type: 'conjunction' });
 const groups = ['Temel Bilimler', 'Klinik Bilimler'] as const;
-/** "2026/2-T018" → "Temel testi, 18. soru" */
-const questionLabel = (qid: string) => {
-  const [, test, no] = qid.match(/-([TK])0*(\d+)$/)!;
-  return `${test === 'T' ? 'Temel' : 'Klinik'} testi, ${no}. soru`;
-};
 ---
 <Layout
   title="TUS çıkmış sorular: son 6 sınavın dağılımı | TusAnkim"
@@ -58,20 +53,6 @@ const questionLabel = (qid: string) => {
 >
   <section class="bg-white border-b border-line py-10 sm:py-14">
     <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <nav aria-label="Sayfa konumu" class="mb-3">
-        <ol class="flex flex-wrap items-center gap-y-1 text-xs text-inkMuted">
-          <li class="inline-flex items-center">
-            <a href="/" class="inline-flex items-center min-h-[2.75rem] py-2 hover:text-teal transition">Ana Sayfa</a>
-          </li>
-          <li class="inline-flex items-center">
-            <span aria-hidden="true" class="mx-2">/</span>
-            <span aria-current="page" class="inline-flex items-center min-h-[2.75rem] py-2 text-ink font-semibold">
-              TUS Çıkmış Sorular ve Analiz
-            </span>
-          </li>
-        </ol>
-      </nav>
-
       <h1 class="display text-page-title tracking-tightest text-ink max-w-3xl">
         TUS çıkmış sorular: son 6 sınavda hangi branştan kaç soru çıktı?
       </h1>
@@ -79,39 +60,28 @@ const questionLabel = (qid: string) => {
         Bu sayfada son 6 TUS’taki (<strong>2024/1–2026/2</strong>) <strong>1.195 sorunun</strong> 11 derse dağılımı ve 9.575 kartlık hazır TUS paketinin
         konu kapsamı, yani konusu kartlarda geçen soruların oranı yer almaktadır.
       </p>
-    </div>
-  </section>
-
-  <!-- Key Summary Strip -->
-  <section class="bg-white border-b border-line py-8" aria-labelledby="summary-metrics-heading">
-    <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <h2 id="summary-metrics-heading" class="sr-only">Son 6 TUS referans özeti</h2>
-      <div class="grid grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
+      <dl class="exam-stats">
         <div>
-          <div class="text-xs font-semibold text-inkMuted">İncelenen çıkmış soru</div>
-          <div class="display text-2xl sm:text-3xl text-ink mt-1 tabular-nums">{fmtInt(refSummary.overall.soru)}</div>
-          <p class="text-xs text-inkMuted mt-1">Son 6 TUS (2024/1–2026/2)</p>
+          <dt>İncelenen çıkmış soru</dt>
+          <dd class="display text-ink">{fmtInt(refSummary.overall.soru)}</dd>
+          <dd>Son 6 TUS (2024/1–2026/2)</dd>
         </div>
         <div>
-          <div class="text-xs font-semibold text-inkMuted">Konu Kapsamı</div>
-          <div class="display text-2xl sm:text-3xl text-teal mt-1 tabular-nums">%{fmtDec1(refSummary.overall.konuKapsamiOran)}</div>
-          <p class="text-xs text-inkMuted mt-1 tabular-nums">
-            {fmtInt(refSummary.overall.konuKapsami)}/1.195 soru
-          </p>
+          <dt>Konu kapsamı</dt>
+          <dd class="display text-teal">%{fmtDec1(refSummary.overall.konuKapsamiOran)}</dd>
+          <dd>{fmtInt(refSummary.overall.konuKapsami)}/{fmtInt(refSummary.overall.soru)} soru</dd>
         </div>
         <div>
-          <div class="text-xs font-semibold text-inkMuted">2026/2 sınavından önceki kartlarda</div>
-          <div class="display text-2xl sm:text-3xl text-teal mt-1 tabular-nums">{pre.preExamEvet} / 200</div>
-          <p class="text-xs text-inkMuted mt-1 tabular-nums">
-            Çözüm desteği bulunan soru · {pre.date} sürümü
-          </p>
+          <dt>2026/2 sınavından önceki kartlarda</dt>
+          <dd class="display text-teal">{pre.preExamEvet}/200</dd>
+          <dd>Çözüm desteği bulunan soru, {pre.date} sürümü</dd>
         </div>
-      </div>
+      </dl>
     </div>
   </section>
 
   <!-- Main Tables -->
-  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12 space-y-14">
+  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12 sm:py-16">
     <!-- Questions per course in each of the last six exams -->
     <div class="space-y-4">
       <h2 class="display text-section tracking-tightest text-ink">Derslere ve sınavlara göre soru sayısı</h2>
@@ -119,7 +89,7 @@ const questionLabel = (qid: string) => {
         Derslerin ağırlığı sınavdan sınava çok az değişmiştir: {rows.length} dersin {steady} tanesinde fark en fazla 1 sorudur.
         En geniş aralık {maxSpread} soruyla {listTr.format(widest)} {widest.length > 1 ? 'derslerinde' : 'dersinde'} görülmüştür.
       </p>
-      <div class="relative overflow-x-auto border-y border-line" tabindex="0" role="region" aria-labelledby="branches-dist-caption">
+      <div class="relative overflow-x-auto" tabindex="0" role="region" aria-labelledby="branches-dist-caption">
         <table class="exam-matrix">
           <caption id="branches-dist-caption" class="sr-only">11 TUS dersinde 2024/1–2026/2 arası her sınavdaki soru sayısı, sınav başına ortalama, konu kapsamı ve katalogdaki kart sayısı</caption>
           <thead>
@@ -161,47 +131,7 @@ const questionLabel = (qid: string) => {
           </tfoot>
         </table>
       </div>
-      <p class="text-sm text-inkMuted max-w-3xl leading-relaxed">
-        Her TUS’ta 100 Temel ve 100 Klinik soru sorulmaktadır. İptal edilen sorular nedeniyle 2024/1 ve 2025/2’de 198, 2024/2’de 199 soru değerlendirilmiştir.
-        Kart sütunu dersin hazır TUS paketindeki kart sayısıdır; pakette ayrıca 806 kartlık karma <em>Deneme ve Soru</em> destesi bulunmaktadır.
-      </p>
-      <p class="text-sm"><a href="/puan-hesapla/" class="text-link">Deneme netini ders ders gir ve puanı hesapla</a></p>
-    </div>
-
-    <!-- 2026/2 Pre-Exam Git Commit Proof -->
-    <div class="pt-8 border-t border-line space-y-4">
-      <h2 class="display text-section tracking-tightest text-ink">
-        2026/2 TUS öncesi kart sürümü
-      </h2>
-      <p class="text-sm text-inkMuted max-w-3xl leading-relaxed">
-        Sınavdan sonra eklenen kartlar geriye dönük olarak oranı yükseltebileceği için 23 Ağustos 2026 sınavından
-        2 gün önceki sürüm (<code>git {pre.commit}</code>, {pre.date}) ayrıca saklanmıştır. Güncel <strong>{pre.supportedCurrent}/200 (%41,0)</strong>
-        çözüm desteğinin <strong>{pre.preExamEvet}/200 (%38,0)</strong> kadarı sınavdan önce de destede bulunmaktaydı. Aşağıda listelenen kalan 6 sorunun {pre.preExamKismen} tanesi
-        sınav öncesi sürümde kısmen yer almakta, {pre.preExamHayir} tanesi ise sınavdan sonra eklenmiştir.
-      </p>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
-        {pre.postExamEdited.map((item) => (
-          <div class="border-t border-line pt-4 max-sm:first:border-t-0 max-sm:first:pt-2 space-y-1.5 text-sm">
-            <div class="flex flex-wrap items-center justify-between gap-x-2 font-semibold">
-              <span class="text-ink">{item.ders}</span>
-              <span class="font-normal text-inkMuted">{questionLabel(item.qid)}</span>
-            </div>
-            <p class="text-inkMuted leading-relaxed">{item.olculenBilgi}</p>
-            <p class="text-inkMuted">
-              Sınav öncesi sürümde: <strong class="text-ink">{item.sinavOncesiSurumde === 'kismen' ? 'kısmen' : 'hayır'}</strong>
-            </p>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <div id="telif" class="pt-8 border-t border-line text-sm text-inkMuted leading-relaxed">
-      <h2 class="display text-lg text-ink mb-2">Soru metinleri ve telif hakkı</h2>
-      <p>
-        TUS soruları telif kapsamında olduğu için bu sayfada ve TusAnkim’in açık veri dosyalarında <strong class="text-ink">soru kökü ya da şık metni yayımlanmamaktadır</strong>.
-        Paylaşılan bilgiler soru dağılımı, sorunun ölçtüğü bilginin özgün bir cümleyle özeti ve kart eşleşmeleridir. Soruların bir bölümünü içeren temel soru kitapçıkları osym.gov.tr adresinde yayımlanmaktadır ve TusAnkim bu kitapçıkların kopyasını tutmamaktadır.
-      </p>
+      <p class="text-sm text-inkMuted">Konu kapsamı 26 Ekim 2026 tarihli kart paketine göre hesaplanmıştır; dağıtılan paket sonradan güncellenmiştir.</p>
     </div>
   </section>
 </Layout>

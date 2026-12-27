@@ -1,9 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import FaqList from '../components/FaqList.astro';
+import HelpSearch from '../components/HelpSearch.astro';
+import SectionNav from '../components/SectionNav.astro';
 import faqs from '../data/faqs.json';
 import { breadcrumbList } from '../lib/schema';
 import { dateModified, pageSources } from '../lib/lastmod';
+import { websiteFaqEntries } from '../lib/websiteSearchIndex';
 
 const origin = new URL(Astro.site!).origin;
 const crumbs = breadcrumbList(origin, [
@@ -30,17 +33,21 @@ const faqSchema = {
   description={faqs.page.metaDescription}
   schema={[faqSchema, crumbs]}
 >
-  <section class="max-w-3xl mx-auto px-5 sm:px-6 lg:px-6 pt-10 pb-16 sm:py-16">
-    <nav aria-label="Sayfa konumu" class="flex flex-wrap items-center gap-y-1 text-sm text-inkMuted mb-3">
-      <a href="/" class="inline-flex items-center min-h-[2.75rem] py-2 hover:text-teal transition">Ana Sayfa</a>
-      <span aria-hidden="true" class="mx-2">/</span>
-      <span class="text-ink font-semibold">Sıkça Sorulan Sorular</span>
-    </nav>
+  <section class="bg-white border-b border-line py-10 sm:py-14">
+    <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
+      <h1 class="display text-page-title tracking-tightest text-ink">{faqs.page.title}</h1>
+      <div class="max-w-2xl">
+        <HelpSearch entries={websiteFaqEntries()} id="faq" label="Sorularda ara" placeholder="Sorularda ara: fiyat, kart sayısı" />
+      </div>
+    </div>
+  </section>
 
-    <h1 class="display text-page-title tracking-tightest text-ink">{faqs.page.title}</h1>
-    <FaqList searchable />
+  <SectionNav label="Soru konuları" items={faqs.tabs.map((tab) => ({ id: `faq-${tab.key}`, label: tab.label }))} />
+
+  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12">
+    <FaqList />
     <p class="mt-10 border-t border-line pt-6 text-inkMuted">
-      Burada yanıtı bulunmayan sorular için <a href="/yardim/#rehberler" class="text-link">yardım rehberlerine</a> bakılabilir.
+      Uygulamanın kullanımı <a href="/yardim/#rehberler" class="text-link">yardım rehberlerinde</a>, sınav ve tercih kuralları <a href="/rehber/" class="text-link">TUS Yazıları</a> bölümünde açıklanmaktadır.
     </p>
   </section>
 </Layout>

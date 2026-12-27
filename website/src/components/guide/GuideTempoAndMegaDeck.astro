@@ -68,55 +68,47 @@ const megaPath = sampledSeries
 const yTicks = [0, maxY / 2, maxY];
 const xTicks = [1, 60, 120, 180];
 ---
-<section id="tempo-ve-profiller" tabindex="-1" class="guide-section py-14 sm:py-20 bg-surfaceSoft border-b border-line" aria-labelledby="tempo-heading">
-  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-      <div class="max-w-2xl">
-        <h2 id="tempo-heading" class="display text-section tracking-tightest text-ink">
-          Sınava kalan gün sayısına göre çalışma temposu
-        </h2>
-        <p class="text-inkMuted mt-3 leading-relaxed">
-          Aşağıdaki sayılar, {num(catalog.totals.cards)} kartın tamamının TusAnkim’in
-          <span lang="en">FSRS-6</span> simülatöründe (%{retention} hedef hatırlama) çalıştırılmasıyla hesaplanmıştır. Her profilde önce yeni kart ve tekrar,
-          sınavdan önceki son günlerde yalnız tekrar ve deneme yer almaktadır.
-        </p>
-      </div>
-      <a href="/calisma-plani/" class="button-primary shrink-0 self-start lg:self-auto">
-        Sınav tarihine göre planla →
-      </a>
-    </div>
+<section id="tempo-ve-profiller" tabindex="-1" class="guide-section bg-surfaceSoft border-b border-line" aria-labelledby="tempo-heading">
+  <div class="tempo-screen max-w-content mx-auto px-5 sm:px-6 lg:px-6">
+    <h2 id="tempo-heading" class="display text-section tracking-tightest text-ink">
+      Sınava kalan güne göre çalışma temposu
+    </h2>
+    <p class="text-inkMuted mt-2 leading-relaxed max-w-3xl">
+      Sayılar, {num(catalog.totals.cards)} kartın tamamı ve %{retention} hedef hatırlama için TusAnkim’in <span lang="en">FSRS-6</span> simülatöründe hesaplanmıştır.
+    </p>
 
-    <!-- 4 Candidate Stage Cards (migrated from HomePlan.astro and synced with PLANNER_PRESETS) -->
-    <ol role="list" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
+    <!-- 4 Candidate Stage Cards (synced with PLANNER_PRESETS) -->
+    <ol role="list" class="tempo-list">
       {presetCards.map(({ preset, sim, plannerUrl }, i) => (
-        <li class="guide-reveal border-t border-line pt-5 max-sm:first:border-t-0 max-sm:first:pt-0 flex flex-col" style={`--d: ${i * 50}ms`}>
-          <p class="text-sm font-semibold text-inkMuted">{preset.title}</p>
-          <h3 class="display text-lg text-ink mt-1.5">{preset.horizonLabel}</h3>
-          <p class="mt-4 flex items-baseline gap-1.5">
-            <span class="display text-4xl text-teal tabular-nums">{sim.activePace}</span>
+        <li class="guide-reveal" style={`--d: ${i * 50}ms`}>
+          <h3 class="display text-lg text-ink">{preset.horizonLabel}</h3>
+          <p class="text-sm text-inkMuted">{preset.title}</p>
+          <p class="mt-3 flex items-baseline gap-1.5">
+            <span class="display text-3xl text-teal tabular-nums">{sim.activePace}</span>
             <span class="text-sm text-inkMuted">yeni kart / gün</span>
           </p>
-          <ul role="list" class="mt-3 space-y-1 text-sm text-ink tabular-nums">
+          <ul role="list" class="mt-2 space-y-0.5 text-sm text-ink tabular-nums">
             <li>İlk tur <strong>{sim.target.finishDay ?? sim.input.days}. günde</strong> biter</li>
-            <li>Günde ortalama {num(sim.target.avgCards)} kart (~{formatDurationTr(sim.target.avgMinutes)})</li>
-            <li>En yoğun gün ~{formatDurationTr(sim.target.peakMinutes)} ({num(sim.target.peakCards)} kart)</li>
-            <li>Haftada <strong>{sim.input.studyDaysPerWeek} gün</strong> · son <strong>{sim.target.reviewOnlyTailDays} gün</strong> tampon</li>
+            <li>Ortalama gün: {num(sim.target.avgCards)} kart, ~{formatDurationTr(sim.target.avgMinutes)}</li>
+            <li>En yoğun gün: {num(sim.target.peakCards)} kart, ~{formatDurationTr(sim.target.peakMinutes)}</li>
+            <li>Son <strong>{sim.target.reviewOnlyTailDays} gün</strong> yalnızca tekrar ve deneme</li>
           </ul>
-          <p class="mt-4 text-sm text-inkMuted leading-relaxed flex-1">{preset.tip}</p>
-          <div class="mt-2">
-            <a href={plannerUrl} class="inline-flex items-center min-h-[2.75rem] text-sm font-semibold text-teal hover:text-tealDark underline underline-offset-4">
-              Bu profille planla
-            </a>
-          </div>
+          <p class="mt-2.5 text-sm text-inkMuted leading-normal flex-1">{preset.tip}</p>
+          <a href={plannerUrl} class="inline-flex items-center self-start min-h-[2.75rem] text-sm font-semibold text-teal hover:text-tealDark underline underline-offset-4">
+            Bu profille planla
+          </a>
         </li>
       ))}
     </ol>
+  </div>
+</section>
 
-    <div id="mega-deste-kiyasi" tabindex="-1" class="guide-subanchor mt-14 pt-12 border-t border-line grid lg:grid-cols-12 gap-8 items-center">
+<section id="mega-deste-kiyasi" tabindex="-1" class="guide-section bg-white border-b border-line" aria-labelledby="mega-heading">
+  <div class="tempo-screen max-w-content mx-auto px-5 sm:px-6 lg:px-6 grid lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-5">
-        <h3 class="display text-subsection tracking-tightest text-ink">
+        <h2 id="mega-heading" class="display text-section tracking-tightest text-ink">
           Deste büyüklüğü neden önemli?
-        </h3>
+        </h2>
         <p class="text-inkMuted mt-3 leading-relaxed">
           Günde {P} yeni kartla {H} gün çalışıldığında ilk aylarda iki destedeki günlük kart sayısı birbirine yakındır;
           fark, ilk turun sınavdan önce bitip bitmemesinden doğmaktadır.
@@ -183,7 +175,15 @@ const xTicks = [1, 60, 120, 180];
           kişisel eğri ise <a href="/calisma-plani/" class="font-semibold text-teal underline underline-offset-2 hover:text-tealDark">Çalışma Planı aracında</a> yer almaktadır.
         </p>
       </figure>
-    </div>
   </div>
 </section>
 
+<style>
+  /* Each of the two is read in one look: it fits under the header and the section row with room to spare. */
+  .tempo-screen { padding-block: clamp(2.5rem, 4vw, 3.25rem); }
+  .tempo-list { display: grid; gap: 1.75rem 2.5rem; margin-block-start: 1.75rem; }
+  .tempo-list li { display: flex; flex-direction: column; }
+  .tempo-list ul li { display: list-item; list-style: none; }
+  @media (min-width: 640px) { .tempo-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .tempo-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

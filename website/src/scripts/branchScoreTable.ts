@@ -402,6 +402,20 @@ export function initBranchScoreTable(root: HTMLElement) {
     announce(`${visibleRows.length} kayıt CSV dosyası olarak indirildi.`, 0);
   });
 
+  // The table scrolls inside the page. A browser keeps one trackpad gesture on the element it began
+  // on, so at the table's last row the page would stand still: what the table cannot take goes to
+  // the page in the same movement, up and down.
+  const scroller = $<HTMLElement>('.st-scroll');
+  scroller.addEventListener('wheel', (event) => {
+    if (!event.cancelable || event.ctrlKey || event.deltaMode !== 0 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    const end = scroller.scrollHeight - scroller.clientHeight;
+    const next = Math.min(end, Math.max(0, scroller.scrollTop + event.deltaY));
+    const rest = scroller.scrollTop + event.deltaY - next;
+    scroller.scrollTop = next;
+    if (rest) window.scrollBy({ top: rest, behavior: 'instant' });
+  }, { passive: false });
+
   // Restore a shared view.
   const params = new URLSearchParams(window.location.search);
   search.value = params.get('ara') ?? '';

@@ -1,0 +1,92 @@
+---
+// The next two TUS exams: days left, exam, application and result dates. Every page that shows them
+// uses this part, so they always agree. It is a dark band on the home page and `plain` (dark text on
+// white) elsewhere; what stands under it is the slot's.
+import examData from '../data/exams.json';
+import { daysUntil, followingTusPeriods, shownExamSlots } from '../lib/examCountdown';
+
+// Dates come from exams.json (ÖSYM's calendar); the browser recounts the days and picks the slots.
+// Two slots: the next two exams. When the left one passes the right one moves left, and the
+// period after the last dated one fills the right, without a date, until the ÖSYM watcher adds
+// its dates (scripts/osym-takvim-izleyici.mjs). Only the undated periods due at build time are
+// rendered here (the home page has an HTML budget); the script adds the others when their turn comes.
+const SLOTS = 2;
+const exams = examData.exams.map((exam) => ({ ...exam, days: daysUntil(exam.examDate) }));
+const lastDated = exams.at(-1)!.name;
+const undated = followingTusPeriods(lastDated, SLOTS);
+const shown = shownExamSlots([...exams.map((exam) => exam.examDate), ...undated.map(() => null)], SLOTS);
+const undatedDue = undated.filter((_, index) => shown[exams.length + index]);
+
+interface Props {
+  headingId: string;
+  title: string;
+  /** On the page's own white instead of the home page's dark band. */
+  plain?: boolean;
+}
+const { headingId, title, plain = false } = Astro.props;
+---
+<div class:list={['plan-count', { 'is-plain': plain }]} role="region" aria-labelledby={headingId} data-exam-group="all" data-exam-limit={SLOTS} data-exam-remember>
+  <div class="plan-count-inner max-w-content mx-auto px-5 sm:px-6 lg:px-6">
+    <h2 id={headingId} class="display text-section tracking-tightest">{title}</h2>
+    <ul role="list" class="plan-count-list" data-exam-after={lastDated}>
+      {exams.map((exam, index) => (
+        <li data-exam-date={exam.examDate} hidden={!shown[index]}>
+          <h3 class="display">{exam.name}</h3>
+          <p class="plan-count-days display tabular-nums"><span data-exam-days aria-hidden="true">{Math.max(exam.days, 0)}</span><span class="sr-only" data-exam-current>{Math.max(exam.days, 0)}</span> <small>gün</small></p>
+          <p class="plan-count-date"><span class="sr-only">Sınav tarihi: </span><time datetime={exam.examDate}>{exam.examDateLabel}</time></p>
+          <dl>
+            <div><dt>Başvuru</dt><dd>{exam.applicationLabel}</dd></div>
+            <div><dt>Sonuç</dt><dd>{exam.resultLabel}</dd></div>
+          </dl>
+        </li>
+      ))}
+      {undatedDue.map((name) => (
+        <li data-exam-undated>
+          <h3 class="display">{name}</h3>
+          <p class="plan-count-days display" aria-hidden="true">–</p>
+          <p class="plan-count-date">ÖSYM tarihi henüz açıklamadı</p>
+        </li>
+      ))}
+    </ul>
+    <slot />
+  </div>
+</div>
+
+<style is:global>
+  /* One uninterrupted surface; spacing and a divider separate the exams. */
+  .plan-count { --count-soft: #cfe0dc; --count-label: #b9ceca; --count-line: #ffffff26; --count-none: #ffffff66; background: #0a2f2b; color: #fff; text-align: center; }
+  .plan-count.is-plain { --count-soft: #596166; --count-label: #596166; --count-line: #dde1e4; --count-none: #596166; background: #fff; color: #15191b; }
+  .plan-count[hidden] { display: none; }
+  .plan-count-inner { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+  .plan-count h2 { font-size: clamp(1.375rem, 2.5vw, 1.75rem); line-height: 1.3; }
+  .plan-count-list { display: grid; gap: 1.25rem; max-inline-size: 70rem; margin: 1.5rem auto 0; }
+  .plan-count-list li { min-inline-size: 0; }
+  .plan-count-list li[hidden] { display: none; }
+  .plan-count-list li:not([hidden]) ~ li { border-block-start: 1px solid var(--count-line); padding-block-start: 1.25rem; }
+  .plan-count h3 { font-size: 1rem; line-height: 1.5; color: var(--count-soft); }
+  .plan-count-days { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .375rem; margin-block-start: .5rem; font-size: clamp(2.25rem, 4vw, 3rem); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; }
+  .plan-count-days small { font-size: .875rem; font-weight: 500; letter-spacing: 0; color: var(--count-soft); }
+  [data-exam-undated] .plan-count-days { color: var(--count-none); }
+  .plan-count-date { margin-block-start: .5rem; font-size: 1rem; line-height: 1.5; }
+  .plan-count dl { display: grid; gap: .25rem; margin-block-start: .75rem; font-size: .875rem; line-height: 1.6; }
+  .plan-count dl div { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .5rem; }
+  .plan-count dt { color: var(--count-label); }
+  /* Phones: both exams side by side; their dates and the day counts stand again in the calendar of /calisma-plani/. */
+  @media (max-width: 767px) {
+    .plan-count-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-block-start: 1rem; }
+    .plan-count-list li:not([hidden]) ~ li { border-block-start: 0; padding-block-start: 0; border-inline-start: 1px solid var(--count-line); }
+    .plan-count h3 { font-size: .875rem; }
+    .plan-count-days, .plan-count-date { margin-block-start: .25rem; }
+    .plan-count dl { font-size: .8125rem; gap: .375rem; }
+    .plan-count dl div { flex-direction: column; }
+  }
+  @media (min-width: 768px) {
+    .plan-count-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+    .plan-count-list li { padding-inline: clamp(1.5rem, 4vw, 4rem); }
+    .plan-count-list li:not([hidden]) ~ li { border-block-start: 0; padding-block-start: 0; border-inline-start: 1px solid var(--count-line); }
+  }
+</style>
+
+<script>
+  import '../scripts/examCountdown';
+</script>

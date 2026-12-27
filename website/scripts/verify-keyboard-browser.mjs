@@ -67,7 +67,8 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
       await body.dispatchEvent('keydown', { key: '3', repeat: true, bubbles: true });
       await page.keyboard.press('Shift+1');
       assert(await demo.locator('[data-demo-grades]').isVisible());
-      await page.keyboard.press('3'); await focused(demo.locator('[data-demo-reveal]'));
+      // The second card is a five-option question: its first option takes the focus.
+      await page.keyboard.press('3'); await focused(demo.locator('[data-demo-option="0"]'));
       await demo.locator('[data-home-undo]').focus(); await page.keyboard.press('Space');
       await focused(demo.locator('[data-demo-reveal]'));
       await demo.locator('[data-demo-menu]').focus(); await page.keyboard.press('Enter');
@@ -108,7 +109,7 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
       await tablet.locator('[data-demo-study]:enabled').first().focus(); await page.keyboard.press('Enter');
       await focused(tablet.locator('[data-demo-reveal]'));
       await page.keyboard.press('Space'); await focused(tablet.locator('[data-demo-grade="good"]'));
-      await page.keyboard.press('3'); await focused(tablet.locator('[data-demo-reveal]'));
+      await page.keyboard.press('3'); await focused(tablet.locator('[data-demo-option], [data-demo-reveal]').first());
       await tablet.locator('[data-demo-scope]').focus(); await page.keyboard.press('Enter');
       await page.keyboard.press('Escape'); await closed(tablet.locator('[data-demo-dialog]'));
       await focused(tablet.locator('[data-demo-scope]'));

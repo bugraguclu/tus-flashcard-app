@@ -27,11 +27,11 @@ const branchRows = BRANCH_STUDY_NOTES.map((note) => {
 });
 
 const scoreBenchmarks = [
-  { target: '55,0 puan', noPenaltyNet: '~95 net (~47–48 / oturum)', penaltyRaw: '~57,9 ham puan', penaltyNet: '~105 net' },
-  { target: '60,0 puan', noPenaltyNet: '~113 net (~56–57 / oturum)', penaltyRaw: '~63,2 ham puan', penaltyNet: '~124 net' },
-  { target: '65,0 puan', noPenaltyNet: '~130 net (~65 / oturum)', penaltyRaw: '~68,4 ham puan', penaltyNet: '~143 net' },
-  { target: '70,0 puan', noPenaltyNet: '~148 net (~74 / oturum)', penaltyRaw: '~73,7 ham puan', penaltyNet: '~161 net' },
-  { target: '75,0 puan', noPenaltyNet: '~166 net (~83 / oturum)', penaltyRaw: '~78,9 ham puan', penaltyNet: '~180 net' },
+  { target: '55 puan', net: '~95 net', penaltyNet: '~105 net' },
+  { target: '60 puan', net: '~113 net', penaltyNet: '~124 net' },
+  { target: '65 puan', net: '~130 net', penaltyNet: '~143 net' },
+  { target: '70 puan', net: '~148 net', penaltyNet: '~161 net' },
+  { target: '75 puan', net: '~166 net', penaltyNet: '~180 net' },
 ];
 ---
 <section id="brans-stratejisi" tabindex="-1" class="guide-section py-14 sm:py-20 bg-surfaceSoft border-b border-line" aria-labelledby="branches-heading">
@@ -109,10 +109,14 @@ const scoreBenchmarks = [
   </div>
 </section>
 
+<style>
+  .branch-screen { padding-block: clamp(2.5rem, 4vw, 3.25rem); }
+</style>
+
 <!-- Puan hesaplama, ağırlıklar, baraj, YDS ve %5 kesinti -->
-<section id="puan-ve-mevzuat" tabindex="-1" class="guide-section py-14 sm:py-20 bg-white border-b border-line" aria-labelledby="scoring-heading">
-  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 space-y-8">
-    <div class="grid lg:grid-cols-12 gap-8 items-start">
+<section id="puan-ve-mevzuat" tabindex="-1" class="guide-section bg-white border-b border-line" aria-labelledby="scoring-heading">
+  <div class="branch-screen max-w-content mx-auto px-5 sm:px-6 lg:px-6">
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       <div class="lg:col-span-7 space-y-4">
         <h2 id="scoring-heading" class="display text-section tracking-tightest text-ink">
           TUS puanı nasıl hesaplanır?
@@ -122,15 +126,15 @@ const scoreBenchmarks = [
           dönemin ortalamasına ve standart sapmasına göre standart puana çevirmekte, ardından iki puan türünü aşağıdaki ağırlıklarla hesaplamaktadır:
         </p>
 
-        <dl class="grid sm:grid-cols-2 gap-x-10 gap-y-8">
-          <div class="border-t border-line pt-5 max-sm:first:border-t-0 max-sm:first:pt-0">
+        <dl class="grid sm:grid-cols-2 gap-x-10 gap-y-5">
+          <div>
             <dt class="text-sm font-semibold text-teal">Klinik Tıp Puanı (K)</dt>
             <dd class="display text-2xl text-ink mt-1.5">%40 Temel + %60 Klinik</dd>
             <dd class="text-xs text-inkMuted mt-1.5 leading-relaxed">
               Klinik uzmanlık dallarına K puanıyla yerleşilmektedir.
             </dd>
           </div>
-          <div class="border-t border-line pt-5 max-sm:first:border-t-0 max-sm:first:pt-0">
+          <div>
             <dt class="text-sm font-semibold text-teal">Temel Tıp Puanı (T)</dt>
             <dd class="display text-2xl text-ink mt-1.5">%60 Temel + %40 Klinik</dd>
             <dd class="text-xs text-inkMuted mt-1.5 leading-relaxed">
@@ -149,25 +153,24 @@ const scoreBenchmarks = [
       <div class="lg:col-span-5 border-t border-line pt-5 lg:border-t-0 lg:pt-0 space-y-4">
         <h3 class="display text-lg text-ink">%5 kesinti hedef neti nasıl değiştirmektedir?</h3>
         <p class="text-sm text-inkMuted leading-relaxed">
-          Aşağıdaki satırlar son dönem dağılımlarına dayanan yaklaşık değerlerdir (±1,5 puan); planlama amacıyla hazırlanmıştır ve resmî yerleştirme belgesinin yerini tutmaz.
-          Kişisel doğru ve yanlış sayılarıyla hesap puan hesaplayıcısında yapılabilir.
+          Değerler son dönem dağılımlarına dayanan yaklaşık toplam netlerdir (±1,5 puan).
         </p>
         <div class="guide-table-wrap" tabindex="0" role="region" aria-label="Hedef TUS Klinik puanına göre kesintisiz ve %5 kesintili yaklaşık net tablosu">
           <table class="guide-table guide-table-compact">
             <caption class="sr-only">Hedef TUS Klinik puanı için kesintisiz ve %5 kesintili yaklaşık toplam net karşılaştırması</caption>
             <thead>
               <tr>
-                <th scope="col">Hedef K puanı</th>
+                <th scope="col">Klinik puanı</th>
                 <th scope="col">Kesintisiz net</th>
-                <th scope="col">%5 kesintiyle gereken</th>
+                <th scope="col">%5 kesintiyle net</th>
               </tr>
             </thead>
             <tbody class="tabular-nums">
               {scoreBenchmarks.map((row) => (
                 <tr>
                   <th scope="row">{row.target}</th>
-                  <td data-col="Kesintisiz net">{row.noPenaltyNet}</td>
-                  <td data-col="%5 kesintiyle gereken">{row.penaltyRaw} ({row.penaltyNet})</td>
+                  <td data-col="Kesintisiz net">{row.net}</td>
+                  <td data-col="%5 kesintiyle net">{row.penaltyNet}</td>
                 </tr>
               ))}
             </tbody>

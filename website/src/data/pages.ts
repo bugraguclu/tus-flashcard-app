@@ -40,13 +40,12 @@ export const PAGES: PageEntry[] = [
       'website/src/styles/demo-deck-list.css',
       'website/src/styles/dialog-motion.css',
       'website/src/components/home/HomeHero.astro', 'website/src/components/home/HomeWhy.astro',
-      'website/src/components/home/HomeEvidence.astro', 'website/src/components/home/HomePlan.astro',
+      'website/src/components/home/HomeEvidence.astro', 'website/src/components/home/HomeCountdown.astro', 'website/src/components/ExamCountdown.astro',
       'website/src/data/exams.json', 'website/src/lib/examCountdown.ts',
       'website/src/components/home/HomeClose.astro',
       'website/src/components/pricing/PricingTiers.astro', 'website/src/data/offer.json', 'website/src/lib/schema.ts',
       'website/src/styles/home.css', 'website/src/data/faqs.json',
-      'website/src/lib/studyPlanner.ts', 'website/src/lib/studyPlannerTypes.ts',
-      'website/src/data/generated/fsrs-planner.json', 'website/src/data/exams.json',
+      'website/src/data/demoChoices.ts',
       'website/src/config.ts',
       'website/src/data/generated/catalog.json', 'website/src/data/generated/demo-cards.json',
       'website/src/data/generated/references-summary.json',
@@ -60,7 +59,8 @@ export const PAGES: PageEntry[] = [
     footerLabel: 'TUS Puan ve Hedef Net Hesapla',
     published: true,
     sitemap: true,
-    sources: ['website/src/pages/puan-hesapla.astro', 'website/src/lib/tusScore.ts'],
+    sources: ['website/src/pages/puan-hesapla.astro', 'website/src/components/scores/ScoreForm.astro',
+      'website/src/components/scores/BranchLadder.astro', 'website/src/lib/tusScore.ts'],
   },
   {
     id: 'calisma-rehberi',
@@ -77,6 +77,7 @@ export const PAGES: PageEntry[] = [
       'website/src/components/guide/GuideHeroAndToc.astro',
       'website/src/components/guide/GuideTempoAndMegaDeck.astro',
       'website/src/components/guide/GuideExamCalendar.astro',
+      'website/src/components/ExamCountdown.astro',
       'website/src/components/guide/GuideBranchesAndScoring.astro',
       'website/src/components/guide/GuideFsrsAndWorkflow.astro',
       'website/src/components/guide/GuideStruggles.astro',
@@ -122,6 +123,8 @@ export const PAGES: PageEntry[] = [
     sitemap: true,
     sources: [
       'website/src/pages/tus-taban-puanlari-ve-kontenjan.astro',
+      'website/src/components/scores/BranchScoreTable.astro',
+      'website/src/components/scores/BranchCompare.astro',
       'website/src/data/osymPlacement.ts',
     ],
   },
@@ -176,6 +179,7 @@ export const PAGES: PageEntry[] = [
     sitemap: true,
     sources: [
       'website/src/pages/calisma-plani.astro', 'website/src/components/planner/StudyPlanner.astro',
+      'website/src/components/planner/PlanAssistant.astro', 'website/src/scripts/planAssistant.ts',
       'website/src/components/planner/PlannerControls.astro', 'website/src/components/planner/PlannerResults.astro',
       'website/src/lib/studyPlanner.ts', 'website/src/lib/studyPlannerTypes.ts',
       'website/src/lib/studyPlannerClient.ts', 'website/src/lib/studyPlannerDom.ts',
@@ -235,7 +239,7 @@ export const PAGES: PageEntry[] = [
     footerLabel: 'Yardım Merkezi',
     published: true,
     sitemap: true,
-    sources: ['website/src/pages/yardim/index.astro', 'website/src/components/HelpSearch.astro', 'website/src/lib/helpDocs.ts',
+    sources: ['website/src/pages/yardim/index.astro', 'website/src/components/HelpSearch.astro', 'website/src/components/FaqList.astro', 'website/src/lib/helpDocs.ts',
       'website/src/lib/guideSearch.ts', 'website/src/lib/websiteSearchIndex.ts'],
   },
   {
@@ -283,8 +287,9 @@ export const PAGES: PageEntry[] = [
 export interface NavGroup {
   id: string;
   label: string;
-  /** footerOnly: listed in the footer column but kept out of the header menu and drawer. */
-  items: { id: string; hint: string; footerOnly?: boolean }[];
+  /** footerOnly: listed in the footer column but kept out of the header menu and drawer.
+   *  repeated: also offered here in the menu; its own group marks it and lists it in the footer. */
+  items: { id: string; hint: string; footerOnly?: boolean; repeated?: boolean }[];
 }
 
 /** One menu for the header, the mobile drawer and the footer. */
@@ -318,6 +323,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: 'yardim', hint: 'Uygulamanın kullanım kılavuzu' },
       { id: 'sss', hint: 'Erişim, cihazlar ve kartlar' },
+      { id: 'rehber', hint: 'Tercih, dil şartı, sınav günü ve plan', repeated: true },
       { id: 'destek', hint: 'E-posta ve hata bildirimi' },
     ],
   },

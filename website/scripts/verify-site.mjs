@@ -114,6 +114,8 @@ for (const hf of htmlFiles) {
   check(/<html\b[^>]*\blang="tr"/.test(html), `${rel}: missing <html lang="tr">`);
   check(html.includes('href="#icerik"') && html.includes('id="icerik"'), `${rel}: missing skip link target #icerik`);
   check(html.includes('TusAnkim bağımsız bir projedir'), `${rel}: missing independent-product disclaimer`);
+  // The footer alone says it (the owner's choice); no page repeats the sentence.
+  check(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').split(/bağımsız bir projedir/i).length === 2, `${rel}: the independence sentence is repeated outside the footer`);
 
   // Strip <script> blocks for markup-only structural checks (template literals inside scripts have JS expressions)
   const htmlNoScripts = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
@@ -266,16 +268,14 @@ check(
     guideHtml.includes('data-faq-toggle-all'),
   `tus-calisma-rehberi: missing 7 struggles (got ${struggleArticleCount}) or FAQ expand/collapse control`,
 );
-check(guideHtml.includes('76/200') && guideHtml.includes('82/200') && guideHtml.includes('a78ae1f'), 'tus-calisma-rehberi: missing honest pre-exam/current reference distinction');
 check(guideHtml.includes('property="og:type" content="article"') && guideHtml.includes('property="article:modified_time"'), 'tus-calisma-rehberi: missing Open Graph article metadata');
 check(!/`[^`]+`/.test(guideVisible), 'tus-calisma-rehberi: raw markdown backticks leaked into visible HTML');
 check(!guideVisible.includes('TR,14991') && !guideVisible.includes('TR,15070'), 'tus-calisma-rehberi: dead 404 ÖSYM citation URL found');
 check(!guideVisible.includes('guide-defer'), 'tus-calisma-rehberi: content-visibility:auto class (.guide-defer) breaks TOC anchor scroll positioning');
 const guideSummarySection = guideVisible.match(/<section[^>]*id="hizli-ozet"[\s\S]*?<\/section>/)?.[0] ?? '';
 const guideTempoSection = guideVisible.match(/<section[^>]*id="tempo-ve-profiller"[\s\S]*?<\/section>/)?.[0] ?? '';
-const guideMegaAnchorIdx = guideTempoSection.indexOf('id="mega-deste-kiyasi"');
-const guideProfilesPart = guideMegaAnchorIdx > 0 ? guideTempoSection.slice(0, guideMegaAnchorIdx) : guideTempoSection;
-const guideMegaPart = guideMegaAnchorIdx > 0 ? guideTempoSection.slice(guideMegaAnchorIdx) : '';
+const guideProfilesPart = guideTempoSection;
+const guideMegaPart = guideVisible.match(/<section[^>]*id="mega-deste-kiyasi"[\s\S]*?<\/section>/)?.[0] ?? '';
 const catalogData = JSON.parse(fs.readFileSync(path.join(WEBSITE_ROOT, 'src/data/generated/catalog.json'), 'utf8'));
 const expectedCardsFormatted = catalogData.totals.cards.toLocaleString('tr-TR');
 const guideSummaryPace = guideSummarySection.match(
@@ -289,7 +289,7 @@ if (guideSummaryPace) {
     `tus-calisma-rehberi: #hizli-ozet card count (${summaryCards}) differs from catalog.json (${expectedCardsFormatted})`,
   );
   check(
-    guideProfilesPart.includes(`${summaryAvgCards} kart (${summaryAvgDur})`),
+    guideProfilesPart.includes(`${summaryAvgCards} kart, ${summaryAvgDur}`),
     `tus-calisma-rehberi: #hizli-ozet (${summaryAvgCards} kart, ${summaryAvgDur}) diverges from #tempo-ve-profiller`,
   );
   const mezunCard = guideProfilesPart.match(/<li\b[^>]*>(?:(?!<\/li>)[\s\S])*?Mezun[\s\S]*?<\/ul>/)?.[0] ?? '';
@@ -335,13 +335,12 @@ check(puanHtml.includes('%5 Puan Kesintisi Kuralı'), 'puan-hesapla: missing %5 
 check(!puanHtml.includes('%2 Puan Kesintisi'), 'puan-hesapla: stale %2 Puan Kesintisi found');
 check(puanHtml.includes('id="puan-kesinti"'), 'puan-hesapla: missing interactive #puan-kesinti checkbox');
 check(puanHtml.includes('data-score-warn role="alert"'), 'puan-hesapla: validation warning must carry role="alert"');
-check(puanHtml.includes('Klinik puanı: %40 Temel + %60 Klinik; Temel puanı: %60 Temel + %40 Klinik'), 'puan-hesapla: missing accurate weight footnote');
+check(puanHtml.includes('Klinik (%40/%60) ve Temel (%60/%40) ağırlıklı'), 'puan-hesapla: missing the accurate score weights');
 
 const referenceSummary = JSON.parse(fs.readFileSync(path.join(WEBSITE_ROOT, 'src/data/generated/references-summary.json'), 'utf8'));
 if (catalogData.catalogShaShort !== referenceSummary.katalogShaShort) {
-  for (const [name, html] of [['guide', guideHtml]]) {
-    check(html.includes('Dağıtılan paketin içerik özeti bu analizden farklıdır.'), `${name}: missing reference/catalog version boundary`);
-  }
+  const examsHtml = fs.readFileSync(path.join(DIST, 'tus-cikmis-sorular-ve-analiz/index.html'), 'utf8');
+  check(examsHtml.includes('dağıtılan paket sonradan güncellenmiştir'), 'çıkmış sorular: missing reference/catalog version boundary');
 }
 
 

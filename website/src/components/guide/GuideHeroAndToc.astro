@@ -1,4 +1,5 @@
 ---
+import SectionNav from '../SectionNav.astro';
 import catalog from '../../data/generated/catalog.json';
 import refSummary from '../../data/generated/references-summary.json';
 import { GUIDE_META, GUIDE_TOC } from '../../data/studyGuide';
@@ -19,12 +20,6 @@ const o = refSummary.overall;
 ---
 <section class="page-intro bg-white border-b border-line py-10 sm:py-14">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-    <nav aria-label="Sayfa konumu" class="flex flex-wrap items-center gap-y-1 text-sm text-inkMuted mb-3">
-      <a href="/" class="inline-flex items-center min-h-[2.75rem] py-2 hover:text-teal transition">Ana Sayfa</a>
-      <span aria-hidden="true" class="mx-2">/</span>
-      <span class="text-ink font-semibold">TUS Çalışma Rehberi</span>
-    </nav>
-
     <h1 id="guide-title" class="display text-page-title tracking-tightest text-ink max-w-4xl">
       {GUIDE_META.h1}
     </h1>
@@ -32,22 +27,10 @@ const o = refSummary.overall;
       {GUIDE_META.lead}
     </p>
 
-    <div class="mt-6 flex flex-wrap gap-3">
-      <a href="/calisma-plani/" class="button-primary">Kişisel FSRS-6 planı kur →</a>
-      <a href="/puan-hesapla/" class="button-secondary">TUS puanı ve hedef net hesapla</a>
-    </div>
   </div>
 </section>
 
-<div class="guide-toc-bar">
-  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-    <nav aria-label="Rehber bölümleri" class="guide-toc-list" data-guide-toc>
-      {GUIDE_TOC.map((item) => (
-        <a href={`#${item.id}`} class="guide-toc-link">{item.label}</a>
-      ))}
-    </nav>
-  </div>
-</div>
+<SectionNav label="Rehber bölümleri" items={GUIDE_TOC} />
 
 <section id="hizli-ozet" tabindex="-1" class="guide-section bg-white border-b border-line py-10 sm:py-14" aria-labelledby="tldr-heading">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 grid lg:grid-cols-12 gap-8 items-start">

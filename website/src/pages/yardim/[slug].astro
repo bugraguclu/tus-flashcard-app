@@ -1,7 +1,7 @@
 ---
 import AppScreenshot from '../../components/AppScreenshot.astro';
 import Layout from '../../layouts/Layout.astro';
-import { getHelpArticles, helpCategoryId, type HelpArticle } from '../../lib/helpDocs';
+import { getHelpArticles, type HelpArticle } from '../../lib/helpDocs';
 import type { appScreens } from '../../data/appScreens';
 import { HELP_INTROS } from '../../data/help-intros';
 import { readingSections, groupReading } from '../../lib/helpReading';
@@ -45,15 +45,12 @@ const docSchema = {
 ---
 <Layout title={metaTitle} description={description} schema={[crumbs, docSchema]}>
   <article class="help-reading">
-    <nav aria-label="Sayfa konumu" class="help-breadcrumb">
-      <a href="/yardim/">← Yardım Merkezi</a><span aria-hidden="true">/</span><a class="help-category" href={`/yardim/#${helpCategoryId(article.category)}`}>{article.category}</a>
-    </nav>
     <h1 class="display text-page-title tracking-tightest text-ink">{title}</h1>
     <p class="help-intro">{intro.intro}</p>
     {article.slug === 'anki-ile-kullanma' && <p class="help-product-faq">Ekran görüntüleriyle adım adım anlatım <a class="text-link" href="/hizli-baslangic/">Anki’den aktarma sayfasında</a> yer alır.</p>}
     {article.slug === 'sss' && <p class="help-product-faq">Fiyat, erişim ve ürünle ilgili yanıtlar <a class="text-link" href="/sss/">sık sorulan sorular</a> sayfasında yer almaktadır.</p>}
 
-    <div class="help-section-bar">
+    <div class="help-section-bar" data-section-nav>
       <details class="help-section-picker" data-help-section-picker>
         <summary class="help-section-toggle">
           <span>Bu rehberde</span>
@@ -175,9 +172,6 @@ const docSchema = {
 <style>
   :global(html:has(.help-reading)) { scroll-padding-top: calc(var(--site-header-height, 4.75rem) + 4.25rem); }
   .help-reading { max-width: 48rem; margin-inline: auto; padding: 2rem 1.25rem 4rem; }
-  .help-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; color: #596166; font-size: .875rem; margin-bottom: 1.25rem; }
-  .help-breadcrumb a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #0e7469; }
-  .help-category { text-decoration: underline; text-underline-offset: .2em; }
   .help-intro { color: #596166; font-size: 1.0625rem; line-height: 1.85; margin-top: 1rem; }
   .help-product-faq { margin-top: .75rem; line-height: 1.8; color: #596166; }
   .help-reading h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.4; }

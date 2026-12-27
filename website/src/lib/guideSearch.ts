@@ -55,13 +55,20 @@ export function createGuideSearch(entries: readonly WebsiteSearchEntry[]) {
   };
 }
 
-/** Inline suggestions keep authored order and search both the title and answer/context. */
+/** Inline suggestions search the title and the answer; title hits come first, each in authored order. */
 export function createSuggestionSearch(entries: readonly WebsiteSearchEntry[]) {
-  const normalized = entries.map((entry) => ({ entry, text: guideSearchWords(`${entry.title} ${entry.terms}`).join(' ') }));
+  const normalized = entries.map((entry) => ({
+    entry,
+    title: guideSearchWords(entry.title).join(' '),
+    text: guideSearchWords(`${entry.title} ${entry.terms}`).join(' '),
+  }));
   return (value: string): WebsiteSearchEntry[] => {
     const query = guideSearchWords(value);
-    return query.length ? normalized.filter(({ text }) => query.every((word) => text.includes(word)))
-      .slice(0, 8).map(({ entry }) => entry) : [];
+    if (!query.length) return [];
+    const inTitle = (title: string) => query.every((word) => title.includes(word));
+    const hits = normalized.filter(({ text }) => query.every((word) => text.includes(word)));
+    return [...hits.filter(({ title }) => inTitle(title)), ...hits.filter(({ title }) => !inTitle(title))]
+      .slice(0, 8).map(({ entry }) => entry);
   };
 }
 

@@ -10,7 +10,6 @@ export interface PlacementRow {
   empty: number;
 }
 
-export const COMPARE_LIMIT = 4;
 /** 45 is the threshold for a preference list; the highest placement in the three periods is 85. */
 export const AXIS = { from: 45, to: 85, ticks: [45, 55, 65, 75, 85] } as const;
 
@@ -30,7 +29,7 @@ export function branchesFromParam(param: string | null, names: readonly string[]
   if (param === null) return null;
   const bySlug = new Map(names.map((n) => [branchSlug(n), n]));
   const picked = param.split(',').flatMap((s) => bySlug.get(s.trim()) ?? []);
-  return [...new Set(picked)].slice(0, COMPARE_LIMIT);
+  return [...new Set(picked)];
 }
 
 export const branchesToParam = (branches: readonly string[]): string => branches.map(branchSlug).join(',');

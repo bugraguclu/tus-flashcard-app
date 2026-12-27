@@ -148,7 +148,7 @@
     {
       "cat": "genel",
       "q": "TusAnkim, Anki’nin kendisi midir?",
-      "a": "Hayır. TusAnkim bağımsız bir projedir; Anki veya Ankitects ile bağlantılı değildir. Anki’nin açık dosya biçimleri olan .apkg ve .colpkg okunup yazılabildiği için kişisel desteler iki uygulama arasında taşınabilmektedir. TusAnkim tam bir Anki eşdeğeri değildir; farklar [Anki ile birlikte kullanma rehberinde](/yardim/anki-ile-kullanma/) açıklanmaktadır."
+      "a": "Hayır, TusAnkim ayrı bir uygulamadır. Anki’nin açık dosya biçimleri olan .apkg ve .colpkg okunup yazılabildiği için kişisel desteler iki uygulama arasında taşınabilmektedir. TusAnkim tam bir Anki eşdeğeri değildir; farklar [Anki ile birlikte kullanma rehberinde](/yardim/anki-ile-kullanma/) açıklanmaktadır."
     }
   ]
 }

@@ -30,7 +30,7 @@ function outsideHoverMedia(css: string): string {
 test('easings come from the shared tokens', () => {
   // Layout.astro and DemoControls.astro write the tokens out of lib/motion.ts; the plan assistant
   // mirrors the app's first-run flow and keeps that flow's curve.
-  const allowed = new Set(['layouts/Layout.astro', 'components/demo/DemoControls.astro', 'styles/home-plan.css']);
+  const allowed = new Set(['layouts/Layout.astro', 'components/demo/DemoControls.astro', 'styles/plan-assistant.css']);
   const own = files.filter(({ name, text }) => !allowed.has(name) && /cubic-bezier\(/.test(text)).map(({ name }) => name);
   assert.deepEqual(own, []);
 });
@@ -44,7 +44,7 @@ test('hover rules apply only where a pointer can hover', () => {
 });
 
 test('no control brings a press of its own', () => {
-  const allowed = new Set(['styles/motion.css', 'styles/home-plan.css']);
+  const allowed = new Set(['styles/motion.css', 'styles/plan-assistant.css']);
   const own = files.filter(({ name, text }) => !allowed.has(name)
     && (/\bactive:(scale|opacity|translate)/.test(text) || /:active[^{}]*\{[^}]*\b(scale|opacity|transform)\s*:/.test(text)))
     .map(({ name }) => name);

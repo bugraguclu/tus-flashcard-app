@@ -24,27 +24,21 @@ const pageSchema = {
   schema={[crumbs, pageSchema]}
 >
   <article class="max-w-3xl mx-auto px-5 sm:px-6 lg:px-6 py-10 sm:py-16">
-    <nav aria-label="Sayfa konumu" class="flex flex-wrap items-center gap-y-1 text-sm text-inkMuted mb-3">
-      <a href="/" class="inline-flex items-center min-h-[2.75rem] py-2 hover:text-teal transition">Ana Sayfa</a>
-      <span aria-hidden="true" class="mx-2">/</span>
-      <span class="text-ink font-semibold">Kullanım Koşulları</span>
-    </nav>
-
     <h1 class="display text-page-title tracking-tightest text-ink">
       TusAnkim Kullanım Koşulları
     </h1>
-    <p class="text-sm text-inkMuted mt-2">Son güncelleme: 1 Aralık 2026</p>
+    <p class="text-sm text-inkMuted mt-2">Son güncelleme: 27 Aralık 2026</p>
 
     <div class="help-prose mt-8">
       <h2>Eğitim ve sınava hazırlık</h2>
       <p>TusAnkim, kart koleksiyonu, referans özetleri ve puan hesaplayıcı eğitim ve sınava hazırlık amacıyla sunulmaktadır. İçerikler tıbbi tavsiye, tanı, tedavi önerisi veya klinik karar desteği yerine geçmemektedir. Klinik uygulamada güncel resmî kılavuzlar ve yetkili sağlık profesyonelleri esas alınmalıdır.</p>
-      <h2>Bağımsız ürün</h2>
-      <p>{SITE.disclaimer} Uygulamada kişisel Anki dosyalarıyla çalışılabilmektedir; desteklenen özellikler ve bilinen farklar <a href="/yardim/anki-ile-kullanma/">Anki ile birlikte kullanma rehberinde</a> açıklanmaktadır.</p>
       <h2>Planlar ve fiyatlar</h2>
       <p>{ACCESS.betaDescription}</p>
       <p>{ACCESS.plannedLaunchDescription} Güncel fiyatlar <a href="/fiyatlar/">Fiyatlar</a> sayfasında yer almaktadır; plan içerikleri ya da ödeme koşulları değiştiğinde değişiklik önceden duyurulacaktır.</p>
+      <h2 id="kart-telif">TUS kartlarının telif hakkı</h2>
+      <p>Hazır TUS kart koleksiyonunun metin, düzen ve derleme olarak <strong>bütün hakları TusAnkim’e aittir ve 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunmaktadır</strong>. Koleksiyon yalnızca kişisel ve ticari olmayan çalışma için sunulmaktadır.</p>
+      <p>Kartların tamamının ya da bir bölümünün yazılı izin alınmadan kopyalanması, ekran görüntüsü veya dosya olarak toplu biçimde paylaşılması, satılması ve başka bir ürüne ya da veri kümesine aktarılması yasaktır.</p>
       <h2>İçerik ve paylaşım</h2>
-      <p>Hazır BKA TUS kart koleksiyonu kişisel ve ticari olmayan çalışma için sunulmaktadır. Bu koleksiyonun kopyalanması, yeniden satılması veya toplu olarak paylaşılması yasaktır.</p>
       <p>Kullanıcının oluşturduğu veya içe aktardığı içerikler için gerekli haklara sahip olmak kullanıcının sorumluluğundadır. Kişisel desteler dışa aktarılabilmekte, hazır TUS paketi ve bu paketteki ilerleme ise dışa aktarılamamaktadır. <a href="/yardim/tus-kartlari/#backups-and-export">Yedek ve aktarım sınırları</a> TUS Kartları rehberinde açıklanmaktadır.</p>
       <p>Bu web sitesinde ÖSYM soru metinleri ve şıkları yayımlanmamaktadır. Bunların yerine referans numaraları, TusAnkim’in kendi özetleri ve resmî ÖSYM arşivi bağlantıları kullanılmaktadır. Referans kayıtları yapay zekâ destekli bir ön değerlendirmedir ve bağımsız hekim editör onayı tamamlanmamıştır.</p>
       <h2 id="marka-ve-gorseller">Marka, logo ve tanıtım görselleri</h2>

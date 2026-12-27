@@ -185,7 +185,7 @@ export function verifyRehberContent({ dist, check }) {
   for (const leak of BACKSTAGE_LEAKS) {
     check(!leak.re.test(hubVisible), `rehber/index.html: ${leak.label}`);
   }
-  check(hubVisible.includes('data-rehber-topics'), 'rehber/index.html: missing topic jump list');
+  check(hubVisible.includes('data-section-nav'), 'rehber/index.html: missing topic jump list');
   check(!/rounded-full/.test(hubVisible), 'rehber/index.html: pills are not part of the plain look');
   for (const cat of GUIDE_CATEGORIES) {
     if (!ALL_ARTICLES.some((a) => a.category === cat)) continue;

@@ -1,6 +1,6 @@
 ---
 // The facts a learner checks before trying the app: who it is for, where it runs, where the data
-// lives, what it costs (offer.json) and how it relates to Anki. Then one way in.
+// lives, and what it costs (offer.json). Then one way in. The independence note stands in the footer only.
 import { SITE } from '../../config';
 import offer from '../../data/offer.json';
 
@@ -22,27 +22,23 @@ const cards = tier('study-cards');
       </div>
       <div>
         <dt>Platform</dt>
-        <dd>TusAnkim iPhone’da ve web’de birlikte çalışır; web sürümü Mac, Windows, iPad ve Android tarayıcılarında açılır. </dd>
+        <dd>TusAnkim <strong>iPhone’da ve web’de</strong> birlikte çalışır; web sürümü Mac, Windows, iPad ve Android tarayıcılarında açılır. </dd>
       </div>
       <div>
         <dt>İnternet</dt>
-        <dd>İnternetsiz çalışma Gold planında yer alır.</dd>
+        <dd>İnternetsiz çalışma <strong>Gold planında</strong> yer alır.</dd>
       </div>
       <div>
         <dt>Veriler</dt>
-        <dd>Hesap açıldığında veriler iPhone ile web arasında senkronize edilir. Hesap açılmazsa kartlar, tekrar geçmişi ve yedekler cihazda saklanır ve tarayıcı verileri silindiğinde koleksiyon da silinir; bu nedenle hesap açılması ya da önemli çalışmanın dışa aktarılması önerilir.</dd>
+        <dd>Hesap açıldığında veriler <strong>iPhone ile web arasında senkronize edilir.</strong> Hesap açılmazsa kartlar, tekrar geçmişi ve yedekler cihazda saklanır ve tarayıcı verileri silindiğinde koleksiyon da silinir; bu nedenle hesap açılması ya da önemli çalışmanın dışa aktarılması önerilir.</dd>
       </div>
       <div>
         <dt>Ücret</dt>
         <dd>
-          Ücretsiz planda günde 100 karta kadar reklamsız çalışılabilmektedir. {gold.name} ({gold.period} {gold.price}) reklamı ve kart limitini kaldırmaktadır.
+          Ücretsiz planda <strong>günde 100 karta kadar reklamsız</strong> çalışılabilmektedir. {gold.name} ({gold.period} {gold.price}) reklamı ve kart limitini kaldırmaktadır.
           Hazır kartların tamamı {cards.name} planındadır ({cards.period} {cards.price}).
           <a href="/fiyatlar/">Planlar karşılaştırılabilir</a>
         </dd>
-      </div>
-      <div>
-        <dt>Anki ile ilişkisi</dt>
-        <dd>TusAnkim bağımsız bir projedir; Anki veya Ankitects ile bağlantısı yoktur. Anki’nin deste dosyaları okunmakta ve yazılmaktadır.</dd>
       </div>
     </dl>
   </div>
@@ -73,6 +69,7 @@ const cards = tier('study-cards');
   .facts > div + div { border-block-start: 1px solid #dde1e4; }
   .facts dt { font-weight: 600; color: #24292c; }
   .facts dd { color: #596166; line-height: 1.65; max-inline-size: 44rem; }
+  .facts dd strong { color: #24292c; font-weight: 600; }
   .facts a {
     display: flex;
     inline-size: fit-content;

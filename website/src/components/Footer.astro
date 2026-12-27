@@ -8,6 +8,7 @@ const columns = [
     id: group.id,
     label: group.label,
     items: group.items
+      .filter((item) => !item.repeated)
       .map((item) => page(item.id))
       .filter((p) => p.published)
       .map((p) => ({ label: p.footerLabel ?? p.navLabel, href: link(p.path), external: false })),
@@ -76,7 +77,7 @@ const legalLinks = FOOTER_LEGAL_IDS.map(page).filter((p) => p.published);
   </div>
   <div class="footer-legal">
     <div class="footer-inner footer-legal-inner">
-      <p><strong>© {new Date().getFullYear()} TusAnkim</strong><span class="footer-disclaimer">{SITE.disclaimer}</span></p>
+      <p><strong>© {new Date().getFullYear()} TusAnkim</strong><span class="footer-disclaimer">TUS kartlarının bütün hakları saklıdır.</span><span class="footer-disclaimer">{SITE.disclaimer}</span></p>
       {LEGAL_PAGES && <nav aria-label="Yasal bağlantılar">{legalLinks.map((p) => <a href={link(p.path)}>{p.footerLabel ?? p.navLabel}</a>)}</nav>}
     </div>
   </div>

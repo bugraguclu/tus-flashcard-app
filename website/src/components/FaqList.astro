@@ -1,21 +1,17 @@
 ---
-import HelpSearch from './HelpSearch.astro';
 import faqs from '../data/faqs.json';
 import { answerHtml } from '../lib/richtext';
-import { websiteFaqAnchor, type WebsiteSearchEntry } from '../lib/websiteSearchIndex';
+import { websiteFaqAnchor } from '../lib/websiteSearchIndex';
 
-interface Props { searchable?: boolean }
-const { searchable = false } = Astro.props;
-const entries: WebsiteSearchEntry[] = faqs.items.map((item) => ({
-  type: 'SSS', title: item.q, sub: faqs.tabs.find((tab) => tab.key === item.cat)!.label,
-  url: `#${websiteFaqAnchor(item.q)}`, terms: `${item.q} ${item.a}`,
-}));
+
+interface Props { /** Heading level of the topics; one lower where the list sits under its own heading. */ level?: 2 | 3 }
+const { level = 2 } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
 ---
-{searchable && <HelpSearch entries={entries} id="faq" label="Sorularda ara" placeholder="Sorularda ara" />}
-<div id="faq-root" class:list={{ 'mt-10': searchable }}>
+<div id="faq-root">
   {faqs.tabs.map((category) => (
     <section data-faq-group class="faq-group" aria-labelledby={`faq-${category.key}`}>
-      <h2 id={`faq-${category.key}`} class="display text-subsection text-ink">{category.label}</h2>
+      <Heading id={`faq-${category.key}`} class:list={['display text-ink', level === 2 ? 'text-subsection' : 'text-lg']}>{category.label}</Heading>
       <div class="faq mt-4">
         {faqs.items.filter((item) => item.cat === category.key).map((item) => (
           <details data-faq-item>

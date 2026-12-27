@@ -1,6 +1,8 @@
 import { PAGES, link } from '../data/pages';
 import { HELP_INTROS } from '../data/help-intros';
 import type { HelpArticle } from './helpDocs';
+import type { RehberArticle } from '../data/rehber/types';
+import faqs from '../data/faqs.json';
 import { guideSearchWords } from './guideSearch';
 
 export const websiteFaqAnchor = (question: string) => 'soru-' + guideSearchWords(question).join('-');
@@ -32,6 +34,25 @@ const EXTRA_PAGE_TERMS: Record<string, string> = {
   gizlilik: 'gizlilik kvkk yerel offline çerez veri koruma',
   kosullar: 'kullanım koşulları lisans telif ücretsiz fiyat bağımsız',
 };
+
+/** Every question of the FAQ, for the page that shows them all: a hit opens it in place. */
+export const websiteFaqEntries = (): WebsiteSearchEntry[] => faqs.items.map((item) => ({
+  type: 'SSS',
+  title: item.q,
+  sub: faqs.tabs.find((tab) => tab.key === item.cat)!.label,
+  url: `#${websiteFaqAnchor(item.q)}`,
+  terms: `${item.q} ${item.a}`,
+}));
+
+/** TUS Yazıları, found by their answers and keywords too, not only by their titles. */
+export const websiteArticleEntries = (articles: readonly RehberArticle[]): WebsiteSearchEntry[] => articles.map((article) => ({
+  type: 'Rehber',
+  title: article.questionH1,
+  sub: article.category,
+  url: `/rehber/${article.slug}/`,
+  terms: [article.questionH1, article.seoTitle, article.keywords, article.category, article.directAnswer, ...(article.faq ?? []).map((item) => item.q)]
+    .join(' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'),
+}));
 
 export function websitePageEntries(ids?: readonly string[]): WebsiteSearchEntry[] {
   return PAGES.filter((page) => page.published && (!ids || ids.includes(page.id))).map((page) => ({

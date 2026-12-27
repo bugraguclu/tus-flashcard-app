@@ -40,7 +40,7 @@ export const GUIDE_META = {
   kicker: 'TUS çalışma rehberi · 2027',
   h1: 'TUS’a nasıl çalışılır? 2027 çalışma rehberi',
   lead:
-    'Günlük çalışma temposu sınava kalan gün sayısına göre belirlenmektedir. Bu rehberde 2027 sınav takvimi, sınavdan önceki son 30 günün planı, 11 dersin puana etkisi ve TUS hazırlığındaki 7 zorluk için öneriler yer almaktadır.',
+    'Günlük çalışma temposu sınava kalan gün sayısına göre belirlenmektedir. Bu rehberde 2027 sınav takvimi, 11 dersin puana etkisi, puan hesabı ve TUS hazırlığındaki 7 zorluk için öneriler yer almaktadır.',
 } as const;
 
 export interface GuideTocItem {
@@ -374,7 +374,7 @@ export const GUIDE_SEARCH_ENTRIES: WebsiteSearchEntry[] = [
   {
     type: 'Sayfa',
     title: '2027 TUS tarihleri, başvuru ve sonuç takvimi',
-    sub: `${exam1.examDateLabel} (2027/1) ve ${exam2.examDateLabel} (2027/2) sınav, başvuru ve sonuç tarihleri ile son 30 günün planı.`,
+    sub: `${exam1.examDateLabel} (2027/1) ve ${exam2.examDateLabel} (2027/2) sınav, başvuru ve sonuç tarihleri ile kalan gün sayısı.`,
     url: '/tus-calisma-rehberi/#tus-takvimi',
     terms: 'tus ne zaman 2027 tus tarihleri mart ağustos başvuru sonuç takvimi ösym son 30 gün',
   },

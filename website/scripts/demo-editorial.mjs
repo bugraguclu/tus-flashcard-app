@@ -13,14 +13,21 @@ function replaceOnce(parts, before, after) {
   return edited;
 }
 
+/** A card without an Extra in the catalogue shows none on the website either: explanations are
+ * never written for the demo. An Extra that exists is kept, corrected where it was wrong. */
 export function reviewedDemoContent(qid, parts, extra) {
+  const reviewed = correctedContent(qid, parts, extra);
+  return extra === '' ? { ...reviewed, extra: '' } : reviewed;
+}
+
+function correctedContent(qid, parts, extra) {
   switch (qid) {
     case '2026/2-T005':
       // Adult MRI series: https://pubmed.ncbi.nlm.nih.gov/23515954/
       parts = replaceOnce(parts, "Dura mater ve arachnoid mater spinalis'in sonlandığı vertebra seviyesi:",
         "Erişkinde dura mater ve arachnoid mater spinalis'in tipik sonlanma seviyesi:");
       parts = replaceOnce(parts, ' vertebra seviyesinde sonlanır', ' vertebra düzeyi (bireysel değişkenlik vardır)');
-      extra = 'Erişkin MR çalışmalarında sonlanma seviyesi değişkendir; S2 tipik düzeydir.';
+      if (extra !== '') throw new Error('S2 demo Extra changed; re-review');
       break;
     case '2025/2-T002':
       // AAOS distinguishes CC tearing in severe injuries from milder AC injuries.
@@ -43,12 +50,10 @@ export function reviewedDemoContent(qid, parts, extra) {
       // Keep the exponent visible after the source <sup> markup is stripped.
       // https://openstax.org/books/college-physics-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law
       parts = replaceOnce(parts, '(π · r4)', '(π · r⁴)');
-      extra += ' İdeal model: sabit yarıçaplı bir boruda laminer akım. Gerçek damar ağının bütün davranışını tek başına açıklamaz.';
       break;
     case '2026/2-T033':
       // https://reactome.org/content/detail/R-HSA-73621
       if (extra !== '') throw new Error('Pyrimidine demo Extra changed; re-review');
-      extra = 'Çok basamaklı yıkım yolunun ürün özeti; tek bir enzim reaksiyonu değildir. Sitozinli nükleotitler sitidin/üridin yolu üzerinden urasil yıkımına katılır.';
       break;
     case '2026/2-T041':
       // https://www.ncbi.nlm.nih.gov/sites/books/NBK1207/ (Skin Biopsy)
@@ -69,14 +74,12 @@ export function reviewedDemoContent(qid, parts, extra) {
     case '2026/2-T050':
       // FDA BAM ch16 and https://journals.asm.org/doi/10.1128/jcm.12.4.617-619.1980
       if (extra !== '') throw new Error('C. perfringens demo Extra changed; re-review');
-      extra = 'Tipik laboratuvar özellikleridir; suş ve test koşullarına göre değişebilir. Bu özelliklerden biri tek başına kesin tür tanısı sağlamaz.';
       break;
     case '2024/2-T054':
       // https://www.nice.org.uk/guidance/ng184/chapter/Recommendations
       parts = replaceOnce(parts, 'İnsan ve hayvan ısırıklarında (Eikenella, Pasteurella) ampirik ilk seçenek antibiyotik profilaksisi ve tedavisi:',
         'Antibiyotik endikasyonu olan, penisilin alerjisi bulunmayan erişkinde insan ve geleneksel evcil hayvan ısırıkları için ilk seçenek oral antibiyotik:');
       if (extra !== 'İnsan ısırığında Eikenella corrodens, kedi ve köpek ısırığında Pasteurella multocida etkenleri hedeflenir.') throw new Error('Bite demo Extra changed; re-review');
-      extra += ' Her ısırıkta profilaksi gerekmez; yara özellikleri ve hastanın durumu değerlendirilir. Ağır enfeksiyon, yaş ve alerji tedavi seçimini değiştirebilir.';
       break;
     case '2026/2-T067':
       // WHO Blue Books lists additional entities in this group.
@@ -84,7 +87,6 @@ export function reviewedDemoContent(qid, parts, extra) {
       parts = replaceOnce(parts, 'GCNIS) zemininden gelişmeyen testis tümörleri (3)',
         'GCNIS) ile ilişkili olmayan testis tümörlerine örnekler');
       if (extra !== '') throw new Error('GCNIS demo Extra changed; re-review');
-      extra = 'Üç örnek, grubun tamamı değildir. WHO sınıflamasında prepubertal tip testiküler nöroendokrin tümör ve mikst teratom/yolk sac tümörü de bu gruptadır.';
       break;
     case '2024/2-T068':
       // https://www.nice.org.uk/guidance/ng158/chapter/Recommendations (Table 2)
@@ -107,14 +109,12 @@ export function reviewedDemoContent(qid, parts, extra) {
       parts = replaceOnce(parts, 'Esas olarak Gram negatif aerob basillere etkili antibiyotikler (3)',
         'Gram negatif aerob basillere etkili ilaç ve sınıflarına örnekler');
       if (extra !== '') throw new Error('Antibiotic spectrum demo Extra changed; re-review');
-      extra = 'Liste bütün seçenekleri kapsamaz; etki mikroorganizma ve duyarlılığa bağlıdır. Aminoglikozidlerin spektrumu Gram negatiflerle sınırlı değildir; örneğin gentamisin bazı stafilokoklara da etkilidir. Polimiksin B için Proteus grubu gibi dirençli etkenler vardır.';
       break;
     case '2026/2-K004':
       // CDC NIOSH silica symptoms; OSHA 1910.1053 App B §1.3.1/1.4.5.
       parts = replaceOnce(parts, 'tüberküloz, mantar', 'tüberküloz');
       parts = replaceOnce(parts, ' enfeksiyonlarının sıklığı artar', ' riski artar');
       if (extra !== '') throw new Error('Silicosis demo Extra changed; re-review');
-      extra = 'Silika maruziyeti ve silikozis tüberküloz riskini artırır. OSHA, özellikle akut ve hızlanmış silikoziste fungal süperenfeksiyon riskini de belirtir; bütün mantar enfeksiyonları için tek bir sıklık artışı oranı verilmez.';
       break;
     case '2026/1-K035':
       // Primary cases: PMID 1265934; PMC1924715. Resolution is not guaranteed.
@@ -129,7 +129,6 @@ export function reviewedDemoContent(qid, parts, extra) {
       parts = replaceOnce(parts, 'yok', 'azalmış');
       parts = replaceOnce(parts, ' / CD19-20 ', ' / CD19+ / CD20+ B hücre sayısı ');
       if (extra !== '') throw new Error('XLA demo Extra changed; re-review');
-      extra = 'Bu bulgular tek başına kesin tanı koydurmaz. İmmünoglobulinler, B hücreleri ve uygun moleküler inceleme birlikte değerlendirilir; BTK varyantı tanıyı destekler. Mutlak LAP/splenomegali yokluğu tanı koşulu değildir.';
       break;
     case '2026/2-K075':
       // ACG 2025 diagnosis: symptoms, biopsy, evaluation of other causes.
@@ -137,7 +136,6 @@ export function reviewedDemoContent(qid, parts, extra) {
       parts = replaceOnce(parts, 'PPI tedavisine yanıtsız belirtiler + baryumlu grafide halkalı görünüm (kedi kuyruğunu andıran yuvarlak çizgiler):',
         'Özofagus belirtileri ve baryumlu grafide halkalı görünüm varsa düşünülebilecek hastalık:');
       if (extra !== '') throw new Error('EoE demo Extra changed; re-review');
-      extra = 'Halkalanma tek başına tanı koydurmaz. Tanı; özofagus işlev bozukluğu belirtileri, biyopside en az 15 eozinofil/büyük büyütme alanı ve diğer nedenlerin değerlendirilmesine dayanır. PPI tedavisine yanıtsızlık tanı şartı değildir.';
       break;
     case '2026/2-K080':
       // ESGE 2020, Table 3 and main recommendations 1–2.
@@ -155,13 +153,11 @@ export function reviewedDemoContent(qid, parts, extra) {
       parts = replaceOnce(parts, 'Doğrudan ', 'Sistemik arterden, sıklıkla ');
       parts = replaceOnce(parts, ' akciğer enfeksiyonlarına yol açar', ' akciğer enfeksiyonlarına yol açabilir');
       if (extra !== '') throw new Error('Sequestration demo Extra changed; re-review');
-      extra = 'Besleyici damar aorta dışında başka sistemik arterlerden de çıkabilir. Tekrarlayan enfeksiyon özellikle intralobar tipte görülür; olgular belirtisiz de olabilir. Klinik bulgular tek başına tanı koydurmaz.';
       break;
     case '2026/2-K095':
       // Connolly 2013 PMID 23262929; independent 2023 cohort PMID 37563479.
       // A probability threshold is not a universal location/viability diagnosis.
-      if (!extra.endsWith('Klasik diskriminatuar zon 1500–2000 mIU/mL olarak anılır.')) throw new Error('hCG demo Extra changed; re-review');
-      extra = extra.replace('Klasik diskriminatuar zon 1500–2000 mIU/mL olarak anılır.', 'Eşik çalışmaya ve uygulama koşullarına göre değişebilir. İzlem klinik duruma göre planlanır; kötüleşen belirtiler acil değerlendirme gerektirir.');
+      if (extra !== '') throw new Error('hCG demo Extra changed; re-review');
       break;
     case '2026/1-K094':
       // FIGO 2018 §1, §4.1. Classification scope is nongestational AUB.
@@ -171,14 +167,12 @@ export function reviewedDemoContent(qid, parts, extra) {
       parts = replaceOnce(parts, ' sınıflaması\n\nP ', ' (FIGO 2018)\n\nP ');
       parts = replaceOnce(parts, ' (anovulasyon)', '');
       if (extra !== '') throw new Error('PALM demo Extra changed; re-review');
-      extra = 'Birden fazla kategori birlikte bulunabilir; bu liste tek başına neden tanısı koydurmaz. N kategorisi 2018 revizyonunda “başka şekilde sınıflandırılmamış” olarak adlandırılır.';
       break;
     case '2025/2-K097':
       // https://www.nature.com/articles/s41574-023-00886-5 (Treatment; Surgery)
       parts = replaceOnce(parts, 'hiperprolaktinemide ilk tercih tedavi',
         'hiperprolaktinemide tercih edilen medikal tedavi');
       if (extra !== '') throw new Error('Prolactinoma demo Extra changed; re-review');
-      extra = 'Tedavi tümörün özellikleri ve kişinin durumuna göre seçilir. Seçilmiş mikroprolaktinoma ve sınırlı makroprolaktinomada deneyimli merkezde cerrahi de ilk seçenek olarak görüşülebilir.';
       break;
     case '2026/1-T095':
       // https://www.accessdata.fda.gov/drugsatfda_docs/nda/2018/210496Orig1s000Approv.pdf

@@ -19,7 +19,8 @@ export const heroDevicesImage = {
 const quickScreenshot = (file: string, alt: string) => ({
   src: `/images/uygulama/${file}.webp`, width: 402, height: 786, alt,
 });
-// Multiple-choice captures: live web app (62139d9d), 2026-12-06, 402 × 820 CSS px, orange accent.
+// Review-interval capture: live web app, 2026-12-27, 402 × 820 CSS px, a card on its third review.
+// Multiple-choice, stopwatch and calendar captures: live web app, 2026-12-27, 402 × 820 CSS px, sample data.
 const tallScreenshot = (file: string, alt: string) => ({
   src: `/images/uygulama/${file}.webp`, width: 804, height: 1640, alt,
 });
@@ -30,9 +31,9 @@ export const appScreens = {
   decks: screenshot('desteler', 'Desteler ekranı. Temel ve Klinik Bilimler desteleri, yeni kart ve tekrar sayıları.'),
   answer: screenshot('kart-cevap', 'Çalışma ekranı. Farmakoloji kartının yanıtı ve tekrar aralıklarıyla birlikte Tekrar, Zor, İyi ve Kolay düğmeleri.'),
   question: screenshot('kart-soru', 'Çalışma ekranı. Farmakoloji sorusu, Cevabı göster düğmesi ve alt araç çubuğu.'),
-  stopwatch: screenshot('kronometre', 'Kronometre ekranı. Günün çalışma süresi ve kronometreyi başlatma düğmesi.'),
-  calendar: screenshot('takvim', 'Çalışma Takvimi ekranı. Aylık görünümde çalışma günleri ve seçili günün oturumları.'),
-  fsrs: screenshot('fsrs', 'Deste seçeneklerinde FSRS zamanlayıcısı ve hedef hatırlama ayarı.'),
+  stopwatch: tallScreenshot('kronometre', 'Kronometre ekranı. Günün çalışma süresi, günlük hedef, Başla düğmesi ve son çalışmalar.'),
+  calendar: tallScreenshot('takvim', 'Çalışma Takvimi ekranı. Aylık görünümde çalışma günleri ve seçili günün oturumları.'),
+  fsrs: tallScreenshot('tekrar-araliklari', 'Çalışma ekranı. Farmakoloji kartının cevabı ve altında tekrar aralıkları: Tekrar 10 dakika, Zor 1,4 ay, İyi 1,9 ay, Kolay 3,2 ay.'),
   choiceEditor: tallScreenshot('coktan-secmeli-ekle', 'Not ekle ekranı. Üstteki anahtarda Çoktan seçmeli seçili; soru ve A–E şık alanları doldurulmuş.'),
   choiceQuestion: tallScreenshot('coktan-secmeli-soru', 'Çalışma ekranında 5 şıklı soru. Seçilen C şıkkı doğru olduğu için yeşil işaretlenmiş.'),
   import: screenshot('ice-aktar', 'İçe aktar ekranı. Örnek Anki paketindeki desteler ve içe aktarma günlüğü.'),

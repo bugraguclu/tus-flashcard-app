@@ -1,6 +1,6 @@
-// Home page planner (HomePlan.astro): the bear asks three questions, then shows one plan card and
+// Plan assistant on /calisma-plani/ (PlanAssistant.astro): the bear asks three questions, then shows one plan card and
 // the card settings the plan would change. All numbers come from runPlanner, the same FSRS-6
-// kernels as /calisma-plani/. The "open in the web app" link carries the plan to the app's
+// kernels as the full calculator under it. The "open in the web app" link carries the plan to the app's
 // card-plan route, which asks for confirmation before it changes any setting.
 //
 // The bear talks to the reader as "sen": the site owner chose this voice for this section on
@@ -50,7 +50,7 @@ const DAY_MS = 86_400_000;
 const ICON = '/icons/plan.svg#i-';
 const POSES: Pose[] = ['selam', 'isaret', 'kart', 'kronometre', 'dusun', 'plan', 'kutla', 'onay'];
 
-export function initHomePlanAssistant(): void {
+export function initPlanAssistant(): void {
   const root = document.querySelector<HTMLElement>('[data-plan-asistan]');
   if (!root) return;
   const appUrl = root.dataset.appUrl ?? '/uygulama/';
@@ -458,8 +458,24 @@ export function initHomePlanAssistant(): void {
     if (D.adim === 3) followRecommendedPace();
     draw();
     focusHeading();
-    // A reader's own tap, never on load: on a phone the next question would open below the fold.
-    if (window.matchMedia('(max-width: 860px)').matches) el('duzen').scrollIntoView({ block: 'start', behavior: 'auto' });
+    follow('start');
+  };
+  /**
+   * The page follows the planner when a step opens or grows, so what appeared is on screen. Only a
+   * reader's own tap calls this, never the page's load. 'start' shows a new step from its top,
+   * 'end' brings the lower edge of a card that grew into view.
+   */
+  const follow = (edge: 'start' | 'end'): void => {
+    const phone = window.matchMedia('(max-width: 860px)').matches;
+    const panel = root.querySelector<HTMLElement>(`[data-panel="${D.adim}"]`)!;
+    const box = (edge === 'end' ? panel : phone ? el('duzen') : panel.parentElement!).getBoundingClientRect();
+    const top = (document.querySelector('header')?.offsetHeight ?? 0) + 16;
+    const floor = window.innerHeight - 20;
+    let delta = 0;
+    if (edge === 'end') delta = Math.max(0, box.bottom - floor);
+    else if (box.top < top || box.height > floor - top) delta = box.top - top;
+    else if (box.bottom > floor) delta = box.bottom - floor;
+    if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   /* ---------- events ---------- */
@@ -472,6 +488,7 @@ export function initHomePlanAssistant(): void {
     if (exam) D.gun = Math.min(L.maxDays, exam.days);
     drawQuestion1();
     drawSteps();
+    follow('end');
   });
   el<HTMLInputElement>('ozelKaydir').addEventListener('input', (event) => {
     D.gun = Number((event.target as HTMLInputElement).value);
@@ -486,6 +503,7 @@ export function initHomePlanAssistant(): void {
     if (!button) return;
     applyScope(button.dataset.kapsam as PlannerScope);
     drawQuestion2();
+    follow('end');
   });
   courseList.addEventListener('click', (event) => {
     const row = closest(event, '[data-ders]');
@@ -522,6 +540,7 @@ export function initHomePlanAssistant(): void {
   el('inceAc').addEventListener('click', () => {
     D.ince = !D.ince;
     drawQuestion3();
+    if (D.ince) follow('end');
   });
   el('haftalar').addEventListener('click', (event) => {
     const value = Number(closest(event, '[data-hafta]')?.dataset.hafta);
@@ -544,12 +563,14 @@ export function initHomePlanAssistant(): void {
     D.adim = Number(chip.dataset.adim) as 1 | 2 | 3;
     draw();
     focusHeading();
+    follow('start');
   });
   el('sifirla').addEventListener('click', () => {
     Object.assign(D, { adim: 1, cevap: { 1: false, 2: false, 3: false }, sinav: null, gun: 180, mod: 'kart', dk: 120, hafta: 7, hedef: 90, yeniElle: false, ince: false });
     applyScope('all');
     draw();
     focusHeading();
+    follow('start');
   });
   el('hkDuzelt').addEventListener('click', () => {
     const patch = plan().verdict.fixAction?.patch;

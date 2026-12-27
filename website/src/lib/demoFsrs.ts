@@ -15,3 +15,26 @@ export const INITIAL_FSRS_INTERVALS = {
   good: learningLabel(steps[1]),
   easy: formatDays(Math.round(initial.easy.interval)),
 } as const;
+
+/** Minutes until an answered card is due again in this session; Easy leaves the learning steps. */
+export const LEARNING_MINUTES = {
+  again: steps[0],
+  hard: (hardDelaySecs(steps, 0) ?? 0) / 60,
+  good: steps[1],
+} as const;
+
+/** Leaving the learning steps always means at least a day, as in the app. */
+const wholeDays = (interval: number) => formatDays(Math.max(1, Math.round(interval)));
+const graduated = (rating: 'again' | 'hard' | 'good') => fsrsNextStates(DEFAULT_FSRS_PARAMETERS, initial[rating].memory, FSRS_DEFAULT_DESIRED_RETENTION, 0);
+
+/** What the four buttons say when a learning card comes back, by the grade that sent it there. */
+export const LEARNING_FSRS_INTERVALS = {
+  again: { ...INITIAL_FSRS_INTERVALS, easy: wholeDays(graduated('again').easy.interval) },
+  hard: { ...INITIAL_FSRS_INTERVALS, easy: wholeDays(graduated('hard').easy.interval) },
+  good: {
+    again: learningLabel(steps[0]),
+    hard: learningLabel((hardDelaySecs(steps, 1) ?? 0) / 60),
+    good: wholeDays(graduated('good').good.interval),
+    easy: wholeDays(graduated('good').easy.interval),
+  },
+} as const;

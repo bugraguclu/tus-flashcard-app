@@ -3,7 +3,6 @@ import {
   branchesFromParam,
   branchesToParam,
   branchSlug,
-  COMPARE_LIMIT,
   compareSentence,
   type PlacementRow,
 } from '../lib/branchCompare';
@@ -103,9 +102,6 @@ export function initBranchCompare(root: HTMLElement) {
   function render(announce = '') {
     const myScore = readScore();
     list.replaceChildren(...picked.map((b) => branchBlock(b, myScore)));
-    const full = picked.length >= COMPARE_LIMIT;
-    add.disabled = full;
-    $<HTMLElement>('[data-cmp-full]').hidden = !full;
     $<HTMLElement>('[data-cmp-mark-note]').hidden = myScore === null || picked.length === 0;
     $<HTMLElement>('[data-cmp-empty]').hidden = picked.length > 0;
     $<HTMLElement>('[data-cmp-axis]').hidden = picked.length === 0;
@@ -124,8 +120,8 @@ export function initBranchCompare(root: HTMLElement) {
   add.addEventListener('change', () => {
     const branch = names.find((n) => branchSlug(n) === add.value);
     add.value = '';
-    if (!branch || picked.includes(branch) || picked.length >= COMPARE_LIMIT) return;
-    picked = [...picked, branch];
+    if (!branch || picked.includes(branch)) return;
+    picked = [branch, ...picked]; // first in the list, right under the field it was chosen in
     render(`${branch} eklendi.`);
     writeUrl();
   });

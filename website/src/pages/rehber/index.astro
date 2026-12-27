@@ -1,11 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import HelpSearch from '../../components/HelpSearch.astro';
+import SectionNav from '../../components/SectionNav.astro';
 import {
   GUIDE_CATEGORIES,
   REHBER_ARTICLES,
 } from '../../data/rehber/index';
 import { breadcrumbList, collectionPage } from '../../lib/schema';
 import { effectiveDate, pageSources } from '../../lib/lastmod';
+import { websiteArticleEntries } from '../../lib/websiteSearchIndex';
 
 const origin = new URL(Astro.site!).origin;
 // Same sources the sitemap reads for /rehber/ (pages.ts), so the two dates always agree.
@@ -53,41 +56,23 @@ const colSchema = collectionPage(origin, {
 >
   <section class="bg-white border-b border-line py-10 sm:py-14">
     <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <nav aria-label="Sayfa konumu" class="mb-3">
-        <ol class="flex flex-wrap items-center gap-y-1 text-xs text-inkMuted">
-          <li class="inline-flex items-center">
-            <a href="/" class="inline-flex items-center min-h-[2.75rem] py-2 hover:text-teal transition">Ana Sayfa</a>
-          </li>
-          <li class="inline-flex items-center">
-            <span aria-hidden="true" class="mx-2">/</span>
-            <span aria-current="page" class="inline-flex items-center min-h-[2.75rem] py-2 text-ink font-semibold">
-              TUS Yazıları
-            </span>
-          </li>
-        </ol>
-      </nav>
-
       <h1 class="display text-page-title tracking-tightest text-ink max-w-3xl">
         TUS Yazıları
       </h1>
       <p class="text-inkMuted mt-3 max-w-2xl leading-relaxed">
         Bu bölümde başvurudan tercihe, sınav gününden son iki aya kadar {REHBER_ARTICLES.length} kısa yazı yer almaktadır. Yazıların her biri ilgili dönemin başvuru kılavuzuna, mevzuata ya da yayımlanan açık veriye dayanmaktadır.
       </p>
-      <nav aria-label="Konular" class="mt-4">
-        <ul class="flex flex-wrap gap-x-5 gap-y-0 text-sm" data-rehber-topics>
-          {groups.map((g) => (
-            <li>
-              <a href={`#${g.id}`} class="text-link">{g.cat} ({g.articles.length})</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <div class="max-w-2xl">
+        <HelpSearch entries={websiteArticleEntries(REHBER_ARTICLES)} id="articles" label="Yazılarda ara" placeholder="Yazılarda ara: tercih, dil puanı" />
+      </div>
     </div>
   </section>
 
+  <SectionNav label="Yazı konuları" items={groups.map((g) => ({ id: g.id, label: g.cat }))} />
+
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12 space-y-12">
     {groups.map((g) => (
-      <section id={g.id} aria-labelledby={`${g.id}-heading`} class="scroll-mt-24 border-t border-line pt-6 first:border-t-0 first:pt-0 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-x-10 gap-y-4">
+      <section id={g.id} aria-labelledby={`${g.id}-heading`} class="border-t border-line pt-6 first:border-t-0 first:pt-0 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-x-10 gap-y-4">
         <h2 id={`${g.id}-heading`} class="display text-xl text-ink tracking-tight">{g.cat}</h2>
         <ul role="list" class="divide-y divide-lineLight">
           {g.articles.map((art) => (

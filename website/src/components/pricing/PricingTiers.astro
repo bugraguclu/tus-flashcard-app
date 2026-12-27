@@ -17,9 +17,9 @@ const FaqHeading = level;
 
 // Photo above each plan (real app screens composited onto AI-made scenes, design-sources/).
 const photos: Record<string, { src: string; alt: string; ribbon?: string; labels: string[] }> = {
-  free: { src: '/images/vitrin/plan-ucretsiz.webp', alt: 'Masada oturan bir öğrenci elindeki telefonda TusAnkim İstatistiklerini gösteriyor.', labels: ['Kişisel desteler'] },
-  gold: { src: '/images/vitrin/plan-reklamsiz.webp', alt: 'Beyaz önlüklü bir hekim masada çalışıyor: dizüstü bilgisayarda TusAnkim Çalışma Takvimi, masadaki telefonda Desteler.', labels: ['Reklamsız', 'Kart limiti yok'] },
-  'study-cards': { src: '/images/vitrin/plan-tum-kartlar.webp', alt: 'Kütüphane masasında dizüstü bilgisayarda TusAnkim Patoloji kartı, tablette çalışan Kronometre.', ribbon: 'Tüm kartlar', labels: [`${num(catalog.totals.cards)} kart`, 'Ömür boyu'] },
+  free: { src: '/images/vitrin/plan-ucretsiz', alt: 'Gözlüklü bir öğrencinin yakın portresi; elinde tuttuğu telefonda TusAnkim İstatistikleri açık.', labels: ['Kişisel desteler'] },
+  gold: { src: '/images/vitrin/plan-reklamsiz', alt: 'Beyaz önlüklü bir hekim masada çalışıyor: dizüstü bilgisayarda TusAnkim Çalışma Takvimi, masadaki telefonda Desteler.', labels: ['Reklamsız', 'Kart limiti yok'] },
+  'study-cards': { src: '/images/vitrin/plan-tum-kartlar', alt: 'Kütüphane masasında not alan bir öğrenci; önünde bilgisayarda TusAnkim Desteler, yanında yatay duran tablette bir Dahiliye kartı.', ribbon: 'Tüm kartlar', labels: [`${num(catalog.totals.cards)} kart`, 'Ömür boyu'] },
 };
 ---
 <div class="pricing">
@@ -29,24 +29,24 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
       <li class="tier rounded-2xl flex flex-col" style={`--n:${index}`} data-tier={tier.id} data-selected={tier.highlight ? '' : undefined}>
         {photos[tier.id] && (
           <div class="tier-photo">
-            <img src={photos[tier.id].src} width="800" height="450" alt={photos[tier.id].alt} loading="lazy" decoding="async" />
+            <img src={`${photos[tier.id].src}-800.webp`} srcset={`${photos[tier.id].src}-800.webp 800w, ${photos[tier.id].src}-1600.webp 1600w`} sizes="(min-width: 1024px) 30vw, 85vw" width="800" height="450" alt={photos[tier.id].alt} decoding="async" fetchpriority="low" data-tier-photo />
             <span class="tier-labels" aria-hidden="true">
               {photos[tier.id].labels.map((label, k) => <span class="tier-label" data-k={k}>{label}</span>)}
             </span>
             {photos[tier.id].ribbon && <span class="tier-ribbon" aria-hidden="true">{photos[tier.id].ribbon}</span>}
           </div>
         )}
-        <div class="tier-body p-6 sm:p-8 pt-5 sm:pt-6 flex flex-col flex-1">
+        <div class="tier-body p-5 flex flex-col flex-1">
         <Heading class="display text-xl text-ink">{tier.name}</Heading>
-        <p class="mt-4 flex flex-wrap items-baseline gap-x-2.5">
-          <span class="tier-price display text-4xl tabular-nums">{tier.price}</span>
+        <p class="mt-2 flex flex-wrap items-baseline gap-x-2.5">
+          <span class="tier-price display text-3xl tabular-nums">{tier.price}</span>
           <span class="text-sm text-inkMuted">{tier.period}</span>
         </p>
-        <p class="text-sm text-inkMuted mt-3 leading-relaxed">{tier.summary}</p>
-        <ul role="list" class="mt-5 space-y-2 flex-1">
+        <p class="text-sm text-inkMuted mt-1.5 leading-relaxed">{tier.summary}</p>
+        <ul role="list" class="mt-3.5 space-y-1.5 flex-1">
           {tier.features.map((feat, i) => (
-            <li class="flex items-start gap-2.5 text-sm text-ink">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0e7469" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tier-check shrink-0 mt-1" style={`--i:${i}`} aria-hidden="true"><path pathLength="1" d="M5 13l4 4L19 7" /></svg>
+            <li class="flex items-start gap-2 text-sm leading-snug text-ink">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0e7469" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tier-check shrink-0 mt-0.5" style={`--i:${i}`} aria-hidden="true"><path pathLength="1" d="M5 13l4 4L19 7" /></svg>
               <span>{feat}</span>
             </li>
           ))}
@@ -55,7 +55,7 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
           href={SITE.webAppUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="tier-cta mt-6 inline-flex items-center justify-center w-full min-h-[3rem] rounded-xl text-sm font-semibold"
+          class="tier-cta mt-4 inline-flex items-center justify-center w-full min-h-[3rem] rounded-xl text-sm font-semibold"
         >
           {tier.ctaLabel}<span class="sr-only"> ({tier.name}, yeni sekmede açılır)</span>
         </a>
@@ -121,6 +121,11 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
     background: #e4f0ed;
   }
   .tier-photo img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  /* The three photos appear at the same moment, once all of them can be drawn. */
+  @media (prefers-reduced-motion: no-preference) {
+    .tier-photo img { transition: opacity var(--motion-move) ease; }
+  }
+  .tiers[data-photos='waiting'] .tier-photo img { opacity: 0; }
   .tier-ribbon {
     position: absolute;
     inset-block-start: 1.1rem;
@@ -241,9 +246,12 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
 
   @media (min-width: 1024px) {
     /* Room above the row, so the grown, lifted card keeps clear of the heading over it. */
-    .tiers { padding-block-start: 1.25rem; }
-    .tier { scale: 0.97; }
-    .tier[data-selected] { scale: 1.045; translate: 0 -6px; }
+    .tiers { padding-block-start: 0.75rem; }
+    /* A whole card, button included, fits under the header of a laptop window; on a short window
+       the row narrows, and the photos with it. */
+    .tier-row { max-inline-size: clamp(50rem, calc((100vh - var(--site-header-height, 5rem)) * 1.5), 70rem); margin-inline: auto; }
+    .tier { scale: 0.98; }
+    .tier[data-selected] { scale: 1.02; translate: 0 -4px; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -277,6 +285,11 @@ const photos: Record<string, { src: string; alt: string; ribbon?: string; labels
   const list = document.querySelector<HTMLElement>('[data-tiers]');
   if (list) {
     dragScroll(list);
+    const photos = [...list.querySelectorAll<HTMLImageElement>('[data-tier-photo]')];
+    if (photos.some((photo) => !photo.complete)) {
+      list.dataset.photos = 'waiting';
+      void Promise.allSettled(photos.map((photo) => photo.decode())).then(() => { delete list.dataset.photos; });
+    }
     const tiers = [...list.querySelectorAll<HTMLElement>('[data-tier]')];
     const select = (tier: HTMLElement) => {
       if (tier.hasAttribute('data-selected')) return;

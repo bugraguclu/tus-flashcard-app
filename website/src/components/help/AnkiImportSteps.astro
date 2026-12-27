@@ -5,7 +5,6 @@
 //
 // Düzen: her adım bir satır. Solda numara ve yazı (görsele göre dikeyde ortalı), sağda o adımın
 // ekranı; hep aynı tarafta, gözün zikzak çizmemesi için. Dar ekranda görsel yazının altına iner.
-// Geniş Anki penceresi yazının altında tam genişlikte durur.
 const dir = '/images/yardim/anki-aktarma';
 // Görseller dokunulacak yerin çevresine kırpıldı; boyutlar kırpılmış dosyalarınki.
 const size = (h: number) => ({ width: 804, height: h });
@@ -85,9 +84,10 @@ const size = (h: number) => ({ width: 804, height: h });
   </ol>
 
   <p class="anki-steps-tip"><strong>Kısa yol:</strong> iPhone’daki <strong>Dosyalar</strong> uygulamasında .apkg dosyasına dokunulup TusAnkim seçildiğinde 4. ve 5. adımlara gerek kalmamaktadır.</p>
-  <!-- Görsele dokununca açılan görüntüleyici: sağa sola kaydırılır, üstte Geri ve sıra (3 / 6) var.
+  <!-- Görsele dokununca açılan görüntüleyici: bütün adımlar sırayla, görseli olmayanlar da yazısıyla.
+       Sağa sola kaydırılır, üstte Geri ve sıra (3 / 8) var.
        Telefonun geri hareketi de onu kapatır, sayfadan çıkarmaz. JS yoksa bağlantı görseli açar. -->
-  <dialog id="anki-viewer" class="anki-viewer" aria-label="Ekran görüntüleri">
+  <dialog id="anki-viewer" class="anki-viewer" aria-label="Aktarma adımları">
     <div class="anki-viewer-bar">
       <button type="button" class="anki-viewer-back" data-viewer-close>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
@@ -97,11 +97,10 @@ const size = (h: number) => ({ width: 804, height: h });
     </div>
     <div class="anki-viewer-track" data-viewer-track></div>
     <div class="anki-viewer-foot">
-      <button type="button" class="anki-viewer-nav" aria-label="Önceki görsel" data-viewer-prev>
+      <button type="button" class="anki-viewer-nav" aria-label="Önceki adım" data-viewer-prev>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
       </button>
-      <p class="anki-viewer-caption" data-viewer-caption></p>
-      <button type="button" class="anki-viewer-nav" aria-label="Sonraki görsel" data-viewer-next>
+      <button type="button" class="anki-viewer-nav" aria-label="Sonraki adım" data-viewer-next>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
       </button>
     </div>
@@ -116,51 +115,65 @@ const size = (h: number) => ({ width: 804, height: h });
   if (root && dialog) {
     const track = dialog.querySelector<HTMLElement>('[data-viewer-track]')!;
     const pos = dialog.querySelector<HTMLElement>('[data-viewer-pos]')!;
-    const caption = dialog.querySelector<HTMLElement>('[data-viewer-caption]')!;
     const prev = dialog.querySelector<HTMLButtonElement>('[data-viewer-prev]')!;
     const next = dialog.querySelector<HTMLButtonElement>('[data-viewer-next]')!;
     dragScroll(track);
     const steps = [...root.querySelectorAll('.anki-step')];
-    const links = [...root.querySelectorAll<HTMLAnchorElement>('.anki-step-shot a')];
-    const captions: string[] = [];
+    // Her yazı bir sayfadır; yanındaki ekran görüntüsü (varsa) onunla birlikte kayar.
+    const texts = [...root.querySelectorAll<HTMLElement>('.anki-step-text')];
+    const total = texts.length;
     const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
     let index = 0;
+    let opener: HTMLAnchorElement | undefined;
 
-    links.forEach((link, i) => {
-      const thumb = link.querySelector('img')!;
-      const step = link.closest('.anki-step')!;
+    texts.forEach((source, i) => {
+      const step = source.closest('.anki-step')!;
       const title = step.querySelector('.anki-step-title')?.textContent?.trim() ?? '';
-      captions.push(`${steps.indexOf(step) + 1}. adım · ${title}`);
+      const text = document.createElement('div');
+      text.className = 'anki-viewer-text';
+      const heading = document.createElement('p');
+      heading.className = 'anki-viewer-title';
+      const number = document.createElement('span');
+      number.textContent = String(steps.indexOf(step) + 1);
+      heading.append(number, title);
+      text.append(heading);
+      for (const paragraph of source.querySelectorAll('p:not(.anki-step-title)')) text.append(paragraph.cloneNode(true));
       const slide = document.createElement('div');
       slide.className = 'anki-viewer-slide';
+      slide.append(text);
+      track.append(slide);
+      const link = source.nextElementSibling?.querySelector<HTMLAnchorElement>('a');
+      if (!link) { slide.classList.add('is-text'); return; }
+      const thumb = link.querySelector('img')!;
       const img = document.createElement('img');
       img.src = thumb.currentSrc || link.href;
       img.alt = thumb.alt;
       img.decoding = 'async';
-      slide.append(img);
-      track.append(slide);
+      if (step.classList.contains('anki-step-wide')) slide.classList.add('is-wide');
+      const shot = document.createElement('div');
+      shot.className = 'anki-viewer-shot';
+      shot.append(img);
+      slide.append(shot);
       link.addEventListener('click', (event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
+        opener = link;
         open(i);
       });
     });
-    dialog.querySelector<HTMLElement>('[data-viewer-total]')!.textContent = String(links.length);
+    dialog.querySelector<HTMLElement>('[data-viewer-total]')!.textContent = String(total);
 
     function show(i: number) {
-      index = Math.max(0, Math.min(links.length - 1, i));
+      index = Math.max(0, Math.min(total - 1, i));
       pos.textContent = String(index + 1);
-      caption.textContent = captions[index];
       // Keep the focused control available when reaching either end.
       prev.setAttribute('aria-disabled', String(index === 0));
-      next.setAttribute('aria-disabled', String(index === links.length - 1));
+      next.setAttribute('aria-disabled', String(index === total - 1));
     }
     function go(i: number) {
-      track.scrollTo({ left: Math.max(0, Math.min(links.length - 1, i)) * track.clientWidth, behavior: smooth() });
+      track.scrollTo({ left: Math.max(0, Math.min(total - 1, i)) * track.clientWidth, behavior: smooth() });
     }
-    let returnIndex = 0;
     function open(i: number) {
-      returnIndex = i;
       document.documentElement.style.overflow = 'hidden';
       dialog!.showModal();
       track.scrollLeft = i * track.clientWidth;
@@ -178,11 +191,11 @@ const size = (h: number) => ({ width: 804, height: h });
       if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); }
       if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); }
       if (event.key === 'Home') { event.preventDefault(); go(0); }
-      if (event.key === 'End') { event.preventDefault(); go(links.length - 1); }
+      if (event.key === 'End') { event.preventDefault(); go(total - 1); }
     });
     dialog.addEventListener('close', () => {
       document.documentElement.style.removeProperty('overflow');
-      links[returnIndex]?.focus({ preventScroll: true });
+      opener?.focus({ preventScroll: true });
       if (history.state?.ankiViewer) history.back();
     });
     window.addEventListener('popstate', () => { if (dialog.open) dialog.close(); });
@@ -191,55 +204,58 @@ const size = (h: number) => ({ width: 804, height: h });
 </script>
 
 <style>
-  .anki-steps-place { margin-top: 2.5rem; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; color: #24292c; }
+  .anki-steps-place { margin-top: clamp(3.5rem, 6vw, 5rem); font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; color: #24292c; }
   .anki-steps-place:first-child { margin-top: 0; }
-  .anki-steps-place span { display: block; font-size: .8125rem; font-weight: 600; color: #596166; margin-bottom: .125rem; }
+  .anki-steps-place span { display: block; font-size: .875rem; font-weight: 600; letter-spacing: 0; color: #596166; margin-bottom: .125rem; }
 
-  .anki-steps-list { list-style: none; padding: 0; margin-top: 1.25rem; counter-reset: anki-step; }
+  .anki-steps-list { list-style: none; padding: 0; margin-top: 1rem; counter-reset: anki-step; }
   .anki-step {
     counter-increment: anki-step;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1rem;
-    padding: 1.5rem 0;
+    gap: 1.5rem;
+    padding: 2.25rem 0;
     border-top: 1px solid #eceff1;
+    font-size: 1.0625rem;
     line-height: 1.75;
+    color: #434a4f;
   }
-  .anki-step:first-child { border-top: 0; padding-top: .5rem; }
+  .anki-step:first-child { border-top: 0; }
+  .anki-step strong { color: #15191b; font-weight: 600; }
 
   /* Numara başlığın solunda; yazı numaranın hizasından devam eder. */
-  .anki-step-text { padding-left: 2.75rem; }
-  .anki-step-title { position: relative; font-weight: 600; color: #15191b; font-size: 1.0625rem; line-height: 2rem; }
+  .anki-step-text { padding-left: 3.25rem; }
+  .anki-step-title { position: relative; font-weight: 600; color: #15191b; font-size: 1.25rem; letter-spacing: -.01em; line-height: 2.25rem; }
   .anki-step-title::before {
     content: counter(anki-step);
-    position: absolute; left: -2.75rem; top: 0;
-    width: 2rem; height: 2rem;
+    position: absolute; left: -3.25rem; top: 0;
+    width: 2.25rem; height: 2.25rem;
     display: flex; align-items: center; justify-content: center;
     border: 1.5px solid #0e7469; border-radius: 999px;
-    color: #0e7469; font-size: .9375rem; font-weight: 700; line-height: 1;
+    color: #0e7469; font-size: 1rem; font-weight: 700; line-height: 1;
   }
-  .anki-step-text p + p { margin-top: .375rem; }
+  .anki-step-text p + p { margin-top: .5rem; }
 
-  .anki-steps-marks { position: relative; padding-left: 1.875rem; }
-  .anki-steps-marks span { position: absolute; left: 0; top: .2rem; display: flex; align-items: center; justify-content: center; width: 1.375rem; height: 1.375rem; border-radius: 999px; background: #c81e23; color: #fff; font-size: .75rem; font-weight: 700; line-height: 1; }
+  .anki-steps-marks, .anki-viewer :global(.anki-steps-marks) { position: relative; padding-left: 2rem; }
+  .anki-steps-marks span, .anki-viewer :global(.anki-steps-marks span) { position: absolute; left: 0; top: .2rem; display: flex; align-items: center; justify-content: center; width: 1.375rem; height: 1.375rem; border-radius: 999px; background: #c81e23; color: #fff; font-size: .75rem; font-weight: 700; line-height: 1; }
 
-  .anki-step-shot { margin: 0; padding-left: 2.75rem; }
-  .anki-step-shot a { display: inline-block; border-radius: .75rem; }
-  .anki-step-shot img { display: block; width: 12rem; max-width: 100%; height: auto; border: 1px solid #dde1e4; border-radius: .75rem; box-shadow: 0 1px 2px rgb(21 25 27 / .06), 0 8px 24px rgb(21 25 27 / .06); }
-  .anki-step-wide .anki-step-shot img { width: 100%; max-width: 34rem; border-radius: .5rem; }
+  .anki-step-shot { margin: 0; padding-left: 3.25rem; }
+  .anki-step-shot a { display: block; inline-size: fit-content; max-inline-size: 100%; border-radius: .75rem; }
+  .anki-step-shot img { display: block; width: 18rem; max-width: 100%; height: auto; border: 1px solid #dde1e4; border-radius: .75rem; box-shadow: 0 1px 2px rgb(21 25 27 / .06), 0 8px 24px rgb(21 25 27 / .06); }
+  .anki-step-wide .anki-step-shot img { width: 36rem; border-radius: .5rem; }
 
-  /* Geniş ekranda: yazı solda ve görsele göre ortalı, ekran sağda. */
-  @media (min-width: 40rem) {
-    .anki-step { grid-template-columns: minmax(0, 1fr) 12rem; column-gap: 3rem; row-gap: 2rem; padding: 2rem 0; }
-    .anki-step-text { grid-column: 1; align-self: center; }
+  /* Geniş ekranda: yazı solda ve görsele göre ortalı, ekran sağ kenarda. */
+  @media (min-width: 48rem) {
+    .anki-step { grid-template-columns: minmax(0, 1fr) 20rem; column-gap: clamp(3rem, 8vw, 7rem); row-gap: 3rem; padding: 3.25rem 0; }
+    .anki-step-text { grid-column: 1; align-self: center; max-inline-size: 36rem; }
     .anki-step-shot { grid-column: 2; padding-left: 0; }
-    .anki-step > .anki-step-text:only-child { grid-column: 1 / -1; }
-    .anki-step-wide { grid-template-columns: 1fr; }
-    .anki-step-wide .anki-step-text { grid-column: 1; }
-    .anki-step-wide .anki-step-shot { grid-column: 1; padding-left: 2.75rem; }
+    .anki-step-shot img { width: 100%; }
+    .anki-step > .anki-step-text:only-child { grid-column: 1 / -1; max-inline-size: 44rem; }
+    .anki-step-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); column-gap: 3rem; }
+    .anki-step-wide .anki-step-shot img { width: 100%; }
   }
 
-  .anki-steps-tip { margin-top: 1.5rem; padding: .25rem 0 .25rem 1.125rem; border-left: 3px solid #0e7469; line-height: 1.75; color: #24292c; }
+  .anki-steps-tip { margin-top: 2rem; padding: .25rem 0 .25rem 1.125rem; border-left: 3px solid #0e7469; font-size: 1.0625rem; line-height: 1.75; color: #24292c; }
   /* Görüntüleyici: içindeki görseller betikle eklendiği için kurallar :global. */
   .anki-viewer { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #101315; color: #fff; }
   .anki-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
@@ -249,10 +265,24 @@ const size = (h: number) => ({ width: 804, height: h });
   .anki-viewer-count { position: absolute; left: 50%; transform: translateX(-50%); bottom: .875rem; font-size: .9375rem; font-weight: 600; font-variant-numeric: tabular-nums; color: #e8ecee; }
   .anki-viewer-track { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; }
   .anki-viewer-track::-webkit-scrollbar { display: none; }
-  .anki-viewer :global(.anki-viewer-slide) { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; padding: .5rem 1rem; scroll-snap-align: center; scroll-snap-stop: always; }
-  .anki-viewer :global(.anki-viewer-slide img) { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: .75rem; background: #fff; }
-  .anki-viewer-foot { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; align-items: center; gap: .75rem; padding: .5rem 1rem calc(.75rem + env(safe-area-inset-bottom)); }
-  .anki-viewer-caption { text-align: center; font-size: .9375rem; line-height: 1.4; color: #c9d0d4; }
+  .anki-viewer :global(.anki-viewer-slide) { flex: 0 0 100%; min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1rem; padding: .25rem 1.25rem .5rem; scroll-snap-align: center; scroll-snap-stop: always; }
+  .anki-viewer :global(.anki-viewer-slide.is-text) { grid-template-rows: minmax(0, 1fr); align-items: center; }
+  .anki-viewer :global(.anki-viewer-shot) { min-width: 0; min-height: 0; display: flex; align-items: flex-start; justify-content: center; }
+  .anki-viewer :global(.anki-viewer-shot img) { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: .75rem; background: #fff; }
+  .anki-viewer :global(.anki-viewer-text) { font-size: 1rem; line-height: 1.6; color: #c9d0d4; }
+  .anki-viewer :global(.anki-viewer-text strong) { color: #fff; font-weight: 600; }
+  .anki-viewer :global(.anki-viewer-text p + p) { margin-top: .5rem; }
+  .anki-viewer :global(.anki-viewer-title) { display: flex; align-items: center; gap: .75rem; font-size: 1.125rem; font-weight: 600; color: #fff; }
+  .anki-viewer :global(.anki-viewer-title span) { flex: none; display: flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border: 1.5px solid #6fd3c4; border-radius: 999px; color: #6fd3c4; font-size: 1rem; font-weight: 700; line-height: 1; }
+  @media (min-width: 48rem) {
+    .anki-viewer :global(.anki-viewer-slide) { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 24rem) minmax(0, 34rem); justify-content: center; align-items: center; gap: clamp(2.5rem, 7vw, 6.5rem); padding: .5rem clamp(2rem, 6vw, 5rem); }
+    .anki-viewer :global(.anki-viewer-slide.is-wide) { grid-template-columns: minmax(0, 22rem) minmax(0, 50rem); gap: clamp(2rem, 4vw, 4rem); }
+    .anki-viewer :global(.anki-viewer-slide.is-text) { grid-template-columns: minmax(0, 36rem); }
+    .anki-viewer :global(.anki-viewer-shot) { height: 100%; align-items: center; }
+    .anki-viewer :global(.anki-viewer-text) { font-size: 1.125rem; line-height: 1.7; }
+    .anki-viewer :global(.anki-viewer-title) { font-size: 1.5rem; margin-bottom: .75rem; }
+  }
+  .anki-viewer-foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem 1rem calc(.75rem + env(safe-area-inset-bottom)); }
   .anki-viewer-nav { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: rgb(255 255 255 / .12); color: #fff; }
   .anki-viewer-nav[aria-disabled="true"] { opacity: .3; }
   .anki-viewer button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

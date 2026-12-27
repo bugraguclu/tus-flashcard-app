@@ -181,7 +181,7 @@ export const REHBER_PART_1: RehberArticle[] = [
       'Sınavdan önceki son 30 gün için branş ya da zorluk etiketlerine göre bir Filtrelenmiş Deste kurulmalı ve haftalık .colpkg yedeği cihaz dışında saklanmalıdır.',
     ],
     boundaryNote:
-      'TusAnkim bağımsız bir yazılımdır; Anki, AnkiMobile veya Ankitects ile ortaklığı ya da resmî bağı yoktur. Masaüstü eklentileri (add-on) iPhone’da ve web’de çalışmamakta, standart kart verileri ve şablonlar ise korunmaktadır.',
+      'Masaüstü eklentileri (add-on) iPhone’da ve web’de çalışmamakta, standart kart verileri ve şablonlar ise korunmaktadır.',
     sources: [
       {
         label: 'TusAnkim — İçe ve dışa aktarma kılavuzu (.apkg / .colpkg)',

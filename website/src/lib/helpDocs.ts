@@ -78,6 +78,15 @@ function parseFrontmatter(raw: string): { meta: Record<string, string>; body: st
   return { meta, body: m[2] };
 }
 
+/** On the website only the footer says the project is independent (the owner's choice); the app's own
+ *  Help keeps its copy, so the guide's source files stay as they are. */
+function withoutIndependenceNote(body: string): string {
+  return body
+    .replace(/^> TusAnkim bağımsız bir projedir;[^\n]*\n(?:>[^\n]*\n)*\n?/m, '')
+    .replace(/^- \*\*Bağımsız bir projedir\.\*\*[\s\S]*?onaylanmamıştır\.\s+/m, '- ')
+    .replace(/^TusAnkim bağımsız bir projedir;[\s\S]*?bağlantılı\s+değildir\.[ \n]*/m, '');
+}
+
 let cached: HelpArticle[] | null = null;
 
 export function getHelpArticles(): HelpArticle[] {
@@ -92,7 +101,8 @@ export function getHelpArticles(): HelpArticle[] {
   const rawDocs = files.map((file) => {
     const full = path.join(GUIDE_DIR, file);
     const raw = fs.readFileSync(full, 'utf8');
-    const { meta, body } = parseFrontmatter(raw);
+    const { meta, body: source } = parseFrontmatter(raw);
+    const body = withoutIndependenceNote(source);
     const webPathRaw = meta.web_path || `/yardim/${meta.id || file.replace(/\.md$/, '')}`;
     const slug = webPathRaw.replace(/^\/yardim\//, '').replace(/\/+$/, '');
     return { file, meta, body, slug, webPath: `/yardim/${slug}/` };

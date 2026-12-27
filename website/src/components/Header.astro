@@ -10,9 +10,9 @@ const isCurrent = (path: string) => currentPath === path || currentPath.startsWi
 const groups = NAV_GROUPS.map((group) => {
   const items = group.items
     .filter((item) => !item.footerOnly)
-    .map((item) => ({ ...page(item.id), hint: item.hint }))
+    .map((item) => ({ ...page(item.id), hint: item.hint, repeated: item.repeated }))
     .filter((p) => p.published);
-  return { ...group, items, active: items.some((item) => isCurrent(item.path)) };
+  return { ...group, items, active: items.some((item) => !item.repeated && isCurrent(item.path)) };
 });
 const links = NAV_LINK_IDS.map(page);
 // The strip above the menu: days to the nearest TUS. Counted again in the browser (examCountdown.ts).
@@ -287,13 +287,15 @@ const nextExam = exams.find((exam) => exam.days >= 0);
 <script>
   import { dialogMotion } from '../lib/dialogMotion';
   import '../scripts/examCountdown';
+  import '../scripts/siteChrome';
 
   // iPhone Safari applies :active, the press feedback of motion.css, only on a page that listens
   // for touches.
   document.addEventListener('touchstart', () => {}, { passive: true });
 
-  // Desktop menu groups: a click opens one panel, Escape, a click elsewhere or
-  // moving focus out of the group closes it. From the keyboard, Down or Up on a
+  // Desktop menu groups: resting the mouse on a group opens its panel and leaving it closes the
+  // panel. A click or a tap opens one too; Escape, a click elsewhere or moving focus out of the
+  // group closes it. From the keyboard, Down or Up on a
   // group's button opens it on its first or last link, and Up, Down, Home and End
   // move between its links (the disclosure navigation pattern of WAI-ARIA).
   const groups = [...document.querySelectorAll<HTMLElement>('[data-nav-group]')];
@@ -308,8 +310,31 @@ const nextExam = exams.find((exam) => exam.days >= 0);
   };
   const closeAll = (except?: (typeof parts)[number]) => parts.forEach((part) => { if (part !== except) setOpen(part, false); });
   parts.forEach((part) => {
+    // The mouse opens and closes with short waits: crossing the menu on the way elsewhere opens
+    // nothing, and the gap between the button and its panel does not close it.
+    let wait = 0;
+    let hoverOpenedAt = -Infinity;
+    part.group.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(wait);
+      if (!part.panel.hidden) return;
+      const another = parts.some((other) => !other.panel.hidden);
+      wait = window.setTimeout(() => {
+        closeAll(part);
+        setOpen(part, true);
+        hoverOpenedAt = performance.now();
+      }, another ? 0 : 60);
+    });
+    part.group.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(wait);
+      wait = window.setTimeout(() => setOpen(part, false), 160);
+    });
     part.trigger.addEventListener('click', () => {
-      const open = part.trigger.getAttribute('aria-expanded') !== 'true';
+      clearTimeout(wait);
+      // A click that follows the hover by habit must not close what the hover just opened.
+      const justOpened = performance.now() - hoverOpenedAt < 600;
+      const open = part.trigger.getAttribute('aria-expanded') !== 'true' || justOpened;
       closeAll(part);
       setOpen(part, open);
     });
@@ -357,20 +382,6 @@ const nextExam = exams.find((exam) => exam.days >= 0);
     setOpen(open, false);
     open.trigger.focus();
   });
-
-  // Once the page has moved, the header lifts off the text (data-scrolled); over a photo hero
-  // it also turns from see-through to solid (data-solid).
-  {
-    const header = document.querySelector<HTMLElement>('.site-header')!;
-    const hero = 'heroHeader' in document.documentElement.dataset;
-    const sync = () => {
-      const moved = scrollY > 8;
-      header.toggleAttribute('data-scrolled', moved);
-      if (hero) header.toggleAttribute('data-solid', moved);
-    };
-    addEventListener('scroll', sync, { passive: true });
-    sync();
-  }
 
   const navOpen = document.getElementById('mobile-nav-open') as HTMLButtonElement;
   const navClose = document.getElementById('mobile-nav-close') as HTMLButtonElement;

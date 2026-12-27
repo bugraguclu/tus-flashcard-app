@@ -27,6 +27,12 @@ test('finds tools alongside guides, prioritizes title hits and requires each ter
 });
 
 
+test('inline suggestions put an entry named after the query first', () => {
+  const entry = (title: string, terms: string) => ({ type: 'Rehber' as const, title, sub: '', url: `/${title}/`, terms });
+  const suggest = createSuggestionSearch([entry('Tercih', 'ek yerleştirme de vardır'), entry('Ek yerleştirme', '')]);
+  assert.deepEqual(suggest('ek yerleştirme').map(({ title }) => title), ['Ek yerleştirme', 'Tercih']);
+});
+
 test('inline suggestions match answers, preserve source order and cap at eight', () => {
   const entries = Array.from({ length: 12 }, (_, index) => ({
     type: 'SSS' as const, title: `Soru ${index}`, sub: 'Başlangıç', url: `#soru-${index}`, terms: 'Kartın KİMLİĞİ ve türü korunur.',

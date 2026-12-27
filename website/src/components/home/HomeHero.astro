@@ -2,35 +2,37 @@
 // The home page opens on a photo slider: seven full-width slides, each with one message and one
 // button. The first slide carries the page's h1. Real app screenshots sit on the photos' screens
 // (website/design-sources/). Slides advance on their own every 7 s unless Reduce Motion is on;
-// hover, keyboard focus and a hidden page stop them.
+// a click on the banner or the small button beside the bars freezes them (scripts/heroCarousel.ts).
 import catalog from '../../data/generated/catalog.json';
 import { SITE } from '../../config';
 import { num } from '../../lib/format';
-import ref from '../../data/generated/references-summary.json';
 
 const t = catalog.totals;
 const cards = num(t.cards);
 
 const img = (name: string) => ({
   src: `/images/vitrin/${name}-1920.webp`,
-  srcset: `/images/vitrin/${name}-960.webp 960w, /images/vitrin/${name}-1920.webp 1920w`,
+  srcset: `/images/vitrin/${name}-960.webp 960w, /images/vitrin/${name}-1920.webp 1920w, /images/vitrin/${name}-2880.webp 2880w`,
 });
 
 // focus: how far right the phone crop sits (%); ratio: the phone crop's shape, tight around the
 // devices so their screens stay large; focusY: on wide windows, where the slide trims the photo's
 // top and bottom, how far down the crop sits (%; 50 = centre); copy: the widest the words may run on wide windows before
-// they reach a device.
-type Slide = { src: string; srcset: string; tone: string; focus: number; focusY?: number; ratio: string; copy: string; align: 'start' | 'end'; alt: string; title: string; text: string; href: string; cta: string; external?: boolean };
+// they reach a device; fade: how far past the words the shade behind them runs out.
+type Slide = { src: string; srcset: string; tone: string; focus: number; focusY?: number; ratio: string; copy: string; fade?: string; align: 'start' | 'end'; alt: string; title: string; text: string; href: string; cta: string; external?: boolean };
+
+// On phones the photo fills a box of `ratio`, so it is drawn wider than the screen.
+const phoneWidth = (ratio: string) => Math.round((1600 / 9) / (ratio === '4 / 3' ? 4 / 3 : Number(ratio)));
 
 const slides: Slide[] = [
   {
     ...img('slayt-1'), tone: '#0b4a43', focus: 90, ratio: '1', copy: '38vw', align: 'start',
-    alt: 'Bilgisayarda TusAnkim Desteler, yanındaki telefonda Deneme ve Soru kartı.',
+    alt: 'Bilgisayarda TusAnkim Desteler, yanındaki telefonda cevabı açılmış bir Dahiliye kartı.',
     title: '', text: '',
     href: '', cta: '',
   },
   {
-    ...img('slayt-soru'), tone: '#2b667a', focus: 80, ratio: '1', copy: '36vw', align: 'start',
+    ...img('slayt-soru'), tone: '#2b667a', focus: 80, ratio: '1', copy: '36vw', fade: '7vw', align: 'start',
     alt: 'Petrol mavisi zeminde iki iPhone: solda cevabı açılmış klasik kart, sağda doğru şıkkı yeşil işaretlenmiş 5 şıklı soru.',
     title: 'İster klasik kart, ister 5 şıklı soru',
     text: 'Kart eklenirken soru tipi tek dokunuşla değişir. 5 şıklı soruda şıkka dokunulduğunda doğru cevap yeşil, yanlış cevap kırmızı işaretlenir.',
@@ -52,7 +54,7 @@ const slides: Slide[] = [
   },
   {
     ...img('slayt-4'), tone: '#132238', focus: 100, ratio: '1', copy: '36vw', align: 'start',
-    alt: 'Lacivert masadaki bilgisayarda Mikrobiyoloji kartı ve FSRS tekrar aralıkları.',
+    alt: 'Lacivert masadaki bilgisayarda Anatomi kartı ve FSRS tekrar aralıkları.',
     title: 'Tekrar gününü FSRS-6 belirler',
     text: 'Her kartta hatırlama kolaylığı işaretlenmekte, FSRS-6 açıkken sonraki tekrar günü bu cevaplara göre hesaplanmaktadır.',
     href: '/yardim/fsrs/', cta: 'FSRS nasıl çalışır?',
@@ -78,7 +80,7 @@ const slides: Slide[] = [
     {slides.map((slide, i) => (
       <div
         class="hero-slide"
-        style={`--tone:${slide.tone};--focus:${slide.focus}%${slide.ratio === '4 / 3' ? '' : `;--ratio:${slide.ratio}`}${slide.copy === '38vw' ? '' : `;--copy:${slide.copy}`}${slide.focusY === undefined ? '' : `;--focus-y:${slide.focusY}%`}`}
+        style={`--tone:${slide.tone};--focus:${slide.focus}%${slide.ratio === '4 / 3' ? '' : `;--ratio:${slide.ratio}`}${slide.copy === '38vw' ? '' : `;--copy:${slide.copy}`}${slide.fade ? `;--fade:${slide.fade}` : ''}${slide.focusY === undefined ? '' : `;--focus-y:${slide.focusY}%`}`}
         data-align={slide.align === 'end' ? 'end' : undefined}
         role="group"
         aria-roledescription="slayt"
@@ -89,6 +91,7 @@ const slides: Slide[] = [
           class="hero-slide-img"
           src={slide.src}
           srcset={slide.srcset}
+          sizes={`(min-width: 1024px) max(100vw, 151svh), ${phoneWidth(slide.ratio)}vw`}
           width="1920"
           height="1080"
           alt={slide.alt}
@@ -146,6 +149,9 @@ const slides: Slide[] = [
         <button type="button" class="hero-dot" data-dot={i} aria-label={`${i + 1}. slayt`} aria-current={i === 0 ? 'true' : undefined}><span></span></button>
       ))}
     </div>
+    <button type="button" class="hero-pause" data-pause aria-label="Slaytları durdur">
+      <svg width="12" height="12" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path class="hero-pause-bars" d="M3 1.5h2.25v11H3zM8.75 1.5H11v11H8.75z" /><path class="hero-pause-play" d="M3 1.2v11.6L12.2 7z" /></svg>
+    </button>
   </div>
 </section>
 
@@ -156,24 +162,29 @@ const slides: Slide[] = [
     background: #111820;
     color: #fff;
   }
+  /* The slides lie on top of each other and heroCarousel.ts moves the ones in view sideways. */
   .hero-track {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
+    display: grid;
+    overflow: hidden;
+    touch-action: pan-y;
   }
-  .hero-track::-webkit-scrollbar { display: none; }
-
   .hero-slide {
+    grid-area: 1 / 1;
     position: relative;
-    flex: 0 0 100%;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+    min-inline-size: 0;
     background: var(--tone);
     display: flex;
     flex-direction: column;
+    visibility: hidden;
+    backface-visibility: hidden;
   }
+  .hero-slide:first-child:not([style*='translate']) { visibility: visible; }
+  .hero-slide[data-near] { visibility: visible; will-change: translate; }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-track { cursor: grab; }
+    .hero-track[data-dragging], .hero-track[data-dragging] :global(*) { cursor: grabbing; }
+  }
+  .hero-track[data-dragging] { user-select: none; -webkit-user-select: none; }
   /* Phones share a banner height. The copy keeps its natural size; the photo takes the room
      left in the viewport, with a small minimum so larger text can grow the banner and scroll.
      Its top fades into the slide colour, and --focus keeps the devices in the crop. */
@@ -291,15 +302,16 @@ const slides: Slide[] = [
       mask-image: none;
     }
     .hero-slide::after { display: none; }
+    /* The shade carries the words and ends before the devices, so their screens stay white. */
     .hero-slide::before {
       content: '';
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: linear-gradient(90deg, rgba(8, 12, 16, 0.7) 0%, rgba(8, 12, 16, 0.45) 38%, rgba(8, 12, 16, 0) 62%);
+      background: linear-gradient(90deg, rgba(8, 12, 16, 0.68) 0%, rgba(8, 12, 16, 0.58) calc(var(--copy, 38vw) - 14vw), rgba(8, 12, 16, 0.48) calc(var(--copy, 38vw) - 4vw), rgba(8, 12, 16, 0.42) calc(var(--copy, 38vw) + var(--fade, 14vw) * 0.2), rgba(8, 12, 16, 0.17) calc(var(--copy, 38vw) + var(--fade, 14vw) * 0.55), rgba(8, 12, 16, 0.05) calc(var(--copy, 38vw) + var(--fade, 14vw) * 0.8), rgba(8, 12, 16, 0) calc(var(--copy, 38vw) + var(--fade, 14vw)));
     }
     .hero-slide[data-align='end']::before {
-      background: linear-gradient(270deg, rgba(8, 12, 16, 0.82) 0%, rgba(8, 12, 16, 0.6) 40%, rgba(8, 12, 16, 0) 66%);
+      background: linear-gradient(270deg, rgba(8, 12, 16, 0.82) 0%, rgba(8, 12, 16, 0.66) calc(var(--copy, 38vw) - 2vw), rgba(8, 12, 16, 0.45) calc(var(--copy, 38vw) + 4vw), rgba(8, 12, 16, 0) calc(var(--copy, 38vw) + 8vw));
     }
     /* The photo always spans the slide's width, so its devices sit at a fixed share of it: the
        words may use the photo's edge (4.5rem) up to --copy and no further. Inside that band they
@@ -330,14 +342,20 @@ const slides: Slide[] = [
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 0.25rem;
+    padding-inline: 0.25rem;
   }
-  .hero-dots { display: flex; }
-  .hero-dot { display: grid; place-items: center; inline-size: 44px; block-size: 44px; }
+  .hero-dots { display: flex; min-inline-size: 0; }
+  .hero-dot { display: grid; place-items: center; flex: 0 1 auto; inline-size: 44px; min-inline-size: 0; block-size: 44px; }
+  .hero-pause { display: grid; place-items: center; flex: none; inline-size: 44px; block-size: 44px; color: #fff; }
+  .hero-pause svg { filter: drop-shadow(0 0 2px rgba(8, 12, 16, 0.4)); }
+  .hero-pause-play, .hero-slider[data-paused] .hero-pause-bars { display: none; }
+  .hero-slider[data-paused] .hero-pause-play { display: inline; }
+  /* The bars stay in the banner's centre, whatever stands beside them. */
+  @container (min-width: 26rem) { .hero-dots { margin-inline-start: 44px; } }
   .hero-dot span {
     position: relative;
     overflow: hidden;
-    inline-size: 36px;
+    inline-size: calc(100% - 8px);
     block-size: 0.25rem;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.4);
@@ -357,7 +375,7 @@ const slides: Slide[] = [
     color: #fff;
   }
   .hero-arrow { display: none; }
-  .hero-dot:focus-visible, .hero-arrow:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .hero-dot:focus-visible, .hero-arrow:focus-visible, .hero-pause:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
   @container (min-width: 56.25rem) {
     .hero-arrow {
@@ -383,7 +401,10 @@ const slides: Slide[] = [
       transform-origin: left;
       animation: hero-fill 7s linear both;
     }
+    .hero-slider[data-paused] .hero-dot[aria-current='true'] span::after { animation-play-state: paused; }
   }
+  /* Nothing moves on its own under Reduce Motion, so there is nothing to freeze. */
+  @media (prefers-reduced-motion: reduce) { .hero-pause { display: none; } .hero-dots { margin-inline-start: 0; } }
   @keyframes hero-fill { from { transform: scaleX(0); } }
 </style>
 

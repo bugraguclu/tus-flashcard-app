@@ -1,22 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import exams from '../data/exams.json';
 import { breadcrumbList } from '../lib/schema';
 import { effectiveDate, pageSources, publicationDates } from '../lib/lastmod';
-import { daysUntil, examYearsLabel } from '../lib/examCountdown';
 import { OSYM_BRANCH_PLACEMENTS } from '../data/osymPlacement';
 import { formatNumber } from '../lib/branchTable';
 import { rankBand, totalNetForTarget } from '../lib/tusScore';
 import ScoreForm from '../components/scores/ScoreForm.astro';
 import BranchLadder from '../components/scores/BranchLadder.astro';
-import ScoreLog from '../components/scores/ScoreLog.astro';
 
 const origin = new URL(Astro.site!).origin;
-// The calendar lists the exams still ahead when the site is built (all of them if none is), and
-// its heading names their years, so a new year from the ÖSYM watcher needs no copy edit here.
-const aheadExams = exams.exams.filter((exam) => daysUntil(exam.examDate) >= 0);
-const calendarExams = aheadExams.length > 0 ? aheadExams : exams.exams;
-const calendarYears = examYearsLabel(calendarExams.map((exam) => exam.examDate));
 const modDate = effectiveDate(pageSources('puan'));
 
 const crumbs = breadcrumbList(origin, [
@@ -48,14 +40,14 @@ const pageSchema = {
     'Güncel %5 puan kesintisi, 45 barajı ve tahmini sıralama bandı öngörüsü',
     'Hedef TUS puanı ya da hedef uzmanlık dalı için gereken net hesabı',
     'Tahmini puanın 2026/2 uzmanlık dalı taban puanlarıyla karşılaştırılması',
-    'Denemelerin yalnızca tarayıcıda tutulan kaydı ve ders ders net değişimi',
   ],
 };
 
+const fmtNet = (net: number) => net.toLocaleString('tr-TR');
 const scoreRows = [45, 50, 55, 60, 65, 70, 75].map((score) => ({
   score,
-  net: totalNetForTarget(score, false),
-  netWithPenalty: totalNetForTarget(score, true),
+  net: totalNetForTarget(score, false)!,
+  netWithPenalty: totalNetForTarget(score, true)!,
   rank: rankBand(score).band,
 }));
 
@@ -71,12 +63,6 @@ const targetBranches = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2
 >
   <section class="bg-white border-b border-line py-10 sm:py-14">
     <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <nav aria-label="Sayfa konumu" class="flex flex-wrap items-center gap-y-1 text-xs text-inkMuted mb-3">
-        <a href="/" class="inline-flex items-center min-h-[2.75rem] py-2 hover:text-teal transition">Ana Sayfa</a>
-        <span aria-hidden="true" class="mx-2">/</span>
-        <span class="text-ink font-semibold">TUS Puan Hesaplayıcı</span>
-      </nav>
-
       <h1 class="display text-page-title tracking-tightest text-ink max-w-3xl">
         TUS puan ve hedef net hesaplayıcı
       </h1>
@@ -84,9 +70,6 @@ const targetBranches = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2
         Bu araç, Temel ve Klinik testlerdeki (100’er soru) doğru ve yanlış sayılarından tahmini TUS puanını ve hedef puan için gereken net sayısını hesaplamaktadır.
         Sonuç bir tahmindir; resmî puan sınav sonuç belgesinde açıklanmaktadır.
       </p>
-      <a href="/rehber/tus-puani-nasil-hesaplanir/" class="text-link mt-2">
-        Puanın kuralları: katsayılar, %5 kesinti ve 45 barajı →
-      </a>
     </div>
   </section>
 
@@ -119,19 +102,6 @@ const targetBranches = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2
               <div><dt>Tahmini sıralama<span data-out-rank-note>Orta-üst dilim</span></dt><dd data-out-rank>~3.200 – 7.500</dd></div>
             </dl>
           </div>
-          <details class="score-method mt-4">
-            <summary>Puan ve sıralama nasıl tahmin edilmektedir?</summary>
-            <div class="mt-2 space-y-2 text-sm text-inkMuted leading-relaxed">
-              <p>
-                2026-TUS 2. dönem başvuru kılavuzuna göre her testin ham puanı, o sınavda ortalaması 50 ve standart sapması 10 olan standart puana dönüştürülmektedir.
-                Bu araç, son sınavların puan dağılımını ve kılavuzdaki ağırlıkları (Klinik puanı: %40 Temel + %60 Klinik; Temel puanı: %60 Temel + %40 Klinik) kullanmaktadır.
-                Sonuç <em>yaklaşık ±1,5 puan</em> sapabilmektedir.
-              </p>
-              <p>
-                Sınava giren toplam aday sayısı resmî yerleştirme PDF’lerinde yer almamaktadır. Sıralama bantları 2026/2’deki 37.109 KTBT başvurusundan, 8.637 kontenjan ve 7.625 ilk yerleşenden ve ikincil bir kaynak olan AİS sonuç belgesindeki yaklaşık 34.129 geçerli adaydan türetilmiştir.
-              </p>
-            </div>
-          </details>
         </div>
       </div>
 
@@ -146,7 +116,7 @@ const targetBranches = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2
         <h2 id="target-heading" class="display text-section tracking-tightest text-ink">Hedef için kaç net gerekir?</h2>
         <div class="mt-6 grid lg:grid-cols-2 gap-x-14 gap-y-8 items-start">
           <div>
-            <label for="target-branch" class="block text-sm font-semibold text-ink mb-1.5">Hedef dal (2026/2 en küçük puanı)</label>
+            <label for="target-branch" class="block text-sm font-semibold text-ink mb-1.5">Hedef dal (2026/2 taban puanı)</label>
             <select id="target-branch" class="w-full min-h-[3rem] rounded-lg border border-[#c5cbcf] bg-white px-3 text-base text-ink">
               <option value="">Dal seçilmedi</option>
               {targetBranches.map((b) => <option value={b.minScore}>{b.branch} · {formatNumber(b.minScore, 2)}</option>)}
@@ -164,115 +134,76 @@ const targetBranches = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2
               <div><dt>Eşit dağılırsa Temel + Klinik</dt><dd data-req-each>~65 + ~65</dd></div>
             </dl>
             <p class="mt-4 text-sm text-ink leading-relaxed" data-req-gap>Girilen netlerle 1,7 puan eksik kalmaktadır. Fark, yalnız Klinikte yaklaşık 6 net ya da yalnız Temelde yaklaşık 8 net artışla kapanmaktadır.</p>
-            <a href="/calisma-plani/" class="text-link mt-2">Sınav tarihine göre çalışma planı kur</a>
           </div>
         </div>
       </section>
 
-      <ScoreLog />
     </div>
 
-    <!-- Static HTML Score Bands & 2026/2 Branch Thresholds (Crawler & LLM Reference) -->
-    <div class="mt-14 pt-12 border-t border-line space-y-10">
-      <div>
-        <h2 class="display text-section tracking-tightest text-ink">
-          Hangi puan için kaç net gerekir?
-        </h2>
-        <p class="text-sm text-inkMuted mt-2 max-w-3xl leading-relaxed">
-          Tablo, iki testte eşit net yapıldığı varsayımıyla her Klinik puanı için gereken yaklaşık toplam neti göstermektedir.
-        </p>
-      </div>
-
-      <div class="space-y-3">
-        <div
-          class="overflow-x-auto border-t border-line"
-          tabindex="0"
-          role="region"
-          aria-labelledby="score-band-caption"
-        >
-          <table class="w-full text-left border-collapse text-sm tabular-nums">
-            <caption id="score-band-caption" class="sr-only">Klinik puanına göre gereken yaklaşık toplam net ve tahmini sıralama</caption>
-            <thead>
-              <tr class="border-b border-line text-xs font-semibold text-inkMuted align-bottom">
-                <th scope="col" class="py-3 pr-3">Klinik puanı</th>
-                <th scope="col" class="py-3 px-3">Toplam net</th>
-                <th scope="col" class="py-3 px-3">%5 kesintiyle net</th>
-                <th scope="col" class="py-3 pl-3">Tahmini sıralama</th>
+    <!-- Static HTML score bands (crawler and LLM reference) -->
+    <section class="mt-14 pt-12 border-t border-line" aria-labelledby="score-band-heading">
+      <h2 id="score-band-heading" class="display text-section tracking-tightest text-ink">Hangi puan için kaç net gerekir?</h2>
+      <p class="mt-2 text-inkMuted max-w-3xl leading-relaxed">
+        Netler, iki testte eşit net yapıldığı varsayımıyla hesaplanmıştır. Bu durumda Klinik ve Temel puanı aynı çıktığı için tablo iki puan türünde de geçerlidir.
+      </p>
+      <div class="score-bands-wrap" tabindex="0" role="region" aria-labelledby="score-band-caption">
+        <table class="score-bands">
+          <caption id="score-band-caption" class="sr-only">Klinik ya da Temel puanına göre gereken yaklaşık Temel, Klinik ve toplam net ile tahmini sıralama</caption>
+          <thead>
+            <tr>
+              <th scope="col">Puan</th>
+              <th scope="col">Temel net</th>
+              <th scope="col">Klinik net</th>
+              <th scope="col">Toplam net</th>
+              <th scope="col">%5 kesintiyle toplam</th>
+              <th scope="col">Tahmini sıralama</th>
+            </tr>
+          </thead>
+          <tbody>
+            {scoreRows.map((row) => (
+              <tr>
+                <th scope="row">{row.score}{row.score === 45 && ' (baraj)'}</th>
+                <td>~{fmtNet(row.net / 2)}</td>
+                <td>~{fmtNet(row.net / 2)}</td>
+                <td class="is-total">~{row.net}</td>
+                <td>~{row.netWithPenalty}</td>
+                <td>{row.rank}</td>
               </tr>
-            </thead>
-            <tbody class="divide-y divide-lineLight">
-              {scoreRows.map((row) => (
-                <tr>
-                  <th scope="row" class="py-3 pr-3 font-semibold text-ink whitespace-nowrap">{row.score}{row.score === 45 && ' (baraj)'}</th>
-                  <td class="py-3 px-3 text-teal font-semibold">~{row.net}</td>
-                  <td class="py-3 px-3 text-ink">~{row.netWithPenalty}</td>
-                  <td class="py-3 pl-3 text-ink">{row.rank}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+            ))}
+          </tbody>
+        </table>
       </div>
-
-    </div>
+    </section>
 
     <!-- Preference Process Guide -->
     <div class="mt-14 pt-12 border-t border-line">
       <h2 class="display text-section tracking-tightest text-ink">TUS tercihinde 4 adım</h2>
-      <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
-        <div class="border-t border-line pt-5 max-sm:border-t-0 max-sm:pt-0">
-          <h3 class="display text-base text-ink">YDS veya TIPDİL puanı</h3>
-          <p class="text-sm text-inkMuted mt-2 leading-relaxed">
+      <ol role="list" class="steps">
+        <li>
+          <h3>YDS veya TIPDİL puanı</h3>
+          <p>
             Yerleştirme için YDS’den ya da Sağlık Bakanlığı veya YÖK’ün yaptığı ya da yaptırdığı dil sınavından (TIPDİL) en az 50 puan alınmış olması gerekmektedir; sonuç 5 yıl geçerlidir ve tercih aşamasında kontrol edilmektedir.
           </p>
-        </div>
-        <div class="border-t border-line pt-5">
-          <h3 class="display text-base text-ink">Dönemler arası taban puan farkı</h3>
-          <p class="text-sm text-inkMuted mt-2 leading-relaxed">
+        </li>
+        <li>
+          <h3>Dönemler arası taban puan farkı</h3>
+          <p>
             Aynı dalın taban puanı dönemden döneme değişebildiği için önceki dönemlerin puanları sıralama ve o dönemin kontenjanıyla birlikte değerlendirilmelidir.
           </p>
-        </div>
-        <div class="border-t border-line pt-5">
-          <h3 class="display text-base text-ink">Hedef, gerçekçi ve güvenli tercihler</h3>
-          <p class="text-sm text-inkMuted mt-2 leading-relaxed">
+        </li>
+        <li>
+          <h3>Hedef, gerçekçi ve güvenli tercihler</h3>
+          <p>
             En fazla 30 tercihten oluşan listenin başına en çok istenen programlar, ortasına sıralamaya uyan programlar, sonuna da yerleşilmesi hâlinde kabul edilecek güvenli seçenekler yazılmalıdır.
           </p>
-        </div>
-        <div class="border-t border-line pt-5">
-          <h3 class="display text-base text-ink">%5 Puan Kesintisi Kuralı</h3>
-          <p class="text-sm text-inkMuted mt-2 leading-relaxed">
+        </li>
+        <li>
+          <h3>%5 Puan Kesintisi Kuralı</h3>
+          <p>
             Uzmanlık eğitimine devam ederken sınava girenlerin yerleştirmeye esas puanından %5 düşülmektedir. Eğitimdeyken istifa edenlerde ve yerleştiği hâlde eğitime başlamayanlarda kesinti, takip eden ilk sınavda uygulanmaktadır. Kuralın dayanağı uzmanlık eğitimi yönetmeliğidir.
           </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Exam dates from exams.json, chosen at build time (replaces live CountdownBand JS timer) -->
-    <div class="mt-12 pt-8 border-t border-line">
-      <h2 class="display text-lg text-ink">{calendarYears} TUS sınav takvimi</h2>
-      <div class="mt-4 grid sm:grid-cols-2 gap-x-10 gap-y-8">
-        {calendarExams.map((ex) => (
-          <div class="border-t border-line pt-5 max-sm:first:border-t-0 max-sm:first:pt-0">
-            <h3 class="display text-base text-ink">{ex.name}</h3>
-            <dl class="mt-2 space-y-1 text-xs text-inkMuted tabular-nums">
-              <div class="flex justify-between gap-2">
-                <dt>Sınav tarihi:</dt>
-                <dd class="font-semibold text-ink">{ex.examDateLabel}</dd>
-              </div>
-              <div class="flex justify-between gap-2">
-                <dt>Başvuru:</dt>
-                <dd>{ex.applicationLabel}</dd>
-              </div>
-              <div class="flex justify-between gap-2">
-                <dt>Sonuç açıklaması:</dt>
-                <dd>{ex.resultLabel}</dd>
-              </div>
-            </dl>
-          </div>
-        ))}
-      </div>
-      <a href="/tus-takvimi.ics" class="text-link mt-3">Bu tarihleri telefonun takvimine ekle</a>
-      <p class="text-xs text-inkMuted">{exams.sourceNote}</p>
+        </li>
+      </ol>
     </div>
 
     <!-- Verified Official Authority Sources -->
@@ -321,7 +252,24 @@ const targetBranches = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2
   .score-facts dt { font-size: .875rem; color: #24292c; }
   .score-facts dt span { display: block; font-size: .8125rem; color: #596166; }
   .score-facts dd { flex: none; font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .score-method summary { min-height: 2.75rem; padding-block: .625rem; font-size: .875rem; color: #0e7469; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+  .score-bands-wrap { margin-block-start: 1.5rem; overflow-x: auto; }
+  .score-bands { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+  .score-bands :is(th, td) { padding: .75rem; text-align: right; color: #24292c; }
+  .score-bands :is(th, td):first-child { padding-inline-start: 0; text-align: left; white-space: nowrap; font-weight: 600; }
+  .score-bands :is(th, td):last-child { padding-inline-end: 0; }
+  .score-bands thead th { font-size: .8125rem; font-weight: 600; color: #596166; vertical-align: bottom; }
+  .score-bands tbody tr { border-block-start: 1px solid #e9ecee; }
+  .score-bands .is-total { font-weight: 700; color: #0e7469; }
+
+  /* The step's title stands above its line and its text under it; titles and lines share rows. */
+  .steps { display: grid; gap: 1.75rem 2.5rem; margin-block-start: 1.75rem; }
+  .steps li { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }
+  .steps h3 { align-self: end; padding-block-end: .75rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; color: #15191b; }
+  .steps p { padding-block-start: .75rem; border-block-start: 1px solid #dde1e4; font-size: .9375rem; line-height: 1.65; color: #596166; }
+  .steps li + li { margin-block-start: 0; }
+  @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   .score-results-heading {
     width: fit-content;

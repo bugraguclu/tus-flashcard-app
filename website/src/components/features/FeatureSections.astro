@@ -1,6 +1,6 @@
 ---
 // Özellikler, one job per section: the ready-made cards, five-option questions, the review schedule, the Kronometre and
-// calendar, bringing your own Anki decks, and the two site tools that work without the app. Each
+// calendar, and bringing your own Anki decks. Each
 // section shows real app captures (data/appScreens.ts); every number comes from catalog.json or
 // references-summary.json.
 import AppScreenshot from '../AppScreenshot.astro';
@@ -19,11 +19,11 @@ const courses = catalog.courses
     <div class="feature-copy">
       <h2 id="kartlar-heading" class="display text-section tracking-tightest text-ink">Hazır TUS kartları</h2>
       <p>
-        Hazır koleksiyon {num(t.cards)} kart, {t.courses} ders ve {t.topicSubdecks} konu alt destesinden oluşmaktadır. Temel Bilimlerde {num(t.temelCards)},
+        Hazır koleksiyon <strong>{num(t.cards)} kart, {t.courses} ders ve {t.topicSubdecks} konu alt destesinden</strong> oluşmaktadır. Temel Bilimlerde {num(t.temelCards)},
         Klinik Bilimlerde {num(t.klinikCards)} kart bulunmaktadır; {num(t.karmaCards)} kart ise Deneme ve Soru destesindedir.
       </p>
       <p>
-        Bir konu okunduğu gün o konunun alt destesi açılabilmektedir. Kartın cevabı önce akıldan söylenmekte, ardından açılıp
+        Bir konu okunduğu gün o konunun alt destesi açılabilmektedir. Kartın cevabı <strong>önce akıldan söylenmekte</strong>, ardından açılıp
         kontrol edilmektedir.
       </p>
       <h3 class="feature-subheading">Ders ders kart sayısı</h3>
@@ -51,10 +51,10 @@ const courses = catalog.courses
       <p>
         Not ekle ekranının üstündeki anahtardan <strong>Çoktan seçmeli</strong> seçildiğinde TUS’taki gibi bir soru kökü, A–E şıkları,
         doğru şık ve isteğe bağlı bir açıklama yazılmaktadır; <strong>Temel</strong> seçildiğinde ön ve arka yüzlü klasik kart
-        yazılmaktadır. İki tipteki kartlar aynı destede birlikte çalışılabilmektedir.
+        yazılmaktadır. İki tipteki kartlar <strong>aynı destede birlikte</strong> çalışılabilmektedir.
       </p>
       <p>
-        Şıkka dokunulduğunda doğru şık yeşil, yanlış seçilen şık kırmızı işaretlenmekte; cevap açıldığında açıklama da gösterilmektedir.
+        Şıkka dokunulduğunda <strong>doğru şık yeşil, yanlış seçilen şık kırmızı</strong> işaretlenmekte; cevap açıldığında açıklama da gösterilmektedir.
         Ayarlardaki <strong>Çoktan seçmeli kartları otomatik değerlendir</strong> seçeneği açıkken ilk seçilen şık doğruysa kart İyi,
         yanlışsa Tekrar olarak değerlendirilmektedir.
       </p>
@@ -73,10 +73,10 @@ const courses = catalog.courses
       <h2 id="fsrs-heading" class="display text-section tracking-tightest text-ink">Tekrar zamanlaması</h2>
       <p>
         Cevap açıldıktan sonra Tekrar, Zor, İyi ya da Kolay seçilmektedir. <span lang="en">FSRS-6</span>, bir sonraki tekrar gününü bu
-        seçime ve kartın geçmişine göre hesaplamaktadır. Her gün yalnızca vadesi gelen kartlar gösterilmektedir.
+        seçime ve kartın geçmişine göre hesaplamaktadır. Her gün <strong>yalnızca vadesi gelen kartlar</strong> gösterilmektedir.
       </p>
       <p>
-        Varsayılan hedef hatırlama %90’dır; deste seçeneklerinden düşürüldüğünde günlük tekrar sayısı azalmaktadır.
+        Varsayılan <strong>hedef hatırlama %90’dır</strong>; deste seçeneklerinden düşürüldüğünde günlük tekrar sayısı azalmaktadır.
       </p>
       <a href="/yardim/fsrs/" class="feature-link">FSRS-6 rehberi</a>
     </div>
@@ -91,11 +91,11 @@ const courses = catalog.courses
     <div class="feature-copy">
       <h2 id="kronometre-heading" class="display text-section tracking-tightest text-ink">Kronometre ve Çalışma Takvimi</h2>
       <p>
-        Kronometre konu okuma, soru çözme ve deneme sürelerini kaydetmektedir. Oturumlar kart tekrarlarıyla birlikte Çalışma
+        Kronometre <strong>konu okuma, soru çözme ve deneme sürelerini</strong> kaydetmektedir. Oturumlar kart tekrarlarıyla birlikte Çalışma
         Takvimi’nde gün gün gösterilmektedir.
       </p>
       <p>
-        Çalışma Planlama, haftayı ders bloklarına bölmektedir. Uzun oturumlar için blok ve mola hatırlatıcısı kurulabilmektedir.
+        <strong>Çalışma Planlama</strong>, haftayı ders bloklarına bölmektedir. Uzun oturumlar için blok ve mola hatırlatıcısı kurulabilmektedir.
       </p>
       <a href="/yardim/kronometre/" class="feature-link">Kronometre rehberi</a>
     </div>
@@ -112,7 +112,7 @@ const courses = catalog.courses
       <h2 id="anki-heading" class="display text-section tracking-tightest text-ink">Anki destelerinin aktarımı</h2>
       <p>
         Anki’de hazırlanan <span class="whitespace-nowrap">.apkg</span> ve <span class="whitespace-nowrap">.colpkg</span> dosyaları
-                görselleri ve tekrar geçmişiyle içe aktarılmakta, kartlar kaldığı yerden devam etmektedir.
+        <strong>görselleri ve tekrar geçmişiyle</strong> içe aktarılmakta, kartlar kaldığı yerden devam etmektedir.
       </p>
       <p>
         Kişisel desteler aynı biçimde dışa aktarılarak Anki’de kullanılabilmektedir; hazır TUS paketi dışa aktarılmamaktadır.
@@ -122,25 +122,6 @@ const courses = catalog.courses
     <div class="feature-stage">
       <AppScreenshot screen="import" />
     </div>
-  </div>
-</section>
-
-<section id="araclar" class="feature-section feature-section-alt scroll-mt-24" aria-labelledby="araclar-heading">
-  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-    <h2 id="araclar-heading" class="display text-section tracking-tightest text-ink">Uygulama gerektirmeyen araçlar</h2>
-    <p class="mt-3 max-w-2xl text-inkMuted leading-relaxed">Bu iki araç kayıt ya da indirme gerektirmeden sitede çalışmaktadır.</p>
-    <ul role="list" class="feature-tools">
-      <li>
-        <h3 class="display text-lg text-ink">Çalışma planı</h3>
-        <p>Sınav tarihine ve günlük süreye göre günlük yeni kart sayısını ve ilk turun biteceği günü hesaplamaktadır.</p>
-        <a href="/calisma-plani/" class="feature-link">Çalışma planı hesaplama</a>
-      </li>
-      <li>
-        <h3 class="display text-lg text-ink">Puan hesaplayıcı</h3>
-        <p>Netlerden Temel ve Klinik puanı hesaplamaktadır; %5 kesintiyi ve hedef puan için gereken neti de göstermektedir.</p>
-        <a href="/puan-hesapla/" class="feature-link">TUS puanı hesaplama</a>
-      </li>
-    </ul>
   </div>
 </section>
 
@@ -164,6 +145,8 @@ const courses = catalog.courses
     color: #596166;
     line-height: 1.7;
   }
+
+  .feature-copy > p strong { color: #24292c; font-weight: 600; }
 
   .feature-subheading {
     margin-block-start: 1.75rem;
@@ -205,42 +188,27 @@ const courses = catalog.courses
   }
   @media (hover: hover) and (pointer: fine) { .feature-link:hover { color: #0b5e55; } }
 
-  /* A phone capture, cut at a fixed height so every section keeps the same rhythm. */
+  /* Phone captures are shown whole: a screen cut at its foot reads as a mistake. */
   .feature-stage {
     display: flex;
     justify-content: center;
-    align-items: flex-start;
-    gap: clamp(0.75rem, 2vw, 1.25rem);
-    block-size: clamp(20rem, 42vw, 28rem);
-    overflow: hidden;
-    padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 0;
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    padding: clamp(1rem, 2.4vw, 1.75rem);
     background: #eef1f2;
     border-radius: 0.75rem;
   }
   .feature-section-alt .feature-stage { background: #fff; border: 1px solid #e3e7e9; }
   .feature-stage :global(img) {
-    inline-size: min(100%, 17rem);
+    inline-size: auto;
     block-size: auto;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    max-block-size: 32rem;
     border: 1px solid #cfdbd8;
-    border-radius: 0.85rem;
+    border-radius: 1.25rem;
   }
-  .feature-stage-pair :global(img) { inline-size: min(48%, 15rem); }
-  .feature-stage-pair :global(img:last-child) { margin-block-start: 1.5rem; }
-
-  .feature-tools {
-    display: grid;
-    gap: 0 2.5rem;
-    margin-block-start: 1.5rem;
-  }
-  .feature-tools li { padding-block: 1.25rem 0.5rem; border-block-start: 1px solid #dde1e4; }
-  .feature-tools p { margin-block-start: 0.5rem; color: #596166; line-height: 1.65; max-inline-size: 32rem; }
-
-  @media (max-width: 639.98px) {
-    .feature-tools li:first-child { padding-block-start: 0; border-block-start: 0; }
-  }
-  @media (min-width: 640px) {
-    .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
+  .feature-stage-pair :global(img) { inline-size: calc(50% - 0.75rem); max-inline-size: 15.5rem; }
 
   @media (min-width: 900px) {
     .feature-section { padding-block: 5rem; }

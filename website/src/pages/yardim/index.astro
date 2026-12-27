@@ -2,15 +2,28 @@
 import Layout from '../../layouts/Layout.astro';
 import FaqList from '../../components/FaqList.astro';
 import HelpSearch from '../../components/HelpSearch.astro';
+import SectionNav from '../../components/SectionNav.astro';
 import { HELP_INTROS } from '../../data/help-intros';
 import { getHelpArticles, helpCategoryId } from '../../lib/helpDocs';
-import { websiteGuideEntries, websitePageEntries } from '../../lib/websiteSearchIndex';
+import { REHBER_ARTICLES } from '../../data/rehber/index';
+import { websiteArticleEntries, websiteFaqEntries, websiteGuideEntries, websitePageEntries } from '../../lib/websiteSearchIndex';
 import { breadcrumbList, collectionPage } from '../../lib/schema';
 import { newest, pageSources } from '../../lib/lastmod';
 
 const articles = getHelpArticles();
 const categories = [...new Set(articles.map((a) => a.category))];
-const entries = [...websiteGuideEntries(articles).map((entry, index) => ({ ...entry, sub: articles[index].category })), ...websitePageEntries(['calisma-rehberi', 'calisma-plani', 'puan', 'cikmis-sorular', 'sss', 'destek'])];
+const entries = [
+  ...websiteFaqEntries().map((entry) => ({ ...entry, sub: 'Sık sorulan soru' })),
+  ...websiteGuideEntries(articles).map((entry, index) => ({ ...entry, sub: articles[index].category })),
+  ...websiteArticleEntries(REHBER_ARTICLES).map((entry) => ({ ...entry, sub: 'TUS Yazıları' })),
+  ...websitePageEntries(['calisma-rehberi', 'calisma-plani', 'puan', 'cikmis-sorular', 'destek']),
+];
+const sections = [
+  { id: 'sik-sorulanlar', label: 'Sık sorulanlar' },
+  { id: 'rehberler', label: 'Kullanım rehberleri' },
+  { id: 'tus-yazilari', label: 'TUS Yazıları' },
+  { id: 'iletisim', label: 'Destek ve iletişim' },
+];
 
 const origin = new URL(Astro.site!).origin;
 const crumbs = breadcrumbList(origin, [
@@ -32,24 +45,26 @@ const colSchema = collectionPage(origin, {
   schema={[crumbs, colSchema]}
 >
   <section class="page-intro bg-white border-b border-line py-10 sm:py-14">
-    <div class="max-w-3xl mx-auto px-5 sm:px-6 lg:px-6">
-      <nav aria-label="Sayfa konumu" class="flex flex-wrap items-center gap-y-1 text-sm text-inkMuted mb-3">
-        <a href="/" class="inline-flex items-center min-h-[2.75rem] py-2 hover:text-teal transition">Ana Sayfa</a>
-        <span aria-hidden="true" class="mx-2">/</span>
-        <span class="text-ink font-semibold">Yardım Merkezi</span>
-      </nav>
-      <h1 class="display text-page-title tracking-tightest text-ink">Sıkça sorulan sorular</h1>
-      <FaqList searchable />
-      <p class="mt-10 border-t border-line pt-6 text-inkMuted max-sm:hidden">
-        Burada yanıtı bulunmayan sorular için <a href="#rehberler" class="text-link">kullanım rehberlerine</a> bakılabilir.
-      </p>
+    <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
+      <h1 class="display text-page-title tracking-tightest text-ink">Yardım Merkezi</h1>
+      <div class="max-w-2xl">
+        <HelpSearch entries={entries} label="Yardım Merkezi’nde ara" placeholder="Sorularda, rehberlerde ve yazılarda ara" />
+      </div>
     </div>
   </section>
 
-  <section id="rehberler" aria-labelledby="help-guides-heading" class="max-w-content mx-auto px-5 sm:px-6 pt-10 scroll-mt-24">
-    <h2 id="help-guides-heading" class="display text-subsection text-ink">Kullanım rehberleri</h2>
-    <p class="text-inkMuted mt-3">Rehberler kurulumu, kart çalışmasını ve veri aktarımını adım adım anlatmaktadır.</p>
-    <HelpSearch entries={entries} guideCount={articles.length} />
+  <SectionNav label="Yardım Merkezi bölümleri" items={sections} />
+
+  <section id="sik-sorulanlar" aria-labelledby="help-faq-heading" class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 pt-12">
+    <h2 id="help-faq-heading" class="display text-section tracking-tightest text-ink">Sık sorulanlar</h2>
+    <div class="mt-6"><FaqList level={3} /></div>
+  </section>
+
+  <section id="rehberler" aria-labelledby="help-guides-heading" class="max-w-content mx-auto px-5 sm:px-6 pt-12">
+    <div class="border-t border-line pt-10">
+      <h2 id="help-guides-heading" class="display text-section tracking-tightest text-ink">Kullanım rehberleri</h2>
+      <p class="text-inkMuted mt-3">Rehberler kurulumu, kart çalışmasını ve veri aktarımını adım adım anlatmaktadır.</p>
+    </div>
   </section>
 
   <section data-help-browse aria-labelledby="help-start-heading" class="max-sm:hidden max-w-content mx-auto px-5 sm:px-6 lg:px-6 pt-10">
@@ -95,11 +110,28 @@ const colSchema = collectionPage(origin, {
 
   </section>
 
-  <section aria-labelledby="help-support-heading" class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 pb-12">
-    <div class="border-t border-line pt-8">
-      <h2 id="help-support-heading" class="display text-subsection text-ink">Destek ve iletişim</h2>
+  <section id="tus-yazilari" aria-labelledby="help-articles-heading" class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 pb-12">
+    <div class="border-t border-line pt-10">
+      <h2 id="help-articles-heading" class="display text-section tracking-tightest text-ink">TUS Yazıları</h2>
+      <p class="text-inkMuted mt-3">Başvuru, sınav günü, tercih ve çalışma planı üzerine {REHBER_ARTICLES.length} yazı yer almaktadır.</p>
+      <ul role="list" class="help-articles">
+        {REHBER_ARTICLES.map((article) => <li><a href={`/rehber/${article.slug}/`}>{article.questionH1}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="iletisim" aria-labelledby="help-support-heading" class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 pb-12">
+    <div class="border-t border-line pt-10">
+      <h2 id="help-support-heading" class="display text-section tracking-tightest text-ink">Destek ve iletişim</h2>
       <p class="text-base text-inkMuted mt-2 leading-relaxed">Kurulumla ilgili sorunlar ve kart düzeltme önerileri destek sayfası üzerinden iletilebilmektedir.</p>
       <a href="/destek/" class="text-link inline-flex items-center min-h-[2.75rem] mt-2">Destek ve iletişim</a>
     </div>
   </section>
 </Layout>
+
+<style>
+  .help-articles { display: grid; margin-block-start: 1rem; column-gap: 2.5rem; }
+  .help-articles a { display: flex; align-items: center; min-block-size: 2.75rem; padding-block: .625rem; font-weight: 500; line-height: 1.5; color: #24292c; }
+  @media (min-width: 640px) { .help-articles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (hover: hover) and (pointer: fine) { .help-articles a:hover { color: #0e7469; } }
+</style>

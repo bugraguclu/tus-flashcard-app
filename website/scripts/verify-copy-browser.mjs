@@ -115,12 +115,12 @@ try {
         assert.equal(await page.locator('#faq-q').getAttribute('aria-expanded'), 'false');
 
         await page.goto(origin + '/yardim/');
-        assert.equal(await page.locator('h1').innerText(), 'Sıkça sorulan sorular');
+        assert.equal(await page.locator('h1').innerText(), 'Yardım Merkezi');
         assert.equal(await page.locator('[data-faq-item]').count(), faqs.items.length);
         assert.equal(await page.evaluate(() => scrollY), 0);
         await page.locator('#help-filter').fill('yedekler ve bakım');
         assert.equal(await page.locator('#help-results [role="option"]').count(), 1);
-        assert.equal(await page.locator('[data-help-browse]').first().isVisible(), true);
+        assert.equal(await page.locator('[data-help-browse]').last().isVisible(), true);
         await page.screenshot({ path: path.join(path.dirname(target), `guide-search-${engine}-${width}.png`) });
         await page.locator('#help-filter').press('ArrowDown');
         await page.locator('#help-filter').press('Enter');
@@ -132,7 +132,8 @@ try {
         for (const image of await images.all()) {
           await image.scrollIntoViewIfNeeded();
           await image.evaluate((node) => node.decode());
-          assert.equal(await image.getAttribute('loading'), 'lazy');
+          // Served lazy; the page warms its pictures up once it has loaded, so none appears late.
+          assert(await image.evaluate((node) => node.complete));
           assert.equal(await image.evaluate((node) => node.naturalWidth), 402);
           assert.equal(await image.evaluate((node) => node.naturalHeight), 786);
           assert((await image.getAttribute('alt')).length > 20);

@@ -27,7 +27,7 @@ function readPrevious(date: string): number | null {
   }
 }
 
-// An undated period's slot, as HomePlan.astro renders it.
+// An undated period's slot, as ExamCountdown.astro renders it.
 function undatedSlot(name: string): HTMLLIElement {
   const item = document.createElement('li');
   item.dataset.examUndated = '';

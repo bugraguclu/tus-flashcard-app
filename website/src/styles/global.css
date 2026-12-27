@@ -41,7 +41,6 @@ table { overflow-wrap: normal; }
 
 .page-intro { background: #fff; }
 .page-intro h1 { text-wrap: balance; }
-.page-intro nav[aria-label="Sayfa konumu"] { margin-bottom: 1.25rem; }
 
 .site-container { width: 100%; max-width: 1168px; padding-inline: 1.25rem; margin-inline: auto; }
 /* From 640px on, the menu row keeps the same 1.5rem gutter as every section (`max-w-content
@@ -383,7 +382,7 @@ input:is([type="date"], [type="time"], [type="datetime-local"]):focus-within {
   @page { margin: 16mm 14mm; }
   html { scroll-padding-top: 0; }
   body { background: #fff; color: #000; font-size: 11pt; line-height: 1.5; }
-  .site-header, .site-footer, .skip-link, dialog, .guide-toc-bar, [data-print="hide"],
+  .site-header, .site-footer, .skip-link, dialog, .section-nav, [data-print="hide"],
   .button-primary, .button-secondary, .button-on-dark, .button-on-dark-outline, #site-search { display: none !important; }
   main { padding: 0 !important; }
   section { padding-block: 10pt !important; border: 0 !important; background: #fff !important; }
@@ -393,3 +392,11 @@ input:is([type="date"], [type="time"], [type="datetime-local"]):focus-within {
   main a[href^="http"]:not(:has(img))::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; overflow-wrap: anywhere; }
   * { box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; }
 }
+
+/* The numbers a data page opens with: part of its introduction, so no lines of their own. */
+.exam-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 1.5rem 2.5rem; margin-block-start: 2rem; }
+.exam-stats dt, .exam-stats dd { font-size: .8125rem; line-height: 1.5; color: #596166; font-variant-numeric: tabular-nums; }
+.exam-stats dt { font-size: .875rem; font-weight: 600; color: #24292c; }
+.exam-stats dd.display { margin-block: .125rem; font-size: 2rem; line-height: 1.25; color: #24292c; }
+.exam-stats dd.text-teal { color: #0e7469; }
+@media (min-width: 1024px) { .exam-stats { grid-template-columns: repeat(4, minmax(0, 15rem)); } }

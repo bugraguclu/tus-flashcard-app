@@ -2,7 +2,6 @@ import { formatNumber as fmt } from '../lib/branchTable';
 import { enhanceScoreKeyboard } from '../lib/scoreKeyboard';
 import { estimateScores, gapToTarget, MIN_SCORE, rankBand, totalNetForTarget } from '../lib/tusScore';
 import { initBranchLadder } from './branchLadder';
-import { initScoreLog } from './scoreLogView';
 
 const INPUT_KEY = 'tusankim:puan-girisi';
 type Mode = 'genel' | 'ders';
@@ -38,7 +37,6 @@ export function initScoreCalculator(root: HTMLElement) {
   }));
 
   const updateLadder = initBranchLadder($('[data-ladder]'));
-  const updateLog = initScoreLog($('[data-score-log]'), new Map(courses.map((c) => [c.id, c.name])));
   let mode: Mode = 'genel';
   let rawK = 0;
 
@@ -53,13 +51,11 @@ export function initScoreCalculator(root: HTMLElement) {
 
   function update() {
     let warning = '';
-    const courseNets: Record<string, number> = {};
     if (mode === 'ders') {
       const sums = { temel: { d: 0, y: 0 }, klinik: { d: 0, y: 0 } };
       for (const c of courses) {
         const a = answers(c.d, c.y, c.max);
         if (a.over && !warning) warning = `${c.name} dersinde ${c.max} soru bulunmaktadır; doğru ve yanlış toplamı bu sayıyı geçemez.`;
-        courseNets[c.id] = a.net;
         setText(`[data-subj-net="${c.id}"]`, fmt(a.net, 2));
         sums[c.group].d += a.correct;
         sums[c.group].y += a.wrong;
@@ -95,13 +91,9 @@ export function initScoreCalculator(root: HTMLElement) {
     setText('[data-out-rank-note]', band.note);
     const below = [scores.k < MIN_SCORE && 'Klinik', scores.t < MIN_SCORE && 'Temel'].filter(Boolean);
     setText('[data-out-baraj]', below.length ? `${below.join(' ve ')} puanı 45 barajının altında` : 'İki puan da 45 barajının üstünde');
-    setText('[data-out-penalty]', penalty.checked ? `%5 kesinti uygulandı; kesinti öncesi Klinik puanı ${fmt(raw.k, 1)}` : '');
+    setText('[data-out-penalty]', penalty.checked ? `Kesinti öncesi Klinik puanı ${fmt(raw.k, 1)}` : '');
 
     updateLadder(scores);
-    updateLog({
-      temel: temel.net, klinik: klinik.net, k: scores.k, penalty: penalty.checked, valid: !warning,
-      ...(mode === 'ders' ? { courses: courseNets } : {}),
-    });
     updateTarget();
   }
 

@@ -9,7 +9,7 @@ interface Props {
   placeholder?: string;
 }
 const { entries, id = 'help', label = 'Rehber veya araç ara', placeholder = 'Rehberlerde ve araçlarda ara' } = Astro.props;
-const inputId = id === 'faq' ? 'faq-q' : 'help-filter';
+const inputId = id === 'faq' ? 'faq-q' : id === 'help' ? 'help-filter' : `${id}-q`;
 ---
 <search class="help-search mt-8" data-guide-search data-entries={JSON.stringify(entries)}>
   <label for={inputId} class="sr-only">{label}</label>
@@ -53,6 +53,8 @@ const inputId = id === 'faq' ? 'faq-q' : 'help-filter';
 
 <style>
   .help-search { position: relative; width: 100%; }
+  /* The open list covers the page's sticky section menu, never the site header. */
+  .help-search:has([data-search-drop]:not([hidden])) { z-index: 35; }
   .help-search-field { display: flex; align-items: center; gap: .75rem; padding-inline: 1rem; border: 1px solid #dde1e4; border-radius: 1rem; background: #fff; }
   /* One ring on the full field; the global input ring previously drew a second rectangle. */
   .help-search-field input { flex: 1; min-width: 0; min-height: 3.25rem; padding-block: .875rem; font-size: 1rem; font-weight: 400; color: #24292c; background: transparent; text-overflow: ellipsis; }

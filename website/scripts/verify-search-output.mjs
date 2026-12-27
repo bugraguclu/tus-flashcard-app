@@ -71,7 +71,7 @@ export function verifySearchOutput({ dist, htmlFiles, check }) {
   check(home.includes('data-demo-retry'), 'home: external demo failure needs a retry action');
   check(home.includes('href="/sss/"'), 'home: missing link to full FAQ');
   // The home page stays a short overview; the detail lives on its own pages.
-  for (const id of ['demo-bolumu', 'neden-tusankim', 'cikmis-soru-performansi', 'calisma-plani', 'fiyatlandirma', 'sss']) {
+  for (const id of ['demo-bolumu', 'neden-tusankim', 'cikmis-soru-performansi', 'sinav-takvimi', 'fiyatlandirma', 'sss']) {
     check(homeMarkup.includes(`id="${id}"`), `home: missing overview section #${id}`);
   }
   for (const href of ['/ozellikler/', '/fiyatlar/', '/calisma-plani/', '/tus-calisma-rehberi/', '/puan-hesapla/', '/hakkimizda/']) {
@@ -79,7 +79,7 @@ export function verifySearchOutput({ dist, htmlFiles, check }) {
   }
   check((homeMarkup.match(/<section\b/g) || []).length <= 9, 'home: too many sections; move detail to a sub-page');
   const features = markup(read('ozellikler/index.html'));
-  for (const id of ['kartlar', 'fsrs', 'kronometre', 'anki', 'araclar', 'kisaca']) {
+  for (const id of ['kartlar', 'fsrs', 'kronometre', 'anki', 'kisaca']) {
     check(features.includes(`id="${id}"`), `ozellikler: missing feature section #${id}`);
   }
   const pricing = markup(read('fiyatlar/index.html'));
@@ -159,7 +159,13 @@ export function verifySearchOutput({ dist, htmlFiles, check }) {
       `home: more than two FAQ questions duplicated from ${tab.key}`);
   }
 
-  const demo = JSON.parse(read('data/demo-cards.json'));
+  const demoFile = JSON.parse(read('data/demo-cards.json'));
+  // Our own five-option questions travel with the 11 cloze cards; they are not exam questions.
+  const choices = demoFile.filter((card) => card.choice);
+  check(choices.length === 3 && choices.every((card) => card.choice.options.length === 5
+    && new Set(card.choice.options).size === 5 && card.choice.answer >= 0 && card.choice.answer < 5 && !card.sinav),
+  'demo: expected three five-option questions with one marked answer');
+  const demo = demoFile.filter((card) => !card.choice);
   const sourceDemo = JSON.parse(fs.readFileSync(path.join(dist, '../src/data/generated/demo-cards.json'), 'utf8'));
   check(demo.length === 11 && new Set(demo.map((card) => card.ders)).size === 11, 'demo: expected all 11 subjects');
   for (const [index, card] of demo.entries()) {
@@ -189,52 +195,47 @@ export function verifySearchOutput({ dist, htmlFiles, check }) {
   const shoulder = deckDemo.cards.find((card) => card.qid === '2025/2-T002');
   check(!shoulder?.extra.includes('Özellikle trapezoid') && shoulder?.extra.includes('her AC yaralanmasında'), 'tablet demo: CC injury qualification missing');
   const poiseuille = deckDemo.cards.find((card) => card.qid === '2026/1-T028');
-  check(demoText(poiseuille).includes('(π · r⁴)') && poiseuille?.extra.includes('laminer'), 'tablet demo: exponent or Poiseuille model assumptions lost');
-  check(deckDemo.cards.find((card) => card.qid === '2026/2-T025')?.extra.includes('pulmoner vasküler empedans'), 'tablet demo: P2 mechanism qualification missing');
+  check(demoText(poiseuille).includes('(π · r⁴)'), 'tablet demo: Poiseuille exponent lost');
   const alport = deckDemo.cards.find((card) => card.qid === '2026/2-T041');
-  check(demoText(alport).includes('Seçilmiş X’e bağlı') && demoText(alport).includes('boyanması kaybolabilir') && alport?.extra.includes('normal kalır'), 'tablet demo: Alport skin staining must not be universal');
+  check(demoText(alport).includes('Seçilmiş X’e bağlı') && demoText(alport).includes('boyanması kaybolabilir'), 'tablet demo: Alport skin staining must not be universal');
   const vernal = deckDemo.cards.find((card) => card.qid === '2025/1-T032');
-  check(demoText(vernal).includes('sistemik alerji testleri') && vernal?.extra.includes('lokal IgE üretimini dışlamaz'), 'tablet demo: systemic/local VKC sensitization distinction lost');
+  check(demoText(vernal).includes('sistemik alerji testleri'), 'tablet demo: systemic/local VKC sensitization distinction lost');
   const bite = deckDemo.cards.find((card) => card.qid === '2024/2-T054');
-  check(/endikasyonu.*erişkinde.*oral/s.test(demoText(bite)) && bite?.extra.includes('Her ısırıkta profilaksi gerekmez'), 'tablet demo: bite antibiotic indication and scope lost');
+  check(/endikasyonu.*erişkinde.*oral/s.test(demoText(bite)), 'tablet demo: bite antibiotic indication and scope lost');
   for (const [label, cards] of [['home', demo], ['tablet', deckDemo.cards]]) {
-    check(cards.find((card) => card.qid === '2026/2-T033')?.extra.includes('Çok basamaklı'), `${label}: pyrimidine pathway must not imply a single reaction`);
-    check(cards.find((card) => card.qid === '2026/2-T050')?.extra.includes('suş ve test koşullarına'), `${label}: C. perfringens laboratory qualification missing`);
+    // The catalogue has no Extra for these cards, so the demo must not show one of our own.
+    for (const qid of ['2026/2-T005', '2026/2-T025', '2026/2-T033', '2026/2-T041', '2025/1-T032', '2026/2-T050', '2026/2-T056', '2026/2-T067', '2024/1-T065', '2026/2-T094', '2026/2-T090', '2026/2-K004', '2026/2-K037', '2026/2-K075', '2026/2-K083', '2026/1-K030', '2026/1-K032', '2026/1-K035', '2026/2-K095', '2026/1-K094', '2025/2-K097']) {
+      check(cards.filter((card) => card.qid === qid).every((card) => card.extra === ''), `${label}: ${qid} shows an explanation that is not in the card`);
+    }
     const gcnis = cards.find((card) => card.qid === '2026/2-T067');
-    check(demoText(gcnis).includes('tümörlerine örnekler') && gcnis?.extra.includes('grubun tamamı değildir'), `${label}: GCNIS examples must not be an exhaustive list`);
+    check(demoText(gcnis).includes('tümörlerine örnekler'), `${label}: GCNIS examples must not be an exhaustive list`);
   }
   const wells = deckDemo.cards.find((card) => card.qid === '2024/2-T068');
   check(demoText(wells).includes('son 4 haftada') && demoText(wells).includes('3 günden uzun') && demoText(wells).includes('son 6 ayda') && wells?.extra.includes('alternatif görüntüleme') && !wells?.extra.includes('yüksek risk'), 'tablet demo: two-level Wells criteria and imaging exceptions lost');
   const aih = deckDemo.cards.find((card) => card.qid === '2024/1-T065');
-  check(demoText(aih).includes('tarihsel serolojik') && demoText(aih).includes('ANA ve/veya ASMA') && aih?.extra.includes('EASL 2025') && aih?.extra.includes('önermemektedir'), 'tablet demo: AIH historical classification and adult guidance lost');
+  check(demoText(aih).includes('tarihsel serolojik') && demoText(aih).includes('ANA ve/veya ASMA'), 'tablet demo: AIH historical classification and adult guidance lost');
   const xla = deckDemo.cards.find((card) => card.qid === '2026/2-K037');
-  check(demoText(xla).includes('şüphe uyandıran') && demoText(xla).includes('B hücre sayısı') && xla?.extra.includes('tek başına kesin tanı koydurmaz'), 'tablet demo: XLA findings must not be individually diagnostic');
+  check(demoText(xla).includes('şüphe uyandıran') && demoText(xla).includes('B hücre sayısı'), 'tablet demo: XLA findings must not be individually diagnostic');
   const prolactinoma = deckDemo.cards.find((card) => card.qid === '2025/2-K097');
-  check(demoText(prolactinoma).includes('tercih edilen medikal tedavi') && prolactinoma?.extra.includes('cerrahi de ilk seçenek'), 'tablet demo: prolactinoma treatment choice qualification lost');
+  check(demoText(prolactinoma).includes('tercih edilen medikal tedavi'), 'tablet demo: prolactinoma treatment choice qualification lost');
   const eoe = deckDemo.cards.find((card) => card.qid === '2026/2-K075');
-  check(demoText(eoe).includes('düşünülebilecek') && eoe?.extra.includes('biyopside en az 15') && eoe?.extra.includes('yanıtsızlık tanı şartı değildir'), 'tablet demo: EoE diagnostic requirements lost');
+  check(demoText(eoe).includes('düşünülebilecek'), 'tablet demo: EoE diagnostic requirements lost');
   const ercp = deckDemo.cards.find((card) => card.qid === '2026/2-K080');
   check(demoText(ercp).includes('Pankreatik kanala kontrast') && demoText(ercp).includes('Genişlememiş ekstrahepatik') && ercp?.extra.includes('olası risk') && ercp?.extra.includes('Kontrendikasyon yoksa') && ercp?.extra.includes('seçilmiş yüksek riskli'), 'tablet demo: ERCP risk and prophylaxis scope lost');
   const palm = deckDemo.cards.find((card) => card.qid === '2026/1-K094');
-  check(demoText(palm).includes('gebelikle ilişkili olmayan') && demoText(palm).includes('FIGO 2018') && palm?.extra.includes('Birden fazla kategori'), 'tablet demo: PALM-COEIN population/version scope lost');
-  for (const [label, cards] of [['home', demo], ['tablet', deckDemo.cards]]) {
-    const hcg = cards.find((card) => card.qid === '2026/2-K095');
-    check(hcg?.extra.includes('%99') && hcg.extra.includes('Eşik çalışmaya') && hcg.extra.includes('acil değerlendirme'), `${label}: hCG study threshold or clinical review scope lost`);
-  }
+  check(demoText(palm).includes('gebelikle ilişkili olmayan') && demoText(palm).includes('FIGO 2018'), 'tablet demo: PALM-COEIN population/version scope lost');
   for (const [label, cards] of [['home', demo], ['tablet', deckDemo.cards]]) {
     const sequestration = cards.find((card) => card.qid === '2026/2-K083');
-    check(demoText(sequestration).includes('Sistemik arterden, sıklıkla') && demoText(sequestration).includes('yol açabilir') && sequestration?.extra.includes('belirtisiz'), `${label}: sequestration arterial supply and clinical variation lost`);
+    check(demoText(sequestration).includes('Sistemik arterden, sıklıkla') && demoText(sequestration).includes('yol açabilir'), `${label}: sequestration arterial supply and clinical variation lost`);
   }
   const editedQids = new Set(['2026/2-T005', '2025/2-T002', '2026/1-T001', '2026/2-T025', '2026/1-T028', '2026/1-T095', '2026/2-T033', '2026/2-T041', '2025/1-T032', '2026/2-T050', '2024/2-T054', '2026/2-T067', '2024/2-T068', '2024/1-T065', '2026/2-K037', '2025/2-K097', '2026/2-K075', '2026/2-K080', '2026/2-K083', '2026/2-K095', '2026/1-K094']);
   for (const qid of ['2026/2-T094', '2026/2-K004', '2026/1-K035']) editedQids.add(qid);
   for (const [label, cards] of [['home', demo], ['tablet', deckDemo.cards]]) {
     const antibiotic = cards.find((card) => card.qid === '2026/2-T094');
-    check(demoText(antibiotic).includes('sınıflarına örnekler') && antibiotic?.extra.includes('sınırlı değildir') && antibiotic?.extra.includes('Proteus'), `${label}: antibiotic spectrum exceptions lost`);
+    check(demoText(antibiotic).includes('sınıflarına örnekler'), `${label}: antibiotic spectrum exceptions lost`);
     const silicosis = cards.find((card) => card.qid === '2026/2-K004');
-    check(demoText(silicosis).includes('tüberküloz riski artar') && silicosis?.extra.includes('akut ve hızlanmış') && silicosis?.extra.includes('fungal süperenfeksiyon'), `${label}: silicosis infection scope lost`);
+    check(demoText(silicosis).includes('tüberküloz riski artar'), `${label}: silicosis infection scope lost`);
   }
-  const stauffer = deckDemo.cards.find((card) => card.qid === '2026/1-K035');
-  check(stauffer?.extra.includes('görülebilir') && stauffer?.extra.includes('düzelebilir') && stauffer?.extra.includes('kalıcı veya tekrarlayan'), 'tablet demo: Stauffer findings and postoperative qualification lost');
   check(deckDemo.cards.every((card) => Boolean(card.editorialCorrection) === editedQids.has(card.qid)), 'tablet demo: editorial provenance flags differ from reviewed examples');
   check(demo.every((card) => Boolean(card.editorialCorrection) === editedQids.has(card.qid)), 'home demo: editorial provenance flags differ from reviewed examples');
   check(!/Cloze-AnKingMaster|<img|<script|"reaId"|\[sound:/i.test(JSON.stringify(deckDemo)), 'tablet demo: unsafe content in external JSON');

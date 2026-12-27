@@ -28,7 +28,7 @@ const reasons = [
     link: 'FSRS-6 nasıl çalışır',
   },
   {
-    title: 'Tek uygulamada çalışma araçları',
+    title: 'Çalışma araçları tek yerde',
     html: 'Kronometre, Çalışma Takvimi ve kişisel Anki destelerinin aktarımı kartlarla aynı yerdedir.',
     href: '/ozellikler/#kronometre',
     link: 'Araçlar',
@@ -43,11 +43,11 @@ const reasons = [
       </div>
       <a href="/ozellikler/" class="shrink-0 inline-flex items-center min-h-[2.75rem] text-sm font-semibold text-teal underline underline-offset-4 hover:text-tealDark">Tüm özellikler →</a>
     </div>
-    <ul role="list" class="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
+    <ul role="list" class="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-x-10 why-grid">
       {reasons.map((reason) => (
         <li class="why-card">
           <h3 class="display text-lg text-ink">{reason.title}</h3>
-          <p class="text-inkMuted mt-2 leading-relaxed" set:html={reason.html}></p>
+          <p class="text-inkMuted leading-relaxed" set:html={reason.html}></p>
           <a href={reason.href} class="why-link">{reason.link} →</a>
         </li>
       ))}
@@ -56,17 +56,16 @@ const reasons = [
 </section>
 
 <style>
+  .why-grid { row-gap: 0; }
+  @media (max-width: 1023.98px) { .why-card { margin-block-end: 1.25rem; } }
   .why-card {
-    display: flex;
-    flex-direction: column;
-    block-size: 100%;
-    padding-block-start: 1.25rem;
-    border-top: 1px solid #dde1e4;
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
   }
-  @media (max-width: 767.98px) {
-    .why-card:first-child { padding-block-start: 0; border-top: 0; }
-  }
-  .why-card p { flex: 1; }
+  /* The heading stands on the hairline; headings in one row share its height, so the lines align. */
+  .why-card h3 { align-self: end; }
+  .why-card p { margin-block-start: 0.875rem; padding-block-start: 0.875rem; border-block-start: 1px solid #dde1e4; }
   .why-card :global(.why-inline) {
     color: #0e7469;
     text-decoration: underline;
@@ -75,7 +74,8 @@ const reasons = [
   .why-link {
     display: inline-flex;
     align-items: center;
-    align-self: flex-start;
+    justify-self: start;
+    align-self: start;
     min-block-size: 2.75rem;
     margin-block-start: 0.5rem;
     color: #0e7469;

@@ -26,7 +26,7 @@ const faqSchema = faqPage(origin, '/fiyatlar', offer.faq.map((f) => ({ question:
   description="TusAnkim’de Ücretsiz plan 0 TL’dir ve günde 100 kart reklamsızdır; Gold aylık 100 TL, 9.575 kartlık Çalışma Kartları tek seferlik 2.000 TL’dir."
   schema={[crumbs, pageSchema, faqSchema]}
 >
-  <PageIntro crumb="Fiyatlar" title={offer.headline} lead={offer.subheadline} />
+  <PageIntro title={offer.headline} lead={offer.subheadline} />
   <section id="secenekler" class="py-10 sm:py-14 bg-white" aria-label="Planlar">
     <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
       <PricingTiers level="h2" showFaq />

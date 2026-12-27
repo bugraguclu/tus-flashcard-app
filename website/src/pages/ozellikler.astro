@@ -1,10 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import SectionNav from '../components/SectionNav.astro';
 import FeatureSections from '../components/features/FeatureSections.astro';
 import FeatureSummary from '../components/features/FeatureSummary.astro';
 import catalog from '../data/generated/catalog.json';
-import { SITE } from '../config';
 import { breadcrumbList } from '../lib/schema';
 import { dateModified, pageSources } from '../lib/lastmod';
 import { num } from '../lib/format';
@@ -16,14 +16,13 @@ const pageSchema = {
   name: 'TusAnkim özellikleri', inLanguage: 'tr-TR', about: { '@id': origin + '/#application' },
   ...dateModified(pageSources('ozellikler')),
 };
-const jumps = [
-  { href: '#kartlar', label: 'Hazır kartlar' },
-  { href: '#coktan-secmeli', label: '5 şıklı sorular' },
-  { href: '#fsrs', label: 'Tekrar takvimi' },
-  { href: '#kronometre', label: 'Kronometre' },
-  { href: '#anki', label: 'Anki desteleri' },
-  { href: '#araclar', label: 'Web araçları' },
-  { href: '#kisaca', label: 'Bilinmesi gerekenler' },
+const sections = [
+  { id: 'kartlar', label: 'Hazır kartlar' },
+  { id: 'coktan-secmeli', label: '5 şıklı sorular' },
+  { id: 'fsrs', label: 'Tekrar takvimi' },
+  { id: 'kronometre', label: 'Kronometre' },
+  { id: 'anki', label: 'Anki desteleri' },
+  { id: 'kisaca', label: 'Bilinmesi gerekenler' },
 ];
 ---
 <Layout
@@ -32,22 +31,10 @@ const jumps = [
   schema={[crumbs, pageSchema]}
 >
   <PageIntro
-    crumb="Özellikler"
     title="TusAnkim’de neler bulunmaktadır?"
     lead="TusAnkim; hazır TUS kartlarını, klasik kart ya da 5 şıklı soru olarak yazılabilen kişisel kartları, her kartın tekrar gününü hesaplayan FSRS-6’yı, çalışma süresini kaydeden Kronometre’yi ve Anki destelerinin aktarımını içermektedir."
-  >
-    <div class="mt-6 flex flex-wrap gap-3">
-      <a href={SITE.webAppUrl} target="_blank" rel="noopener noreferrer" class="button-primary">Ücretsiz başla<span class="sr-only"> (yeni sekmede açılır)</span></a>
-      <a href="/fiyatlar/" class="button-secondary">Planlar ve fiyatlar</a>
-    </div>
-    <nav aria-label="Bu sayfada" class="mt-6">
-      <ul role="list" class="flex flex-wrap gap-x-6 text-sm">
-        {jumps.map((jump) => (
-          <li><a href={jump.href} class="inline-flex items-center min-h-[2.75rem] text-inkMuted underline underline-offset-4 decoration-line hover:text-teal hover:decoration-current">{jump.label}</a></li>
-        ))}
-      </ul>
-    </nav>
-  </PageIntro>
+  />
+  <SectionNav label="Özellik bölümleri" items={sections} />
   <FeatureSections />
   <FeatureSummary />
 </Layout>

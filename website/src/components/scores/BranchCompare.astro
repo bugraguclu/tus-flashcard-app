@@ -1,8 +1,8 @@
 ---
-// Up to four branches side by side over the three periods. The numbers are read from the full table
+// The chosen branches side by side over the three periods. The numbers are read from the full table
 // above (BranchScoreTable.astro), so nothing is sent twice; scripts/branchCompare.ts draws the rows.
 import { OSYM_BRANCH_PLACEMENTS } from '../../data/osymPlacement';
-import { AXIS, axisPercent, branchSlug, COMPARE_LIMIT } from '../../lib/branchCompare';
+import { AXIS, axisPercent, branchSlug } from '../../lib/branchCompare';
 
 const branches = [...new Set(OSYM_BRANCH_PLACEMENTS.map((r) => r.branch))].sort((a, b) => a.localeCompare(b, 'tr-TR'));
 const examples = ['Göz Hastalıkları', 'Kardiyoloji', 'Radyoloji'];
@@ -17,7 +17,7 @@ const examples = ['Göz Hastalıkları', 'Kardiyoloji', 'Radyoloji'];
 >
   <h2 id="compare-heading" class="display text-section tracking-tightest text-ink">Dalları karşılaştır</h2>
   <p class="text-sm text-inkMuted mt-2 max-w-2xl leading-relaxed">
-    En çok {COMPARE_LIMIT} dalın son 3 dönemdeki puan aralığı ve kontenjanı aynı ölçekte gösterilmektedir. Başlangıçta örnek olarak üç dal seçilidir. Seçim sayfa adresine yazıldığı için bağlantı paylaşılabilmektedir.
+    Eklenen dalların son 3 dönemdeki puan aralığı ve kontenjanı aynı ölçekte gösterilmektedir.
   </p>
 
   <div class="mt-5 flex flex-col sm:flex-row gap-3">
@@ -34,7 +34,6 @@ const examples = ['Göz Hastalıkları', 'Kardiyoloji', 'Radyoloji'];
     </div>
   </div>
   <p class="mt-2 text-sm text-inkMuted" data-cmp-mark-note hidden>Kesikli çizgi girilen puanı göstermektedir.</p>
-  <p class="mt-2 text-sm text-inkMuted" data-cmp-full hidden>Yeni bir dal eklemek için listeden bir dal çıkarılmalıdır.</p>
 
   <div class="cmp-axis" aria-hidden="true" data-cmp-axis>
     <span class="cmp-axis-scale">
@@ -49,7 +48,6 @@ const examples = ['Göz Hastalıkları', 'Kardiyoloji', 'Radyoloji'];
 <style is:global>
   .cmp-control { min-height: 2.75rem; border: 1px solid #dde1e4; border-radius: .5rem; background-color: #fff; padding-inline: .75rem; font-size: .875rem; color: #24292c; }
   .cmp-control[aria-invalid="true"] { border-color: #b02c25; }
-  .cmp-control:disabled { opacity: .55; }
   /* One grid for the axis and every row, so all bars share the same scale. */
   .cmp-axis, .cmp-table tr { display: grid; grid-template-columns: 4rem minmax(0, 1fr) 8rem 6rem 5rem; align-items: center; column-gap: 1rem; }
   .cmp-axis { margin-top: 1.5rem; font-size: .75rem; color: #596166; font-variant-numeric: tabular-nums; }

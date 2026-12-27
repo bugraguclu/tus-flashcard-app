@@ -119,7 +119,7 @@
           "value": " vertebra düzeyi (bireysel değişkenlik vardır)"
         }
       ],
-      "extra": "Erişkin MR çalışmalarında sonlanma seviyesi değişkendir; S2 tipik düzeydir.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
@@ -290,7 +290,7 @@
           "value": " kapanması gecikir"
         }
       ],
-      "extra": "Normal fizyolojide inspiryumda pulmoner vasküler empedans ve venöz dönüşteki değişiklikler sağ ventrikül ejeksiyonunu uzatır; P2 gecikir ve fizyolojik S2 çiftleşmesi genişler.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
@@ -323,7 +323,7 @@
           "answer": "(8 · viskozite (η) · damar uzunluğu (L)) / (π · r⁴)"
         }
       ],
-      "extra": "R vasküler direnci, η kan viskozitesini, L damar uzunluğunu, r damar yarıçapını temsil eder. İdeal model: sabit yarıçaplı bir boruda laminer akım. Gerçek damar ağının bütün davranışını tek başına açıklamaz.",
+      "extra": "R vasküler direnci, η kan viskozitesini, L damar uzunluğunu, r damar yarıçapını temsil eder.",
       "editorialCorrection": true,
       "initialBucket": "learning",
       "intervals": {
@@ -365,7 +365,7 @@
           "answer": "Beta-aminoizobütirat"
         }
       ],
-      "extra": "Çok basamaklı yıkım yolunun ürün özeti; tek bir enzim reaksiyonu değildir. Sitozinli nükleotitler sitidin/üridin yolu üzerinden urasil yıkımına katılır.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
@@ -411,7 +411,7 @@
           "value": " boyanması kaybolabilir"
         }
       ],
-      "extra": "Bazı X’e bağlı olgularda cilt alfa-5 boyanması normal kalır; kadınlarda kesintili/mozaik boyanma görülebilir. Otozomal formlarda cilt alfa-5 boyanması normaldir. Genetik test mümkün değil ve böbrek biyopsisi kontrendikeyse cilt incelemesi düşünülebilir.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
@@ -466,7 +466,7 @@
           "value": ")"
         }
       ],
-      "extra": "IgE ilişkili ve T-hücresel inflamasyon yolları birlikte rol oynar. Negatif sistemik testler gözde lokal IgE üretimini dışlamaz; duyarlanma oranları çalışmaya ve test yöntemine göre değişir.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "learning",
       "intervals": {
@@ -517,7 +517,7 @@
           "answer": "CAMP pozitifliği"
         }
       ],
-      "extra": "Tipik laboratuvar özellikleridir; suş ve test koşullarına göre değişebilir. Bu özelliklerden biri tek başına kesin tür tanısı sağlamaz.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
@@ -595,7 +595,7 @@
           "answer": "Retrovirüsler"
         }
       ],
-      "extra": "Retrovirüsler pozitif polariteli RNA taşır, ancak Baltimore sınıf VI'da ayrı değerlendirilir.",
+      "extra": "",
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -627,7 +627,7 @@
           "answer": "Amoksisilin-klavulanat"
         }
       ],
-      "extra": "İnsan ısırığında Eikenella corrodens, kedi ve köpek ısırığında Pasteurella multocida etkenleri hedeflenir. Her ısırıkta profilaksi gerekmez; yara özellikleri ve hastanın durumu değerlendirilir. Ağır enfeksiyon, yaş ve alerji tedavi seçimini değiştirebilir.",
+      "extra": "İnsan ısırığında Eikenella corrodens, kedi ve köpek ısırığında Pasteurella multocida etkenleri hedeflenir.",
       "editorialCorrection": true,
       "initialBucket": "learning",
       "intervals": {
@@ -678,7 +678,7 @@
           "answer": "teratom"
         }
       ],
-      "extra": "Üç örnek, grubun tamamı değildir. WHO sınıflamasında prepubertal tip testiküler nöroendokrin tümör ve mikst teratom/yolk sac tümörü de bu gruptadır.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
@@ -815,7 +815,7 @@
           "value": " (+)"
         }
       ],
-      "extra": "Tarihsel tip 2 daha çok genç yaşlarda görülür; yaş veya tek antikor tanıyı tek başına belirlemez. EASL 2025, erişkinde antikor profiline göre alt tiplemeyi önermemektedir.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "learning",
       "intervals": {
@@ -889,7 +889,7 @@
           "answer": "aztreonam, polimiksin, aminoglikozidler"
         }
       ],
-      "extra": "Liste bütün seçenekleri kapsamaz; etki mikroorganizma ve duyarlılığa bağlıdır. Aminoglikozidlerin spektrumu Gram negatiflerle sınırlı değildir; örneğin gentamisin bazı stafilokoklara da etkilidir. Polimiksin B için Proteus grubu gibi dirençli etkenler vardır.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
@@ -949,7 +949,7 @@
           "answer": "kalsipotriol"
         }
       ],
-      "extra": "Brodalumab IL-17 reseptörünü (IL-17RA), bimekizumab hem IL-17A'yı hem IL-17F'yi bloke eder.",
+      "extra": "",
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -1018,7 +1018,7 @@
           "value": " riski artar"
         }
       ],
-      "extra": "Silika maruziyeti ve silikozis tüberküloz riskini artırır. OSHA, özellikle akut ve hızlanmış silikoziste fungal süperenfeksiyon riskini de belirtir; bütün mantar enfeksiyonları için tek bir sıklık artışı oranı verilmez.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
@@ -1110,7 +1110,7 @@
           "answer": "azalmış"
         }
       ],
-      "extra": "Bu bulgular tek başına kesin tanı koydurmaz. İmmünoglobulinler, B hücreleri ve uygun moleküler inceleme birlikte değerlendirilir; BTK varyantı tanıyı destekler. Mutlak LAP/splenomegali yokluğu tanı koşulu değildir.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
@@ -1143,7 +1143,7 @@
           "answer": "Eozinofilik özofajit"
         }
       ],
-      "extra": "Halkalanma tek başına tanı koydurmaz. Tanı; özofagus işlev bozukluğu belirtileri, biyopside en az 15 eozinofil/büyük büyütme alanı ve diğer nedenlerin değerlendirilmesine dayanır. PPI tedavisine yanıtsızlık tanı şartı değildir.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
@@ -1289,7 +1289,7 @@
           "value": " akciğer enfeksiyonlarına yol açabilir"
         }
       ],
-      "extra": "Besleyici damar aorta dışında başka sistemik arterlerden de çıkabilir. Tekrarlayan enfeksiyon özellikle intralobar tipte görülür; olgular belirtisiz de olabilir. Klinik bulgular tek başına tanı koydurmaz.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
@@ -1322,7 +1322,7 @@
           "answer": "belirli dönemde anne ölümleri / aynı dönemde canlı doğumlar × 100.000"
         }
       ],
-      "extra": "WHO anne ölüm oranını kadın nüfusuna göre hesaplanan anne ölüm hızından ayırır. Anne ölümü gebelik sırasında veya sona ermesinden sonraki 42 gün içinde, gebelikle ilişkili ya da gebelikle ağırlaşan nedenlere bağlı ölümdür; tesadüfi nedenler dışlanır. Bu oran yalnız indirekt yöntemle hesaplanan tek ölçüt değildir.",
+      "extra": "",
       "initialBucket": "new",
       "intervals": {
         "again": "10 dk",
@@ -1354,7 +1354,7 @@
           "answer": "İV lipid emülsiyonu"
         }
       ],
-      "extra": "ASRA 2020 v1.1: ciddi LASTta %20 lipid emülsiyonu erken düşünülür; arrestin resüsitasyona dirençli olmasını beklemek gerekmez. Hava yolu, konvülziyon kontrolü ve LASTa uygun resüsitasyon eş zamanlı değerlendirilir; bu tek satır tüm doz algoritması değildir.",
+      "extra": "",
       "initialBucket": "learning",
       "intervals": {
         "again": "10 dk",
@@ -1386,7 +1386,7 @@
           "value": " sendromu → RCC'de karaciğer metastazı olmadan karaciğer fonksiyon bozukluğu gelişmesi"
         }
       ],
-      "extra": "Paraneoplastik bir sendromdur; ALP yüksekliği, PT uzaması ve hepatosplenomegali görülebilir. Tümör çıkarıldıktan sonra karaciğer bulguları düzelebilir; kalıcı veya tekrarlayan bozukluk ayrıca değerlendirilir.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "review",
       "intervals": {
@@ -1423,7 +1423,7 @@
           "value": " mIU/mL iken transvajinal USG'de intrauterin kese görülmüyorsa → ektopik gebelik düşünülür"
         }
       ],
-      "extra": "Connolly ve ark. (2013) çalışmasında 3510 mIU/mL, canlı intrauterin gebelikte kesenin transvajinal USG'de görülmesi için %99 olasılık eşiğidir; %100 kesinlik sınırı değildir. Bu düzeyin üzerinde kese görülmemesi tek başına gebeliğin canlılığını veya yerini kesinleştirmez; klinik değerlendirme, seri β-hCG ve tekrar USG gerekir. Eşik çalışmaya ve uygulama koşullarına göre değişebilir. İzlem klinik duruma göre planlanır; kötüleşen belirtiler acil değerlendirme gerektirir.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
@@ -1541,7 +1541,7 @@
           "value": "\nN Başka şekilde sınıflandırılmamış (eski: henüz sınıflandırılmamış)"
         }
       ],
-      "extra": "Birden fazla kategori birlikte bulunabilir; bu liste tek başına neden tanısı koydurmaz. N kategorisi 2018 revizyonunda “başka şekilde sınıflandırılmamış” olarak adlandırılır.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "new",
       "intervals": {
@@ -1574,7 +1574,7 @@
           "answer": "medikal (kabergolin)"
         }
       ],
-      "extra": "Tedavi tümörün özellikleri ve kişinin durumuna göre seçilir. Seçilmiş mikroprolaktinoma ve sınırlı makroprolaktinomada deneyimli merkezde cerrahi de ilk seçenek olarak görüşülebilir.",
+      "extra": "",
       "editorialCorrection": true,
       "initialBucket": "learning",
       "intervals": {

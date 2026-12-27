@@ -20,7 +20,7 @@ registerHooks({
 });
 const { DEFAULT_PLANNER_INPUT, runPlanner } = await import('../src/lib/studyPlanner.ts');
 const { cardPlanLink, restorePlan, serializePlan } = await import('../src/lib/plannerLinks.ts');
-const { AXIS, axisPercent, branchesFromParam, branchesToParam, compareSentence, COMPARE_LIMIT } = await import('../src/lib/branchCompare.ts');
+const { AXIS, axisPercent, branchesFromParam, branchesToParam, compareSentence } = await import('../src/lib/branchCompare.ts');
 const { OSYM_BRANCH_PLACEMENTS } = await import('../src/data/osymPlacement.ts');
 
 const { formatTrDayRange } = await import('../src/lib/studyPlannerTypes.ts');
@@ -67,11 +67,11 @@ test('every placement score fits the shared axis', () => {
 test('compared branches round-trip through the address', () => {
   const names = [...new Set(OSYM_BRANCH_PLACEMENTS.map((r) => r.branch))];
   assert.equal(new Set(names.map((n) => branchesToParam([n]))).size, names.length, 'slugs are unique');
-  const picked = names.slice(0, COMPARE_LIMIT);
+  const picked = names.slice(0, 7);
   assert.deepEqual(branchesFromParam(branchesToParam(picked), names), picked);
   assert.deepEqual(branchesFromParam('yok,<script>', names), []);
   assert.equal(branchesFromParam(null, names), null);
-  assert.equal(branchesFromParam(branchesToParam(names), names)?.length, COMPARE_LIMIT);
+  assert.deepEqual(branchesFromParam(branchesToParam(names), names), names, 'every branch can be compared at once');
 });
 
 test('the sentence under a branch states direction and distance', () => {
