@@ -27,8 +27,13 @@ import { StopwatchIcon } from './stopwatch/StopwatchIcons';
 import { Button, IconButton } from './ui/Button';
 import { HIT_TARGET, Radius } from './ui/tokens';
 import { BookGlyph, DeckGlyph, FolderGlyph } from './UiGlyphs';
+import { HOVER_CARD_DATA, ROW_PRIMARY_DATA } from '../lib/webHover';
 
 export const SIDEBAR_WIDTH = 292;
+
+/** Web: a deck's row tints and rings as a whole around its name button (lib/webHover.ts). */
+const DECK_ROW_PROPS = (Platform.OS === 'web' ? { dataSet: HOVER_CARD_DATA } : {}) as object;
+const DECK_PRIMARY_PROPS = (Platform.OS === 'web' ? { dataSet: ROW_PRIMARY_DATA } : {}) as object;
 
 type SidebarProps = {
     isWide: boolean;
@@ -119,6 +124,7 @@ export function Sidebar(props: SidebarProps) {
                         isSelected && styles.deckRowActive,
                         { marginLeft: Math.min(depth, 4) * 14 },
                     ]}
+                    {...DECK_ROW_PROPS}
                 >
                     {hasChildren ? (
                         <IconButton
@@ -150,6 +156,7 @@ export function Sidebar(props: SidebarProps) {
                         accessibilityLabel={deck.name.replaceAll('::', ' › ')}
                         accessibilityState={{ selected: isSelected }}
                         {...currentProps(isSelected)}
+                        {...DECK_PRIMARY_PROPS}
                     >
                         <View style={[
                             styles.deckIcon,

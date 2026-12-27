@@ -55,6 +55,7 @@ import { SelectRow, SwitchRow, ValueRow } from './ui/Rows';
 import { FullScreenModal } from './ui/ModalScreen';
 import { AppSheet } from './ui/Sheet';
 import { userFacingErrorMessage } from '../lib/userFacingError';
+import { KEYBOARD_DISMISS_MODE } from '../lib/keyboardDismiss';
 
 interface FilteredDeckOptionsModalProps {
     visible: boolean;
@@ -395,7 +396,7 @@ export default function FilteredDeckOptionsModal({
                     style={styles.scroll}
                     contentContainerStyle={styles.content}
                     keyboardShouldPersistTaps="handled"
-                    keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+                    keyboardDismissMode={KEYBOARD_DISMISS_MODE}
                     automaticallyAdjustKeyboardInsets={Platform.OS === 'ios'}
                     showsVerticalScrollIndicator={false}
                 >

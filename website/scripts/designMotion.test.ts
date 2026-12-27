@@ -57,3 +57,20 @@ test('every face that dims also sinks', () => {
   assert.equal(faces.length, 2);
   assert.equal(faces[0], faces[1]);
 });
+
+test('one file draws the focus ring', () => {
+  // A place sets --focus-color or --focus-gap (styles/focus.css says when). Forced colours draw the
+  // selected tab with an outline, which is not a focus ring.
+  const own = files.flatMap(({ name, text }) => {
+    if (name === 'styles/focus.css') return [];
+    const css = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@media \(forced-colors: active\)[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '').replace(/[\w-]*-outline\b/g, '');
+    return /\boutline(-\w+)?\s*:|\bfocus(-visible|-within)?:(outline|ring)|\boutline-none\b/.test(css) ? [name] : [];
+  });
+  assert.deepEqual(own, []);
+});
+
+test('without motion a transition takes no time at all', () => {
+  // A 0.001 ms one left focus rings half-changed in Safari.
+  const almost = files.filter(({ name, text }) => name.endsWith('.css') && /transition-duration:\s*(0?\.\d+|1)ms/.test(text)).map(({ name }) => name);
+  assert.deepEqual(almost, []);
+});

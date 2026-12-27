@@ -5,15 +5,18 @@
  * name and its Seç button, a number and its unit) keeps its input inside the box the learner sees,
  * so that ring would be a second, square frame inside the field. The row is marked instead (the
  * `fieldRowProps` of `components/ui/fieldRow.ts`): its input gives the ring up and the row wears
- * the same ring a plain `TextField` gets, around its own corners.
+ * the same ring a plain `TextField` gets, over its own border.
  */
 export const FIELD_ROW_DATA_KEY = 'fieldRow';
 
 const ROW = '[data-field-row]';
 const INPUTS = ['input', 'textarea'];
 
-/** Served in the page head (`app/+html.tsx`). `Highlight` is the ring where the WebKit name is unknown. */
+/**
+ * Served in the page head (`app/+html.tsx`), so a field that takes focus before the app has started
+ * already wears the app's ring; `lib/webFocusRing.ts` takes over with the same look.
+ */
 export const FIELD_ROW_FOCUS_CSS = [
     `${INPUTS.map((input) => `${ROW} ${input}`).join(',')}{outline:none}`,
-    `${ROW}:has(${INPUTS.map((input) => `${input}:focus-visible`).join(',')}){outline:Highlight auto 1px;outline:-webkit-focus-ring-color auto 1px}`,
+    `${ROW}:has(${INPUTS.map((input) => `${input}:focus`).join(',')}){outline:2px solid var(--tus-focus-ring,#0e8275);outline-offset:-2px}`,
 ].join('');

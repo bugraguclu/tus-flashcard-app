@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
@@ -70,7 +70,8 @@ const local = StyleSheet.create({
     title: { flex: 1, fontSize: FontSize.md, fontWeight: '600' },
     // The kit's text button; its boxless hit area overlaps the card's padding.
     button: { marginRight: -Spacing.md, marginVertical: -Spacing.md },
-    hint: { fontSize: FontSize.sm, lineHeight: 18 },
+    // In a browser, clear of the focus ring around that button.
+    hint: { fontSize: FontSize.sm, lineHeight: 18, marginTop: Platform.OS === 'web' ? Spacing.xs : 0 },
 });
 
 export default React.memo(NoStudyPlanCard);

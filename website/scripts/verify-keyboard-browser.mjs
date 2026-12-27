@@ -104,6 +104,8 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
       await page.keyboard.press('Home');
       await page.waitForFunction(() => document.querySelector('[data-viewer-prev]')?.getAttribute('aria-disabled') === 'true');
       await page.keyboard.press('Escape'); await closed(viewer); await focused(shot);
+      // Closing goes back in history; a page opened before that lands is aborted.
+      await page.waitForFunction(() => !history.state?.ankiViewer);
       await page.goto(base + '/tus-calisma-rehberi/', { waitUntil: 'networkidle' });
       const tablet = page.locator('[data-demo-simulator]');
       await tablet.locator('[data-demo-study]:enabled').first().focus(); await page.keyboard.press('Enter');
@@ -123,7 +125,9 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
             const el = document.activeElement;
             if (!el || el === document.body) return { body: true };
             const css = getComputedStyle(el);
-            let ring = false;
+            // The countdown strip's link draws its ring on ::after, clear of the strip's edge.
+            const after = getComputedStyle(el, '::after');
+            let ring = after.content !== 'none' && after.outlineStyle !== 'none' && parseFloat(after.outlineWidth) > 0;
             for (let node = el; node && node !== document.body; node = node.parentElement) {
               const style = getComputedStyle(node);
               ring ||= style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0;

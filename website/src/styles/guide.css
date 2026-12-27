@@ -6,10 +6,6 @@
 .guide-subanchor {
   scroll-margin-top: 0;
 }
-.guide-section:focus,
-.guide-subanchor:focus {
-  outline: none;
-}
 
 /* ── Meters, legends, workload chart (moved from home.css) ───────────────── */
 .guide-meter {

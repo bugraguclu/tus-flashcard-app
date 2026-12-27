@@ -2,6 +2,9 @@
 
 Verified 2026-11-25, on desktop (1440 points, dark) and phone-width (390 points, light) windows.
 
+The ring's look and place were redrawn on 2026-12-27 (`lib/webFocusRing.ts`; the rule is in
+[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)); what follows describes the parts it is drawn on.
+
 ## What changed
 
 Hover tint and the keyboard focus ring follow what the learner sees, not the invisible press

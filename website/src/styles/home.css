@@ -59,7 +59,6 @@ main:has(> .cta-band:last-child) + footer {
   .home-demo .demo select { width: 100%; max-width: 100%; min-height: 2.75rem; border: 1px solid #dde1e4; border-radius: .5rem; background-color: #fff; color: #24292c; font-size: .875rem; padding: .5rem 2.25rem .5rem .75rem; }
   .home-demo .demo .demo-paper { border: 1px solid #e1e5e8; border-radius: 20px; background: #fff; padding: 1.25rem; }
   .home-demo .demo .demo-question { display: block; min-height: 11.5rem; padding-block: 2rem; font-size: 1.125rem; font-weight: 500; line-height: 1.75; white-space: pre-line; }
-  .home-demo .demo .demo-question:focus-visible { outline-offset: .375rem; }
   .home-demo .demo .demo-question .demo-cloze { color: #1d5fa6; font-weight: 600; }
   .home-demo .demo .demo-question .demo-cloze-revealed { color: #156d3e; font-weight: 600; }
   .home-demo .demo .demo-extra { border-top: 1px solid #e9ecee; padding-top: 1rem; margin-bottom: 1.25rem; color: #596166; font-size: .875rem; line-height: 1.75; }

@@ -163,10 +163,6 @@ input[type="radio"]:checked + .seg-radio-label {
   border-color: #0e7469;
   color: #ffffff;
 }
-input[type="radio"]:focus-visible + .seg-radio-label {
-  outline: 3px solid #0e7469;
-  outline-offset: 2px;
-}
 
 /* Course multi-select checkboxes */
 .course-check-label {
@@ -235,11 +231,6 @@ input[type="radio"]:focus-visible + .seg-radio-label {
       (var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%
     );
   }
-}
-.planner-range:focus-visible {
-  outline: 3px solid #0e7469;
-  outline-offset: 2px;
-  border-radius: 0.5rem;
 }
 /* WebKit/Blink */
 .planner-range::-webkit-slider-runnable-track {
@@ -348,6 +339,8 @@ input[type="radio"]:focus-visible + .seg-radio-label {
 /* Phones: the running result under the settings */
 .plan-peek { display: none; }
 @media (max-width: 1023px) {
+  /* What the keyboard reaches stops above the bar, not under it. */
+  html:has(.plan-peek) { scroll-padding-bottom: 5rem; }
   .plan-peek {
     position: sticky;
     inset-block-end: 0;

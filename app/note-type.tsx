@@ -47,6 +47,7 @@ import { validateNoteType } from '../lib/noteTypeValidation';
 import { useI18n } from '../hooks/useI18n';
 import { useUnsavedChangesGuard } from '../hooks/useUnsavedChangesGuard';
 import { hasSnapshotChanged, stableSnapshot } from '../lib/dirtyState';
+import { KEYBOARD_DISMISS_MODE } from '../lib/keyboardDismiss';
 
 function makePreview(nt: NoteType, exampleSuffix: string, ord: number): { note: Note; card: AnkiCard } {
     const note: Note = {
@@ -354,7 +355,7 @@ export default function NoteTypeScreen() {
                 // Without the keyboard's inset the back template and the styling sit under the
                 // keyboard, caret included, as the multiline fields grow.
                 automaticallyAdjustKeyboardInsets={Platform.OS === 'ios'}
-                keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+                keyboardDismissMode={KEYBOARD_DISMISS_MODE}
                 keyboardShouldPersistTaps="handled"
             >
                 <SectionLabel style={styles.label}>{l('Ad', 'Name')}</SectionLabel>

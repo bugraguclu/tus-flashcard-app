@@ -5,7 +5,8 @@
  * outside it is cut by the window, and a panel floating over the list (the Kronometre's study tools
  * button, the deck list's Add button) may cover the control altogether. After Tab moves focus, the
  * scroll view moves on until the control sits `FOCUS_REVEAL_MARGIN` clear of its edges and of
- * anything floating over its lower part.
+ * anything floating over its lower part. A strip that scrolls sideways (the editor's toolbar, a row
+ * of chips) moves the same way.
  */
 
 /** Room between a focused control and the edge or panel it is kept clear of. */
@@ -51,11 +52,29 @@ function coveringTop(control: HTMLElement, rect: DOMRect, doc: Document, above: 
     return top;
 }
 
+function revealSideways(control: HTMLElement, view: Window): void {
+    let strip: HTMLElement | null = control.parentElement;
+    while (strip && strip !== control.ownerDocument.body) {
+        const overflow = getComputedStyle(strip).overflowX;
+        if ((overflow === 'auto' || overflow === 'scroll') && strip.scrollWidth > strip.clientWidth + 1) break;
+        strip = strip.parentElement;
+    }
+    if (!strip || strip === control.ownerDocument.body) return;
+    const rect = control.getBoundingClientRect();
+    const box = strip.getBoundingClientRect();
+    const delta = revealScrollDelta(
+        { top: rect.left, bottom: rect.right },
+        { top: Math.max(box.left, 0), bottom: Math.min(box.right, view.innerWidth) },
+    );
+    if (Math.abs(delta) >= 1) strip.scrollLeft += delta;
+}
+
 /** Scrolls `control`'s scroll view so the control and its ring are in sight. */
 export function revealFocusedControl(control: HTMLElement): void {
     const doc = control.ownerDocument;
     const view = doc.defaultView;
     if (!view) return;
+    revealSideways(control, view);
     let scroller: HTMLElement | null = control.parentElement;
     while (scroller && scroller !== doc.body && !isScrollView(scroller)) scroller = scroller.parentElement;
     if (!scroller || scroller === doc.body) return;

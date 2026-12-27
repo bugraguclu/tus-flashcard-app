@@ -8,6 +8,8 @@
 // The header stays while the keyboard is inside either row, while a menu or a dialog is open, and
 // while a jump to a section runs (its target is placed below both by `scroll-padding-top`).
 
+import { focusedByKeyboard } from './focusMode';
+
 const root = document.documentElement;
 const header = document.querySelector<HTMLElement>('.site-header');
 const bar = document.querySelector<HTMLElement>('[data-section-nav]');
@@ -42,7 +44,7 @@ const held = () => {
   if (jumping || document.querySelector('dialog[open]')) return true;
   if (header?.querySelector('.nav-panel:not([hidden])') || bar?.querySelector('details[open]')) return true;
   const focus = document.activeElement;
-  return Boolean(focus?.matches(':focus-visible') && (header?.contains(focus) || bar?.contains(focus)));
+  return focusedByKeyboard(focus) && Boolean(header?.contains(focus) || bar?.contains(focus));
 };
 
 const offset = () => {
@@ -126,7 +128,7 @@ if (header) {
   new ResizeObserver(measure).observe(header);
 
   const reveal = (event: FocusEvent) => {
-    if ((event.target as Element).matches(':focus-visible')) show();
+    if (focusedByKeyboard(event.target as Element)) show();
   };
   header.addEventListener('focusin', reveal);
   bar?.addEventListener('focusin', reveal);
@@ -157,15 +159,3 @@ if (!connection?.saveData) {
   if (document.readyState === 'complete') idle();
   else addEventListener('load', idle, { once: true });
 }
-
-// A list chosen with the pointer lets go of its focus ring once a choice is made. From the keyboard
-// the ring stays, because the next arrow key still changes the same list.
-let pointerList: EventTarget | null = null;
-addEventListener('pointerdown', (event) => { pointerList = (event.target as Element).closest?.('select') ?? null; }, true);
-addEventListener('keydown', () => { pointerList = null; }, true);
-document.addEventListener('change', (event) => {
-  if (event.target !== pointerList || !(event.target instanceof HTMLSelectElement)) return;
-  event.target.blur();
-});
-
-export {};

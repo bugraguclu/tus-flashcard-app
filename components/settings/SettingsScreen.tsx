@@ -55,6 +55,7 @@ import { useDataSettings } from './useDataSettings';
 import { SettingsDialogs } from './SettingsDialogs';
 import { SettingFocusProvider } from './SettingAnchor';
 import { StudyScreenPreview } from './StudyScreenPreview';
+import { KEYBOARD_DISMISS_MODE } from '../../lib/keyboardDismiss';
 
 type SectionId = SettingsSectionId;
 
@@ -270,7 +271,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                 automaticallyAdjustContentInsets={false}
                 automaticallyAdjustKeyboardInsets={false}
                 keyboardShouldPersistTaps="handled"
-                keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+                keyboardDismissMode={KEYBOARD_DISMISS_MODE}
             >
                 {activeSection && activeCategory ? (
                     <SettingFocusProvider target={setting} scrollRef={scrollRef} style={styles.sections}>

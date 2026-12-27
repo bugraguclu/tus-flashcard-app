@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Text } from '../components/AppText';
@@ -18,6 +18,7 @@ import AccountAvatar from '../components/account/AccountAvatar';
 import AccountSyncSection from '../components/account/AccountSyncSection';
 import MembershipSection from '../components/account/MembershipSection';
 import { useSync } from '../contexts/SyncContext';
+import { KEYBOARD_DISMISS_MODE } from '../lib/keyboardDismiss';
 
 type OpenPanel = 'name' | 'password' | 'delete' | null;
 
@@ -76,7 +77,7 @@ export default function AccountScreen() {
             <ScrollView
                 contentContainerStyle={styles.content}
                 keyboardShouldPersistTaps="handled"
-                keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+                keyboardDismissMode={KEYBOARD_DISMISS_MODE}
                 automaticallyAdjustKeyboardInsets
             >
                 <View style={styles.profile}>

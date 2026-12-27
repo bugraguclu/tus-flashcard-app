@@ -77,6 +77,7 @@ import {
     TimersCard,
 } from '../components/deck-options/OptionCards';
 import { FsrsOptionsCard } from '../components/deck-options/FsrsOptionsCard';
+import { KEYBOARD_DISMISS_MODE } from '../lib/keyboardDismiss';
 
 export default function DeckOptionsScreen() {
     const { t, l } = useI18n();
@@ -594,7 +595,7 @@ export default function DeckOptionsScreen() {
                 // under the keyboard and cannot be scrolled above it; a number pad has no return
                 // key, so dragging the form down is how it goes away.
                 automaticallyAdjustKeyboardInsets={Platform.OS === 'ios'}
-                keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+                keyboardDismissMode={KEYBOARD_DISMISS_MODE}
                 keyboardShouldPersistTaps="handled"
                 showsVerticalScrollIndicator={false}
             >

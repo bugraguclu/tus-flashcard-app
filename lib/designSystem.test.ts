@@ -207,8 +207,8 @@ describe('screens draw from the design system', () => {
         expect(fs.readFileSync('app/+html.tsx', 'utf8')).toContain('FIELD_ROW_FOCUS_CSS');
         expect(FIELD_ROW_FOCUS_CSS).toBe(
             '[data-field-row] input,[data-field-row] textarea{outline:none}'
-            + '[data-field-row]:has(input:focus-visible,textarea:focus-visible)'
-            + '{outline:Highlight auto 1px;outline:-webkit-focus-ring-color auto 1px}',
+            + '[data-field-row]:has(input:focus,textarea:focus)'
+            + '{outline:2px solid var(--tus-focus-ring,#0e8275);outline-offset:-2px}',
         );
     });
 

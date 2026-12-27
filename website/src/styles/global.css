@@ -137,7 +137,6 @@ button:disabled { cursor: default; }
   font-size: .875rem; font-weight: 500; line-height: 1.25; text-align: center; color: #596166; cursor: pointer;
 }
 .segmented > [aria-pressed="true"], .segmented :checked + label { color: #24292c; font-weight: 600; }
-.segmented :focus-visible + label { outline: 3px solid #0e7469; outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .segmented > button:hover, .segmented label:hover { color: #24292c; }
 }
@@ -226,12 +225,6 @@ dialog::backdrop {
 }
 
 /* ── Search field shared styles ────────────────────────────────────────────── */
-.search-field { transition: border-color var(--motion-press) ease; }
-.search-field:focus-within {
-  border-color: #0e7469;
-  outline: 2px solid #0e7469;
-  outline-offset: 2px;
-}
 .search-field input[type="search"]::-webkit-search-cancel-button {
   -webkit-appearance: none;
   display: none;
@@ -320,17 +313,7 @@ dialog::backdrop {
   font-weight: 600;
 }
 .skip-link:focus { left: 0; }
-#icerik:focus { outline: none; }
-
-/* Native date/time fields also focus their internal calendar/segment controls. */
-:focus-visible,
-input:is([type="date"], [type="time"], [type="datetime-local"]):focus-within {
-  outline: 3px solid #0e7469;
-  outline-offset: 2px;
-}
-/* The ring follows a control's own corners; only a bare link in a text gets rounded ones here.
-   Setting them on every focused control redrew a button's corners as the keyboard reached it. */
-:where(a:focus-visible) { border-radius: 4px; }
+/* The focus ring is in focus.css. */
 
 /* Coarse pointer touch target floor */
 @media (pointer: coarse) {
@@ -344,7 +327,9 @@ input:is([type="date"], [type="time"], [type="datetime-local"]):focus-within {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    /* Exactly none: Safari can leave a control in the first frame of a very short one, which kept a
+       focus ring at 3px. */
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
 }

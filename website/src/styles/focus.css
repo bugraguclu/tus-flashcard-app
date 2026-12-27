@@ -1,0 +1,69 @@
+/* The site's one focus ring: 2 px, 2 px clear of the control, in the action teal; white on a dark
+ * ground. The app draws the same one (hooks/useWebKeyboardNavigation.ts).
+ *
+ * A place never draws a ring of its own. It sets a variable for everything inside it:
+ *   --focus-color  on a ground the teal does not show on;
+ *   --focus-gap    negative where a scroll box or a neighbour would cut a ring drawn outside.
+ * `scripts/designMotion.test.ts` rejects an outline written anywhere else.
+ *
+ * `html[data-pointer]` (scripts/focusMode.ts) means the last thing used was a finger or a mouse.
+ * Then only the field being typed into wears the ring: a browser would also ring whatever a script
+ * focuses after a tap (a dialog's close button, a result's heading), and it would stay there. */
+html { --focus-color: #0e7469; --focus-gap: 2px; }
+
+/* Grounds. A dialog is white wherever its opener stands. */
+dialog, .footer-legal { --focus-color: #0e7469; }
+.top-bar, .footer-main, .guide-cta-band, .hero-slider, .anki-viewer, .skip-link,
+html[data-hero-header] .site-header:not([data-solid]) .header-inner { --focus-color: #fff; }
+
+/* Words in a sentence: closer, so the ring stays off the letters beside them. */
+:where(p, .help-prose, .text-link, a[class*="underline"]) { --focus-gap: 1px; }
+/* Rows and tabs that fill a box which cuts what leaves it: just inside their own edge. */
+.section-nav, .segmented, .search-scroll, .help-section-panel, .demo-viewport, .demo-dialog { --focus-gap: -2px; }
+.top-bar, .skip-link, .st-sort, .st-link, .plan-peek { --focus-gap: -4px; }
+/* A filled face keeps its ring outside wherever it stands; inside, teal would lie on teal. */
+.button-primary, .button-secondary, .button-on-dark, .button-on-dark-outline,
+[data-demo-reveal], [data-demo-grade], [data-demo-complete-stage] button { --focus-gap: 2px; }
+
+:focus-visible,
+/* Native date and time fields also focus their own calendar button and segments. */
+input:is([type="date"], [type="time"], [type="datetime-local"]):focus-within,
+/* A radio or checkbox that is not itself drawn: its label is the control. */
+:is(.visually-hidden, .sr-only, .segmented input):focus-visible + label {
+  outline: 2px solid var(--focus-color);
+  outline-offset: var(--focus-gap);
+}
+:is(.visually-hidden, .sr-only, .segmented input):focus-visible { outline: none; }
+html[data-pointer] :focus-visible:not(input:not([type="radio"], [type="checkbox"], [type="range"]), textarea),
+html[data-pointer] :focus-visible + label,
+html[data-pointer] .top-bar-note a:focus-visible::after { outline: none; }
+
+/* A field: the ring lies over its border, so no box can cut it and the field does not grow. It shows however the field was reached, as it says where the typing goes. */
+:where(input:not([type="radio"], [type="checkbox"], [type="range"]), textarea) { --focus-gap: -2px; }
+:where(select) { --focus-gap: -2px; }
+.search-field input:focus-visible { outline: none; }
+.search-field:has(input:focus-visible) { outline: 2px solid var(--focus-color); outline-offset: -2px; }
+
+/* The ring follows a control's own corners. Only what has none is given some: setting them on every
+   focused control redrew a button's corners as the keyboard reached it. */
+:where(a:focus-visible) { border-radius: 4px; }
+:where(summary, .st-sort, .st-link, input[type="range"], h1, h2, h3, [role="region"]):focus-visible { border-radius: .375rem; }
+
+/* On a photo of any brightness a dark band under the white ring keeps it in sight. The slide bars
+   stand side by side, so theirs is drawn inside, on a dark ground of its own. */
+.tier-arrow { --focus-color: #fff; }
+html:not([data-pointer]) :is(.hero-btn, .hero-arrow, .tier-arrow):focus-visible { box-shadow: 0 0 0 6px rgb(8 12 16 / .5); }
+.hero-dot, .hero-pause { --focus-gap: -4px; border-radius: .625rem; }
+html:not([data-pointer]) :is(.hero-dot, .hero-pause):focus-visible { background: rgb(8 12 16 / .5); }
+
+/* The countdown strip is only as tall as its link: the ring is drawn a little inside its height and
+   outside its words. */
+.top-bar-note a { position: relative; }
+.top-bar-note a:focus-visible { outline: none; }
+.top-bar-note a:focus-visible::after {
+  content: ""; position: absolute; inset: .375rem -.5rem; border-radius: .375rem;
+  outline: 2px solid var(--focus-color);
+}
+
+/* Regions that take focus so a jump lands on them, not to be operated. */
+#icerik:focus, .guide-section:focus, .guide-subanchor:focus, [data-demo-screen]:focus, .pa .soru-kart h3:focus { outline: none; }

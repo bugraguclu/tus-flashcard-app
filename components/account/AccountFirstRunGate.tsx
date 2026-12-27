@@ -13,7 +13,7 @@ import SignInScreen from './SignInScreen';
  */
 export function WebKeyboardSupport() {
     const colors = useThemeColors();
-    useWebKeyboardNavigation({ ringColor: colors.textPrimary, haloColor: colors.bgCard });
+    useWebKeyboardNavigation({ ringColor: colors.accentHover, haloColor: colors.bgCard });
     useEffect(
         () => installWebHover(document, colors.hoverOverlay, colors.textMuted),
         [colors.hoverOverlay, colors.textMuted],

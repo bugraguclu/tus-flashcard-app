@@ -190,6 +190,10 @@
   Ortak kısayol koruması modal, düzenleme, IME, tuş tekrarı ve değiştirilmiş
   tuşları reviewer dışında bırakır. Deste seçici, oklarla seçimi olmayan radio
   rolü yerine seçili durumu açıklayan düğmelerden oluşur.
+- Odak halkasını yalnızca `styles/focus.css` çizer: 2 px, koyu zeminde beyaz, başka yerde teal. Bir
+  bölüm kendi halkasını yazmaz; `--focus-color` ya da `--focus-gap` verir. `scripts/focusMode.ts`
+  dokunuşla gelen odakta halkayı kapatır (yazılan alan dışında); uygulama aynı halkayı
+  `lib/webFocusRing.ts` ile çizer.
 - Tarih/saat alanlarının iç segmentleri ve takvim düğmesi odaktayken de alanın
   çerçevesi görünür. Hızlı başlangıç görsel rehberinde ilk/son görsel düğmeleri
   odağı korur; Home/End, oklar, Escape ve açan görsele odak dönüşü çalışır.

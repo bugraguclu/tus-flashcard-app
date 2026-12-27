@@ -75,7 +75,6 @@ const at = rows.length - reached;
   .ladder-more[hidden] { display: none; }
   .ladder-more::after { content: ""; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; transition: rotate var(--motion-popover) var(--motion-ease-out); }
   .ladder-more[aria-expanded="true"]::after { rotate: 225deg; translate: 0 2px; }
-  .ladder-more:focus-visible { outline: 2px solid #0e7469; outline-offset: 2px; }
   @media (hover: hover) and (pointer: fine) { .ladder-more:hover { background: #f3f5f6; } }
   @media (prefers-reduced-motion: no-preference) {
     .ladder tr.is-new { animation: ladder-in 240ms var(--motion-ease-out) both; }

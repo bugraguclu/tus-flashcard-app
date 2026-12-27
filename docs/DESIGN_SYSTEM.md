@@ -206,8 +206,8 @@ copy them; change them only on the owner's word.
 - Everything tappable is at least 44 × 44 points (hit slop may make up a compact control's height).
 - A field whose box holds more than its input (`SearchField`, a `Stepper` with an editable value,
   a name and its button) spreads `fieldRowProps` (`components/ui/fieldRow.ts`) on that box. In a
-  browser the focus ring is then drawn around the box, as around a `TextField`, instead of as a
-  second frame inside it; never style `outline*` by hand.
+  browser the focus ring is then drawn over the box's border, as over a `TextField`'s, instead of as
+  a second frame inside it; never style `outline*` by hand.
 - Do not show or hide content on a field's focus alone: in a browser the press that moves focus
   away then lands on whatever slid under the pointer. Follow the software keyboard instead
   (`useKeyboardVisible`), as the Kronometre's course picker does.
@@ -225,6 +225,15 @@ copy them; change them only on the owner's word.
   `lib/designSystemAllowlist.json` holds today's counts; a file may lower them, never raise them,
   and a new screen starts at zero. After moving something onto the kit, lower the numbers with
   `UPDATE_DESIGN_ALLOWLIST=1 npx vitest run lib/designSystem.test.ts`.
+- There is one focus ring, the same in the app's web build (`lib/webFocusRing.ts`) and on the website
+  (`website/src/styles/focus.css`): 2 px, in the action teal (`accentHover`; white on a dark ground
+  of the website). Where it goes follows from the control: 2 px outside a filled or outlined face,
+  just inside the touch area of one without a face (a row, an icon or text button), close around
+  words in a sentence, and over the border of a field. It shows while the keyboard moves focus and
+  never after a tap; only a text field wears it however it was reached. The app works the place out
+  as focus arrives (`markFocusShape`); on the website a container sets `--focus-gap` or
+  `--focus-color`. A screen or a page never draws a ring of its own: `lib/designSystem.test.ts` and
+  `website/scripts/designMotion.test.ts` reject it.
 - On the web, the keyboard reaches everything (`hooks/useWebKeyboardNavigation.ts`, mounted by
   `WebAppIntegrations`): it draws the focus ring, puts focus inside a dialog, sheet or menu as it
   opens and moves through menus and segmented controls with the arrow keys. A part works with it

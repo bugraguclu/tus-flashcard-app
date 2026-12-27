@@ -11,12 +11,14 @@ import {
     type AppShortcut,
 } from '../lib/webKeyboardNavigation';
 import { revealFocusedControl } from '../lib/webFocusReveal';
+import { FOCUS_RING_CSS, markFocusShape } from '../lib/webFocusRing';
 import { preventIosFocusZoom } from '../lib/webFocusZoom';
 
 /**
  * What a keyboard and mouse bring to the web build, which the iPhone gets from its own system:
  *
  * - A visible focus ring, drawn only while the keyboard moves focus: a click leaves none behind.
+ *   Its look and where it goes on each kind of control are in lib/webFocusRing.ts.
  * - Dialogs, sheets and menus take focus when they open (a menu on its first item, a form on its
  *   first field) and keep Tab inside themselves, skipping the dimmed backdrop, which Escape
  *   replaces. react-native-web's Modal already closes on Escape and returns focus to the opener.
@@ -78,12 +80,20 @@ export function useWebKeyboardNavigation({ ringColor, haloColor, onShortcut }: {
         let tabbedAt = 0;
         const onPointerDown = () => { pressedAt = Date.now(); hideRing(); };
 
-        const onKeyDown = (event: KeyboardEvent) => {
+        // On the way down: react-native-web's text field keeps its keys from travelling back up, so a
+        // Tab out of a field would otherwise leave the next control without a ring.
+        const onKeyCapture = (event: KeyboardEvent) => {
             if (event.key === 'Tab') tabbedAt = Date.now();
-            if (isFocusNavigationKey(event.key)) showRing();
+            // Inside a field the arrows, Home and End move the caret, not focus.
+            if (isFocusNavigationKey(event.key) && (event.key === 'Tab' || !isEditable(event.target))) showRing();
+        };
+
+        const onKeyDown = (event: KeyboardEvent) => {
             if (event.defaultPrevented) return;
             const modal = topModal();
-            if (event.key === 'Tab' && modal && !event.ctrlKey && !event.metaKey && !event.altKey) {
+            // Option-Tab is Safari's Tab that reaches every control; without it here, it would also
+            // reach the dimmed backdrop and ring the whole window.
+            if (event.key === 'Tab' && modal && !event.ctrlKey && !event.metaKey) {
                 if (cycleTab(modal, event.shiftKey)) event.preventDefault();
                 return;
             }
@@ -132,13 +142,14 @@ export function useWebKeyboardNavigation({ ringColor, haloColor, onShortcut }: {
         // A card field's editor is a frame whose keys and presses stay in its own document. This
         // document only sees the window lose focus as the frame takes it, and an element here take
         // it back, so those decide the ring (`frameFocusRing`). A frame never matches :focus here
-        // either, so its field row (`fieldRowProps`) is marked to wear the ring.
+        // either, so its field row (`fieldRowProps`), or the study card's frame itself, is marked.
+        const frameRingHolder = (frame: HTMLIFrameElement) => frame.closest('[data-field-row]') ?? frame;
         let focusedFrame: HTMLIFrameElement | null = null;
         // Whether this window has lost focus yet, and whether it has just come back from a frame.
         let windowBlurred = false;
         let backFromFrame = false;
         const leaveFrame = () => {
-            focusedFrame?.closest('[data-field-row]')?.removeAttribute('data-frame-focus');
+            if (focusedFrame) frameRingHolder(focusedFrame).removeAttribute('data-frame-focus');
             focusedFrame = null;
             backFromFrame = false;
         };
@@ -148,7 +159,7 @@ export function useWebKeyboardNavigation({ ringColor, haloColor, onShortcut }: {
             const active = document.activeElement;
             if (!(active instanceof HTMLIFrameElement)) return;
             focusedFrame = active;
-            active.closest('[data-field-row]')?.setAttribute('data-frame-focus', '');
+            frameRingHolder(active).setAttribute('data-frame-focus', '');
             if (frameFocusRing('enter', Date.now(), tabbedAt, pressedAt) === 'hide') hideRing();
         };
         // Back to this document, from a frame: one it saw take focus, or one that took it before
@@ -166,7 +177,7 @@ export function useWebKeyboardNavigation({ ringColor, haloColor, onShortcut }: {
                 if (frameFocusRing('leave', Date.now(), tabbedAt, pressedAt) === 'show') showRing();
             }
             if (target instanceof HTMLElement && rovingRadio(target, event.relatedTarget)) return;
-            if (target instanceof HTMLElement) markClippedRing(target);
+            if (target instanceof HTMLElement) markFocusShape(target);
             // Once the browser has scrolled it in, clear of the window's edge and anything floating over it.
             if (target instanceof HTMLElement && root.dataset.focusRing) {
                 setTimeout(() => { if (document.activeElement === target) revealFocusedControl(target); }, 0);
@@ -231,6 +242,7 @@ export function useWebKeyboardNavigation({ ringColor, haloColor, onShortcut }: {
 
         // The page's own handlers run first, so a screen that uses a key itself (the study
         // screen's answer keys, a text field's arrows) keeps it.
+        window.addEventListener('keydown', onKeyCapture, true);
         window.addEventListener('keydown', onKeyDown);
         window.addEventListener('pointerdown', onPointerDown, true);
         window.addEventListener('focusin', onFocusIn, true);
@@ -241,6 +253,7 @@ export function useWebKeyboardNavigation({ ringColor, haloColor, onShortcut }: {
             window.removeEventListener('focus', onWindowFocus);
             leaveFrame();
             window.removeEventListener('focusin', onFocusIn, true);
+            window.removeEventListener('keydown', onKeyCapture, true);
             window.removeEventListener('keydown', onKeyDown);
             window.removeEventListener('pointerdown', onPointerDown, true);
             observer.disconnect();
@@ -252,82 +265,6 @@ export function useWebKeyboardNavigation({ ringColor, haloColor, onShortcut }: {
             hideRing();
         };
     }, []);
-}
-
-// Drawn outside the control so a filled button keeps its own colour, with a band of the card colour
-// between ring and control so it shows on the accent-coloured headers too. A field drawn as a row
-// (`fieldRowProps`, lib/fieldRowFocus.ts) wears the ring on the row rather than on its input. A list
-// row whose main control is only part of it (`data-hover-row`, lib/webHover.ts) wears the ring on
-// the whole row, just inside its edge, instead of a box around the name alone.
-// A control whose visible shape is smaller than its press area (a calendar day, a standalone
-// checkbox or the dock's raised ＋ with its caption) wears the ring on `data-focus-face`.
-const FOCUS_RING_CSS = `
-/* React Native Web's switch input covers a pill but has square corners of its own. */
-[data-switch] input[role="switch"] { border-radius: 9999px; }
-/* Its thumb has an independent focus halo; the shared keyboard ring is the sole indicator. */
-[data-switch] > div { box-shadow: none !important; }
-/* The knob (the second part, over the track) keeps a soft shadow: white on a white card, it is what
-   shows where an off switch stands. */
-[data-switch] > div:nth-of-type(2) { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35) !important; }
-html:not([data-focus-ring]) :focus { outline: none !important; }
-html[data-focus-ring] :focus {
-    outline: 2px solid var(--tus-focus-ring) !important;
-    outline-offset: 2px !important;
-    box-shadow: 0 0 0 2px var(--tus-focus-halo) !important;
-}
-/* A link drawn as words underlines as the keyboard reaches it, as it does under the mouse (lib/webHover.ts). */
-html[data-focus-ring] span[role="link"]:focus { text-decoration-line: underline; text-underline-offset: 0.15em; }
-html[data-focus-ring] span[role="link"]:focus { border-radius: 4px; }
-html[data-focus-ring] input:focus, html[data-focus-ring] textarea:focus { outline-offset: 0 !important; box-shadow: none !important; }
-html[data-focus-ring] :is([data-focus-inset], [data-focus-clipped]):focus {
-    outline-offset: -2px !important;
-    box-shadow: inset 0 0 0 4px var(--tus-focus-halo) !important;
-}
-html[data-focus-ring] :is(button, [role="button"], [role="checkbox"], [role="radio"]):focus:has([data-focus-face]) { outline: none !important; box-shadow: none !important; }
-html[data-focus-ring] :is(button, [role="button"], [role="checkbox"], [role="radio"]):focus [data-focus-face] {
-    outline: 2px solid var(--tus-focus-ring) !important;
-    outline-offset: 2px !important;
-    box-shadow: 0 0 0 2px var(--tus-focus-halo) !important;
-}
-html[data-focus-ring] [data-field-row] input:focus, html[data-focus-ring] [data-field-row] textarea:focus {
-    outline: none !important;
-    box-shadow: none !important;
-}
-html[data-focus-ring] [data-field-row]:is(:has(input:focus, textarea:focus), [data-frame-focus]) {
-    outline: 2px solid var(--tus-focus-ring) !important;
-    outline-offset: 2px !important;
-    box-shadow: 0 0 0 2px var(--tus-focus-halo) !important;
-}
-html[data-focus-ring] [data-row-primary]:focus { outline: none !important; box-shadow: none !important; }
-html[data-focus-ring] [data-hover-row]:has([data-row-primary]:focus) {
-    outline: 2px solid var(--tus-focus-ring) !important;
-    outline-offset: -2px !important;
-}
-`;
-
-/**
- * A row that spans its card would lose the sides of a ring drawn outside it to the card's rounded
- * clip; such an element gets its ring drawn just inside its edge instead.
- */
-function markClippedRing(element: HTMLElement): void {
-    const rect = element.getBoundingClientRect();
-    let clip: HTMLElement | null = element.parentElement;
-    while (clip && clip !== document.body) {
-        const style = getComputedStyle(clip);
-        if (style.overflowX !== 'visible' || style.overflowY !== 'visible') break;
-        clip = clip.parentElement;
-    }
-    const bounds = clip && clip !== document.body
-        ? clip.getBoundingClientRect()
-        : { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight };
-    const room = 3;
-    const clipped = rect.left - bounds.left < room
-        || bounds.right - rect.right < room
-        || rect.top - bounds.top < room
-        || bounds.bottom - rect.bottom < room;
-    // Its own attribute: a control that asks for an inset ring (`data-focus-inset`) keeps it.
-    if (clipped) element.dataset.focusClipped = '';
-    else delete element.dataset.focusClipped;
 }
 
 /** How long after the last DOM change a newly opened modal takes focus. */

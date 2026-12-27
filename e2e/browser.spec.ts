@@ -13,6 +13,35 @@ async function selectOnly(page: Page, query: string): Promise<void> {
     await expect(visible(page.getByLabel('Seçimi kapat'))).toBeVisible();
 }
 
+test('focus ring: a field wears it, Tab out of the field moves it on, a tap leaves none', async ({ page }) => {
+    await startFresh(page);
+    await visible(page.getByLabel('Kartlarımı aç')).click();
+    const ringed = () => page.evaluate(() => Array.from(document.querySelectorAll('body *'))
+        .filter((element) => {
+            const style = getComputedStyle(element);
+            return style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0 && element.getClientRects().length > 0;
+        })
+        .map((element) => `${element.hasAttribute('data-field-row') ? 'field' : 'control'} ${getComputedStyle(element).outlineWidth}`));
+    await visible(page.getByPlaceholder('Kartlarda ara')).tap();
+    expect(await ringed()).toEqual(['field 2px']);
+    await page.keyboard.press('Tab');
+    expect(await ringed()).toEqual(['control 2px']);
+    await visible(page.getByRole('button', { name: /Temel Bilimler|Klinik Bilimler/ })).tap();
+    expect(await ringed()).toEqual([]);
+});
+
+test('a form field keeps focus while the browser scrolls it into view', async ({ page }) => {
+    await startFresh(page);
+    await settle(page);
+    await page.goto('/deck-options');
+    const field = visible(page.getByLabel('Sürekli unutulan kart eşiği'));
+    await expect(field).toBeAttached();
+    // Focus from code scrolls the page to the field, as Tab and the phone's keyboard do.
+    await field.evaluate((element) => (element as HTMLElement).focus());
+    await page.waitForTimeout(500);
+    await expect(field).toBeFocused();
+});
+
 test('Kartlarım: suspending a selected card is found by is:suspended', async ({ page }) => {
     await startFresh(page);
     await visible(page.getByLabel('Kartlarımı aç')).click();

@@ -42,7 +42,7 @@ const HAIRLINE = StyleSheet.hairlineWidth;
  * square block cut off by the rounded end beside "Kartlarım" and "Ayarlar".
  */
 const ITEM_INSET = 6;
-/** In a browser, a shortcut's keyboard focus ring sits inside it, within the panel's edge. */
+/** In a browser, a shortcut's keyboard focus ring sits on its own edge (lib/webFocusRing.ts). */
 const FOCUS_INSET_PROPS: object = Platform.OS === 'web' ? { dataSet: { focusInset: 'true' } } : {};
 /**
  * A browser slides the dock with a CSS transition: it runs off the main thread and turns around

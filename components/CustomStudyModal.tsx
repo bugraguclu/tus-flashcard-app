@@ -56,6 +56,7 @@ import { getAllTags } from '../lib/noteManager';
 import { getFilteredDeckGatherCount } from '../lib/studyRepository';
 import { isValidSearchQuery } from '../lib/searchValidation';
 import type { AppSettings } from '../lib/types';
+import { KEYBOARD_DISMISS_MODE } from '../lib/keyboardDismiss';
 
 interface CustomStudyModalProps {
     visible: boolean;
@@ -478,7 +479,7 @@ export default function CustomStudyModal({
                 style={styles.scroll}
                 contentContainerStyle={styles.content}
                 keyboardShouldPersistTaps="handled"
-                keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+                keyboardDismissMode={KEYBOARD_DISMISS_MODE}
                 showsVerticalScrollIndicator={false}
             >
                 <SectionLabel>{l('Çalışma kapsamı', 'Study scope')}</SectionLabel>

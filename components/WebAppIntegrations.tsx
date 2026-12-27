@@ -59,9 +59,8 @@ export default function WebAppIntegrations() {
         else router.push(shortcut.route as never);
     }, [pathname, router]);
 
-    // The text colour on a band of the card colour: it stands out on white cards, the accent headers and
-    // filled buttons alike, light or dark.
-    useWebKeyboardNavigation({ ringColor: colors.textPrimary, haloColor: colors.bgCard, onShortcut: runShortcut });
+    // The action teal, as on the website; the band of the card colour keeps it off what it surrounds.
+    useWebKeyboardNavigation({ ringColor: colors.accentHover, haloColor: colors.bgCard, onShortcut: runShortcut });
     useEffect(() => onKeyboardShortcutsRequested(() => setShortcutsVisible(true)), []);
 
     const openImport = useCallback((file: File) => {

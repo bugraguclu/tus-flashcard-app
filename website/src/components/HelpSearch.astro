@@ -56,9 +56,7 @@ const inputId = id === 'faq' ? 'faq-q' : id === 'help' ? 'help-filter' : `${id}-
   /* The open list covers the page's sticky section menu, never the site header. */
   .help-search:has([data-search-drop]:not([hidden])) { z-index: 35; }
   .help-search-field { display: flex; align-items: center; gap: .75rem; padding-inline: 1rem; border: 1px solid #dde1e4; border-radius: 1rem; background: #fff; }
-  /* One ring on the full field; the global input ring previously drew a second rectangle. */
   .help-search-field input { flex: 1; min-width: 0; min-height: 3.25rem; padding-block: .875rem; font-size: 1rem; font-weight: 400; color: #24292c; background: transparent; text-overflow: ellipsis; }
-  .help-search-field input:focus-visible { outline: none; }
   .help-search-field input::placeholder { color: #596166; }
   .help-search-field input::-webkit-search-cancel-button { -webkit-appearance: none; }
   [data-search-clear] { display: grid; place-items: center; flex: 0 0 2.75rem; min-height: 2.75rem; margin-inline-end: -.625rem; border-radius: .5rem; color: #596166; }

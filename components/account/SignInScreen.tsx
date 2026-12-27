@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Linking, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
@@ -21,6 +21,7 @@ import { appleSignInAvailable } from '../../lib/appleSignIn';
 import { googleSignInAvailable } from '../../lib/googleSignIn';
 import { useSignInFlow, type SignInMode } from './useSignInFlow';
 import { GOLD_CARD_WINDOW_MS } from '../../lib/trialContract';
+import { KEYBOARD_DISMISS_MODE } from '../../lib/keyboardDismiss';
 
 const GOLD_CARD_HOURS = GOLD_CARD_WINDOW_MS / 3_600_000;
 
@@ -158,7 +159,7 @@ export default function SignInScreen({ variant, initialMode, sendCodeOnOpen, onC
                 { paddingTop: insets.top + Spacing.sm, paddingBottom: Math.max(insets.bottom, Spacing.md) + Spacing.sm },
             ]}
             keyboardShouldPersistTaps="handled"
-            keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+            keyboardDismissMode={KEYBOARD_DISMISS_MODE}
             automaticallyAdjustKeyboardInsets
             showsVerticalScrollIndicator={false}
         >

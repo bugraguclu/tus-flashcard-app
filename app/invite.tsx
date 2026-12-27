@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Platform, ScrollView, Share, StyleSheet, View } from 'react-native';
+import { ScrollView, Share, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Text } from '../components/AppText';
@@ -18,6 +18,7 @@ import { isAccountRequestError } from '../lib/accountApi';
 import { INVITE_CODE_LENGTH, INVITE_MAX_SUCCESSFUL, isValidInviteCode, normalizeInviteCode } from '../lib/trialContract';
 import { goBackOr } from '../lib/backNavigation';
 import { inviteRemainingLabel } from '../lib/goldFormat';
+import { KEYBOARD_DISMISS_MODE } from '../lib/keyboardDismiss';
 
 /**
  * Settings › Arkadaşını davet et (docs/DENEME_VE_DAVET.md): the learner's Gold weeks, their
@@ -104,7 +105,7 @@ export default function InviteScreen() {
             <ScrollView
                 contentContainerStyle={styles.content}
                 keyboardShouldPersistTaps="handled"
-                keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+                keyboardDismissMode={KEYBOARD_DISMISS_MODE}
                 automaticallyAdjustKeyboardInsets
             >
                 <GoldStatusSection />

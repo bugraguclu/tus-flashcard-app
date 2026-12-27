@@ -225,7 +225,6 @@ const suggestions = ['calisma-rehberi', 'puan', 'cikmis-sorular', 'yardim'].map(
     padding-left: .75rem; border: 1px solid #dde1e4; border-radius: .625rem; color: #0e7469;
   }
   #site-search-query { flex: 1; min-width: 0; min-height: 2.875rem; color: #24292c; background: transparent; font-size: 1rem; }
-  #site-search-query:focus-visible { outline: none; }
   #site-search-query::-webkit-search-cancel-button { -webkit-appearance: none; }
   .search-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; margin-top: .75rem; }
   #site-search-status:not(.sr-only) { color: #596166; font-size: .8125rem; padding: 0 .625rem .375rem; }
@@ -234,7 +233,6 @@ const suggestions = ['calisma-rehberi', 'puan', 'cikmis-sorular', 'yardim'].map(
     display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .125rem .5rem;
     min-height: 2.75rem; padding: .625rem; color: #24292c; border-radius: .5rem;
   }
-  .search-scroll :global(li a:focus-visible) { outline-offset: -3px; }
   @media (hover: hover) and (pointer: fine) {
     .search-scroll :global(li a:hover strong) { color: #0e7469; text-decoration: underline; text-underline-offset: .2em; }
   }

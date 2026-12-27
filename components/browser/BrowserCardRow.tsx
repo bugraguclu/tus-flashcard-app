@@ -28,6 +28,11 @@ import { Button, IconButton } from '../ui/Button';
 import { focusFaceProps } from '../ui/focusFace';
 import { Checkbox } from '../ui/Choice';
 import { isCatalogCopyBlocked } from '../../lib/catalogProtection';
+import { HOVER_CARD_DATA, ROW_PRIMARY_DATA } from '../../lib/webHover';
+
+/** Web: the card tints and rings as a whole around the question that opens it (lib/webHover.ts). */
+const CARD_PROPS = (Platform.OS === 'web' ? { dataSet: HOVER_CARD_DATA } : {}) as object;
+const CARD_PRIMARY_PROPS = (Platform.OS === 'web' ? { dataSet: ROW_PRIMARY_DATA } : {}) as object;
 
 interface BrowserCardRowProps {
     item: StudyCard;
@@ -140,6 +145,7 @@ export function BrowserCardRow({
             onPress: toggleRow,
             onLongPress: startSelection,
             ...webContextMenuProps(startSelection),
+            ...CARD_PRIMARY_PROPS,
             accessibilityRole: 'button' as const,
             accessibilityState: { expanded: isExpanded },
             'aria-expanded': isExpanded,
@@ -164,6 +170,7 @@ export function BrowserCardRow({
             onPress={toggleRow}
             onLongPress={startSelection}
             activeOpacity={PRESS_OPACITY.plain}
+            {...(bodyIsControl ? CARD_PROPS : null)}
             // A right click starts selecting from this card, as a long press does on iPhone.
             {...webContextMenuProps(selectionMode ? null : startSelection)}
             accessibilityRole={selectionMode ? 'checkbox' : undefined}

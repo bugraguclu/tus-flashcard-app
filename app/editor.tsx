@@ -35,6 +35,7 @@ import { useEditorNote } from '../components/editor/useEditorNote';
 import { useEditorRoute } from '../components/editor/useEditorRoute';
 import { useEditorSave } from '../components/editor/useEditorSave';
 import { useEditorView } from '../components/editor/useEditorView';
+import { KEYBOARD_DISMISS_MODE } from '../lib/keyboardDismiss';
 
 /**
  * A free Gold-week catalog card opens no editor: its fields would show the card's text in a
@@ -146,7 +147,7 @@ function EditorScreen() {
                 style={styles.editorScroll}
                 contentContainerStyle={styles.content}
                 keyboardShouldPersistTaps="handled"
-                keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+                keyboardDismissMode={KEYBOARD_DISMISS_MODE}
             >
                 <EditorNoteTarget
                     route={route}

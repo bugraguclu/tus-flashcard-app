@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Keyboard, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Keyboard, Platform, StyleSheet, View } from 'react-native';
 import { SheetScrollView } from '../SwipeDismissSheet';
 import { Button } from '../ui/Button';
 import { Notice } from '../ui/Feedback';
@@ -239,7 +239,7 @@ export default function FsrsSimulatorSheet({ presetId, settings, preset, storedP
                     style={styles.scroll}
                     contentContainerStyle={styles.content}
                     keyboardShouldPersistTaps="handled"
-                    keyboardDismissMode="on-drag"
+                    keyboardDismissMode={Platform.OS === 'web' ? 'none' : 'on-drag'}
                     onScroll={chartEntrances.check}
                     onContentSizeChange={chartEntrances.check}
                 >

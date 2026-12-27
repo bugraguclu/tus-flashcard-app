@@ -43,6 +43,8 @@ export const FACE_ATTRIBUTE = 'data-focus-face';
 
 /** `dataSet` keys (React Native Web writes them as `data-hover-row` / `data-row-primary`). */
 export const HOVER_ROW_DATA = { hoverRow: 'true' } as const;
+/** The same for a row with a face and corners of its own: its focus ring lies over that edge. */
+export const HOVER_CARD_DATA = { hoverRow: 'card' } as const;
 export const ROW_PRIMARY_DATA = { rowPrimary: 'true' } as const;
 /** A control drawn without a box (a picture you can tap): a square tint would draw one round it. */
 export const NO_HOVER_TINT_DATA = { noHoverTint: 'true' } as const;
