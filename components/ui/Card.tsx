@@ -14,7 +14,7 @@ interface CardProps {
     children: React.ReactNode;
     /** Pads the content (16) for a card of text, charts or fields; rows bring their own padding. */
     padded?: boolean;
-    /** Draws a hairline between consecutive children, for a card that holds rows. */
+    /** Draws a hairline between consecutive rows; the heading needs none under it. */
     divided?: boolean;
     /** A heading drawn inside the card (a `CardHeader`), above its rows or content. */
     title?: string;
@@ -30,26 +30,26 @@ export function Card({ children, padded = false, divided = false, title, descrip
     const colors = useThemeColors();
     const header = title ? (
         <CardHeader
-            key="card-header"
             title={title}
             description={description}
             accessory={accessory}
             style={padded ? undefined : styles.headerInRows}
         />
     ) : null;
-    const items = divided ? [header, ...React.Children.toArray(children)].filter(Boolean) : null;
+    const rows = divided ? React.Children.toArray(children) : null;
     return (
         // The shadow sits on the outer view: iOS clips a shadow drawn by a view that clips its content.
         <View style={[styles.card, { backgroundColor: colors.bgCard, borderColor: colors.border }, style]}>
             <View style={[styles.clip, padded && styles.padded]}>
-                {items
-                    ? items.map((child, index) => (
+                {header}
+                {rows
+                    ? rows.map((child, index) => (
                         <React.Fragment key={(child as React.ReactElement).key ?? index}>
                             {index > 0 ? <Divider /> : null}
                             {child}
                         </React.Fragment>
                     ))
-                    : <>{header}{children}</>}
+                    : children}
             </View>
         </View>
     );
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     },
     clip: { borderRadius: Radius.card - 1, overflow: 'hidden' },
     padded: { padding: Spacing.lg, gap: Spacing.md },
-    headerInRows: { paddingHorizontal: Spacing.lg, paddingTop: Spacing.md, paddingBottom: Spacing.sm + 2 },
+    headerInRows: { paddingHorizontal: Spacing.lg, paddingTop: Spacing.md, paddingBottom: Spacing.xs },
     header: { gap: Spacing.xs },
     headerRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, minHeight: 24 },
     headerTitle: { flex: 1 },

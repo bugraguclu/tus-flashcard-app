@@ -185,7 +185,7 @@ const targetBranches = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2
 
       <div class="space-y-3">
         <div
-          class="overflow-x-auto border-y border-line"
+          class="overflow-x-auto border-t border-line"
           tabindex="0"
           role="region"
           aria-labelledby="score-band-caption"
@@ -220,7 +220,7 @@ const targetBranches = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2
     <div class="mt-14 pt-12 border-t border-line">
       <h2 class="display text-section tracking-tightest text-ink">TUS tercihinde 4 adım</h2>
       <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
-        <div class="border-t border-line pt-5">
+        <div class="border-t border-line pt-5 max-sm:border-t-0 max-sm:pt-0">
           <h3 class="display text-base text-ink">YDS veya TIPDİL puanı</h3>
           <p class="text-sm text-inkMuted mt-2 leading-relaxed">
             Yerleştirme için YDS’den ya da Sağlık Bakanlığı veya YÖK’ün yaptığı ya da yaptırdığı dil sınavından (TIPDİL) en az 50 puan alınmış olması gerekmektedir; sonuç 5 yıl geçerlidir ve tercih aşamasında kontrol edilmektedir.
@@ -252,7 +252,7 @@ const targetBranches = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2
       <h2 class="display text-lg text-ink">{calendarYears} TUS sınav takvimi</h2>
       <div class="mt-4 grid sm:grid-cols-2 gap-x-10 gap-y-8">
         {calendarExams.map((ex) => (
-          <div class="border-t border-line pt-5">
+          <div class="border-t border-line pt-5 max-sm:first:border-t-0 max-sm:first:pt-0">
             <h3 class="display text-base text-ink">{ex.name}</h3>
             <dl class="mt-2 space-y-1 text-xs text-inkMuted tabular-nums">
               <div class="flex justify-between gap-2">

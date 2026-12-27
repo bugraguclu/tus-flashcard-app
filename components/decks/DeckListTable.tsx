@@ -19,8 +19,11 @@ function useTableStyles() {
     return useMemo(() => createStyles(colors, columnWidth, learningWidth), [colors, columnWidth, learningWidth]);
 }
 
-/** `inset` lines the headings up with a deck list centred in a wide window. */
-export function DeckListColumnHeaders({ inset = 0 }: { inset?: number }) {
+/**
+ * `inset` lines the headings up with a deck list centred in a wide window; `movable` when the rows
+ * carry a drag handle beside their menu button.
+ */
+export function DeckListColumnHeaders({ inset = 0, movable = false }: { inset?: number; movable?: boolean }) {
     const styles = useTableStyles();
     const { t } = useI18n();
     return (
@@ -31,7 +34,7 @@ export function DeckListColumnHeaders({ inset = 0 }: { inset?: number }) {
                 <Text style={[styles.column, styles.label, styles.learn]} numberOfLines={1} maxFontSizeMultiplier={COUNT_TEXT_CAP}>{t('anki.learn')}</Text>
                 <Text style={[styles.column, styles.label, styles.review]} numberOfLines={1} maxFontSizeMultiplier={COUNT_TEXT_CAP}>{t('anki.review')}</Text>
             </View>
-            <View style={styles.actionsSpacer} />
+            <View style={movable ? styles.movableActionsSpacer : styles.actionsSpacer} />
         </View>
     );
 }
@@ -84,6 +87,7 @@ function createStyles(colors: ColorScheme, columnWidth: number, learningWidth: n
         learn: { color: colors.badgeLearn, width: learningWidth },
         review: { color: colors.badgeReview },
         zero: { color: colors.textFaint },
-        actionsSpacer: { width: 88 },
+        actionsSpacer: { width: 44 },
+        movableActionsSpacer: { width: 88 },
     });
 }

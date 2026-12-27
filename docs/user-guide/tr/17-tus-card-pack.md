@@ -139,7 +139,7 @@ ilgili seçenek menüde görünmez ya da dokunulduğunda kısa bir açıklama ç
 | İşlem | Ne olur? |
 | --- | --- |
 | Paket destesini yeniden adlandırma, silme, açıklamasını düzenleme, alt deste ekleme | Deste ••• menüsünde bu seçenekler yoktur. |
-| Paket destesini sürükleyip taşıma | Satırdaki taşıma tutamağı soluk görünür ve çalışmaz. |
+| Paket destesini sürükleyip taşıma | Taşıma ayarı açıkken satırdaki tutamaç soluk görünür ve çalışmaz. |
 | Paket kartını başka desteye taşıma | **Deste:** satırına veya **Desteyi değiştir**'e dokunulduğunda açıklama çıkar. |
 | Başka kartları paket destesine taşıma veya yeni not ekleme | Paket desteleri hedef listesinde görünmez. Paket destesinin menüsündeki **Ekle**, notu paket dışındaki bir desteye ekler; hangi deste olduğu düzenleme ekranındaki **Deste:** satırında görünür. |
 | Not türünü değiştirme | **Tür:** satırına dokunulduğunda açıklama çıkar. |

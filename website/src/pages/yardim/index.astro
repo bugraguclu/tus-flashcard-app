@@ -40,7 +40,7 @@ const colSchema = collectionPage(origin, {
       </nav>
       <h1 class="display text-page-title tracking-tightest text-ink">Sıkça sorulan sorular</h1>
       <FaqList searchable />
-      <p class="mt-10 border-t border-line pt-6 text-inkMuted">
+      <p class="mt-10 border-t border-line pt-6 text-inkMuted max-sm:hidden">
         Burada yanıtı bulunmayan sorular için <a href="#rehberler" class="text-link">kullanım rehberlerine</a> bakılabilir.
       </p>
     </div>
@@ -52,18 +52,18 @@ const colSchema = collectionPage(origin, {
     <HelpSearch entries={entries} guideCount={articles.length} />
   </section>
 
-  <section data-help-browse aria-labelledby="help-start-heading" class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 pt-10">
+  <section data-help-browse aria-labelledby="help-start-heading" class="max-sm:hidden max-w-content mx-auto px-5 sm:px-6 lg:px-6 pt-10">
     <h2 id="help-start-heading" class="display text-subsection tracking-tightest text-ink">Hızlı bağlantılar</h2>
     <div class="grid sm:grid-cols-3 gap-x-8 mt-4">
-      <a href="/yardim/hizli-baslangic/" class="block border-b border-line py-4 hover:text-teal transition">
+      <a href="/yardim/hizli-baslangic/" class="block py-4 hover:text-teal transition">
         <h3 class="display text-base text-ink">İlk kartın açılması</h3>
         <p class="text-base text-inkMuted mt-2 leading-relaxed">Hazır paket açılabilir ya da kişisel kart eklenebilir.</p>
       </a>
-      <a href="/yardim/fsrs/" class="block border-b border-line py-4 hover:text-teal transition">
+      <a href="/yardim/fsrs/" class="block py-4 hover:text-teal transition">
         <h3 class="display text-base text-ink">Günlük tekrarın planlanması</h3>
         <p class="text-base text-inkMuted mt-2 leading-relaxed">Aralıklı tekrarın işleyişi ve ayarları açıklanmaktadır.</p>
       </a>
-      <a href="/yardim/kronometre/" class="block border-b border-line py-4 hover:text-teal transition">
+      <a href="/yardim/kronometre/" class="block py-4 hover:text-teal transition">
         <h3 class="display text-base text-ink">Çalışma süresinin kaydı</h3>
         <p class="text-base text-inkMuted mt-2 leading-relaxed">Çalışma süresi ölçülmekte ve oturumlar takvimde gösterilmektedir.</p>
       </a>
@@ -75,12 +75,12 @@ const colSchema = collectionPage(origin, {
       const list = articles.filter((a) => a.category === cat);
       return (
         <div>
-          <h2 id={helpCategoryId(cat)} class="display text-subsection tracking-tightest text-ink pb-3 border-b border-line">{cat}</h2>
+          <h2 id={helpCategoryId(cat)} class="display text-subsection tracking-tightest text-ink">{cat}</h2>
           <div class="mt-2 grid sm:grid-cols-2 gap-x-10">
             {list.map((art) => (
               <a
                 href={art.webPath}
-                class="guide-link border-b border-lineLight py-5 block"
+                class="guide-link border-b border-lineLight py-5 block last:border-b-0 sm:[&:nth-last-child(2):nth-child(odd)]:border-b-0"
               >
                 <div>
                   <h3 class="display text-base text-ink">{art.slug === 'sss' ? 'Sorun giderme' : art.title}</h3>

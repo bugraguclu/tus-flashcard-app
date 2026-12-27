@@ -33,8 +33,6 @@ export function createNoteToolStyles(colors: ColorScheme) {
         groupRow: {
             // The dialog's own padding is the row's.
             paddingHorizontal: 0,
-            borderBottomWidth: StyleSheet.hairlineWidth,
-            borderBottomColor: colors.borderLight,
         },
         // How many notes share it: small, so the question keeps the room.
         groupCount: { fontSize: FontSize.xs },

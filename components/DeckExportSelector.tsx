@@ -76,7 +76,7 @@ export default function DeckExportSelector({
 
         return (
             <React.Fragment key={node.deck.id}>
-                <View style={[styles.row, { paddingLeft: Math.min(node.depth, 8) * 18 }]}>
+                <View style={[styles.row, node !== tree[0] && styles.rowDivided, { paddingLeft: Math.min(node.depth, 8) * 18 }]}>
                     {hasChildren ? (
                         <IconButton
                             onPress={() => toggleExpanded(node.deck.name)}
@@ -140,9 +140,8 @@ function createStyles(colors: ColorScheme) {
         row: {
             flexDirection: 'row',
             alignItems: 'center',
-            borderBottomWidth: StyleSheet.hairlineWidth,
-            borderBottomColor: colors.borderLight,
         },
+        rowDivided: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.borderLight },
         disclosureSpacer: { width: HIT_TARGET },
         // The disclosure column is the row's leading inset.
         rowMain: { flex: 1, paddingLeft: 0 },

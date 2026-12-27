@@ -36,7 +36,8 @@ interface DeckRowInput {
 }
 
 /**
- * Draws one deck of the list: its name, counts, menu button and drag handle.
+ * Draws one deck of the list: its name, counts, menu button and, while deck moving is on in
+ * Settings, its drag handle.
  */
 export function useDeckRow({
     drag, dragging, menuActions, settings, isCompact, width, styles, reduceMotion, toggleExpand, l,
@@ -48,7 +49,7 @@ export function useDeckRow({
 
     // ---- Rendering ----
 
-    const renderDeckRow = useCallback((node: DeckTreeNode, isExpanded: boolean, press: DeckRowPress) => {
+    const renderDeckRow = useCallback((node: DeckTreeNode, isExpanded: boolean, press: DeckRowPress, last = false) => {
         const deck = node.deck;
         const hasChildren = node.children.length > 0;
         const displayName = getDeckDisplayName(deck.name);
@@ -75,6 +76,7 @@ export function useDeckRow({
                 style={[
                     styles.deckRow,
                     { paddingLeft: contentIndent },
+                    last && styles.deckRowLast,
                     press.pressed && styles.deckRowPressed,
                     isDragging && (reduceMotion ? { opacity: 0.22 } : styles.deckRowDragging),
                     isInsideDropTarget && styles.deckRowDropTarget,
@@ -178,7 +180,8 @@ export function useDeckRow({
                         <DragHandleIcon color={colors.textMuted} />
                     </DeckDragHandle>
                 )}
-                {!dragResponder && (
+                {/* A deck that cannot move keeps a faded handle that says why. */}
+                {!dragResponder && settings.deckMovementEnabled === true && (
                     <DeckNameButton
                         style={styles.dragHandle}
                         secondary

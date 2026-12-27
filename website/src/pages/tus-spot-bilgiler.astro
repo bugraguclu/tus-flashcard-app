@@ -75,7 +75,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
       </div>
 
       <div class="mt-6 grid md:grid-cols-3 gap-x-10 gap-y-8">
-        <div class="border-t border-line pt-5 space-y-2">
+        <div class="border-t border-line pt-5 max-md:border-t-0 max-md:pt-1 space-y-2">
           <h3 class="display text-base text-ink">Önce cevabın gizlenmesi ve hatırlanması</h3>
           <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
             Boşluk doldurma kartı ilk tetkik, özgül antikor ya da anatomik seviye gibi kritik bir ayrımı gizlemektedir.
@@ -143,7 +143,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
               id={`spot-${idx + 1}`}
               data-spot-card
               data-spot-group={card.test}
-              class="border-t border-line pt-5 flex flex-col justify-between gap-4"
+              class="border-t border-line pt-5 max-sm:first:border-t-0 max-sm:first:pt-2 flex flex-col justify-between gap-4"
             >
               <div class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-inkMuted">
@@ -170,7 +170,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
                   })}
                 </p>
 
-                <div data-spot-meta hidden class="pt-3 border-t border-lineLight space-y-1.5 text-xs text-inkMuted">
+                <div data-spot-meta hidden class="space-y-1.5 text-xs text-inkMuted">
                   {card.extra && (
                     <p><strong class="text-ink">Klinik not:</strong> {card.extra}</p>
                   )}
@@ -180,7 +180,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
                 </div>
               </div>
 
-              <div class="pt-3 border-t border-lineLight flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <button
                   type="button"
                   data-spot-toggle
@@ -214,7 +214,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
       </div>
 
       <div
-        class="overflow-x-auto border-y border-line"
+        class="overflow-x-auto border-t border-line"
         tabindex="0"
         role="region"
         aria-labelledby="catalog-spot-caption"

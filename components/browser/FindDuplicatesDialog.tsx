@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, InteractionManager, View } from 'react-native';
 import { Text } from '../AppText';
+import { Divider } from '../ui/Card';
 import { AppDialog } from '../ui/Dialog';
 import { Button } from '../ui/Button';
 import { TextField } from '../ui/Fields';
@@ -245,6 +246,7 @@ export function FindDuplicatesDialog({
                     keyExtractor={(group) => group.noteIds.join(',')}
                     keyboardShouldPersistTaps="handled"
                     initialNumToRender={12}
+                    ItemSeparatorComponent={Divider}
                     renderItem={({ item: group }) => {
                         const shown = group.value.trim() ? group.value : l('(yalnızca boşluk)', '(spaces only)');
                         return (

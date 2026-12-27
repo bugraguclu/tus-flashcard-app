@@ -188,6 +188,7 @@ const courses = catalog.courses
     padding-block: 0.4rem;
     border-block-end: 1px solid #eceff1;
   }
+  .feature-courses li:last-child { border-block-end: 0; }
   .feature-courses li span:last-child { color: #596166; }
 
   .feature-copy > .feature-note { margin-block-start: 1.25rem; font-size: 0.875rem; line-height: 1.6; }
@@ -234,6 +235,9 @@ const courses = catalog.courses
   .feature-tools li { padding-block: 1.25rem 0.5rem; border-block-start: 1px solid #dde1e4; }
   .feature-tools p { margin-block-start: 0.5rem; color: #596166; line-height: 1.65; max-inline-size: 32rem; }
 
+  @media (max-width: 639.98px) {
+    .feature-tools li:first-child { padding-block-start: 0; border-block-start: 0; }
+  }
   @media (min-width: 640px) {
     .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

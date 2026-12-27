@@ -154,7 +154,8 @@ export default function CardPlanScreen({ step }: { step: number }) {
                             />
                         </Section>
                         <Section footnote={l(`Plan ${CARD_PLAN_LIMITS.minDays}–${CARD_PLAN_LIMITS.maxDays} gün arası için hesaplanır. Son ${CARD_PLAN_LIMITS.bufferDays} gün yeni kart açılmaz; tekrar ve denemeye kalır.`, `The plan covers ${CARD_PLAN_LIMITS.minDays}–${CARD_PLAN_LIMITS.maxDays} days. The last ${CARD_PLAN_LIMITS.bufferDays} days open no new card.`)}>
-                            <ValueRow label={l('Sınava kalan gün', 'Days to the exam')} wrapControl>
+                            {/* An exam's own row already says its days. */}
+                            {customDays ? <ValueRow label={l('Sınava kalan gün', 'Days to the exam')} wrapControl>
                                 <Stepper
                                     value={String(input.days)}
                                     onDecrement={() => draft.setDays(input.days - WEEK_STEP)}
@@ -164,7 +165,7 @@ export default function CardPlanScreen({ step }: { step: number }) {
                                     decrementLabel={l('Bir hafta azalt', 'One week less')}
                                     incrementLabel={l('Bir hafta artır', 'One week more')}
                                 />
-                            </ValueRow>
+                            </ValueRow> : null}
                             <ValueRow
                                 label={l('Haftada kaç gün', 'Days a week')}
                                 summary={input.weekDays === 7 ? l('Her gün yeni kart', 'New cards every day') : l(`${7 - input.weekDays} gün yalnız tekrar`, `${7 - input.weekDays} days of reviews only`)}

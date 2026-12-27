@@ -204,9 +204,8 @@ const docSchema = {
   .quick-step-screen figcaption { color: #596166; font-size: .875rem; line-height: 1.7; margin-top: .75rem; max-width: 32rem; }
   .help-note { border-left: 3px solid #0e7469; padding: .875rem 1rem; margin-top: 1.5rem; background: #f3f5f6; line-height: 1.8; color: #24292c; }
   .help-detail-list { margin-top: 2.75rem; }
-  .help-detail-list h2 { margin-bottom: 1.25rem; }
-  .help-detail-list details { border-bottom: 1px solid #dde1e4; }
-  .help-detail-list details:first-of-type { border-top: 1px solid #dde1e4; }
+  .help-detail-list h2 { margin-bottom: .5rem; }
+  .help-detail-list details + details { border-top: 1px solid #dde1e4; }
   .help-reading summary { padding: 1rem .25rem; min-height: 3.5rem; cursor: pointer; font-weight: 500; line-height: 1.7; }
   .help-reading summary::marker { color: #0e7469; }
   .help-reading details[open] > summary { color: #0e7469; }
@@ -214,7 +213,7 @@ const docSchema = {
   .help-detail-body :global([id]) { scroll-margin-top: 0; }
   .help-detail-body :global(h3) { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e9ecee; }
   .help-detail-body :global(h4) { font-weight: 600; margin-top: 1.5rem; font-size: 1rem; }
-  .help-detail-body :global(h3:first-child) { margin-top: .75rem; }
+  .help-detail-body :global(h3:first-child) { margin-top: .75rem; padding-top: 0; border-top: 0; }
   .help-related { border-top: 1px solid #dde1e4; padding-top: 2rem; margin-top: 2.75rem; }
   .help-related ul { margin-top: .75rem; margin-bottom: .75rem; }
   .help-related li a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #0e7469; min-height: 2.75rem; padding-block: .5rem; }

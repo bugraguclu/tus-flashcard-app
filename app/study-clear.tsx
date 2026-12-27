@@ -176,21 +176,21 @@ export default function StudyClearScreen() {
                     </Section>
                 ) : null}
 
-                <Section label={l('Ön İzleme', 'Preview')}>
-                    {matching.length === 0 ? (
-                        <ValueRow label={l('Bu aralıkta çalışma kaydın yok.', 'No sessions in this range.')} />
-                    ) : matching.slice(0, PREVIEW_LIMIT).map((session) => (
-                        <View key={session.id} style={styles.previewRow} accessible>
-                            <Text style={styles.previewTitle} numberOfLines={1}>{session.subject}</Text>
-                            <Text style={styles.previewMeta}>
-                                {`${timeLabel(session.startMs)} · ${formatStudyTotal(session.studyMs, locale)} · ${studyTypeLabel(l, session.kind, session.pass)}`}
-                            </Text>
-                        </View>
-                    ))}
-                    {matching.length > PREVIEW_LIMIT ? (
-                        <ValueRow label={l(`ve ${count(matching.length - PREVIEW_LIMIT)} çalışma daha`, `and ${count(matching.length - PREVIEW_LIMIT)} more`)} />
-                    ) : null}
-                </Section>
+                {matching.length > 0 ? (
+                    <Section label={l('Ön İzleme', 'Preview')}>
+                        {matching.slice(0, PREVIEW_LIMIT).map((session) => (
+                            <View key={session.id} style={styles.previewRow} accessible>
+                                <Text style={styles.previewTitle} numberOfLines={1}>{session.subject}</Text>
+                                <Text style={styles.previewMeta}>
+                                    {`${timeLabel(session.startMs)} · ${formatStudyTotal(session.studyMs, locale)} · ${studyTypeLabel(l, session.kind, session.pass)}`}
+                                </Text>
+                            </View>
+                        ))}
+                        {matching.length > PREVIEW_LIMIT ? (
+                            <ValueRow label={l(`ve ${count(matching.length - PREVIEW_LIMIT)} çalışma daha`, `and ${count(matching.length - PREVIEW_LIMIT)} more`)} />
+                        ) : null}
+                    </Section>
+                ) : null}
             </ScrollView>
             {dates.picker}
         </SafeAreaView>

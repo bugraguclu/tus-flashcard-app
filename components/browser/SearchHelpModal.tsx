@@ -79,11 +79,11 @@ export function SearchHelpModal({ l, onAdd, onClose, styles, visible }: SearchHe
                     {buildSearchHelpGroups(l).map((group) => (
                         <View key={group.title}>
                             <SectionLabel style={styles.searchHelpGroupTitle}>{group.title}</SectionLabel>
-                            {group.items.map((entry) => (
+                            {group.items.map((entry, index) => (
                                 <TouchableOpacity
                                     activeOpacity={PRESS_OPACITY.plain}
                                     key={entry.term}
-                                    style={styles.searchHelpRow}
+                                    style={[styles.searchHelpRow, index > 0 && styles.searchHelpRowDivided]}
                                     onPress={() => entry.value ? setItem(entry) : onAdd(entry.term)}
                                     accessibilityRole="button"
                                     accessibilityLabel={`${entry.term} ${entry.hint}`}

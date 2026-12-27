@@ -89,7 +89,7 @@ const xTicks = [1, 60, 120, 180];
     <!-- 4 Candidate Stage Cards (migrated from HomePlan.astro and synced with PLANNER_PRESETS) -->
     <ol role="list" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
       {presetCards.map(({ preset, sim, plannerUrl }, i) => (
-        <li class="guide-reveal border-t border-line pt-5 flex flex-col" style={`--d: ${i * 50}ms`}>
+        <li class="guide-reveal border-t border-line pt-5 max-sm:first:border-t-0 max-sm:first:pt-0 flex flex-col" style={`--d: ${i * 50}ms`}>
           <p class="text-sm font-semibold text-inkMuted">{preset.title}</p>
           <h3 class="display text-lg text-ink mt-1.5">{preset.horizonLabel}</h3>
           <p class="mt-4 flex items-baseline gap-1.5">
@@ -103,7 +103,7 @@ const xTicks = [1, 60, 120, 180];
             <li>Haftada <strong>{sim.input.studyDaysPerWeek} gün</strong> · son <strong>{sim.target.reviewOnlyTailDays} gün</strong> tampon</li>
           </ul>
           <p class="mt-4 text-sm text-inkMuted leading-relaxed flex-1">{preset.tip}</p>
-          <div class="mt-4 pt-3 border-t border-lineLight">
+          <div class="mt-2">
             <a href={plannerUrl} class="inline-flex items-center min-h-[2.75rem] text-sm font-semibold text-teal hover:text-tealDark underline underline-offset-4">
               Bu profille planla
             </a>
@@ -149,7 +149,7 @@ const xTicks = [1, 60, 120, 180];
         </dl>
       </div>
 
-      <figure class="lg:col-span-7 border-t border-line pt-5">
+      <figure class="lg:col-span-7">
         <figcaption class="flex flex-wrap items-center justify-between gap-2 text-sm">
           <span class="font-semibold text-ink">Günlük kart sayısı (yeni + tekrar · {H} gün, {P} yeni/gün)</span>
           <span class="guide-legend">

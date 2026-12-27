@@ -70,16 +70,19 @@ import { renderDeckDialogs } from '../../components/decks/renderDeckDialogs';
 
 const VirtualizedDeckRow = React.memo(function VirtualizedDeckRow({
     row,
+    last,
     renderRow,
 }: {
     row: DeckListRowModel;
-    renderRow: (node: DeckTreeNode, isExpanded: boolean, press: DeckRowPress) => React.ReactElement;
+    /** The list's last row, which has no other row to be divided from. */
+    last: boolean;
+    renderRow: (node: DeckTreeNode, isExpanded: boolean, press: DeckRowPress, last: boolean) => React.ReactElement;
 }) {
     // Held per row, so a finger on one name re-renders only that row.
     const [pressed, setPressed] = useState(false);
     return (
         <View>
-            {renderRow(row.node, row.isExpanded, { pressed, onPressedChange: setPressed })}
+            {renderRow(row.node, row.isExpanded, { pressed, onPressedChange: setPressed }, last)}
         </View>
     );
 });
@@ -177,12 +180,14 @@ export default function DecksScreen() {
     const dialogs = renderDeckDialogs({ list, menuActions, styles, l, t, isCompact });
     const { renderNameField, renameDialog, createSubdeckDialog, descriptionEditor } = dialogs;
 
-    const renderVirtualizedRow = useCallback(({ item }: { item: DeckListRowModel }) => (
+    const lastRowIndex = visibleRows.length - 1;
+    const renderVirtualizedRow = useCallback(({ item, index }: { item: DeckListRowModel; index: number }) => (
         <VirtualizedDeckRow
             row={item}
+            last={index === lastRowIndex}
             renderRow={renderDeckRow}
         />
-    ), [renderDeckRow]);
+    ), [lastRowIndex, renderDeckRow]);
     const deckRowKey = useCallback((item: DeckListRowModel) => item.key, []);
     const deckListHeader = useMemo(() => (
         <>
@@ -287,7 +292,7 @@ export default function DecksScreen() {
                 })}
             </AppDialog>
 
-            <DeckListColumnHeaders inset={listInset} />
+            <DeckListColumnHeaders inset={listInset} movable={settings.deckMovementEnabled === true} />
 
             <View
                 style={styles.listWrap}

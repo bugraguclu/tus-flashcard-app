@@ -35,6 +35,7 @@ export function createStyles(colors: ColorScheme) {
         borderBottomWidth: StyleSheet.hairlineWidth,
         borderBottomColor: colors.border,
     },
+    deckRowLast: { borderBottomWidth: 0 },
     deckNameRow: { flexDirection: 'row', alignItems: 'center', minWidth: 0 },
     lockedDeckCard: {
         flexDirection: 'row',

@@ -35,7 +35,7 @@ Ekran yukarıdan aşağıya şu öğelerden oluşmaktadır:
   - alt destesi olan destelerde açma/kapama oku (alt destesi yoksa bu sütun boş kalmaktadır),
   - destenin adı,
   - üç sayı (bkz. [Sayılar ne anlama gelir?](#deck-counts)),
-  - **⠿** taşıma tutamacı,
+  - **Destelerini taşımaya izin ver** ayarı açıksa **⠿** taşıma tutamacı,
   - **•••** deste menüsü.
 - **Alt çubuk:** Ekranın altında yüzen araç çubuğudur. Solda **Kartlarım** ve **Kronometre**, sağda
   **İstatistik** ve **Ayarlar** yer almakta, ortadaki **Ekle** düğmesi deste, filtrelenmiş deste
@@ -205,7 +205,7 @@ taşınabilmektedir. Olmayan üst desteler oluşturulmakta, hedef ad doluysa uyg
 eklenmektedir. Destenin kendi altına, filtrelenmiş veya korumalı TUS destesinin altına taşınması
 reddedilmektedir. Değişiklik **Yeniden adlandır** ile uygulanmaktadır.
 
-**Taşımak:** Başka bir üst desteye veya ana seviyeye taşıma **⠿** tutamacı sürüklenerek yapılmaktadır. Normal bir deste adını yaklaşık 450 ms basılı tutup sürüklemek de aynı işlemi
+**Taşımak:** Taşıma, **Ayarlar › Genel › Desteler › Destelerini taşımaya izin ver** açıldığında kullanılabilmektedir; tutamaçlar da o zaman görünmektedir. Başka bir üst desteye veya ana seviyeye taşıma **⠿** tutamacı sürüklenerek yapılmaktadır. Normal bir deste adını yaklaşık 450 ms basılı tutup sürüklemek de aynı işlemi
 başlatmaktadır:
 
 1. Satırın **⠿** tutamacına dokunulur ve parmak kaldırılmadan sürüklenir.

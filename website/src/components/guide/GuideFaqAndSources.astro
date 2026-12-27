@@ -20,7 +20,9 @@ const helpfulGuides = [
       <h2 id="guide-faq-heading" class="display text-section tracking-tightest text-ink">
         Sık sorulanlar
       </h2>
+      <p class="text-inkMuted leading-relaxed">
         Çalışma süresi, puan hesabı, hedef hatırlama oranı, biriken tekrarlar ve 2027 sınav tarihleriyle ilgili sorular kısaca yanıtlanmaktadır.
+      </p>
       <div class="flex flex-wrap items-center gap-3 pt-1">
         <button
           type="button"
@@ -63,13 +65,13 @@ const helpfulGuides = [
       </div>
 
       <h3 class="sr-only">Uygulama kullanım rehberleri</h3>
-      <ul role="list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
+      <ul role="list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 max-sm:gap-y-4">
         {helpfulGuides.map((g) => (
-          <li>
-            <a href={g.href} class="flex flex-col h-full border-t border-line pt-5 hover:border-tealGraphic transition">
+          <li class="group/guide">
+            <a href={g.href} class="flex flex-col h-full border-t border-line pt-5 max-sm:pt-4 max-sm:group-first/guide:border-t-0 max-sm:group-first/guide:pt-0 hover:border-tealGraphic transition">
               <p class="font-semibold text-ink">{g.title}</p>
               <p class="text-sm text-inkMuted mt-1.5 leading-relaxed">{g.text}</p>
-              <span class="mt-auto pt-3 inline-flex items-center text-sm font-semibold text-teal">Rehberi aç</span>
+              <span class="mt-auto pt-3 inline-flex items-center text-sm font-semibold text-teal max-sm:hidden">Rehberi aç</span>
             </a>
           </li>
         ))}

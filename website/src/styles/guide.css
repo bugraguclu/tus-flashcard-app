@@ -220,6 +220,7 @@ html:has(.guide-toc-bar) {
 
   .guide-table:not(.guide-table-compact) tbody tr:last-child {
     margin-block-end: 0;
+    border-bottom: 0;
   }
 
   .guide-table:not(.guide-table-compact) tbody th[scope="row"] {
@@ -316,6 +317,7 @@ html:has(.guide-toc-bar) {
 
   .guide-table-compact tbody tr:last-child {
     margin-block-end: 0;
+    border-bottom: 0;
   }
 
   .guide-table-compact tbody th[scope="row"] {

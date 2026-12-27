@@ -64,14 +64,13 @@ const cards = tier('study-cards');
 <style>
   .facts {
     display: grid;
-    border-block-start: 1px solid #dde1e4;
   }
   .facts > div {
     display: grid;
     gap: 0.25rem 2rem;
     padding-block: 1.125rem;
-    border-block-end: 1px solid #dde1e4;
   }
+  .facts > div + div { border-block-start: 1px solid #dde1e4; }
   .facts dt { font-weight: 600; color: #24292c; }
   .facts dd { color: #596166; line-height: 1.65; max-inline-size: 44rem; }
   .facts a {

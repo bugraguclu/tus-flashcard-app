@@ -170,9 +170,8 @@ export function createBrowserStyles(colors: ColorScheme, inset = 0) {
         alignItems: 'center',
         gap: Spacing.sm,
         paddingVertical: Spacing.s6,
-        borderBottomWidth: StyleSheet.hairlineWidth,
-        borderBottomColor: colors.borderLight,
     },
+    searchHelpRowDivided: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.borderLight },
     searchHelpTerm: {
         flexShrink: 1,
         color: colors.accent,

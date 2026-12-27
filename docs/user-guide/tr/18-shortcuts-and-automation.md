@@ -245,7 +245,7 @@ Bir metin alanında yazılmıyorken şu tuşlar **Not ekle** dışındaki her ek
 **Not ekle** ekranı imleci ilk alana koymaktadır; Ctrl+Enter (Mac'te Cmd+Enter) notu kaydeder.
 Kısayol listesi **Desteler › ••• › Klavye kısayolları** ile de açılır.
 
-Bir desteyi sürüklemeden taşımak için satırındaki taşıma tutamacına Tab ile gelinir ve ↑ veya ↓
+Bir desteyi sürüklemeden taşımak için, taşıma ayarı açıkken satırındaki taşıma tutamacına Tab ile gelinir ve ↑ veya ↓
 tuşuna basılır; deste kardeşleri arasında bir sıra yukarı veya aşağı gider. Sayı alanlarında ↑ ↓
 değeri birer artırır veya azaltır.
 

@@ -156,6 +156,8 @@ copy them; change them only on the owner's word.
   `ChevronDownIcon`. Text characters (›, ⌄, ×, ✓, ⋮, ＋) are not icons.
 - A group of rows is a `Section` or a `divided` `Card`: the card draws the hairlines between its
   direct children, so pass rows directly (a fragment counts as one child).
+- A hairline stands between two items of a list: none between a heading and the first item, none
+  after the last one, and never two with nothing between them. The site follows the same rule.
 - Sheets are `AppSheet` over `BottomSheetModal`; dialogs are `AppDialog`; neither draws its own
   backdrop colour. A sheet has no close button: its grabber, a pull-down from anywhere outside
   what scrolls or edits text, and the backdrop close it. Dialogs keep their `CloseButton`.

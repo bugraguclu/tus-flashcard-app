@@ -227,6 +227,15 @@ const tools = [
   .plan-count dl { display: grid; gap: .25rem; margin-block-start: .75rem; font-size: .875rem; line-height: 1.6; }
   .plan-count dl div { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .5rem; }
   .plan-count dt { color: #b9ceca; }
+  /* Phones: both exams side by side; their dates and the day counts stand again in the planner below. */
+  @media (max-width: 767px) {
+    .plan-count-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-block-start: 1rem; }
+    .plan-count-list li:not([hidden]) ~ li { border-block-start: 0; padding-block-start: 0; border-inline-start: 1px solid #ffffff26; }
+    .plan-count h3 { font-size: .875rem; }
+    .plan-count-days, .plan-count-date { margin-block-start: .25rem; }
+    .plan-count dl { font-size: .8125rem; gap: .375rem; }
+    .plan-count dl div { flex-direction: column; }
+  }
   @media (min-width: 768px) {
     .plan-count-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
     .plan-count-list li { padding-inline: clamp(1.5rem, 4vw, 4rem); }

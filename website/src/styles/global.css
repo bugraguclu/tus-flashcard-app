@@ -164,8 +164,9 @@ button:disabled { cursor: default; }
 [hidden]:not([hidden="until-found"]) { display: none !important; }
 
 /* ── Modern Native Accordion (<details>/<summary>, MWG accordion guide) ──────── */
-.faq details {
-  border-bottom: 1px solid #dde1e4;
+/* A rule stands between two items; what follows the list brings its own. */
+.faq details + details {
+  border-top: 1px solid #dde1e4;
 }
 
 .faq summary {
@@ -303,6 +304,7 @@ dialog::backdrop {
   text-align: left;
   vertical-align: top;
 }
+.help-table-wrap.border-y tbody tr:last-child > * { border-bottom: 0; }
 .help-prose th { font-weight: 700; background: #f8f9fa; color: #24292c; }
 
 /* ── Accessibility ─────────────────────────────────────────────────────────── */

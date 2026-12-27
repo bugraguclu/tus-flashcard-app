@@ -87,7 +87,7 @@ const colSchema = collectionPage(origin, {
 
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12 space-y-12">
     {groups.map((g) => (
-      <section id={g.id} aria-labelledby={`${g.id}-heading`} class="scroll-mt-24 border-t border-line pt-6 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-x-10 gap-y-4">
+      <section id={g.id} aria-labelledby={`${g.id}-heading`} class="scroll-mt-24 border-t border-line pt-6 first:border-t-0 first:pt-0 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-x-10 gap-y-4">
         <h2 id={`${g.id}-heading`} class="display text-xl text-ink tracking-tight">{g.cat}</h2>
         <ul role="list" class="divide-y divide-lineLight">
           {g.articles.map((art) => (

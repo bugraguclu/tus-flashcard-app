@@ -52,8 +52,8 @@ const legalLinks = FOOTER_LEGAL_IDS.map(page).filter((p) => p.published);
         </ul>
       </div>
       <div class="footer-grid">
-        {columns.map((column, index) => (
-          <nav class="footer-col" aria-labelledby={`footer-${column.id}`} data-footer-col data-first={index === 0 ? '' : undefined}>
+        {columns.map((column) => (
+          <nav class="footer-col" aria-labelledby={`footer-${column.id}`} data-footer-col>
             <h2 id={`footer-${column.id}`}>
               <button type="button" aria-controls={`footer-list-${column.id}`} disabled>
                 {column.label}
@@ -135,13 +135,14 @@ const legalLinks = FOOTER_LEGAL_IDS.map(page).filter((p) => p.published);
   @media (pointer: coarse) {
     .footer-col li a { min-height: 2.75rem; }
   }
-  /* Phones: the columns fold into an accordion; the first one starts open. */
+  /* Phones: the logo and the contact icons share a row, and the columns fold into a closed
+     accordion: the header menu lists the same pages on every page. */
   @media (max-width: 600px) {
     .footer-inner { width: calc(100% - 2.5rem); }
-    .footer-main .footer-inner { padding-block: 5.5rem 2rem; }
-    .footer-top { flex-direction: column; gap: .75rem; }
-    .footer-social { margin-left: -.625rem; }
-    .footer-grid { grid-template-columns: 1fr; gap: 0; margin-top: 1.5rem; }
+    .footer-main .footer-inner { padding-block: 5rem 1.25rem; }
+    .footer-top { gap: .5rem; }
+    .footer-social { gap: 0; margin-right: -.625rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 0; margin-top: 1rem; }
     .footer-col h2 { font-size: 1.125rem; }
     .footer-col h2 button { min-height: 3.25rem; }
     .footer-col h2 button:not(:disabled) i { display: block; }
@@ -172,7 +173,7 @@ const legalLinks = FOOTER_LEGAL_IDS.map(page).filter((p) => p.published);
   const arrange = () => {
     for (const part of columns) {
       part.button.disabled = !phone.matches;
-      if (phone.matches) setOpen(part, part.column.hasAttribute('data-first'));
+      if (phone.matches) setOpen(part, false);
       else {
         part.column.removeAttribute('data-collapsed');
         part.button.removeAttribute('aria-expanded');
