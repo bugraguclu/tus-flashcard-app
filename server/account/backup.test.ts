@@ -47,6 +47,14 @@ function epochOf(path: string): number {
     }
 }
 
+/** Dates the last write to a collection an hour back, as on a server where the run comes later. */
+function settle(collections: SyncCollections, userId: string, at = new Date(Date.now() - 3_600_000)): Date {
+    const path = join(collections.dir, `${userId}.sqlite`);
+    utimesSync(path, at, at);
+    if (existsSync(`${path}-wal`)) utimesSync(`${path}-wal`, at, at);
+    return at;
+}
+
 afterEach(() => {
     for (const store of stores.splice(0)) store.close();
     for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
@@ -74,13 +82,11 @@ describe('server snapshots', () => {
         const { collections, dir, run } = setup();
         collections.get('alice').setUsn(1);
         collections.get('bob').setUsn(1);
+        settle(collections, 'alice');
+        settle(collections, 'bob');
         run();
         expect(run().collectionsCopied).toBe(0);
         collections.get('alice').setUsn(2);
-        const path = join(collections.dir, 'alice.sqlite');
-        const evenLater = new Date(Date.now() + 120_000);
-        utimesSync(path, evenLater, evenLater);
-        if (existsSync(`${path}-wal`)) utimesSync(`${path}-wal`, evenLater, evenLater);
 
         expect(run().collectionsCopied).toBe(1);
         expect(usnOf(join(dir, 'collections', 'alice.sqlite'))).toBe(2);
@@ -127,6 +133,7 @@ describe('server snapshots', () => {
     it('takes a change that arrives while the collection is being copied on the next run', () => {
         const { collections, dir, run } = setup();
         collections.get('alice').setUsn(1);
+        settle(collections, 'alice');
         // A push lands after the copy was read and before it is in place.
         const { prepare } = DatabaseSync.prototype;
         let pushed = false;
@@ -144,6 +151,19 @@ describe('server snapshots', () => {
         }
         expect(pushed).toBe(true);
         expect(usnOf(join(dir, 'collections', 'alice.sqlite'))).toBe(1);
+        run();
+        expect(usnOf(join(dir, 'collections', 'alice.sqlite'))).toBe(2);
+        collections.closeAll();
+    });
+
+    it('takes a change the clock cannot tell from the one just copied', () => {
+        const { collections, dir, run } = setup();
+        collections.get('alice').setUsn(1);
+        const at = settle(collections, 'alice', new Date());
+        run();
+        // The file clock moves in steps of some milliseconds: both writes carry the same time.
+        collections.get('alice').setUsn(2);
+        settle(collections, 'alice', at);
         run();
         expect(usnOf(join(dir, 'collections', 'alice.sqlite'))).toBe(2);
         collections.closeAll();
@@ -176,6 +196,7 @@ describe('server snapshots', () => {
         const { collections, run } = setup();
         collections.get('alice').setUsn(1);
         collections.closeAll();
+        settle(collections, 'alice');
         expect(run().collectionsCopied).toBe(1);
         // Opening makes a new, empty write-ahead log; nothing was written.
         expect(collections.get('alice').usn()).toBe(1);

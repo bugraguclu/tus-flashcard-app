@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { chmod, copyFile, constants, link, mkdir, readdir, rename, rm, stat, utimes } from 'node:fs/promises';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { copyTime } from './backup.ts';
 import type { Logger } from './mailer.ts';
 import { MEDIA_INDEX_FILE, mediaAccountIds } from './mediaStore.ts';
 import { newEpoch, setEpoch } from './syncStore.ts';
@@ -46,7 +47,7 @@ async function place(source: string, target: string): Promise<void> {
     await rename(temporary, target);
 }
 
-/** `at`: when the live index was last written before its files were read; the next run compares with it. */
+/** `at`: the time the next run compares with the live index's (`copyTime`). */
 async function snapshotIndex(source: string, target: string, at: number): Promise<void> {
     const temporary = `${target}.yeni`;
     await rm(temporary, { force: true });
@@ -82,6 +83,7 @@ async function backupAccount(source: string, target: string, result: MediaBackup
     const index = join(source, MEDIA_INDEX_FILE);
     const indexCopy = join(target, MEDIA_INDEX_FILE);
     // A stored file and its index row are written together: an unchanged index means nothing new.
+    const readAt = Date.now();
     const written = await writtenAt(index);
     const copied = await stat(indexCopy).catch(() => null);
     if (copied && Math.abs(written - copied.mtimeMs) < 1) return;
@@ -109,7 +111,7 @@ async function backupAccount(source: string, target: string, result: MediaBackup
         }
     }
     // Last, so an interrupted run is noticed and finished by the next one.
-    await snapshotIndex(index, indexCopy, written);
+    await snapshotIndex(index, indexCopy, copyTime(written, readAt));
 }
 
 export async function runMediaBackup(

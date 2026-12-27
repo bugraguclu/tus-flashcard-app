@@ -2,7 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { createServer, request as httpRequest } from 'node:http';
 import type { IncomingHttpHeaders, Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, truncateSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, truncateSync, utimesSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -13,7 +13,7 @@ import type { Logger } from './mailer.ts';
 import { DEFAULT_MEDIA_QUOTA_BYTES, MediaService, RELEASED_TTL_MS, RELEASE_GRACE_MS } from './media.ts';
 import type { MediaServiceDeps } from './media.ts';
 import { runMediaBackup } from './mediaBackup.ts';
-import { MediaFolders } from './mediaStore.ts';
+import { MEDIA_INDEX_FILE, MediaFolders } from './mediaStore.ts';
 import { SyncService } from './sync.ts';
 import { SyncCollections } from './syncStore.ts';
 import { createClock, createHarness, registration } from './testing.ts';
@@ -310,6 +310,23 @@ describe('backups', () => {
         expect(readdirSync(join(target, 'media'))).toEqual([USER]);
         await run(() => false);
         expect(readdirSync(join(target, 'media'))).toEqual([]);
+    });
+
+    it('takes a file whose arrival the clock cannot tell from the last copy', async () => {
+        const { media, folders, dir } = setup();
+        const at = new Date();
+        // The file clock moves in steps of some milliseconds: both arrivals carry the same time.
+        const arrive = (name: string, bytes: Uint8Array) => {
+            media.claim(USER, PHONE, [file(name, bytes)]);
+            send(media, bytes);
+            const index = join(folders.dir, USER, MEDIA_INDEX_FILE);
+            for (const path of [index, `${index}-wal`]) if (existsSync(path)) utimesSync(path, at, at);
+        };
+        const run = () => runMediaBackup({ dir: join(dir, 'backup'), mediaDir: folders.dir, exists: () => true }, SILENT);
+        arrive('a', randomBytes(400));
+        expect(await run()).toMatchObject({ copied: 1, failures: 0 });
+        arrive('b', randomBytes(500));
+        expect(await run()).toMatchObject({ copied: 1, failures: 0 });
     });
 });
 

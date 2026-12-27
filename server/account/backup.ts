@@ -13,7 +13,8 @@ import { collectionIds, newEpoch, setEpoch } from './syncStore.ts';
  *   <dir>/accounts.sqlite
  *   <dir>/collections/<accountId>.sqlite
  *
- * A collection is copied again only when its file or WAL changed since its last copy. A copy is
+ * A collection is copied again only when its file or WAL changed since its last copy, or was
+ * written just before that copy (`copyTime`). A copy is
  * removed only when both its collection and its account are gone (the account was deleted): one
  * without the other says that something is wrong with the live files, which is when the copies are
  * needed. For the same reason nothing is written over the backup of another account
@@ -89,6 +90,21 @@ function writtenAt(path: string): number {
     return Math.max(modifiedAt(path), walStat && walStat.size > 0 ? walStat.mtimeMs : 0);
 }
 
+/**
+ * How long a write must be over before its time can stand for the file's content. File clocks move
+ * in steps (up to 10 ms on Linux), so a second write right after it can carry the same time.
+ */
+const SETTLED_MS = 1000;
+
+/**
+ * The time a copy carries: when its source was last written before it was read, at `readAt`. A
+ * source written only just then gives the copy an older time, so the next run copies it once more
+ * instead of taking a later write for the one it has.
+ */
+export function copyTime(written: number, readAt: number): number {
+    return readAt - written < SETTLED_MS ? written - SETTLED_MS : written;
+}
+
 function databaseId(path: string): number {
     const db = openExisting(path);
     try {
@@ -141,6 +157,7 @@ export function runBackup({ dir, accountsPath, collectionsDir }: BackupPaths, lo
             const target = join(copies, `${userId}.sqlite`);
             // The copy carries the time its source was last written before it was read, not its own:
             // a push that lands while a large collection is copied is then seen by the next run.
+            const readAt = Date.now();
             const written = writtenAt(source);
             if (Math.abs(written - modifiedAt(target)) < 1) continue;
             try {
@@ -152,7 +169,8 @@ export function runBackup({ dir, accountsPath, collectionsDir }: BackupPaths, lo
                     } finally {
                         copy.close();
                     }
-                    utimesSync(path, written / 1000, written / 1000);
+                    const at = copyTime(written, readAt) / 1000;
+                    utimesSync(path, at, at);
                 });
                 result.collectionsCopied += 1;
             } catch (error) {
