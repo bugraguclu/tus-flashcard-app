@@ -180,6 +180,7 @@ function persistToIdb(): Promise<void> {
                 _saveDirty = false;
                 await idbSave(exportSnapshot(_sqlDb!));
             } while (_saveDirty);
+            setSaveFailing(false);
         } finally {
             _saveInFlight = null;
         }
@@ -187,9 +188,47 @@ function persistToIdb(): Promise<void> {
     return _saveInFlight;
 }
 
+// A save nobody waits for can fail as well: the disk or the site's quota is full, or the browser
+// closed its storage. The app then works on in memory and the next reload loses it all, so the
+// failure is kept as a state the screen shows, and the save is tried again until it succeeds.
+const SAVE_RETRY_FIRST_MS = 5_000;
+const SAVE_RETRY_LONGEST_MS = 60_000;
+let _saveFailing = false;
+let _saveRetryDelay = SAVE_RETRY_FIRST_MS;
+let _saveRetryTimer: ReturnType<typeof setTimeout> | null = null;
+const _saveStateListeners = new Set<() => void>();
+
+function setSaveFailing(failing: boolean): void {
+    if (_saveRetryTimer) {
+        clearTimeout(_saveRetryTimer);
+        _saveRetryTimer = null;
+    }
+    if (failing) {
+        _saveRetryTimer = setTimeout(persistInBackground, _saveRetryDelay);
+        _saveRetryDelay = Math.min(SAVE_RETRY_LONGEST_MS, _saveRetryDelay * 2);
+    } else {
+        _saveRetryDelay = SAVE_RETRY_FIRST_MS;
+    }
+    if (_saveFailing === failing) return;
+    _saveFailing = failing;
+    for (const listener of [..._saveStateListeners]) listener();
+}
+
+/** True while the newest changes are only in this page's memory because saving them failed. */
+export function isWebSaveFailing(): boolean {
+    return _saveFailing;
+}
+
+/** Calls `listener` whenever `isWebSaveFailing` changes; returns the unsubscribe. */
+export function subscribeToWebSaveState(listener: () => void): () => void {
+    _saveStateListeners.add(listener);
+    return () => { _saveStateListeners.delete(listener); };
+}
+
 function persistInBackground(): void {
     void persistToIdb().catch((error) => {
         console.warn('[WebDB] Failed to persist database to IndexedDB:', error);
+        setSaveFailing(true);
     });
 }
 
@@ -223,7 +262,10 @@ function flushPersist(): void {
     if (_idbConnection) {
         try {
             void writeSnapshot(_idbConnection, exportSnapshot(_sqlDb), false)
-                .catch((e) => console.warn('[WebDB] Failed to persist database to IndexedDB:', e));
+                .catch((e) => {
+                    console.warn('[WebDB] Failed to persist database to IndexedDB:', e);
+                    setSaveFailing(true);
+                });
             // A pending explicit flush must still wait for a snapshot containing the latest
             // edits. The independent pagehide write must not clear its queued-save barrier.
             _saveDirty = Boolean(_saveInFlight);
@@ -556,6 +598,12 @@ export function initWebDatabase(): Promise<WebSQLiteDatabase> {
         window.addEventListener('pagehide', flushPersist);
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'hidden') flushPersist();
+        });
+        // Closing the page now would lose what could not be saved, so the browser asks first.
+        window.addEventListener('beforeunload', (event) => {
+            if (!_saveFailing || _writerTakeoverReload) return;
+            event.preventDefault();
+            event.returnValue = '';
         });
 
         return createWrapper(_sqlDb);

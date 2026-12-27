@@ -220,7 +220,11 @@ function validateSearchTerm(term: string): void {
     if (!usesRawValue) validateEscapes(value);
 }
 
+/** Groups inside groups a search may have; every walk of the parsed search recurses once per group. */
+const MAX_GROUP_DEPTH = 100;
+
 function parseExpression(tokens: string[], cursor: { index: number }): SearchNode | null {
+    let depth = 0;
     const primary = (): SearchNode => {
         const token = tokens[cursor.index++];
         if (!token || token === ')' || /^(and|or)$/i.test(token)) throw new SearchSyntaxError('expected a search term');
@@ -229,7 +233,9 @@ function parseExpression(tokens: string[], cursor: { index: number }): SearchNod
         if (negated && /^(and|or)$/i.test(body)) throw new SearchSyntaxError('expected a search term');
         let node: SearchNode;
         if (body === '(') {
+            if (++depth > MAX_GROUP_DEPTH) throw new SearchSyntaxError('too many nested groups');
             const group = or();
+            depth -= 1;
             if (tokens[cursor.index++] !== ')') throw new SearchSyntaxError('unclosed group');
             node = group;
         } else {

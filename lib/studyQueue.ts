@@ -1,4 +1,5 @@
 import { getDB } from './db';
+import { appendAll, smallestOf } from './largeArrays';
 import { getAllSubjects } from './subjects';
 import type { AppSettings, StudyCard } from './types';
 import { getDeckAncestors, type DeckConfig } from './models';
@@ -283,7 +284,7 @@ function loadNewRowsDeckByDeck(
     const rows = whole.length > 0
         ? load('c.queue = 0 AND c.deckId IN (SELECT value FROM json_each(?))', [JSON.stringify(whole)], windowSize)
         : [];
-    if (partial !== null) rows.push(...load('c.queue = 0 AND c.deckId = ?', [partial], room));
+    if (partial !== null) appendAll(rows, load('c.queue = 0 AND c.deckId = ?', [partial], room));
     return rows;
 }
 
@@ -653,9 +654,8 @@ export function getStudyQueue(params: StudyQueueParams): StudyQueueResult {
     }
 
     const aheadDues = learningAhead.map((card) => card.state.dueTime).filter((due) => due > nowMs);
-    const learningComesDueAt = aheadDues.length > 0 || nextLearningDue !== null
-        ? Math.min(...aheadDues, ...(nextLearningDue === null ? [] : [nextLearningDue]))
-        : null;
+    if (nextLearningDue !== null) aheadDues.push(nextLearningDue);
+    const learningComesDueAt = smallestOf(aheadDues);
 
     return {
         cards,

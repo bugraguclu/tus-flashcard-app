@@ -28,6 +28,9 @@ interface ScreenHeaderProps {
 
 const SCREEN_BACK_PROPS: object = Platform.OS === 'web' ? { dataSet: { screenBack: 'true' } } : {};
 
+/** Taps on the back control closer together than this count as one. */
+const SECOND_TAP_MS = 500;
+
 /** The one header of every routed screen and full-screen form. */
 export default function ScreenHeader({
     backAccessibilityLabel,
@@ -42,6 +45,15 @@ export default function ScreenHeader({
     const cramped = useCrampedText();
     const headingRef = useRef<any>(null);
     useOpeningAccessibilityFocus(headingRef);
+    // A second tap while the screen is leaving would go back once more: past the screen before it,
+    // and on the web out of the app.
+    const wentBackAt = useRef(Number.NEGATIVE_INFINITY);
+    const goBack = () => {
+        const now = Date.now();
+        if (Math.abs(now - wentBackAt.current) < SECOND_TAP_MS) return;
+        wentBackAt.current = now;
+        onBack();
+    };
     // Large text gives a long title a second line instead of cutting it.
     const titleLines = useLayoutTextScale() >= 1.15 || cramped ? 2 : 1;
     const foreground = tint?.foreground ?? colors.textPrimary;
@@ -58,7 +70,7 @@ export default function ScreenHeader({
                 // On the web, Escape presses this control (hooks/useWebKeyboardNavigation.ts), as
                 // the back swipe does on iPhone: the screen's own checks (unsaved changes) still run.
                 <View {...SCREEN_BACK_PROPS}>
-                    <IconButton accessibilityLabel={backAccessibilityLabel} onPress={onBack} hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}>
+                    <IconButton accessibilityLabel={backAccessibilityLabel} onPress={goBack} hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}>
                         {leading === 'close'
                             ? <CloseIcon color={tint?.foreground ?? colors.textSecondary} />
                             : <BackIcon color={tint?.foreground ?? colors.accent} />}

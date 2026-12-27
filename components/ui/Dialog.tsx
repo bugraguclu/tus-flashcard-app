@@ -3,6 +3,7 @@ import { KeyboardAvoidingView, Modal, Platform, type StyleProp, StyleSheet, View
 import { Text } from '../AppText';
 import { Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
+import { useLeavingModalTouches } from '../../hooks/useLeavingModalTouches';
 import { DialogActionRowProvider } from './actionRow';
 import { CloseButton } from './Button';
 import { DismissLayer } from './DismissLayer';
@@ -58,6 +59,8 @@ export function AppDialog({
 }: AppDialogProps) {
     const colors = useThemeColors();
     const { l } = useI18n();
+    // A second tap while the dialog fades out must not press its button again.
+    const cardRef = useLeavingModalTouches(visible);
     const spokenClose = closeLabel ?? l('Kapat', 'Close');
     return (
         <Modal
@@ -69,7 +72,7 @@ export function AppDialog({
             statusBarTranslucent
         >
             <KeyboardAvoidingView
-                style={[styles.layer, { backgroundColor: colors.scrim }]}
+                style={[styles.layer, { backgroundColor: colors.scrim, pointerEvents: visible ? 'auto' : 'none' }]}
                 behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             >
                 <DismissLayer
@@ -77,7 +80,7 @@ export function AppDialog({
                     accessibilityLabel={spokenClose}
                     hidden={!dismissOnBackdrop}
                 />
-                <View style={[styles.card, { backgroundColor: colors.bgCard }, cardStyle]} accessibilityViewIsModal>
+                <View ref={cardRef} style={[styles.card, { backgroundColor: colors.bgCard }, cardStyle]} accessibilityViewIsModal>
                     <View style={styles.header}>
                         <Text style={[Type.title, styles.title, { color: colors.textPrimary }]} accessibilityRole="header">
                             {title}

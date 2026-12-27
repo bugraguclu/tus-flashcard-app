@@ -1,4 +1,5 @@
 import type { StudyCard } from './types';
+import { smallestOf } from './largeArrays';
 
 export type ReviewerQueueRefreshActions = {
     refreshImmediately: () => void;
@@ -202,7 +203,7 @@ export function advanceQueueAfterAnswer(input: PostAnswerQueueInput): PostAnswer
     return {
         queue,
         currentCard: queue[0] ?? null,
-        nextLearningDue: futureLearningDue.length > 0 ? Math.min(...futureLearningDue) : null,
+        nextLearningDue: smallestOf(futureLearningDue),
     };
 }
 

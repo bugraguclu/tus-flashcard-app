@@ -43,6 +43,33 @@ describe('installErrorHandlers', () => {
         expect(stored()[0]).toMatchObject({ kind: 'uncaught', fatal: true, count: 1, os: 'iOS 26.1', route: 'davet/[code]' });
     });
 
+    it('keeps the app open once it is on screen, and tells the learner once', async () => {
+        const { order, raise } = nativeGlobals();
+        const { installErrorHandlers, surviveUncaughtErrors } = await import('./errorReporter');
+        installErrorHandlers(false);
+        const notify = vi.fn(() => { throw new Error('no window to show it in'); });
+        const stop = surviveUncaughtErrors(notify);
+        for (let press = 0; press < 5; press++) raise(new Error('button broke'), true);
+        expect(order).toEqual([]);
+        expect(notify).toHaveBeenCalledTimes(1);
+        expect(stored()[0]).toMatchObject({ kind: 'uncaught', fatal: true, count: 5 });
+
+        // A soft error keeps going to React Native, and so does everything after the app is gone.
+        raise(new Error('soft'), false);
+        stop();
+        raise(new Error('startup'), true);
+        expect(order.map((entry) => entry.split(' ')[0])).toEqual(['error', 'fatal']);
+    });
+
+    it('leaves the red box of a development build alone', async () => {
+        const { order, raise } = nativeGlobals();
+        const { installErrorHandlers, surviveUncaughtErrors } = await import('./errorReporter');
+        installErrorHandlers(true);
+        surviveUncaughtErrors(vi.fn());
+        raise(new Error('timeout'), true);
+        expect(order).toHaveLength(1);
+    });
+
     it('listens to promises in a released app and leaves the development handler in place', async () => {
         const { tracker } = nativeGlobals();
         const { installErrorHandlers } = await import('./errorReporter');

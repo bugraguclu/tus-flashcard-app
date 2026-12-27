@@ -409,10 +409,8 @@ function prepareDelimitedImport(text: string, options: ImportOptions): PreparedD
 
     // Honour Anki's column directives: read per-row guids from #guid column and keep the guid/tags
     // columns out of the field mapping. An explicit UI mapping still wins.
-    const maxFieldCount = Math.max(
-        globalNoteType.fields.length,
-        ...(rowNoteTypes ?? []).map((type) => type?.fields.length ?? 0),
-    );
+    const rowTypes = new Set(rowNoteTypes);
+    const maxFieldCount = Math.max(globalNoteType.fields.length, ...[...rowTypes].map((type) => type?.fields.length ?? 0));
     const fieldColumns = options.fieldColumns
         ?? fileDefaults?.fieldColumns
         ?? deriveFieldColumns(maxFieldCount, guidColumn, tagsColumn, deckColumn, notetypeColumn);

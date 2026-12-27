@@ -26,6 +26,9 @@ type FieldProps = Omit<TextInputProps, 'style'> & {
     accessory?: React.ReactNode;
 };
 
+/** One line never needs more; a whole book pasted by mistake would freeze what reads the field. */
+const MAX_LINE_LENGTH = 10_000;
+
 /** The one text field: single or multi-line, filled with the input tone and edged by a hairline. */
 const MONOSPACE = Platform.select({ ios: 'Menlo', default: 'monospace' });
 
@@ -43,6 +46,7 @@ export const TextField = forwardRef<TextInput, FieldProps>(function TextField(
             placeholderTextColor={colors.textMuted}
             selectionColor={colors.accent}
             multiline={multiline}
+            maxLength={multiline ? undefined : MAX_LINE_LENGTH}
             accessibilityHint={error ?? hint ?? undefined}
             aria-invalid={flagged || undefined}
             {...props}
@@ -144,6 +148,7 @@ export const SearchField = forwardRef<TextInput, SearchFieldProps>(function Sear
                 selectionColor={colors.accent}
                 clearButtonMode="while-editing"
                 returnKeyType="search"
+                maxLength={MAX_LINE_LENGTH}
                 autoCorrect={false}
                 // The web build's `/` shortcut looks for this role (hooks/useWebKeyboardNavigation.ts).
                 role="searchbox"

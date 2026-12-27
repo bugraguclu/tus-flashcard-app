@@ -1,6 +1,7 @@
 import { DEFAULT_SETTINGS, FRESH_FSRS_DEFAULT_KEY } from '../settingsStore';
 import { normalizeStopwatchPrefs } from '../stopwatch';
 import { startOfStudyDayMs } from '../reviewLogger';
+import { appendAll } from '../largeArrays';
 import { hashValue } from './syncClock';
 import { modToMs, type Codec, type Encoded, type Groups } from './syncCodecTypes';
 import type { CodecContext } from './syncContext';
@@ -282,7 +283,7 @@ export const settingCodec: Codec = {
                     wanted.delete(entryId);
                 }
             }
-            list.push(...[...wanted.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, entry]) => entry));
+            appendAll(list, [...wanted.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, entry]) => entry));
             next = JSON.stringify(list);
         }
         if (next === null) ctx.db.runSync('DELETE FROM settings WHERE key = ?', id);

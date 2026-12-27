@@ -327,7 +327,7 @@ export function getBrowserRowIdsMatchingText(query: BrowserCardQuery, searchQuer
     // ids, and the figures retrievability is worked out from when it orders the list.
     const foundIds = matchingIds.size <= 400 ? [...matchingIds] : [];
     const foundSql = foundIds.length ? `${where.sql.trim() ? 'AND' : 'WHERE'} c.id IN (${foundIds.map(() => '?').join(', ')})` : '';
-    const rows = db.getAllSync<RetrievabilityInputs & { noteId: number }>(
+    let rows = db.getAllSync<RetrievabilityInputs & { noteId: number }>(
         `SELECT c.id AS cardId, c.noteId AS noteId${byRetrievability ? `,
             c.due AS due, c.ivl AS ivl, ${cardJsonSql('$.odue')} AS odue, ${cardJsonSql('$.ankiData')} AS ankiData` : ''}
          ${BROWSER_FROM}
@@ -338,11 +338,11 @@ export function getBrowserRowIdsMatchingText(query: BrowserCardQuery, searchQuer
     );
     if (byRetrievability) {
         const retrievability = retrievabilityByCard(rows);
-        rows.splice(0, rows.length, ...sortByRetrievability(
+        rows = sortByRetrievability(
             rows.map((row) => ({ ...row, id: row.cardId })),
             (row) => retrievability.get(row.cardId) ?? null,
             query.descending === true,
-        ));
+        );
     }
 
     const matchedNoteIds = new Set<number>();

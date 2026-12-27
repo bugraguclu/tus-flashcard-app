@@ -122,13 +122,43 @@ function decodeWindows1254(bytes: Uint8Array): string {
     return fromCodeUnits(units);
 }
 
+/** Thrown for a file that is not text: a photo, a PDF, a Word or Excel file, an Anki package. */
+export const NOT_A_TEXT_FILE = 'NOT_A_TEXT_FILE';
+
+/** The start of a file that decides whether it is text. */
+const SNIFF_LENGTH = 65_536;
+
+/**
+ * Refuse a file that is not text, whatever its name says. A photo renamed to .txt otherwise reads
+ * as Windows-1254 and becomes notes full of random characters. Zip files (Anki packages, Word and
+ * Excel) and PDFs say what they are in their first characters; anything else binary is full of
+ * control characters, which text has none of but tabs, line ends, separators and a final Ctrl-Z.
+ */
+export function assertText(text: string): void {
+    const length = Math.min(text.length, SNIFF_LENGTH);
+    let controls = 0;
+    for (let index = 0; index < length; index++) {
+        const code = text.charCodeAt(index);
+        if (code < 0x09 || (code > 0x0d && code < 0x1a) || code === 0x1b) controls += 1;
+    }
+    if (text.startsWith('PK\u0003\u0004') || text.startsWith('%PDF-') || controls > length * 0.02) {
+        throw new Error(NOT_A_TEXT_FILE);
+    }
+}
+
 /**
  * Decode a text file: by its byte-order mark when it has one, as UTF-8 when the bytes are
  * well-formed UTF-8, and otherwise as Windows-1254, the code page a Turkish Windows writes. A
  * Western European file (Windows-1252) reads the same there except for six rarely used letters.
- * A leading byte-order mark is not part of the text.
+ * A leading byte-order mark is not part of the text. A file that is not text at all is refused.
  */
 export function decodeTextFileBytes(bytes: Uint8Array): DecodedTextFile {
+    const decoded = decodeBytes(bytes);
+    assertText(decoded.text);
+    return decoded;
+}
+
+function decodeBytes(bytes: Uint8Array): DecodedTextFile {
     if (bytes[0] === 0xff && bytes[1] === 0xfe) return { text: decodeUtf16(bytes, 2, true), encoding: 'utf-16le' };
     if (bytes[0] === 0xfe && bytes[1] === 0xff) return { text: decodeUtf16(bytes, 2, false), encoding: 'utf-16be' };
 

@@ -69,7 +69,9 @@ with `E2E_ACCOUNT_PORT=4592` (the account server takes the port below it) and `E
   plans. The page's clock is Playwright's, so 45 minutes pass at once.
 - `robustness.spec.ts`: a card that is gone, a link to a deleted deck, a damaged package, the answer
   of a long card scrolled into view, a new study day on a screen left open, and the 320 pt iPhone
-  (dock captions, a note type's field buttons, and no cut or broken label at the largest text size).
+  (dock captions, a note type's field buttons, and no cut or broken label at the largest text size),
+  impatient taps on create and save buttons, a photo renamed to `.txt`, and searches that would freeze
+  the app.
 - `recovery.spec.ts`: a damaged collection in the browser, replaced by a backup after a confirmation
   and kept as it was when the chosen file is no backup.
 - `account.spec.ts`: a refused and an accepted sign-in, and sync between two browsers.

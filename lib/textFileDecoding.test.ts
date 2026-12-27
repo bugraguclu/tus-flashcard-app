@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { decodeTextFileBytes } from './textFileDecoding';
+import { decodeTextFileBytes, NOT_A_TEXT_FILE } from './textFileDecoding';
 import { parseDelimited } from './importDelimited';
 
 const TURKISH = 'Çölyak;İnce bağırsak\r\nIŞIK refleksi;ğüşıöç ĞÜŞİÖÇ\r\n';
@@ -59,5 +59,23 @@ describe('decodeTextFileBytes', () => {
         const text = 'ışık;gölge\n'.repeat(20_000);
         expect(decodeTextFileBytes(new TextEncoder().encode(text)).text).toBe(text);
         expect(decodeTextFileBytes(windows1254(text)).text).toBe(text);
+    });
+
+    it('refuses a photo, a package, a PDF or an empty-looking binary renamed to .txt', () => {
+        let seed = 1;
+        const noise = Array.from({ length: 5_000 }, () => { seed = (seed * 48_271) % 2_147_483_647; return seed & 0xff; });
+        const ascii = (text: string) => [...text].map((char) => char.charCodeAt(0));
+        for (const bytes of [
+            [0xff, 0xd8, 0xff, 0xe0, ...noise],
+            [...ascii('PK\u0003\u0004'), 0x14, 0, ...ascii('collection.anki21b'), ...noise],
+            [...ascii('%PDF-1.7\n%'), 0xe2, 0xe3, 0xcf, 0xd3, ...ascii('\n1 0 obj << /Type /Catalog >>'.repeat(200))],
+            new Array(1_000).fill(0),
+        ]) expect(() => decodeTextFileBytes(new Uint8Array(bytes))).toThrow(NOT_A_TEXT_FILE);
+    });
+
+    it('keeps text with a stray control character, an old end-of-file mark or no content', () => {
+        const text = `${'kalp\tpompa\u001f damar\n'.repeat(20)}\u0000\u001a`;
+        expect(decodeTextFileBytes(new TextEncoder().encode(text)).text).toBe(text);
+        expect(decodeTextFileBytes(new Uint8Array(0)).text).toBe('');
     });
 });

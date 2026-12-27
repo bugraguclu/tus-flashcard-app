@@ -45,25 +45,57 @@ function escapeRegExp(value: string): string {
 }
 
 /**
- * A search value as a regex source: `*` is any run, `_` any one character, and a backslash makes
- * the next character literal (`\*`, `\_`, `\\`, `\"`, `\:`, `\(`, `\)`, `\-`). A lone trailing
+ * The pieces of a search value between its `*` wildcards (any run of characters), each as a regex
+ * source: `_` is any one character, and a backslash makes the next character literal (`\*`, `\_`, `\\`, `\"`, `\:`, `\(`, `\)`, `\-`). A lone trailing
  * backslash stays a literal backslash.
  */
-function globRegexSource(value: string): string {
+function globSegments(value: string): string[] {
+    const segments: string[] = [];
     let source = '';
     for (let i = 0; i < value.length; i++) {
         const ch = value[i];
         if (ch === '\\' && i + 1 < value.length) {
             source += escapeRegExp(value[++i]);
         } else if (ch === '*') {
-            source += '.*';
+            segments.push(source);
+            source = '';
         } else if (ch === '_') {
             source += '.';
         } else {
             source += escapeRegExp(ch);
         }
     }
-    return source;
+    return [...segments, source];
+}
+
+/**
+ * Tests a wildcard pattern piece by piece, each at the first place it fits after the one before.
+ * One regex with a `.*` per wildcard gives the same answer, but on a long field without a match it
+ * tries every combination: `*e*a*i*r*z` took minutes on one 5,000-character note.
+ */
+function segmentMatcher(segments: string[], anchored: boolean, flags: string): (value: string) => boolean {
+    if (segments.length === 1) {
+        const regex = new RegExp(anchored ? `^(?:${segments[0]})$` : segments[0], flags);
+        return (value) => regex.test(value);
+    }
+    const last = segments.length - 1;
+    const pieces = segments.flatMap((segment, index) => {
+        const source = `${anchored && index === 0 ? '^' : ''}(?:${segment})${anchored && index === last ? '$' : ''}`;
+        // An empty piece fits anywhere; only the anchors of a pattern that starts or ends with text matter.
+        return segment === '' ? [] : [new RegExp(source, `${flags}g`)];
+    });
+    return (value) => fitsInOrder(pieces, value);
+}
+
+/** Each piece (a global regex) at the first place it fits after the one before. */
+function fitsInOrder(pieces: RegExp[], value: string): boolean {
+    let from = 0;
+    for (const piece of pieces) {
+        piece.lastIndex = from;
+        if (!piece.test(value)) return false;
+        from = piece.lastIndex;
+    }
+    return true;
 }
 
 /** The value with its escapes removed, for terms that compare text literally. */
@@ -89,15 +121,14 @@ export interface GlobOptions {
     textCase?: boolean;
 }
 
-/** A folded `*`/`_` matcher over one value. The pattern keeps its escapes (see globRegexSource). */
+/** A folded `*`/`_` matcher over one value. The pattern keeps its escapes (see globSegments). */
 export function globMatcher(pattern: string, options: GlobOptions): (value: string) => boolean {
     const normalize = (text: string) => {
         const normalized = options.noCombining ? withoutCombining(text) : text.normalize('NFC');
         return options.textCase ? foldSearchCase(normalized) : normalized;
     };
-    const source = globRegexSource(normalize(pattern));
-    const regex = new RegExp(options.anchored ? `^(?:${source})$` : source, options.textCase ? 'su' : 'isu');
-    return (value) => regex.test(normalize(value));
+    const matches = segmentMatcher(globSegments(normalize(pattern)), options.anchored, options.textCase ? 'su' : 'isu');
+    return (value) => matches(normalize(value));
 }
 
 /**
@@ -106,14 +137,16 @@ export function globMatcher(pattern: string, options: GlobOptions): (value: stri
  */
 export function hierarchicalGlobMatcher(pattern: string, noCombining = false): (value: string) => boolean {
     const normalize = noCombining ? withoutCombining : (text: string) => text.normalize('NFC');
-    const source = globRegexSource(normalize(pattern));
-    const regex = new RegExp(`^(?:${source})(?:::.*)?$`, 'isu');
+    const segments = globSegments(normalize(pattern));
+    const matchesName = segmentMatcher(segments, true, 'isu');
+    const matchesNested = segmentMatcher([...segments.slice(0, -1), `${segments[segments.length - 1]}::`, ''], true, 'isu');
     // Deck and tag names repeat across every card of a scan; each distinct name is folded once.
     const verdicts = new Map<string, boolean>();
     return (value) => {
         let verdict = verdicts.get(value);
         if (verdict === undefined) {
-            verdict = regex.test(normalize(value));
+            const name = normalize(value);
+            verdict = matchesName(name) || matchesNested(name);
             if (verdicts.size < 50_000) verdicts.set(value, verdict);
         }
         return verdict;
@@ -169,6 +202,10 @@ export function withoutClozeMarkup(value: string): string {
  * and field separators, so `w:kalp*böbrek` can match text from two fields of the same note.
  */
 export function wordMatcher(pattern: string): (value: string) => boolean {
-    const regex = ankiRegex(`\\b${globRegexSource(pattern)}\\b`);
-    return (value) => regex.test(value.normalize('NFC'));
+    const segments = globSegments(pattern);
+    segments[0] = `\\b${segments[0]}`;
+    segments[segments.length - 1] += '\\b';
+    const pieces = segments.filter(Boolean).map((segment) => ankiRegex(segment, { global: true }));
+    // A wildcard stays inside its line, so each line is one place to look.
+    return (value) => value.normalize('NFC').split(/[\n\r\u2028\u2029]/).some((line) => fitsInOrder(pieces, line));
 }

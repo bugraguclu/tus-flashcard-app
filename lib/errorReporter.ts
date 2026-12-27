@@ -65,6 +65,42 @@ interface ErrorGlobals {
     __tusErrorHandlersInstalled?: boolean;
 }
 
+/** How often the learner is told: a timer that keeps failing must not stack one alert on another. */
+const SURVIVED_NOTICE_INTERVAL_MS = 30_000;
+
+let onSurvivedError: (() => void) | null = null;
+let lastSurvivedNoticeAt = Number.NEGATIVE_INFINITY;
+
+/**
+ * Keeps a released iPhone app open when a press, a timer or a callback fails, once the app is on
+ * screen. React Native ends the app for any such error, so one broken button closed it in the
+ * middle of a card. The error is still logged, and `notify` tells the learner that what they asked
+ * for did not happen.
+ *
+ * This is safe because these errors leave the screen as it was: every write runs in a transaction
+ * that rolls back before the error gets here, and a screen that fails to draw never comes this way
+ * (React hands it to `AppErrorBoundary`, or to React Native directly). Before startup has finished
+ * nothing is registered, and the app still closes rather than hang on its launch image.
+ */
+export function surviveUncaughtErrors(notify: () => void): () => void {
+    onSurvivedError = notify;
+    return () => { if (onSurvivedError === notify) onSurvivedError = null; };
+}
+
+/** True when the error was dealt with here and the app may go on. */
+function survive(): boolean {
+    if (!onSurvivedError) return false;
+    const now = Date.now();
+    if (Math.abs(now - lastSurvivedNoticeAt) < SURVIVED_NOTICE_INTERVAL_MS) return true;
+    lastSurvivedNoticeAt = now;
+    try {
+        onSurvivedError();
+    } catch {
+        // The notice is a courtesy; failing to show it is no reason to close the app.
+    }
+    return true;
+}
+
 function installNativeHandlers(globals: ErrorGlobals, development: boolean): void {
     const errorUtils = globals.ErrorUtils;
     if (errorUtils) {
@@ -72,6 +108,8 @@ function installNativeHandlers(globals: ErrorGlobals, development: boolean): voi
         errorUtils.setGlobalHandler((error, isFatal) => {
             // First, because React Native's own handler ends the app on a fatal error.
             errorLog.record(error, { kind: 'uncaught', fatal: isFatal === true });
+            // Development keeps its red box.
+            if (isFatal && !development && survive()) return;
             previous?.(error, isFatal);
         });
     }

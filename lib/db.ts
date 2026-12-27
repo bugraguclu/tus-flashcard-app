@@ -8,6 +8,7 @@ import { Platform } from 'react-native';
 import { ankiFilteredOrderFromLegacy } from './filteredDeckOptions';
 import { translateActive } from './i18n';
 import { openFtsSafeDatabaseSync } from './sqliteOpenOptions';
+import { tolerateFinishedRollback } from './sqliteRollback';
 import { installCaptureIfEnabled } from './sync/syncDb';
 
 // Both expo-sqlite and the web wrapper implement this surface, so callers never
@@ -31,9 +32,9 @@ export function getDB(): DBHandle {
             if (!webDb) {
                 throw new Error('Web database not initialized. Call initWebDb() first.');
             }
-            _db = webDb;
+            _db = tolerateFinishedRollback(webDb);
         } else {
-            _db = openFtsSafeDatabaseSync('tus_flashcard.db');
+            _db = tolerateFinishedRollback(openFtsSafeDatabaseSync('tus_flashcard.db'));
         }
     }
     return _db;
@@ -43,7 +44,7 @@ export function getDB(): DBHandle {
 export async function initWebDb(): Promise<void> {
     if (Platform.OS !== 'web') return;
     const { initWebDatabase } = require('./webDb') as typeof import('./webDb');
-    _db = await initWebDatabase();
+    _db = tolerateFinishedRollback(await initWebDatabase());
 }
 
 /** Native writes commit synchronously; web Save actions must also await IndexedDB. */
@@ -51,6 +52,20 @@ export async function flushDatabaseWrites(): Promise<void> {
     if (Platform.OS !== 'web') return;
     const { flushWebDatabase } = require('./webDb') as typeof import('./webDb');
     await flushWebDatabase();
+}
+
+/** Whether the web app's changes are only in memory because saving them failed. Always false on native. */
+export function isSavingFailing(): boolean {
+    if (Platform.OS !== 'web') return false;
+    const { isWebSaveFailing } = require('./webDb') as typeof import('./webDb');
+    return isWebSaveFailing();
+}
+
+/** Calls `listener` when `isSavingFailing` changes; returns the unsubscribe. */
+export function subscribeToSaveState(listener: () => void): () => void {
+    if (Platform.OS !== 'web') return () => undefined;
+    const { subscribeToWebSaveState } = require('./webDb') as typeof import('./webDb');
+    return subscribeToWebSaveState(listener);
 }
 
 /** Whether this client persists changes. Always true on native; on web only the elected writer tab does. */
@@ -105,7 +120,7 @@ export async function replaceDamagedCollection(fill: () => Promise<void>): Promi
     const previous = _db;
     try {
         await replaceDamagedWebDatabase(async (db) => {
-            _db = db;
+            _db = tolerateFinishedRollback(db);
             initDB();
             await fill();
         });

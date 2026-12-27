@@ -62,3 +62,9 @@ it('keeps default deck id 1 available after deleting its contents', () => {
  expect(getDeck(1)?.name).toBe('Renamed Default');
  expect(getDeck(2)?.name).toBe('Renamed Default::Child');
 });
+
+it('gives a name to a deck pasted with only invisible characters', () => {
+ expect(createDeck('\u200b\u2060').name).toBe('blank');
+ expect(createDeck('Kalp::\ufeff').name).toBe('Kalp::blank');
+ expect(createDeck('Aile 👨‍👩‍👧').name).toBe('Aile 👨‍👩‍👧');
+});

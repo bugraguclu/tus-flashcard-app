@@ -2,6 +2,7 @@ import type { DeckConfig } from './models';
 import type { StudyCard } from './types';
 import { ymdToLocalDayNumber } from './ankiState';
 import { ankiFnvHash } from './ankiSortKeys';
+import { smallestOf } from './largeArrays';
 import { intersperseEvenly } from './queueBuild';
 
 /**
@@ -204,13 +205,13 @@ export function serveFilteredDeckCards(cards: readonly StudyCard[], options: Fil
             ...studiedAhead.map((slot) => slot.card),
         ],
         mainQueue: { start: learningNow.length, end: learningNow.length + mainCards.length },
-        learningComesDueAt: notDueYet.length > 0 ? Math.min(...notDueYet) : null,
+        learningComesDueAt: smallestOf(notDueYet),
         stats: {
             newCount: newCards.length,
             learningCount: learningNow.length + learningAhead.length + studiedAhead.length + dayCards.length,
             reviewCount: reviewCards.length,
         },
-        nextLearningDue: waiting.length > 0 ? Math.min(...waiting.map((slot) => slot.due)) : null,
+        nextLearningDue: smallestOf(waiting.map((slot) => slot.due)),
         waitingCount: waiting.length + dayWaiting.length,
     };
 }

@@ -5,7 +5,7 @@
  */
 
 import { Platform } from 'react-native';
-import { decodeTextFileBytes } from './textFileDecoding';
+import { assertText, decodeTextFileBytes, NOT_A_TEXT_FILE } from './textFileDecoding';
 
 // The classic file-system API moved to `expo-file-system/legacy` in SDK 54.
 type LegacyFileSystem = typeof import('expo-file-system/legacy');
@@ -74,9 +74,12 @@ export async function readUriTextFile(uri: string, maxBytes?: number): Promise<s
         try {
             const text = await readUriText(uri, maxBytes);
             // UTF-16 without a byte-order mark passes as UTF-8 full of NUL characters.
-            if (!text.includes('\u0000')) return text;
+            if (!text.includes('\u0000')) {
+                assertText(text);
+                return text;
+            }
         } catch (error) {
-            if (error instanceof Error && error.message === 'FILE_TOO_LARGE') throw error;
+            if (error instanceof Error && (error.message === 'FILE_TOO_LARGE' || error.message === NOT_A_TEXT_FILE)) throw error;
         }
     }
     return decodeTextFileBytes(await readUriBytes(uri, maxBytes)).text;

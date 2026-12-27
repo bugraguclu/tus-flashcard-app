@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import {
     ActivityIndicator,
     Appearance,
@@ -24,7 +24,15 @@ import { useAccount } from '../../contexts/AccountContext';
 import { useAppSettings, useStartupStatus } from '../../contexts/AppContext';
 import { useSystemI18n } from '../../hooks/useI18n';
 import { errorLog } from '../../lib/errorReporter';
-import { initWebDb, isDamagedDatabaseError, isPrimaryTab, isStorageReadError } from '../../lib/db';
+import {
+    flushDatabaseWrites,
+    initWebDb,
+    isDamagedDatabaseError,
+    isPrimaryTab,
+    isSavingFailing,
+    isStorageReadError,
+    subscribeToSaveState,
+} from '../../lib/db';
 import { textSizeMultiplier } from '../../lib/textScale';
 import { userFacingErrorMessage } from '../../lib/userFacingError';
 import { errorStyles } from './AppErrorBoundary';
@@ -117,8 +125,23 @@ export function WebDbGate({ children }: { children: React.ReactNode }) {
             {Platform.OS === 'web' && !isPrimaryTab() && (
                 <SecondaryTabNotice message={t('root.secondaryTab')} />
             )}
+            {Platform.OS === 'web' ? <SaveFailureNotice /> : null}
             {children}
         </>
+    );
+}
+
+/** Says that the latest changes are only in this page's memory, for as long as that is so. */
+function SaveFailureNotice() {
+    const { t } = useSystemI18n();
+    const failing = useSyncExternalStore(subscribeToSaveState, isSavingFailing, () => false);
+    if (!failing) return null;
+    return (
+        <SecondaryTabNotice
+            message={t('root.saveFailing')}
+            // A retry that fails again leaves the line where it is.
+            action={{ label: t('common.retry'), onPress: () => { void flushDatabaseWrites().catch(() => undefined); } }}
+        />
     );
 }
 

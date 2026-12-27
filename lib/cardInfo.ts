@@ -4,6 +4,7 @@
  */
 import type { SupportedLocale } from './i18n';
 import { formatPercent } from './statsPresentation';
+import { largestOf } from './largeArrays';
 import type { AnkiCard } from './models';
 import { filteredCardAtHome } from './filteredCardHome';
 
@@ -42,7 +43,7 @@ export function answeredEntries<T extends LogEntry>(log: readonly T[]): T[] {
 /** When the card was last answered, from its log; the card's own stamp only when it has no log. */
 export function lastAnsweredAt(log: readonly LogEntry[], card: Pick<AnkiCard, 'lastReview'>): number | null {
     const answered = answeredEntries(log);
-    if (answered.length > 0) return Math.max(...answered.map((entry) => entry.id));
+    if (answered.length > 0) return largestOf(answered.map((entry) => entry.id));
     return log.length === 0 && card.lastReview ? card.lastReview : null;
 }
 

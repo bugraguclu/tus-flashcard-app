@@ -178,3 +178,108 @@ test.describe('the smallest iPhone screen (320 pt, Display Zoom)', () => {
         }
     });
 });
+
+/** An impatient finger: twice before the screen can answer, then again while it is leaving. */
+async function hammer(page: import('@playwright/test').Page, button: import('@playwright/test').Locator): Promise<void> {
+    await expect(button).toBeEnabled();
+    const box = (await button.boundingBox())!;
+    await button.evaluate((element: HTMLElement) => { element.click(); element.click(); });
+    for (let tap = 0; tap < 2; tap += 1) {
+        await page.waitForTimeout(60);
+        await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    }
+    await settle(page);
+}
+
+test.describe('impatient taps', () => {
+    test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+
+    test('go back one screen, not out of the app', async ({ page }) => {
+        await startFresh(page);
+        await visible(page.getByText('İstatistik', { exact: true })).click();
+        await hammer(page, visible(page.locator('[data-screen-back] button')));
+        await expect(visible(page.getByLabel('Anatomi destesini çalış'))).toBeVisible();
+    });
+
+    test('make one filtered deck, one note type and one note', async ({ page }) => {
+        await startFresh(page);
+        await visible(page.getByLabel('Ekle', { exact: true })).click();
+        await visible(page.getByRole('menuitem', { name: 'Filtrelenmiş deste oluştur', exact: true })).click();
+        await visible(page.getByLabel('Deste adı', { exact: true })).fill('Oturum');
+        await visible(page.getByLabel(/arama/i)).fill('deck:"Temel Bilimler::Anatomi"');
+        await hammer(page, visible(page.getByRole('button', { name: 'Oluştur', exact: true })));
+        await page.goto('/decks');
+        await expect(visible(page.getByLabel('Oturum destesini çalış'))).toBeVisible();
+        await expect(page.getByLabel(/^Oturum.+ destesini çalış$/)).toHaveCount(0);
+
+        await page.goto('/note-types');
+        await visible(page.getByLabel('Yeni not türü ekle')).click();
+        await visible(page.getByRole('button', { name: 'Ekle: Temel', exact: true })).click();
+        await visible(page.getByLabel('Yeni not türünün adı')).fill('Aceleci');
+        await hammer(page, visible(page.getByLabel('Not türünü oluştur')));
+        await page.goto('/note-types');
+        await expect(visible(page.getByRole('button', { name: /^Aceleci/ }))).toBeVisible();
+        await expect(page.getByRole('button', { name: /^Aceleci/ }).locator('visible=true')).toHaveCount(1);
+
+        await page.goto('/editor');
+        await writeField(page, 'Ön yaz…', 'Aceleyle yazılan soru');
+        await writeField(page, 'Arka yaz…', 'Cevap');
+        await hammer(page, visible(page.getByLabel('Notu kaydet')));
+        await page.goto('/browser');
+        await expect(visible(page.getByText('45 kart', { exact: true }))).toBeVisible();
+    });
+});
+
+test('import: a photo renamed to .txt is refused instead of becoming notes', async ({ page }) => {
+    const file = path.join(folder, 'notlarim.txt');
+    let seed = 1;
+    const noise = Array.from({ length: 4_000 }, () => { seed = (seed * 48_271) % 2_147_483_647; return seed & 0xff; });
+    writeFileSync(file, Buffer.from([0xff, 0xd8, 0xff, 0xe0, ...noise]));
+    await startFresh(page);
+    await settle(page);
+    await page.goto('/import');
+    const [chooser] = await Promise.all([
+        page.waitForEvent('filechooser'),
+        visible(page.getByRole('button', { name: 'Dosya seç' })).click(),
+    ]);
+    await chooser.setFiles(file);
+    await expect(appDialog(page, 'Hata')).toContainText('Bu bir metin dosyası değil');
+});
+
+test('browser: a search that could run forever is refused, and the next one works', async ({ page }) => {
+    await startFresh(page);
+    await settle(page);
+    await page.goto('/browser');
+    const field = visible(page.getByPlaceholder('Kartlarda ara'));
+    for (const search of ['"re:^(a|a)*$"', '('.repeat(5_000)]) {
+        await field.fill(search);
+        await expect(visible(page.getByText(/Sorgudaki terimleri, tırnakları ve parantezleri kontrol et/))).toBeVisible();
+    }
+    await field.fill('hCG');
+    await expect(page.getByText(/Sorgudaki terimleri, tırnakları/).locator('visible=true')).toHaveCount(0);
+    await expect(page.getByText('44 kart', { exact: true }).locator('visible=true')).toHaveCount(0);
+});
+
+test('a full disk: the app says changes are not being saved, and saves them once there is room', async ({ page }) => {
+    await page.addInitScript(() => {
+        const put = IDBObjectStore.prototype.put;
+        IDBObjectStore.prototype.put = function (...args: Parameters<typeof put>) {
+            if ((window as unknown as { diskFull?: boolean }).diskFull) throw new DOMException('full', 'QuotaExceededError');
+            return put.apply(this, args);
+        };
+    });
+    await startFresh(page);
+    await settle(page);
+    await page.evaluate(() => { (window as unknown as { diskFull?: boolean }).diskFull = true; });
+    await visible(page.getByLabel('Ekle', { exact: true })).click();
+    await visible(page.getByRole('menuitem', { name: 'Deste oluştur', exact: true })).click();
+    await visible(page.getByLabel('Deste adı')).fill('Nöroloji');
+    await visible(page.getByRole('button', { name: 'Oluştur', exact: true })).click();
+    const notice = page.getByText(/Son değişikliklerin bu tarayıcıya kaydedilemedi/).locator('visible=true');
+    await expect(notice).toHaveCount(1);
+    await page.evaluate(() => { (window as unknown as { diskFull?: boolean }).diskFull = false; });
+    await visible(page.getByRole('button', { name: 'Tekrar dene' })).click();
+    await expect(notice).toHaveCount(0);
+    await page.reload();
+    await expect(visible(page.getByLabel('Nöroloji destesini çalış'))).toBeVisible();
+});

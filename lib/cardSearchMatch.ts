@@ -124,6 +124,11 @@ type Predicate = (card: CardSearchContext) => boolean;
 const UNKNOWN: TermTest = () => undefined;
 function invalidTerm(term: string): never { throw new SearchSyntaxError(term); }
 
+/** A page of text pasted into the search box still searches; a whole book is refused. */
+const MAX_TERM_LENGTH = 20_000;
+/** Lists of ids the app writes itself, which grow with the selection. */
+const ID_LIST_TERM = /^"?(?:nid|cid|did|mid):/i;
+
 const DAY_MS = 86_400_000;
 
 function numericComparison(op: string, value: number): (candidate: number) => boolean {
@@ -594,7 +599,11 @@ export function compileCardSearch(
     if (!parsed) return { matcher: null, needs };
 
     const test = foldSearchNode<TermTest>(parsed, {
-        term: (text) => predicateForTerm(text, options, needs),
+        term: (text) => {
+            // A regex engine refuses a pattern of this size, and not before it is first used.
+            if (text.length > MAX_TERM_LENGTH && !ID_LIST_TERM.test(text)) return invalidTerm('term too long');
+            return predicateForTerm(text, options, needs);
+        },
         not: (child) => (card) => {
             const verdict = child(card);
             return verdict === undefined ? undefined : !verdict;

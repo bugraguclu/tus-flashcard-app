@@ -29,7 +29,7 @@ import { useStopwatchActivitySync } from '../hooks/useStopwatchActivitySync';
 import { useStopwatchReminderSync } from '../hooks/useStopwatchReminderSync';
 import { useStudyWidget } from '../hooks/useStudyWidget';
 import { externalActionRoute } from '../lib/externalActionRoute';
-import { setErrorLogRoute } from '../lib/errorReporter';
+import { setErrorLogRoute, surviveUncaughtErrors } from '../lib/errorReporter';
 import PageTitle, { PageTitleLocaleContext, usePageTitleLocale } from '../components/PageTitle';
 import { attachIncomingUrlHandler, incomingUrlNavigation, startIncomingUrls } from '../lib/incomingUrl';
 import { externalLinkRejectionText } from '../lib/externalLinkRejection';
@@ -108,6 +108,12 @@ function AppStack() {
     // the collection is open nothing may be opened over that screen (or write beside a migration).
     const startupSucceeded = !isLoading && !startupError;
     const launchRedirectDone = useLaunchRedirectDone();
+
+    // From here on one failing button or timer says so instead of closing the app.
+    useEffect(() => {
+        if (!startupSucceeded) return undefined;
+        return surviveUncaughtErrors(() => showAlert(t('root.actionFailedTitle'), t('root.actionFailedMessage')));
+    }, [startupSucceeded, t]);
 
     // The page's own chrome — scroll bars, native date and time inputs, the mobile address bar and
     // an installed app's title bar — follows the app's Light/Dark/System choice, as UIKit does on

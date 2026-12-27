@@ -27,6 +27,7 @@ import {
 import { buildTextImportOptions, type ColumnMapping } from '../lib/importTextOptions';
 import { alert, confirmAsync } from '../lib/confirm';
 import { assertKnownFileSize, readUriBytes, readUriTextFile } from '../lib/files';
+import { NOT_A_TEXT_FILE } from '../lib/textFileDecoding';
 import { useAppSettings, useCatalogStatus, useCollectionInvalidation } from '../contexts/AppContext';
 import {
     importDelimitedNotes,
@@ -277,9 +278,13 @@ export default function ImportScreen() {
         console.warn('[Import] file read failed:', error);
         const tooLarge = error instanceof Error
             && (error.message === 'IMPORT_TEXT_TOO_LARGE' || error.message === 'FILE_TOO_LARGE');
+        const notText = error instanceof Error && error.message === NOT_A_TEXT_FILE;
         alert(
             t('common.error'),
-            tooLarge
+            notText ? l(
+                'Bu bir metin dosyası değil. Excel, Word veya PDF dosyasını önce .csv ya da .txt olarak kaydet. Anki destesiyse dosya adının sonunu .apkg yap.',
+                'This is not a text file. Save an Excel, Word or PDF file as .csv or .txt first. If it is an Anki deck, make its name end in .apkg.',
+            ) : tooLarge
                 ? l(
                     `Dosya çok büyük. Paketler en fazla ${MAX_APKG_BYTES / MIB} MB, metin dosyaları en fazla ${MAX_TEXT_BYTES / MIB} MB olabilir.`,
                     `The file is too large. Packages can be up to ${MAX_APKG_BYTES / MIB} MB and text files up to ${MAX_TEXT_BYTES / MIB} MB.`,

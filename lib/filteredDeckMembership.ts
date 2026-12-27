@@ -1,5 +1,6 @@
 /** Fixed virtual membership; no scheduler units are reinterpreted or stored on the card. */
 import { getDB } from './db';
+import { appendAll } from './largeArrays';
 import type { Deck } from './models';
 import type { AppSettings } from './types';
 import { gatherFilteredTermCardIds } from './filteredDeckGather';
@@ -66,7 +67,7 @@ export function gatherFilteredDeckMemberIds(
     const excluded = reservedFilteredCardIds(ownerDeckId);
     const ids = gatherFilteredTermCardIds({ search: deck.searchQuery ?? '', order: deck.searchOrder, limit: deck.searchLimit }, settings, nowMs, excluded);
     if (deck.searchQuery2?.trim()) {
-        ids.push(...gatherFilteredTermCardIds({ search: deck.searchQuery2, order: deck.searchOrder2, limit: deck.searchLimit2 }, settings, nowMs, [...excluded, ...ids]));
+        appendAll(ids, gatherFilteredTermCardIds({ search: deck.searchQuery2, order: deck.searchOrder2, limit: deck.searchLimit2 }, settings, nowMs, [...excluded, ...ids]));
     }
     return ids;
 }

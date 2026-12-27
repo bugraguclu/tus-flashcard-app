@@ -1,4 +1,5 @@
 import { replaceBetween } from './linearHtml';
+import { largestOf, smallestOf } from './largeArrays';
 
 /**
  * Image Occlusion shapes as Anki stores them in a note's `Occlusion` field.
@@ -328,8 +329,8 @@ export function rotateOcclusionShape(
         const placed = placedPolygonPoints(geometry).map(([x, y]) => [x * width, y * height]);
         const xs = placed.map(([x]) => x);
         const ys = placed.map(([, y]) => y);
-        const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
-        const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+        const cx = (smallestOf(xs)! + largestOf(xs)!) / 2;
+        const cy = (smallestOf(ys)! + largestOf(ys)!) / 2;
         return setOcclusionPolygonPoints(shape, placed.map(([x, y]) => {
             const [tx, ty] = turnVector(x - cx, y - cy, degrees);
             return [(cx + tx) / width, (cy + ty) / height];

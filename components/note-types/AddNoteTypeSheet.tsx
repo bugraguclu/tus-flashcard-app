@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
@@ -39,6 +39,8 @@ export default function AddNoteTypeSheet({ visible, onClose, onCreated }: AddNot
     const [start, setStart] = useState<Start | null>(null);
     const [name, setName] = useState('');
     const [error, setError] = useState<string | null>(null);
+    // A double tap lands before the sheet has closed; it must not make a second type.
+    const created = useRef(false);
 
     // Read when the sheet opens, so a type made or renamed since shows up.
     const lists = useMemo(() => (visible ? { stock: stockNoteTypes(), clones: cloneableNoteTypes() } : { stock: [], clones: [] }), [visible]);
@@ -49,6 +51,7 @@ export default function AddNoteTypeSheet({ visible, onClose, onCreated }: AddNot
     );
 
     useEffect(() => {
+        created.current = false;
         if (visible) return;
         setStart(null);
         setName('');
@@ -63,7 +66,7 @@ export default function AddNoteTypeSheet({ visible, onClose, onCreated }: AddNot
     };
 
     const create = () => {
-        if (!start) return;
+        if (!start || created.current) return;
         const problem = newNoteTypeNameProblem(name, takenNames);
         if (problem === 'empty') {
             setError(l('Not türüne bir ad ver.', 'Give the note type a name.'));
@@ -74,7 +77,9 @@ export default function AddNoteTypeSheet({ visible, onClose, onCreated }: AddNot
             return;
         }
         try {
-            onCreated(createNoteTypeFrom(start.source, name));
+            const noteType = createNoteTypeFrom(start.source, name);
+            created.current = true;
+            onCreated(noteType);
         } catch (e) {
             console.warn('[NoteTypes] create failed:', e);
             setError(l('Not türü oluşturulamadı.', 'Could not create the note type.'));

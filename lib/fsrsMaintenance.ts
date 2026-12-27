@@ -8,6 +8,7 @@
  */
 
 import { getDB } from './db';
+import { appendAll } from './largeArrays';
 import { ankiCardSeed, ankiFuzzFactor } from './ankiRandom';
 import { localDayNumber, nextRolloverMs } from './ankiState';
 import { getAllDecks, getDeck } from './deckStore';
@@ -515,7 +516,7 @@ export function collectFsrsTrainingItems(
     let reviews = 0;
     for (const [cardId, entries] of byCard) {
         const card = fsrsTrainingItemsForCard(entries, nextDayAtMs, ignoreRevlogsBeforeMs);
-        items.push(...card.items.map((item) => ({ ...item, cardId })));
+        appendAll(items, card.items.map((item) => ({ ...item, cardId })));
         reviews += card.answers;
     }
     items.sort((a, b) => a.revlogId - b.revlogId);

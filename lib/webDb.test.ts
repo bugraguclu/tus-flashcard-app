@@ -298,6 +298,40 @@ describe('explicit durable saves', () => {
         expect(idb.records.has('collection')).toBe(false);
     });
 
+    it('says when a save nobody waited for failed, tries again and warns before closing', async () => {
+        const idb = createFakeIndexedDb();
+        const { webDb } = await loadWebDb({ indexedDB: idb.indexedDB, locks: createFakeLocks().locks });
+        const db = await webDb.initWebDatabase();
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        const listeners = (window.addEventListener as unknown as { mock: { calls: [string, (event: unknown) => void][] } }).mock.calls;
+        const close = () => {
+            const event = { preventDefault: vi.fn(), returnValue: undefined };
+            listeners.find(([type]) => type === 'beforeunload')![1](event);
+            return event.preventDefault.mock.calls.length > 0;
+        };
+        const seen: boolean[] = [];
+        webDb.subscribeToWebSaveState(() => seen.push(webDb.isWebSaveFailing()));
+        vi.useFakeTimers();
+        try {
+            idb.state.failWrites = new Error('Storage quota exceeded');
+            expect(close()).toBe(false);
+            db.execSync('CREATE TABLE settings (value TEXT)');
+            await vi.advanceTimersByTimeAsync(1_000);
+            expect(seen).toEqual([true]);
+            expect(close()).toBe(true);
+            // Still full at the first retry, room again at the second.
+            await vi.advanceTimersByTimeAsync(5_000);
+            expect(webDb.isWebSaveFailing()).toBe(true);
+            idb.state.failWrites = null;
+            await vi.advanceTimersByTimeAsync(11_000);
+        } finally {
+            vi.useRealTimers();
+        }
+        expect(seen).toEqual([true, false]);
+        expect(close()).toBe(false);
+        expect(idb.records.get('collection')).toBeInstanceOf(Uint8Array);
+    });
+
     it('does not acknowledge a save from a read-only tab', async () => {
         const { locks, holdInAnotherTab } = createFakeLocks();
         holdInAnotherTab();

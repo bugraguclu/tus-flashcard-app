@@ -1,5 +1,6 @@
 import { DEFAULT_FSRS_PARAMETERS, FSRS_STABILITY_MIN } from './fsrs';
 import type { FsrsTrainingItem } from './fsrsMemory';
+import { appendAll } from './largeArrays';
 
 /**
  * The first half of FSRS training as fsrs-rs 5.2.0 runs it (`src/dataset.rs` `filter_outlier`
@@ -57,7 +58,7 @@ export function prepareTrainingData(items: readonly FsrsTrainingItem[]): {
         for (let index = subGroups.length - 1; index >= 0; index--) {
             const [delta, group] = subGroups[index];
             if (removedCount + group.length >= Math.max(20, Math.floor(total / 20))) {
-                if (group.length >= 6 && delta <= (rating !== 4 ? 100 : 365)) initialization.push(...group);
+                if (group.length >= 6 && delta <= (rating !== 4 ? 100 : 365)) appendAll(initialization, group);
                 else removedDeltas.add(delta);
             } else {
                 removedCount += group.length;
