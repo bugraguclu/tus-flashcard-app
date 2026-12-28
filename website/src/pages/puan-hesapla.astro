@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
 import { breadcrumbList } from '../lib/schema';
 import { effectiveDate, pageSources, publicationDates } from '../lib/lastmod';
 import { OSYM_BRANCH_PLACEMENTS } from '../data/osymPlacement';
@@ -61,20 +62,15 @@ const targetBranches = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2
   modifiedTime={modDate}
   schema={[crumbs, pageSchema]}
 >
-  <section class="bg-white border-b border-line py-10 sm:py-14">
-    <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <h1 class="display text-page-title tracking-tightest text-ink max-w-3xl">
-        TUS puan ve hedef net hesaplayıcı
-      </h1>
-      <p class="text-inkMuted mt-3 max-w-2xl leading-relaxed">
+  <PageIntro title="TUS puan ve hedef net hesaplayıcı">
+    <Fragment slot="lead">
         Bu araç, Temel ve Klinik testlerdeki (100’er soru) doğru ve yanlış sayılarından tahmini TUS puanını ve hedef puan için gereken net sayısını hesaplamaktadır.
         Sonuç bir tahmindir; resmî puan sınav sonuç belgesinde açıklanmaktadır.
-      </p>
-    </div>
-  </section>
+    </Fragment>
+  </PageIntro>
 
   <!-- Main interactive calculator -->
-  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12" aria-labelledby="calc-heading">
+  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 page-body" aria-labelledby="calc-heading">
     <h2 id="calc-heading" class="sr-only">TUS puan hesaplama aracı</h2>
 
     <div data-tus-score-calc>
@@ -141,7 +137,7 @@ const targetBranches = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2
     </div>
 
     <!-- Static HTML score bands (crawler and LLM reference) -->
-    <section class="mt-14 pt-12 border-t border-line" aria-labelledby="score-band-heading">
+    <section class="mt-14 pt-10 border-t border-line" aria-labelledby="score-band-heading">
       <h2 id="score-band-heading" class="display text-section tracking-tightest text-ink">Hangi puan için kaç net gerekir?</h2>
       <p class="mt-2 text-inkMuted max-w-3xl leading-relaxed">
         Netler, iki testte eşit net yapıldığı varsayımıyla hesaplanmıştır. Bu durumda Klinik ve Temel puanı aynı çıktığı için tablo iki puan türünde de geçerlidir.
@@ -176,7 +172,7 @@ const targetBranches = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2
     </section>
 
     <!-- Preference Process Guide -->
-    <div class="mt-14 pt-12 border-t border-line">
+    <div class="mt-14 pt-10 border-t border-line">
       <h2 class="display text-section tracking-tightest text-ink">TUS tercihinde 4 adım</h2>
       <ol role="list" class="steps">
         <li>

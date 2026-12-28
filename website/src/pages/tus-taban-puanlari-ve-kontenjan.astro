@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
 import BranchCompare from '../components/scores/BranchCompare.astro';
 import BranchScoreTable from '../components/scores/BranchScoreTable.astro';
 import {
@@ -50,17 +51,13 @@ const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
   modifiedTime={modDate}
   schema={[crumbs, datasetSchema]}
 >
-  <section class="bg-white border-b border-line py-10 sm:py-14">
-    <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <h1 class="display text-page-title tracking-tightest text-ink max-w-3xl">
-        2025–2026 TUS taban puanları ve kontenjanlar
-      </h1>
-      <p class="text-inkMuted mt-3 max-w-3xl leading-relaxed">
+  <PageIntro title="2025–2026 TUS taban puanları ve kontenjanlar">
+    <Fragment slot="lead">
         Bu sayfada uzmanlık dallarının kapanış puanları ve kontenjanları, son 3 tam yerleştirme döneminin resmî yerleştirme PDF’lerinden derlenmiştir:
         <strong>{OSYM_BRANCH_PLACEMENTS.length} uzmanlık dalı kaydı</strong> (2026/2: {OSYM_PERIOD_COUNTS['2026/2']} dal,
         2026/1: {OSYM_PERIOD_COUNTS['2026/1']} dal, 2025/2: {OSYM_PERIOD_COUNTS['2025/2']} dal).
         Toplam kontenjanlar ve resmî başvuru sayıları da eklenmiştir.
-      </p>
+    </Fragment>
       <dl class="exam-stats">
         <div>
           <dt>KTBT başvurusu (1,5 yılda)</dt>
@@ -83,11 +80,10 @@ const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
           <dd>788 program (1.287 Genel, 155 YU)</dd>
         </div>
       </dl>
-    </div>
-  </section>
+  </PageIntro>
 
   <!-- 2 · Interactive + Full SSR Branch Min-Max Table -->
-  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12 space-y-12" aria-labelledby="branch-table-heading">
+  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 page-body space-y-14" aria-labelledby="branch-table-heading">
     <div class="space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="max-w-2xl">
@@ -126,7 +122,7 @@ const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
     <BranchCompare />
 
     <!-- 3 · Macro Placement & Ek Yerleştirme Table -->
-    <div class="pt-8 border-t border-line space-y-4">
+    <div class="pt-10 border-t border-line space-y-4">
       <h2 class="display text-section tracking-tightest text-ink">
         Toplam kontenjan ve doluluk nasıl değişmiştir?
       </h2>
@@ -176,7 +172,7 @@ const fmtDec1 = (n: number) => n.toFixed(1).replace('.', ',');
     </div>
 
     <!-- 4 · Official Applicant Growth & Uzmanlık Dalı Değişikliği -->
-    <div class="pt-8 border-t border-line space-y-4">
+    <div class="pt-10 border-t border-line space-y-4">
       <h2 class="display text-section tracking-tightest text-ink">
         Kaç kişi başvurmuş, kaç kişi yerleşmiştir?
       </h2>

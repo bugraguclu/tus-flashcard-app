@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import FaqList from '../../components/FaqList.astro';
 import HelpSearch from '../../components/HelpSearch.astro';
 import SectionNav from '../../components/SectionNav.astro';
@@ -44,18 +45,15 @@ const colSchema = collectionPage(origin, {
   description="TusAnkim hakkında sık sorulan soruların yanıtları ile kartların açılması, günlük tekrarın planlanması ve çalışma verilerinin korunması için 21 Türkçe rehber."
   schema={[crumbs, colSchema]}
 >
-  <section class="page-intro bg-white border-b border-line py-10 sm:py-14">
-    <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <h1 class="display text-page-title tracking-tightest text-ink">Yardım Merkezi</h1>
+  <PageIntro title="Yardım Merkezi">
       <div class="max-w-2xl">
         <HelpSearch entries={entries} label="Yardım Merkezi’nde ara" placeholder="Sorularda, rehberlerde ve yazılarda ara" />
       </div>
-    </div>
-  </section>
+  </PageIntro>
 
   <SectionNav label="Yardım Merkezi bölümleri" items={sections} />
 
-  <section id="sik-sorulanlar" aria-labelledby="help-faq-heading" class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 pt-12">
+  <section id="sik-sorulanlar" aria-labelledby="help-faq-heading" class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 page-body-first">
     <h2 id="help-faq-heading" class="display text-section tracking-tightest text-ink">Sık sorulanlar</h2>
     <div class="mt-6"><FaqList level={3} /></div>
   </section>
@@ -120,7 +118,7 @@ const colSchema = collectionPage(origin, {
     </div>
   </section>
 
-  <section id="iletisim" aria-labelledby="help-support-heading" class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 pb-12">
+  <section id="iletisim" aria-labelledby="help-support-heading" class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 page-body-last">
     <div class="border-t border-line pt-10">
       <h2 id="help-support-heading" class="display text-section tracking-tightest text-ink">Destek ve iletişim</h2>
       <p class="text-base text-inkMuted mt-2 leading-relaxed">Kurulumla ilgili sorunlar ve kart düzeltme önerileri destek sayfası üzerinden iletilebilmektedir.</p>

@@ -1,0 +1,21 @@
+---
+// The body of a page that is mostly running text. It starts under the title, at the logo's left edge,
+// and every paragraph, list, table and divider ends on one right edge, the same as the lead's.
+// `class` goes to the text column.
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<div class="site-container page-body">
+  <div class:list={['reading-column', className]}><slot /></div>
+</div>
+<style is:global>
+  /* 42rem of 18px text holds about 75 to 85 characters a line; a phone keeps 16px. */
+  .reading-column { max-width: 42rem; }
+  .reading-column .help-prose { font-size: inherit; }
+  @media (min-width: 640px) {
+    .reading-column, .reading-column.help-prose { font-size: 1.125rem; }
+    .reading-column :is(p, li) { max-inline-size: none; }
+    .reading-column.help-prose h2, .reading-column .help-prose h2 { font-size: 1.5rem; }
+    .reading-column.help-prose h3, .reading-column .help-prose h3 { font-size: 1.25rem; }
+  }
+</style>

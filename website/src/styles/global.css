@@ -42,6 +42,19 @@ table { overflow-wrap: normal; }
 .page-intro { background: #fff; }
 .page-intro h1 { text-wrap: balance; }
 
+/* What follows the page's top starts as far below its line as the title block ends above it, and
+   every page ends 5rem above the footer (3.5rem on a phone), the space between two sections. A
+   page's only section takes `page-body`; of several, the first takes `page-body-first` and the last
+   `page-body-last`. */
+.page-body { padding-block: 2.5rem 3.5rem; }
+.page-body-first { padding-block-start: 2.5rem; }
+.page-body-last { padding-block-end: 3.5rem; }
+@media (min-width: 640px) {
+  .page-body { padding-block: 3.5rem 5rem; }
+  .page-body-first { padding-block-start: 3.5rem; }
+  .page-body-last { padding-block-end: 5rem; }
+}
+
 .site-container { width: 100%; max-width: 1168px; padding-inline: 1.25rem; margin-inline: auto; }
 /* From 640px on, the menu row keeps the same 1.5rem gutter as every section (`max-w-content
    px-6`) and the footer, so the logo and the menu's last button line up with the page's text at

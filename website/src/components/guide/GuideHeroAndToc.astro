@@ -1,4 +1,5 @@
 ---
+import PageIntro from '../PageIntro.astro';
 import SectionNav from '../SectionNav.astro';
 import catalog from '../../data/generated/catalog.json';
 import refSummary from '../../data/generated/references-summary.json';
@@ -18,21 +19,11 @@ const mezunSim = runPlanner({ ...DEFAULT_PLANNER_INPUT, ...mezunPreset.patch });
 const retentionPct = mezunSim.input.retention;
 const o = refSummary.overall;
 ---
-<section class="page-intro bg-white border-b border-line py-10 sm:py-14">
-  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-    <h1 id="guide-title" class="display text-page-title tracking-tightest text-ink max-w-4xl">
-      {GUIDE_META.h1}
-    </h1>
-    <p data-speakable class="text-inkMuted mt-4 max-w-3xl text-base sm:text-lg leading-relaxed">
-      {GUIDE_META.lead}
-    </p>
-
-  </div>
-</section>
+<PageIntro id="guide-title" title={GUIDE_META.h1} lead={GUIDE_META.lead} speakable />
 
 <SectionNav label="Rehber bölümleri" items={GUIDE_TOC} />
 
-<section id="hizli-ozet" tabindex="-1" class="guide-section bg-white border-b border-line py-10 sm:py-14" aria-labelledby="tldr-heading">
+<section id="hizli-ozet" tabindex="-1" class="guide-section bg-white border-b border-line page-body" aria-labelledby="tldr-heading">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 grid lg:grid-cols-12 gap-8 items-start">
     <div class="lg:col-span-5">
       <h2 id="tldr-heading" class="display text-section tracking-tightest text-ink">Kısa cevap</h2>

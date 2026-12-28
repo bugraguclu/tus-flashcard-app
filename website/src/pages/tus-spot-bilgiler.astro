@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
 import catalog from '../data/generated/catalog.json';
 import demoCards from '../data/generated/demo-cards.json';
 import { breadcrumbList, collectionPage } from '../lib/schema';
@@ -36,20 +37,15 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
   modifiedTime={modDate}
   schema={[crumbs, colSchema]}
 >
-  <section class="bg-white border-b border-line py-10 sm:py-14">
-    <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <h1 class="display text-page-title tracking-tightest text-ink max-w-3xl">
-        TUS spot bilgiler nasıl kalıcı çalışılır?
-      </h1>
-      <p class="text-inkMuted mt-3 max-w-3xl leading-relaxed">
+  <PageIntro title="TUS spot bilgiler nasıl kalıcı çalışılır?">
+    <Fragment slot="lead">
         Her kartta bir bilgi gizlidir: cevap önce akıldan verilmekte, sonra açılıp kontrol edilmektedir. Aşağıdaki {demoCards.length} kart
         üyelik gerekmeden denenebilmektedir.
-      </p>
-    </div>
-  </section>
+    </Fragment>
+  </PageIntro>
 
   <!-- 1 · Why Passive Spot PDFs Fail vs Active Recall -->
-  <section class="bg-white border-b border-line py-10 sm:py-12" aria-labelledby="why-active-heading">
+  <section class="bg-white border-b border-line page-body" aria-labelledby="why-active-heading">
     <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
       <div class="max-w-2xl">
         <h2 id="why-active-heading" class="display text-section tracking-tightest text-ink">
@@ -84,7 +80,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
   </section>
 
   <!-- 2 · Interactive Verified Spot Cards Preview (Zero Copyrighted ÖSYM Text) -->
-  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12 space-y-14" aria-labelledby="spots-preview-heading">
+  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-14 sm:py-20 space-y-14" aria-labelledby="spots-preview-heading">
     <div class="space-y-5" data-spot-hub>
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="max-w-2xl">
@@ -187,7 +183,7 @@ const klinikCount = demoCards.filter((c) => c.test === 'Klinik').length;
     </div>
 
     <!-- 3 · High-Yield Course Distribution Table (catalog.json) -->
-    <div class="pt-8 border-t border-line space-y-4">
+    <div class="pt-10 border-t border-line space-y-4">
       <div class="max-w-3xl">
         <h2 class="display text-section tracking-tightest text-ink">
           9.575 kart derslere nasıl dağılmaktadır?

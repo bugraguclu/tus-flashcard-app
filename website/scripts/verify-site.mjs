@@ -133,6 +133,14 @@ for (const hf of htmlFiles) {
   const headingLevels = [...htmlNoScripts.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1]));
   const h1Count = headingLevels.filter((n) => n === 1).length;
   check(h1Count === 1, `${rel}: expected exactly 1 <h1>, found ${h1Count}`);
+  // Every page ends one section's space above the footer (styles/global.css, `page-body`).
+  if (rel !== '404.html') {
+    const mainHtml = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    const spaced = [...mainHtml.matchAll(/class="([^"]*)"/g)].map((match) => match[1].split(/\s+/))
+      .filter((list) => list.some((name) => /^(page-body(-last)?|(sm:)?p[yb]-(8|9|\d{2}))$/.test(name)) && list.some((name) => /^(max-w-content|site-container|page-body(-last)?|bg-)/.test(name)));
+    const last = spaced.at(-1) ?? [];
+    check(['page-body', 'page-body-last', 'sm:py-20'].some((name) => last.includes(name)), `${rel}: the last block does not use the shared page end (${last.join(' ')})`);
+  }
   for (let i = 1; i < headingLevels.length; i++) {
     check(
       headingLevels[i] <= headingLevels[i - 1] + 1,

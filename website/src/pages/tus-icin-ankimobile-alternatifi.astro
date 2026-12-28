@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
 import { SITE } from '../config';
 import { breadcrumbList } from '../lib/schema';
 import { effectiveDate, pageSources } from '../lib/lastmod';
@@ -76,20 +77,15 @@ const COMPARISON_ROWS = [
   modifiedTime={modDate}
   schema={[crumbs, articleSchema]}
 >
-  <section class="bg-white border-b border-line py-10 sm:py-14">
-    <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <h1 class="display text-page-title tracking-tightest text-ink max-w-3xl">
-        TUS için iPhone’da AnkiMobile alternatifi var mı?
-      </h1>
-      <p class="text-inkMuted mt-3 max-w-3xl leading-relaxed">
+  <PageIntro title="TUS için iPhone’da AnkiMobile alternatifi var mı?">
+    <Fragment slot="lead">
         TusAnkim, iPhone’da ve web’de birlikte çalışan bağımsız bir aralıklı tekrar uygulamasıdır. Anki destelerini (<code>.apkg</code>, <code>.colpkg</code>) açar ve ücretsiz planla başlar.
         <strong>AnkiMobile Flashcards</strong> ise Türkiye App Store’da tek seferlik <strong>₺1.299,99</strong> fiyatla satılmaktadır (21 Kasım 2026 itibarıyla).
         AnkiMobile’ın daha uygun olduğu durumlar sayfanın sonunda belirtilmiştir.
-      </p>
-    </div>
-  </section>
+    </Fragment>
+  </PageIntro>
 
-  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12 space-y-12">
+  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 page-body space-y-14">
     <!-- Main Comparison Table -->
     <div class="space-y-4">
       <h2 class="display text-section tracking-tightest text-ink">

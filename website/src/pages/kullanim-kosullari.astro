@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ReadingBody from '../components/ReadingBody.astro';
 import { SITE, ACCESS } from '../config';
 import { breadcrumbList } from '../lib/schema';
 import { dateModified, pageSources } from '../lib/lastmod';
@@ -23,13 +25,11 @@ const pageSchema = {
   description="TusAnkim ve hazır TUS kartlarının kullanım koşulları: eğitim amacı, ücretsiz ve ücretli planlar ve içerik paylaşım sınırları."
   schema={[crumbs, pageSchema]}
 >
-  <article class="max-w-3xl mx-auto px-5 sm:px-6 lg:px-6 py-10 sm:py-16">
-    <h1 class="display text-page-title tracking-tightest text-ink">
-      TusAnkim Kullanım Koşulları
-    </h1>
-    <p class="text-sm text-inkMuted mt-2">Son güncelleme: 27 Aralık 2026</p>
-
-    <div class="help-prose mt-8">
+  <article>
+    <PageIntro title="TusAnkim Kullanım Koşulları">
+      <p class="mt-3 text-sm text-inkMuted">Son güncelleme: 27 Aralık 2026</p>
+    </PageIntro>
+    <ReadingBody class="help-prose">
       <h2>Eğitim ve sınava hazırlık</h2>
       <p>TusAnkim, kart koleksiyonu, referans özetleri ve puan hesaplayıcı eğitim ve sınava hazırlık amacıyla sunulmaktadır. İçerikler tıbbi tavsiye, tanı, tedavi önerisi veya klinik karar desteği yerine geçmemektedir. Klinik uygulamada güncel resmî kılavuzlar ve yetkili sağlık profesyonelleri esas alınmalıdır.</p>
       <h2>Planlar ve fiyatlar</h2>
@@ -46,6 +46,6 @@ const pageSchema = {
       <p>Açık kaynak ve üçüncü taraf lisanslarının verdiği izinler ile kanunen izin verilen kullanımlar saklıdır; bu koşullar o izinleri daraltmamaktadır. Site bağlantıları paylaşılabilir; kişisel çalışma planı kopyalanabilir ve indirilebilir. Diğer görsel kullanım talepleri <a href={`mailto:${SITE.email}`}>{SITE.email}</a> adresine iletilebilmektedir.</p>
       <h2>İletişim</h2>
       <p>Koşullarla ilgili sorular <a href={`mailto:${SITE.email}`}>{SITE.email}</a> adresine ya da <a href="/destek/">Destek sayfası</a> üzerinden iletilebilmektedir.</p>
-    </div>
+    </ReadingBody>
   </article>
 </Layout>

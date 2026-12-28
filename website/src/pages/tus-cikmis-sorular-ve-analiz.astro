@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
 import { getBranches } from '../data/branches';
 import refSummary from '../data/generated/references-summary.json';
 import { breadcrumbList } from '../lib/schema';
@@ -51,15 +52,11 @@ const groups = ['Temel Bilimler', 'Klinik Bilimler'] as const;
   modifiedTime={modDate}
   schema={[crumbs, datasetSchema]}
 >
-  <section class="bg-white border-b border-line py-10 sm:py-14">
-    <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <h1 class="display text-page-title tracking-tightest text-ink max-w-3xl">
-        TUS çıkmış sorular: son 6 sınavda hangi branştan kaç soru çıktı?
-      </h1>
-      <p class="text-inkMuted mt-3 max-w-3xl leading-relaxed">
+  <PageIntro title="TUS çıkmış sorular: son 6 sınavda hangi branştan kaç soru çıktı?">
+    <Fragment slot="lead">
         Bu sayfada son 6 TUS’taki (<strong>2024/1–2026/2</strong>) <strong>1.195 sorunun</strong> 11 derse dağılımı ve 9.575 kartlık hazır TUS paketinin
         konu kapsamı, yani konusu kartlarda geçen soruların oranı yer almaktadır.
-      </p>
+    </Fragment>
       <dl class="exam-stats">
         <div>
           <dt>İncelenen çıkmış soru</dt>
@@ -77,11 +74,10 @@ const groups = ['Temel Bilimler', 'Klinik Bilimler'] as const;
           <dd>Çözüm desteği bulunan soru, {pre.date} sürümü</dd>
         </div>
       </dl>
-    </div>
-  </section>
+  </PageIntro>
 
   <!-- Main Tables -->
-  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12 sm:py-16">
+  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 page-body">
     <!-- Questions per course in each of the last six exams -->
     <div class="space-y-4">
       <h2 class="display text-section tracking-tightest text-ink">Derslere ve sınavlara göre soru sayısı</h2>

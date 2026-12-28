@@ -1,6 +1,8 @@
 ---
 import AppScreenshot from '../../components/AppScreenshot.astro';
 import Layout from '../../layouts/Layout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ReadingBody from '../../components/ReadingBody.astro';
 import { getHelpArticles, type HelpArticle } from '../../lib/helpDocs';
 import type { appScreens } from '../../data/appScreens';
 import { HELP_INTROS } from '../../data/help-intros';
@@ -45,11 +47,12 @@ const docSchema = {
 ---
 <Layout title={metaTitle} description={description} schema={[crumbs, docSchema]}>
   <article class="help-reading">
-    <h1 class="display text-page-title tracking-tightest text-ink">{title}</h1>
-    <p class="help-intro">{intro.intro}</p>
+    <PageIntro title={title} lead={intro.intro}>
     {article.slug === 'anki-ile-kullanma' && <p class="help-product-faq">Ekran görüntüleriyle adım adım anlatım <a class="text-link" href="/hizli-baslangic/">Anki’den aktarma sayfasında</a> yer alır.</p>}
     {article.slug === 'sss' && <p class="help-product-faq">Fiyat, erişim ve ürünle ilgili yanıtlar <a class="text-link" href="/sss/">sık sorulan sorular</a> sayfasında yer almaktadır.</p>}
+    </PageIntro>
 
+    <ReadingBody>
     <div class="help-section-bar" data-section-nav>
       <details class="help-section-picker" data-help-section-picker>
         <summary class="help-section-toggle">
@@ -107,6 +110,7 @@ const docSchema = {
       <a class="text-link" href="/yardim/#rehberler">Tüm rehberler</a>
     </nav>
     <p class="help-contact">Sorun çözülmediğinde <a class="text-link" href="/destek/">destek sayfasından</a> yazılabilmektedir.</p>
+    </ReadingBody>
   </article>
 </Layout>
 
@@ -171,11 +175,10 @@ const docSchema = {
 
 <style>
   :global(html:has(.help-reading)) { scroll-padding-top: calc(var(--site-header-height, 4.75rem) + 4.25rem); }
-  .help-reading { max-width: 48rem; margin-inline: auto; padding: 2rem 1.25rem 4rem; }
-  .help-intro { color: #596166; font-size: 1.0625rem; line-height: 1.85; margin-top: 1rem; }
-  .help-product-faq { margin-top: .75rem; line-height: 1.8; color: #596166; }
+  .help-product-faq { margin-top: .75rem; max-width: 42rem; line-height: 1.8; color: #596166; }
   .help-reading h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.4; }
-  .help-section-bar { position: sticky; z-index: 10; top: calc(var(--site-header-height, 4.75rem) + 1px); margin-top: 1.25rem; padding-block: .5rem; background: #fff; }
+  @media (min-width: 640px) { .help-reading h2 { font-size: 1.5rem; } }
+  .help-section-bar { position: sticky; z-index: 10; top: calc(var(--site-header-height, 4.75rem) + 1px); padding-block: .5rem; background: #fff; }
   .help-section-picker { position: relative; }
   .help-reading .help-section-toggle { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 2.75rem; padding: .5rem .875rem; border: 1px solid #dde1e4; border-radius: .625rem; background: #f3f5f6; color: #0e7469; font-size: .875rem; font-weight: 600; list-style: none; }
   .help-section-toggle::-webkit-details-marker { display: none; }
@@ -216,5 +219,4 @@ const docSchema = {
   .help-screenshot summary { color: #0e7469; font-weight: 400; }
   .help-screenshot figure { margin-top: 1rem; }
   .help-screenshot :global(img) { width: 16rem; max-width: 100%; height: auto; border: 1px solid #dde1e4; border-radius: .75rem; }
-  @media (min-width: 640px) { .help-reading { padding: 3rem 1.5rem 5rem; } }
 </style>
