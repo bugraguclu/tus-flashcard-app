@@ -1,12 +1,15 @@
 ---
-// Standard top of a content page: title and lead.
-interface Props { title: string; lead: string }
-const { title, lead } = Astro.props;
+// The top of every page except the home page and the 404 page: the title starts at the logo's left
+// edge and at one height, so nothing jumps between pages (scripts/pageIntro.test.ts). A lead with
+// markup goes in the `lead` slot; a byline, a search field or figures go in the default slot.
+interface Props { title: string; lead?: string; id?: string; speakable?: boolean }
+const { title, lead, id, speakable } = Astro.props;
+const hasLead = Boolean(lead) || Astro.slots.has('lead');
 ---
 <section class="page-intro bg-white border-b border-line py-10 sm:py-14">
   <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-    <h1 class="display text-page-title tracking-tightest text-ink max-w-3xl">{title}</h1>
-    <p class="text-inkMuted mt-3 max-w-2xl leading-relaxed">{lead}</p>
+    <h1 id={id} class="display text-page-title tracking-tightest text-ink max-w-4xl">{title}</h1>
+    {hasLead && <p data-speakable={speakable ? '' : undefined} class="page-lead text-inkMuted mt-3 max-w-2xl text-base sm:text-lg leading-relaxed"><slot name="lead">{lead}</slot></p>}
     <slot />
   </div>
 </section>

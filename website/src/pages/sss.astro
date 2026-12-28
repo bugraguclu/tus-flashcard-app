@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
 import FaqList from '../components/FaqList.astro';
 import HelpSearch from '../components/HelpSearch.astro';
 import SectionNav from '../components/SectionNav.astro';
@@ -33,18 +34,15 @@ const faqSchema = {
   description={faqs.page.metaDescription}
   schema={[faqSchema, crumbs]}
 >
-  <section class="bg-white border-b border-line py-10 sm:py-14">
-    <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <h1 class="display text-page-title tracking-tightest text-ink">{faqs.page.title}</h1>
+  <PageIntro title={faqs.page.title}>
       <div class="max-w-2xl">
         <HelpSearch entries={websiteFaqEntries()} id="faq" label="Sorularda ara" placeholder="Sorularda ara: fiyat, kart sayısı" />
       </div>
-    </div>
-  </section>
+  </PageIntro>
 
   <SectionNav label="Soru konuları" items={faqs.tabs.map((tab) => ({ id: `faq-${tab.key}`, label: tab.label }))} />
 
-  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12">
+  <section class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 page-body">
     <FaqList />
     <p class="mt-10 border-t border-line pt-6 text-inkMuted">
       Uygulamanın kullanımı <a href="/yardim/#rehberler" class="text-link">yardım rehberlerinde</a>, sınav ve tercih kuralları <a href="/rehber/" class="text-link">TUS Yazıları</a> bölümünde açıklanmaktadır.

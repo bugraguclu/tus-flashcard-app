@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ReadingBody from '../components/ReadingBody.astro';
 import founder from '../data/founder.json';
 import { breadcrumbList } from '../lib/schema';
 import { dateModified, pageSources } from '../lib/lastmod';
@@ -11,25 +13,24 @@ const pageSchema = {
 };
 ---
 <Layout title="Hakkımızda | TusAnkim" description="TusAnkim’in kuruluş amacı, 9.575 TUS kartının hazırlanma yöntemi ve kartların çıkmış sorularla karşılaştırılma biçimi bu sayfada açıklanmaktadır." schema={[crumbs, pageSchema]}>
-  <article class="about-page">
-    <h1>{founder.letterTitle}</h1>
+  <article>
+    <PageIntro title={founder.letterTitle} />
+    <ReadingBody>
     <div class="about-letter">{founder.letterParagraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
     <section class="about-principles" aria-labelledby="approach-heading">
       <h2 id="approach-heading">Kartlar ve referanslar</h2>
       <div class="principles-list">{founder.editorialPillars.map((pillar) => <div><h3>{pillar.title}</h3><p>{pillar.body}</p></div>)}</div>
     </section>
+    </ReadingBody>
   </article>
 </Layout>
 <style>
-  .about-page { width: min(720px, calc(100% - 2.5rem)); margin-inline: auto; padding-block: 4rem; }
-  h1 { font-size: clamp(2rem, 1.4rem + 2vw, 2.875rem); line-height: 1.25; font-weight: 600; letter-spacing: -.035em; }
-  .about-intro { font-size: 1.25rem; line-height: 1.7; margin-top: 1.5rem; color: #596166; }
-  .about-letter { margin-top: 2.5rem; font-size: 1rem; line-height: 1.9; }
+  .about-letter { line-height: 1.8; }
   .about-letter p + p { margin-top: 1.25rem; }
   .about-principles { border-top: 1px solid #dde1e4; padding-top: 2.5rem; margin-top: 3rem; }
   h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -.025em; }
   .principles-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
   h3 { font-weight: 600; font-size: 1rem; }
   .principles-list p { color: #596166; line-height: 1.85; font-size: 1rem; margin-top: .5rem; }
-  @media (max-width: 540px) { .about-page { padding-block: 2.5rem; } .principles-list { grid-template-columns: 1fr; gap: 1.5rem; } }
+  @media (max-width: 540px) { .principles-list { grid-template-columns: 1fr; gap: 1.5rem; } }
 </style>

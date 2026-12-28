@@ -27,7 +27,7 @@ const faqSchema = faqPage(origin, '/fiyatlar', offer.faq.map((f) => ({ question:
   schema={[crumbs, pageSchema, faqSchema]}
 >
   <PageIntro title={offer.headline} lead={offer.subheadline} />
-  <section id="secenekler" class="py-10 sm:py-14 bg-white" aria-label="Planlar">
+  <section id="secenekler" class="page-body bg-white" aria-label="Planlar">
     <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
       <PricingTiers level="h2" showFaq />
     </div>

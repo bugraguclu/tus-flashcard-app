@@ -180,7 +180,8 @@ const xTicks = [1, 60, 120, 180];
 
 <style>
   /* Each of the two is read in one look: it fits under the header and the section row with room to spare. */
-  .tempo-screen { padding-block: clamp(2.5rem, 4vw, 3.25rem); }
+  .tempo-screen { padding-block: 3.5rem; }
+  @media (min-width: 640px) { .tempo-screen { padding-block: 5rem; } }
   .tempo-list { display: grid; gap: 1.75rem 2.5rem; margin-block-start: 1.75rem; }
   .tempo-list li { display: flex; flex-direction: column; }
   .tempo-list ul li { display: list-item; list-style: none; }

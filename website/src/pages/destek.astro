@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
 import { SITE, SOCIAL } from '../config';
 import { breadcrumbList } from '../lib/schema';
 import { dateModified, pageSources } from '../lib/lastmod';
@@ -18,9 +19,10 @@ const pageSchema = {
 };
 ---
 <Layout title="Destek ve İletişim | TusAnkim" description="TusAnkim teknik destek ve kart düzeltme talepleri destek@tusankim.com adresine iletilmektedir. Sık sorulan soruların yanıtları SSS sayfasında yer almaktadır." schema={[crumbs, pageSchema]}>
-  <section class="site-container support-page">
-    <h1>İletişim</h1>
-    <p class="support-lead">Sık sorulan soruların yanıtları <a href="/sss/" class="text-link">SSS sayfasında</a> yer almaktadır. Diğer sorular ve talepler destek e-posta adresine iletilebilmektedir.</p>
+  <PageIntro title="İletişim">
+    <Fragment slot="lead">Sık sorulan soruların yanıtları <a href="/sss/" class="text-link">SSS sayfasında</a> yer almaktadır. Diğer sorular ve talepler destek e-posta adresine iletilebilmektedir.</Fragment>
+  </PageIntro>
+  <section class="site-container page-body">
     <div class="support-contact" aria-label="İletişim bilgileri">
       <div>
         <h2>E-posta</h2>
@@ -47,14 +49,11 @@ const pageSchema = {
   </section>
 </Layout>
 <style>
-  .support-page { padding-block: 3rem 5rem; }
-  h1 { font-size: clamp(2rem, 1.4rem + 2vw, 2.875rem); line-height: 1.2; letter-spacing: -.035em; font-weight: 600; margin-top: 1.5rem; }
-  .support-lead { color: #596166; margin-top: 1rem; line-height: 1.8; max-width: 48ch; }
-  .support-contact { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem 3rem; margin-top: 3rem; padding-block: 2rem; border-top: 1px solid #dde1e4; }
+  .support-contact { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem 3rem; padding-bottom: 2rem; }
   h2 { font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; }
   .support-contact nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
   .support-contact p { color: #596166; line-height: 1.8; margin-block: .75rem; max-width: 48ch; }
   .support-help { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #dde1e4; }
   .support-help > p { color: #596166; line-height: 1.8; margin-block: 1rem; max-width: 65ch; }
-  @media (max-width: 640px) { .support-contact { grid-template-columns: 1fr; gap: 2rem; } .support-page { padding-top: 2rem; } }
+  @media (max-width: 640px) { .support-contact { grid-template-columns: 1fr; gap: 2rem; } }
 </style>

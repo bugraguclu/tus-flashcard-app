@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import HelpSearch from '../../components/HelpSearch.astro';
 import SectionNav from '../../components/SectionNav.astro';
 import {
@@ -54,23 +55,18 @@ const colSchema = collectionPage(origin, {
   modifiedTime={modDate}
   schema={[crumbs, colSchema]}
 >
-  <section class="bg-white border-b border-line py-10 sm:py-14">
-    <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6">
-      <h1 class="display text-page-title tracking-tightest text-ink max-w-3xl">
-        TUS Yazıları
-      </h1>
-      <p class="text-inkMuted mt-3 max-w-2xl leading-relaxed">
+  <PageIntro title="TUS Yazıları">
+    <Fragment slot="lead">
         Bu bölümde başvurudan tercihe, sınav gününden son iki aya kadar {REHBER_ARTICLES.length} kısa yazı yer almaktadır. Yazıların her biri ilgili dönemin başvuru kılavuzuna, mevzuata ya da yayımlanan açık veriye dayanmaktadır.
-      </p>
+    </Fragment>
       <div class="max-w-2xl">
         <HelpSearch entries={websiteArticleEntries(REHBER_ARTICLES)} id="articles" label="Yazılarda ara" placeholder="Yazılarda ara: tercih, dil puanı" />
       </div>
-    </div>
-  </section>
+  </PageIntro>
 
   <SectionNav label="Yazı konuları" items={groups.map((g) => ({ id: g.id, label: g.cat }))} />
 
-  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 py-12 space-y-12">
+  <div class="max-w-content mx-auto px-5 sm:px-6 lg:px-6 page-body space-y-14">
     {groups.map((g) => (
       <section id={g.id} aria-labelledby={`${g.id}-heading`} class="border-t border-line pt-6 first:border-t-0 first:pt-0 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-x-10 gap-y-4">
         <h2 id={`${g.id}-heading`} class="display text-xl text-ink tracking-tight">{g.cat}</h2>
@@ -92,5 +88,6 @@ const colSchema = collectionPage(origin, {
 <style>
   .article-row { display: block; padding-block: 1.125rem; }
   li:first-child > .article-row { padding-block-start: 0; }
+  section:last-child li:last-child > .article-row { padding-block-end: 0; }
   @media (hover: hover) and (pointer: fine) { .article-row:hover h3 { color: #0e7469; } }
 </style>

@@ -954,3 +954,17 @@ komutu yerel dağıtım çıktısını da üretir.
 - Bölüm yeni `<section>`, `<header>` ya da `<iframe>` eklemez; ana sayfa 82.184 bayt, 973 öğedir
   (sınır 88.000 bayt, 1.300 öğe). Sayfa açılışında kaydırma yapılmaz; telefonda yalnız okurun
   “Devam” dokunuşu bölümü başa alır. Bütün denetimler en az 44 px yüksekliğindedir.
+
+## 8. Ortak sayfa başı (27 Aralık 2026)
+
+- Ana sayfa ve 404 dışındaki 58 sayfanın başlığı `src/components/PageIntro.astro` parçasından gelir:
+  başlık logonun sol kenarından, aynı yükseklikten ve aynı kalınlıkta başlar. Bağlantı ya da kalın yazı
+  içeren giriş metni `lead` yuvasına, tarih satırı, arama kutusu ve sayılar parçanın içine yazılır.
+- Yazı ağırlıklı sayfalarda (TUS Yazıları, yardım yazıları, Hakkımızda, Gizlilik, Kullanım Koşulları) gövde
+  `src/components/ReadingBody.astro` içindedir: 42rem genişliktedir, başlığın altından başlar; paragraf, liste,
+  tablo ve çizgi aynı sağ kenarda biter. Yazı masaüstünde 18 px, telefonda 16 px'tir.
+- `scripts/pageIntro.test.ts` sayfanın kendi `<h1>` öğesini yazmasını ve dar metin sütununu ortalamasını reddeder.
+- Sayfa sonu (28 Aralık 2026): son içerik ile altbilgi arası her sayfada 80 px, telefonda 56 px'tir; bölümler arası da
+  aynıdır. Başlık bloğunun altındaki ilk bölüm 56 px, telefonda 40 px aşağıdan başlar (`global.css`, `page-body*`).
+  Ölçü, Doping Hafıza, TUSDATA, TUSEM, Kunduz, Brainscape, AnkiHub ve Khan Academy sayfalarının ölçümüyle seçilmiştir:
+  sayfa sonu boşluğu çoğunlukla 40–136 px, masaüstü altbilgisi çoğunlukla 430–820 px'tir (bizde 625 px).

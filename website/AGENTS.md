@@ -17,6 +17,8 @@ Read `../docs/WEBSITE_AI_HANDOFF.md` before modifying this directory. This file 
    - Keep `<details>/<summary>` free of nested headings, native `<dialog>` free of redundant `role="dialog"` / `aria-modal`, `hidden="until-found"` panels padded only on `.tabpanel-inner`, and mobile touch targets `>= 44px`.
    - Never call vertical `scrollIntoView()` on initial load (keep `scrollY === 0` on boot).
 6. **TUS regulation accuracy**: Maintain current `%5` puan kesintisi and the ÖSYM guide's weights (§4.2: Temel puanı = 0,6 T + 0,4 K; Klinik puanı = 0,4 T + 0,6 K) on `/puan-hesapla/`.
+7. **One page top**: every page except the home page and `404.astro` takes its title from `src/components/PageIntro.astro`, so the title starts at the logo's left edge and at one height. A page of running text puts its body in `src/components/ReadingBody.astro`; never centre a narrow column (`scripts/pageIntro.test.ts`).
+8. **One page end**: a page's only section takes `page-body`; of several, the first takes `page-body-first` and the last `page-body-last`, `py-14 sm:py-20` stands between sections. Every page then ends 5rem (3.5rem on a phone) above the footer; `verify-site.mjs` checks it.
 
 ## Required Verification
 ```bash

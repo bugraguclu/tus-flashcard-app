@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ReadingBody from '../components/ReadingBody.astro';
 import { SITE } from '../config';
 import { breadcrumbList } from '../lib/schema';
 import { dateModified, pageSources } from '../lib/lastmod';
@@ -23,13 +25,11 @@ const pageSchema = {
   description="TusAnkim’de kart ve çalışma verilerinin nerede saklandığı, web sitesinin hangi bilgileri işlediği ve kullanıcıların gizlilik hakları."
   schema={[crumbs, pageSchema]}
 >
-  <article class="max-w-3xl mx-auto px-5 sm:px-6 lg:px-6 py-10 sm:py-16">
-    <h1 class="display text-page-title tracking-tightest text-ink">
-      Veriler ve gizlilik
-    </h1>
-    <p class="text-sm text-inkMuted mt-2">Son güncelleme: Aralık 2026</p>
-
-    <div class="help-prose mt-8">
+  <article>
+    <PageIntro title="Veriler ve gizlilik">
+      <p class="mt-3 text-sm text-inkMuted">Son güncelleme: Aralık 2026</p>
+    </PageIntro>
+    <ReadingBody class="help-prose">
       <p><strong>Kartlar ve çalışma kayıtları, eşitleme açılmadıkça yalnızca kullanıcının cihazında tutulmaktadır.</strong> Uygulama ve bu web sitesi reklam ağı, davranış takibi çerezi veya izleme pikseli kullanmamaktadır.</p>
       <h2>Uygulamadaki veriler</h2>
       <p>Kullanıcının oluşturduğu veya içe aktardığı kartlar, tekrar geçmişi, istatistikler, Kronometre kayıtları, ayarlar ve yerel yedekler kullanıcının cihazında saklanmaktadır. Eşitleme açılmadıkça kart içerikleri ve çalışma geçmişi TusAnkim sunucularına gönderilmemektedir.</p>
@@ -60,6 +60,6 @@ const pageSchema = {
       <p>Bu haklarla ilgili ayrıntılar <a href="https://www.kvkk.gov.tr/Icerik/6938/Kurumumuza-Yapilan-Sikayetlerin-Usul-Sartlarina-Iliskin-Kamuoyu-Duyurusu">KVKK’nın açıklamasında</a> yer almaktadır.</p>
       <h2>Başvuru ve iletişim</h2>
       <p>Gizlilik soruları ve kişisel verilerle ilgili talepler <a href={`mailto:${SITE.email}`}>{SITE.email}</a> adresine gönderilebilmektedir. Talepler en geç otuz gün içinde yanıtlanmaktadır. Diğer iletişim kanalları <a href="/destek/">Destek sayfasında</a> yer almaktadır.</p>
-    </div>
+    </ReadingBody>
   </article>
 </Layout>
