@@ -12,7 +12,7 @@ import {
     View,
     type ViewStyle,
 } from 'react-native';
-import { Text, useLayoutTextScale } from '../AppText';
+import { BAR_TEXT_CAP, Text, useLayoutTextScale } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { MotionDuration, MotionEasing, NATIVE_DRIVER, PRESS_OPACITY } from '../../constants/motion';
 import { useCrampedText } from '../../hooks/useCrampedText';
@@ -83,7 +83,7 @@ export function Chip({ label, selected = false, onPress, onRemove, removeLabel, 
                 aria-disabled={disabled}
             >
                 {icon}
-                <Text style={[styles.chipText, { color: tint }, selected && styles.chipTextSelected]} numberOfLines={1}>{label}</Text>
+                <Text style={[styles.chipText, { color: tint }, selected && styles.chipTextSelected]} numberOfLines={even ? 1 : undefined} maxFontSizeMultiplier={even ? BAR_TEXT_CAP : undefined}>{label}</Text>
             </TouchableOpacity>
             {onRemove ? (
                 <TouchableOpacity
@@ -232,6 +232,13 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
             option.label, (layouts[option.value]?.width ?? 0) - 2 * SEGMENT_FILL_PADDING, FontSize.sm, textScale,
         )))))
         : FontSize.sm;
+    // At the designed size too, a row of equal segments can be too narrow for one label on a small
+    // iPhone; it then shares its width by the labels' length as well.
+    const [trackWidth, setTrackWidth] = useState(0);
+    const equalRoom = (trackWidth - 2 * Spacing.xxs) / options.length - 2 * SEGMENT_FILL_PADDING;
+    const shared = fill && (cramped || (trackWidth > 0 && options.some((option) => (
+        !option.trailing && [...option.label].length * SEGMENT_EM_WIDTH * FontSize.sm > equalRoom
+    ))));
     const hasChoice = options.some((option) => option.value === value);
 
     useEffect(() => {
@@ -263,6 +270,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
     return (
         <View
             style={[styles.track, { backgroundColor: colors.bgInput }, fill && styles.trackFill, style]}
+            onLayout={fill ? (event) => setTrackWidth(event.nativeEvent.layout.width) : undefined}
             accessibilityRole="tablist"
             accessibilityLabel={accessibilityLabel}
         >
@@ -292,7 +300,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
                         style={({ pressed }) => [
                             styles.segment,
                             fill && styles.segmentFill,
-                            fill && cramped && styles.segmentFit,
+                            shared && styles.segmentFit,
                             // Until the segments are measured the chosen one carries its own pill.
                             selected && !chosen && [styles.segmentSelected, { backgroundColor: colors.segmentSelected }],
                             pressed && !selected && styles.segmentPressed,
@@ -309,8 +317,8 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
                         aria-expanded={option.expanded}
                     >
                         <Text
-                            style={[styles.segmentText, { fontSize: labelSize, color: selected ? colors.textPrimary : colors.textSecondary }, selected && styles.segmentTextSelected, cramped && styles.segmentTextCentred]}
-                            numberOfLines={cramped ? 2 : 1}
+                            style={[styles.segmentText, { fontSize: labelSize, color: selected ? colors.textPrimary : colors.textSecondary }, selected && styles.segmentTextSelected, (shared || cramped) && styles.segmentTextCentred]}
+                            numberOfLines={shared || cramped ? 2 : 1}
                             maxFontSizeMultiplier={SEGMENT_MAX_TEXT_SCALE}
                         >
                             {option.label}
@@ -424,13 +432,17 @@ export function SelectedMark({ visible = true }: { visible?: boolean }) {
 /** How far a segment's label follows the text size, and the side padding it has in equal segments. */
 const SEGMENT_MAX_TEXT_SCALE = 1.3;
 const SEGMENT_FILL_PADDING = 4;
+/** An average letter's share of the font size, measured on the app's own segment labels. */
+const SEGMENT_EM_WIDTH = 0.52;
 
 const styles = StyleSheet.create({
     disabled: { opacity: DISABLED_OPACITY },
+    // Never wider than the row it wraps in: a long label takes a second line instead.
     chip: {
         flexDirection: 'row',
         alignItems: 'center',
         minHeight: 32,
+        maxWidth: '100%',
         borderRadius: Radius.pill,
         borderWidth: 1,
     },
@@ -450,7 +462,7 @@ const styles = StyleSheet.create({
     },
     tileRow: { flexDirection: 'row', gap: Spacing.xs, padding: Spacing.xs },
     tileLabel: { ...Type.label, textAlign: 'center' },
-    chipText: { fontSize: FontSize.sm, fontWeight: '500' },
+    chipText: { flexShrink: 1, fontSize: FontSize.sm, fontWeight: '500' },
     chipTextSelected: { fontWeight: '600' },
     chipRemove: { minHeight: 32, paddingRight: Spacing.sm + 2, paddingLeft: 0, justifyContent: 'center', borderTopRightRadius: Radius.pill, borderBottomRightRadius: Radius.pill },
     // A badge mostly sits in a row beside a title, where the row centres it; a column that should

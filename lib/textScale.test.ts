@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+    combinedTextScale,
     DEFAULT_TEXT_SIZE_LEVEL,
     effectiveTextMultiplier,
+    MAX_TEXT_SCALE,
     normalizeTextSizeLevel,
-    remainingSystemMultiplier,
     scaleFontSize,
     scaleTextStyle,
     TEXT_SIZE_LEVELS,
@@ -99,14 +100,53 @@ describe('opting out and capping', () => {
         expect(effectiveTextMultiplier(0.9, undefined, undefined)).toBe(0.9);
     });
 
-    it('lets maxFontSizeMultiplier cap the step and then the system size, together', () => {
+    it('lets maxFontSizeMultiplier cap the step and the system size, together', () => {
         expect(effectiveTextMultiplier(1.3, undefined, 1.2)).toBe(1.2);
         expect(effectiveTextMultiplier(1.15, undefined, 1.2)).toBe(1.15);
         expect(effectiveTextMultiplier(1.3, undefined, 0)).toBe(1.3);
-        expect(remainingSystemMultiplier(1.3, 1.3)).toBe(1);
-        expect(remainingSystemMultiplier(1.5, 1.2)).toBeCloseTo(1.25);
-        expect(remainingSystemMultiplier(1.3, 0.9)).toBeCloseTo(1.444);
-        expect(remainingSystemMultiplier(undefined, 1.3)).toBeUndefined();
-        expect(remainingSystemMultiplier(0, 1.3)).toBe(0);
+    });
+});
+
+describe('the app step and the system text size together', () => {
+    // iOS's text sizes as React Native reports them: xSmall … xxxLarge, then the five accessibility sizes.
+    const SYSTEM = [0.823, 0.882, 0.941, 1, 1.118, 1.235, 1.353, 1.786, 2.143, 2.643, 3.143, 3.571];
+    const STEPS = TEXT_SIZE_LEVELS.map(textSizeMultiplier);
+    // Every iPhone iOS 16.4 and later runs on, an iPhone with Display Zoom (320), and iPads.
+    const WIDTHS = [320, 375, 390, 393, 402, 420, 428, 430, 440, 744, 820, 834, 1024, 1194, 1366];
+
+    it('multiplies them up to twice the designed size', () => {
+        expect(combinedTextScale(1, 1, 390)).toBe(1);
+        expect(combinedTextScale(1.15, 1.118, 390)).toBeCloseTo(1.286);
+        expect(combinedTextScale(1.3, 3.571, 390)).toBe(MAX_TEXT_SCALE);
+        // A device that reports no system size draws the app's own step.
+        expect(combinedTextScale(1.15, 0, 390)).toBe(1.15);
+        expect(combinedTextScale(1.15, Number.NaN, 390)).toBe(1.15);
+    });
+
+    it('never leaves a line with less room than a 375-point iPhone has at the largest size', () => {
+        for (const width of WIDTHS) for (const step of STEPS) for (const system of SYSTEM) {
+            const scale = combinedTextScale(step, system, width);
+            expect(width / scale).toBeGreaterThanOrEqual(187.4);
+            expect(scale).toBeLessThanOrEqual(MAX_TEXT_SCALE);
+        }
+    });
+
+    it('never makes text smaller when the learner asks for a larger size', () => {
+        for (const width of WIDTHS) for (const step of STEPS) {
+            const scales = SYSTEM.map((system) => combinedTextScale(step, system, width));
+            expect([...scales].sort((a, b) => a - b)).toEqual(scales);
+        }
+    });
+
+    it('keeps the largest step of the app itself on the narrowest window', () => {
+        expect(combinedTextScale(1.3, 1, 200)).toBe(1.3);
+    });
+
+    it('draws nothing under 11 points because of a small step or system size', () => {
+        for (const size of [11, 12, 13, 14]) {
+            expect(scaleFontSize(size, combinedTextScale(0.9, 0.823, 390))).toBeGreaterThanOrEqual(11);
+        }
+        // Type designed smaller than that is left as it is, never enlarged by a smaller size.
+        expect(scaleFontSize(10, 0.74)).toBe(10);
     });
 });

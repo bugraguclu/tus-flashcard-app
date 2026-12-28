@@ -3,6 +3,7 @@ import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { Button, IconButton } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { SegmentedControl } from '../ui/Choice';
@@ -82,6 +83,7 @@ function SectionRow({ title, index, total, hidden, canHide, disabled, onMove, on
 }) {
     const { l } = useI18n();
     const colors = useThemeColors();
+    const cramped = useCrampedText();
     const move = (delta: -1 | 1) => {
         const target = index + delta;
         if (disabled || target < 0 || target >= total) return;
@@ -103,8 +105,8 @@ function SectionRow({ title, index, total, hidden, canHide, disabled, onMove, on
         },
     } as object : {};
     return (
-        <View {...keyboard} style={styles.row} accessibilityLabel={l(`${title}, ${index + 1} / ${total}`, `${title}, ${index + 1} of ${total}`)}>
-            <Text style={[Type.rowTitle, styles.title, { color: hidden ? colors.textMuted : colors.textPrimary }]} numberOfLines={2}>{title}</Text>
+        <View {...keyboard} style={[styles.row, cramped && styles.rowWrapped]} accessibilityLabel={l(`${title}, ${index + 1} / ${total}`, `${title}, ${index + 1} of ${total}`)}>
+            <Text style={[Type.rowTitle, cramped ? styles.titleAbove : styles.title, { color: hidden ? colors.textMuted : colors.textPrimary }]} numberOfLines={2}>{title}</Text>
             <IconButton accessibilityLabel={l(`${title} bölümünü yukarı taşı`, `Move ${title} up`)} onPress={() => move(-1)} disabled={disabled || index === 0}>
                 <ArrowUpIcon color={colors.textSecondary} />
             </IconButton>
@@ -126,4 +128,7 @@ const styles = StyleSheet.create({
     editor: { gap: Spacing.md },
     row: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, paddingLeft: Spacing.lg, paddingRight: Spacing.lg },
     title: { flex: 1, minWidth: 0 },
+    // Large text on a narrow window: the name has the line, its controls sit under it.
+    rowWrapped: { flexWrap: 'wrap', justifyContent: 'flex-end', paddingVertical: Spacing.sm },
+    titleAbove: { width: '100%' },
 });

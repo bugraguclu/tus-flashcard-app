@@ -271,6 +271,7 @@ export default function DecksScreen() {
             </PopoverMenu>
 
             <AppDialog
+                scrolls
                 visible={showAddDeck}
                 onClose={() => setShowAddDeck(false)}
                 title={l('Deste oluştur', 'Create deck')}

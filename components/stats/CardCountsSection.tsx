@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Text } from '../AppText';
+import { Text, useLayoutTextScale } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
 import { useChartEntrance } from '../../hooks/useChartEntrance';
 import type { CardCountStats } from '../../lib/ankiStats';
@@ -17,6 +17,8 @@ export default function CardCountsSection({ counts }: { counts: CardCountStats }
     const f = useStatsFormat();
     const { l } = f;
     const entrance = useChartEntrance(true);
+    // The share column grows with its text, so "%100" stays whole.
+    const scale = Math.max(1, useLayoutTextScale());
 
     const parts = [
         { key: 'mature', label: l('Olgun', 'Mature'), count: counts.mature, color: colors.chartMature },
@@ -45,9 +47,9 @@ export default function CardCountsSection({ counts }: { counts: CardCountStats }
                 {parts.map((part) => (
                     <View key={part.key} style={styles.legendRow} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
                         <View style={[styles.swatch, { backgroundColor: part.color }]} />
-                        <Text style={styles.legendLabel} numberOfLines={1}>{part.label}</Text>
+                        <Text style={styles.legendLabel} numberOfLines={2}>{part.label}</Text>
                         <Text style={styles.legendValue}>{f.count(part.count)}</Text>
-                        <Text style={styles.legendShare}>{f.share(part.count, counts.totalCards)}</Text>
+                        <Text style={[styles.legendShare, { width: 48 * scale }]}>{f.share(part.count, counts.totalCards)}</Text>
                     </View>
                 ))}
             </View>
@@ -76,6 +78,6 @@ function createStyles(colors: ColorScheme) {
         swatch: { width: 10, height: 10, borderRadius: 3 },
         legendLabel: { flex: 1, color: colors.textPrimary, fontSize: FontSize.sm },
         legendValue: { color: colors.textPrimary, fontSize: FontSize.sm, fontWeight: '600' },
-        legendShare: { width: 48, textAlign: 'right', color: colors.textSecondary, fontSize: FontSize.sm },
+        legendShare: { textAlign: 'right', color: colors.textSecondary, fontSize: FontSize.sm },
     });
 }

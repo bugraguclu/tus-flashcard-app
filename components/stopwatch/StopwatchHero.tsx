@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { centeredInset } from '../../hooks/useCenteredInset';
-import { Text, useLayoutTextScale } from '../AppText';
+import { BAR_TEXT_CAP, Text, useLayoutTextScale } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
 import { PRESS_OPACITY } from '../../constants/motion';
 import PressableScale from '../PressableScale';
@@ -66,11 +66,14 @@ export default function StopwatchHero({
     // A wide window keeps the ring and the goal over the centred timeline, not at its edges.
     const inset = centeredInset(width);
     const heroInset = inset > 0 ? { paddingHorizontal: Spacing.lg + inset } : null;
-    const ringSize = Math.round(Math.min(140, Math.max(106, width * 0.29)));
+    const designedRing = Math.min(140, Math.max(106, width * 0.29));
+    const textScale = useLayoutTextScale();
+    // The ring grows with the text it holds, up to the half of the hero it sits in.
+    const ringScale = Math.max(1, Math.min(textScale, ((width - inset * 2 - Spacing.lg * 2) / 2 - Spacing.sm) / designedRing));
+    const ringSize = Math.round(designedRing * ringScale);
     const ringStroke = Math.round(ringSize * 0.075);
     // The goal and "Başla" keep TUSBuddy's width at the designed text size and grow with larger
     // text, up to the half of the hero they sit in.
-    const textScale = useLayoutTextScale();
     const controlWidth = Math.round(Math.min((width - Spacing.lg * 2) / 2 - Spacing.xs, CONTROL_WIDTH * Math.max(1, textScale)));
     const styles = useMemo(() => createStyles(colors), [colors]);
     const total = formatHeroDuration(todayStudyMs, locale);
@@ -99,7 +102,7 @@ export default function StopwatchHero({
                     </View>
                     <ProgressBar value={progress} style={styles.goalTrack} />
                     {/* In capitals over the clock, as TUSBuddy shows it ("ANATOMİ"); Turkish rules keep the dotted İ. */}
-                    <Text style={styles.runningSubject} numberOfLines={1}>
+                    <Text style={styles.runningSubject} numberOfLines={2}>
                         {running.subject.toLocaleUpperCase(locale === 'tr' ? 'tr-TR' : 'en-US')}
                     </Text>
                     {/* Already large; capped so the largest text sizes still fit it on one line. */}
@@ -157,11 +160,11 @@ export default function StopwatchHero({
                             knobColor={colors.accent}
                             knobDotColor={colors.bgPrimary}
                         >
-                            {/* The ring is drawn at a fixed size around this copy, which already fills its
-                                centre at the designed size, so it never grows past it. */}
+                            {/* This copy already fills the ring's centre at the designed size, so it
+                                grows only as much as the ring does. */}
                             <View style={[styles.ringCenter, { maxWidth: ringSize - ringStroke * 2 - 8 }]}>
-                                <Text style={styles.ringLabel} maxFontSizeMultiplier={1}>{l('Toplam\nçalışma süresi', 'Total\nstudy time')}</Text>
-                                <Text style={[styles.ringValue, { fontSize: totalFontSize }]} numberOfLines={1} maxFontSizeMultiplier={1}>{total}</Text>
+                                <Text style={styles.ringLabel} maxFontSizeMultiplier={ringScale}>{l('Toplam\nçalışma süresi', 'Total\nstudy time')}</Text>
+                                <Text style={[styles.ringValue, { fontSize: totalFontSize }]} numberOfLines={1} maxFontSizeMultiplier={ringScale}>{total}</Text>
                             </View>
                         </ProgressRing>
                     </View>
@@ -169,7 +172,7 @@ export default function StopwatchHero({
 
                 <View style={styles.half}>
                     <View style={[styles.controls, { width: controlWidth }]}>
-                        <Text style={styles.goalLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+                        <Text style={styles.goalLabel} numberOfLines={2} maxFontSizeMultiplier={BAR_TEXT_CAP}>
                             {l('Günlük hedef', 'Daily goal')}
                         </Text>
                         <HeroStepper
@@ -191,7 +194,7 @@ export default function StopwatchHero({
                             <View style={styles.startIcon}>
                                 <PlayIcon color={colors.accent} size={22} />
                             </View>
-                            <Text style={styles.startText} numberOfLines={1}>{l('Başla', 'Start')}</Text>
+                            <Text style={styles.startText} numberOfLines={1} maxFontSizeMultiplier={BAR_TEXT_CAP}>{l('Başla', 'Start')}</Text>
                         </PressableScale>
                     </View>
                 </View>
@@ -247,16 +250,16 @@ function createStyles(colors: ColorScheme) {
         },
         startText: { flex: 1, textAlign: 'center', fontSize: FontSize.xxl, fontWeight: '600', color: colors.accent },
         runningTop: { alignItems: 'center', gap: Spacing.s6 },
-        todayRow: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: Spacing.xs },
+        todayRow: { alignSelf: 'stretch', flexDirection: 'row', flexWrap: 'wrap', columnGap: Spacing.md, justifyContent: 'space-between', paddingHorizontal: Spacing.xs },
         todayLabel: { fontSize: FontSize.md, color: colors.textSecondary },
         todayValue: { color: colors.textPrimary, fontWeight: '600' },
         goalTrack: { alignSelf: 'stretch' },
-        runningSubject: { marginTop: Spacing.xs, fontSize: FontSize.md, fontWeight: '600', color: colors.accent },
+        runningSubject: { textAlign: 'center', marginTop: Spacing.xs, fontSize: FontSize.md, fontWeight: '600', color: colors.accent },
         bigClock: { fontSize: 54, lineHeight: 62, fontWeight: '600', color: colors.textPrimary, fontVariant: ['tabular-nums'] },
         breakLine: { fontSize: FontSize.md, fontWeight: '600', color: colors.streak, fontVariant: ['tabular-nums'] },
         blockLine: { fontSize: FontSize.md, fontWeight: '500', color: colors.textSecondary, fontVariant: ['tabular-nums'] },
         blockLineOver: { fontWeight: '600', color: colors.streak },
         runningButtons: { flexDirection: 'row', justifyContent: 'center', gap: Spacing.md },
-        runningButton: { minWidth: 132 },
+        runningButton: { minWidth: 132, flexShrink: 1 },
     });
 }

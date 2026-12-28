@@ -13,7 +13,10 @@ vi.mock('react-native', () => ({
     useWindowDimensions: () => ({ width: 390, height: 844 }),
     Image: 'Image', View: 'View', Pressable: 'Pressable', TouchableOpacity: 'TouchableOpacity',
 }));
-vi.mock('../components/AppText', () => ({ Text: 'Text' }));
+vi.mock('../components/AppText', () => ({
+    Text: 'Text', BAR_TEXT_CAP: 1.3, TextScaleCap: 'TextScaleCap', useLayoutTextScale: () => 1,
+}));
+vi.mock('../hooks/useCrampedText', () => ({ useCrampedText: () => false }));
 vi.mock('../components/ui/Choice', () => ({ Checkbox: 'Checkbox', SegmentedControl: 'SegmentedControl' }));
 vi.mock('../components/CardWebView', () => ({ default: 'CardWebView' }));
 vi.mock('../components/SwipeDismissSheet', () => ({ SheetNoDrag: 'SheetNoDrag' }));

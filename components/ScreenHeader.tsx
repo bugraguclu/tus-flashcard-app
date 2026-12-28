@@ -1,9 +1,9 @@
-import React, { useRef } from 'react';
-import { useCrampedText } from '../hooks/useCrampedText';
+import React, { useRef, useState } from 'react';
 import { useOpeningAccessibilityFocus } from '../hooks/useOpeningAccessibilityFocus';
 import { Platform, StyleSheet, View } from 'react-native';
-import { Text, useLayoutTextScale } from './AppText';
+import { Text, TextScaleCap, useLayoutTextScale } from './AppText';
 import { FontSize, Spacing, useThemeColors } from '../constants/theme';
+import { fitCaptionFontSize, longestCaptionWord } from '../lib/captionFit';
 import { IconButton } from './ui/Button';
 import { BackIcon, CloseIcon } from './ui/icons';
 import { Type } from './ui/tokens';
@@ -32,7 +32,11 @@ const SCREEN_BACK_PROPS: object = Platform.OS === 'web' ? { dataSet: { screenBac
 const SECOND_TAP_MS = 500;
 
 /** The one header of every routed screen and full-screen form. */
-export default function ScreenHeader({
+export default function ScreenHeader(props: ScreenHeaderProps) {
+    return <TextScaleCap><HeaderBar {...props} /></TextScaleCap>;
+}
+
+function HeaderBar({
     backAccessibilityLabel,
     onBack,
     title,
@@ -42,7 +46,6 @@ export default function ScreenHeader({
     tint,
 }: ScreenHeaderProps) {
     const colors = useThemeColors();
-    const cramped = useCrampedText();
     const headingRef = useRef<any>(null);
     useOpeningAccessibilityFocus(headingRef);
     // A second tap while the screen is leaving would go back once more: past the screen before it,
@@ -54,8 +57,12 @@ export default function ScreenHeader({
         wentBackAt.current = now;
         onBack();
     };
-    // Large text gives a long title a second line instead of cutting it.
-    const titleLines = useLayoutTextScale() >= 1.15 || cramped ? 2 : 1;
+    // A long title takes a second line instead of being cut, and shrinks only as far as its longest
+    // word needs to stay whole beside the buttons.
+    const [titleWidth, setTitleWidth] = useState(0);
+    const titleSize = Math.max(FontSize.md, fitCaptionFontSize(
+        longestCaptionWord([title]), titleWidth, Type.title.fontSize, useLayoutTextScale(),
+    ));
     const foreground = tint?.foreground ?? colors.textPrimary;
 
     return (
@@ -77,12 +84,15 @@ export default function ScreenHeader({
                     </IconButton>
                 </View>
             )}
-            <View style={[styles.titleBlock, leading === 'none' && styles.titleBlockCentred]}>
-                <Text ref={headingRef} style={[Type.title, cramped && title.length > CRAMPED_TITLE_LENGTH && styles.crampedTitle, { color: foreground }]} numberOfLines={titleLines} accessibilityRole="header">
+            <View
+                style={[styles.titleBlock, leading === 'none' && styles.titleBlockCentred]}
+                onLayout={(event) => setTitleWidth(event.nativeEvent.layout.width)}
+            >
+                <Text ref={headingRef} style={[Type.title, titleSize < Type.title.fontSize && { fontSize: titleSize, lineHeight: Math.round(titleSize * 1.3) }, { color: foreground }]} numberOfLines={3} accessibilityRole="header">
                     {title}
                 </Text>
                 {subtitle ? (
-                    <Text style={[styles.subtitle, { color: tint ? foreground : colors.textMuted }]} numberOfLines={1}>
+                    <Text style={[styles.subtitle, { color: tint ? foreground : colors.textMuted }]} numberOfLines={2}>
                         {subtitle}
                     </Text>
                 ) : null}
@@ -103,9 +113,6 @@ export function HeaderIconButton({ accessibilityLabel, onPress, children }: Head
     return <IconButton accessibilityLabel={accessibilityLabel} onPress={onPress}>{children}</IconButton>;
 }
 
-/** Titles up to this long ("İstatistikler") keep their size where the text is too large for the window. */
-const CRAMPED_TITLE_LENGTH = 13;
-
 const styles = StyleSheet.create({
     header: {
         minHeight: 56,
@@ -115,8 +122,6 @@ const styles = StyleSheet.create({
     },
     titleBlock: { flex: 1, minWidth: 0, paddingVertical: Spacing.xs },
     titleBlockCentred: { alignItems: 'center' },
-    // Two lines, and small enough for the longest single word beside a button on the right.
-    crampedTitle: { fontSize: FontSize.md, lineHeight: 20 },
     subtitle: { fontSize: FontSize.sm },
     spacer: { width: 44 },
     actions: { flexDirection: 'row', alignItems: 'center' },

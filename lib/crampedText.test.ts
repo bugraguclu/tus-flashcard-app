@@ -17,6 +17,12 @@ describe('a window too narrow for its text', () => {
         expect(isCrampedText(393, 1.3 * 1.35)).toBe(true);
     });
 
+    it('takes the width a fuller row needs', () => {
+        expect(isCrampedText(320, 1, 350)).toBe(true);
+        expect(isCrampedText(375, 1, 350)).toBe(false);
+        expect(isCrampedText(375, 1.15, 350)).toBe(true);
+    });
+
     it('waits for a window that has a size', () => {
         expect(isCrampedText(0, 1.3)).toBe(false);
     });

@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Image, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { Text, TextInput } from '../AppText';
+import { BAR_TEXT_CAP, Text, TextInput } from '../AppText';
 import { NATIVE_DRIVER } from '../../constants/motion';
 import { OnboardingLayout, OnboardingMotion, onboardingEase, useOnboardingPalette } from '../../constants/onboardingTheme';
 import { useI18n } from '../../hooks/useI18n';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { formatCount } from '../../lib/i18n';
 import {
@@ -37,6 +38,7 @@ export function WelcomeIntroScreen({ next, onSkip, onSignIn }: ScreenProps & { o
     const palette = useOnboardingPalette();
     const { l } = useI18n();
     const { width, height } = useWindowDimensions();
+    const cramped = useCrampedText();
     const bear = Math.round(Math.min(270, Math.min(width, OnboardingLayout.maxWidth) * 0.7, height * 0.34));
     return (
         <ScreenFrame
@@ -61,10 +63,12 @@ export function WelcomeIntroScreen({ next, onSkip, onSignIn }: ScreenProps & { o
             <View style={styles.introStage}>
                 <Balloon
                     tail="down"
+                    bare={cramped && height < 800}
                     title={l('TUS yolunda sana eşlik edeceğim.', 'I’ll keep you company on the way to TUS.')}
                     note={l('Önce hedefini belirleyelim, sonra bir kart ve bir 5 şıklı soru çözelim.', 'First we set your target, then we try a card and a five-option question.')}
                 />
-                <Bear pose="wave" size={bear} />
+                {/* Large text on a small phone fills the page; half a bear at its foot says nothing. */}
+                {cramped && height < 800 ? null : <Bear pose="wave" size={bear} />}
             </View>
         </ScreenFrame>
     );
@@ -74,6 +78,7 @@ export function WelcomeIntroScreen({ next, onSkip, onSignIn }: ScreenProps & { o
 export function BranchScreen({ answers, set, next, back, progress }: ScreenProps) {
     const palette = useOnboardingPalette();
     const { l, locale } = useI18n();
+    const cramped = useCrampedText();
     const [query, setQuery] = useState('');
     const found = useMemo(() => searchBranches(query), [query]);
     const picked = branchFacts(answers.branchId);
@@ -94,11 +99,38 @@ export function BranchScreen({ answers, set, next, back, progress }: ScreenProps
         note = l('Hedef branşını seç. Sonra değiştirebilirsin.', 'Pick your target branch. You can change it later.');
     }
 
+    const choices = (
+        <>
+            {found.map((branch) => (
+                <OptionRow
+                    key={branch.id}
+                    compact
+                    sideStrong
+                    title={branch.name}
+                    note={branch.name !== branch.officialName ? branch.officialName : undefined}
+                    side={score(branch.minScore)}
+                    selected={answers.branchId === branch.id}
+                    onPress={() => set({ branchId: branch.id })}
+                />
+            ))}
+            {found.length === 0 ? (
+                <Text style={[styles.empty, { color: palette.secondary }]}>{l('Bu adla bir branş yok.', 'No branch by that name.')}</Text>
+            ) : null}
+            <OptionRow
+                compact
+                title={l('Henüz karar vermedim', 'I haven’t decided yet')}
+                note={l('Genel tabloyla devam et', 'Go on with the whole table')}
+                selected={answers.branchId === UNDECIDED_BRANCH}
+                onPress={() => set({ branchId: UNDECIDED_BRANCH })}
+            />
+        </>
+    );
     return (
         <ScreenFrame
             onBack={back}
             progress={progress}
-            fixedBody
+            // The balloon and the search leave no room for a list of its own there: the page scrolls.
+            fixedBody={!cramped}
             footer={<PrimaryButton label={l('Devam', 'Continue')} onPress={next} disabled={answers.branchId === null} />}
         >
             <Stage small pose={pose} title={title} note={note} />
@@ -118,40 +150,23 @@ export function BranchScreen({ answers, set, next, back, progress }: ScreenProps
             </View>
             <View style={styles.listHead}>
                 <Text style={[obText.groupLabel, { color: palette.secondary }]}>{l('Branş', 'Branch')}</Text>
-                <Text style={[obText.groupLabel, { color: palette.secondary }]}>
+                <Text style={[obText.groupLabel, styles.listHeadSide, { color: palette.secondary }]}>
                     {l(`${ONBOARDING_BRANCH_PERIOD} en küçük puan`, `${ONBOARDING_BRANCH_PERIOD} lowest score`)}
                 </Text>
             </View>
-            <ScrollView
-                style={styles.list}
-                contentContainerStyle={styles.listContent}
-                showsVerticalScrollIndicator={false}
-                keyboardShouldPersistTaps="handled"
-                accessibilityRole="radiogroup"
-            >
-                {found.map((branch) => (
-                    <OptionRow
-                        key={branch.id}
-                        compact
-                        sideStrong
-                        title={branch.name}
-                        note={branch.name !== branch.officialName ? branch.officialName : undefined}
-                        side={score(branch.minScore)}
-                        selected={answers.branchId === branch.id}
-                        onPress={() => set({ branchId: branch.id })}
-                    />
-                ))}
-                {found.length === 0 ? (
-                    <Text style={[styles.empty, { color: palette.secondary }]}>{l('Bu adla bir branş yok.', 'No branch by that name.')}</Text>
-                ) : null}
-                <OptionRow
-                    compact
-                    title={l('Henüz karar vermedim', 'I haven’t decided yet')}
-                    note={l('Genel tabloyla devam et', 'Go on with the whole table')}
-                    selected={answers.branchId === UNDECIDED_BRANCH}
-                    onPress={() => set({ branchId: UNDECIDED_BRANCH })}
-                />
-            </ScrollView>
+            {cramped ? (
+                <View style={[styles.listContent, styles.listInFlow]} accessibilityRole="radiogroup">{choices}</View>
+            ) : (
+                <ScrollView
+                    style={styles.list}
+                    contentContainerStyle={styles.listContent}
+                    showsVerticalScrollIndicator={false}
+                    keyboardShouldPersistTaps="handled"
+                    accessibilityRole="radiogroup"
+                >
+                    {choices}
+                </ScrollView>
+            )}
         </ScreenFrame>
     );
 }
@@ -192,18 +207,21 @@ export function BranchFactsScreen({ answers, next, back, progress }: ScreenProps
             `${whole(facts.placed)} of ${whole(facts.quota)} places were filled`,
         );
     const figure = [obText.figureXL, styles.figureGap, { color: palette.ink }];
-    const cell = { borderLeftColor: palette.divider };
+    // Large text on a narrow phone: the two figures of a row stand under each other.
+    const cramped = useCrampedText();
+    const cell = [cramped ? styles.pairCellBelow : styles.pairCellNext, { borderColor: palette.divider }];
+    const pair = cramped ? styles.pairStacked : styles.pair;
 
     return (
         <ScreenFrame onBack={back} progress={progress} footer={<PrimaryButton label={l('Hedefim bu', 'This is my target')} onPress={next} />}>
             <Head pose="approve" label={l(`Hedefin · ÖSYM ${ONBOARDING_BRANCH_PERIOD}`, `Your target · ÖSYM ${ONBOARDING_BRANCH_PERIOD}`)} title={name} note={note} />
             <DataCard>
-                <View style={styles.pair}>
-                    <View style={styles.pairCell}>
+                <View style={pair}>
+                    <View style={[styles.pairCell, cramped && styles.pairCellWhole]}>
                         <FactLabel>{facts.general ? l('En düşük taban', 'Lowest floor') : l('En küçük puan', 'Lowest score')}</FactLabel>
                         <CountedScore value={facts.minScore} style={figure} />
                     </View>
-                    <View style={[styles.pairCell, styles.pairCellNext, cell]}>
+                    <View style={[styles.pairCell, cramped && styles.pairCellWhole, cell]}>
                         <FactLabel>{l('En büyük puan', 'Highest score')}</FactLabel>
                         <CountedScore value={facts.maxScore} style={figure} />
                     </View>
@@ -216,12 +234,12 @@ export function BranchFactsScreen({ answers, next, back, progress }: ScreenProps
                     <FillBar share={facts.placed / facts.quota} style={styles.blockBar} />
                     <Text style={[styles.blockNote, { color: palette.secondary }]}>{filled}</Text>
                 </View>
-                <View style={styles.pair}>
-                    <View style={[styles.pairCell, styles.pairThin]}>
+                <View style={pair}>
+                    <View style={[styles.pairCell, styles.pairThin, cramped && styles.pairCellWhole]}>
                         <FactLabel>{l('Yerleşen', 'Placed')}</FactLabel>
                         <CountedWhole value={facts.placed} style={[styles.thinFigure, { color: palette.ink }]} />
                     </View>
-                    <View style={[styles.pairCell, styles.pairThin, styles.pairCellNext, cell]}>
+                    <View style={[styles.pairCell, styles.pairThin, cramped && styles.pairCellWhole, cell]}>
                         <FactLabel>{l('Program', 'Programmes')}</FactLabel>
                         <CountedWhole value={facts.programs} style={[styles.thinFigure, { color: palette.ink }]} />
                     </View>
@@ -322,7 +340,7 @@ export function ScoreScreen({ answers, set, next, back, progress }: ScreenProps)
                     onChange={(score) => set({ score, noScore: false })}
                 />
                 <View style={[styles.scale, answers.noScore && styles.scaleDimmed]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                    {[40, 50, 60, 70, 80].map((tick) => <Text key={tick} style={[styles.scaleTick, { color: palette.secondary }]}>{tick}</Text>)}
+                    {[40, 50, 60, 70, 80].map((tick) => <Text key={tick} maxFontSizeMultiplier={BAR_TEXT_CAP} style={[styles.scaleTick, { color: palette.secondary }]}>{tick}</Text>)}
                 </View>
             </DataCard>
             <OptionRow
@@ -355,6 +373,7 @@ export function DistanceScreen({ answers, next, back, progress }: ScreenProps) {
     const palette = useOnboardingPalette();
     const { l, locale } = useI18n();
     const reduceMotion = useReduceMotion();
+    const cramped = useCrampedText();
     const facts = branchFacts(answers.branchId);
     const distance = scoreDistance(answers);
     const score = (value: number) => (locale === 'tr' ? formatScore(value) : value.toFixed(2));
@@ -440,31 +459,31 @@ export function DistanceScreen({ answers, next, back, progress }: ScreenProps) {
                         ) : null}
                         {distance.hasScore && width > 0 ? (
                             <Animated.View style={[styles.rulerYou, { left: distance.dot * width, opacity: dot }]}>
-                                <Text style={[styles.rulerYouLabel, { color: palette.ink }]}>{l('Sen', 'You')}</Text>
+                                <Text maxFontSizeMultiplier={BAR_TEXT_CAP} style={[styles.rulerYouLabel, { color: palette.ink }]}>{l('Sen', 'You')}</Text>
                                 <View style={[styles.rulerDot, { backgroundColor: palette.ink, borderColor: palette.surface }]} />
                             </Animated.View>
                         ) : null}
                     </View>
                     <View style={styles.rulerScale} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                        {[40, 50, 60, 70, 80, 90].map((tick) => <Text key={tick} style={[styles.rulerTick, { color: palette.secondary }]}>{tick}</Text>)}
+                        {[40, 50, 60, 70, 80, 90].map((tick) => <Text key={tick} numberOfLines={1} maxFontSizeMultiplier={BAR_TEXT_CAP} style={[styles.rulerTick, { color: palette.secondary }]}>{tick}</Text>)}
                     </View>
                 </View>
-                <View style={[styles.legend, { borderTopColor: palette.divider }]}>
-                    <View style={styles.legendItem}>
+                <View style={[styles.legend, cramped && styles.legendWrapped, { borderTopColor: palette.divider }]}>
+                    <View style={[styles.legendItem, cramped && styles.legendItemWide]}>
                         <View style={styles.legendKey}>
                             <View style={[styles.legendDot, { backgroundColor: palette.ink }]} />
                             <Text style={[styles.legendName, { color: palette.secondary }]}>{l('Sen', 'You')}</Text>
                         </View>
                         <Text style={[styles.legendValue, { color: palette.ink }]}>{distance.hasScore ? answers.score : '—'}</Text>
                     </View>
-                    <View style={styles.legendItem}>
+                    <View style={[styles.legendItem, cramped && styles.legendItemWide]}>
                         <View style={styles.legendKey}>
                             <View style={[styles.legendDot, { backgroundColor: palette.green }]} />
                             <Text style={[styles.legendName, { color: palette.secondary }]}>{l('Taban', 'Floor')}</Text>
                         </View>
                         <Text style={[styles.legendValue, { color: palette.ink }]}>{score(facts.minScore)}</Text>
                     </View>
-                    <View style={styles.legendItem}>
+                    <View style={[styles.legendItem, cramped && styles.legendItemWide]}>
                         <View style={styles.legendKey}>
                             <View style={[styles.legendDot, styles.legendRing, { borderColor: palette.green }]} />
                             <Text style={[styles.legendName, { color: palette.secondary }]}>{l('Tavan', 'Ceiling')}</Text>
@@ -501,15 +520,20 @@ const styles = StyleSheet.create({
     introLinks: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18 },
 
     search: { flexDirection: 'row', alignItems: 'center', gap: 9, height: 46, marginTop: 10, paddingHorizontal: 14, borderWidth: OnboardingLayout.border, borderRadius: 13 },
-    searchInput: { flex: 1, height: '100%', fontSize: 16, fontWeight: '600', padding: 0 },
-    listHead: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 12, marginHorizontal: 4, paddingRight: 36 },
+    searchInput: { flex: 1, minWidth: 0, height: '100%', fontSize: 16, fontWeight: '600', padding: 0 },
+    listHead: { flexDirection: 'row', gap: 12, justifyContent: 'space-between', marginTop: 12, marginHorizontal: 4, paddingRight: 36 },
+    listHeadSide: { flexShrink: 1, textAlign: 'right' },
     list: { flex: 1, marginTop: 4 },
+    listInFlow: { marginTop: 4 },
     listContent: { gap: 8, paddingTop: 6, paddingBottom: 14, paddingHorizontal: 1 },
     empty: { paddingVertical: 14, paddingHorizontal: 4, fontSize: 14, lineHeight: 19, fontWeight: '500' },
 
     pair: { flexDirection: 'row' },
     pairCell: { flex: 1, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 15 },
     pairCellNext: { borderLeftWidth: OnboardingLayout.border },
+    pairStacked: { flexDirection: 'column' },
+    pairCellWhole: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto' },
+    pairCellBelow: { borderTopWidth: OnboardingLayout.border },
     pairThin: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, paddingTop: 13, paddingBottom: 13 },
     figureGap: { marginTop: 6 },
     thinFigure: { fontSize: 17, lineHeight: 21, fontWeight: '700', fontVariant: ['tabular-nums'] },
@@ -545,13 +569,15 @@ const styles = StyleSheet.create({
     rulerGap: { position: 'absolute', top: 4, height: 2, overflow: 'hidden' },
     dashes: { flexDirection: 'row', gap: 4, height: 2 },
     dash: { width: 6, height: 2 },
-    rulerYou: { position: 'absolute', top: -27, width: 60, marginLeft: -30, alignItems: 'center' },
+    rulerYou: { position: 'absolute', bottom: -4, width: 60, marginLeft: -30, alignItems: 'center' },
     rulerYouLabel: { fontSize: 12.5, lineHeight: 15, fontWeight: '700', marginBottom: 6 },
     rulerDot: { width: 20, height: 20, borderRadius: 10, borderWidth: 3 },
-    rulerScale: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 10, marginHorizontal: -8 },
-    rulerTick: { width: 18, textAlign: 'center', fontSize: 12, lineHeight: 14, fontWeight: '600', fontVariant: ['tabular-nums'] },
+    rulerScale: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 10, marginHorizontal: -13 },
+    rulerTick: { width: 28, textAlign: 'center', fontSize: 12, lineHeight: 14, fontWeight: '600', fontVariant: ['tabular-nums'] },
     legend: { flexDirection: 'row', marginTop: 16, paddingTop: 12, paddingBottom: 14, paddingHorizontal: 16, borderTopWidth: OnboardingLayout.border, gap: 8 },
     legendItem: { flex: 1, gap: 5 },
+    legendWrapped: { flexWrap: 'wrap', rowGap: 12 },
+    legendItemWide: { flexBasis: '45%' },
     legendKey: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     legendDot: { width: 10, height: 10, borderRadius: 5 },
     legendRing: { borderWidth: 2 },

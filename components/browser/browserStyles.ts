@@ -17,6 +17,9 @@ export function createBrowserStyles(colors: ColorScheme, inset = 0) {
         paddingHorizontal: Spacing.lg + inset,
         paddingVertical: Spacing.sm,
     },
+    // Large text on a narrow window: the deck's name takes the row, its buttons the next one.
+    scopeToolbarWrapped: { flexWrap: 'wrap' },
+    scopeBlockWide: { flexBasis: '100%' },
     scopeBlock: { flex: 1, minWidth: 0 },
     // As wide as its title, not the toolbar: a mouse's tint and the keyboard ring hug the words,
     // with a little room round them that the negative margin keeps out of the layout.
@@ -162,7 +165,8 @@ export function createBrowserStyles(colors: ColorScheme, inset = 0) {
     // A checkbox or switch row inside a dialog: the dialog's own padding is its inset.
     dialogRow: { paddingHorizontal: 0 },
     fieldLabel: { color: colors.textSecondary, fontSize: FontSize.sm, fontWeight: '600' },
-    searchHelpList: { maxHeight: 420 },
+    searchHelpList: { maxHeight: 520, flexShrink: 1 },
+    searchHelpIntro: { ...Type.body, lineHeight: 20, color: colors.textSecondary },
     searchHelpGroupTitle: { marginTop: Spacing.md, marginBottom: 4 },
     searchHelpRow: {
         minHeight: 44,
@@ -171,6 +175,8 @@ export function createBrowserStyles(colors: ColorScheme, inset = 0) {
         gap: Spacing.sm,
         paddingVertical: Spacing.s6,
     },
+    // Large text on a narrow window: the term, then what it finds on the line under it.
+    searchHelpRowWrapped: { flexDirection: 'column', alignItems: 'stretch', justifyContent: 'center', gap: Spacing.xxs },
     searchHelpRowDivided: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.borderLight },
     searchHelpTerm: {
         flexShrink: 1,
@@ -180,6 +186,7 @@ export function createBrowserStyles(colors: ColorScheme, inset = 0) {
         fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
     },
     searchHelpHint: { flex: 1, color: colors.textSecondary, fontSize: FontSize.xs, textAlign: 'right' },
+    searchHelpHintBelow: { flex: undefined, textAlign: 'left' },
     directionRow: { flexDirection: 'row', gap: Spacing.sm },
     pickerList: { maxHeight: 430 },
     optionGroup: { gap: Spacing.sm },

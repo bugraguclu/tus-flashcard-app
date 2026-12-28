@@ -2,6 +2,7 @@ import React from 'react';
 import { KeyboardAvoidingView, Platform, type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import BottomSheetModal from '../BottomSheetModal';
+import { SheetScrollView } from '../SwipeDismissSheet';
 import { Spacing, useThemeColors } from '../../constants/theme';
 import { useSheetPresentation } from '../../hooks/useSheetPresentation';
 import { SHEET_DIALOG_MAX_WIDTH, SHEET_MAX_WIDTH, sheetDialogMaxHeight } from '../../lib/sheetPresentation';
@@ -70,6 +71,11 @@ interface AppSheetProps {
      * otherwise hold back until this one has gone.
      */
     closeAtOnce?: boolean;
+    /**
+     * For content with no scrolling part of its own (a short menu, one setting): it scrolls once
+     * large text or a small window makes it taller than the sheet, and sits still otherwise.
+     */
+    scrolls?: boolean;
     children: React.ReactNode;
 }
 
@@ -103,6 +109,7 @@ export function AppSheet({
     backdropLabel,
     onDismiss,
     closeAtOnce,
+    scrolls = false,
     children,
 }: AppSheetProps) {
     const colors = useThemeColors();
@@ -158,7 +165,11 @@ export function AppSheet({
                 importantForAccessibility={covered ? 'no-hide-descendants' : 'auto'}
                 accessibilityElementsHidden={covered}
             >
-                {children}
+                {scrolls ? (
+                    <SheetScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+                        {children}
+                    </SheetScrollView>
+                ) : children}
             </View>
         </BottomSheetModal>
     );

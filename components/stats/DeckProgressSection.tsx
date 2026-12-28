@@ -58,7 +58,7 @@ export default function DeckProgressSection({ title, decks, onSelectDeck }: Deck
                             )}
                         >
                             <View style={styles.rowHeader}>
-                                <Text style={styles.name} numberOfLines={cramped ? 2 : 1}>{deck.displayName}</Text>
+                                <Text style={styles.name} numberOfLines={3}>{deck.displayName}</Text>
                                 <Text style={styles.pct} maxFontSizeMultiplier={1.3}>{f.percent(deck.pct)}</Text>
                                 <ChevronRightIcon color={colors.textMuted} size={16} />
                             </View>
@@ -108,7 +108,7 @@ function createStyles(colors: ColorScheme) {
         pressed: { opacity: PRESS_OPACITY.plain },
         rowHeader: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
         name: { flex: 1, color: colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },
-        pct: { color: colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },
+        pct: { flexShrink: 0, color: colors.textPrimary, fontSize: FontSize.md, fontWeight: '600' },
         bar: { height: 8, borderRadius: Radius.pill, overflow: 'hidden' },
         segments: { flex: 1, flexDirection: 'row', gap: Spacing.xxs },
         segment: { flexBasis: 0, minWidth: 2, height: '100%' },

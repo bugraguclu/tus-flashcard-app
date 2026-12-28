@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
-import { Text } from '../AppText';
+import { BAR_TEXT_CAP, Text } from '../AppText';
 import { FontSize, useThemeColors } from '../../constants/theme';
 import { PRESS_OPACITY } from '../../constants/motion';
 import { useRepeatPress } from '../../hooks/useRepeatPress';
@@ -54,7 +54,7 @@ export function HeroStepper({ value, onStep, decreaseLabel, increaseLabel, canDe
     return (
         <View style={[styles.track, { backgroundColor: colors.bgCard, borderColor: colors.border }]}>
             {button(-1)}
-            <Text style={[styles.value, { color: colors.accent }]} numberOfLines={1} accessibilityLiveRegion="polite">
+            <Text style={[styles.value, { color: colors.accent }]} numberOfLines={1} maxFontSizeMultiplier={BAR_TEXT_CAP} accessibilityLiveRegion="polite">
                 {value}
             </Text>
             {button(1)}

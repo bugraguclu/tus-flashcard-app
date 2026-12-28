@@ -147,7 +147,7 @@ export function StudyScreenPreview({ settings, showImage = false }: {
                 testID="study-screen-preview"
             >
                 {/* A picture of the screen: its text keeps its proportions at every app text size. */}
-                <TextScaleProvider multiplier={1}>
+                <TextScaleProvider multiplier={1} ignoreSystemSize>
                     <View style={[styles.canvas, { width: `${100 / fit}%`, height: innerHeight / fit, transform: [{ scale: fit }] }]}>
                         {barAtBottom ? null : bar}
                         <View style={[styles.stage, settings.centerCardContent && styles.stageCentered]}>

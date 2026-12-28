@@ -70,6 +70,7 @@ export default function CatalogUnlockSheet({ visible, onClose, onUnlocked }: Pro
 
     return (
         <AppSheet
+            scrolls
             visible={visible}
             // While the pack installs the sheet stays: its backdrop, grabber and back action wait.
             onClose={busy ? () => undefined : onClose}

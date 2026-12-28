@@ -2,7 +2,7 @@ import React from 'react';
 import type { DateTimePickerChangeEvent, DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { FontSize, useIsDarkTheme, useThemeColors } from '../constants/theme';
 import { scaleFontSize } from '../lib/textScale';
-import { useTextScale } from './AppText';
+import { useLayoutTextScale } from './AppText';
 
 /**
  * Browser implementation of `@react-native-community/datetimepicker`.
@@ -88,7 +88,7 @@ export default function WebDateTimePicker({
 }: Props) {
     const colors = useThemeColors();
     const isDark = useIsDarkTheme();
-    const textScale = useTextScale();
+    const textScale = useLayoutTextScale();
     const type = inputType(mode);
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {

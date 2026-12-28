@@ -5,6 +5,7 @@ import { NATIVE_DRIVER } from '../../constants/motion';
 import { OnboardingLayout, OnboardingMotion, useOnboardingPalette, type OnboardingPalette } from '../../constants/onboardingTheme';
 import { useAppSettings, useAppSettingsActions } from '../../contexts/AppContext';
 import { useI18n } from '../../hooks/useI18n';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { BKA_MANIFEST } from '../../lib/bkaManifest';
 import { FSRS_DEFAULT_DESIRED_RETENTION } from '../../lib/fsrs';
@@ -266,6 +267,7 @@ function Bullet({ children, tick = false, strong = false }: { children: string; 
  * to get cards the old welcome page offered.
  */
 export function PlansScreen({ back, progress, onFinish }: ScreenProps & { onFinish: (choice: 'decks' | 'catalog' | 'import' | 'editor') => void }) {
+    const cramped = useCrampedText();
     const palette = useOnboardingPalette();
     const { l, locale } = useI18n();
     const totals = BKA_MANIFEST.totals;
@@ -319,8 +321,8 @@ export function PlansScreen({ back, progress, onFinish }: ScreenProps & { onFini
                 <Text style={[styles.tagText, { color: palette.onGreen }]}>{l('Hazır kartlarla', 'With ready-made cards')}</Text>
             </View>
             </View>
-            <View style={styles.planPair}>
-                <DataCard style={styles.plan}>
+            <View style={[styles.planPair, cramped && styles.planStack]}>
+                <DataCard style={[styles.plan, cramped && styles.planWhole]}>
                     <Text style={[styles.planName, { color: palette.ink }]}>Gold</Text>
                     <Text style={[styles.planPrice, { color: palette.secondary }]}>
                         <Text style={[styles.planFigure, { color: palette.ink }]}>100 TL</Text>
@@ -332,7 +334,7 @@ export function PlansScreen({ back, progress, onFinish }: ScreenProps & { onFini
                         <Bullet>{l('İnternetsiz çalışma', 'Offline study')}</Bullet>
                     </View>
                 </DataCard>
-                <DataCard style={styles.plan}>
+                <DataCard style={[styles.plan, cramped && styles.planWhole]}>
                     <Text style={[styles.planName, { color: palette.ink }]}>{l('Ücretsiz', 'Free')}</Text>
                     <Text style={[styles.planPrice, { color: palette.secondary }]}>
                         <Text style={[styles.planFigure, { color: palette.ink }]}>0 TL</Text>
@@ -387,6 +389,9 @@ const styles = StyleSheet.create({
     tag: { position: 'absolute', top: -12, left: 14, borderRadius: 7, paddingHorizontal: 9, paddingVertical: 5 },
     tagText: { fontSize: 11.5, lineHeight: 13, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
     planPair: { flexDirection: 'row', gap: 10, marginTop: 10 },
+    // Large text on a narrow phone: one plan under the other.
+    planStack: { flexDirection: 'column' },
+    planWhole: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto' },
     plan: { flex: 1, marginTop: 0, paddingHorizontal: 14, paddingVertical: 13 },
     planName: { fontSize: 17, lineHeight: 21, fontWeight: '700', letterSpacing: -0.2 },
     planPrice: { fontSize: 13, lineHeight: 20, fontWeight: '500', marginTop: 4 },

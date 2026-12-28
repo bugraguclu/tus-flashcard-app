@@ -510,6 +510,7 @@ function RecorderSheet({ visible, onClose, onSaved, onDismissed }: RecorderSheet
         // and Cancel (a wide window's close button) and the backdrop ask first when there is
         // something recorded.
         <AppSheet
+            scrolls
             visible={visible}
             onClose={requestClose}
             title={l('Ses kaydet', 'Record Audio')}

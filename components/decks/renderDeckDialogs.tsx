@@ -48,6 +48,7 @@ export function renderDeckDialogs({ list, menuActions, styles, l, t, isCompact }
 
     const renameDialog = (
         <AppDialog
+            scrolls
             visible={modal?.kind === 'rename'}
             onClose={() => setModal(null)}
             title={l('Desteyi yeniden adlandır', 'Rename deck')}
@@ -83,6 +84,7 @@ export function renderDeckDialogs({ list, menuActions, styles, l, t, isCompact }
 
     const createSubdeckDialog = (
         <AppDialog
+            scrolls
             visible={modal?.kind === 'create-subdeck'}
             onClose={() => setModal(null)}
             title={l('Alt deste oluştur', 'Create subdeck')}
@@ -156,6 +158,7 @@ export function renderDeckDialogs({ list, menuActions, styles, l, t, isCompact }
     // A centred dialog on wide layouts; on iPhone the same fields sit in a bottom sheet.
     const descriptionEditor = !descriptionDeck ? null : isCompact ? (
         <AppSheet
+            scrolls
             visible={modal?.kind === 'description'}
             onClose={() => setModal(null)}
             title={descriptionTitle}
@@ -169,6 +172,7 @@ export function renderDeckDialogs({ list, menuActions, styles, l, t, isCompact }
         </AppSheet>
     ) : (
         <AppDialog
+            scrolls
             visible={modal?.kind === 'description'}
             onClose={() => setModal(null)}
             title={descriptionTitle}

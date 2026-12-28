@@ -1,7 +1,8 @@
 import React from 'react';
-import { KeyboardAvoidingView, Modal, Platform, type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
-import { Text } from '../AppText';
+import { KeyboardAvoidingView, Modal, Platform, ScrollView, type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
+import { Text, TextScaleCap } from '../AppText';
 import { Spacing, useThemeColors } from '../../constants/theme';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { useI18n } from '../../hooks/useI18n';
 import { useLeavingModalTouches } from '../../hooks/useLeavingModalTouches';
 import { DialogActionRowProvider } from './actionRow';
@@ -35,6 +36,11 @@ interface AppDialogProps {
      */
     closeAtOnce?: boolean;
     onDismiss?: () => void;
+    /**
+     * Scrolls the children when the window is too short for them: a small phone, large text or an
+     * open keyboard. Leave it off when they hold a scrolling list of their own.
+     */
+    scrolls?: boolean;
     children?: React.ReactNode;
 }
 
@@ -55,10 +61,14 @@ export function AppDialog({
     cardStyle,
     closeAtOnce = false,
     onDismiss,
+    scrolls = false,
     children,
 }: AppDialogProps) {
     const colors = useThemeColors();
     const { l } = useI18n();
+    const cramped = useCrampedText();
+    // A title beside two controls and the × needs more room than a plain one; they then go under it.
+    const accessoryBelow = useCrampedText(ACCESSORY_ROOM);
     // A second tap while the dialog fades out must not press its button again.
     const cardRef = useLeavingModalTouches(visible);
     const spokenClose = closeLabel ?? l('Kapat', 'Close');
@@ -81,27 +91,54 @@ export function AppDialog({
                     hidden={!dismissOnBackdrop}
                 />
                 <View ref={cardRef} style={[styles.card, { backgroundColor: colors.bgCard }, cardStyle]} accessibilityViewIsModal>
+                    <TextScaleCap>
                     <View style={styles.header}>
                         <Text style={[Type.title, styles.title, { color: colors.textPrimary }]} accessibilityRole="header">
                             {title}
                         </Text>
-                        {headerAccessory ? <View style={styles.accessory}>{headerAccessory}</View> : null}
+                        {headerAccessory && !accessoryBelow ? <View style={styles.accessory}>{headerAccessory}</View> : null}
                         {closeButton ? (
                             <View style={styles.close}><CloseButton accessibilityLabel={spokenClose} onPress={onClose} /></View>
                         ) : null}
                     </View>
-                    {message ? <Text style={[Type.body, styles.message, { color: colors.textSecondary }]}>{message}</Text> : null}
-                    {children}
+                    {headerAccessory && accessoryBelow ? <View style={[styles.accessory, styles.accessoryBelow]}>{headerAccessory}</View> : null}
+                    </TextScaleCap>
+                    {message ? (
+                        // Large text can make the sentence taller than the card: it scrolls, so what
+                        // follows it and the buttons stay in reach.
+                        <ScrollView
+                            style={cramped ? styles.messageScroll : styles.messageWhole}
+                            scrollEnabled={cramped}
+                            bounces={false}
+                        >
+                            <Text style={[Type.body, styles.message, { color: colors.textSecondary }]}>{message}</Text>
+                        </ScrollView>
+                    ) : null}
+                    {scrolls ? (
+                        <ScrollView
+                            style={styles.body}
+                            contentContainerStyle={styles.bodyContent}
+                            keyboardShouldPersistTaps="handled"
+                            bounces={false}
+                        >
+                            {children}
+                        </ScrollView>
+                    ) : children}
                     {actions ? (
-                        <View style={styles.actions}>
-                            <DialogActionRowProvider value>{actions}</DialogActionRowProvider>
-                        </View>
+                        <TextScaleCap>
+                            <View style={styles.actions}>
+                                <DialogActionRowProvider value>{actions}</DialogActionRowProvider>
+                            </View>
+                        </TextScaleCap>
                     ) : null}
                 </View>
             </KeyboardAvoidingView>
         </Modal>
     );
 }
+
+/** The narrowest window, at the designed text size, whose dialog holds a title and header controls on one line. */
+const ACCESSORY_ROOM = 340;
 
 const styles = StyleSheet.create({
     layer: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.xl },
@@ -118,6 +155,11 @@ const styles = StyleSheet.create({
     title: { flex: 1 },
     close: { marginVertical: -Spacing.sm, marginRight: -Spacing.sm },
     accessory: { flexDirection: 'row', alignItems: 'center', marginVertical: -Spacing.sm },
+    accessoryBelow: { alignSelf: 'flex-end', marginRight: -Spacing.sm },
     message: { lineHeight: 20 },
+    messageWhole: { flexGrow: 0, flexShrink: 0 },
+    messageScroll: { flexGrow: 0, flexShrink: 1 },
+    body: { flexGrow: 0, flexShrink: 1 },
+    bodyContent: { gap: Spacing.md },
     actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', alignItems: 'center', gap: Spacing.sm },
 });

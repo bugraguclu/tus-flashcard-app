@@ -11,6 +11,7 @@ import { ArrowRightIcon } from '../ui/icons';
 import { Type } from '../ui/tokens';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { CARD_PLAN_LIMITS, addDaysToYmd } from '../../lib/cardPlan';
 import { CARD_PLAN_REVIEW_LIMIT } from '../../lib/cardPlanStore';
 
@@ -26,6 +27,7 @@ export default function CardPlanSummary() {
     const { l, locale } = useI18n();
     const colors = useThemeColors();
     const styles = useMemo(() => createStyles(colors), [colors]);
+    const cramped = useCrampedText();
     const router = useRouter();
     const { input, result, today, target, applied, justApplied, problem, undo, busy, setPace } = useCardPlanDraft();
     const int = (value: number) => cardPlanInt(value, locale);
@@ -84,7 +86,7 @@ export default function CardPlanSummary() {
             <Card padded>
                 <View style={styles.stats}>
                     {stats.map((stat) => (
-                        <View key={stat.label} style={styles.stat} accessible accessibilityLabel={`${stat.label}: ${stat.value}, ${stat.note}`}>
+                        <View key={stat.label} style={[styles.stat, cramped && styles.statAlone]} accessible accessibilityLabel={`${stat.label}: ${stat.value}, ${stat.note}`}>
                             <Text style={[Type.label, { color: colors.textSecondary }]}>{stat.label}</Text>
                             <Text style={styles.statValue}>{stat.value}</Text>
                             <Text style={[Type.caption, { color: colors.textMuted }]}>{stat.note}</Text>
@@ -135,8 +137,8 @@ export default function CardPlanSummary() {
                     ? l('Uygulanacak deste yok. Önce bir deste ekle.', 'There is no deck to apply it to. Add a deck first.')
                     : l(`Uygulanacağı yer: ${targetName}. Mevcut kartların tarihleri değişmez.`, `Applies to ${targetName}. Existing cards keep their dates.`)}
             >
-                <View style={styles.row} accessible accessibilityLabel={`${goal.name}: ${result.pace}. ${goal.why}`}>
-                    <View style={styles.rowCopy}>
+                <View style={[styles.row, cramped && styles.rowWrapped]} accessible accessibilityLabel={`${goal.name}: ${result.pace}. ${goal.why}`}>
+                    <View style={cramped ? styles.rowCopyWhole : styles.rowCopy}>
                         <Text style={[Type.rowTitle, { color: colors.textPrimary }]}>{goal.name}</Text>
                         <Text style={[Type.caption, { color: colors.textMuted }]}>{goal.why}</Text>
                     </View>
@@ -145,8 +147,8 @@ export default function CardPlanSummary() {
                 {rows.map((row) => {
                     const same = row.before === row.after;
                     return (
-                        <View key={row.name} style={styles.row} accessible accessibilityLabel={same ? l(`${row.name}: ${row.after}, değişmiyor`, `${row.name}: ${row.after}, unchanged`) : l(`${row.name}: önce ${row.before}, sonra ${row.after}`, `${row.name}: was ${row.before}, becomes ${row.after}`)}>
-                            <View style={styles.rowCopy}>
+                        <View key={row.name} style={[styles.row, cramped && styles.rowWrapped]} accessible accessibilityLabel={same ? l(`${row.name}: ${row.after}, değişmiyor`, `${row.name}: ${row.after}, unchanged`) : l(`${row.name}: önce ${row.before}, sonra ${row.after}`, `${row.name}: was ${row.before}, becomes ${row.after}`)}>
+                            <View style={cramped ? styles.rowCopyWhole : styles.rowCopy}>
                                 <Text style={[Type.rowTitle, { color: colors.textPrimary }]}>{row.name}</Text>
                                 <Text style={[Type.caption, { color: colors.textMuted }]}>{row.why}</Text>
                             </View>
@@ -180,7 +182,11 @@ export default function CardPlanSummary() {
 function createStyles(colors: ColorScheme) {
     return StyleSheet.create({
         stats: { flexDirection: 'row', flexWrap: 'wrap', rowGap: Spacing.lg },
-        stat: { width: '50%', gap: Spacing.xxs },
+        stat: { width: '50%', gap: Spacing.xxs, paddingRight: Spacing.sm },
+        // Large text on a narrow window: one figure to a row, and a setting's values under its name.
+        statAlone: { width: '100%' },
+        rowWrapped: { flexDirection: 'column', alignItems: 'stretch', gap: Spacing.sm },
+        rowCopyWhole: { gap: Spacing.xxs },
         statValue: { fontSize: FontSize.xl, fontWeight: '700', color: colors.textPrimary, fontVariant: ['tabular-nums'] },
         row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, paddingHorizontal: Spacing.lg, paddingVertical: Spacing.md },
         rowCopy: { flex: 1, gap: Spacing.xxs },

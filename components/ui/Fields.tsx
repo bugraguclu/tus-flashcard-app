@@ -174,6 +174,8 @@ export const SearchField = forwardRef<TextInput, SearchFieldProps>(function Sear
 
 const styles = StyleSheet.create({
     field: {
+        // A browser gives an input a width of its own, which a button beside it does not fit past.
+        minWidth: 0,
         minHeight: HIT_TARGET,
         borderRadius: Radius.button,
         borderWidth: 1,
@@ -195,7 +197,7 @@ const styles = StyleSheet.create({
         borderRadius: Radius.button,
         borderWidth: 1,
     },
-    searchInput: { flex: 1, minHeight: HIT_TARGET - 2, paddingVertical: 0, paddingRight: Spacing.md, fontSize: FontSize.md },
+    searchInput: { flex: 1, minWidth: 0, minHeight: HIT_TARGET - 2, paddingVertical: 0, paddingRight: Spacing.md, fontSize: FontSize.md },
     clear: { width: HIT_TARGET, height: HIT_TARGET - 2, alignItems: 'center', justifyContent: 'center' },
     clearCircle: { width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
 });

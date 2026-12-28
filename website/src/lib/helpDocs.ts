@@ -122,6 +122,9 @@ export function getHelpArticles(): HelpArticle[] {
         return `](${target}${hash || ''})`;
       });
 
+      // "## Title {#id}" names the section's id, as an <a id> line before it does.
+      md = md.replace(/^(#{2,3} .*?)[ \t]*\{#([a-z0-9-]+)\}[ \t]*$/gm, '<a id="$2"></a>\n\n$1');
+
       const headings: HelpHeading[] = [];
       // Reserve authored anchors so generated headings cannot duplicate stable deep links.
       const seenIds = new Set([...md.matchAll(/<a id="([^"]+)"><\/a>/g)].map((match) => match[1]));

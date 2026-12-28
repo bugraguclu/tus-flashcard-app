@@ -63,7 +63,7 @@ export default function QuestionTypeExample({ demo, type }: { demo: DemoChoiceQu
                                     <View style={[styles.letter, { borderColor: correct ? right.line : palette.dotRing }, correct && { backgroundColor: right.line }]}>
                                         <Text style={[styles.letterText, { color: correct ? palette.onGreen : palette.ink }]}>{CHOICE_LETTERS[index]}</Text>
                                     </View>
-                                    <Text style={[styles.optionText, { color: palette.ink }]} numberOfLines={1}>{l(option[0], option[1])}</Text>
+                                    <Text style={[styles.optionText, { color: palette.ink }]}>{l(option[0], option[1])}</Text>
                                 </View>
                             );
                         })}

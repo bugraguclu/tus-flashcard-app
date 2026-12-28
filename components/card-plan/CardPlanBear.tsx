@@ -5,6 +5,7 @@ import { Card } from '../ui/Card';
 import { Type } from '../ui/tokens';
 import { MotionEasing, NATIVE_DRIVER } from '../../constants/motion';
 import { Spacing, useThemeColors } from '../../constants/theme';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 
 export type CardPlanBearPose = 'isaret' | 'kart' | 'kronometre' | 'dusun' | 'plan' | 'onay';
@@ -28,6 +29,8 @@ const BALLOON_MS = 200;
 export default function CardPlanBear({ pose, title, note }: { pose: CardPlanBearPose; title: string; note: string }) {
     const colors = useThemeColors();
     const reduceMotion = useReduceMotion();
+    // Large text needs the whole width for the sentence; the drawing is what gives way.
+    const cramped = useCrampedText();
     const shown = useRef(new Animated.Value(1)).current;
     const first = useRef(true);
 
@@ -42,7 +45,7 @@ export default function CardPlanBear({ pose, title, note }: { pose: CardPlanBear
     const rise = reduceMotion ? 0 : shown.interpolate({ inputRange: [0, 1], outputRange: [6, 0] });
     return (
         <View style={styles.row}>
-            <Image source={POSES[pose]} style={styles.bear} resizeMode="contain" accessibilityIgnoresInvertColors />
+            {cramped ? null : <Image source={POSES[pose]} style={styles.bear} resizeMode="contain" accessibilityIgnoresInvertColors />}
             <Animated.View style={[styles.balloon, { opacity: shown, transform: [{ translateY: rise }] }]} accessibilityLiveRegion="polite">
                 <Card padded>
                     <Text style={[Type.sectionTitle, { color: colors.textPrimary }]}>{title}</Text>

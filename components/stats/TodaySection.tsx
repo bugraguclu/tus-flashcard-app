@@ -29,6 +29,9 @@ interface TodaySectionProps {
     currentWeekStudiedDays: ReadonlySet<string>;
 }
 
+/** The window, in points of the designed text size, that still holds the four figures in one row. */
+const FIGURES_MIN_WIDTH = 350;
+
 /**
  * The top of the screen: what was done today in the chosen deck, and the study streak across the
  * whole collection. Neither depends on the period picked for the charts below. The streak pill
@@ -46,7 +49,8 @@ export default function TodaySection({ today, streak, rolloverHour, dataVersion,
     // a part of a minute still to go rounded up.
     const planTime = (ms: number) => formatStudyTotal(ms, f.locale);
     const timeLeft = (ms: number) => planTime(Math.ceil(ms / 60_000) * 60_000);
-    const cramped = useCrampedText();
+    // Four labels side by side need more room than a plain row ("Kart süresi" in a quarter of a card).
+    const wrapped = useCrampedText(FIGURES_MIN_WIDTH);
     const days = (value: number) => l(`${f.count(value)} gün`, `${f.count(value)} ${value === 1 ? 'day' : 'days'}`);
 
     const figures = [
@@ -77,9 +81,9 @@ export default function TodaySection({ today, streak, rolloverHour, dataVersion,
                 </TouchableOpacity>
             )}
         >
-            <View style={[styles.figures, cramped && styles.figuresWrapped]}>
+            <View style={[styles.figures, wrapped && styles.figuresWrapped]}>
                 {figures.map((figure) => (
-                    <View key={figure.key} style={[styles.figure, cramped && styles.figureHalf]} accessible accessibilityLabel={`${figure.label}: ${figure.value}`}>
+                    <View key={figure.key} style={[styles.figure, wrapped && styles.figureHalf]} accessible accessibilityLabel={`${figure.label}: ${figure.value}`}>
                         <Text style={styles.value} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.3}>
                             {figure.value}
                         </Text>

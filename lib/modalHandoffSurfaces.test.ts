@@ -63,7 +63,10 @@ vi.mock('react-native', () => {
     };
 });
 
-vi.mock('../components/AppText', () => ({ Text: 'Text' }));
+vi.mock('../components/AppText', () => ({
+    Text: 'Text', BAR_TEXT_CAP: 1.3, TextScaleCap: 'TextScaleCap', useLayoutTextScale: () => 1,
+}));
+vi.mock('../hooks/useCrampedText', () => ({ useCrampedText: () => false }));
 vi.mock('../components/SwipeDismissSheet', () => ({ default: 'SwipeDismissSheet' }));
 vi.mock('../components/ui/Button', () => ({ CloseButton: 'CloseButton' }));
 vi.mock('../hooks/useReduceMotion', () => ({ useReduceMotion: () => false }));

@@ -1,6 +1,6 @@
 import type { RefObject } from 'react';
 import { ScrollView, View } from 'react-native';
-import { Text } from '../AppText';
+import { BAR_TEXT_CAP, Text } from '../AppText';
 import { Spacing, type ColorScheme } from '../../constants/theme';
 import {
     calculateToolbarButtonWidth,
@@ -96,7 +96,7 @@ export function EditorFormattingToolbar({
                     accessibilityActions={[{ name: 'longpress', label: l('Aynı numarayla boşluk ekle', 'Add cloze with the same number') }]}
                     onAccessibilityAction={(event) => { if (event.nativeEvent.actionName === 'longpress') onCloze(true); }}
                 >
-                    <Text style={styles.customFormatButtonText}>[…]</Text>
+                    <Text style={styles.customFormatButtonText} allowFontScaling={false}>[…]</Text>
                 </ToolButton>
             )}
             {toolbarToolKeys.map((key) => {
@@ -119,7 +119,7 @@ export function EditorFormattingToolbar({
                     >
                         {tool.text
                             ? (
-                                <Text style={[
+                                <Text maxFontSizeMultiplier={BAR_TEXT_CAP} style={[
                                     styles.blockStyleButtonText,
                                     isActive && !isDisabled && styles.blockStyleButtonTextActive,
                                     isDisabled && styles.blockStyleButtonTextDisabled,
@@ -141,7 +141,7 @@ export function EditorFormattingToolbar({
                     accessibilityLabel={button.buttonText || String(index + 1)}
                     accessibilityHint={l('Basılı tutarak düzenle veya kaldır', 'Long press to edit or remove')}
                 >
-                    <Text style={styles.customFormatButtonText} numberOfLines={1} adjustsFontSizeToFit>
+                    <Text style={styles.customFormatButtonText} numberOfLines={1} maxFontSizeMultiplier={BAR_TEXT_CAP} adjustsFontSizeToFit>
                         {button.buttonText || String(index + 1)}
                     </Text>
                 </ToolButton>

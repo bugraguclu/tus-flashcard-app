@@ -18,7 +18,7 @@ export function BrowserImagePreviewSheet({ visible, payload, deck, audioPlayback
     const { l } = useI18n();
     const { height } = useWindowDimensions();
     return (
-        <AppSheet visible={visible} onClose={onClose} title={l('Önizleme', 'Preview')}>
+        <AppSheet scrolls visible={visible} onClose={onClose} title={l('Önizleme', 'Preview')}>
             {visible ? <BrowserCardPreview key={payload?.card.id ?? 'missing'}
                 payload={payload} deck={deck} audioPlaybackRate={audioPlaybackRate}
                 bodyHeight={Math.max(160, Math.min(560, height * 0.6))} /> : null}

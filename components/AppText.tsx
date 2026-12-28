@@ -1,16 +1,17 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import { StyleSheet, Text as NativeText, TextInput as NativeTextInput, useWindowDimensions } from 'react-native';
-import {
-    effectiveTextMultiplier,
-    remainingSystemMultiplier,
-    scaleTextStyle,
-} from '../lib/textScale';
+import { combinedTextScale, effectiveTextMultiplier, scaleTextStyle } from '../lib/textScale';
 import { upperCaseActive } from '../lib/i18n';
 
 /**
- * Text and TextInput drawn at the in-app text size (Settings → General → Text size). Screens
- * import these instead of React Native's, keep their fixed styles, and get the user's step;
+ * Text and TextInput drawn at the learner's text size: the in-app step (Settings → General → Text
+ * size) times the system's (iOS Settings → Display → Text Size), up to `MAX_TEXT_SCALE`. Screens
+ * import these instead of React Native's, keep their fixed styles, and get the size;
  * `lib/appText.test.ts` keeps it that way.
+ *
+ * The system size is applied here and not by React Native (`allowFontScaling={false}` on every
+ * native text), so one rule holds for both: large type grows less than body copy, nothing is drawn
+ * under 11 points, and a layout that asks `useLayoutTextScale` hears the size text really has.
  *
  * `allowFontScaling={false}` opts a Text out of both the in-app and the system text size, as it
  * does in React Native. `maxFontSizeMultiplier` caps the two together: geometry drawn around a
@@ -25,23 +26,42 @@ type TextScale = {
 
 const TextScaleContext = createContext<TextScale>({ multiplier: 1, nested: false });
 
-export function TextScaleProvider({ multiplier, children }: { multiplier: number; children?: React.ReactNode }) {
+/**
+ * `multiplier` is the in-app step; the system text size comes on top of it, except in a picture of
+ * a screen (`ignoreSystemSize`), which keeps its proportions.
+ */
+export function TextScaleProvider({ multiplier: step, ignoreSystemSize = false, children }: {
+    multiplier: number;
+    ignoreSystemSize?: boolean;
+    children?: React.ReactNode;
+}) {
+    const { fontScale, width } = useWindowDimensions();
+    const multiplier = combinedTextScale(step, ignoreSystemSize ? 1 : fontScale, width);
     const value = useMemo<TextScale>(() => ({ multiplier, nested: false }), [multiplier]);
     return <TextScaleContext.Provider value={value}>{children}</TextScaleContext.Provider>;
 }
 
-/** The multiplier Text below this point is drawn at; 1 means the designed size. */
-export function useTextScale(): number {
-    return useContext(TextScaleContext).multiplier;
+/**
+ * Caps the text size of a bar whose height and controls are fixed: a header's title and buttons, a
+ * dialog's action row. iOS stops its own bars at about this size too, and the text a learner reads
+ * keeps growing under them.
+ */
+export function TextScaleCap({ max = BAR_TEXT_CAP, children }: { max?: number; children?: React.ReactNode }) {
+    const { multiplier, nested } = useContext(TextScaleContext);
+    const capped = Math.min(multiplier, max);
+    const value = useMemo<TextScale>(() => ({ multiplier: capped, nested }), [capped, nested]);
+    return <TextScaleContext.Provider value={value}>{children}</TextScaleContext.Provider>;
 }
 
+/** The app's own largest step: a bar is as large as it was designed for, never larger. */
+export const BAR_TEXT_CAP = 1.3;
+
 /**
- * How much larger than designed text is drawn here: the in-app step times the system text size.
- * Geometry that has to hold a known piece of text, like a table column, grows by this.
+ * How much larger than designed text is drawn here; 1 means the designed size. Geometry that has
+ * to hold a known piece of text, like a table column, grows by this.
  */
 export function useLayoutTextScale(): number {
-    const { fontScale } = useWindowDimensions();
-    return useTextScale() * (fontScale > 0 ? fontScale : 1);
+    return useContext(TextScaleContext).multiplier;
 }
 
 const NO_TRANSFORM = { textTransform: 'none' } as const;
@@ -77,7 +97,8 @@ export function Text(props: TextProps) {
                 lineBreakStrategyIOS="push-out"
                 {...props}
                 style={patch ? [base, patch] : base}
-                maxFontSizeMultiplier={remainingSystemMultiplier(props.maxFontSizeMultiplier, own)}
+                allowFontScaling={false}
+                maxFontSizeMultiplier={undefined}
             >
                 {upper ?? props.children}
             </NativeText>
@@ -91,13 +112,13 @@ type TextInputProps = React.ComponentPropsWithRef<typeof NativeTextInput>;
 export function TextInput(props: TextInputProps) {
     const { multiplier } = useContext(TextScaleContext);
     const own = effectiveTextMultiplier(multiplier, props.allowFontScaling, props.maxFontSizeMultiplier);
-    if (own === 1) return <NativeTextInput {...props} />;
-    const patch = scaleTextStyle(StyleSheet.flatten(props.style), own);
+    const patch = own === 1 ? null : scaleTextStyle(StyleSheet.flatten(props.style), own);
     return (
         <NativeTextInput
             {...props}
-            style={[props.style, patch]}
-            maxFontSizeMultiplier={remainingSystemMultiplier(props.maxFontSizeMultiplier, own)}
+            style={patch ? [props.style, patch] : props.style}
+            allowFontScaling={false}
+            maxFontSizeMultiplier={undefined}
         />
     );
 }

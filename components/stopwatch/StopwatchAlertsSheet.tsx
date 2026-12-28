@@ -79,7 +79,7 @@ export default function StopwatchAlertsSheet({ visible, prefs, onChange, onClose
                 : null;
 
     return (
-        <AppSheet visible={visible} onClose={onClose} title={l('Hatırlatmalar', 'Reminders')}>
+        <AppSheet scrolls visible={visible} onClose={onClose} title={l('Hatırlatmalar', 'Reminders')}>
             <View style={styles.body}>
                 <Card>
                     <SwitchRow

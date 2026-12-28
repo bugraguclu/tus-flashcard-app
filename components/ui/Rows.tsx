@@ -51,19 +51,23 @@ function spokenLabel(title: string, value?: string, summary?: React.ReactNode): 
     return [title, value, typeof summary === 'string' ? summary : undefined].filter(Boolean).join(', ');
 }
 
-function RowText({ title, summary, destructive, titleLines = 2, titleStyle }: {
+function RowText({ title, summary, destructive, titleStyle, valueBelow }: {
     title: string;
     summary?: React.ReactNode;
     destructive?: boolean;
-    titleLines?: number;
     titleStyle?: StyleProp<TextStyle>;
+    /** The row's value, where there is no room for it beside the title. */
+    valueBelow?: string;
 }) {
     const colors = useThemeColors();
+    // A title that needs a third line at the largest text sizes gets it.
+    const cramped = useCrampedText();
     return (
         <View style={styles.copy}>
-            <Text style={[Type.rowTitle, { color: destructive ? colors.danger : colors.textPrimary }, titleStyle]} numberOfLines={titleLines}>
+            <Text style={[Type.rowTitle, { color: destructive ? colors.danger : colors.textPrimary }, titleStyle]} numberOfLines={cramped ? undefined : 2}>
                 {title}
             </Text>
+            {valueBelow ? <Text style={[Type.body, { color: colors.textMuted }]}>{valueBelow}</Text> : null}
             {summary ? <Text style={[Type.caption, { color: colors.textMuted }]}>{summary}</Text> : null}
         </View>
     );
@@ -125,11 +129,13 @@ export function ListRow({
     const choice = selected !== undefined;
     const disclosure = expanded !== undefined;
     const showChevron = !choice && !disclosure && (chevron ?? Boolean(onPress));
+    // Beside a large title the value has no room of its own: it goes under it.
+    const valueBelow = useCrampedText();
     const content = (
         <>
             {icon ? <View style={styles.icon}>{icon}</View> : null}
-            <RowText title={title} summary={summary} destructive={destructive} titleStyle={titleStyle} />
-            {value ? <Text style={[styles.value, { color: colors.textMuted }, valueStyle]} numberOfLines={1}>{value}</Text> : null}
+            <RowText title={title} summary={summary} destructive={destructive} titleStyle={titleStyle} valueBelow={valueBelow ? value : undefined} />
+            {value && !valueBelow ? <Text style={[styles.value, { color: colors.textMuted }, valueStyle]} numberOfLines={1}>{value}</Text> : null}
             {accessory}
             {choice ? <SelectedMark visible={selected} /> : null}
             {disclosure
@@ -248,10 +254,12 @@ interface SelectRowProps {
 /** A label and the chosen option; tapping it opens the list of options. */
 export function SelectRow({ label, value, onPress, summary, disabled = false, accessibilityLabel, accessibilityHint, expanded, style }: SelectRowProps) {
     const colors = useThemeColors();
+    // As in a `ValueRow`, a value with no room beside its label goes under it, at the row's end.
+    const wraps = useCrampedText();
     return (
         <TouchableOpacity
             activeOpacity={PRESS_OPACITY.plain}
-            style={[styles.row, disabled && styles.disabled, style]}
+            style={[styles.row, wraps && styles.wrapRow, disabled && styles.disabled, style]}
             onPress={onPress}
             disabled={disabled}
             accessibilityRole="button"
@@ -261,12 +269,21 @@ export function SelectRow({ label, value, onPress, summary, disabled = false, ac
             aria-disabled={disabled}
             aria-expanded={expanded}
         >
-            <View style={styles.copy}>
+            <View style={wraps ? styles.wrapCopy : styles.copy}>
                 <Text style={[Type.body, { color: colors.textPrimary }]}>{label}</Text>
                 {summary ? <Text style={[Type.caption, { color: colors.textMuted }]}>{summary}</Text> : null}
             </View>
-            <Text style={[styles.selectValue, { color: colors.accent }]} numberOfLines={2}>{value}</Text>
-            <ChevronDownIcon color={colors.textMuted} size={16} />
+            {wraps ? (
+                <View style={[styles.wrapControl, styles.wrapSelect]}>
+                    <Text style={[styles.selectValue, styles.wrapSelectValue, { color: colors.accent }]}>{value}</Text>
+                    <ChevronDownIcon color={colors.textMuted} size={16} />
+                </View>
+            ) : (
+                <>
+                    <Text style={[styles.selectValue, styles.selectValueBeside, { color: colors.accent }]} numberOfLines={4}>{value}</Text>
+                    <ChevronDownIcon color={colors.textMuted} size={16} />
+                </>
+            )}
         </TouchableOpacity>
     );
 }
@@ -289,7 +306,10 @@ const styles = StyleSheet.create({
     wrapRow: { flexWrap: 'wrap', rowGap: Spacing.sm },
     wrapCopy: { flexGrow: 1, flexShrink: 0, flexBasis: 'auto', maxWidth: '100%', gap: Spacing.xxs },
     wrapControl: { marginLeft: 'auto', maxWidth: '100%' },
+    wrapSelect: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+    wrapSelectValue: { flexShrink: 1 },
     value: { maxWidth: '45%', fontSize: FontSize.md, textAlign: 'right' },
     tabular: { fontVariant: ['tabular-nums'], textAlign: 'right' },
-    selectValue: { maxWidth: '55%', fontSize: FontSize.md, fontWeight: '500', textAlign: 'right' },
+    selectValueBeside: { maxWidth: '55%' },
+    selectValue: { fontSize: FontSize.md, fontWeight: '500', textAlign: 'right' },
 });

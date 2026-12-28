@@ -34,7 +34,10 @@ vi.mock('react-native', async () => ({
 }));
 // The kit's dialog reads the app language for its close label.
 vi.mock('../hooks/useI18n', () => ({ useI18n: () => ({ l: (_tr: string, en: string) => en, t: (key: string) => key }) }));
-vi.mock('../components/AppText', () => ({ Text: 'Text', TextInput: 'TextInput' }));
+vi.mock('../components/AppText', () => ({
+    Text: 'Text', TextInput: 'TextInput', BAR_TEXT_CAP: 1.3, TextScaleCap: 'TextScaleCap', useLayoutTextScale: () => 1,
+}));
+vi.mock('../hooks/useCrampedText', () => ({ useCrampedText: () => false }));
 
 import { FindReplaceDialog } from '../components/browser/FindReplaceDialog';
 import { createNoteToolStyles } from '../components/browser/noteToolStyles';

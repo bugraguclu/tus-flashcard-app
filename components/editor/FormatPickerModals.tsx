@@ -86,7 +86,7 @@ export function EditorFontSizeModal({ visible, currentSize, onChoose, onClose, l
     onChoose: (size: number) => void;
 }) {
     return (
-        <AppDialog visible={visible} onClose={onClose} title={l('Düzenleyici yazı boyutu', 'Editor Text Size')} actions={cancelAction(t, onClose)}>
+        <AppDialog scrolls visible={visible} onClose={onClose} title={l('Düzenleyici yazı boyutu', 'Editor Text Size')} actions={cancelAction(t, onClose)}>
             <PickerOptions>
                 {[12, 14, 16, 18, 20, 24, 28, 32].map((size) => (
                     <PickerOption
@@ -106,7 +106,7 @@ export function TablePickerModal({ visible, onInsertTable, onClose, l, t }: Pick
     onInsertTable: (rows: number, columns: number) => void;
 }) {
     return (
-        <AppDialog visible={visible} onClose={onClose} title={l('Tablo ekle', 'Insert Table')} actions={cancelAction(t, onClose)}>
+        <AppDialog scrolls visible={visible} onClose={onClose} title={l('Tablo ekle', 'Insert Table')} actions={cancelAction(t, onClose)}>
             <PickerOptions>
                 {[[2, 2], [3, 3], [3, 2], [4, 4]].map(([rows, columns]) => (
                     <PickerOption
@@ -128,7 +128,7 @@ export function CalloutPickerModal({ visible, onInsertCallout, onClose, l, t }: 
     onInsertCallout: (tone: Parameters<typeof calloutHtml>[0]) => void;
 }) {
     return (
-        <AppDialog visible={visible} onClose={onClose} title={l('Bilgi kutusu ekle', 'Insert Callout')} actions={cancelAction(t, onClose)}>
+        <AppDialog scrolls visible={visible} onClose={onClose} title={l('Bilgi kutusu ekle', 'Insert Callout')} actions={cancelAction(t, onClose)}>
             <PickerOptions>
                 {EDITOR_CALLOUTS.map((tone) => (
                     <PickerOption
@@ -152,6 +152,7 @@ export function LinkEditorModal({ visible, draft, onDraftChange, onConfirm, onCl
 }) {
     return (
         <AppDialog
+            scrolls
             visible={visible}
             onClose={onClose}
             title={l('Bağlantı ekle', 'Insert Link')}
@@ -187,7 +188,7 @@ export function InlineFontSizePickerModal({ visible, currentSize, onChoose, onCl
     onChoose: (size: EditorFontSize) => void;
 }) {
     return (
-        <AppDialog visible={visible} onClose={onClose} title={l('Yazı boyutu', 'Font Size')} actions={cancelAction(t, onClose)}>
+        <AppDialog scrolls visible={visible} onClose={onClose} title={l('Yazı boyutu', 'Font Size')} actions={cancelAction(t, onClose)}>
             <PickerOptions>
                 {EDITOR_FONT_SIZES.map((size) => (
                     <PickerOption key={size} label={l(...EDITOR_FONT_SIZE_LABELS[size])} selected={currentSize === size} onPress={() => onChoose(size)} />
@@ -202,7 +203,7 @@ export function FontFamilyPickerModal({ visible, currentFamily, onChoose, onClos
     onChoose: (family: EditorFontFamilyKey) => void;
 }) {
     return (
-        <AppDialog visible={visible} onClose={onClose} title={l('Yazı tipi', 'Font')} actions={cancelAction(t, onClose)}>
+        <AppDialog scrolls visible={visible} onClose={onClose} title={l('Yazı tipi', 'Font')} actions={cancelAction(t, onClose)}>
             <PickerOptions>
                 {EDITOR_FONT_FAMILIES.map((entry) => (
                     <PickerOption
@@ -224,7 +225,7 @@ export function LineSpacingPickerModal({ visible, currentSpacing, onChoose, onCl
     onChoose: (spacing: EditorLineSpacing) => void;
 }) {
     return (
-        <AppDialog visible={visible} onClose={onClose} title={l('Satır aralığı', 'Line spacing')} actions={cancelAction(t, onClose)}>
+        <AppDialog scrolls visible={visible} onClose={onClose} title={l('Satır aralığı', 'Line spacing')} actions={cancelAction(t, onClose)}>
             <PickerOptions>
                 {EDITOR_LINE_SPACINGS.map((spacing) => (
                     <PickerOption
@@ -243,7 +244,7 @@ export function MathPickerModal({ visible, onWrap, onClose, l, t }: PickerBasePr
     onWrap: (prefix: string, suffix: string) => void;
 }) {
     return (
-        <AppDialog visible={visible} onClose={onClose} title={l('MathJax ekle', 'Insert MathJax')} actions={cancelAction(t, onClose)}>
+        <AppDialog scrolls visible={visible} onClose={onClose} title={l('MathJax ekle', 'Insert MathJax')} actions={cancelAction(t, onClose)}>
             <PickerOptions>
                 <PickerOption label={l('Blok denklem', 'Block equation')} onPress={() => onWrap('\\[', '\\]')} />
                 <PickerOption label={l('Kimya denklemi', 'Chemistry equation')} onPress={() => onWrap('\\( \\ce{', '} \\)')} />
@@ -259,7 +260,7 @@ export function ColorPickerModal({ visible, onCommand, onClose, colors, styles, 
     // The swatches are the ink and highlight colours written into the note, so they keep their
     // own values in both themes; "Default" and the text on a highlight follow the theme.
     return (
-        <AppDialog visible={visible} onClose={onClose} title={l('Metin & Vurgu Rengi', 'Text & Highlight Color')} actions={cancelAction(t, onClose)}>
+        <AppDialog scrolls visible={visible} onClose={onClose} title={l('Metin & Vurgu Rengi', 'Text & Highlight Color')} actions={cancelAction(t, onClose)}>
             <View style={local.swatchGroup}>
                 <Text style={styles.fieldName}>{l('Yazı rengi', 'Text color')}</Text>
                 <View style={local.swatches}>
@@ -324,6 +325,7 @@ export function HtmlSourceModal({ visible, fieldName, value, onChangeValue, onSa
 }) {
     return (
         <AppDialog
+            scrolls
             visible={visible}
             onClose={onClose}
             title={l('HTML Kaynağını Düzenle', 'Edit HTML Source')}

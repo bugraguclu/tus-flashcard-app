@@ -280,7 +280,7 @@ export default function BackupsScreen() {
                                             : l('Koleksiyon yedeği', 'Collection backup')}
                                     </Text>
                                     {!isPreRestoreBackup(backup.name) && (
-                                        <Text style={styles.rowName} numberOfLines={1}>{displayBackupName(backup.name)}</Text>
+                                        <Text style={styles.rowName}>{displayBackupName(backup.name)}</Text>
                                     )}
                                     <Text style={styles.rowSub}>
                                         {formatBackupDate(backup.createdAt, localeTag)} · {formatFileSize(backup.size, localeTag)}

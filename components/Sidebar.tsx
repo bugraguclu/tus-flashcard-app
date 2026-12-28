@@ -8,7 +8,7 @@ import {
     Platform,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Text } from './AppText';
+import { Text, TextScaleCap } from './AppText';
 import { useThemeColors, type ColorScheme, Spacing, FontSize } from '../constants/theme';
 import { PRESS_OPACITY } from '../constants/motion';
 import type { Subject } from '../lib/types';
@@ -169,7 +169,7 @@ export function Sidebar(props: SidebarProps) {
                             />
                         </View>
                         <Text
-                            numberOfLines={1}
+                            numberOfLines={2}
                             style={[
                                 styles.deckName,
                                 depth === 0 && styles.deckRootName,
@@ -191,183 +191,186 @@ export function Sidebar(props: SidebarProps) {
     });
 
     return (
-        <View
-            style={[styles.sidebar, { paddingTop: insets.top, paddingBottom: insets.bottom }, hidden && styles.sidebarHidden, { pointerEvents: hidden ? 'none' : 'auto' }]}
-            aria-hidden={hidden}
-        >
-            <TouchableOpacity
-                activeOpacity={PRESS_OPACITY.plain}
-                style={styles.sidebarHeader}
-                onPress={() => navigate('/decks')}
-                accessibilityRole="button"
-                accessibilityLabel={t('tabs.backToDecks')}
-                {...webTitle(t('tabs.backToDecks'))}
+        // A panel of a fixed width: its names and buttons stop growing where a bar's do.
+        <TextScaleCap>
+            <View
+                style={[styles.sidebar, { paddingTop: insets.top, paddingBottom: insets.bottom }, hidden && styles.sidebarHidden, { pointerEvents: hidden ? 'none' : 'auto' }]}
+                aria-hidden={hidden}
             >
-                <Text style={styles.sidebarTitle}>TusAnkim</Text>
-                <Text style={styles.sidebarSubtitle}>{t('sidebar.spacedRepetition')}</Text>
-            </TouchableOpacity>
-
-            <ScrollView style={styles.subjectList} showsVerticalScrollIndicator={false}>
-                {deckTree.length > 0 ? renderDeckNodes(deckTree) : <><TouchableOpacity
+                <TouchableOpacity
                     activeOpacity={PRESS_OPACITY.plain}
-                    style={[styles.subjectItem, !selectedSubject && !selectedTopic && styles.subjectItemActive]}
-                    onPress={onAllPress}
+                    style={styles.sidebarHeader}
+                    onPress={() => navigate('/decks')}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('tabs.backToDecks')}
+                    {...webTitle(t('tabs.backToDecks'))}
                 >
-                    <View style={styles.subjectIconSlot}><CardsGlyph color={colors.textSecondary} size={16} /></View>
-                    <Text style={[styles.subjectName, !selectedSubject && !selectedTopic && styles.subjectNameActive]}>
-                        {t('sidebar.allCourses')}
-                    </Text>
-                    <View style={[styles.subjectCount, !selectedSubject && !selectedTopic && styles.subjectCountActive]}>
-                        <Text style={[styles.subjectCountText, !selectedSubject && !selectedTopic && styles.subjectCountTextActive]}>
-                            {totalCards}
-                        </Text>
-                    </View>
+                    <Text style={styles.sidebarTitle}>TusAnkim</Text>
+                    <Text style={styles.sidebarSubtitle}>{t('sidebar.spacedRepetition')}</Text>
                 </TouchableOpacity>
 
-                {subjects.map((subject) => {
-                    const isExpanded = expandedSubject === subject.id;
-                    const isSelected = selectedSubject === subject.id && !selectedTopic;
+                <ScrollView style={styles.subjectList} showsVerticalScrollIndicator={false}>
+                    {deckTree.length > 0 ? renderDeckNodes(deckTree) : <><TouchableOpacity
+                        activeOpacity={PRESS_OPACITY.plain}
+                        style={[styles.subjectItem, !selectedSubject && !selectedTopic && styles.subjectItemActive]}
+                        onPress={onAllPress}
+                    >
+                        <View style={styles.subjectIconSlot}><CardsGlyph color={colors.textSecondary} size={16} /></View>
+                        <Text style={[styles.subjectName, !selectedSubject && !selectedTopic && styles.subjectNameActive]}>
+                            {t('sidebar.allCourses')}
+                        </Text>
+                        <View style={[styles.subjectCount, !selectedSubject && !selectedTopic && styles.subjectCountActive]}>
+                            <Text style={[styles.subjectCountText, !selectedSubject && !selectedTopic && styles.subjectCountTextActive]}>
+                                {totalCards}
+                            </Text>
+                        </View>
+                    </TouchableOpacity>
 
-                    return (
-                        <View key={subject.id}>
-                            <View style={[styles.subjectRow, isSelected && styles.subjectItemActive]}>
-                                <TouchableOpacity
-                                    activeOpacity={PRESS_OPACITY.plain}
-                                    style={styles.subjectItem}
-                                    onPress={() => onSubjectPress(subject.id)}
-                                    {...webTitle(`${subject.name} — ${t('common.study')}`)}
-                                    accessibilityRole="button"
-                                    accessibilityLabel={`${subject.name}, ${getSubjectCount(subject.id)}`}
-                                    accessibilityState={{ selected: isSelected }}
-                                    {...currentProps(isSelected)}
-                                >
-                                    <View style={styles.subjectIconSlot}><BookGlyph color={isSelected ? colors.accent : colors.textSecondary} size={16} /></View>
-                                    <Text style={[styles.subjectName, isSelected && styles.subjectNameActive]}>
-                                        {subject.name}
-                                    </Text>
-                                    <View style={[styles.subjectCount, isSelected && styles.subjectCountActive]}>
-                                        <Text style={[styles.subjectCountText, isSelected && styles.subjectCountTextActive]}>
-                                            {getSubjectCount(subject.id)}
-                                        </Text>
-                                    </View>
-                                </TouchableOpacity>
-                                <IconButton
-                                    onPress={() => onToggleExpand(subject.id)}
-                                    accessibilityLabel={isExpanded ? t('sidebar.hideTopics') : t('sidebar.showTopics')}
-                                    expanded={isExpanded}
-                                    tooltip={isExpanded ? t('sidebar.hideTopics') : t('sidebar.showTopics')}
-                                >
-                                    <DisclosureChevron
-                                        color={isExpanded ? colors.accent : colors.textMuted}
-                                        expanded={isExpanded}
-                                        size={16}
-                                    />
-                                </IconButton>
-                            </View>
+                    {subjects.map((subject) => {
+                        const isExpanded = expandedSubject === subject.id;
+                        const isSelected = selectedSubject === subject.id && !selectedTopic;
 
-                            {isExpanded && getTopicsForSubject(subject.id).map((topic) => {
-                                const isTopicSelected = selectedSubject === subject.id && selectedTopic === topic;
-                                return (
+                        return (
+                            <View key={subject.id}>
+                                <View style={[styles.subjectRow, isSelected && styles.subjectItemActive]}>
                                     <TouchableOpacity
                                         activeOpacity={PRESS_OPACITY.plain}
-                                        key={topic}
-                                        style={[styles.topicItem, isTopicSelected && styles.topicItemActive]}
-                                        onPress={() => onTopicPress(subject.id, topic)}
+                                        style={styles.subjectItem}
+                                        onPress={() => onSubjectPress(subject.id)}
+                                        {...webTitle(`${subject.name} — ${t('common.study')}`)}
                                         accessibilityRole="button"
-                                        accessibilityLabel={`${localizeTopicName(locale, topic)}, ${getTopicCount(subject.id, topic)}`}
-                                        accessibilityState={{ selected: isTopicSelected }}
-                                        {...currentProps(isTopicSelected)}
+                                        accessibilityLabel={`${subject.name}, ${getSubjectCount(subject.id)}`}
+                                        accessibilityState={{ selected: isSelected }}
+                                        {...currentProps(isSelected)}
                                     >
-                                        <View style={[styles.topicDot, isTopicSelected && styles.topicDotActive]} />
-                                        <Text style={[styles.topicName, isTopicSelected && styles.topicNameActive]}>
-                                            {localizeTopicName(locale, topic)}
+                                        <View style={styles.subjectIconSlot}><BookGlyph color={isSelected ? colors.accent : colors.textSecondary} size={16} /></View>
+                                        <Text style={[styles.subjectName, isSelected && styles.subjectNameActive]}>
+                                            {subject.name}
                                         </Text>
-                                        <Text style={[styles.topicCount, isTopicSelected && styles.topicCountActive]}>
-                                            {getTopicCount(subject.id, topic)}
-                                        </Text>
+                                        <View style={[styles.subjectCount, isSelected && styles.subjectCountActive]}>
+                                            <Text style={[styles.subjectCountText, isSelected && styles.subjectCountTextActive]}>
+                                                {getSubjectCount(subject.id)}
+                                            </Text>
+                                        </View>
                                     </TouchableOpacity>
-                                );
-                            })}
-                        </View>
-                    );
-                })}</>}
-            </ScrollView>
+                                    <IconButton
+                                        onPress={() => onToggleExpand(subject.id)}
+                                        accessibilityLabel={isExpanded ? t('sidebar.hideTopics') : t('sidebar.showTopics')}
+                                        expanded={isExpanded}
+                                        tooltip={isExpanded ? t('sidebar.hideTopics') : t('sidebar.showTopics')}
+                                    >
+                                        <DisclosureChevron
+                                            color={isExpanded ? colors.accent : colors.textMuted}
+                                            expanded={isExpanded}
+                                            size={16}
+                                        />
+                                    </IconButton>
+                                </View>
 
-            <View style={styles.sidebarActions}>
-                <Button label={l('Yardım Merkezi', 'Help Center')} variant="secondary" size="compact" icon={<InfoCircleGlyph color={colors.textSecondary} size={20} />} onPress={() => navigate('/help')} style={styles.settingsBtn} />
-                <View style={styles.actionRow}>
+                                {isExpanded && getTopicsForSubject(subject.id).map((topic) => {
+                                    const isTopicSelected = selectedSubject === subject.id && selectedTopic === topic;
+                                    return (
+                                        <TouchableOpacity
+                                            activeOpacity={PRESS_OPACITY.plain}
+                                            key={topic}
+                                            style={[styles.topicItem, isTopicSelected && styles.topicItemActive]}
+                                            onPress={() => onTopicPress(subject.id, topic)}
+                                            accessibilityRole="button"
+                                            accessibilityLabel={`${localizeTopicName(locale, topic)}, ${getTopicCount(subject.id, topic)}`}
+                                            accessibilityState={{ selected: isTopicSelected }}
+                                            {...currentProps(isTopicSelected)}
+                                        >
+                                            <View style={[styles.topicDot, isTopicSelected && styles.topicDotActive]} />
+                                            <Text style={[styles.topicName, isTopicSelected && styles.topicNameActive]}>
+                                                {localizeTopicName(locale, topic)}
+                                            </Text>
+                                            <Text style={[styles.topicCount, isTopicSelected && styles.topicCountActive]}>
+                                                {getTopicCount(subject.id, topic)}
+                                            </Text>
+                                        </TouchableOpacity>
+                                    );
+                                })}
+                            </View>
+                        );
+                    })}</>}
+                </ScrollView>
+
+                <View style={styles.sidebarActions}>
+                    <Button label={l('Yardım Merkezi', 'Help Center')} variant="secondary" size="compact" icon={<InfoCircleGlyph color={colors.textSecondary} size={20} />} onPress={() => navigate('/help')} style={styles.settingsBtn} />
+                    <View style={styles.actionRow}>
+                        <Button
+                            label={t('sidebar.myCards')}
+                            variant="secondary"
+                            size="compact"
+                            icon={<CardsGlyph color={colors.textSecondary} size={16} />}
+                            onPress={() => navigate('/browser')}
+                            style={styles.actionBtn}
+                        />
+                        <Button
+                            label={t('tabs.statistics')}
+                            variant="secondary"
+                            size="compact"
+                            icon={<StatsGlyph color={colors.textSecondary} size={16} />}
+                            onPress={() => navigate(statsPath)}
+                            accessibilityLabel={t('common.statistics')}
+                            style={styles.actionBtn}
+                        />
+                    </View>
+
                     <Button
-                        label={t('sidebar.myCards')}
+                        label={runningStopwatch
+                            ? `${l('Kronometre', 'Stopwatch')} · ${runningStopwatch.caption}`
+                            : l('Kronometre', 'Stopwatch')}
+                        accessibilityLabel={runningStopwatch ? `${l('Kronometre', 'Stopwatch')}. ${runningStopwatch.spoken}` : undefined}
+                        variant="secondary"
+                        size="compact"
+                        icon={<StopwatchIcon color={runningStopwatch ? colors.accent : colors.textSecondary} size={16} />}
+                        onPress={() => navigate('/stopwatch')}
+                        style={styles.settingsBtn}
+                    />
+
+                    <Button
+                        label={l('Çalışma Takvimi', 'Study Calendar')}
+                        variant="secondary"
+                        size="compact"
+                        icon={<CalendarGlyph color={colors.textSecondary} size={16} />}
+                        onPress={() => navigate('/study-calendar')}
+                        style={styles.settingsBtn}
+                    />
+
+                    <Button
+                        label={t('tabs.decks')}
                         variant="secondary"
                         size="compact"
                         icon={<CardsGlyph color={colors.textSecondary} size={16} />}
-                        onPress={() => navigate('/browser')}
-                        style={styles.actionBtn}
+                        onPress={() => navigate('/decks')}
+                        style={styles.settingsBtn}
                     />
+
                     <Button
-                        label={t('tabs.statistics')}
+                        label={t('tabs.settings')}
                         variant="secondary"
                         size="compact"
-                        icon={<StatsGlyph color={colors.textSecondary} size={16} />}
-                        onPress={() => navigate(statsPath)}
-                        accessibilityLabel={t('common.statistics')}
-                        style={styles.actionBtn}
+                        icon={<GearGlyph color={colors.textSecondary} size={16} />}
+                        onPress={() => navigate('/settings')}
+                        style={styles.settingsBtn}
                     />
+
+                    <TouchableOpacity
+                        activeOpacity={PRESS_OPACITY.plain}
+                        style={styles.creditContainer}
+                        onPress={() => Linking.openURL('https://www.instagram.com/kursatguclu1/')}
+                        hitSlop={{ top: 10, bottom: 10 }}
+                        accessibilityRole="link"
+                        accessibilityLabel="Powered by Kürşad Güçlü (Instagram)"
+                    >
+                        <Text style={styles.creditText}>
+                            Powered by <Text style={styles.creditName}>Kürşad Güçlü</Text>
+                        </Text>
+                    </TouchableOpacity>
                 </View>
-
-                <Button
-                    label={runningStopwatch
-                        ? `${l('Kronometre', 'Stopwatch')} · ${runningStopwatch.caption}`
-                        : l('Kronometre', 'Stopwatch')}
-                    accessibilityLabel={runningStopwatch ? `${l('Kronometre', 'Stopwatch')}. ${runningStopwatch.spoken}` : undefined}
-                    variant="secondary"
-                    size="compact"
-                    icon={<StopwatchIcon color={runningStopwatch ? colors.accent : colors.textSecondary} size={16} />}
-                    onPress={() => navigate('/stopwatch')}
-                    style={styles.settingsBtn}
-                />
-
-                <Button
-                    label={l('Çalışma Takvimi', 'Study Calendar')}
-                    variant="secondary"
-                    size="compact"
-                    icon={<CalendarGlyph color={colors.textSecondary} size={16} />}
-                    onPress={() => navigate('/study-calendar')}
-                    style={styles.settingsBtn}
-                />
-
-                <Button
-                    label={t('tabs.decks')}
-                    variant="secondary"
-                    size="compact"
-                    icon={<CardsGlyph color={colors.textSecondary} size={16} />}
-                    onPress={() => navigate('/decks')}
-                    style={styles.settingsBtn}
-                />
-
-                <Button
-                    label={t('tabs.settings')}
-                    variant="secondary"
-                    size="compact"
-                    icon={<GearGlyph color={colors.textSecondary} size={16} />}
-                    onPress={() => navigate('/settings')}
-                    style={styles.settingsBtn}
-                />
-
-                <TouchableOpacity
-                    activeOpacity={PRESS_OPACITY.plain}
-                    style={styles.creditContainer}
-                    onPress={() => Linking.openURL('https://www.instagram.com/kursatguclu1/')}
-                    hitSlop={{ top: 10, bottom: 10 }}
-                    accessibilityRole="link"
-                    accessibilityLabel="Powered by Kürşad Güçlü (Instagram)"
-                >
-                    <Text style={styles.creditText}>
-                        Powered by <Text style={styles.creditName}>Kürşad Güçlü</Text>
-                    </Text>
-                </TouchableOpacity>
             </View>
-        </View>
+        </TextScaleCap>
     );
 }
 

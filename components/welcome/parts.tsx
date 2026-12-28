@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '../AppText';
 import { NATIVE_DRIVER } from '../../constants/motion';
 import { OnboardingLayout, OnboardingMotion, onboardingEase, useOnboardingPalette } from '../../constants/onboardingTheme';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { useI18n } from '../../hooks/useI18n';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { CheckGlyph, ChevronLeftGlyph } from '../UiGlyphs';
@@ -82,10 +83,12 @@ export function Bear({ pose, size, style }: { pose: BearPose; size: number; styl
  * What the bear says. A sentence that changes while the screen is open arrives with a short rise;
  * the one a screen opens with is simply there.
  */
-export function Balloon({ title, note, tail, style }: {
+export function Balloon({ title, note, tail, bare = false, style }: {
     title: string;
     note?: string;
     tail: 'left' | 'down';
+    /** No tail: the bear made way for large text. */
+    bare?: boolean;
     style?: StyleProp<ViewStyle>;
 }) {
     const palette = useOnboardingPalette();
@@ -112,7 +115,9 @@ export function Balloon({ title, note, tail, style }: {
             accessibilityLiveRegion="polite"
             accessibilityLabel={note ? `${title} ${note}` : title}
         >
-            <View style={[styles.tail, down ? styles.tailDown : styles.tailLeft, { backgroundColor: palette.surface, borderColor: palette.ink }]} />
+            {bare ? null : (
+                <View style={[styles.tail, down ? styles.tailDown : styles.tailLeft, { backgroundColor: palette.surface, borderColor: palette.ink }]} />
+            )}
             <Animated.View style={{ opacity: arrive, transform: [{ translateY: rise }], gap: down ? 5 : 3 }}>
                 <Text style={[down ? styles.balloonTitleBig : styles.balloonTitle, { color: palette.ink }]}>{title}</Text>
                 {note ? <Text style={[down ? styles.balloonNoteBig : styles.balloonNote, { color: palette.secondary }]}>{note}</Text> : null}
@@ -121,12 +126,13 @@ export function Balloon({ title, note, tail, style }: {
     );
 }
 
-/** A question screen's opening: the bear at the left, talking. */
+/** A question screen's opening: the bear at the left, talking. Large text on a narrow phone takes the bear's place. */
 export function Stage({ pose, title, note, small = false }: { pose: BearPose; title: string; note?: string; small?: boolean }) {
+    const cramped = useCrampedText();
     return (
-        <View style={[styles.stage, small && styles.stageSmall]}>
-            <Bear pose={pose} size={small ? 80 : 96} />
-            <Balloon title={title} note={note} tail="left" />
+        <View style={[styles.stage, (small || cramped) && styles.stageSmall]}>
+            {cramped ? null : <Bear pose={pose} size={small ? 80 : 96} />}
+            <Balloon title={title} note={note} tail="left" bare={cramped} />
         </View>
     );
 }
@@ -142,6 +148,7 @@ export function Head({ label, title, titleNode, note, pose, narrow = false }: {
     narrow?: boolean;
 }) {
     const palette = useOnboardingPalette();
+    const cramped = useCrampedText();
     return (
         <View style={[styles.head, narrow && styles.headNarrow]}>
             <View style={styles.headText}>
@@ -153,7 +160,7 @@ export function Head({ label, title, titleNode, note, pose, narrow = false }: {
                 )}
                 {note ? <Text style={[styles.headNote, { color: palette.secondary }]}>{note}</Text> : null}
             </View>
-            <Bear pose={pose} size={narrow ? 66 : 84} />
+            {cramped ? null : <Bear pose={pose} size={narrow ? 66 : 84} />}
         </View>
     );
 }
@@ -307,7 +314,9 @@ export function OptionRow({ title, note, side, sideStrong = false, selected, onP
     style?: StyleProp<ViewStyle>;
 }) {
     const palette = useOnboardingPalette();
+    const cramped = useCrampedText();
     const sideColor = sideStrong ? palette.ink : selected ? palette.chosenNote : palette.secondary;
+    const sideText = side ? <Text style={[sideStrong ? styles.optionSideStrong : styles.optionSide, { color: sideColor }]}>{side}</Text> : null;
     return (
         <Sink
             onPress={onPress}
@@ -322,9 +331,10 @@ export function OptionRow({ title, note, side, sideStrong = false, selected, onP
         >
             <View style={styles.optionText}>
                 <Text style={[compact ? styles.optionTitleCompact : styles.optionTitle, { color: palette.ink }]}>{title}</Text>
-                {note ? <Text numberOfLines={1} style={[compact ? styles.optionNoteCompact : styles.optionNote, { color: palette.secondary }]}>{note}</Text> : null}
+                {note ? <Text style={[compact ? styles.optionNoteCompact : styles.optionNote, { color: palette.secondary }]}>{note}</Text> : null}
+                {cramped ? sideText : null}
             </View>
-            {side ? <Text style={[sideStrong ? styles.optionSideStrong : styles.optionSide, { color: sideColor }]}>{side}</Text> : null}
+            {cramped ? null : sideText}
             <ChoiceDot selected={selected} square={square} />
         </Sink>
     );
@@ -380,17 +390,22 @@ export function useCountUp(target: number, { duration = OnboardingMotion.countUp
 /**
  * One screen of the flow: the top strip, a body that scrolls only when the phone is too short
  * for it, and the buttons pinned under it. `fixedBody` leaves scrolling to the screen itself (the
- * branch list).
+ * branch list); `followEnd` keeps the end in view as the body grows (an answer that opens).
  */
-export function ScreenFrame({ onBack, progress, children, footer, fixedBody = false }: {
+export function ScreenFrame({ onBack, progress, children, footer, fixedBody = false, followEnd = false }: {
     /** No strip without it (the first screen). */
     onBack?: () => void;
     progress: number;
     children: React.ReactNode;
     footer?: React.ReactNode;
     fixedBody?: boolean;
+    followEnd?: boolean;
 }) {
     const palette = useOnboardingPalette();
+    const scroll = useRef<ScrollView>(null);
+    // Always listening: a browser measures the body only if it did from the start.
+    const follow = useRef(followEnd);
+    follow.current = followEnd;
     const insets = useSafeAreaInsets();
     return (
         <View style={[styles.screen, { backgroundColor: palette.page, paddingTop: insets.top + 2, paddingBottom: Math.max(insets.bottom, 10) }]}>
@@ -400,6 +415,8 @@ export function ScreenFrame({ onBack, progress, children, footer, fixedBody = fa
                     <View style={styles.body}>{children}</View>
                 ) : (
                     <ScrollView
+                        ref={scroll}
+                        onContentSizeChange={() => { if (follow.current) scroll.current?.scrollToEnd({ animated: false }); }}
                         style={styles.body}
                         contentContainerStyle={styles.bodyContent}
                         showsVerticalScrollIndicator={false}
@@ -471,10 +488,10 @@ const styles = StyleSheet.create({
     fill: { height: '100%', borderRadius: 999 },
 
     primaryFace: { minHeight: 52, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center' },
-    primaryLabel: { fontSize: 17, lineHeight: 21, fontWeight: '700', letterSpacing: -0.1 },
+    primaryLabel: { textAlign: 'center', fontSize: 17, lineHeight: 21, fontWeight: '700', letterSpacing: -0.1 },
     plainFace: { minHeight: 42, alignItems: 'center', justifyContent: 'center', borderWidth: 0 },
-    plainLabel: { fontSize: 15, lineHeight: 20, fontWeight: '600' },
-    plainLabelSmall: { fontSize: 14, lineHeight: 19, fontWeight: '600' },
+    plainLabel: { textAlign: 'center', fontSize: 15, lineHeight: 20, fontWeight: '600' },
+    plainLabelSmall: { textAlign: 'center', fontSize: 14, lineHeight: 19, fontWeight: '600' },
 
     dot: { width: 22, height: 22, borderRadius: 11, borderWidth: OnboardingLayout.border, alignItems: 'center', justifyContent: 'center' },
     dotSquare: { borderRadius: 7 },

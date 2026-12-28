@@ -129,7 +129,7 @@ export function useControlsSettings({
                                         accessibilityLabel={`${labels[zone]}: ${gestureActionLabel(actions[zone])}`}
                                     >
                                         <Text style={styles.tapGridZone}>{labels[zone]}</Text>
-                                        <Text style={[styles.tapGridAction, actions[zone] === 'off' && styles.actionOff]} numberOfLines={2}>{gestureActionLabel(actions[zone])}</Text>
+                                        <Text style={[styles.tapGridAction, actions[zone] === 'off' && styles.actionOff]} numberOfLines={4} maxFontSizeMultiplier={1.15}>{gestureActionLabel(actions[zone])}</Text>
                                     </TouchableOpacity>
                                 );
                             })}

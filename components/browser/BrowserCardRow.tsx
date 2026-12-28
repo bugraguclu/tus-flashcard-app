@@ -5,6 +5,7 @@ import { Text } from '../AppText';
 import { useRouter } from 'expo-router';
 import { FontSize, type ColorScheme } from '../../constants/theme';
 import { PRESS_OPACITY } from '../../constants/motion';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import type { StudyCard, AppSettings, Subject } from '../../lib/types';
 import { FLAG_COLORS, type CardFlag, type Deck, type NoteType } from '../../lib/models';
 import type { BrowserTableMode } from '../../lib/studyRepository';
@@ -92,6 +93,8 @@ export function BrowserCardRow({
     toggleCardSelection,
     toggleSuspend,
 }: BrowserCardRowProps) {
+    // Large text on a narrow window: each line of the row may take a second one.
+    const lines = useCrampedText() ? 2 : 1;
     const n = counterFor(l);
     const decimal = (value: number, digits: number) => formatDecimal(value, locale, digits, true);
     const isExpanded = expandedCard === item.cardId;
@@ -213,12 +216,12 @@ export function BrowserCardRow({
                                 lineHeight: 20 * browserFontScale,
                             },
                         ]}
-                        numberOfLines={isExpanded ? undefined : 1}
+                        numberOfLines={isExpanded ? undefined : lines}
                     >
                         {humanizeCardText(item.question, { showAudioFilenames: settings.showBrowserAudioFilenames, showImageIcon: false }) || l('(boş)', '(empty)')}
                     </Text>
                     <View style={[styles.cardMeta]}>
-                        <Text style={[styles.cardTopic]} numberOfLines={1}>
+                        <Text style={[styles.cardTopic]} numberOfLines={lines}>
                             {isNotesMode
                                 ? `${rowNoteType ? localizeNoteTypeName(locale, rowNoteType.name) : l('Not', 'Note')} · ${noteDeckText}`
                                 : `${cardDeckText}${item.topic ? ` · ${localizeTopicName(locale, item.topic)}` : ''}`}
@@ -230,7 +233,7 @@ export function BrowserCardRow({
                                 styles.answerSnippet,
                                 { fontSize: 11 * browserFontScale, lineHeight: 15 * browserFontScale },
                             ]}
-                            numberOfLines={1}
+                            numberOfLines={lines}
                         >
                             {humanizeCardText(item.answer, { showAudioFilenames: settings.showBrowserAudioFilenames, showImageIcon: false }) || '—'}
                         </Text>
@@ -246,7 +249,7 @@ export function BrowserCardRow({
                                     local.scheduleText,
                                     { fontSize: FontSize.xs * browserFontScale, lineHeight: 14 * browserFontScale },
                                 ]}
-                                numberOfLines={1}
+                                numberOfLines={lines}
                             >
                                 {isNotesMode
                                     ? noteScheduleText

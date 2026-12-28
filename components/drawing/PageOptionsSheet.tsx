@@ -46,6 +46,7 @@ export function PageOptionsSheet({ visible, setup, onChange, onClose }: PageOpti
 
     return (
         <AppSheet
+            scrolls
             visible={visible}
             onClose={onClose}
             title={l('Sayfa', 'Page')}

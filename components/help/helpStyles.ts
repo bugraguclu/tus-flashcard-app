@@ -3,6 +3,11 @@ import { BorderRadius, FontSize, Shadows, Spacing, type ColorScheme } from '../.
 
 const MONO_FONT = Platform.OS === 'ios' ? 'Menlo' : Platform.OS === 'web' ? 'ui-monospace, SFMono-Regular, Menlo, monospace' : 'monospace';
 
+/** iOS breaks a long address or template where the line ends; a browser has to be told to. */
+const BREAK_LONG_WORDS = Platform.OS === 'web' ? ({ overflowWrap: 'anywhere' } as object) : null;
+/** Tappable words are a box of their own in a browser, which must also stop at the line's end. */
+const INLINE_BREAKS = Platform.OS === 'web' ? ({ overflowWrap: 'anywhere', maxWidth: '100%' } as object) : null;
+
 export function createHelpStyles(colors: ColorScheme) {
     return StyleSheet.create({
         container: {
@@ -242,6 +247,7 @@ export function createHelpStyles(colors: ColorScheme) {
             marginTop: Spacing.xs,
         },
         paragraph: {
+            ...BREAK_LONG_WORDS,
             fontSize: FontSize.md,
             lineHeight: 23,
             color: colors.textPrimary,
@@ -254,12 +260,14 @@ export function createHelpStyles(colors: ColorScheme) {
             fontStyle: 'italic',
         },
         inlineCode: {
+            ...INLINE_BREAKS,
             fontFamily: MONO_FONT,
             fontSize: FontSize.sm,
             color: colors.accent,
             backgroundColor: colors.bgSecondary,
         },
         inlineLink: {
+            ...INLINE_BREAKS,
             color: colors.accent,
             fontWeight: '500',
             textDecorationLine: 'underline',
@@ -282,6 +290,8 @@ export function createHelpStyles(colors: ColorScheme) {
         },
         listItemText: {
             flex: 1,
+            minWidth: 0,
+            ...BREAK_LONG_WORDS,
             fontSize: FontSize.md,
             lineHeight: 23,
             color: colors.textPrimary,
@@ -316,6 +326,7 @@ export function createHelpStyles(colors: ColorScheme) {
             borderColor: colors.border,
         },
         codeBlockText: {
+            ...BREAK_LONG_WORDS,
             fontFamily: MONO_FONT,
             fontSize: FontSize.sm,
             lineHeight: 20,
@@ -342,6 +353,7 @@ export function createHelpStyles(colors: ColorScheme) {
             gap: 2,
         },
         tableCardLabel: {
+            ...BREAK_LONG_WORDS,
             fontSize: FontSize.xs,
             fontWeight: '700',
             color: colors.textMuted,
@@ -349,6 +361,7 @@ export function createHelpStyles(colors: ColorScheme) {
             letterSpacing: 0.4,
         },
         tableCardValue: {
+            ...BREAK_LONG_WORDS,
             fontSize: FontSize.sm,
             lineHeight: 20,
             color: colors.textPrimary,
@@ -385,6 +398,7 @@ export function createHelpStyles(colors: ColorScheme) {
             color: colors.textSecondary,
         },
         tableWideCellText: {
+            ...BREAK_LONG_WORDS,
             fontSize: FontSize.sm,
             lineHeight: 20,
             color: colors.textPrimary,

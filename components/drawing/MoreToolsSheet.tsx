@@ -34,6 +34,7 @@ export function MoreToolsSheet({ visible, tool, tools = DRAWING_MORE_TOOLS, onPi
 
     return (
         <AppSheet
+            scrolls
             visible={visible}
             onClose={onClose}
             title={l('Diğer araçlar', 'More Tools')}

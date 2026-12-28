@@ -403,6 +403,7 @@ const MediaAttachButton = forwardRef<MediaAttachButtonHandle, MediaAttachButtonP
             </IconButton>
 
             <AppSheet
+                scrolls
                 visible={menuVisible}
                 onClose={closeMenu}
                 title={l('Ek ekle', 'Add Attachment')}
@@ -419,6 +420,7 @@ const MediaAttachButton = forwardRef<MediaAttachButtonHandle, MediaAttachButtonP
             </AppSheet>
 
             <AppSheet
+                scrolls
                 visible={pickedPhotos.length > 0}
                 onClose={() => setPickedPhotos([])}
                 title={several

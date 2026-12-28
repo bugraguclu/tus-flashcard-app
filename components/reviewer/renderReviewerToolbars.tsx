@@ -44,6 +44,10 @@ interface renderReviewerToolbarsInput {
     reviewerDeckTitle: string;
     queueCountStyle: (bucket: keyof QueueStats, color: string) => StyleProp<TextStyle>;
     isNarrowToolbar: boolean;
+    /** The deck name takes two smaller lines: a narrow window, or large text on an ordinary one. */
+    isNarrowTitle: boolean;
+    /** The size at which the narrow title's longest word still fits on its line. */
+    titleFontSize: number;
 }
 
 /**
@@ -52,7 +56,7 @@ interface renderReviewerToolbarsInput {
 export function renderReviewerToolbars({
     session, timing, history, navigate, cardPayload, cardActions, isCompact, styles, l, colors,
     newStudyScreenEnabled, settings, toolbarPosition, insets, hasFixedReviewControls,
-    reviewerDeckTitle, queueCountStyle, isNarrowToolbar,
+    reviewerDeckTitle, queueCountStyle, isNarrowToolbar, isNarrowTitle, titleFontSize,
 }: renderReviewerToolbarsInput) {
     const {
         autoAdvanceReminder, currentCard, answerSeconds, undoStack, undoOpLabel, queueStats, streak,
@@ -175,17 +179,18 @@ export function renderReviewerToolbars({
                 {/* Toolbar chrome between fixed icons: it grows less than content, as a navigation bar title does. */}
                 {/* On the narrowest phones the four actions leave the title ~45 pt: two smaller lines keep the deck readable. */}
                 <Text
-                    style={[styles.classicToolbarTitle, isNarrowToolbar && styles.classicToolbarTitleNarrow]}
-                    numberOfLines={isNarrowToolbar ? 2 : 1}
+                    style={[styles.classicToolbarTitle, isNarrowTitle && styles.classicToolbarTitleNarrow, isNarrowTitle && titleFontSize ? { fontSize: titleFontSize } : null]}
+                    numberOfLines={isNarrowTitle ? 2 : 1}
                     maxFontSizeMultiplier={1.15}
                 >
                     {settings.showDeckTitle !== false ? reviewerDeckTitle : l('Deste seç', 'Select deck')}
                 </Text>
                 <ChevronDownIcon color={colors.textMuted} size={16} />
-                {streak.current > 0 ? (
+                {/* No room for the streak beside the four actions there; Statistics shows it. */}
+                {streak.current > 0 && !isNarrowToolbar ? (
                     <View style={styles.streakChip}>
                         <FlameGlyph size={16} color={streak.studiedToday ? undefined : colors.textMuted} />
-                        <Text style={[styles.streakChipText, !streak.studiedToday && styles.streakChipIdleText]}>{streak.current}</Text>
+                        <Text maxFontSizeMultiplier={1.15} style={[styles.streakChipText, !streak.studiedToday && styles.streakChipIdleText]}>{streak.current}</Text>
                     </View>
                 ) : null}
             </TouchableOpacity>

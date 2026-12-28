@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import { Text } from '../AppText';
+import { Animated, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { BAR_TEXT_CAP, Text } from '../AppText';
 import { NATIVE_DRIVER } from '../../constants/motion';
 import { ONBOARDING_GRADE_COLORS, OnboardingLayout, OnboardingMotion, onboardingEase, useOnboardingPalette } from '../../constants/onboardingTheme';
 import { useAppSettings } from '../../contexts/AppContext';
 import { useI18n } from '../../hooks/useI18n';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { GRADE_TIMELINE, timelineGrade, type OnboardingGrade, type OnboardingQuestionType } from '../../lib/onboarding';
 import FlameGlyph from '../FlameGlyph';
@@ -79,6 +80,10 @@ export function DemoCardScreen({ card, answers, set, next, back, progress }: Scr
     const [given, setGiven] = useState<OnboardingGrade | null>(null);
     const [picked, setPicked] = useState<number | null>(null);
     const choice = card === 2;
+    // Large text on a narrow phone: the card grows with its text and the screen scrolls.
+    const cramped = useCrampedText();
+    // Four grades side by side: "Tekrar" stays whole in a quarter of the narrowest window.
+    const gradeCap = useWindowDimensions().width < 360 ? 1.15 : BAR_TEXT_CAP;
     const [answerHeight, setAnswerHeight] = useState(0);
     const reveal = useRef(new Animated.Value(0)).current;
     const grades = useRef(new Animated.Value(0)).current;
@@ -133,7 +138,8 @@ export function DemoCardScreen({ card, answers, set, next, back, progress }: Scr
         <ScreenFrame
             onBack={back}
             progress={progress}
-            fixedBody={!choice}
+            fixedBody={!choice && !cramped}
+            followEnd={!choice && cramped && open}
             footer={(
                 <View style={styles.bottom}>
                     {open ? (
@@ -153,8 +159,8 @@ export function DemoCardScreen({ card, answers, set, next, back, progress }: Scr
                                     faceStyle={styles.gradeFace}
                                     accessibilityLabel={`${gradeName(item, l)}, ${gradeWait(item, l)}`}
                                 >
-                                    <Text style={[styles.gradeWait, { color: palette.onGreen }]}>{gradeWait(item, l)}</Text>
-                                    <Text style={[styles.gradeName, { color: palette.onGreen }]}>{gradeName(item, l)}</Text>
+                                    <Text maxFontSizeMultiplier={gradeCap} style={[styles.gradeWait, { color: palette.onGreen }]}>{gradeWait(item, l)}</Text>
+                                    <Text maxFontSizeMultiplier={gradeCap} style={[styles.gradeName, { color: palette.onGreen }]}>{gradeName(item, l)}</Text>
                                 </Sink>
                             ))}
                         </Animated.View>
@@ -171,7 +177,7 @@ export function DemoCardScreen({ card, answers, set, next, back, progress }: Scr
                     <DemoChoiceCard demo={DEMO_QUESTION} open={open} picked={picked} onPick={pick} />
                 </View>
             ) : (
-                <View style={styles.cardWrap}>
+                <View style={[styles.cardWrap, cramped && styles.cardWrapGrowing]}>
                     {/* The sheet under the card: a deck, not a single card. */}
                     <View style={[styles.cardUnder, { backgroundColor: palette.pageDeep, borderColor: palette.ink }]} />
                     <Sink
@@ -179,13 +185,13 @@ export function DemoCardScreen({ card, answers, set, next, back, progress }: Scr
                         faceColor={palette.surface}
                         edgeColor={palette.ink}
                         radius={18}
-                        style={styles.card}
-                        faceStyle={styles.cardFace}
+                        style={cramped ? styles.cardGrowing : styles.card}
+                        faceStyle={[styles.cardFace, cramped && styles.cardFaceGrowing]}
                         accessibilityLabel={open
                             ? `${l(demo.question[0], demo.question[1])} ${l(demo.answer[0], demo.answer[1])}`
                             : `${l(demo.question[0], demo.question[1])} ${l('Cevabı görmek için dokun', 'Tap to see the answer')}`}
                     >
-                        <Text style={[styles.course, { color: palette.green }]}>{l(demo.course[0], demo.course[1])}</Text>
+                        <Text style={[styles.course, cramped && styles.courseInFlow, { color: palette.green }]}>{l(demo.course[0], demo.course[1])}</Text>
                         <Text style={[styles.question, { color: palette.ink }]}>{l(demo.question[0], demo.question[1])}</Text>
                         <Animated.View style={[styles.answerClip, { height: reveal.interpolate({ inputRange: [0, 1], outputRange: [0, answerHeight] }) }]}>
                             <View style={styles.answer} onLayout={(event) => setAnswerHeight(event.nativeEvent.layout.height)}>
@@ -194,8 +200,8 @@ export function DemoCardScreen({ card, answers, set, next, back, progress }: Scr
                             </View>
                         </Animated.View>
                         {open ? null : (
-                            <View style={styles.hint}>
-                                <HandTapGlyph color={palette.green} size={16} />
+                            <View style={[styles.hint, cramped && styles.hintInFlow]}>
+                                <View style={styles.hintIcon}><HandTapGlyph color={palette.green} size={16} /></View>
                                 <Text style={[styles.hintText, { color: palette.secondary }]}>{l('Cevabı aklından geçir, sonra dokun', 'Think of the answer, then tap')}</Text>
                             </View>
                         )}
@@ -231,7 +237,7 @@ function TimelineRow({ card, grade, delay, last }: { card: 1 | 2; grade: Onboard
     return (
         <View style={[styles.row, !last && { borderBottomWidth: OnboardingLayout.border, borderBottomColor: palette.divider }, !last && styles.rowGap]}>
             <View style={styles.rowHead}>
-                <Text style={[styles.rowTopic, { color: palette.secondary }]} numberOfLines={1}>
+                <Text style={[styles.rowTopic, { color: palette.secondary }]}>
                     <Text style={[styles.rowCourse, { color: palette.ink }]}>{l(demo.course[0], demo.course[1])}</Text>
                     {`  ${l(demo.topic[0], demo.topic[1])}`}
                 </Text>
@@ -285,6 +291,7 @@ export function TimelineScreen({ answers, next, back, progress }: ScreenProps) {
                     {stops.map((stop, index) => (
                         <Text
                             key={stop}
+                            maxFontSizeMultiplier={1.15}
                             style={[
                                 styles.axisStop,
                                 { color: palette.secondary },
@@ -378,7 +385,7 @@ const styles = StyleSheet.create({
     typeFootnote: { marginTop: 4 },
     bottom: { minHeight: 56, justifyContent: 'center' },
     grades: { flexDirection: 'row', gap: 8 },
-    grade: { flex: 1 },
+    grade: { flex: 1, minWidth: 0 },
     gradeFaded: { opacity: 0.35 },
     gradeFace: { minHeight: 52, alignItems: 'center', justifyContent: 'center', gap: 4, padding: 2 },
     gradeWait: { fontSize: 11.5, lineHeight: 13, fontWeight: '600', opacity: 0.88 },
@@ -387,7 +394,12 @@ const styles = StyleSheet.create({
     cardWrap: { flex: 1, minHeight: 200, marginTop: 12, marginBottom: 14 },
     choiceWrap: { marginTop: 12, marginBottom: 18 },
     cardUnder: { position: 'absolute', left: 3, right: 3, top: 10, bottom: -6, borderRadius: 18, borderWidth: OnboardingLayout.border },
+    cardWrapGrowing: { flexGrow: 1, flexShrink: 0, flexBasis: 'auto' },
     card: { flex: 1 },
+    cardGrowing: { flexGrow: 1 },
+    cardFaceGrowing: { paddingVertical: 20, paddingHorizontal: 16 },
+    courseInFlow: { position: 'relative', top: 0, marginBottom: 12 },
+    hintInFlow: { position: 'relative', bottom: 0, marginTop: 16 },
     cardFace: { alignItems: 'center', justifyContent: 'center', paddingVertical: 48, paddingHorizontal: 24 },
     course: { position: 'absolute', top: 18, left: 0, right: 0, textAlign: 'center', fontSize: 12, lineHeight: 14, fontWeight: '700', letterSpacing: 0.9, textTransform: 'uppercase' },
     question: { fontSize: 22, lineHeight: 29, fontWeight: '700', letterSpacing: -0.35, textAlign: 'center' },
@@ -396,7 +408,8 @@ const styles = StyleSheet.create({
     answerRule: { height: OnboardingLayout.border, marginTop: 20, marginBottom: 18, marginHorizontal: 16 },
     answerText: { fontSize: 23, lineHeight: 29, fontWeight: '700', letterSpacing: -0.35, textAlign: 'center' },
     hint: { position: 'absolute', bottom: 18, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
-    hintText: { fontSize: 13, lineHeight: 17, fontWeight: '600' },
+    hintIcon: { width: 16, flexShrink: 0 },
+    hintText: { flexShrink: 1, fontSize: 13, lineHeight: 17, fontWeight: '600' },
 
     board: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 12 },
     row: { paddingBottom: 14 },
@@ -412,7 +425,7 @@ const styles = StyleSheet.create({
     token: { position: 'absolute', top: 1, left: -9, width: 18, height: 24, borderRadius: 5, borderWidth: OnboardingLayout.border, paddingTop: 4, paddingHorizontal: 2.5, gap: 3 },
     tokenLine: { height: 2, borderRadius: 2 },
     rowNote: { marginTop: 8, fontSize: 13.5, lineHeight: 17, fontWeight: '600' },
-    axis: { height: 14, marginHorizontal: 10 },
+    axis: { height: 17, marginHorizontal: 10 },
     axisStop: { position: 'absolute', top: 0, width: 60, marginLeft: -30, textAlign: 'center', fontSize: 11.5, lineHeight: 14, fontWeight: '600' },
     axisFirst: { left: -8, marginLeft: 0, textAlign: 'left' },
     axisLast: { right: -8, marginLeft: 0, textAlign: 'right' },

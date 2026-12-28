@@ -4,9 +4,12 @@ import React from 'react';
 import ts from 'typescript';
 import TestRenderer, { act } from 'react-test-renderer';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { Text, TextInput, TextScaleProvider } from '../components/AppText';
+import { BAR_TEXT_CAP, Text, TextInput, TextScaleCap, TextScaleProvider } from '../components/AppText';
+
+const phone = { width: 390, height: 844, scale: 3, fontScale: 1 };
 
 vi.mock('react-native', () => ({
+    useWindowDimensions: () => phone,
     Text: 'Text',
     TextInput: 'TextInput',
     StyleSheet: {
@@ -21,6 +24,8 @@ let renderer: TestRenderer.ReactTestRenderer | undefined;
 afterEach(() => {
     if (renderer) act(() => renderer?.unmount());
     renderer = undefined;
+    phone.fontScale = 1;
+    phone.width = 390;
 });
 
 const nativeInput = { focus: vi.fn() };
@@ -136,11 +141,54 @@ describe('AppText at a larger step', () => {
         expect(drawnStyle(inner).fontSize).toBe(11);
     });
 
-    it('caps the step at maxFontSizeMultiplier and leaves the system size only what is left', () => {
+    it('caps the step at maxFontSizeMultiplier and leaves the system nothing to add', () => {
         render(1.3, React.createElement(Text, { maxFontSizeMultiplier: 1.15, style: { fontSize: 20 } }, '28'));
         const [text] = hosts('Text');
         expect(drawnStyle(text).fontSize).toBe(23);
-        expect(text.props.maxFontSizeMultiplier).toBe(1);
+        expect(text.props.allowFontScaling).toBe(false);
+    });
+
+    it('applies the system text size itself, so React Native never scales a second time', () => {
+        phone.fontScale = 1.353;
+        render(1.15, React.createElement(React.Fragment, null,
+            React.createElement(Text, { style: { fontSize: 14 } }, 'Desteler'),
+            React.createElement(TextInput, { style: { fontSize: 14 }, value: 'x' }),
+        ));
+        for (const host of [hosts('Text')[0], hosts('TextInput')[0]]) {
+            expect(drawnStyle(host).fontSize).toBe(22);
+            expect(host.props.allowFontScaling).toBe(false);
+        }
+    });
+
+    it('stops at twice the designed size, and earlier on a 320-point window', () => {
+        phone.fontScale = 3.571;
+        const text = React.createElement(Text, { style: { fontSize: 14 } }, 'Desteler');
+        render(1.3, text);
+        expect(drawnStyle(hosts('Text')[0]).fontSize).toBe(28);
+        act(() => renderer!.unmount());
+        phone.width = 320;
+        render(1.3, text);
+        expect(drawnStyle(hosts('Text')[0]).fontSize).toBe(24);
+    });
+
+    it('caps the text of a bar without shrinking a smaller size', () => {
+        phone.fontScale = 2;
+        const bar = React.createElement(TextScaleCap, null, React.createElement(Text, { style: { fontSize: 14 } }, 'Başlık'));
+        render(1, bar);
+        expect(drawnStyle(hosts('Text')[0]).fontSize).toBe(Math.round(14 * BAR_TEXT_CAP * 2) / 2);
+        act(() => renderer!.unmount());
+        phone.fontScale = 1;
+        render(1.15, bar);
+        expect(drawnStyle(hosts('Text')[0]).fontSize).toBe(16);
+    });
+
+    it('leaves the system size out of a picture of a screen', () => {
+        phone.fontScale = 2;
+        act(() => {
+            renderer = TestRenderer.create(React.createElement(TextScaleProvider, { multiplier: 1.15, ignoreSystemSize: true },
+                React.createElement(Text, { style: { fontSize: 14 } }, 'Önizleme')));
+        });
+        expect(drawnStyle(hosts('Text')[0]).fontSize).toBe(16);
     });
 
     it('scales TextInput and still hands its ref to the native input', () => {

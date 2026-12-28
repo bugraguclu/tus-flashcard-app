@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { View } from 'react-native';
 import type { Deck } from '../../lib/models';
 import type { ColorScheme } from '../../constants/theme';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { isCatalogDeck } from '../../lib/catalogProtection';
 import { DEFAULT_DECK_ID } from '../../lib/deckListFirstRun';
 import type { DeckTreeNode } from '../../lib/deckManager';
@@ -46,6 +47,7 @@ export function useDeckRow({
     const { draggingDeck, decodedDropTarget, dragDropFeedback, dragHandlersRef, showDefaultDeckHint } = drag;
     const { getDragResponder, stepDeck } = dragging;
     const { openMenu, movement } = menuActions;
+    const cramped = useCrampedText();
 
     // ---- Rendering ----
 
@@ -151,7 +153,7 @@ export function useDeckRow({
                                     styles.deckName,
                                     deck.isFiltered && styles.deckNameFiltered,
                                 ]}
-                                numberOfLines={isCompact ? 2 : 1}
+                                numberOfLines={cramped ? 4 : isCompact ? 3 : 1}
                             >
                                 {displayName}
                             </Text>
@@ -216,6 +218,7 @@ export function useDeckRow({
         movement.allow,
         reduceMotion,
         handleStudyDeck,
+        cramped,
         isCompact,
         l,
         openMenu,

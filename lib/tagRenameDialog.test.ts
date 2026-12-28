@@ -42,7 +42,10 @@ vi.mock('react-native', async () => {
 vi.mock('react-native-svg', () => ({ default: 'Svg', Circle: 'Circle', Path: 'Path' }));
 // A held tag gives the tap every long press gives (lib/haptics).
 vi.mock('expo-haptics', () => ({ impactAsync: h.haptic, ImpactFeedbackStyle: { Medium: 'medium' } }));
-vi.mock('../components/AppText', () => ({ Text: 'Text', TextInput: 'TextInput' }));
+vi.mock('../components/AppText', () => ({
+    Text: 'Text', TextInput: 'TextInput', BAR_TEXT_CAP: 1.3, TextScaleCap: 'TextScaleCap', useLayoutTextScale: () => 1,
+}));
+vi.mock('../hooks/useCrampedText', () => ({ useCrampedText: () => false }));
 vi.mock('../constants/theme', () => ({
     BorderRadius: {}, FontSize: {}, Shadows: {}, Spacing: {}, useThemeColors: () => ({}),
 }));

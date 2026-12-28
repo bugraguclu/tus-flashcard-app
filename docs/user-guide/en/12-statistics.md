@@ -259,6 +259,27 @@ selected, or the chosen deck's subdecks (**Subdecks**). Filtered decks are not l
 - The bar is split into **Mature**, **Young**, **Learning** and new cards, with the counts below.
 - Tap a deck to show the whole screen for that deck and jump back to the top.
 
+## Plans, layout and comparison {#local-layout-and-comparison}
+
+Today keeps card time separate from the Kronometre plan. It shows planned, studied and
+remaining time and completed blocks. Time on another course cannot complete a planned
+course. Studied time includes that course's card study, as **Left** on the Kronometre does;
+cards answered while the stopwatch runs are not counted twice. Days without a plan show no plan box; progress refreshes while the screen is focused.
+
+**Edit** replaces the charts with a short list of the sections. The arrows move a section up or
+down and the switch hides or shows it. **Save**, at the top, keeps the layout on this device; **Cancel**
+keeps the previous layout. Leaving with an unsaved layout asks first. **Reset defaults** brings back
+the first order. At least one section remains visible. A wide window (an iPad on its
+side, the web) can use two columns; iPhone uses one column.
+
+Comparison shows the last 7/30/90 study days against the previous equal period, or two decks
+over the same period. Time comes from card review records. Accuracy shows passed answers /
+all answers; no answers means no accuracy value. Tap chart bars for details. Numeric chart
+tables are deferred to the next step.
+
+Read failures never become zero study. Retry reads again; retained previous data keeps its
+own deck and period labels.
+
 <a id="chart-tips"></a>
 ## Using the charts
 <!-- In the app: Statistics › ⓘ › "Using charts" section (StatsHelpSheet.tsx) → this section -->
@@ -283,24 +304,3 @@ selected, or the chosen deck's subdecks (**Subdecks**). Filtered decks are not l
 - [Card Browser and search](10-browser-and-search.md)
 - [Filtered decks and Custom Study](11-filtered-decks.md)
 - [Deck options](06-deck-options.md)
-
-## Plans, layout and comparison {#local-layout-and-comparison}
-
-Today keeps card time separate from the Kronometre plan. It shows planned, studied and
-remaining time and completed blocks. Time on another course cannot complete a planned
-course. Studied time includes that course's card study, as **Left** on the Kronometre does;
-cards answered while the stopwatch runs are not counted twice. Days without a plan show no plan box; progress refreshes while the screen is focused.
-
-**Edit** replaces the charts with a short list of the sections. The arrows move a section up or
-down and the switch hides or shows it. **Save**, at the top, keeps the layout on this device; **Cancel**
-keeps the previous layout. Leaving with an unsaved layout asks first. **Reset defaults** brings back
-the first order. At least one section remains visible. A wide window (an iPad on its
-side, the web) can use two columns; iPhone uses one column.
-
-Comparison shows the last 7/30/90 study days against the previous equal period, or two decks
-over the same period. Time comes from card review records. Accuracy shows passed answers /
-all answers; no answers means no accuracy value. Tap chart bars for details. Numeric chart
-tables are deferred to the next step.
-
-Read failures never become zero study. Retry reads again; retained previous data keeps its
-own deck and period labels.

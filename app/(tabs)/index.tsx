@@ -6,11 +6,11 @@ import {
     Platform,
     useWindowDimensions,
 } from 'react-native';
-import { Text, TextInput } from '../../components/AppText';
+import { Text, TextInput, useLayoutTextScale } from '../../components/AppText';
 import { useKeepAwake } from 'expo-keep-awake';
 import { Redirect, useLocalSearchParams, useNavigation, usePathname, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Spacing, useIsDarkTheme, useThemeColors } from '../../constants/theme';
+import { FontSize, Spacing, useIsDarkTheme, useThemeColors } from '../../constants/theme';
 import { findSubject, resolveSubjectDeckId } from '../../lib/subjects';
 import {
     useAppSettings,
@@ -41,6 +41,8 @@ import {
 import { deckDescriptionHtml } from '../../lib/deckDescription';
 import GearGlyph from '../../components/GearGlyph';
 import { useI18n } from '../../hooks/useI18n';
+import { fitCaptionFontSize, longestCaptionWord } from '../../lib/captionFit';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { localizeTopicName } from '../../lib/i18n';
 import { useRouteDeckScope } from '../../hooks/useRouteDeckScope';
 import {
@@ -112,6 +114,9 @@ export default function StudyScreen() {
     const { width, height: windowHeight } = useWindowDimensions();
     const isCompact = width < 600;
     const isNarrowToolbar = width < 360;
+    const isLargeForTitle = useCrampedText(360);
+    const textScale = useLayoutTextScale();
+    const isNarrowTitle = isNarrowToolbar || isLargeForTitle;
     const routeSelectedDeckName = typeof params.deck === 'string' ? params.deck : null;
     // The URL/deep link chooses the initial study scope. Switching decks from the reviewer is a
     // queue-scope change on this screen, not a new navigation entry.
@@ -252,6 +257,11 @@ export default function StudyScreen() {
             : displayName;
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedDeckName, collectionVersion, locale, l]);
+    // Beside the back button and the four actions (and the streak, where it fits) the deck name gets
+    // what is left; on a narrow window its longest word sets the size, so no word breaks.
+    const titleRoom = width - (isNarrowToolbar ? 236 : 272);
+    const titleScale = Math.min(textScale, 1.15);
+    const titleFontSize = Math.max(FontSize.xs / titleScale, fitCaptionFontSize(longestCaptionWord([reviewerDeckTitle]), titleRoom, FontSize.md, titleScale));
 
     const keyboard = useReviewerKeyboard({
         cardPayload, session, navigate, history, speech, cardActions, answering, settings, pathname,
@@ -353,7 +363,7 @@ export default function StudyScreen() {
     const queueCountsLabel = reviewerCountsLabel(l, queueStats);
 
     const grades = renderGradeButtons({
-        navigate, cardPayload, session, styles, settings, answerScale, answerCard, l, isCompact,
+        navigate, cardPayload, session, styles, settings, answerScale, answerCard, l, isCompact, isNarrowToolbar,
         preview, t, colors,
     });
     const { answerButtons, multipleChoiceVerdict } = grades;
@@ -373,7 +383,7 @@ export default function StudyScreen() {
     const toolbars = renderReviewerToolbars({
         session, timing, history, navigate, cardPayload, cardActions, isCompact, styles, l, colors,
         newStudyScreenEnabled, settings, toolbarPosition, insets, hasFixedReviewControls,
-        reviewerDeckTitle, queueCountStyle, isNarrowToolbar,
+        reviewerDeckTitle, queueCountStyle, isNarrowToolbar, isNarrowTitle, titleFontSize,
     });
     const { reviewerToolbar, classicToolbar } = toolbars;
 

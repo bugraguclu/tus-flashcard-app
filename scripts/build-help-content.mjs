@@ -350,7 +350,9 @@ function parseArticle(file, raw, lang, fileToId, anchorsByFile) {
         const headingMatch = /^(##|###)\s+(.*)$/.exec(trimmed);
         if (headingMatch) {
             const level = headingMatch[1].length;
-            const title = headingMatch[2].trim();
+            // "## Title {#section-id}" names the section's id, as an <a id> line before it does.
+            const [, title, inlineAnchor] = /^(.*?)(?:\s*\{#([a-z0-9-]+)\})?$/.exec(headingMatch[2].trim());
+            pendingAnchor ??= inlineAnchor ?? null;
             const explicitAnchor = Boolean(pendingAnchor);
             let sectionId = pendingAnchor ?? slugifyHeading(title, ++autoSlugCounter);
             while (usedSectionIds.has(sectionId)) {

@@ -41,6 +41,9 @@ export function studyWeekdayLabels(l: (tr: string, en: string) => string): strin
     return l('Pzt,Sal,Çar,Per,Cum,Cmt,Paz', 'Mon,Tue,Wed,Thu,Fri,Sat,Sun').split(',');
 }
 
+/** Seven columns have to fit side by side, so a day's own text stops growing here. */
+export const WEEKDAY_TEXT_CAP = 1.3;
+
 export function studyDayBoxSize(isCompact: boolean): number {
     return isCompact ? 32 : 36;
 }
@@ -85,7 +88,7 @@ export default function StudyDayBox({
                 selected && styles.boxSelected,
             ]}
         >
-            <Text style={[styles.date, studied && !dimmed && styles.dateStudied, dimmed && styles.dateDimmed]}>
+            <Text maxFontSizeMultiplier={WEEKDAY_TEXT_CAP} style={[styles.date, studied && !dimmed && styles.dateStudied, dimmed && styles.dateDimmed]}>
                 {dateOfMonth}
             </Text>
             {studied && !dimmed && <View style={styles.dot} />}

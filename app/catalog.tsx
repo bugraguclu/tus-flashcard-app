@@ -433,6 +433,7 @@ export default function CatalogScreen() {
             </View>
 
             <AppDialog
+                scrolls
                 visible={catalogInstalling}
                 // Nothing closes it: it goes when the pack has been installed.
                 onClose={() => undefined}

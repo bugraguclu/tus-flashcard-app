@@ -608,6 +608,7 @@ export function FlagPickerModal({
 }: FlagPickerModalProps) {
     return (
         <AppDialog
+            scrolls
             visible={flagPickerMode !== null}
             onClose={() => setFlagPickerMode(null)}
             title={tableMode === 'notes' ? l('Seçili notların kartlarını bayrakla', 'Flag Cards of Selected Notes') : l('Seçili kartları bayrakla', 'Flag Selected Cards')}
@@ -668,6 +669,7 @@ export function BrowserOptionsModal({
     const close = () => setShowOptions(false);
     return (
         <AppDialog
+            scrolls
             visible={showOptions}
             onClose={close}
             title={l('Kartlarım seçenekleri', 'Card Browser Options')}

@@ -48,6 +48,7 @@ export function CustomToolbarEditorModal({
 
     return (
         <AppDialog
+            scrolls
             visible={visible}
             onClose={onClose}
             closeAtOnce={handoff.closeAtOnce}

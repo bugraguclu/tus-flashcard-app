@@ -7,8 +7,11 @@ import { isCrampedText } from '../lib/crampedText';
  * it stands next to: a 320-point window with a large text step, or a larger one with a system
  * accessibility size. A row then puts its control under the label, and a one-line label may take
  * a second line. Every other window keeps the designed layout.
+ *
+ * `roomyWidth` is for a row that holds more than a label and its control: the narrowest window, in
+ * points of the designed text size, that still fits it.
  */
-export function useCrampedText(): boolean {
+export function useCrampedText(roomyWidth?: number): boolean {
     const { width } = useWindowDimensions();
-    return isCrampedText(width, useLayoutTextScale());
+    return isCrampedText(width, useLayoutTextScale(), roomyWidth);
 }

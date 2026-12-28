@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { FontSize, Spacing, type ColorScheme } from '../../constants/theme';
+import { BAR_TEXT_CAP } from '../AppText';
 import { Shadow } from '../ui/tokens';
 import { Radius, Type } from '../ui/tokens';
 
@@ -16,7 +17,7 @@ export function createSettingsStyles(colors: ColorScheme, textScale = 1, width =
         loading: { flex: 1 },
         // Save and Saved share one width, so the title does not move between them, and the button
         // stops growing with the text size before it would squeeze the title.
-        headerSaveButton: { width: 104 * Math.min(textScale, 1.6), flexShrink: 0, paddingHorizontal: Spacing.sm },
+        headerSaveButton: { width: 104 * Math.min(textScale, BAR_TEXT_CAP), flexShrink: 0, paddingHorizontal: Spacing.sm },
         scrollContent: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: Spacing.lg, paddingBottom: 100, gap: Spacing.md },
         sections: { gap: Spacing.md },
         // Sits between the header and the scrolling settings, as a bar of its own: the space and the

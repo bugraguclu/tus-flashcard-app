@@ -180,7 +180,7 @@ export default function StudyClearScreen() {
                     <Section label={l('Ön İzleme', 'Preview')}>
                         {matching.slice(0, PREVIEW_LIMIT).map((session) => (
                             <View key={session.id} style={styles.previewRow} accessible>
-                                <Text style={styles.previewTitle} numberOfLines={1}>{session.subject}</Text>
+                                <Text style={styles.previewTitle}>{session.subject}</Text>
                                 <Text style={styles.previewMeta}>
                                     {`${timeLabel(session.startMs)} · ${formatStudyTotal(session.studyMs, locale)} · ${studyTypeLabel(l, session.kind, session.pass)}`}
                                 </Text>

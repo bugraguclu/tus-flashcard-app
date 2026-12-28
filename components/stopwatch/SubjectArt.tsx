@@ -3,6 +3,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, G, Line, Path, Rect } from 'react-native-svg';
 import { Text } from '../AppText';
 import { useIsDarkTheme, useThemeColors } from '../../constants/theme';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { studySubjectInitial } from '../../lib/studyCalendar';
 import { subjectArtName, type SubjectArtName } from '../../lib/subjectArt';
 import { DECORATIVE_SVG_PROPS } from '../decorativeSvgProps';
@@ -358,8 +359,11 @@ interface SubjectTileProps {
 export function SubjectTile({ subject, width = 46, height = 56, style }: SubjectTileProps) {
     const colors = useThemeColors();
     const isDark = useIsDarkTheme();
+    const cramped = useCrampedText();
     const name = subjectArtName(subject);
     const background = name && !isDark ? TILE_TINTS[name] : colors.bgInput;
+    // A picture beside the subject's name; with large text the name needs its room.
+    if (cramped) return null;
     return (
         <View
             style={[styles.tile, { width, height, backgroundColor: background }, style]}

@@ -150,9 +150,13 @@ test.describe('the smallest iPhone screen (320 pt, Display Zoom)', () => {
             ['/study-plan-wizard/courses', 'Kaçıncı tekrardasın?'],
             ['/card-plan/scope', 'Seçtiklerim'],
             ['/card-plan/pace', 'Günde ortalama'],
+            ['/settings/general', 'Genel'],
+            ['/study-calendar', 'Çalışma Takvimi'],
+            ['/study-analysis', 'Çalışma Analizin'],
+            ['/backups', 'Yedekler'],
         ]) {
             await page.goto(route);
-            await expect(visible(page.getByText(ready, { exact: true }))).toBeVisible();
+            await expect(visible(page.getByText(ready, { exact: true })).first()).toBeVisible();
             const faults = await page.evaluate(() => {
                 const found = new Set<string>();
                 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -164,6 +168,8 @@ test.describe('the smallest iPhone screen (320 pt, Display Zoom)', () => {
                     const style = getComputedStyle(element);
                     const cut = (style.textOverflow === 'ellipsis' && element.scrollWidth > element.clientWidth + 1)
                         || (style.webkitLineClamp !== 'none' && element.scrollHeight > element.clientHeight + 3);
+                    const box = element.getBoundingClientRect();
+                    if (box.width > window.innerWidth) found.add(`wider than the screen: ${element.innerText}`);
                     if (cut) found.add(`cut: ${element.innerText}`);
                     for (const word of node.data.matchAll(/[\p{L}\p{N}]{3,}/gu)) {
                         const range = document.createRange();

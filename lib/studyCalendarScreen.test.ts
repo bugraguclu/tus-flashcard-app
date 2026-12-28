@@ -30,7 +30,7 @@ vi.mock('react-native', async () => {
         FlatList: (props: any) => createElement('FlatList', props, props.data.map((item: any, index: number) => createElement('FlatListItem', { key: props.keyExtractor?.(item) ?? index }, props.renderItem({ item, index })))),
         StyleSheet: { create: (styles: unknown) => styles },
         useWindowDimensions: () => ({ width: 390, height: 844, fontScale: 1 }),
-        TouchableOpacity: 'TouchableOpacity', View: 'View',
+        ScrollView: 'ScrollView', TouchableOpacity: 'TouchableOpacity', View: 'View',
     };
 });
 vi.mock('react-native-safe-area-context', () => ({
@@ -50,7 +50,10 @@ vi.mock('../constants/theme', () => {
     const sizes = new Proxy({}, { get: () => 8 });
     return { useThemeColors: () => colors, FontSize: sizes, Spacing: sizes, BorderRadius: sizes, Shadows: new Proxy({}, { get: () => ({}) }) };
 });
-vi.mock('../components/AppText', () => ({ Text: 'Text' }));
+vi.mock('../components/AppText', () => ({
+    Text: 'Text', BAR_TEXT_CAP: 1.3, TextScaleCap: 'TextScaleCap', useLayoutTextScale: () => 1,
+}));
+vi.mock('../hooks/useCrampedText', () => ({ useCrampedText: () => false }));
 vi.mock('../hooks/useI18n', () => ({ useI18n: () => ({ l: (tr: string) => tr, locale: 'tr', localeTag: 'tr-TR' }) }));
 vi.mock('../contexts/AppContext', () => ({
     useAppSettings: () => ({ settings: { dayRolloverHour: 4 } }),

@@ -24,7 +24,10 @@ vi.mock('expo-router', () => ({ useRouter: () => ({}) }));
 vi.mock('expo-haptics', () => ({ impactAsync: async () => {}, ImpactFeedbackStyle: { Medium: 'medium' } }));
 // The kit's dialog reads the app language for its close label.
 vi.mock('../hooks/useI18n', () => ({ useI18n: () => ({ l: (_tr: string, en: string) => en, t: (key: string) => key }) }));
-vi.mock('../components/AppText', () => ({ Text: 'Text', TextInput: 'TextInput' }));
+vi.mock('../components/AppText', () => ({
+    Text: 'Text', TextInput: 'TextInput', BAR_TEXT_CAP: 1.3, TextScaleCap: 'TextScaleCap', useLayoutTextScale: () => 1,
+}));
+vi.mock('../hooks/useCrampedText', () => ({ useCrampedText: () => false }));
 vi.mock('../components/SwipeDismissSheet', async () => {
     const { createElement } = await import('react');
     const passThrough = (name: string) => ({ children }: { children: React.ReactNode }) => createElement(name, null, children);

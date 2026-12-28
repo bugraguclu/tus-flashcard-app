@@ -132,6 +132,7 @@ export function RenamePresetModal({ title, value, onChangeValue, onSave, onClose
     const fieldLabel = l('Ayar grubu adı', 'Preset name');
     return (
         <AppDialog
+            scrolls
             visible
             onClose={onClose}
             title={title ?? l('Ayar grubunu yeniden adlandır', 'Rename Preset')}

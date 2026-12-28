@@ -53,6 +53,9 @@ export function createStyles(colors: ColorScheme) {
         minHeight: 72,
     },
     // The lock on its own, in a 36-point column; no tinted square behind it.
+    // Large text on a narrow window: "Ücretsiz aç" goes under the copy, in line with it.
+    lockedDeckCardWrapped: { flexWrap: 'wrap', alignItems: 'flex-start' },
+    lockedDeckPriceBelow: { width: '100%', paddingLeft: 36 + Spacing.sm, paddingTop: Spacing.sm },
     lockedDeckIcon: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
     lockedDeckCopy: { flex: 1, marginHorizontal: Spacing.sm },
     lockedDeckName: { fontSize: FontSize.md, fontWeight: '600', color: colors.textPrimary },

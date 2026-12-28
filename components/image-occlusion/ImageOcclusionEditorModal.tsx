@@ -421,6 +421,7 @@ export default function ImageOcclusionEditorModal({ visible, uri, natural, occlu
 
                 {/* A tap outside does not close it: the typed label would be lost. */}
                 <AppDialog
+                    scrolls
                     visible={textPrompt !== null}
                     onClose={() => setTextPrompt(null)}
                     title={l('Etiket metni', 'Label text')}

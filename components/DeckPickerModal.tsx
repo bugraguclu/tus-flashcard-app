@@ -9,12 +9,13 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
-import { Text } from './AppText';
+import { BAR_TEXT_CAP, Text } from './AppText';
 import { Spacing, type ColorScheme } from '../constants/theme';
 import { PRESS_OPACITY } from '../constants/motion';
 import { buildDeckTree } from '../lib/deckManager';
 import { getDeckDisplayName, type Deck } from '../lib/models';
 import { useI18n } from '../hooks/useI18n';
+import { useCrampedText } from '../hooks/useCrampedText';
 import CardsGlyph from './CardsGlyph';
 import DisclosureChevron from './DisclosureChevron';
 import { userFacingErrorMessage } from '../lib/userFacingError';
@@ -74,6 +75,7 @@ export default function DeckPickerModal({
     onCreateDeck,
 }: Props) {
     const { t, l } = useI18n();
+    const cramped = useCrampedText();
     const styles = useMemo(() => createStyles(colors), [colors]);
     const [searching, setSearching] = useState(false);
     const [creating, setCreating] = useState(false);
@@ -234,7 +236,7 @@ export default function DeckPickerModal({
                                 accessibilityLabel={searchPlaceholder}
                             />
                         ) : (
-                            <Text style={[Type.title, styles.title]} numberOfLines={1} accessibilityRole="header">{title}</Text>
+                            <Text style={[Type.title, styles.title]} numberOfLines={2} maxFontSizeMultiplier={BAR_TEXT_CAP} accessibilityRole="header">{title}</Text>
                         )}
 
                         {!inStep && (
@@ -329,7 +331,7 @@ export default function DeckPickerModal({
                                         aria-checked={active}
                                         accessibilityLabel={node.deck.name.replaceAll('::', ' › ')}
                                     >
-                                        <Text style={styles.rowText} numberOfLines={1}>
+                                        <Text style={styles.rowText} numberOfLines={3}>
                                             {displayName}
                                         </Text>
                                         <SelectedMark visible={active} />

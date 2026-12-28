@@ -132,6 +132,7 @@ export function ResetCardsModal({
     ];
     return (
         <AppDialog
+            scrolls
             visible={options !== null}
             onClose={close}
             title={l('Kartları sıfırla', 'Reset Cards')}
@@ -197,6 +198,7 @@ export function DueDateModal({
     };
     return (
         <AppDialog
+            scrolls
             visible={showDueDialog}
             onClose={close}
             title={l('Vade tarihini ayarla', 'Set Due Date')}
@@ -238,6 +240,7 @@ export function GradeNowModal({
     const close = () => setShowGradePicker(false);
     return (
         <AppDialog
+            scrolls
             visible={showGradePicker}
             onClose={close}
             title={l('Şimdi derecelendir', 'Grade Now')}

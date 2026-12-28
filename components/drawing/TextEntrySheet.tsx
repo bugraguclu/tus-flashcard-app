@@ -86,6 +86,7 @@ export function TextEntrySheet({
 
     return (
         <AppSheet
+            scrolls
             visible={visible}
             onClose={onClose}
             title={editing ? l('Metni düzenle', 'Edit Text') : l('Metin ekle', 'Add Text')}

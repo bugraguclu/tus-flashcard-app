@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { Text } from './AppText';
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Text, useLayoutTextScale } from './AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../constants/theme';
 import { Shadow } from './ui/tokens';
 import { registerDialogHost, type DialogRequest } from '../lib/confirm';
+import { fitCaptionFontSize, longestCaptionWord } from '../lib/captionFit';
 import { useI18n } from '../hooks/useI18n';
 import { Button } from './ui/Button';
 import { Radius, Type } from './ui/tokens';
@@ -16,6 +17,8 @@ import { Radius, Type } from './ui/tokens';
 export function DialogHost() {
     const { t } = useI18n();
     const insets = useSafeAreaInsets();
+    const { width } = useWindowDimensions();
+    const textScale = useLayoutTextScale();
     const colors = useThemeColors();
     const styles = useMemo(() => createStyles(colors), [colors]);
     const [request, setRequest] = useState<DialogRequest | null>(null);
@@ -70,6 +73,12 @@ export function DialogHost() {
     const isConfirm = request.kind === 'confirm';
     const isChoice = request.kind === 'choice';
     const isOptions = request.kind === 'options';
+    // Two buttons share the row while the longest word of each fits its half ("Varsayılana dön"
+    // does not on the narrowest phones); otherwise they stack, as a system alert's do.
+    const labels = [request.cancelLabel ?? t('common.cancel'), request.acceptLabel ?? t('common.ok')];
+    const half = (Math.min(width - 2 * Spacing.xl, CARD_MAX_WIDTH) - 2 * Spacing.xxl - Spacing.md) / 2 - 2 * Spacing.lg;
+    const stacked = request.stacked
+        || ((isConfirm || isChoice) && fitCaptionFontSize(longestCaptionWord(labels), half * 0.9, FontSize.md, textScale) < FontSize.md);
     const close = () => setRequest(null);
     const accept = () => {
         close();
@@ -121,19 +130,19 @@ export function DialogHost() {
                     >
                         <Text style={styles.message}>{request.message}</Text>
                     </ScrollView>
-                    <View style={[styles.actions, request.stacked && styles.stackedActions]}>
+                    <View style={[styles.actions, stacked && styles.stackedActions]}>
                         {isOptions && (request.options ?? []).map((label, index) => (
                             <View key={label} ref={index === 0 ? acceptButtonRef : undefined} style={[styles.buttonSlot, styles.stackedSlot]}>
                                 <Button label={label} variant="primary" onPress={() => pick(index)} />
                             </View>
                         ))}
                         {(isConfirm || isChoice || isOptions) && (
-                            <View ref={cancelButtonRef} style={[styles.buttonSlot, request.stacked && styles.stackedSlot]}>
+                            <View ref={cancelButtonRef} style={[styles.buttonSlot, stacked && styles.stackedSlot]}>
                                 <Button label={request.cancelLabel ?? t('common.cancel')} variant="secondary" onPress={cancel} />
                             </View>
                         )}
                         {!isOptions && (
-                            <View ref={acceptButtonRef} style={[styles.buttonSlot, request.stacked && styles.stackedSlot]}>
+                            <View ref={acceptButtonRef} style={[styles.buttonSlot, stacked && styles.stackedSlot]}>
                                 <Button
                                     label={request.acceptLabel ?? t('common.ok')}
                                     variant={request.destructive ? 'destructive' : 'primary'}
@@ -148,6 +157,8 @@ export function DialogHost() {
     );
 }
 
+const CARD_MAX_WIDTH = 400;
+
 function createStyles(colors: ColorScheme) {
     return StyleSheet.create({
         backdrop: {
@@ -159,7 +170,8 @@ function createStyles(colors: ColorScheme) {
         },
         card: {
             width: '100%',
-            maxWidth: 400,
+            maxWidth: CARD_MAX_WIDTH,
+            maxHeight: '100%',
             backgroundColor: colors.bgCard,
             borderRadius: Radius.card,
             borderWidth: StyleSheet.hairlineWidth,
@@ -174,7 +186,7 @@ function createStyles(colors: ColorScheme) {
             textAlign: 'center',
             marginBottom: Spacing.sm,
         },
-        messageScroll: { maxHeight: 220, alignSelf: 'stretch' },
+        messageScroll: { maxHeight: 220, flexShrink: 1, alignSelf: 'stretch' },
         messageContent: { paddingBottom: Spacing.xl },
         message: { ...Type.body, color: colors.textSecondary, textAlign: 'center', lineHeight: 21 },
         actions: { flexDirection: 'row', alignSelf: 'stretch', gap: Spacing.md },

@@ -122,7 +122,7 @@ export default function StudyAnalysisScreen() {
                             : `${course.subject}: ${duration(course.studyMs)}`}
                     >
                         <View style={styles.courseCopy}>
-                            <Text style={styles.courseName} numberOfLines={1}>{course.subject}</Text>
+                            <Text style={styles.courseName}>{course.subject}</Text>
                             {course.lastStartMs > 0 ? <Text style={styles.courseMeta}>{lastLabel(course.lastStartMs)}</Text> : null}
                         </View>
                         <View style={styles.courseNumbers}>
@@ -169,7 +169,7 @@ export default function StudyAnalysisScreen() {
         const bar = (label: string, ms: number, key: string, percent: number) => (
             <View key={key} style={styles.shareRow} accessible accessibilityLabel={`${label}: ${duration(ms)}, %${percent}`}>
                 <View style={styles.shareHeader}>
-                    <Text style={styles.shareLabel} numberOfLines={1}>{label}</Text>
+                    <Text style={styles.shareLabel}>{label}</Text>
                     <Text style={styles.shareValue}>{`${duration(ms)} · %${percent}`}</Text>
                 </View>
                 <ProgressBar value={percent / 100} />
@@ -185,7 +185,7 @@ export default function StudyAnalysisScreen() {
                     >
                         <BackIcon color={colors.textPrimary} size={20} />
                     </IconButton>
-                    <Text style={styles.periodTitle} numberOfLines={1}>{title}</Text>
+                    <Text style={styles.periodTitle} numberOfLines={2}>{title}</Text>
                     <IconButton
                         onPress={() => setAnchorYmd(shiftAnalysisAnchor(period, anchorYmd, 1))}
                         accessibilityLabel={l('Sonraki dönem', 'Next period')}

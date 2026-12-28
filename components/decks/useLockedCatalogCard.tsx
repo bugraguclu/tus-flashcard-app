@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { ActivityIndicator, TouchableOpacity, View } from 'react-native';
 import type { ColorScheme } from '../../constants/theme';
 import { PRESS_OPACITY } from '../../constants/motion';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { BKA_CATALOG_DEFAULT_ROOT_DECK } from '../../lib/bkaCatalog';
 import { BKA_MANIFEST } from '../../lib/bkaManifest';
 import { formatCount } from '../../lib/i18n';
@@ -23,6 +24,7 @@ interface LockedCatalogCardInput {
  * The free catalog's row, shown where its deck would be until it is installed.
  */
 export function useLockedCatalogCard({ styles, router, l, catalogInstalling, colors }: LockedCatalogCardInput) {
+    const cramped = useCrampedText();
     /**
      * The optional catalog appears in the deck list exactly where a deck would, with its real
      * size and a clear free-unlock action instead of an ad banner above the tree.
@@ -30,7 +32,7 @@ export function useLockedCatalogCard({ styles, router, l, catalogInstalling, col
     const renderLockedCatalogCard = useCallback(() => (
         <TouchableOpacity
             activeOpacity={PRESS_OPACITY.plain}
-            style={styles.lockedDeckCard}
+            style={[styles.lockedDeckCard, cramped && styles.lockedDeckCardWrapped]}
             onPress={() => router.push('/catalog' as any)}
             accessibilityRole="button"
             accessibilityLabel={l(
@@ -44,8 +46,8 @@ export function useLockedCatalogCard({ styles, router, l, catalogInstalling, col
                     : <LockGlyph color={colors.accent} size={20} />}
             </View>
             <View style={styles.lockedDeckCopy}>
-                <Text style={styles.lockedDeckName} numberOfLines={1}>{BKA_CATALOG_DEFAULT_ROOT_DECK}</Text>
-                <Text style={styles.lockedDeckMeta} numberOfLines={2}>
+                <Text style={styles.lockedDeckName} numberOfLines={cramped ? undefined : 1}>{BKA_CATALOG_DEFAULT_ROOT_DECK}</Text>
+                <Text style={styles.lockedDeckMeta} numberOfLines={cramped ? undefined : 2}>
                     {catalogInstalling
                         ? l('Kartlar kuruluyor…', 'Installing cards…')
                         : l(
@@ -55,13 +57,13 @@ export function useLockedCatalogCard({ styles, router, l, catalogInstalling, col
                 </Text>
             </View>
             {!catalogInstalling && (
-                <View style={styles.lockedDeckPricePill}>
+                <View style={[styles.lockedDeckPricePill, cramped && styles.lockedDeckPriceBelow]}>
                     <Text style={styles.lockedDeckPriceText}>{l('Ücretsiz aç', 'Unlock free')}</Text>
                     <ChevronRightIcon color={colors.accent} size={16} />
                 </View>
             )}
         </TouchableOpacity>
-    ), [catalogInstalling, colors.accent, l, router, styles]);
+    ), [catalogInstalling, colors.accent, cramped, l, router, styles]);
 
     return {
         renderLockedCatalogCard,

@@ -135,6 +135,7 @@ export function RenameTagDialog({ colors, l, onClose, onRenamed, styles, t, tag,
 
     return (
         <AppDialog
+            scrolls
             visible={tag !== null}
             onClose={close}
             title={l('Etiketi yeniden adlandır', 'Rename Tag')}

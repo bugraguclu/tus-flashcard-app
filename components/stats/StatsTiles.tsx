@@ -47,7 +47,7 @@ export default function StatsTiles({ tiles, columns = 3, title }: StatsTilesProp
                             </Text>
                             <Text style={styles.label} numberOfLines={2} maxFontSizeMultiplier={1.3}>{tile.label}</Text>
                             {tile.detail ? (
-                                <Text style={styles.detail} numberOfLines={1} maxFontSizeMultiplier={1.3}>{tile.detail}</Text>
+                                <Text style={styles.detail} numberOfLines={2} maxFontSizeMultiplier={1.3}>{tile.detail}</Text>
                             ) : null}
                         </View>
                     ))}

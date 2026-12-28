@@ -48,9 +48,9 @@ export default function DemoChoiceCard({ demo, open, picked, onPick }: {
                                     mark ? { backgroundColor: mark.line } : null,
                                 ]}
                             >
-                                <Text style={[styles.letterText, { color: mark ? palette.onGreen : palette.ink }]}>{letter}</Text>
+                                <Text maxFontSizeMultiplier={1.15} style={[styles.letterText, { color: mark ? palette.onGreen : palette.ink }]}>{letter}</Text>
                             </View>
-                            <Text style={[styles.optionText, { color: palette.ink }]}>{text}</Text>
+                            <Text maxFontSizeMultiplier={1.4} style={[styles.optionText, { color: palette.ink }]}>{text}</Text>
                         </>
                     );
                     if (!open) {

@@ -4,6 +4,7 @@ import { Text } from '../AppText';
 import { OnboardingLayout, useOnboardingPalette } from '../../constants/onboardingTheme';
 import { useAppSettings } from '../../contexts/AppContext';
 import { useI18n } from '../../hooks/useI18n';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { formatCount } from '../../lib/i18n';
 import {
     DAILY_NEW_CHOICES,
@@ -86,6 +87,7 @@ export function LookScreen({ answers, set, next, back, progress, onTheme }: Scre
     const palette = useOnboardingPalette();
     const { l } = useI18n();
     const [last, setLast] = useState<'theme' | 'pet' | null>(null);
+    const cramped = useCrampedText();
     const petName = petAnimalName(answers.pet.animal, l);
     const onPad = Platform.OS === 'ios' && Platform.isPad;
 
@@ -110,7 +112,7 @@ export function LookScreen({ answers, set, next, back, progress, onTheme }: Scre
         <ScreenFrame onBack={back} progress={progress} footer={<PrimaryButton label={l('Devam', 'Continue')} onPress={next} />}>
             <Stage small pose={pose} title={title} note={note} />
             <Text style={[obText.groupLabel, styles.groupLabel, { color: palette.secondary }]}>{l('Görünüm', 'Appearance')}</Text>
-            <View style={styles.themes} accessibilityRole="radiogroup" accessibilityLabel={l('Görünüm', 'Appearance')}>
+            <View style={[styles.themes, cramped && styles.stacked]} accessibilityRole="radiogroup" accessibilityLabel={l('Görünüm', 'Appearance')}>
                 {themes.map((theme) => {
                     const selected = answers.themeMode === theme.mode;
                     return (
@@ -125,7 +127,7 @@ export function LookScreen({ answers, set, next, back, progress, onTheme }: Scre
                             edgeColor={selected ? palette.greenDeep : palette.ink}
                             borderColor={selected ? palette.green : palette.ink}
                             radius={13}
-                            style={styles.theme}
+                            style={cramped ? undefined : styles.theme}
                             faceStyle={styles.themeFace}
                             accessibilityRole="radio"
                             accessibilityLabel={theme.name}
@@ -187,6 +189,7 @@ export function ReminderScreen({ answers, set, next, back, progress }: ScreenPro
     const { l } = useI18n();
     const { settings } = useAppSettings();
     const asking = useRef(false);
+    const cramped = useCrampedText();
     const sample = studyReminderCopy(settings, answers.dailyNew);
     const names: Record<ReminderTime, string> = {
         '08:00': l('Sabah', 'Morning'),
@@ -231,7 +234,7 @@ export function ReminderScreen({ answers, set, next, back, progress }: ScreenPro
                 title={l('Günde bir kez hatırlatayım mı?', 'Shall I remind you once a day?')}
                 note={l('Saatini sen seç.', 'You pick the time.')}
             />
-            <View style={styles.times} accessibilityRole="radiogroup">
+            <View style={[styles.times, cramped && styles.wrapped]} accessibilityRole="radiogroup">
                 {REMINDER_TIMES.map((time) => {
                     const selected = answers.reminderTime === time;
                     return (
@@ -242,7 +245,7 @@ export function ReminderScreen({ answers, set, next, back, progress }: ScreenPro
                             edgeColor={selected ? palette.greenDeep : palette.ink}
                             borderColor={selected ? palette.green : palette.ink}
                             radius={13}
-                            style={styles.time}
+                            style={[styles.time, cramped && styles.half]}
                             faceStyle={styles.timeFace}
                             accessibilityRole="radio"
                             accessibilityLabel={`${names[time]}, ${time}`}
@@ -262,7 +265,7 @@ export function ReminderScreen({ answers, set, next, back, progress }: ScreenPro
                 <Image source={APP_MARK} style={styles.noticeMark} accessibilityIgnoresInvertColors />
                 <View style={styles.noticeText}>
                     <View style={styles.noticeHead}>
-                        <Text style={[styles.noticeTitle, { color: palette.noticeText }]} numberOfLines={1}>{sample.title}</Text>
+                        <Text style={[styles.noticeTitle, { color: palette.noticeText }]} numberOfLines={2}>{sample.title}</Text>
                         <Text style={[styles.noticeTime, { color: palette.noticeMuted }]}>{answers.reminderTime}</Text>
                     </View>
                     <Text style={[styles.noticeBody, { color: palette.noticeText }]}>{sample.body}</Text>
@@ -301,6 +304,10 @@ const styles = StyleSheet.create({
     petThumb: { width: 46, height: 46 },
     lookHelp: { marginTop: 10 },
 
+    // Large text on a narrow phone: the four times stand two by two, the appearances one to a row.
+    wrapped: { flexWrap: 'wrap' },
+    half: { flexBasis: '45%' },
+    stacked: { flexDirection: 'column' },
     times: { flexDirection: 'row', gap: 8, marginTop: 16 },
     time: { flex: 1 },
     timeFace: { minHeight: 58, alignItems: 'center', justifyContent: 'center', gap: 5, paddingVertical: 4 },

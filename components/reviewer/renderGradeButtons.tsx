@@ -5,7 +5,7 @@ import type { useI18n } from '../../hooks/useI18n';
 import { visibleReviewerGrades } from '../../lib/reviewerPresentation';
 import { canGradeRevealedCard } from '../../lib/reviewerTouchControls';
 import type { AppSettings, Grade } from '../../lib/types';
-import { Text } from '../AppText';
+import { BAR_TEXT_CAP, Text } from '../AppText';
 import GearGlyph from '../GearGlyph';
 import PressableScale from '../PressableScale';
 import MultipleChoiceVerdict from './MultipleChoiceVerdict';
@@ -24,6 +24,7 @@ interface renderGradeButtonsInput {
     answerCard: (grade: Grade) => Promise<void>;
     l: (turkish: string, english: string) => string;
     isCompact: boolean;
+    isNarrowToolbar: boolean;
     preview: ReturnType<CardPayload['getPreview']>;
     t: ReturnType<typeof useI18n>['t'];
     colors: ColorScheme;
@@ -33,12 +34,15 @@ interface renderGradeButtonsInput {
  * The answer side's buttons: the four grades, or Continue on a card the app grades by the option picked.
  */
 export function renderGradeButtons({
-    navigate, cardPayload, session, styles, settings, answerScale, answerCard, l, isCompact, preview,
+    navigate, cardPayload, session, styles, settings, answerScale, answerCard, l, isCompact, isNarrowToolbar, preview,
     t, colors,
 }: renderGradeButtonsInput) {
     const { openMoreMenu } = navigate;
     const { multipleChoiceGrading } = cardPayload;
     const { showingAnswer, currentCard } = session;
+
+    // Four grades side by side: "Tekrar" stays whole in a quarter of the narrowest window.
+    const labelCap = isNarrowToolbar && !settings.twoRowAnswerButtons ? 1.15 : BAR_TEXT_CAP;
 
     // The grade buttons sink under the finger, so a grade is felt the moment it lands.
     const gradeButton = (grade: Grade, label: string, time: string, color: string, background: string) => (
@@ -54,8 +58,8 @@ export function renderGradeButtons({
             accessibilityRole="button"
             accessibilityLabel={l(`${label}, sonraki gösterim ${time}`, `${label}, next review ${time}`)}
         >
-            {settings.showNextReviewTimes && <Text numberOfLines={1} style={[styles.btnTime, { color, fontSize: FontSize.sm * answerScale }]}>{time}</Text>}
-            <Text numberOfLines={1} style={[styles.btnLabel, { color, fontSize: (isCompact ? 15 : 16) * answerScale }]}>{label}</Text>
+            {settings.showNextReviewTimes && <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} maxFontSizeMultiplier={BAR_TEXT_CAP} style={[styles.btnTime, { color, fontSize: FontSize.sm * answerScale }]}>{time}</Text>}
+            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} maxFontSizeMultiplier={labelCap} style={[styles.btnLabel, { color, fontSize: (isCompact ? 15 : 16) * answerScale }]}>{label}</Text>
         </PressableScale>
     );
     // Tinted grade buttons: the grade's colour names the button, its pale tint fills it.
@@ -79,7 +83,7 @@ export function renderGradeButtons({
             accessibilityLabel={l('Araçlar', 'Tools')}
         >
             <GearGlyph color={colors.textSecondary} size={16} />
-            <Text numberOfLines={1} style={styles.reviewerToolsGradeLabel}>{l('Araçlar', 'Tools')}</Text>
+            <Text numberOfLines={1} maxFontSizeMultiplier={1.15} style={styles.reviewerToolsGradeLabel}>{l('Araçlar', 'Tools')}</Text>
         </TouchableOpacity>
     ) : null;
     const toolsOnLeft = settings.toolsOverlayPosition === 'left';

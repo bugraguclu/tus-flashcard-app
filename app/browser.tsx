@@ -29,6 +29,7 @@ import { createBrowserStyles } from '../components/browser/browserStyles';
 import { BrowserCardRow } from '../components/browser/BrowserCardRow';
 import { FilterChips, SelectionBar } from '../components/browser/BrowserBars';
 import { useCenteredInset } from '../hooks/useCenteredInset';
+import { useCrampedText } from '../hooks/useCrampedText';
 import { LIST_WIDTH } from '../components/ui/tokens';
 import { useBrowserState } from '../components/browser/useBrowserState';
 import { useBrowserScope } from '../components/browser/useBrowserScope';
@@ -51,6 +52,9 @@ export default function BrowserScreen() {
     const router = useRouter();
     const params = useLocalSearchParams();
     const colors = useThemeColors();
+    const cramped = useCrampedText();
+    // "Tüm koleksiyon" beside the add button: it wraps a little before the row does.
+    const titleWraps = useCrampedText(350);
     const listInset = useCenteredInset(LIST_WIDTH);
     const styles = useMemo(() => createBrowserStyles(colors, listInset), [colors, listInset]);
     const browserFontScale = (settings.browserFontScalePercent ?? 100) / 100;
@@ -185,8 +189,8 @@ export default function BrowserScreen() {
                 title={t('sidebar.myCards')}
             />
 
-            <View style={styles.scopeToolbar}>
-                <View style={styles.scopeBlock}>
+            <View style={[styles.scopeToolbar, cramped && styles.scopeToolbarWrapped]}>
+                <View style={[styles.scopeBlock, cramped && styles.scopeBlockWide]}>
                     <TouchableOpacity
                         activeOpacity={PRESS_OPACITY.plain}
                         style={styles.scopeSelector}
@@ -196,7 +200,7 @@ export default function BrowserScreen() {
                         accessibilityLabel={l(`Kart destesi: ${scopeTitle}`, `Card deck: ${scopeTitle}`)}
                         accessibilityState={{ expanded: deckScopePickerVisible }}
                     >
-                        <Text style={styles.scopeSelectorText} numberOfLines={1}>{scopeTitle}</Text>
+                        <Text style={styles.scopeSelectorText} numberOfLines={titleWraps ? 2 : 1}>{scopeTitle}</Text>
                         <ChevronDownIcon color={colors.accent} size={16} />
                     </TouchableOpacity>
                     <Text style={styles.scopeCount}>

@@ -127,7 +127,7 @@ export default function StudyPlansScreen() {
     const planSummary = (plan: StudyPlanBlock) => (
         <View style={styles.planBody}>
             <View style={styles.planCopy}>
-                <Text style={styles.subject} numberOfLines={1}>{plan.subject}</Text>
+                <Text style={styles.subject}>{plan.subject}</Text>
                 <Text style={styles.meta}>
                     {`${studyTypeLabel(l, plan.kind, plan.pass)} · ${formatPlanClock(plan.startMinute)} · ${formatStudyTotal(plan.durationMinutes * 60_000, locale)}`}
                 </Text>

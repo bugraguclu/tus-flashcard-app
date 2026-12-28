@@ -103,6 +103,7 @@ export function RepositionModal({
 
     return (
         <AppDialog
+            scrolls
             visible={showRepositionDialog}
             onClose={close}
             title={l('Yeniden Konumlandır', 'Reposition')}

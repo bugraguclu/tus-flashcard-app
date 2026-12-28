@@ -12,7 +12,7 @@ import { localDayNumber, dayNumberToYmd } from '../lib/ankiState';
 import { getStudiedDaysBetween } from '../lib/reviewLogger';
 import { useI18n } from '../hooks/useI18n';
 import { useDeferredScreenSnapshot } from '../hooks/useDeferredScreenSnapshot';
-import StudyDayBox, { formatWeekRange, mondayIndex, studyWeekdayLabels } from './StudyDayBox';
+import StudyDayBox, { WEEKDAY_TEXT_CAP, formatWeekRange, mondayIndex, studyWeekdayLabels } from './StudyDayBox';
 import SideDragArea, { SIDE_DRAG_IS_NATIVE } from './SideDragArea';
 import { IconButton } from './ui/Button';
 import { BackIcon, ForwardIcon } from './ui/icons';
@@ -157,7 +157,7 @@ export default function WeekStreakStrip({
                     );
                     return (
                         <View key={day.ymd} style={styles.dayColumn}>
-                            <Text style={[styles.dayLabel, day.isToday && styles.dayLabelToday]}>
+                            <Text style={[styles.dayLabel, day.isToday && styles.dayLabelToday]} maxFontSizeMultiplier={WEEKDAY_TEXT_CAP}>
                                 {dayLabels[i]}
                             </Text>
                             {onSelectDay ? (

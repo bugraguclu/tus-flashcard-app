@@ -69,6 +69,7 @@ export function FieldPictureSheet({ picture, onClose, onChange }: FieldPictureSh
     return (
         <>
             <AppSheet
+                scrolls
                 visible={picture !== null}
                 onClose={onClose}
                 title={l('Görsel', 'Picture')}

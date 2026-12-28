@@ -48,10 +48,17 @@ Small grey text (`colors.textMuted`) keeps a contrast of at least 4.5:1 on every
 on, tints and pressed rows included, in both themes (`lib/themeContrast.test.ts`). `textFaint` does
 not, so it is only for what may be missed: a zero count, a day outside the month.
 
+The app's own text step and the iPhone's text size multiply into one scale (`lib/textScale.ts`),
+applied by `AppText`: at most twice the designed size, less on a window under 375 points, and never
+drawn under 11 points. Read it with `useLayoutTextScale` where a width must grow with its text. Text
+in a bar of fixed height or fixed columns takes `maxFontSizeMultiplier={BAR_TEXT_CAP}`, or
+`TextScaleCap` around a group of it; content never does.
+
 Where the text is too large for the window (a 320-point iPhone with the largest text), the shared
 parts make room by themselves: a value or stepper goes under its label, a title and a segment take
-two lines, today's figures stand two by two. `useCrampedText` says when; a new part with a fixed row
-asks it too, instead of cutting its label.
+two lines, today's figures stand two by two. `useCrampedText` says when, or `useCrampedText(350)` for
+a row that needs 350 points at the designed size; a new part with a fixed row asks it too, instead
+of cutting its label. A sheet that can grow past the window passes `scrolls` to `AppSheet`.
 
 Icons come in three sizes: 20 inside a row or a chip, 22 in an icon button or a toolbar, 24 in a
 header. Larger drawings are the floating button's own icon (26–28) and the picture of an empty or

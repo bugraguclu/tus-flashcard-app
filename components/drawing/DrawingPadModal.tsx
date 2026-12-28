@@ -7,6 +7,7 @@ import {
     View,
     type LayoutChangeEvent,
 } from 'react-native';
+import { TextScaleCap } from '../AppText';
 import { GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg from 'react-native-svg';
@@ -534,16 +535,18 @@ export default function DrawingPadModal({ visible, onClose, onSaved }: DrawingPa
                     {/* The page line opens the paper, colour and shape. It sits here rather than as
                         the header's subtitle, which cannot be tapped; like any value that opens a
                         list of options, it ends in a down chevron. */}
-                    <Button
-                        label={pageSummary}
-                        variant="plain"
-                        size="compact"
-                        trailingIcon={<ChevronDownIcon color={colors.accent} size={16} />}
-                        onPress={() => setPageSheet(true)}
-                        numberOfLines={1}
-                        accessibilityLabel={l(`Sayfa seçenekleri: ${pageSummary}`, `Page options: ${pageSummary}`)}
-                        style={styles.pageButton}
-                    />
+                    <TextScaleCap>
+                        <Button
+                            label={pageSummary}
+                            variant="plain"
+                            size="compact"
+                            trailingIcon={<ChevronDownIcon color={colors.accent} size={16} />}
+                            onPress={() => setPageSheet(true)}
+                            numberOfLines={2}
+                            accessibilityLabel={l(`Sayfa seçenekleri: ${pageSummary}`, `Page options: ${pageSummary}`)}
+                            style={styles.pageButton}
+                        />
+                    </TextScaleCap>
                     {historyButton(l('Geri al', 'Undo'), undoStack.length > 0, undo, UndoIcon)}
                     {historyButton(l('Yinele', 'Redo'), redoStack.length > 0, redo, RedoIcon)}
                     {historyButton(l('Sayfayı temizle', 'Clear page'), !nothingDrawn, clear, TrashIcon)}

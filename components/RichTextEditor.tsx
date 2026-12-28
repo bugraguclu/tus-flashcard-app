@@ -683,7 +683,9 @@ const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(fun
                                 height: frameHeight,
                                 color: colors.textPrimary,
                                 fontSize,
-                                lineHeight: Math.round(fontSize * 1.45),
+                                // iOS reuses this native input for the next single-line field, and a
+                                // line height here leaves that field's placeholder small and low.
+                                ...(Platform.OS === 'ios' ? null : { lineHeight: Math.round(fontSize * 1.45) }),
                                 backgroundColor: colors.bgCard,
                             },
                             rtl && styles.fallbackInputRtl,

@@ -38,6 +38,7 @@ import { alert as showAlert } from '../lib/confirm';
 import WebAppIntegrations from '../components/WebAppIntegrations';
 import { returnToDeckList } from '../lib/backNavigation';
 import { useLaunchRedirectDone } from '../components/startup/useLaunchRedirectDone';
+import { TextScaleProvider } from '../components/AppText';
 import { AppErrorBoundary } from '../components/startup/AppErrorBoundary';
 import { StartupGate, ThemeGate, WebDbGate } from '../components/startup/StartupGates';
 // Imported here, ahead of the router, so its `popstate` listener is added before the router's.
@@ -401,6 +402,8 @@ export default function RootLayout() {
         <SafeAreaProvider>
             {/* The browser tab and shared links name the screen; the static pages carry it as well. */}
             <PageTitle locale={titleLocale} />
+            {/* The startup and error screens, above ThemeGate's own step, still follow the system size. */}
+            <TextScaleProvider multiplier={1}>
             <AppErrorBoundary>
                 <WebDbGate>
                     <AppProvider>
@@ -424,6 +427,7 @@ export default function RootLayout() {
                     </AppProvider>
                 </WebDbGate>
             </AppErrorBoundary>
+            </TextScaleProvider>
         </SafeAreaProvider>
     );
 }

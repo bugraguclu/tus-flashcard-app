@@ -36,6 +36,13 @@ function collectInternalLinks(blocks: readonly HelpBlock[]): Array<{ articleId?:
 }
 
 describe('helpContent.generated', () => {
+    it('reads a section id written after the heading as an id, not as part of the title', () => {
+        for (const article of [...HELP_ARTICLES.tr, ...HELP_ARTICLES.en]) {
+            for (const section of article.sections) expect(section.title).not.toMatch(/\{#/);
+        }
+        expect(hasHelpTarget({ article: 'statistics', section: 'local-layout-and-comparison' })).toBe(true);
+    });
+
     it('stays in sync with docs/user-guide/{tr,en}/*.md', () => {
         const scriptPath = path.resolve(process.cwd(), 'scripts/build-help-content.mjs');
         expect(fs.existsSync(scriptPath)).toBe(true);

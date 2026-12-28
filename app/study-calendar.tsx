@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     Animated,
     FlatList,
+    ScrollView,
     SectionList,
     StyleSheet,
     TouchableOpacity,
@@ -13,7 +14,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import ScreenHeader, { HeaderIconButton } from '../components/ScreenHeader';
 import { PullToRefreshIndicator, usePullToRefresh } from '../components/PullToRefresh';
-import StudyDayBox, { formatWeekRange, mondayIndex, studyWeekdayLabels } from '../components/StudyDayBox';
+import StudyDayBox, { WEEKDAY_TEXT_CAP, formatWeekRange, mondayIndex, studyWeekdayLabels } from '../components/StudyDayBox';
 import SessionActionsMenu, { type SessionMenuItem } from '../components/stopwatch/SessionActionsMenu';
 import SessionEditorSheet, { editorInitialFor, type SessionEditorInitial } from '../components/stopwatch/SessionEditorSheet';
 import type { StudyChoice } from '../components/stopwatch/StudyStartSheet';
@@ -110,7 +111,7 @@ export default function StudyCalendarScreen() {
     const { l, locale, localeTag } = useI18n();
     const n = counterFor(l);
     const colors = useThemeColors();
-    const windowWidth = useWindowDimensions().width;
+    const { width: windowWidth, height: windowHeight } = useWindowDimensions();
     const isCompact = windowWidth < 430;
     const stackedToolbar = windowWidth < 620;
     // A wide window centres the month and the timeline in one readable column.
@@ -294,6 +295,17 @@ export default function StudyCalendarScreen() {
     const [timelineHeight, setTimelineHeight] = useState(0);
 
     const rangeStripRef = useRef<FlatList<CalendarCell>>(null);
+    const gridRef = useRef<ScrollView>(null);
+    const gridHeights = useRef({ frame: 0, content: 0 });
+    // Where the month scrolls, the week of the marked day stays in view.
+    const showMarkedWeek = useCallback(() => {
+        const { frame, content } = gridHeights.current;
+        const index = cells.findIndex((cell) => cell.dayNumber === markedDay);
+        if (index < 0 || frame === 0 || content <= frame + 1) return;
+        const middle = content * ((Math.floor(index / 7) + 0.5) / Math.ceil(cells.length / 7));
+        gridRef.current?.scrollTo({ y: Math.max(0, Math.min(content - frame, middle - frame / 2)), animated: false });
+    }, [cells, markedDay]);
+    useEffect(showMarkedWeek, [showMarkedWeek]);
     useEffect(() => {
         if (mode !== 'range' || markedDay === null) return;
         const index = cells.findIndex((cell) => cell.dayNumber === markedDay);
@@ -536,7 +548,7 @@ export default function StudyCalendarScreen() {
                     ? l(`${dateLabel}: ${totalLabel} çalışma`, `${dateLabel}: ${totalLabel} studied`)
                     : `${dateLabel}, ${studied ? l('çalışıldı', 'studied') : l('çalışılmadı', 'not studied')}`}
             >
-                {strip ? <Text style={styles.weekdayLabel}>{weekdayLabels[mondayIndex(cell.dayNumber)]}</Text> : null}
+                {strip ? <Text style={styles.weekdayLabel} maxFontSizeMultiplier={WEEKDAY_TEXT_CAP}>{weekdayLabels[mondayIndex(cell.dayNumber)]}</Text> : null}
                 <StudyDayBox
                     dateOfMonth={cell.day}
                     studied={studied}
@@ -545,7 +557,7 @@ export default function StudyCalendarScreen() {
                     selected={followed}
                     isCompact={isCompact}
                 />
-                <Text style={styles.dayTotal} numberOfLines={1}>{totalLabel}</Text>
+                <Text style={styles.dayTotal} numberOfLines={1} maxFontSizeMultiplier={WEEKDAY_TEXT_CAP}>{totalLabel}</Text>
             </TouchableOpacity>
         );
     };
@@ -585,7 +597,7 @@ export default function StudyCalendarScreen() {
                         variant="plain"
                         tone="muted"
                         size="compact"
-                        numberOfLines={1}
+                        numberOfLines={2}
                         style={styles.rangeTitle}
                         trailingIcon={<ChevronDownIcon color={colors.textSecondary} size={14} />}
                         accessibilityLabel={l('Tarih aralığı seç', 'Choose date range')}
@@ -617,7 +629,7 @@ export default function StudyCalendarScreen() {
 
             {mode !== 'range' ? <View style={styles.weekdayRow}>
                 {weekdayLabels.map((label, index) => (
-                    <Text key={label} style={[styles.weekdayLabel, index === todayColumn && styles.weekdayLabelToday]}>
+                    <Text key={label} style={[styles.weekdayLabel, index === todayColumn && styles.weekdayLabelToday]} maxFontSizeMultiplier={WEEKDAY_TEXT_CAP}>
                         {label}
                     </Text>
                 ))}
@@ -638,9 +650,20 @@ export default function StudyCalendarScreen() {
                     showsHorizontalScrollIndicator={false}
                     initialNumToRender={14}
                 />
-            ) : <View style={styles.grid}>
-                {cells.map((cell) => renderCalendarDay(cell))}
-            </View>}
+            ) : (
+                // A small iPhone's month would leave the list under it no room, so there it scrolls.
+                <ScrollView
+                    ref={gridRef}
+                    style={[styles.gridFrame, { maxHeight: Math.max(GRID_MIN_HEIGHT, windowHeight - GRID_SURROUNDINGS) }]}
+                    contentContainerStyle={styles.grid}
+                    onLayout={(event) => { gridHeights.current.frame = event.nativeEvent.layout.height; showMarkedWeek(); }}
+                    onContentSizeChange={(_width, height) => { gridHeights.current.content = height; showMarkedWeek(); }}
+                    showsVerticalScrollIndicator={false}
+                    alwaysBounceVertical={false}
+                >
+                    {cells.map((cell) => renderCalendarDay(cell))}
+                </ScrollView>
+            )}
             {mode === 'week' ? (
                 <View style={styles.weekChart}>
                     <WeekHoursChart
@@ -736,6 +759,9 @@ interface StudyDaySection {
 const NEW_SESSION_CHOICE: StudyChoice = { subject: 'Karışık', kind: 'pass', pass: 1 };
 /** How much of the last day shows at the top once the list is scrolled to its end. */
 const LAST_DAY_TOP_ROOM = 160;
+/** What the header, the toolbar and a first session under the month need of the window's height. */
+const GRID_SURROUNDINGS = 350;
+const GRID_MIN_HEIGHT = 200;
 /** Width of a day in the range view's strip. */
 const STRIP_CELL_WIDTH = 56;
 /** Tail padding that keeps the last card out from under the floating stopwatch and tools buttons. */
@@ -754,7 +780,7 @@ function createStyles(colors: ColorScheme, stackedToolbar: boolean, inset: numbe
             paddingTop: Spacing.sm,
             paddingBottom: Spacing.xs,
         },
-        dateNavigation: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
+        dateNavigation: { flexDirection: 'row', alignItems: 'center', flexShrink: 1, maxWidth: '100%' },
         rangeTitle: { flexShrink: 1 },
         modeSwitch: { marginLeft: stackedToolbar ? 0 : 'auto', width: stackedToolbar ? '100%' : undefined },
         rangeStrip: { flexGrow: 0, flexShrink: 0 },
@@ -771,6 +797,7 @@ function createStyles(colors: ColorScheme, stackedToolbar: boolean, inset: numbe
         },
         weekdayLabelToday: { color: colors.accent, fontWeight: '600' },
 
+        gridFrame: { flexGrow: 0, flexShrink: 0 },
         grid: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: Spacing.sm + inset },
         weekChart: { paddingHorizontal: Spacing.sm + inset },
         cell: {

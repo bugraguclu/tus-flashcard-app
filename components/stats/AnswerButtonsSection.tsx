@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Text } from '../AppText';
+import { BAR_TEXT_CAP, Text, useLayoutTextScale } from '../AppText';
 import { FontSize, Spacing, useThemeColors, type ColorScheme } from '../../constants/theme';
 import { useChartEntrance } from '../../hooks/useChartEntrance';
 import type { AnswerButtonPoint } from '../../lib/ankiStats';
@@ -35,6 +35,8 @@ export default function AnswerButtonsSection({ buttons }: { buttons: readonly An
     }, [buttons, colors, l]);
     const total = rows.reduce((sum, row) => sum + row.count, 0);
     const entrance = useChartEntrance(total > 0);
+    // The three text columns grow with their text; the bar takes what is left.
+    const scale = Math.max(1, Math.min(useLayoutTextScale(), BAR_TEXT_CAP));
     const largest = Math.max(1, ...rows.map((row) => row.count));
 
     const correct = (key: 'learning' | 'young' | 'mature') => {
@@ -56,7 +58,7 @@ export default function AnswerButtonsSection({ buttons }: { buttons: readonly An
                             accessible
                             accessibilityLabel={`${row.label}: ${f.count(row.count)}, ${f.share(row.count, total)}`}
                         >
-                            <Text style={styles.label} numberOfLines={1}>{row.label}</Text>
+                            <Text style={[styles.label, { width: 52 * scale }]} numberOfLines={1} maxFontSizeMultiplier={BAR_TEXT_CAP}>{row.label}</Text>
                             <View style={styles.track}>
                                 <GrowIn
                                     entrance={entrance}
@@ -66,8 +68,8 @@ export default function AnswerButtonsSection({ buttons }: { buttons: readonly An
                                     style={[styles.fill, { width: `${(row.count / largest) * 100}%`, backgroundColor: row.color }]}
                                 />
                             </View>
-                            <Text style={styles.count} numberOfLines={1}>{f.count(row.count)}</Text>
-                            <Text style={styles.share} numberOfLines={1}>{f.share(row.count, total)}</Text>
+                            <Text style={[styles.count, { width: 56 * scale }]} numberOfLines={1} maxFontSizeMultiplier={BAR_TEXT_CAP}>{f.count(row.count)}</Text>
+                            <Text style={[styles.share, { width: 44 * scale }]} numberOfLines={1} maxFontSizeMultiplier={BAR_TEXT_CAP}>{f.share(row.count, total)}</Text>
                         </View>
                     ))}
                 </View>
@@ -89,10 +91,10 @@ function createStyles(colors: ColorScheme) {
         empty: { color: colors.textSecondary, fontSize: FontSize.sm, textAlign: 'center', paddingVertical: Spacing.lg },
         rows: { gap: Spacing.sm },
         row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, minHeight: 24 },
-        label: { width: 52, color: colors.textPrimary, fontSize: FontSize.sm, fontWeight: '500' },
+        label: { color: colors.textPrimary, fontSize: FontSize.sm, fontWeight: '500' },
         track: { flex: 1, height: 10, borderRadius: Radius.pill, backgroundColor: colors.bgInput, overflow: 'hidden' },
         fill: { height: '100%', minWidth: 3, borderRadius: Radius.pill },
-        count: { width: 56, textAlign: 'right', color: colors.textPrimary, fontSize: FontSize.sm, fontWeight: '600' },
-        share: { width: 44, textAlign: 'right', color: colors.textSecondary, fontSize: FontSize.sm },
+        count: { textAlign: 'right', color: colors.textPrimary, fontSize: FontSize.sm, fontWeight: '600' },
+        share: { textAlign: 'right', color: colors.textSecondary, fontSize: FontSize.sm },
     });
 }

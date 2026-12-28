@@ -60,7 +60,7 @@ export function CoursesStep({ courses, onChange }: { courses: StudyWorkload[]; o
                 return (
                     <View key={course.subject} style={styles.course}>
                         <View style={styles.courseHeader}>
-                            <Text style={[styles.courseName, { color: colors.accent }]} numberOfLines={cramped ? undefined : 1}>{`${index + 1}. ${course.subject}`}</Text>
+                            <Text style={[styles.courseName, { color: colors.accent }]} numberOfLines={cramped ? undefined : 2}>{`${index + 1}. ${course.subject}`}</Text>
                             <IconButton
                                 onPress={() => move(index, -1)}
                                 disabled={index === 0}

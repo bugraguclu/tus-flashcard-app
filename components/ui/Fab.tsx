@@ -1,10 +1,11 @@
 import React from 'react';
 import { Animated, Platform, type StyleProp, StyleSheet, TouchableOpacity, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Text } from '../AppText';
+import { Text, useLayoutTextScale } from '../AppText';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { PRESS_OPACITY } from '../../constants/motion';
 import { useI18n } from '../../hooks/useI18n';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { menuOpenHaptic } from '../../lib/haptics';
 import { PopoverBackdrop, PopoverItem, PopoverModal, usePopoverProgress } from '../Popover';
@@ -26,7 +27,7 @@ const SpeedDialLayout = React.createContext<'column' | 'row'>('column');
 
 /** How far a row of actions slides up as it opens, like a drawer pulled out from behind ＋. */
 const ROW_SLIDE = 40;
-/** A row action's width: room for its name on two lines under its button. */
+/** A row action's width at the designed text size: room for its name on two lines under its button. */
 const ROW_ACTION_WIDTH = 104;
 
 /** `rounded` is the deck list's ＋ (a rounded square); `round` is the Kronometre's orange circle. */
@@ -209,7 +210,9 @@ export function SpeedDial({
     const buttonPlace: ViewStyle = centred
         ? { bottom, left: (windowWidth - FAB_SIZE) / 2 }
         : { bottom, right: Spacing.lg + inset };
-    const layout = centred && !stretch ? 'row' : 'column';
+    // Three names side by side do not fit large text on a phone; they then rise in a column.
+    const cramped = useCrampedText();
+    const layout = centred && !stretch && !cramped ? 'row' : 'column';
     return (
         <>
             {withButton ? (
@@ -232,8 +235,8 @@ export function SpeedDial({
                             layout === 'row' ? styles.actionsRow : !stretch && styles.actionsHug,
                             {
                                 paddingBottom: bottom + FAB_SIZE + (stretch ? Spacing.lg : Spacing.md),
-                                paddingLeft: Spacing.lg + insets.left + (stretch ? inset : 0),
-                                paddingRight: Spacing.lg + (layout === 'row' ? insets.right : inset + (stretch ? insets.right : 0)),
+                                paddingLeft: (layout === 'row' ? Spacing.sm : Spacing.lg) + insets.left + (stretch ? inset : 0),
+                                paddingRight: (layout === 'row' ? Spacing.sm : Spacing.lg) + (layout === 'row' ? insets.right : inset + (stretch ? insets.right : 0)),
                             },
                         ]}
                         pointerEvents="box-none"
@@ -288,8 +291,10 @@ export function SpeedDialAction({ label, icon, onPress }: {
 }) {
     const colors = useThemeColors();
     const row = React.useContext(SpeedDialLayout) === 'row';
+    const { width } = useWindowDimensions();
+    const rowWidth = Math.min(Math.round(ROW_ACTION_WIDTH * Math.max(1, useLayoutTextScale())), Math.floor((width - Spacing.sm * 4) / 3));
     return (
-        <TouchableOpacity activeOpacity={PRESS_OPACITY.plain} style={row ? styles.rowAction : styles.action} onPress={onPress} accessibilityRole="menuitem" accessibilityLabel={label}>
+        <TouchableOpacity activeOpacity={PRESS_OPACITY.plain} style={row ? [styles.rowAction, { width: rowWidth }] : styles.action} onPress={onPress} accessibilityRole="menuitem" accessibilityLabel={label}>
             <View style={row ? styles.rowActionLabel : styles.actionLabel}>
                 <Text
                     style={[styles.actionLabelText, row && styles.rowActionLabelText, { color: colors.onAccent }]}
@@ -314,6 +319,8 @@ export function SpeedDialCard({ title, subtitle, icon, onPress, color }: {
     color?: string;
 }) {
     const colors = useThemeColors();
+    // Four cards with their explanations run off a small screen at the largest text; the title says enough.
+    const cramped = useCrampedText();
     return (
         <PressableScale
             style={[styles.card, { backgroundColor: color ?? colors.accent }]}
@@ -325,7 +332,7 @@ export function SpeedDialCard({ title, subtitle, icon, onPress, color }: {
             <View style={styles.cardIcon}>{icon}</View>
             <View style={styles.cardCopy}>
                 <Text style={[styles.cardTitle, { color: colors.onAccent }]}>{title}</Text>
-                <Text style={[styles.cardSubtitle, { color: colors.onAccent }]}>{subtitle}</Text>
+                {cramped ? null : <Text style={[styles.cardSubtitle, { color: colors.onAccent }]}>{subtitle}</Text>}
             </View>
         </PressableScale>
     );
@@ -352,7 +359,7 @@ const styles = StyleSheet.create({
     actionsRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: Spacing.sm },
     action: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: Spacing.md },
     // Name under the button: the button first on screen, the name read first by VoiceOver.
-    rowAction: { width: ROW_ACTION_WIDTH, flexDirection: 'column-reverse', alignItems: 'center', gap: Spacing.sm },
+    rowAction: { flexDirection: 'column-reverse', alignItems: 'center', gap: Spacing.sm },
     // A name too long for the room beside its button wraps, hugging the button.
     actionLabel: { flexShrink: 1, maxWidth: 240, paddingHorizontal: 10, paddingVertical: 7 },
     actionLabelText: { fontSize: FontSize.sm, fontWeight: '500', textAlign: 'right' },

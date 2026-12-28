@@ -4,6 +4,7 @@ import { Text } from '../AppText';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { FontSize, Spacing, useThemeColors } from '../../constants/theme';
 import { useI18n } from '../../hooks/useI18n';
+import { useCrampedText } from '../../hooks/useCrampedText';
 import { MAX_STUDY_NOTE_LENGTH, MAX_STUDY_PASS, clampPass } from '../../lib/stopwatch';
 import {
     MAX_PLAN_TITLE_LENGTH,
@@ -53,6 +54,8 @@ export function weekdayShortName(weekday: number, locale: 'tr' | 'en'): string {
 export default function StudyPlanEditorSheet({ plan, isNew, recentSubjects, onClose, onSave, onDelete }: StudyPlanEditorSheetProps) {
     const { l, locale, localeTag } = useI18n();
     const colors = useThemeColors();
+    // Seven days share a row; with larger text or on a 320-point window they take two.
+    const daysWrap = useCrampedText(350);
     const [step, setStep] = useState<'form' | 'subject'>('form');
     const [draft, setDraft] = useState<StudyPlanBlock | null>(plan);
 
@@ -169,14 +172,14 @@ export default function StudyPlanEditorSheet({ plan, isNew, recentSubjects, onCl
                                 />
                             ) : null}
                         </View>
-                        <View style={styles.days}>
+                        <View style={[styles.days, daysWrap && styles.daysWrapped]}>
                             {WEEKDAYS_MONDAY_FIRST.map((weekday) => {
                                 const selected = draft.weekdays.includes(weekday);
                                 return (
                                     <Chip
                                         key={weekday}
                                         even
-                                        style={styles.day}
+                                        style={daysWrap ? styles.dayWrapped : styles.day}
                                         label={weekdayShortName(weekday, locale)}
                                         selected={selected}
                                         onPress={() => update({
@@ -253,6 +256,8 @@ const styles = StyleSheet.create({
     clearDays: { marginVertical: -Spacing.sm, marginRight: -Spacing.sm },
     // The week on one line: "Paz" used to fall to a line of its own on an iPhone.
     days: { flexDirection: 'row', gap: Spacing.xs },
+    daysWrapped: { flexWrap: 'wrap' },
+    dayWrapped: { flexGrow: 1, flexBasis: '20%' },
     day: { flex: 1 },
     count: { alignSelf: 'flex-end', fontSize: FontSize.sm, fontVariant: ['tabular-nums'] },
     footer: { paddingTop: Spacing.md, paddingBottom: Spacing.xs, gap: Spacing.sm },
