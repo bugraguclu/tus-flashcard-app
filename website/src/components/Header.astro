@@ -139,6 +139,9 @@ const nextExam = exams.find((exam) => exam.days >= 0);
   .top-bar-links { display: flex; align-items: center; gap: .25rem; flex: 0 0 auto; }
   .top-bar-links a { display: inline-flex; align-items: center; gap: .4rem; min-height: var(--site-topbar-height); padding-inline: .5rem; color: #e3f3f0; }
   .top-bar-icon { justify-content: center; min-width: 2.25rem; }
+  @media (pointer: coarse) { .top-bar-icon { min-width: 2.75rem; } }
+  /* Browser text at 200 % on a phone: the sentence is the link, so it keeps the two lines to itself. */
+  @media (max-width: 16em) { .top-bar-cta { display: none; } }
   @media (hover: hover) and (pointer: fine) {
     .top-bar-links a:hover { color: #fff; }
     .top-bar-note a:hover .top-bar-cta { text-decoration-thickness: 2px; }

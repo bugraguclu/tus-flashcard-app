@@ -360,8 +360,17 @@ input[type="radio"]:checked + .seg-radio-label {
   }
   .plan-peek-go { flex: none; font-weight: 600; color: #0e7469; text-decoration: underline; text-underline-offset: 4px; }
 }
+/* Four profiles: two and two on a tablet, one row on a wide window; never three and one. */
+@media (max-width: 1023px) {
+  .planner-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 374px) {
+  .preset-apply-btn { padding-inline: 0.25rem; white-space: nowrap; }
+  .plan-calendar { font-size: 0.8125rem; }
+}
 @media (max-width: 639px) {
-  .planner-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .plan-calendar th, .plan-calendar td { padding-inline-end: 0.5rem; }
+  .planner-presets { gap: 0.75rem; }
   .preset-more { display: none; }
   .preset-head { flex-direction: column; align-items: flex-start; min-height: 2.75rem; }
   .plan-actions > * { flex: 1 1 100%; }

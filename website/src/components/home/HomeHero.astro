@@ -251,7 +251,9 @@ const slides: Slide[] = [
   /* Phones and portrait tablets: the slide takes about 85% of the screen, so the edge of the next
      section shows under it. */
   @container (max-width: 56.24rem) {
-    .hero-slide { min-block-size: clamp(30rem, 85svh, 56rem); }
+    /* The slide's height also follows its width: on a tall, narrow screen (a folding phone, 344 × 882)
+       a taller photo would be cropped into its devices. */
+    .hero-slide { min-block-size: clamp(30rem, min(85svh, 17rem + 116cqi), 56rem); }
     .hero-slide-img {
       flex: 1 1 0px;
       block-size: 0;

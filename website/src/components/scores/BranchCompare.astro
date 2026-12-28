@@ -58,7 +58,7 @@ const examples = ['Göz Hastalıkları', 'Kardiyoloji', 'Radyoloji'];
   .cmp-branch { border-top: 1px solid #dde1e4; padding-block: .75rem 1rem; }
   .cmp-branch-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .cmp-branch-head h3 { font-size: 1rem; font-weight: 600; color: #24292c; }
-  .cmp-remove { min-height: 2.75rem; padding-inline: .5rem; margin-right: -.5rem; font-size: .8125rem; font-weight: 600; color: #596166; cursor: pointer; }
+  .cmp-remove { flex: none; white-space: nowrap; min-height: 2.75rem; padding-inline: .5rem; margin-right: -.5rem; font-size: .8125rem; font-weight: 600; color: #596166; cursor: pointer; }
   @media (hover: hover) and (pointer: fine) { .cmp-remove:hover { color: #b02c25; } }
   .cmp-table { display: block; width: 100%; font-size: .875rem; font-variant-numeric: tabular-nums; }
   .cmp-table tbody { display: block; }
@@ -72,10 +72,14 @@ const examples = ['Göz Hastalıkları', 'Kardiyoloji', 'Radyoloji'];
   .cmp-score { position: absolute; inset-block: 0; border-left: 1.5px dashed #596166; }
   .cmp-note { margin-top: .5rem; font-size: .875rem; line-height: 1.6; color: #596166; }
   @media (max-width: 720px) {
-    .cmp-axis, .cmp-table tr { grid-template-columns: 3.25rem minmax(0, 1fr) 6.75rem; column-gap: .625rem; }
+    .cmp-axis, .cmp-table tr { grid-template-columns: 3.25rem minmax(0, 1fr) min(6.75rem, 40%); column-gap: min(.625rem, 2.7vw); }
+    .cmp-table td { white-space: normal; }
     .cmp-table .cmp-quota { grid-column: 3; margin-top: -.375rem; padding-bottom: .375rem; font-size: .75rem; color: #596166; }
     .cmp-table .cmp-wide { display: none; }
   }
+  /* The scale is about 100 px wide here: every other number, so they stay apart. */
+  @media (max-width: 400px) { .cmp-axis-scale > span:nth-child(even) { display: none; } }
+  @media (max-width: 16em) { .cmp-axis { display: none; } [data-cmp-list] { margin-top: 1.5rem; } }
 </style>
 
 <script>

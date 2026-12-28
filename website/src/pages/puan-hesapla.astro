@@ -252,6 +252,8 @@ const targetBranches = OSYM_BRANCH_PLACEMENTS.filter((b) => b.period === '2026/2
   .score-facts dt { font-size: .875rem; color: #24292c; }
   .score-facts dt span { display: block; font-size: .8125rem; color: #596166; }
   .score-facts dd { flex: none; font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  /* Enlarged browser text on a phone: a long range goes under its label. */
+  @media (max-width: 16em) { .score-facts > div { flex-wrap: wrap; } }
 
   .score-bands-wrap { margin-block-start: 1.5rem; overflow-x: auto; }
   .score-bands { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: .9375rem; font-variant-numeric: tabular-nums; }

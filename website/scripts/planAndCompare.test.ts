@@ -84,6 +84,7 @@ test('the sentence under a branch states direction and distance', () => {
 });
 
 test('a course range in the calendar names the year only when it is not this one', () => {
-  assert.equal(formatTrDayRange(today, 1, 1), '26 Aralık');
-  assert.equal(formatTrDayRange(today, 1, 8), '26 Aralık – 2 Ocak 2027');
+  // Unbroken spaces: a narrow column may break the range after its dash only.
+  assert.equal(formatTrDayRange(today, 1, 1), '26\u00a0Aralık');
+  assert.equal(formatTrDayRange(today, 1, 8), '26\u00a0Aralık\u00a0– 2\u00a0Ocak\u00a02027');
 });

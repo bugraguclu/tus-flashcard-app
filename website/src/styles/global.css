@@ -74,12 +74,13 @@ select {
 }
 
 /* A strip the finger can hit: 44 px where the contact links are gone. */
-@media (max-width: 860px) {
+@media (max-width: 860px), (pointer: coarse) {
   html { --site-topbar-height: 2.75rem; }
 }
 
-@media (max-width: 960px) {
-  input[type="search"], input[type="number"], select { font-size: 1rem !important; }
+/* iPhone and iPad zoom the page into a field whose text is smaller than 16 px, and stay zoomed. */
+@media (max-width: 960px), (pointer: coarse) {
+  input:not([type="radio"], [type="checkbox"], [type="range"]), select, textarea { font-size: 1rem !important; }
 }
 @media (hover: hover) and (pointer: fine) { .guide-link:hover h3 { color: #0e7469; } }
 
@@ -104,6 +105,11 @@ select {
 .button-on-dark-outline { border-color: rgb(255 255 255 / .6); color: #fff; }
 .button-compact { min-height: 2.75rem; padding: .5rem 1rem; font-size: .875rem; }
 .button-primary:disabled, .button-secondary:disabled { opacity: .45; cursor: default; }
+/* Two actions side by side share the row on a phone; where they do not fit, both take its full
+   width instead of standing under each other in two lengths. */
+@media (max-width: 479px) {
+  .flex-wrap > :is(.button-primary, .button-secondary, .button-on-dark, .button-on-dark-outline):not(.button-compact, [aria-pressed]) { flex: 1 1 auto; }
+}
 button { touch-action: manipulation; }
 button:disabled { cursor: default; }
 @media (hover: hover) and (pointer: fine) {
@@ -385,3 +391,9 @@ dialog::backdrop {
 .exam-stats dd.display { margin-block: .125rem; font-size: 2rem; line-height: 1.25; color: #24292c; }
 .exam-stats dd.text-teal { color: #0e7469; }
 @media (min-width: 1024px) { .exam-stats { grid-template-columns: repeat(4, minmax(0, 15rem)); } }
+
+/* em in a media query is the reader's own text size: this only matches a phone whose text is
+   enlarged to about 150 % or more, where two columns would leave a few letters per line. */
+@media (max-width: 16em) {
+  .grid-cols-2, .planner-presets { grid-template-columns: minmax(0, 1fr) !important; }
+}

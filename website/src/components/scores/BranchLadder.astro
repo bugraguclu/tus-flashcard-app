@@ -59,7 +59,7 @@ const at = rows.length - reached;
   .ladder :is(th, td):first-child { text-align: left; }
   .ladder thead th { font-size: .8125rem; font-weight: 600; color: #596166; vertical-align: bottom; }
   .ladder tbody tr { border-block-start: 1px solid #e9ecee; }
-  .ladder tbody th { font-weight: 500; color: #24292c; }
+  .ladder tbody th { font-weight: 500; color: #24292c; overflow-wrap: anywhere; }
   .ladder tbody td { color: #596166; white-space: nowrap; }
   .ladder [data-ladder-gap] { font-weight: 600; }
   .ladder [data-ladder-gap][data-reach="true"] { color: #0e7469; }
@@ -82,6 +82,16 @@ const at = rows.length - reached;
   }
   @media (max-width: 720px) {
     .ladder .ladder-wide { display: none; }
-    .ladder :is(th, td) { padding-inline: .5rem; }
+    .ladder :is(th, td) { padding-inline: min(.5rem, 2.1vw); }
+  }
+  /* Browser text at about 150 % or more on a phone: the branch name takes the line, its numbers the next one. */
+  @media (max-width: 16em) {
+    .ladder tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ladder :is(thead, tbody) { display: block; }
+    .ladder { display: block; }
+    .ladder tr > :first-child { grid-column: 1 / -1; padding-block-end: 0; }
+    .ladder tr > td, .ladder thead th { text-align: left; }
+    .ladder .ladder-me { border-radius: .5rem; background: #0e7469; }
+    .ladder .ladder-me > :nth-child(n) { background: none; box-shadow: none; }
   }
 </style>

@@ -22,6 +22,16 @@
   .demo-deck-row {
     padding-inline-start: calc(6px + var(--depth, 0) * 10px);
   }
+  /* A phone shows the whole deck name on two lines, broken between words, not cut off. */
+  @container demo-screen (inline-size < 600px) {
+    .demo-viewport .demo-deck-title {
+      line-height: 1.25;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: break-word;
+    }
+  }
   @container demo-screen (inline-size < 360px) {
     .demo-viewport .demo-deck-header {
       padding-inline-start: 14px;
@@ -44,16 +54,9 @@
     .demo-viewport .demo-col-review {
       width: 36px;
     }
-    /* A narrow phone shows the whole deck name on two lines, broken between words, not cut off. */
-    .demo-viewport .demo-deck-title {
-      line-height: 1.25;
-      white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
-      overflow-wrap: break-word;
-    }
   }
-  @container demo-screen (inline-size < 300px) {
+  /* Up to a 360 px phone: smaller text, so the longest one-word name (Mikrobiyoloji) stays whole. */
+  @container demo-screen (inline-size < 330px) {
     .demo-viewport .demo-deck-header {
       padding-inline-start: 10px;
       padding-inline-end: 6px;
@@ -63,7 +66,7 @@
       padding-inline-end: 4px;
     }
     .demo-viewport .demo-deck-leaf-spacer {
-      width: 16px;
+      width: 14px;
     }
     .demo-viewport .demo-deck-study-btn {
       padding-inline: 2px;
@@ -71,17 +74,12 @@
     }
     .demo-viewport .demo-deck-title {
       font-size: 13px;
-      line-height: 1.25;
-      white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
-      overflow-wrap: break-word;
     }
     .demo-viewport .demo-col-new {
-      width: 30px;
+      width: 28px;
     }
     .demo-viewport .demo-col-learn {
-      width: 48px;
+      width: 52px;
     }
     .demo-viewport .demo-col-review {
       width: 34px;

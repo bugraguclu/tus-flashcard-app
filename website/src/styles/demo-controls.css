@@ -105,6 +105,7 @@
 .demo-menu-button { display:grid; place-items:center; flex-shrink:0; width:44px; height:44px; color:#596166; border-radius:50%; }
 @media (hover: hover) and (pointer: fine) { .demo-menu-button:hover { background:#f3f5f6; } }
 .demo-context { display:flex; gap:6px; align-items:center; min-height:28px; margin-bottom:8px; font-size:.75rem; color:#596166; }
+.demo-context span { white-space:nowrap; }
 .demo-context span:first-child { font-weight:600; color:#0e7469; }
 .demo-dialog[data-demo-view=sidebar] .demo-dialog-header h2 { color:#0e7469; }
 .demo-dialog[data-demo-view=sidebar] .demo-dialog-body { display:flex; flex-direction:column; padding:0; }
@@ -155,6 +156,8 @@
   .home-demo .demo .demo-viewport .demo-card-scroll { padding:.75rem; }
   .home-demo .demo .demo-viewport .demo-paper { padding:1rem .75rem; }
   .home-demo .demo .demo-viewport .demo-answer { padding-inline:.75rem; }
+  /* The longest course name fills the line; the page already says these are sample cards. */
+  .demo-context :not(:first-child) { display:none; }
 }
 @container demo-screen (inline-size < 18rem) { .demo-grade-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
 
@@ -164,7 +167,7 @@
 .home-demo .demo .demo-viewport .demo-card-head .demo-context { max-width:none; margin:0; }
 .demo-viewport .demo-hint { max-width:none; min-height:1.75rem; margin:0; color:#596166; font-size:.875rem; line-height:1.75rem; text-align:center; }
 @container demo-screen (inline-size >= 700px) {
-  .demo-card-head { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; column-gap:1rem; }
+  .demo-card-head { display:grid; grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr); align-items:center; column-gap:1rem; }
 }
 /* Over the line that closes the card area, not among the four answers. */
 .demo-viewport .demo-ask { flex-shrink:0; max-width:none; margin:0; padding:.25rem 1rem .625rem; background:#f3f5f6; color:#596166; font-size:.875rem; line-height:1.4; text-align:center; }

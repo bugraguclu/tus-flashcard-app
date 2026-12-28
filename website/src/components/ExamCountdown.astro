@@ -80,6 +80,11 @@ const { headingId, title, plain = false } = Astro.props;
     .plan-count dl { font-size: .8125rem; gap: .375rem; }
     .plan-count dl div { flex-direction: column; }
   }
+  /* The narrowest phones: the two titles stay on one line, clear of the rule between them. */
+  @media (max-width: 359px) {
+    .plan-count h3 { font-size: .8125rem; letter-spacing: -.01em; }
+    .plan-count-date { font-size: .9375rem; }
+  }
   @media (min-width: 768px) {
     .plan-count-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
     .plan-count-list li { padding-inline: clamp(1.5rem, 4vw, 4rem); }

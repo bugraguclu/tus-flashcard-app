@@ -172,7 +172,11 @@ const courses = catalog.courses
     border-block-end: 1px solid #eceff1;
   }
   .feature-courses li:last-child { border-block-end: 0; }
-  .feature-courses li span:last-child { color: #596166; }
+  .feature-courses li span:last-child { flex: none; color: #596166; }
+  @media (max-width: 374px) {
+    .feature-courses { column-gap: 1.25rem; font-size: 0.875rem; }
+    .feature-courses li { gap: 0.5rem; }
+  }
 
   .feature-copy > .feature-note { margin-block-start: 1.25rem; font-size: 0.875rem; line-height: 1.6; }
 

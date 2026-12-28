@@ -304,6 +304,8 @@ if (guideSummaryPace) {
   );
   const llmsTxt = fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8');
   const llmsFull = fs.readFileSync(path.join(DIST, 'llms-full.txt'), 'utf8');
+  // The page keeps a number and its unit together with unbroken spaces; the text file has plain ones.
+  const plainAvgDur = summaryAvgDur.replaceAll('\u00a0', ' ');
   check(
     llmsTxt.includes(`${expectedCardsFormatted} kartlık BKA TUS`),
     `llms.txt: card count diverges from catalog.json (${expectedCardsFormatted})`,
@@ -312,7 +314,7 @@ if (guideSummaryPace) {
     llmsFull.includes(`${expectedCardsFormatted} kart`) &&
     llmsFull.includes(`(${summaryDays} gün):** ${summaryPace} yeni/gün`) &&
     llmsFull.includes(`ilk tur ${summaryFinish}. günde biter`) &&
-    llmsFull.includes(`ortalama ${summaryAvgCards} kart (${summaryAvgDur}/gün)`),
+    llmsFull.includes(`ortalama ${summaryAvgCards} kart (${plainAvgDur}/gün)`),
     `tus-calisma-rehberi: #hizli-ozet (${summaryPace}/gün, ${summaryFinish}. gün, ${summaryAvgCards} kart, ${summaryAvgDur}) diverges from llms-full.txt`,
   );
 }

@@ -180,12 +180,13 @@ export function formatTrPct(n: number, decimals = 1): string {
   return `%${n.toFixed(decimals).replace('.', ',')}`;
 }
 
+/** Unbroken spaces: a line never ends between a number and its unit. */
 export function formatDurationTr(minutes: number): string {
   const m = Math.max(0, Math.round(minutes));
-  if (m < 60) return `${m} dk`;
+  if (m < 60) return `${m}\u00a0dk`;
   const h = Math.floor(m / 60);
   const rem = m % 60;
-  return rem === 0 ? `${h} sa` : `${h} sa ${rem} dk`;
+  return rem === 0 ? `${h}\u00a0sa` : `${h}\u00a0sa\u00a0${rem}\u00a0dk`;
 }
 
 export function todayUtcMs(now: Date = new Date()): number {
@@ -224,9 +225,10 @@ export function formatTrCalendarDate(baseUtcMs: number, offsetDays: number): str
 export function formatTrDayRange(baseUtcMs: number, startDay: number, endDay: number): string {
   const at = (day: number) => new Date(baseUtcMs + (day - 1) * DAY_MS);
   const [from, to] = [at(startDay), at(endDay)];
-  const label = (d: Date) => `${d.getUTCDate()} ${TR_MONTHS[d.getUTCMonth()]}`;
-  const text = from.getTime() === to.getTime() ? label(from) : `${label(from)} – ${label(to)}`;
-  return to.getUTCFullYear() === new Date(baseUtcMs).getUTCFullYear() ? text : `${text} ${to.getUTCFullYear()}`;
+  // A narrow column breaks the range after its dash only.
+  const label = (d: Date) => `${d.getUTCDate()}\u00a0${TR_MONTHS[d.getUTCMonth()]}`;
+  const text = from.getTime() === to.getTime() ? label(from) : `${label(from)}\u00a0– ${label(to)}`;
+  return to.getUTCFullYear() === new Date(baseUtcMs).getUTCFullYear() ? text : `${text}\u00a0${to.getUTCFullYear()}`;
 }
 
 export function formatTrCalendarDateWithWeekday(baseUtcMs: number, offsetDays: number): string {
