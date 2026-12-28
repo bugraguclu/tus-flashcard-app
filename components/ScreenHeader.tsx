@@ -1,6 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { useOpeningAccessibilityFocus } from '../hooks/useOpeningAccessibilityFocus';
-import { Platform, StyleSheet, View } from 'react-native';
+import { Animated, Platform, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { smallTitleRange } from '../lib/collapsingTitle';
 import { Text, TextScaleCap, useLayoutTextScale } from './AppText';
 import { FontSize, Spacing, useThemeColors } from '../constants/theme';
 import { fitCaptionFontSize, longestCaptionWord } from '../lib/captionFit';
@@ -24,12 +25,26 @@ interface ScreenHeaderProps {
     actions?: React.ReactNode;
     /** An explicitly coloured header: its background, and the arrow and title on it. */
     tint?: { background: string; foreground: string };
+    /**
+     * A collapsing large title (`useCollapsingTitle().header`): the screen writes its title large
+     * with `LargeTitle` at the top of its scroll view, and the header shows its own small title,
+     * and a hairline under itself, only once that large title has scrolled under it.
+     */
+    collapse?: { scrollY: Animated.Value; largeTitleHeight: number };
 }
 
 const SCREEN_BACK_PROPS: object = Platform.OS === 'web' ? { dataSet: { screenBack: 'true' } } : {};
 
 /** Taps on the back control closer together than this count as one. */
 const SECOND_TAP_MS = 500;
+
+/**
+ * A long title takes another line instead of being cut, and shrinks only as far as its longest
+ * word needs to stay whole in `width`.
+ */
+function useFittedTitleSize(title: string, width: number, designed: number): number {
+    return Math.max(FontSize.md, fitCaptionFontSize(longestCaptionWord([title]), width, designed, useLayoutTextScale()));
+}
 
 /** The one header of every routed screen and full-screen form. */
 export default function ScreenHeader(props: ScreenHeaderProps) {
@@ -44,6 +59,7 @@ function HeaderBar({
     leading = 'back',
     actions,
     tint,
+    collapse,
 }: ScreenHeaderProps) {
     const colors = useThemeColors();
     const headingRef = useRef<any>(null);
@@ -57,13 +73,16 @@ function HeaderBar({
         wentBackAt.current = now;
         onBack();
     };
-    // A long title takes a second line instead of being cut, and shrinks only as far as its longest
-    // word needs to stay whole beside the buttons.
     const [titleWidth, setTitleWidth] = useState(0);
-    const titleSize = Math.max(FontSize.md, fitCaptionFontSize(
-        longestCaptionWord([title]), titleWidth, Type.title.fontSize, useLayoutTextScale(),
-    ));
+    const titleSize = useFittedTitleSize(title, titleWidth, Type.title.fontSize);
     const foreground = tint?.foreground ?? colors.textPrimary;
+    const collapseScrollY = collapse?.scrollY;
+    const collapseHeight = collapse?.largeTitleHeight;
+    // The small title stays in the tree (VoiceOver still reads it as the screen's heading); only
+    // its paint follows the scroll.
+    const collapsedOpacity = useMemo(() => (collapseScrollY && collapseHeight
+        ? collapseScrollY.interpolate({ inputRange: smallTitleRange(collapseHeight), outputRange: [0, 1], extrapolate: 'clamp' })
+        : null), [collapseScrollY, collapseHeight]);
 
     return (
         <View
@@ -84,8 +103,8 @@ function HeaderBar({
                     </IconButton>
                 </View>
             )}
-            <View
-                style={[styles.titleBlock, leading === 'none' && styles.titleBlockCentred]}
+            <Animated.View
+                style={[styles.titleBlock, leading === 'none' && styles.titleBlockCentred, collapsedOpacity && { opacity: collapsedOpacity }]}
                 onLayout={(event) => setTitleWidth(event.nativeEvent.layout.width)}
             >
                 <Text ref={headingRef} style={[Type.title, titleSize < Type.title.fontSize && { fontSize: titleSize, lineHeight: Math.round(titleSize * 1.3) }, { color: foreground }]} numberOfLines={3} accessibilityRole="header">
@@ -96,8 +115,54 @@ function HeaderBar({
                         {subtitle}
                     </Text>
                 ) : null}
-            </View>
+            </Animated.View>
             {actions ? <View style={styles.actions}>{actions}</View> : <View style={styles.spacer} />}
+            {collapsedOpacity ? (
+                <Animated.View
+                    pointerEvents="none"
+                    style={[styles.hairline, { backgroundColor: colors.border, opacity: collapsedOpacity }]}
+                />
+            ) : null}
+        </View>
+    );
+}
+
+interface LargeTitleProps {
+    title: string;
+    /** A line under the title, e.g. the deck the screen is about; the header shows it once collapsed. */
+    subtitle?: string;
+    /** `useCollapsingTitle().onLargeTitleLayout`. */
+    onLayout?: (event: LayoutChangeEvent) => void;
+    /** The page's own padding has to be undone or added when its content is not inset by it. */
+    style?: React.ComponentProps<typeof View>['style'];
+}
+
+/**
+ * The large title at the top of a screen's scroll view, which scrolls away under `ScreenHeader`
+ * (given `collapse`) as the header's small title takes its place. Screen readers skip it: the
+ * header's title is the heading they read.
+ */
+export function LargeTitle(props: LargeTitleProps) {
+    return <TextScaleCap><LargeTitleText {...props} /></TextScaleCap>;
+}
+
+function LargeTitleText({ title, subtitle, onLayout, style }: LargeTitleProps) {
+    const colors = useThemeColors();
+    const [width, setWidth] = useState(0);
+    const size = useFittedTitleSize(title, width, Type.largeTitle.fontSize);
+    return (
+        <View
+            onLayout={(event) => {
+                setWidth(event.nativeEvent.layout.width);
+                onLayout?.(event);
+            }}
+            style={[styles.largeTitle, style]}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            aria-hidden
+        >
+            <Text style={[Type.largeTitle, size < Type.largeTitle.fontSize && { fontSize: size, lineHeight: Math.round(size * 1.25) }, { color: colors.textPrimary }]} numberOfLines={3}>{title}</Text>
+            {subtitle ? <Text style={[styles.largeSubtitle, { color: colors.textMuted }]} numberOfLines={1}>{subtitle}</Text> : null}
         </View>
     );
 }
@@ -125,4 +190,8 @@ const styles = StyleSheet.create({
     subtitle: { fontSize: FontSize.sm },
     spacer: { width: 44 },
     actions: { flexDirection: 'row', alignItems: 'center' },
+    hairline: { position: 'absolute', left: 0, right: 0, bottom: 0, height: StyleSheet.hairlineWidth },
+    // Pulled up into the page's top padding, so it sits right under the header as UIKit's does.
+    largeTitle: { marginTop: -Spacing.sm, paddingBottom: Spacing.sm },
+    largeSubtitle: { fontSize: FontSize.md, marginTop: 2 },
 });

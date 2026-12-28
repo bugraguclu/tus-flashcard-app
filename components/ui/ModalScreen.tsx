@@ -40,6 +40,8 @@ interface PageSheetProps {
     onClose: () => void;
     /** Spoken for the grabber, e.g. "Önizlemeyi kapat". */
     closeLabel: string;
+    /** What the sheet's content stands on, so the strip behind the grabber has the same colour. */
+    surface?: 'card' | 'page';
     children: React.ReactNode;
 }
 
@@ -48,7 +50,7 @@ interface PageSheetProps {
  * dismiss it on iPhone, so there its grabber is all the chrome it needs. Elsewhere (an iPad's card,
  * the web's full screen) its header holds a close button: ask `useSystemSheetHasGrabber`.
  */
-export function PageSheet({ visible, onClose, closeLabel, children }: PageSheetProps) {
+export function PageSheet({ visible, onClose, closeLabel, surface = 'card', children }: PageSheetProps) {
     const colors = useThemeColors();
     const hasGrabber = useSystemSheetHasGrabber();
     return (
@@ -59,7 +61,7 @@ export function PageSheet({ visible, onClose, closeLabel, children }: PageSheetP
             allowSwipeDismissal
             onRequestClose={onClose}
         >
-            <View style={[styles.page, { backgroundColor: colors.bgCard }]}>
+            <View style={[styles.page, { backgroundColor: surface === 'page' ? colors.bgPrimary : colors.bgCard }]}>
                 {hasGrabber ? <SheetGrabber onPress={onClose} accessibilityLabel={closeLabel} /> : null}
                 {children}
             </View>

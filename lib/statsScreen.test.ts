@@ -22,6 +22,7 @@ vi.mock('react-native', () => {
         Animated: {
             Value: class { constructor() { return value; } },
             timing: () => value,
+            event: () => () => undefined,
             View: 'AnimatedView',
             ScrollView: 'ScrollView',
         },
@@ -94,6 +95,7 @@ vi.mock('../components/stats/ChartScrollLock', () => ({
 // The design-system parts render as plain hosts carrying the props this screen gives them.
 vi.mock('../components/ScreenHeader', () => ({
     default: (props: Record<string, unknown>) => React.createElement('ScreenHeader', props),
+    LargeTitle: () => null,
 }));
 vi.mock('../components/ui/Button', () => ({ HelpButton: () => null, Button: 'Button' }));
 vi.mock('../components/ui/Card', () => ({ Card: ({ children }: { children: React.ReactNode }) => children }));

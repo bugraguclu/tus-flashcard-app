@@ -28,11 +28,13 @@ vi.mock('react-native', () => ({
     StyleSheet: { create: (styles: unknown) => styles },
     ActivityIndicator: 'ActivityIndicator', ScrollView: 'ScrollView', Switch: 'Switch',
     TouchableOpacity: 'TouchableOpacity', View: 'View', Text: 'Text',
+    Animated: { ScrollView: 'ScrollView' },
 }));
+vi.mock('../hooks/useCollapsingTitle', () => ({ useCollapsingTitle: () => ({ header: undefined, onLargeTitleLayout: () => {}, scrollProps: {} }) }));
 vi.mock('react-native-safe-area-context', () => ({ SafeAreaView: 'SafeAreaView' }));
 vi.mock('expo-router', () => ({ useRouter: () => ({ back: () => {}, replace: () => {}, canGoBack: () => true }) }));
 vi.mock('../components/AppText', () => ({ Text: 'Text' }));
-vi.mock('../components/ScreenHeader', () => ({ default: () => null }));
+vi.mock('../components/ScreenHeader', () => ({ default: () => null, LargeTitle: () => null }));
 // The design-system pieces, drawn as the host nodes the assertions read.
 vi.mock('../components/ui/Button', async () => {
     const { createElement } = await import('react');

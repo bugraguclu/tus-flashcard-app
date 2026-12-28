@@ -92,7 +92,7 @@ function createStyles(colors: ColorScheme) {
     return StyleSheet.create({
     container: { flex: 1, backgroundColor: colors.bgPrimary },
     // Clear of the native sheet's grabber.
-    headerUnderGrabber: { paddingTop: Spacing.md, backgroundColor: colors.bgCard },
+    headerUnderGrabber: { paddingTop: Spacing.md },
     content: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: Spacing.lg, gap: Spacing.sm },
     help: { fontSize: FontSize.sm, color: colors.textSecondary, marginBottom: Spacing.sm },
     addButton: { marginTop: Spacing.sm, alignSelf: 'flex-start' },

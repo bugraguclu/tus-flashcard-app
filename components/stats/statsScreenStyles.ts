@@ -5,8 +5,8 @@ import { Spacing, type ColorScheme } from '../../constants/theme';
 export function createStatsScreenStyles(colors: ColorScheme, isCompact: boolean) {
     return StyleSheet.create({
         // The header's white runs up under the status bar; the cards sit on the page colour.
-        container: { flex: 1, backgroundColor: colors.bgCard },
-        scroll: { flex: 1, backgroundColor: colors.bgPrimary },
+        container: { flex: 1, backgroundColor: colors.bgPrimary },
+        scroll: { flex: 1 },
         scrollFrame: { flex: 1 },
         scrollContent: {
             width: '100%',

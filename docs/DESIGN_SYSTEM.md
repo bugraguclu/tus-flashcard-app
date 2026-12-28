@@ -83,6 +83,7 @@ the photo editor's crop frame, which is drawn over the photo itself.
 | Job | Part | File |
 |---|---|---|
 | Header of a routed screen or full-screen form | `ScreenHeader` (`leading="back"` or `"close"`, `subtitle`, `actions`) | `components/ScreenHeader.tsx` |
+| A scrolling page's title written large, collapsing into the header as the page scrolls (iOS large title) | `LargeTitle` first in the scroll view + `ScreenHeader collapse`, wired by `useCollapsingTitle` (pass pull-to-refresh's `scrollY` when the page has one); not on work surfaces, forms with `close` or sheets | `components/ScreenHeader.tsx`, `hooks/useCollapsingTitle.ts`, `lib/collapsingTitle.ts` |
 | Header icon action | `IconButton` / `HeaderIconButton` | `components/ui/Button.tsx` |
 | Any filled, outlined or text action | `Button` (`primary`, `secondary`, `destructive`, `plain`; `regular` 50 pt or `compact` 40 pt) | `components/ui/Button.tsx` |
 | Close and help controls | `CloseButton` (SVG ×), `HelpButton` (round ?) | `components/ui/Button.tsx` |
@@ -176,8 +177,10 @@ copy them; change them only on the owner's word.
   while `swipeEnabled` is off, unless the sheet has a Cancel. Give a sheet its Cancel with
   `cancelLabel` (and `cancelDisabled`), not a `headerLeft` button: a phone draws it as a text
   button, the dialog's close button takes its place, so the two never show together.
-- A routed screen's `ScreenHeader` shares its page background: it stays transparent, without a
-  bottom rule, so theme changes do not leave a separate pale band above the content. An explicit
+- A `ScreenHeader` shares its page background, on routed screens and full-screen forms alike: it
+  stays transparent and the screen's container has the colour its content scrolls on (`bgPrimary`
+  behind cards), so no separate white band is left above the content. It has no bottom rule at
+  rest; a collapsing header shows a hairline only while content is scrolled under it. An explicit
   `tint` may supply a background. Keep its controls and the iPhone safe-area inset in place.
 - A header's back control is spoken as "Geri dön" / "Go back", or names the one place it returns
   to ("Destelere dön", "Ayarlara dön"). One meaning has one wording.

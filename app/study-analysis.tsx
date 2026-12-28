@@ -1,9 +1,10 @@
 import { useCallback, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../components/AppText';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
-import ScreenHeader from '../components/ScreenHeader';
+import ScreenHeader, { LargeTitle } from '../components/ScreenHeader';
+import { useCollapsingTitle } from '../hooks/useCollapsingTitle';
 import { studyTypeLabel } from '../components/stopwatch/StudyTypeChips';
 import { formatWeekRange } from '../components/StudyDayBox';
 import { Button, IconButton } from '../components/ui/Button';
@@ -55,6 +56,7 @@ export default function StudyAnalysisScreen() {
     const styles = useMemo(() => createStyles(colors), [colors]);
     const router = useRouter();
     const insets = useSafeAreaInsets();
+    const collapsing = useCollapsingTitle();
     const { settings } = useAppSettings();
     const rolloverHour = settings.dayRolloverHour;
     const { collectionVersion } = useCollectionInvalidation();
@@ -296,11 +298,13 @@ export default function StudyAnalysisScreen() {
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
             <ScreenHeader
+                collapse={collapsing.header}
                 title={l('Çalışma Analizin', 'Your Study Analysis')}
                 backAccessibilityLabel={l('Geri dön', 'Go back')}
                 onBack={() => goBackOr(router)}
             />
-            <ScrollView style={styles.scroll} contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.xxl }]}>
+            <Animated.ScrollView {...collapsing.scrollProps} style={styles.scroll} contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.xxl }]}>
+                <LargeTitle title={l('Çalışma Analizin', 'Your Study Analysis')} onLayout={collapsing.onLargeTitleLayout} />
                 <SegmentedControl
                     options={[
                         { value: 'repetitions', label: l('Tekrarlar', 'Passes') },
@@ -316,15 +320,15 @@ export default function StudyAnalysisScreen() {
                 {stale ? <ReadErrorBanner tone="info" title={l(`Gösterilen: ${displayedView === 'repetitions' ? 'Tekrarlar' : displayedAnchor} · ${displayedSubject ?? 'Tüm Dersler'}`, `Showing: ${displayedView === 'repetitions' ? 'Passes' : displayedAnchor} · ${displayedSubject ?? 'All Courses'}`)} /> : null}
                 {plansFailed ? <ReadErrorBanner title={l('Planlanan süre okunamadı.', 'Planned time could not be read.')} retryLabel={l('Tekrar dene', 'Try again')} onRetry={retry} /> : null}
                 {!snapshot ? loading ? <LoadingState label={l('Analiz yükleniyor…', 'Loading analysis…')} /> : null : displayedView === 'repetitions' ? renderRepetitions() : renderPeriod(displayedView)}
-            </ScrollView>
+            </Animated.ScrollView>
         </SafeAreaView>
     );
 }
 
 function createStyles(colors: ColorScheme) {
     return StyleSheet.create({
-        container: { flex: 1, backgroundColor: colors.bgCard },
-        scroll: { flex: 1, backgroundColor: colors.bgPrimary },
+        container: { flex: 1, backgroundColor: colors.bgPrimary },
+        scroll: { flex: 1 },
         content: { width: '100%', maxWidth: READABLE_WIDTH, alignSelf: 'center', padding: Spacing.lg, gap: Spacing.lg },
         groupMeta: { fontSize: FontSize.sm, color: colors.textSecondary },
         courseRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, paddingHorizontal: Spacing.lg, paddingVertical: Spacing.sm },

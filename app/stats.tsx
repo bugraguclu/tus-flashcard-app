@@ -9,7 +9,8 @@ import { MotionDuration, MotionEasing, NATIVE_DRIVER } from '../constants/motion
 import { createOrSelectDeck } from '../lib/deckManager';
 import { useAppSettings, useCollectionInvalidation, useStudyScope } from '../contexts/AppContext';
 import DeckPickerModal from '../components/DeckPickerModal';
-import ScreenHeader from '../components/ScreenHeader';
+import ScreenHeader, { LargeTitle } from '../components/ScreenHeader';
+import { useCollapsingTitle } from '../hooks/useCollapsingTitle';
 import { PullToRefreshIndicator, usePullToRefresh } from '../components/PullToRefresh';
 import { Button, HelpButton } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -200,6 +201,7 @@ export default function StatsScreen() {
             setRefreshNonce((value) => value + 1);
         },
     });
+    const collapsing = useCollapsingTitle(pull.scrollY);
     const reviewDays = snapshot?.reviewDays ?? [];
     const addedDays = snapshot?.addedDays ?? [];
     const reviewSpan = rangeStudyDays(displayedRange, settings.dayRolloverHour, reviewDays[0]?.day ?? null);
@@ -296,6 +298,7 @@ export default function StatsScreen() {
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
             <ScreenHeader
+                collapse={editingLayout ? undefined : collapsing.header}
                 title={editingLayout ? l('Bölümler', 'Sections') : t('common.statistics')}
                 backAccessibilityLabel={backToStats
                     ? l('İstatistiklere dön', 'Back to statistics')
@@ -344,6 +347,7 @@ export default function StatsScreen() {
                         disabled={layoutSaving}
                     />
                 ) : <>
+                <LargeTitle title={t('common.statistics')} onLayout={collapsing.onLargeTitleLayout} />
                 <View style={styles.filters}>
                     <Card>
                         <SelectRow

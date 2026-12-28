@@ -32,7 +32,8 @@ import HandTapGlyph from '../HandTapGlyph';
 import AccessibilityGlyph from '../AccessibilityGlyph';
 import ArchiveBoxGlyph from '../ArchiveBoxGlyph';
 import InfoCircleGlyph from '../InfoCircleGlyph';
-import ScreenHeader from '../ScreenHeader';
+import ScreenHeader, { LargeTitle } from '../ScreenHeader';
+import { useCollapsingTitle } from '../../hooks/useCollapsingTitle';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { EmptyState, LoadingState } from '../ui/Feedback';
@@ -114,6 +115,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
     const { refreshCatalogAccess } = useCatalogStatus();
     const { t, l } = useI18n();
     const colors = useThemeColors();
+    const collapsing = useCollapsingTitle();
     const textScale = useLayoutTextScale();
     const { width, height } = useWindowDimensions();
     const styles = useMemo(() => createStyles(colors, textScale, width), [colors, textScale, width]);
@@ -230,6 +232,8 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
         ? <StudyScreenPreview settings={settings} showImage={activeSection === 'accessibility'} />
         : null;
     const previewPinned = height >= 700 && textScale <= 1.3;
+    // A pinned preview would come between the header and a large title, so there the header keeps its own.
+    const largeTitle = !(preview && previewPinned);
 
     if (loading) {
         return <SafeAreaView style={styles.container}><LoadingState style={styles.loading} /></SafeAreaView>;
@@ -239,6 +243,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
         <KeyboardDismissArea>
         <SafeAreaView style={styles.container}>
             <ScreenHeader
+                collapse={largeTitle ? collapsing.header : undefined}
                 title={activeCategory?.title ?? l('Ayarlar', 'Settings')}
                 backAccessibilityLabel={activeSection ? l('Ayarlara dön', 'Back to settings') : l('Geri dön', 'Go back')}
                 onBack={handleBack}
@@ -263,7 +268,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                 ) : undefined}
             />
             {preview && previewPinned ? <PinnedPreview style={styles.pinnedPreview}>{preview}</PinnedPreview> : null}
-            <ScrollView
+            <Animated.ScrollView {...collapsing.scrollProps}
                 ref={scrollRef}
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={styles.scrollContent}
@@ -273,6 +278,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                 keyboardShouldPersistTaps="handled"
                 keyboardDismissMode={KEYBOARD_DISMISS_MODE}
             >
+                {largeTitle ? <LargeTitle title={activeCategory?.title ?? l('Ayarlar', 'Settings')} onLayout={collapsing.onLargeTitleLayout} /> : null}
                 {activeSection && activeCategory ? (
                     <SettingFocusProvider target={setting} scrollRef={scrollRef} style={styles.sections}>
                         {preview && !previewPinned ? preview : null}
@@ -321,7 +327,7 @@ export default function SettingsScreen({ section: activeSection, focusSetting: s
                         )}
                     </>
                 )}
-            </ScrollView>
+            </Animated.ScrollView>
             <SettingsDialogs
                 labels={labels}
                 reminder={reminder}

@@ -380,7 +380,6 @@ export default function FilteredDeckOptionsModal({
                     backAccessibilityLabel={t('common.close')}
                     onBack={close}
                     title={creating ? l('Filtrelenmiş deste oluştur', 'Create Filtered Deck') : l('Filtre seçenekleri', 'Filtered Deck Options')}
-                    subtitle={getDeckDisplayName(creating ? form.name : deck.name)}
                     actions={(
                         <HelpButton
                             accessibilityLabel={l('Filtrelenmiş deste yardımı', 'Filtered deck help')}

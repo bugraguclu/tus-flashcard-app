@@ -5,11 +5,12 @@ import { Radius, Type } from '../ui/tokens';
 
 /**
  * The Image Occlusion editor: a full-screen work surface like the photo editor, in the app's
- * light or dark theme. The picture sits on the page colour; the bars around it are the card's.
+ * light or dark theme. The header and the picture share the page colour; the tools under it are the
+ * card's.
  */
 export function createOcclusionEditorStyles(colors: ColorScheme) {
     return StyleSheet.create({
-        container: { flex: 1, backgroundColor: colors.bgCard },
+        container: { flex: 1, backgroundColor: colors.bgPrimary },
         optionsRow: {
             flexDirection: 'row',
             alignItems: 'center',
@@ -69,6 +70,7 @@ export function createOcclusionEditorStyles(colors: ColorScheme) {
             paddingTop: Spacing.sm,
             borderTopWidth: StyleSheet.hairlineWidth,
             borderTopColor: colors.border,
+            backgroundColor: colors.bgCard,
         },
         // The width follows the label: with "Çoklu" there are six, and equal shares would cut "Dikdörtgen".
         tool: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', paddingHorizontal: 0 },

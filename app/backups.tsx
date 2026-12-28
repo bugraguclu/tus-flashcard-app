@@ -31,7 +31,8 @@ import {
     type BackupInfo,
 } from '../lib/backup';
 import { useI18n } from '../hooks/useI18n';
-import ScreenHeader from '../components/ScreenHeader';
+import ScreenHeader, { LargeTitle } from '../components/ScreenHeader';
+import { useCollapsingTitle } from '../hooks/useCollapsingTitle';
 import { PullToRefreshIndicator, usePullToRefresh } from '../components/PullToRefresh';
 import MediaCheckSection from '../components/backups/MediaCheckSection';
 import { formatBackupDate } from '../lib/backupDate';
@@ -87,6 +88,7 @@ export default function BackupsScreen() {
             }
         },
     });
+    const collapsing = useCollapsingTitle(pull.scrollY);
 
     const withBusy = async (work: () => Promise<void>) => {
         if (busy) return;
@@ -225,12 +227,14 @@ export default function BackupsScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <ScreenHeader
+                collapse={collapsing.header}
                 title={l('Yedekler', 'Backups')}
                 onBack={() => router.canGoBack() ? router.back() : router.replace('/decks' as any)}
                 backAccessibilityLabel={l('Destelere dön', 'Back to decks')}
             />
             <View style={styles.scrollFrame}>
             <Animated.ScrollView ref={scrollRef} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" {...pull.scrollProps}>
+                <LargeTitle title={l('Yedekler', 'Backups')} onLayout={collapsing.onLargeTitleLayout} />
                 <Section label={l('Yedek adı', 'Backup name')} padded>
                     <TextField
                         value={backupName}
