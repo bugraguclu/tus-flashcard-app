@@ -620,8 +620,10 @@ describe('account management', () => {
 describe('requests that overlap', () => {
     it('does not open a session with a password that was replaced while it was being checked', async () => {
         const { service, store, context, grant } = await signedUp();
+        // Hashed first: waiting for it after the sign-in has started lets a slow machine finish the sign-in.
+        const replaced = await new PasswordHasher({ N: 2, r: 1, p: 1 }).hash(NEW_PASSWORD);
         const racing = failure(() => service.login({ email: 'ayse@example.com', password: PASSWORD }, context));
-        store.setPassword(grant.user.id, await new PasswordHasher({ N: 2, r: 1, p: 1 }).hash(NEW_PASSWORD), 1);
+        store.setPassword(grant.user.id, replaced, 1);
         store.deleteUserSessions(grant.user.id);
         expect((await racing).code).toBe('invalid_credentials');
         expect(store.countSessions(grant.user.id)).toBe(0);
